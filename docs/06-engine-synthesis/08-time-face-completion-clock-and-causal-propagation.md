@@ -16,6 +16,16 @@ The modern GFD interpretation links the coupled TIME faces to the Field Origin a
 
 **Next:** compare π first-visit orders with all 24 permutations and shuffled traces, using ties explicitly. Separate shared reference phase, local clock phase and physical signal speed. A throat-controlled phase hypothesis should predict a measurable shift under a controlled TetB inventory change rather than rely on the combinatorial 75% benchmark.
 
+## Proof alignment — November 2026
+
+The proof catalogue now settles part of what this note treats as open. Engine tests and proofs are different kinds of evidence: a historical `PASS` checks the engine against its own criteria, while a proof package establishes a statement under stated premises, often machine-checked in Lean.
+
+| Established | Proof |
+|---|---|
+| The clock is one of the four derived ports: a field object's temporal channel is its lapse. | [sst mountain scale](../../proofs/sst-mountain-scale/) |
+| With $y=c^4a_\mu a^\mu/a_0^2$ from the time leg's acceleration, $\Phi$ is exactly the static lapse ($c^2a_i=\partial_i\Phi$), and the SST is Blanchet–Marsat preferred-foliation gravity. This is the consistent metric in which a time-dilation prediction must be stated. | [sst covariant time leg](../../proofs/sst-covariant-time-leg/) |
+| The preferred foliation is stable at every acceleration for $x/(1+x)$, and around a point mass a khronon mode oscillates at $\omega^2=[2/(2-\mu)]\Omega^2$. | [sst khronon preferred frame](../../proofs/sst-khronon-preferred-frame/) |
+
 ## Historical test traceability
 
 The following 7 selected classes are assigned to this note. Source links point to the pinned DFP commit; this is a source-based synthesis, not a fresh execution report.

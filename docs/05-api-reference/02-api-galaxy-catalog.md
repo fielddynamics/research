@@ -1,43 +1,63 @@
 # Galaxy Catalog API
 
 > **Visual research edition** · DOC-30 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/05-api-reference/02-api-galaxy-catalog.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source. The original reference, with every field table, is preserved unchanged below.
 
 ![Galaxy Catalog API — explanatory diagram](../diagrams/05-api-reference/02-api-galaxy-catalog.svg)
 
-## Discover a galaxy, then retrieve its record
+**In one paragraph.** The catalogue endpoints serve the SPARC database (Lelli, McGaugh & Schombert 2016): 175 rotationally supported galaxies with Spitzer 3.6 μm photometry and tabulated rotation curves. These are the observational inputs to every GFD galactic result. Browse with the catalogue route, then fetch one galaxy's full record. The service may be offline; this contract was not live-tested for this edition. For the published SPARC test, the bundled table [`sparc_rar.csv`](../../papers/letter-radial-acceleration-relation-sparc/supplementary/sparc_rar.csv) reproduces the result without the API.
 
-The source documents `GET /v1/sparc/catalog` for metadata and `GET /v1/sparc/{name}` for a named galaxy's full data. The catalog describes 175 SPARC objects. Documented filters include `quality` and `hubble_type`; do not assume the service supports undocumented filter values or pagination.
+## Routes
+
+| Route | Returns |
+|---|---|
+| `GET /v1/sparc/catalog` | summary metadata for all 175 galaxies; documented filters `quality`, `hubble_type` |
+| `GET /v1/sparc/{name}` | the full record for one galaxy |
 
 ```python
 import requests
+
 base = "https://api.fielddynamics.org/v1/sparc"
-response = requests.get(f"{base}/catalog", params={"quality": 1}, timeout=30)
-response.raise_for_status()
-catalog = response.json()
-response = requests.get(f"{base}/NGC3198", timeout=30)
-response.raise_for_status()
-galaxy = response.json()
+r = requests.get(f"{base}/catalog", params={"quality": 1}, timeout=30)
+r.raise_for_status()
+catalog = r.json()
+
+r = requests.get(f"{base}/NGC3198", timeout=30)
+r.raise_for_status()
+galaxy = r.json()
 ```
 
-A reproducible record stores the galaxy identifier, distance (Mpc), inclination (degrees), luminosity and gas mass with their documented units, quality flag and the full radius, velocity, error, gas, disk and bulge contribution arrays. Check that the `points` field agrees with array lengths and that radii are valid; missing bulge contributions should be interpreted according to the actual schema rather than silently replaced. SPARC tabulated components are velocity contributions, not independent observed total velocities.
+Use only the documented filters. Pagination and other filter values are not documented.
 
-Capture the source dataset version and filters used in every scientific comparison. This contract was not live-tested during the documentation upgrade; it may describe an offline service.
+## What a record contains
 
-## Formal proof foundations — November 2026
+- **Metadata:** identifier, distance (Mpc), inclination (deg), 3.6 μm luminosity ($10^9L_\odot$), disk scale length (kpc), HI mass ($10^9M_\odot$), quality flag (1 = best), and point count.
+- **Arrays:** radius, observed velocity and its error, and the gas, disk and bulge velocity *contributions*.
 
-The catalogue is the observational input to the proved conditional forward and inverse relations. Preserve distance, inclination, signed gas contribution conventions and source provenance; a successful response is not physical verification. The service availability and schema are historical, not newly validated.
+The contributions are not independent observed velocities. They combine as $v_{\rm bar}^2=v_{\rm gas}|v_{\rm gas}|+\Upsilon_{\rm disk}v_{\rm disk}^2+\Upsilon_{\rm bul}v_{\rm bul}^2$; the gas term is signed. Check that `points` matches the array lengths and that radii are positive. Interpret a missing bulge as the schema defines it, and do not silently substitute zero.
+
+## Using it for science
+
+The SPARC RAR test uses galaxies with quality Q ≤ 2: 164 galaxies, 3,284 points, $\Upsilon_{\rm disk}=0.5$, $\Upsilon_{\rm bul}=0.7$. On that sample the GFD relation has 0.181 dex scatter with nothing fitted per galaxy, and the $a_0$-free slope test favours GFD over the standard MOND law in 200/200 resamplings ([RAR](../04-galactic-dynamics/03-radial-acceleration-relation.md)). For any comparison, record:
+
+- the dataset version and the filters used;
+- the distance and inclination conventions, and the signed-gas convention;
+- the mass-to-light ratios.
+
+A successful response is data delivery, not physical verification.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [sst quasi static limit](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/) | 26 | Under the stated SST reading, quasi-static AQUAL, forward and inverse spherical equations, BTFR, TetB share and gamma=1 follow. |
-| [net field rule](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/net-field-rule/) | 122 + Lean | Drainless/ drained law separation, equivalence of four no-drain conditions, host/free-fall split, shell and wide-binary predictions. |
+| [sst quasi static limit](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/) | 26 | The forward and inverse spherical equations that these records feed. |
+| [net field rule](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/net-field-rule/) | 122 + Lean | $\mu$ applies to the galaxy's drained field. The $a_0$-free RAR slope test on SPARC. |
 
 ## Research continuity
 
 Related engine synthesis: **SPARC provenance; reproducible data selection**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/05-api-reference/02-api-galaxy-catalog.md) · Git blob `09c5d89bd9abf4c0c3e15325a2b37cd021ab79bc`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/05-api-reference/02-api-galaxy-catalog.md) · Git blob `09c5d89bd9abf4c0c3e15325a2b37cd021ab79bc`.
 
 ---
 

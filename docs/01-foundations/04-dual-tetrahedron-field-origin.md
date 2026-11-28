@@ -1,42 +1,73 @@
 # Dual Tetrahedron and Field Origin
 
 > **Visual research edition** · DOC-06 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/04-dual-tetrahedron-field-origin.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![Dual Tetrahedron and Field Origin — explanatory diagram](../diagrams/01-foundations/04-dual-tetrahedron-field-origin.svg)
 
-## Construct the geometry directly
+**In one paragraph.** One tetrahedron is not the whole frame. The second chamber is not postulated; two independent theorems derive it. The tetrad equation has exactly two roots, exchanged by spatial parity. Read as half-spaces, exactly two of sixteen regions close. Both routes give the same pair: **TetA** and **TetB**, interlocking as the stellated octahedron inside a cube. They meet in the **Field Origin**, the octahedral core they share, centred on the point where the cube's four body diagonals cross.
 
-Take the eight cube addresses $\mathbf s\in\{-1,+1\}^3$. Partition by the sign of $s_xs_ys_z$. In the DFP binary convention, TetA contains $\{1,2,4,7\}$ and TetB contains $\{0,3,5,6\}$. Every pair of distinct vertices in either set has dot product $-1$ and separation $2\sqrt2$. The two tetrahedra are regular and related by spatial inversion.
+## Why there are two chambers
 
-The address complement is $v\mapsto7-v$ or $\mathbf s\mapsto-\mathbf s$. Both centroids lie at $O=(0,0,0)$, and the four body diagonals meet there. The two convex tetrahedra intersect in the octahedron $|x|+|y|+|z|\le1$. The shared **point** $O$ and shared **volume** are distinct objects.
+The original page gathers five formalisms that each, in their own language, point to a doubled structure. They are spinor chirality, Hassan–Rosen bimetric gravity, Ashtekar's self-dual and anti-self-dual split, the $SL(2,\mathbb C)$ double cover, and single-sector ghost analysis. The proofs now go further and derive the pair from the tetrad itself:
 
-| Inventory | Count |
-|---|---:|
-| Chamber vertices | 8 |
-| Original chamber edges | 12 |
-| Original chamber faces | 8 |
-| Paired face labels | 4 |
-| Face channels per chamber | 16 |
+- **Route 1, half-spaces.** The four leg directions satisfy one relation, $\sum v_a=0$. Of the $2^4=16$ choices of half-space $\pm v_a\cdot\mathbf x\le1$, a region is bounded **exactly when all four signs agree**. So exactly two close, TetA and its parity image TetB. All fourteen mixed choices escape along an explicit ray.
+- **Route 2, the equation's roots.** $g=e^T\eta e$ fixes only $(\det e)^2$, so the solution set has exactly two components, one for each root. Spatial parity carries one root to the other, because three is odd, and maps TetA onto TetB. The metric sees only $(\det e)^2$, so it cannot tell them apart.
 
-The symmetry of this compound is exact. Interpreting TetB as a nonspatial interior sector and the Field Origin as a nonlinear resonance interface is a GFD model hypothesis. Bimetric and spinor formalisms provide useful language but do not require this particular Euclidean compound. The H36 candidate assigns four origin coordinates and 32 tile amplitudes; it is a concrete setting for testing the proposed interaction.
+Neither route assumes the other; the Lean formalisations join them and prove that parity maps Route 1's TetA onto its TetB.
 
-## Formal proof foundations — November 2026
+## The geometry, built directly
 
-Two independent routes are established: the half-space proof finds precisely two bounded selections and the scheme proof finds two determinant-root components exchanged by spatial parity. The Gram proof connects the roots through an explicit orientation change and identifies root-blind self data. Proof 25 supplies compatible isometries rather than equating objects merely because they have the same count.
+Take the eight cube corners $\mathbf s\in\{-1,+1\}^3$ with 3-bit addresses $000$–$111$. Split them by the sign of $s_xs_ys_z$, equivalently by the parity of the number of 1-bits:
+
+| Chamber | Addresses | Corners |
+|---|---|---|
+| TetA | 1, 2, 4, 7 (odd popcount) | one parity class |
+| TetB | 0, 3, 5, 6 (even popcount) | the other |
+
+Within each set every pair of corners differs in exactly two bits, so every pair has dot product $-1$ and separation $2\sqrt2$. Both tetrahedra are regular, they share no corner, edge or face, and inversion $\mathbf s\mapsto-\mathbf s$ (address $v\mapsto7-v$) exchanges them. The Gram proof sharpens this. The two roots differ by a unique orthogonal map, $-I$, so the symmetry of the compound is $\mathrm{Sym}(\mathrm{TetA})\times\{\pm I\}$. Self-coupling data are root-blind, while cross-coupling reverses every sign.
+
+## The Field Origin
+
+The four body diagonals ($000$–$111$, $001$–$110$, $010$–$101$, $011$–$100$) cross at the centre $O$. Both chambers' centroids sit there. Around $O$ the two convex tetrahedra overlap in the regular octahedron $|x|+|y|+|z|\le1$. GFD calls this shared core the **Field Origin**: the one region where both chambers are present at once and where they couple. Two objects should be kept apart: the point $O$, and the octahedral volume around it.
+
+Later proofs show the Field Origin doing real work, not only marking a centre:
+
+- In the [vortex proof](../../proofs/vortices-of-the-stellated-octahedron/), TetA and TetB couple only through the central octahedron. Circulation runs through the Field Origin, around its empty centre. Remove the octahedron and nothing circulates on that graph.
+- In the [tug-of-war proof](../../proofs/constitutive-law-tug-of-war/), a single coupling knot at the centre is exactly what makes the field split into a clean share $\mu=x/(1+x)$.
+- In the coupling polynomial, the Field Origin is the middle state $s=0$, $f=17$, between TetA (21) and TetB (13).
+
+## Structural inventory
+
+| Quantity | Expression | Value |
+|---|---|---|
+| Faces per tetrahedron | $K$ | 4 |
+| Corners (both chambers) | $2^D$ | 8 |
+| Edges (both chambers) | $K\times D$ | 12 |
+| Edges plus the shared origin | $KD+1$ | 13 |
+| Face-to-face coupling channels | $K^2$ | 16 |
+| Face channels per chamber (core + three corners per face) | $4\times4$ | 16 |
+
+The 13 recurs as the TetB value of the coupling polynomial, and the 16 as its $K^2$ term.
+
+## What is established and what is interpretation
+
+The compound, its symmetry, the two-root origin of TetB and the octahedral core are theorems. What GFD adds is a physical reading. TetA is the observable spacetime sector. TetB is the interior sector, reached through the Field Origin and never seen directly. The Field Origin is the coupling interface. TetB is not reversed time. The [H36 resonance model](../06-engine-synthesis/06-native-h36-resonance-and-hadamard-junction.md) assigns four origin coordinates and 32 tile amplitudes as a concrete setting in which to test that coupling.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [half space two bounded regions](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/half-space-two-bounded-regions/) | 29 + Lean | Exactly two of sixteen half-space choices are bounded; their intersection is the regular octahedron and each face has a central and three corner channels. |
-| [tetrad scheme two bounded regions](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/tetrad-scheme-two-bounded-regions/) | 39 + Lean | The tetrad equation has two determinant-root components over C; parity exchanges the roots in three spatial dimensions. |
-| [gram matrix tetrad equation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/gram-matrix-tetrad-equation/) | 76 + Lean | Self Gram is root-blind; cross Gram changes sign. G=4I-J; parity flips orientation; torsion distinguishes root-sensitive connection information. |
-| [tetrad flywheel convergence](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/tetrad-flywheel-convergence/) | 297 + Lean | Proof 25: five common frame realizations, unique path-independent partial isometries, intrinsic dual-solid reconstruction and sharp rigidity bounds. |
+| [half space two bounded regions](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/half-space-two-bounded-regions/) | 29 + Lean | Exactly two of sixteen half-space selections are bounded, TetA and TetB. Their intersection is the regular octahedron, their union the stellated octahedron. Each face has a core and three corner channels. |
+| [tetrad scheme two bounded regions](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/tetrad-scheme-two-bounded-regions/) | 39 + Lean | The tetrad equation has exactly two root components, neither splitting over $\mathbb C$. Spatial parity exchanges them because three is odd, mapping TetA onto TetB. Keeping one root is a convention. |
+| [gram matrix tetrad equation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/gram-matrix-tetrad-equation/) | 76 + Lean | Self-coupling is root-blind and cross-coupling reverses sign. $M^TM=4I-J$. The roots differ by $-I$ and are the parity classes $xyz=\pm1$. The 24 torsion components are the only place a metric connection can tell the roots apart. |
+| [tetrad flywheel convergence](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/tetrad-flywheel-convergence/) | 297 + Lean | Proof 25: five closure-frame realizations share one Gram matrix, joined by unique path-independent isometries, with intrinsic reconstruction of the dual tetrahedra. |
 
 ## Research continuity
 
 Related engine synthesis: **Field geometry; complementary addressing; H36**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/04-dual-tetrahedron-field-origin.md) · Git blob `9ea589f2bc70c8d8dd9f735c6dfa620a31494f79`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/04-dual-tetrahedron-field-origin.md) · Git blob `9ea589f2bc70c8d8dd9f735c6dfa620a31494f79`.
 
 ---
 

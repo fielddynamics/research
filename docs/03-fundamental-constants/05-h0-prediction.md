@@ -1,39 +1,64 @@
 # The Hubble Constant
 
 > **Visual research edition** · DOC-24 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/05-h0-prediction.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![The Hubble Constant — explanatory diagram](../diagrams/03-fundamental-constants/05-h0-prediction.svg)
 
-## The historical horizon relation
+**In one paragraph.** The early universe (Planck, $67.4\pm0.5$) and the local distance ladder (SH0ES, $73.04\pm1.04$ km/s/Mpc) disagree on the expansion rate. GFD links the expansion rate to the galactic scale through a horizon relation with a tetrahedral correction:
 
-The documented GFD model uses
+$$a_0=\frac{cH}{2\pi}\sqrt{\frac K\pi}\quad\Longrightarrow\quad H_0=\frac{2\pi a_0}{c\sqrt{K/\pi}}=70.21\ \text{km/s/Mpc}\ (70.29\text{ with the one-loop factor}).$$
 
-$$a_0=\frac{cH}{2\pi}\sqrt{K/\pi},\qquad H=\frac{2\pi a_0}{c\sqrt{K/\pi}}.$$
+This lies between Planck and SH0ES, and on the GW170817 standard siren ($70.0^{+12}_{-8}$). The same relation predicts that **galaxies rotated faster in the past**, $v(z)/v(0)=[H(z)/H_0]^{0.17}$, and all nine IFU measurements from $z=0$ to $3$ fall within its band, against a flat ΛCDM expectation of 1. The relation is graded *exploratory*. Its ±6.2% band contains all six major measurement methods, so it does not yet choose between Planck and SH0ES.
 
-For $K=4$ and the characteristic scale used by the original article, the reported result is 70.21 km/s/Mpc. The unit conversion is essential: evaluate $H$ in inverse seconds and multiply by one megaparsec in kilometres. The geometric correction $\sqrt{K/\pi}$ is a proposed model factor, not fixed by the definition of the Hubble radius alone.
+## The relation
 
-The original table compares Planck (67.4 ± 0.5), SH0ES (73.04 ± 1.04) and GW170817 (70.0 ± 12.0). These are historical source values, not a claim about the latest measurements. A number between the early and late estimates does not resolve the Hubble tension on its own.
+Two steps lead from the galactic scale to the expansion rate.
 
-## What a resolution must predict
+1. **The horizon.** At the Hubble radius $c/H$ the recession speed reaches $c$. Accelerations below about $cH$ cannot be told apart from horizon curvature. With the Unruh-type $2\pi$, the plain MOND relation is $a_0=cH/2\pi$, but that gives $H=78.9$ km/s/Mpc, which no measurement finds.
+2. **The tetrahedral correction.** The field chamber has $K=4$ flat faces, while the horizon is curved and measured in $\pi$. Observables that cross between the two pick up powers of $K/\pi$, here $\sqrt{K/\pi}$. With it, $H_0=70.21$ km/s/Mpc.
 
-A theory must compute the early-Universe observables and the late-time distance ladder using the same action, then explain the actual likelihood shifts and systematics. Distinguish the horizon relationship, calibration of $a_0$, correction factor and comparison to observations. If $a_0$ is inferred from $H$ and then inverted, the result is a consistency check rather than a prediction. See [Characteristic Scale](../01-foundations/07-characteristic-scale.md) and the [cosmology API](../05-api-reference/03-api-cosmology.md).
+| Measurement | $H_0$ (km/s/Mpc) | Method |
+|---|---|---|
+| Planck (2020) | 67.4 ± 0.5 | CMB + ΛCDM |
+| **GFD** | **70.21** (70.29 one-loop) | horizon relation, $K=4$ |
+| GW170817 | $70.0^{+12}_{-8}$ | standard siren |
+| SH0ES (2022) | 73.04 ± 1.04 | Cepheid distance ladder |
+| GFD band, ±6.2% | 66.2–74.7 | $(K/\pi)^{1/4}$ band |
 
-## Formal proof foundations — November 2026
+$H_0$ scales linearly with $a_0$. Evaluate $H$ in s⁻¹ and convert with 1 Mpc $=3.0857\times10^{19}$ km.
 
-The time-leg and khronon proofs establish specified static and slow-motion equations. They do not derive the horizon correction or resolve the observational Hubble tension by themselves. Keep the historical horizon calculation as a conditional relation and distinguish independently calibrated a0 from a0 inferred from H.
+## The redshift test
+
+If $a_0$ tracks $H$, it was larger in the past, and through $v^4=GMa_0$ galaxies of fixed mass rotated faster. The [Tully–Fisher evolution manuscript](../../papers/tully-fisher-velocity-evolution/) derives the effective exponent from the scalar–tensor action, rather than fitting it:
+
+$$\frac{v(z)}{v(0)}=\left[\frac{H(z)}{H_0}\right]^{0.17}.$$
+
+If $a_0\propto H$ exactly, the exponent would be $1/4$. A second route, from the coupling of densely packed closure boundaries, gives $a_0\propto H^{1-1/\pi}$ and the same 0.17. All nine IFU measurements to $z=3$ lie within the ±6.2% band. ΛCDM, or MOND with a constant $a_0$, predicts $v(z)/v(0)=1$.
+
+## What the tension means here
+
+The original page offers a diagnosis. Planck infers $H$ through ΛCDM, which treats gravity as identical at every scale. SH0ES calibrates in Cepheid host galaxies whose outskirts lie below $a_0$. GFD puts the true value between them. To make that a resolution, both analyses must be redone with the same action: the early-universe observables and the late-time distance ladder, with their actual likelihood shifts and systematics. The CMB power spectrum has not yet been computed.
+
+## Where the proofs stand
+
+The covariant proofs set the stage. The [time-leg proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-covariant-time-leg/) shows that the cosmological background of the SST is exactly GR: the FLRW time leg is geodesic, so $y=0$. GFD therefore acts on perturbations, not on the background expansion. The khronon and quasi-static proofs fix the slow-motion and static equations. The horizon correction $\sqrt{K/\pi}$ itself is not derived in a proof folder; it is the exploratory step.
+
+**Circularity.** $H_0$ from a galactic $a_0$ is a prediction. $a_0$ inferred from a measured $H$ and then inverted is a consistency check. Paper IV and the bidirectional companion run the chain both ways, $H_0\leftrightarrow m_e$, as a two-sided test. See [Characteristic Scale](../01-foundations/07-characteristic-scale.md) and the [cosmology API](../05-api-reference/03-api-cosmology.md).
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [sst covariant time leg](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-covariant-time-leg/) | 16 | Covariant nonnegative y from the time-leg acceleration; static lapse identity; preferred-foliation equations under the stated variation. |
-| [sst khronon preferred frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-khronon-preferred-frame/) | 24 + Lean | Time-leg preferred-foliation identification and stability conditions; khronon density equals phantom density in the specified limit. |
-| [sst quasi static limit](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/) | 26 | Under the stated SST reading, quasi-static AQUAL, forward and inverse spherical equations, BTFR, TetB share and gamma=1 follow. |
+| [sst covariant time leg](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-covariant-time-leg/) | 16 | Covariant $y\ge0$. SST = Blanchet–Marsat. The FLRW background is exactly GR, and the SST acts on perturbations. |
+| [sst khronon preferred frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-khronon-preferred-frame/) | 24 + Lean | The preferred frame carries the TetB share. Stability at every acceleration. $\alpha_1=\alpha_2=0$ inside star systems. |
+| [sst quasi static limit](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/) | 26 | The quasi-static field equation, the spherical relation, and $v^4=GMa_0$, the link that carries $a_0(z)$ into $v(z)$. |
 
 ## Research continuity
 
 Related engine synthesis: **Characteristic scale; mass normalization; cosmology API**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/05-h0-prediction.md) · Git blob `b94e27f2f4db1701dba3f0235d5a0dfc63ccf238`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/05-h0-prediction.md) · Git blob `b94e27f2f4db1701dba3f0235d5a0dfc63ccf238`.
 
 ---
 

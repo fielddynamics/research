@@ -1,43 +1,94 @@
 # Covariant Completion
 
 > **Visual research edition** · DOC-19 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/06-covariant-completion.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![Covariant Completion — explanatory diagram](../diagrams/02-gravitation/06-covariant-completion.svg)
 
-## Separate the action from the verified static sector
+**In one paragraph.** A geometry and a polynomial do not make a field theory. For orbits, lensing and cosmology, GFD needs a covariant action, the **SST**:
 
-The original page proposes four sectors: Einstein–Hilbert curvature, a scalar constitutive energy, an electromagnetic factor and matter. In its notation the scalar functional is
+$$S=\int d^4x\,\sqrt{-g}\left[\frac{R}{16\pi G}-\frac{a_0^2}{8\pi G}F(y)-\frac14e^{-2\Phi/c^2}\mathcal F_{\mu\nu}\mathcal F^{\mu\nu}+\mathcal L_{\rm matter}\right].$$
 
-$$F(y)=y-2\sqrt y+2\ln(1+\sqrt y),\quad y=|\nabla\Phi|^2/a_0^2.$$
+The proofs show that this action is well defined and sits inside a known relativistic theory. Its variable $y$ is the covariant acceleration of the tetrad's time leg, and $y\ge0$ always. $\Phi$ is the metric's lapse, not an extra field. The SST has the field equations of Blanchet–Marsat preferred-foliation gravity with $\mu=x/(1+x)$ exactly. From there follow $\gamma=1$, the quasi-static AQUAL equation, a GR cosmological background, and stability at every acceleration.
 
-For $y>0$, differentiation gives $F'(y)=\sqrt y/(1+\sqrt y)$, extending continuously to zero. Near zero $F(y)=\tfrac23y^{3/2}+O(y^2)$; the lower-order terms cancel. At large $y$ the leading term is $y$. These are exact properties of the proposed static functional. Varying the static energy with source $\rho\Phi$ gives AQUAL. Its flux Jacobian has transverse eigenvalue $\mu$ and longitudinal eigenvalue $\mu+x\mu'$; both are positive for $x>0$, with degeneracy at zero.
+## The four terms
 
-## Covariance and physical viability
+| Term | Role | Prefactor |
+|---|---|---|
+| $R/16\pi G$ | curvature: standard GR, carrying the tensor sector and $\Psi$ | $16=K^2$ |
+| $-\tfrac{a_0^2}{8\pi G}F(y)$ | the constitutive energy of the field's response | $8=2^D$ |
+| $-\tfrac14e^{-2\Phi/c^2}\mathcal F\mathcal F$ | electromagnetism, with a potential-dependent gauge kinetic factor | $\tfrac14$ |
+| $\mathcal L_{\rm matter}$ | ordinary, minimally coupled matter; its source term $-\rho\Phi$ follows from that coupling | — |
 
-A spacelike gradient magnitude must be embedded in a well-defined covariant kinetic construction before the action can be used for time evolution. A naive Lorentz-scalar extension can give characteristic speeds above $c$ on a spacelike background; the modern research explores a preferred time direction as a conditional remedy. This requires its own field equation and stability analysis.
+$\mathcal F_{\mu\nu}$ is the electromagnetic field tensor, not the kinetic function $F(y)$.
 
-The electromagnetic factor $e^{-2\Phi/c^2}F_{\mu\nu}F^{\mu\nu}$ is a scalar-dependent gauge kinetic factor. Multiplying the Maxwell term by a scalar does not by itself establish a disformal light cone or PPN $\gamma=1$. Lensing, clock bounds, matter coupling and the spin-2 spectrum must be derived from the full theory. The historical four-sector action remains a proposed completion; the static constitutive derivation is the more narrowly established result.
+## The kinetic function
 
-## Formal proof foundations — November 2026
+The AQUAL identity $\mu(\sqrt y)=F'(y)$ integrates exactly:
 
-The SST proof chain already contains explicit reductions: the covariant time-leg scalar $y=c^4a_\mu a^\mu/a_0^2$, the static lapse gradient identity, the quasi-static AQUAL equation under Lemma 1, and the khronon stability conditions. The mountain-scale proof implements NET Field ownership in the action. The collective theorem independently eliminates $p$ from $E=\|x\|^2/2-x\cdot p-\|p\|-\ln(1-\|p\|)$ to obtain the same normalized AQUAL energy. A complete causal microscopic tensor action is a distinct next milestone.
+$$F(y)=\int_0^y\mu(\sqrt t)\,dt=y-2\sqrt y+2\ln(1+\sqrt y).$$
+
+Near zero $F=\tfrac23y^{3/2}+O(y^2)$, the deep-MOND term, which gives $v^4=GMa_0$. At large $y$, $F\to y$, the Newtonian limit. The [AQUAL proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/aqual-energy-functional/) shows three things. This $F$ is the unique normalized energy for the law. As a function of the field gradient it is $C^2$ and strictly convex. The field equation is therefore elliptic away from $\nabla\Phi=0$, with unique solutions for given boundary values. The flux Jacobian has transverse eigenvalue $\mu$ and longitudinal eigenvalue $\mu+x\mu'$, both positive for $x>0$.
+
+The [collective-settlement proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) reaches the same $F$ from the four faces. Eliminating the internal response $p$ from $E=\lVert x\rVert^2/2-x\cdot p-\lVert p\rVert-\ln(1-\lVert p\rVert)$ gives the normalized AQUAL energy.
+
+## What the proofs establish about the action
+
+**The covariant variable.** The [time-leg proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-covariant-time-leg/) defines
+
+$$y=\frac{c^4a_\mu a^\mu}{a_0^2},\qquad a^\mu=u^\nu\nabla_\nu u^\mu,\quad u=e_0,$$
+
+the acceleration of the tetrad's time leg, which is what an accelerometer at rest in GFD's foliation reads. Since $a\cdot u=0$, $a$ is spacelike or zero, so **$y\ge0$ for every configuration** and $F$ needs no timelike branch. In a static metric $c^2a_i=\partial_i\Phi$ exactly, so **$\Phi$ is the lapse potential**, and there is no separate scalar stress tensor.
+
+**The theory it is.** The SST as written, varied as the framework varies it, has the field equations of **Blanchet–Marsat's preferred-foliation theory** with
+
+$$f=a_0^2[F(y)-y],\qquad \mu_{\rm total}=1+\frac{f'}{2a}=\frac{x}{x+1}\ \text{exactly}.$$
+
+The static weak field gives $\Psi=\Phi$ (**$\gamma=1$**) and $\nabla\cdot[\mu\nabla\Phi]=4\pi G\rho$. The 00-equation is $\nabla^2\Phi=4\pi G(\rho+\rho_{\rm ph})$: the TetB share appears as phantom density. The FLRW time leg is geodesic, so $a=0$, $y=0$, $F(0)=0$, and **the cosmological background is exactly GR**. The SST acts on perturbations.
+
+**Weak-field consequences.** The [quasi-static proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/) derives:
+
+- the exact spherical equation $g_s=g_t^2/(a_0+g_t)$ with its forward solver and decoder $M_{\rm dec}=rv^4/[G(a_0r+v^2)]$;
+- the Newtonian and deep limits;
+- the TetB share $a_0\mu<a_0$;
+- the ring at $\sqrt{2GM/a_0}$;
+- the phantom density and well-posedness;
+- $\gamma=1$ from the curvature term's $\Psi$-equation, so lensing mass equals dynamical mass.
+
+**Stability and the preferred frame.** The [khronon proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-khronon-preferred-frame/) identifies the SST as Blanchet–Marsat with $\beta=\lambda=0$. In Flanagan's slow-motion limit, GFD's $f$ is his $f$ exactly, and the khronon density is the phantom density: the preferred frame carries the TetB share as a conserved fluid. Flanagan's stability conditions reduce to $\mu'>0$, which holds at every acceleration. Only $n=1$ in $x/(1+x^n)^{1/n}$ is stable everywhere with a bounded tail. Inside star systems the sector is empty, so $\alpha_1=\alpha_2=0$.
+
+**Where the law acts.** On each mass's own time leg the action leaves a tail $(1-\mu)g\to a_0$, which perihelia and Cassini exclude. The framework therefore applies $\mu$ to the galaxy's coarse-grained NET Field. The [mountain-scale proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) implements this ownership split exactly in the static action. A fully covariant coarse-graining, and moving interfaces, are the open step. Nothing about galaxies changes: there the coarse-grained field is the field the SPARC fits use.
+
+**The bimetric bridge.** In nonrelativistic bimetric MOND, the difference potential is Newtonian independently of the interaction exactly when $\alpha+\beta=0$. The tetrad form $\det(e)R$ gives that sign for a frame on the second root. The constitutive law then fixes Milgrom's unspecified interaction function uniquely, as the Legendre dual of the AQUAL $F$ ([two-potential proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/bimetric-two-potential-energy/)).
+
+## What remains
+
+The action is complete, with every prefactor fixed. What remains is solving it beyond the established orders:
+
+- strong fields;
+- cosmological perturbations and the CMB spectrum;
+- the tensor spectrum;
+- testing the electromagnetic factor $e^{-2\Phi/c^2}$ against clock and spectroscopy bounds.
+
+A note on the original: it credits the electromagnetic factor with $\gamma=1$. The proofs derive $\gamma=1$ from the curvature term instead. The gauge kinetic factor is a separate prediction to test.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [aqual energy functional](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/aqual-energy-functional/) | 32 + Lean | Unique normalized F(y), Newtonian/deep expansions, C2 strictly convex gradient energy, ellipticity away from zero gradient and Dirichlet uniqueness. |
-| [bimetric two potential energy](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/bimetric-two-potential-energy/) | 39 + Lean | In the stated nonrelativistic BIMOND reduction alpha+beta=0 gives the Newtonian difference potential; constitutive law fixes the interaction, Legendre dual and convexity. |
-| [sst quasi static limit](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/) | 26 | Under the stated SST reading, quasi-static AQUAL, forward and inverse spherical equations, BTFR, TetB share and gamma=1 follow. |
-| [sst covariant time leg](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-covariant-time-leg/) | 16 | Covariant nonnegative y from the time-leg acceleration; static lapse identity; preferred-foliation equations under the stated variation. |
-| [sst khronon preferred frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-khronon-preferred-frame/) | 24 + Lean | Time-leg preferred-foliation identification and stability conditions; khronon density equals phantom density in the specified limit. |
-| [sst mountain scale](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) | 34 + Lean | Ownership split from action, harmonic least-energy sweep, overlapping envelopes, telescoping, four leading ports, anisotropic shell result and field kink. |
-| [collective tetrad settlement](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) | 90 | Independent-face obstruction, normalized permutation-invariant quadratic capacity, shared-vacancy vector equilibrium, AQUAL elimination, rank-3 cross-face susceptibility, lossless completed registration. |
+| [aqual energy functional](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/aqual-energy-functional/) | 32 + Lean | The unique $F(y)$ with convergent Newtonian and deep expansions. $C^2$ and strictly convex energy. Elliptic field equation with unique solutions. |
+| [bimetric two potential energy](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/bimetric-two-potential-energy/) | 39 + Lean | The difference potential is Newtonian iff $\alpha+\beta=0$, the sign that $\det(e)R$ gives on the second root. The law fixes Milgrom's interaction function uniquely as the Legendre dual of $F$, with a strictly convex energy. |
+| [sst quasi static limit](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/) | 26 | Quasi-static AQUAL from the action, the spherical equation and decoder, BTFR, TetB share, ring, phantom density, well-posedness, and $\gamma=1$. |
+| [sst covariant time leg](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-covariant-time-leg/) | 16 | Covariant $y\ge0$. $\Phi$ is the lapse. SST = Blanchet–Marsat with $f=a_0^2(F-y)$ and $\mu$ exact. The metric equations, phantom density, GR background, and the per-mass tail. |
+| [sst khronon preferred frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-khronon-preferred-frame/) | 24 + Lean | $\beta=\lambda=0$ Blanchet–Marsat. Khronon density = phantom density. Stability at every acceleration, with only $n=1$ stable everywhere. $\alpha_1=\alpha_2=0$ in star systems. |
+| [sst mountain scale](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) | 34 + Lean | The net-field rule from the action: exact ownership split, four ports, telescoping, registration as balayage, and no anomalous Cassini quadrupole. |
+| [collective tetrad settlement](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) | 90 | The same AQUAL $F$ from a four-face shared-vacancy work potential. The rank-3 cross-face susceptibility. |
 
 ## Research continuity
 
 Related engine synthesis: **Variational action; continuum tensor modes**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/06-covariant-completion.md) · Git blob `42b003a443c6a4eadd0315cd27cbf62eb9062a5c`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/06-covariant-completion.md) · Git blob `42b003a443c6a4eadd0315cd27cbf62eb9062a5c`.
 
 ---
 

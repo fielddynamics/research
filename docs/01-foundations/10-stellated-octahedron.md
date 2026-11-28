@@ -1,39 +1,84 @@
 # The Stellated Octahedron
 
 > **Visual research edition** · DOC-12 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/10-stellated-octahedron.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![The Stellated Octahedron — explanatory diagram](../diagrams/01-foundations/10-stellated-octahedron.svg)
 
-## An explicit half-space model
+**In one paragraph.** This is the complete object of the Foundations section. Two regular tetrahedra, TetA and TetB, interlock with a shared centre, and they overlap in a regular octahedron, the Field Origin. The figure is not drawn; it is defined by four inequalities, and the proofs derive it by three independent routes:
 
-Use four sign vectors $\mathbf s_i$ with product +1. In cube units one chamber is $T_A=\{\mathbf p:\mathbf s_i\cdot\mathbf p\ge-1\ \forall i\}$ and the complementary chamber is $T_B=-T_A$. Their intersection satisfies $|\mathbf s_i\cdot\mathbf p|\le1$ for all four directions, equivalent to $|p_x|+|p_y|+|p_z|\le1$. Its six vertices are $\pm\mathbf e_x,\pm\mathbf e_y,\pm\mathbf e_z$.
+- the tetrad's legs are forced to a tetrahedron;
+- the tetrad equation's two roots are that tetrahedron and its parity image;
+- exactly two of sixteen half-space regions close.
 
-The circumradius is $\sqrt3$ in these units, while each original tetrahedral face is $1/\sqrt3$ from the origin. The face centroid is one-third of the radial distance to its opposite complementary vertex, not the vertex itself. The octahedral core, the point origin and the original chamber faces have distinct geometric roles.
+Both roots are needed. The second root is not a stylistic addition.
 
-## Why this geometry is useful
+## Defined by four inequalities
 
-The tetrahedral frame resolves one common and three contrast coordinates. The octahedral core supplies eight triangular faces for candidate circulation modes, and the medial triangles supply a concrete channel basis. This connects the visual compound to the H36 model rather than requiring a new geometry for every physical effect.
+Write the four tetrahedral projections of the local frame coordinates:
 
-The sphere is a candidate radial envelope, not a proof that all coupling occurs on its surface. A matched face interface can be studied with exact area-overlap kernels. The original article's point-sampling visualization is useful; the half-space inequalities give a reproducible analytic definition against which to check it.
+$$v_1=x+y+z,\quad v_2=x-y-z,\quad v_3=-x+y-z,\quad v_4=-x-y+z,\qquad \textstyle\sum_a v_a=0.$$
 
-## Formal proof foundations — November 2026
+$$\text{TetA}:\ \max_a v_a\le1,\qquad \text{TetB}:\ \max_a(-v_a)\le1 .$$
 
-The regular octahedron is exactly the intersection of the two bounded chambers. The vortex theorem establishes stationary circulating branches on specified symmetric graphs and gives their core current. Proofs 24 and 25 reconstruct the common tetrahedral frame and core incidence from different realizations, with rigidity bounds. Thus the geometry and circulation mathematics are established, while the physical mechanism choosing that geometry remains open.
+Then:
+
+- **Intersection**, the Field Origin: $|v_a|\le1$ for all $a$, which is exactly the regular octahedron $|x|+|y|+|z|\le1$, with vertices $\pm\mathbf e_x,\pm\mathbf e_y,\pm\mathbf e_z$.
+- **Union:** the stellated octahedron.
+- **Distances:** in these units the tetrahedra's vertices are the cube corners at distance $\sqrt3$, and each face lies at $1/\sqrt3$ from the centre. A TetB vertex pierces a TetA face through that face's centroid, which is one third of the way out to the vertex. The point origin, the octahedral core and the chamber faces are distinct objects with distinct roles.
+- **Faces:** each TetA face splits into three exposed corners and one inverted core, giving $4\times4=16$ boundary channels per chamber.
+
+The original page's figure samples four million points against these inequalities, with no mesh. The inequalities are the reproducible analytic definition behind it.
+
+## Why two chambers, proved
+
+The original page gathers four lines of argument for a second, oppositely oriented tetrahedron: stability, spinor double cover, Ashtekar chirality, and Hassan–Rosen bimetric structure. The proofs now establish the second chamber directly:
+
+1. **Forced frame.** The tetrad's legs, drawn in three dimensions, must form a regular tetrahedron. Parity completion gives the stellated octahedron.
+2. **Two roots.** The tetrad equation fixes $(\det e)^2$. Its two root components are exchanged by spatial parity, and parity maps TetA onto TetB.
+3. **Two bounded regions.** Of the sixteen sign choices in the inequalities above, a region is bounded exactly when all four signs agree. Only TetA and TetB close.
+4. **Hadamard.** On the cube $\{\pm1\}^3$ the two tetrahedra are the parity classes $xyz=\pm1$, and only in $D=3$ do a simplex and its parity image fill the cube.
+
+The spinor argument is also now a result. Transporting the frame around the cube's null directions returns spinors with exactly $-1$ ([chiral holonomy](../../proofs/chiral-holonomy-closed-frame/)).
+
+## The complete inventory
+
+| Element | Count | Role |
+|---|---:|---|
+| Vertices | $8=2^D$ | binary state space $\{0,1\}^3$, two parity classes |
+| Edges | $12=2\binom K2$ | six per chamber; matched to the Lorentz generators |
+| Faces | $8=2K$ | four per chamber: 1 temporal + 3 spatial relative to a body diagonal |
+| Coupled face pairs | $4=K$ | TetA–TetB face couplings through the origin |
+| Sub-channels | $16=K^2$ | core + three corners per face |
+| Body diagonals | $4=K$ | coupling axes through the Field Origin |
+| Field Origin | 1 | the shared octahedral core |
+| **$V+E+F$** | **28** | $K(K+D)=4\times7$ |
+
+## What the geometry does
+
+The geometry is the substrate for the dynamics that the next sections develop:
+
+- **Circulation.** For every tetrahedrally symmetric Hamiltonian in which TetA and TetB couple only through the central octahedron, there are exactly three vortices and three antivortices about each axis. Their current runs through the Field Origin around an empty centre. Without the octahedron nothing circulates on that graph ([vortex proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/vortices-of-the-stellated-octahedron/)).
+- **Frame reconstruction.** Proofs 24 and 25 show that five closure-frame constructions share one tetrahedral Gram matrix, joined by exact isometries, with intrinsic reconstruction of the dual tetrahedra and the core incidence.
+- **Response.** The tetrahedral frame resolves one common and three contrast coordinates. The octahedral core supplies eight triangular faces for circulation modes. The medial triangles supply the channel basis used by the [H36 model](../06-engine-synthesis/06-native-h36-resonance-and-hadamard-junction.md).
+
+The sphere around the figure is a candidate radial envelope. It does not require that all coupling happen on its surface. Exact area-overlap kernels on matched faces are the tool for studying the interface. The open question is the physical mechanism that selects this geometry dynamically, beyond the frame theorems that force it kinematically.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [half space two bounded regions](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/half-space-two-bounded-regions/) | 29 + Lean | Exactly two of sixteen half-space choices are bounded; their intersection is the regular octahedron and each face has a central and three corner channels. |
-| [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | The bordered sign simplex is Hadamard; closure and isotropy follow. A simplex and its parity partner exhaust the cube only in D=3; W8 factors into parity and frame. |
-| [vortices of the stellated octahedron](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/vortices-of-the-stellated-octahedron/) | 81 | For specified symmetric graphs, exact winding eigenstates, core circulation and interlacing; Triforce winding branches. |
-| [flywheel tetrad geometry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/flywheel-tetrad-geometry/) | 65 + Lean | Proof 24: common cycle and row-closed tetrahedral Gram, orientation-aware isometry, core 3+2 and current reconstruction. |
-| [tetrad flywheel convergence](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/tetrad-flywheel-convergence/) | 297 + Lean | Proof 25: five common frame realizations, unique path-independent partial isometries, intrinsic dual-solid reconstruction and sharp rigidity bounds. |
+| [half space two bounded regions](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/half-space-two-bounded-regions/) | 29 + Lean | Exactly two of sixteen half-space selections are bounded. Intersection: the regular octahedron. Union: the stellated octahedron. Sixteen face channels. |
+| [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | The bordered cube simplex is a Hadamard matrix. Simplex plus parity image fill the cube only in $D=3$, as the two parity classes. The Walsh matrix is parity × frame. |
+| [vortices of the stellated octahedron](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/vortices-of-the-stellated-octahedron/) | 81 | Exact vortex/antivortex triples about each axis, with current through the Field Origin, levels interlacing the corner energies, and six Triforce-face vortices per leg. |
+| [flywheel tetrad geometry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/flywheel-tetrad-geometry/) | 65 + Lean | Proof 24: cycle and row-closed frames share the tetrahedral Gram, with an orientation-aware isometry, the core 3+2 split and current reconstruction. |
+| [tetrad flywheel convergence](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/tetrad-flywheel-convergence/) | 297 + Lean | Proof 25: five realizations, unique path-independent partial isometries, intrinsic dual-solid reconstruction, core incidence metric and sharp rigidity bounds. |
 
 ## Research continuity
 
 Related engine synthesis: **Field geometry; H36; recursive Triforce**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/10-stellated-octahedron.md) · Git blob `a081a0e73e755274e27519acc3ae36671865f62a`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/10-stellated-octahedron.md) · Git blob `a081a0e73e755274e27519acc3ae36671865f62a`.
 
 ---
 

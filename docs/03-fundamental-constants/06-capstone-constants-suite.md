@@ -1,50 +1,95 @@
 # Capstone Constants Suite
 
 > **Visual research edition** · DOC-25 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/06-capstone-constants-suite.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![Capstone Constants Suite — explanatory diagram](../diagrams/03-fundamental-constants/06-capstone-constants-suite.svg)
 
-## A dependency-aware summary
+**In one paragraph.** One geometry, read in different directions, gives a set of constants:
 
-The original capstone presents a single geometric framework for several physical constants. To make the comparisons reusable, classify what is exact, what follows from adopted equations and what must be independently derived.
+- **depth** gives $G$;
+- **breadth** gives $\alpha$;
+- **closure saturation** gives $m_e$;
+- **the horizon** gives $H_0$;
+- **the closed frame** gives the spinor sign.
 
-| Quantity | Relationship | Evidence status |
-|---|---|---|
-| $D,K$ | $2(D+1)=2^D$, $K=D+1$ | [T] conditional on address premise |
-| $13,17,21$ | $1+sK+K^2$ | [T] arithmetic |
-| $\mu$ | $x/(1+x)$ | [D] chosen response; observable comparison |
-| $\alpha^{-1}$ | $137+1/28$ | [E/O] numerical candidate |
-| $G$ | $(17/13)\alpha^{21}\hbar c/m_e^2$ | [D/E] source and stiffness selection open |
-| $m_e,r_e$ | two closure/EM equations | [D] scale inputs required |
-| $a_0,H$ | electron and horizon relationships | [D/E] independent inputs matter |
-| spin | candidate aperture correspondence | [E] spinor dynamics open |
+The table below collects the results with the grade each one has earned: what is a theorem, what is derived under stated premises, and what is an exploratory match. Read this way the suite is stronger, not weaker. The geometric foundation and the constitutive law are machine-checked theorems, and the numerical matches are tight.
 
-## How to avoid accidental circularity
+## The results
 
-Record which physical constants are measured inputs in each calculation. Do not compare a value reconstructed from itself as an independent measurement. Use the historical residuals as regression targets, with uncertainty and unit metadata. A no-per-galaxy-fit prediction is not equivalent to a parameter-free derivation of every physical constant.
+| Quantity | GFD | Measured | Agreement | Relation | Grade |
+|---|---|---|---|---|---|
+| $D$, $K$ | 3, 4 | 3 spatial dimensions | exact | forced frame ($D=K-1$) and $2(D+1)=2^D$ | **[T+L]**, two independent routes |
+| Structural states | 21, 17, 13 | — | exact | $f(K,s)=1+sK+K^2$, the graded character of a null rotation | **[T]** |
+| Constitutive law | $x/(1+x)$ | SPARC RAR, 0.181 dex, 164 galaxies, nothing fitted per galaxy | matches the best empirical fit | forced by endpoint, exchange and degree one | **[T+L]** law; **[D/O]** RAR |
+| $G$ | $6.666\times10^{-11}$ tree; $6.6742\times10^{-11}$ one-loop | $6.67430(15)\times10^{-11}$ | 0.12%; **12 ppm**, inside $G$'s 22 ppm; unique among 1,953 alternatives | $\tfrac{17}{13}\alpha^{21}\tfrac{\hbar c}{m_e^2}(1+\tfrac{\alpha}{2\pi})$ | **[D]**; Proof 26 gives a conditional mechanism |
+| $m_e$ | $9.11\times10^{-31}$ kg | $9.109\times10^{-31}$ kg | 0.1% | $a_0=K^2Gm_e/r_e^2$ with $r_e=\alpha\hbar/(m_ec)$ | **[D]** |
+| $r_e$ | 2.82 fm | 2.818 fm | 0.1–0.2%, by three routes; specific to the electron | EM stability, gravitational topology, closure | **[D]** |
+| $1/\alpha$ | $137.0357$ | $137.035999$ | 2 ppm | $1+8\times17+1/28$ | **[E]** |
+| $H_0$ | 70.21 (70.29 one-loop) km/s/Mpc | Planck 67.4; SH0ES 73.04; siren $70^{+12}_{-8}$ | between them; ±6.2% band | $2\pi a_0/(c\sqrt{K/\pi})$ | **[E]** |
+| TF evolution | $[H(z)/H_0]^{0.17}$ | nine IFU points to $z=3$ | all within band | $v^4=GMa_0(z)$ | **[D/O]** |
+| Spin | spinor sign $-1$; $\hbar/2$ | $\hbar/2$ | exact | closed-frame holonomy; half of a two-chamber cycle | **[T]** sign; **[D]** magnitude reading |
+| Force hierarchy | $\tfrac{17}{13}\alpha^{20}$ | $\sim10^{-43}$ | follows from $G$ | 21 levels against 1 | as $G$ |
 
-The modern research program can now target the missing edges in the dependency graph: native interface dynamics, collective source selection, dimensional stiffness, causal time and physical tensor modes. The capstone should be a living research index, not a claim that every open mechanism is settled.
+Grades follow the root README: [T] theorem, [L] Lean, [D] derived under stated premises, [O] observational, [E] exploratory.
 
-## Formal proof foundations — November 2026
+## The structural numbers
 
-The capstone should distinguish four levels: proved finite geometry, proved conditional constitutive/action theorems, conditional operator normalization, and numerical comparisons. Proof 26 gives the exact determinant construction with specified premises; it is not just an exponent coincidence. The collective proof adds a new vector settlement mechanism but inherits a0 and G. This keeps the contributions visible without claiming independent normalization where inputs are shared.
+| Number | What it is | Where it appears |
+|---:|---|---|
+| 1 | the Field Origin / existence condition | in 17 = 16 + 1 and 13 = 12 + 1 |
+| 4 | $K$, faces per tetrahedron | simplex, face channels, $4\pi=K\pi$ |
+| 8 | $2^D$, binary states | parity classes, chamber faces, $1/\alpha$ sites |
+| 12 | edges of the two chambers | $13=KD+1$ |
+| 13 | $f(K,-1)$, TetB | denominator of 17/13 |
+| 16 | $K^2$ | frame transition matrix, $a_0/(Gm_e/r_e^2)$ |
+| 17 | $f(K,0)$, Field Origin | numerator of 17/13; $1/\alpha$ depth per site |
+| 21 | $f(K,+1)$, TetA | exponent of $\alpha$ in $G$; invariant directions of the read |
+| 24 / 40 | torsion / torsion-free connection components | the 24 carry the root; GR on the 40 is the TetA partition |
+| 28 | $V+E+F=K(K+D)$ | $1/28$ in $1/\alpha$ |
+| 64 | $K^3$ | Triforce addresses, connection components |
+| 137 | $1+2K(K^2+1)$ | integer part of $1/\alpha$ |
+
+## Inputs and circularity
+
+The galactic results use one empirical scale, $a_0$. Constants with dimensions need dimensional anchors: $\hbar$, $c$, and one mass or acceleration scale. GFD derives the dimensionless ratios. For each comparison, record which constants are measured inputs:
+
+- **$m_e$** uses $a_0$ (galactic), $\alpha$, $\hbar$, $G$ (measured) and $c$.
+- **$G$** uses $\alpha$, $\hbar$, $c$ and $m_e$ (measured).
+- **$H_0$** uses $a_0$ (galactic) and $c$.
+
+Never compare a value reconstructed from itself. "No per-galaxy fit" is a statement about the galactic test, and it is exactly true. It does not claim that every dimensional constant is derived.
+
+## What is still open
+
+Each open item is an edge in the dependency graph, and each is named in its proof package:
+
+- the native source vertex and per-direction gain behind $\alpha^{21}$ (Proof 26);
+- an electromagnetic action that returns $1/28$;
+- a derivation of the horizon correction $\sqrt{K/\pi}$;
+- the spin generator on a vortex-state space;
+- the tensor spectrum and a CMB calculation from the SST.
+
+The capstone is a living index of what one geometry already yields and where the next derivations go.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [forced tetrahedral frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/forced-tetrahedral-frame/) | 36 + Lean | Equal-length distinct spatial legs with equal pair relations force the regular tetrahedral Gram, unique up to O(3); closure follows. |
-| [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | The bordered sign simplex is Hadamard; closure and isotropy follow. A simplex and its parity partner exhaust the cube only in D=3; W8 factors into parity and frame. |
-| [constitutive law exchange symmetry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-exchange-symmetry/) | 36 + Lean | Endpoint, exchange closure and degree-one coupling uniquely force mu=x/(1+x), including reciprocal inversion; premise counterexamples are supplied. |
-| [aqual energy functional](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/aqual-energy-functional/) | 32 + Lean | Unique normalized F(y), Newtonian/deep expansions, C2 strictly convex gradient energy, ellipticity away from zero gradient and Dirichlet uniqueness. |
-| [g null rotation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) | 41 | Sierpinski tensor blocks factor the Walsh read through a null rotation and boost; K=abs(Tr A)^2=4; graded diagonal count is 21. |
-| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: sufficient reads, exact susceptibility, reversible three-sweep Walsh, Sierpinski factorization, invariant grades 1/4/16, inventory conservation; conditional collective determinant normalization. |
-| [collective tetrad settlement](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) | 90 | Independent-face obstruction, normalized permutation-invariant quadratic capacity, shared-vacancy vector equilibrium, AQUAL elimination, rank-3 cross-face susceptibility, lossless completed registration. |
+| [forced tetrahedral frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/forced-tetrahedral-frame/) | 36 + Lean | The tetrad's legs are forced to the regular tetrahedron; $D=K-1=3$ is the only dimension with one shape. |
+| [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | The cube simplex is Hadamard. Simplex plus parity image fill the cube only at $D=3$. |
+| [constitutive law exchange symmetry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-exchange-symmetry/) | 36 + Lean | $\mu=x/(1+x)$ uniquely, with each premise necessary. |
+| [aqual energy functional](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/aqual-energy-functional/) | 32 + Lean | The unique $F(y)$, strictly convex, with a well-posed field equation. |
+| [g null rotation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) | 41 | 21/17/13 as the graded character of a null rotation. |
+| [chiral holonomy closed frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/chiral-holonomy-closed-frame/) | 32 | The spinor sign $-1$ from closed-frame transport; exact chiral angles. |
+| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | The read, the 21 invariant directions, the inherited 17/13, and the conditional collective response with $G$'s form. |
+| [collective tetrad settlement](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) | 90 | The four-face settlement mechanism behind $\mu$ and AQUAL, inheriting $a_0$ and $G$. |
 
 ## Research continuity
 
 Related engine synthesis: **Coupling hierarchy; falsification; action**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/06-capstone-constants-suite.md) · Git blob `2ad9984626d0a03675c88fa28597580ff28f441d`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/06-capstone-constants-suite.md) · Git blob `2ad9984626d0a03675c88fa28597580ff28f441d`.
 
 ---
 

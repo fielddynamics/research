@@ -22,6 +22,16 @@ The original tetragram cross-checks track coverage, corner-before-centre orderin
 
 **Boundary:** the original medial subdivision is exact within its fixed equal-child construction; uniqueness over arbitrary partitions, actual physical phase synchronization and a native three-sweep generator remain separate questions. [Modern unified closure action](../../research/unified-closure-action/unification/UNIFIED_CLOSURE_ACTION.md).
 
+## Proof alignment — November 2026
+
+The proof catalogue now settles part of what this note treats as open. Engine tests and proofs are different kinds of evidence: a historical `PASS` checks the engine against its own criteria, while a proof package establishes a statement under stated premises, often machine-checked in Lean.
+
+| Established | Proof |
+|---|---|
+| The 64 paired addresses are realized exactly on the canonical (Flower) midpoint lattice to depth two, with tetrahedral symmetry on every level, a 40/24 pointing parity and an explicit $A_4$-equivariant graded map to the connection's slots. The hierarchy is therefore a constructed object, not only a proposed extension; whether physics uses this lattice is open. | [recursive triforce closure](../../proofs/recursive-triforce-closure/) |
+| The complete reversible read of the 64 addresses is the Walsh–Hadamard transform, factored into three commuting four-way sweeps, with 21 order-three-invariant contrasts in grades 1, 4, 16. The sweep factorization is a theorem; a native physical generator for it is open. | [recursive field closure response](../../proofs/recursive-field-closure-response/) |
+| A nonlinear completion cannot be applied face by face: identical independent face maps that preserve the zero-sum space must be linear. This is the formal reason the completion needs shared information. | [collective tetrad settlement](../../proofs/collective-tetrad-settlement/) |
+
 ## Historical test traceability
 
 The following 17 selected classes are assigned to this note. Source links point to the pinned DFP commit; this is a source-based synthesis, not a fresh execution report.

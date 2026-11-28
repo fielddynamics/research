@@ -1,42 +1,65 @@
 # Propagation Requires Neighbors
 
 > **Visual research edition** · DOC-07 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/05-propagation-requires-neighbors.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![Propagation Requires Neighbors — explanatory diagram](../diagrams/01-foundations/05-propagation-requires-neighbors.svg)
 
-## Four reciprocal connections as a candidate mesh
+**In one paragraph.** Gravitational waves propagate, and propagation is local: each region acts on its neighbours. GFD makes that link precise in three ways. First, a field object whose correct settlement depends on its surroundings **cannot close without reading its neighbours** (Proof 26, Theorem 1). Second, a registered object meets its surrounding field through **exactly four leading channels**, one clock rate and three free-fall components, which are the tetrad's four ports (mountain-scale proof). Third, a mesh with four reciprocal tetrahedral bonds per site has an isotropic continuum limit at leading order.
 
-Choose the unit tetrahedral directions $\mathbf n_i=(\pm1,\pm1,\pm1)/\sqrt3$ with an even number of minus signs. An alternating pair of origin sublattices, with directions reversed on the second, realizes four reciprocal bonds per site (diamond topology). The twelve second-neighbour displacement directions are differences of distinct first-neighbour directions. This is not twelve direct contacts.
+## From waves to neighbours
 
-Let $\ell$ denote bond length. The graph Laplacian has Bloch branches $4\pm|\sum_i e^{i\ell\mathbf k\cdot\mathbf n_i}|$. Near zero wavevector, the lower branch is
+LIGO observed gravitational waves in 2015. In 2017, GW170817 arrived 1.7 s before its gamma-ray burst after 130 million years of travel, so gravity propagates at the speed of light to about one part in $10^{15}$. The weak-field wave equation contains the Laplacian, which compares a point with its surroundings. A propagating field is therefore a field of locally coupled regions. The ocean is the picture: no molecule crosses it; each pushes the next.
 
-$$\lambda_-=\tfrac23\ell^2|\mathbf k|^2+O(\ell^4|\mathbf k|^4).$$
+## Closure has to read its neighbours
 
-This establishes leading isotropy for the candidate graph. It does not establish the physical propagation speed or a spin-2 wave equation. Higher-order anisotropy is a concrete test target.
+GFD's field objects close their own accounting. [Proof 26](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) asks whether an object can close without looking outside itself. It cannot. If the correct settlement depends on the environment, a blind closure is impossible: the object must read *something* about its neighbours (Theorem 1). The rest of the proof shows how specific that read is. On the 64 addresses of the recursive Triforce, the complete reversible read is the Walsh–Hadamard transform, factored into three commuting four-way sweeps.
 
-## Packing is not connectivity
+The [collective settlement proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) adds the inside view. A nonlinear response cannot be computed face by face; the four faces must share information.
 
-The historical claim of four active and eight inactive contacts in a twelve-contact shell is a hypothesis, not a consequence of ordinary equal-sphere packing. Regular tetrahedral first directions cannot be selected as four exact FCC nearest directions. The research alternatives include overlapping spherical envelopes, corner-origin spacing and face-bisector spacing. Distinguish the active graph from envelope overlap.
+## Four ports, derived
 
-The next step is to use exact Triforce overlaps as reciprocal interface kernels and measure the local flux ledger. Propagation in a continuum does not require a discrete material substrate; this construction is a proposed discrete realization of locality.
+How many channels connect a field object to the field around it? The [mountain-scale proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) answers this from the action. A field object couples to the NET Field as a whole at its closure boundary, through **four leading channels**:
 
-## Formal proof foundations — November 2026
+- **one temporal channel:** its clock rate, the lapse;
+- **three spatial channels:** its free fall, the host field's three components.
 
-Proof 26 establishes a sufficient-read criterion and exact recursive registration; the collective proof establishes that independent nonlinear face commits are inadequate in general. The mountain-scale theorem gives four leading boundary channels (clock and three free-fall components) for a registered object. These are concrete mathematical reasons to investigate the four-port architecture; the physical intercell propagation generator remains a separate target.
+These are the tetrad's four ports, one time leg and three space legs. Every finer coupling, starting with the tide, is suppressed by $(s/r_J)^3$. The 1 + 3 count holds for any smooth host field. The tetrahedral content is in how the ports are read: sampling the host at the envelope's four face directions gives the clock port and the free-fall port, with a small chiral tidal leak of opposite sign for TetA and TetB. The stellated octahedron, both chambers together, cancels that leak. The original page's "$k=4$ organisation" is therefore more than a count: it is the number of leading boundary channels, derived from the action.
+
+## A four-bond mesh and its continuum limit
+
+As a discrete realization, take the unit tetrahedral directions $\mathbf n_i=(\pm1,\pm1,\pm1)/\sqrt3$ with an even number of minus signs, on two alternating sublattices with the directions reversed on the second. This is the diamond network: four reciprocal bonds per site. With bond length $\ell$, its graph Laplacian has Bloch branches $4\pm\left|\sum_i e^{i\ell\mathbf k\cdot\mathbf n_i}\right|$. Because $\sum_i\mathbf n_i\mathbf n_i^T=\tfrac43I$, the lower branch near $\mathbf k=0$ is
+
+$$\lambda_-=\tfrac23\,\ell^2|\mathbf k|^2+O(\ell^4|\mathbf k|^4),$$
+
+isotropic at leading order. The twelve second-neighbour directions are differences of first-neighbour directions; they are not twelve direct contacts.
+
+Two points should be kept separate. The active coupling graph (four bonds) is not the same thing as envelope overlap in a twelve-contact packing; regular tetrahedral directions are not four of the FCC nearest-neighbour directions. The research alternatives for the envelope geometry are overlapping spherical envelopes, corner-origin spacing and face-bisector spacing.
+
+## What is established and what is next
+
+| Statement | Status |
+|---|---|
+| Gravity propagates at $c$ | Observed |
+| Closure that depends on the environment requires a read of the neighbours | Theorem (Proof 26, Lean) |
+| A registered object couples through four leading channels, clock plus free fall, with tides at $(s/r_J)^3$ | Theorem (mountain scale, Lean) |
+| A four-bond tetrahedral mesh is isotropic at leading order | Exact calculation above |
+| The physical inter-cell generator: wave speed, spin-2 polarisations, higher-order anisotropy | Open; the next step uses exact Triforce overlaps as reciprocal interface kernels and measures the local flux ledger |
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | The bordered sign simplex is Hadamard; closure and isotropy follow. A simplex and its parity partner exhaust the cube only in D=3; W8 factors into parity and frame. |
-| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: sufficient reads, exact susceptibility, reversible three-sweep Walsh, Sierpinski factorization, invariant grades 1/4/16, inventory conservation; conditional collective determinant normalization. |
-| [collective tetrad settlement](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) | 90 | Independent-face obstruction, normalized permutation-invariant quadratic capacity, shared-vacancy vector equilibrium, AQUAL elimination, rank-3 cross-face susceptibility, lossless completed registration. |
-| [sst mountain scale](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) | 34 + Lean | Ownership split from action, harmonic least-energy sweep, overlapping envelopes, telescoping, four leading ports, anisotropic shell result and field kink. |
+| [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | The bordered cube simplex is a Hadamard matrix, giving closure and isotropy. A simplex and its parity partner fill the cube only in $D=3$. The Walsh matrix is parity × frame. |
+| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: environment-dependent closure needs a read. The exact read is a reversible three-sweep Walsh transform with Sierpiński factorization, 21 invariant directions in grades 1/4/16, and inventory conservation. Gives the conditional collective response with G's shape. |
+| [collective tetrad settlement](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) | 90 | Independent faces cannot carry a nonlinear response. The shared-vacancy response gives AQUAL. The rank-3 cross-face signature. Lossless completed registration. |
+| [sst mountain scale](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) | 34 + Lean | Exact ownership split from the action, least-energy (harmonic) registration, overlapping envelopes, telescoping, **four leading ports**, no anomalous Cassini quadrupole, and the field kink at the closure surface. |
 
 ## Research continuity
 
 Related engine synthesis: **Four-port neighbour coupling; H36 resonance**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/05-propagation-requires-neighbors.md) · Git blob `fdeab2ff422701fa240390c40bf002ef53e1ed0b`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/05-propagation-requires-neighbors.md) · Git blob `fdeab2ff422701fa240390c40bf002ef53e1ed0b`.
 
 ---
 

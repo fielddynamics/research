@@ -24,6 +24,15 @@ A high-value test changes one assumption while holding others fixed. For interfa
 
 The objective is not to prove that every original idea is right. It is to turn the original engine into a research laboratory in which the strongest ideas survive independent tests and the unresolved mechanisms become precise mathematical questions.
 
+## Proof alignment — November 2026
+
+The proof catalogue now settles part of what this note treats as open. Engine tests and proofs are different kinds of evidence: a historical `PASS` checks the engine against its own criteria, while a proof package establishes a statement under stated premises, often machine-checked in Lean.
+
+| Established | Proof |
+|---|---|
+| Several gates on this ladder are now passed at grade [T] or [T+L]: the forced frame, the two bounded regions, the constitutive law within its class, the AQUAL energy, the net-field rule and the closure surface. The proof index lists each with its premises. | [proof index](../../proofs/README.md) |
+| Proof 26 passes development step 4 at the level of the read: the three-sweep factorization is proved, and the autonomous physical generator is the remaining step. | [recursive field closure response](../../proofs/recursive-field-closure-response/) |
+
 ## Historical test traceability
 
 The following 7 selected classes are assigned to this note. Source links point to the pinned DFP commit; this is a source-based synthesis, not a fresh execution report.

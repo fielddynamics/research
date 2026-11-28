@@ -1,43 +1,58 @@
 # The Characteristic Scale
 
 > **Visual research edition** · DOC-09 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/07-characteristic-scale.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![The Characteristic Scale — explanatory diagram](../diagrams/01-foundations/07-characteristic-scale.svg)
 
-## The transition is a response, not a discontinuity
+**In one paragraph.** Every galaxy departs from Newton at the same acceleration, $a_0\approx1.2\times10^{-10}\,\mathrm{m\,s^{-2}}$. In GFD this is where the two chambers balance. The constitutive law $\mu=x/(1+x)$, with $x=g/a_0$, gives $\mu(1)=\tfrac12$ exactly: at $a_0$, TetA and TetB each carry half the field. In the coupling polynomial's state variable this point is $s=0$, the Field Origin. The geometry fixes the *shape* of the transition. One measured number, $a_0$, converts it into physical units: one measurement, not one per galaxy.
 
-The characteristic acceleration $a_0$ is used to normalize the magnitude of the gravitational acceleration, $x=|\nabla\Phi|/a_0$. The simple response $\mu=x/(1+x)$ has three useful limits:
+## A transition, not a wall
 
-| Regime | Response | Spherical behaviour |
-|---|---|---|
-| $x\ll1$ | $\mu\simeq x$ | $g\simeq\sqrt{a_0g_{\rm bar}}$ |
-| $x=1$ | $\mu=1/2$ | $g_{\rm bar}=a_0/2$ |
-| $x\gg1$ | $\mu\to1$ | $g\simeq g_{\rm bar}$ |
+Systems that behave differently in two regimes have a crossover scale. Water has its freezing point; pipe flow has its Reynolds number. Gravity's crossover is extraordinarily low. Earth's surface gravity is about $10^{11}a_0$, and the Sun's pull at Neptune is still more than $10^4a_0$. Only the outskirts of galaxies fall below it. Milgrom found in 1983 that spirals, dwarfs and low-surface-brightness galaxies all depart from Newton near the same $a_0$. That universality is hard for a dark-matter halo, which would have to be tuned galaxy by galaxy to reproduce it.
 
-The complement $1-\mu=1/(1+x)$ and the identity $\mu(1/x)=1-\mu(x)$ are exact. GFD interprets these as the partition between exterior response and the additional sector. That interpretation should be distinguished from the algebra and from a literal mass fraction outside spherical symmetry.
+The constitutive law makes the transition smooth and exact:
 
-## Origin of the scale
+| Regime | Response | Spherical behaviour | Who holds the rope |
+|---|---|---|---|
+| $x\gg1$ (solar system, laboratory) | $\mu\to1$ | $g\simeq g_{\rm bar}$, Newton | TetA |
+| $x=1$ (exactly $a_0$) | $\mu=\tfrac12$ | $g_{\rm bar}=a_0/2$ | equal shares: the Field Origin, $s=0$ |
+| $x\ll1$ (galactic outskirts) | $\mu\simeq x$ | $g\simeq\sqrt{a_0g_{\rm bar}}$, flat curves, $v^4=GMa_0$ | TetB carries most of the field |
 
-The historical documentation connects $a_0$ to the electron scale through $K^2Gm_e/r_e^2$ and to the Hubble scale through a horizon relation with a geometric correction. These are consistency relations whose independence depends on the inputs: if $r_e$ is calculated using the measured electron mass and $a_0$ is then inferred, using that value to “predict” the mass is circular. Keep the empirical scale and each proposed derivation separately labeled.
+The complement and the inversion are exact identities:
 
-See [Electron Mass](../03-fundamental-constants/02-electron-mass.md) and [The Hubble Constant](../03-fundamental-constants/05-h0-prediction.md).
+$$1-\mu=\frac{1}{1+x},\qquad \mu(1/x)=1-\mu(x).$$
 
-## Formal proof foundations — November 2026
+$x=1$ is the fixed point of the exchange between the chambers. The Möbius map $s=(x-1)/(x+1)$ sends it to $s=0$, and the continuous capacity $f=17+4s=(21x+13)/(x+1)$ passes through the Field Origin's value 17 there. In a drained field the TetB part of the field is $(1-\mu)g=\mu a_0$. It rises towards $a_0$ but never exceeds it. This is a statement about how the field splits, not a literal mass fraction outside spherical symmetry.
 
-The exchange theorem proves the inversion about $x=1$ and the unique degree-one response. The tug-of-war proof shows that the bounded TetB share is $a_0\mu$, and the khronon proof establishes the associated stability inequalities in the stated slow-motion model. The numerical origin of $a_0$ is a separate normalization question; a drainless field is selected by the NET Field rule, not by taking $x$ merely large.
+## Why this law, and why it holds everywhere
+
+The exchange proof shows that the endpoint $\mu(0)=0$, exchange closure and degree-one coupling force $x/(1+x)$ uniquely, and that each premise is necessary. The [preferred-frame proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-khronon-preferred-frame/) adds a dynamical selection. Flanagan's stability conditions for preferred-frame MOND say that neither $\mu$ nor the TetB share may decrease as the field grows. For $x/(1+x)$, $x(1-\mu)=\mu$, so the two conditions collapse into one, $\mu'>0$, true at every acceleration. In the standard family $x/(1+x^n)^{1/n}$, **only $n=1$ is stable everywhere with a bounded tail**. The "standard" MOND law, $n=2$, fails above $x\approx0.79$.
+
+Large $x$ alone does not make a field Newtonian. The [net-field rule](../../proofs/net-field-rule/) decides where the law acts: drainless fields, such as star systems, are pure TetA with the bare $G$, whatever their $x$.
+
+## Where $a_0$ comes from
+
+The geometry fixes the shape of the transition, and $a_0$ is the one calibration. The framework also ties $a_0$ to two other scales:
+
+- **The electron.** Closure saturation gives $a_0=K^2Gm_e/r_e^2$. Written with $r_e=\alpha\hbar/(m_ec)$, this becomes $m_e^3=a_0\alpha^2\hbar^2/(K^2Gc^2)$. Measured $a_0$, $\alpha$, $\hbar$, $G$ and $c$ then give the electron mass to about 0.1%. Using an $r_e$ computed from the measured $m_e$ would make this circular; the form above avoids that. See [Electron Mass](../03-fundamental-constants/02-electron-mass.md).
+- **The Hubble scale.** A horizon relation with a geometric correction connects $a_0$ to $cH_0$; see [The Hubble Constant](../03-fundamental-constants/05-h0-prediction.md). Its ±6% band does not yet discriminate between the Planck and SH0ES values.
+
+The electron relation is graded *derived*, and the Hubble relation *exploratory*. In the galactic results, $a_0$ is the single shared empirical input.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [constitutive law exchange symmetry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-exchange-symmetry/) | 36 + Lean | Endpoint, exchange closure and degree-one coupling uniquely force mu=x/(1+x), including reciprocal inversion; premise counterexamples are supplied. |
-| [constitutive law tug of war](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-tug-of-war/) | 42 + Lean | Scalar share and exchange law, degree-one equivalence, quiet/drive/brake diagnostic, bound-law counterexample. |
-| [sst khronon preferred frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-khronon-preferred-frame/) | 24 + Lean | Time-leg preferred-foliation identification and stability conditions; khronon density equals phantom density in the specified limit. |
+| [constitutive law exchange symmetry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-exchange-symmetry/) | 36 + Lean | Endpoint, exchange closure and degree-one coupling uniquely force $\mu=x/(1+x)$, with the inversion about $x=1$ derived. Each premise is shown necessary. |
+| [constitutive law tug of war](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-tug-of-war/) | 42 + Lean | The share as TetA ($g$) against TetB ($a_0$). Odds $x^k$ under exchange, with $k=1$ equivalent to flat curves and degree one. The capped TetB share $\mu a_0$. Quiet/drive/brake. |
+| [sst khronon preferred frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-khronon-preferred-frame/) | 24 + Lean | The SST as Blanchet–Marsat with $\beta=\lambda=0$. The khronon density is the phantom density. Flanagan stability reduces to $\mu'>0$, true everywhere. Only $n=1$ is stable everywhere with a bounded tail. $\alpha_1=\alpha_2=0$ inside star systems. |
 
 ## Research continuity
 
 Related engine synthesis: **Constitutive law; electron scale; Hubble prediction**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/07-characteristic-scale.md) · Git blob `a357f6c5bb74ead6cca9222748f712b67429b6ae`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/07-characteristic-scale.md) · Git blob `a357f6c5bb74ead6cca9222748f712b67429b6ae`.
 
 ---
 

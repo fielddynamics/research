@@ -1,41 +1,57 @@
 # The Gravity Field
 
 > **Visual research edition** · DOC-03 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/01-the-gravity-field.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![The Gravity Field — explanatory diagram](../diagrams/01-foundations/01-the-gravity-field.svg)
 
-## Locality before geometry
+**In one paragraph.** Gravity is not a force reaching across empty space. It is a field that carries waves at the speed of light, and in general relativity it is the geometry itself, the stage rather than an actor on it. GFD starts from what propagation implies: each region of the field acts on its neighbours. It then asks what the structure of a region must be. The proofs answer the first part of that question exactly. A Lorentz tetrad, drawn in three-dimensional space, has one forced shape: the regular tetrahedron. That shape is also the shape of a cube's Hadamard frame and of five other closure-frame constructions, related by exact isometries.
 
-In general relativity, gravity is the geometry of spacetime rather than an instantaneous force between distant masses. Gravitational waves demonstrate that changes in geometry propagate. GFD takes this locality as the starting point for a model of connected field regions.
+## Gravity propagates
 
-The continuum weak-field wave equation has the schematic form
+In September 2015 LIGO recorded gravitational waves from two merging black holes. In 2017 the neutron-star merger GW170817 showed, through its optical counterpart, that these waves travel at the speed of light. A field that carries waves is a field whose regions influence their neighbours. In the weak-field limit the metric perturbation obeys
 
-$$\partial_t^2 h-c^2\nabla^2 h=0.$$
+$$\partial_t^2 h-c^2\nabla^2 h=0,$$
 
-A finite-difference approximation uses surrounding values to approximate spatial derivatives; it is a useful way of constructing a candidate discrete model. However, the existence of the continuum Laplacian does not establish a physical lattice or a particular coordination number. The water-wave analogy explains local influence, not microscopic identity.
+and the Laplacian $\nabla^2$ is by construction a comparison between a point and its surroundings. It cannot be evaluated at a point in isolation. Water waves are the everyday picture: no molecule crosses the ocean; each pushes the next.
 
 ## What GFD adds
 
-A field region is proposed to have a minimal closed tetrahedral frame and a reciprocal connection to neighbouring regions. The regular four-direction frame offers a concrete reason to investigate this model: its second moment is isotropic. A physical theory must additionally derive the propagation operator, speed, tensor polarization and causal response. The original DFP traversal tracks addresses and completion; it is not itself a gravitational wave simulation.
+GFD treats the gravitational field as a topology of locally coupled **field regions** rather than a featureless continuum. Each region has a closed frame and a reciprocal connection to its neighbours. This raises the next question: what shape is the frame of a region?
 
-**Evidence boundary:** observed gravitational propagation [O]; continuum equations [T within their assumptions]; discrete GFD realization [E]. Next: [Field Closure Principle](02-field-closure-principle.md), then [Propagation Requires Neighbors](05-propagation-requires-neighbors.md).
+General relativity already supplies the frame: the tetrad, four legs (one time, three space) from which the metric is built. The [forced-frame theorem](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/forced-tetrahedral-frame/) shows that when these legs are drawn in three-dimensional space with the pattern the metric gives them, the shape is not a choice. That pattern is every pair alike, every leg a unit vector, all distinct. Under it, the legs must point to the corners of a regular tetrahedron, unique up to rotation and reflection, and they must sum to zero. Closure is a consequence, not an input.
 
-## Formal proof foundations — November 2026
+That shape has the property a propagating field needs. For the four unit directions $\mathbf n_i$,
 
-The geometry is not an arbitrary drawing. Under the equal-length, equal-pair and distinct-leg premises the spatial frame is forced to the regular tetrahedron. Proof 25 then identifies five realizations of the same three-dimensional closure space via exact isometries. These theorems establish the finite geometry; locality of the continuum wave equation by itself is not their premise or proof.
+$$\sum_i\mathbf n_i=0,\qquad \sum_i\mathbf n_i\mathbf n_i^{T}=\tfrac43 I,$$
+
+so the frame has no preferred direction to second order. A neighbour coupling along its four legs gives an isotropic Laplacian at leading order.
+
+## What is established and what is next
+
+| Layer | Status |
+|---|---|
+| Gravitational waves propagate at $c$ | Observed (LIGO/Virgo, GW170817) |
+| The continuum wave equation and its Laplacian | Standard general relativity |
+| The frame of a region is a regular tetrahedron, closed and isotropic | Theorem, machine-checked in Lean |
+| The same frame arises from the cube (Hadamard) and from five closure-frame realizations | Theorems (Hadamard frame; Proof 25) |
+| The field is built from such regions coupled through four ports, with the wave equation as its continuum limit | GFD model, developed in [Propagation Requires Neighbours](05-propagation-requires-neighbors.md) and the [engine synthesis](../06-engine-synthesis/13-gravitational-wave-tensor-modes-and-continuum-limit.md); a derivation of the full tensor dispersion is open |
+
+The original Distributed Field Processing (DFP) traversal tracks addresses and completion. It is an accounting model of closure, not a gravitational-wave simulation. Next: [Field Closure Principle](02-field-closure-principle.md).
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [forced tetrahedral frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/forced-tetrahedral-frame/) | 36 + Lean | Equal-length distinct spatial legs with equal pair relations force the regular tetrahedral Gram, unique up to O(3); closure follows. |
-| [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | The bordered sign simplex is Hadamard; closure and isotropy follow. A simplex and its parity partner exhaust the cube only in D=3; W8 factors into parity and frame. |
-| [tetrad flywheel convergence](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/tetrad-flywheel-convergence/) | 297 + Lean | Proof 25: five common frame realizations, unique path-independent partial isometries, intrinsic dual-solid reconstruction and sharp rigidity bounds. |
+| [forced tetrahedral frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/forced-tetrahedral-frame/) | 36 + Lean | Distinct unit legs with equal pair relations, drawn in three dimensions, are forced to the regular tetrahedron, unique up to $O(3)$. Closure ($\sum v_a=0$) is derived. Three is the only dimension in which four such legs have exactly one shape. |
+| [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | A regular simplex on the cube's corners, bordered by ones, is exactly a Hadamard matrix, which gives closure and isotropy. A simplex and its parity image fill the cube only in $D=3$. The Walsh matrix factors as parity × frame. |
+| [tetrad flywheel convergence](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/tetrad-flywheel-convergence/) | 297 + Lean | Proof 25: five closure-frame realizations share one tetrahedral Gram matrix, joined by unique path-independent partial isometries, with intrinsic reconstruction of the dual tetrahedra and sharp rigidity bounds. The equivalence is mathematical; physical self-assembly is not claimed. |
 
 ## Research continuity
 
 Related engine synthesis: **Four-port neighbour coupling; continuum limit**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/01-the-gravity-field.md) · Git blob `02d8483e3486016ab8d55fc31222069a84f0e57a`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/01-the-gravity-field.md) · Git blob `02d8483e3486016ab8d55fc31222069a84f0e57a`.
 
 ---
 

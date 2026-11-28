@@ -6,7 +6,7 @@
 
 These pages are the written documentation of the Gravity Field Dynamics (GFD) framework, by Stephen Nelson, Field Dynamics Research. They were originally published at docs.fielddynamics.org and are reproduced here as plain Markdown so they remain readable on GitHub whether or not that site is online. Equations are written in LaTeX and render directly on GitHub.
 
-**November 2026 revision.** Each page in sections 0–5 now opens with a revised reading of the page: an explanatory diagram, the current proof results that bear on it, and evidence tags (below). The page as originally published follows in full under *Original treatment*, with its text unchanged. The [formal proof register](PROOF_REGISTER.md) maps the proofs to the pages; the revision's task register and verification record are in [`edition-notes/`](edition-notes/UPGRADE_TASKS.md).
+**November 2026 revision.** Each page in sections 0–5 opens with a revised reading of the page. It starts with an *In one paragraph* summary and an explanatory diagram, gives the proof results that bear on the page, and ends with a *What the proofs establish* table. The page as originally published follows in full under *Original treatment*, with its text unchanged. On 28 November 2026 every revised page was audited against the proof catalogue and rewritten. Results the proofs establish are now stated plainly; earlier drafts had hedged them. Results the earlier drafts omitted have been added: $G$ to 12 ppm with its look-elsewhere test, the $a_0$-free RAR slope test, the Tully–Fisher redshift test, the closed-frame spinor sign, and the null-rotation reading of 21/17/13. Genuine open premises are named once per page. The engine-synthesis notes gained proof-alignment tables. The per-page findings, including errors noted in the preserved originals, are in the [audit log](edition-notes/AUDIT_2026-11-28.md). The [formal proof register](PROOF_REGISTER.md) maps the proofs to the pages, and the earlier task register is in [`edition-notes/`](edition-notes/UPGRADE_TASKS.md).
 
 ![From geometry to observation: a reading map for the documentation](diagrams/overview/reading-map.svg)
 
@@ -14,7 +14,9 @@ Only completed pages are included. The documentation site also planned pages on 
 
 ## Index
 
-**Evidence tags used in the revised pages:** **[T]** exact mathematical statement · **[D]** derivation conditional on stated premises · **[E]** exploratory physical model · **[O]** observation or numerical correspondence.
+**Evidence tags used in the revised pages** (as in the root README): **[T]** mathematical theorem · **[L]** machine-checked in Lean 4 · **[D]** derived under stated physical premises · **[O]** observational comparison · **[E]** exploratory.
+
+**Headline results, with their grades:** two-root TetA/TetB geometry and $D=3$ [T+L] · $\mu=x/(1+x)$ forced within its premise class [T+L] · the net-field rule, where $\mu$ acts [T+L] · SPARC RAR, 164 galaxies, 0.181 dex, nothing fitted per galaxy [D/O] · $G=\tfrac{17}{13}\alpha^{21}\hbar c/m_e^2(1+\alpha/2\pi)$ to 12 ppm [D] · $m_e$ to 0.1% [D] · $1/\alpha=137+1/28$ to 2 ppm [E] · $H_0=70.2$ km/s/Mpc [E].
 
 ### Sections at a glance
 

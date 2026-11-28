@@ -1,43 +1,82 @@
 # Constitutive Law μ(x)
 
 > **Visual research edition** · DOC-16 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/03-constitutive-law-mu-x.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![Constitutive Law μ(x) — explanatory diagram](../diagrams/02-gravitation/03-constitutive-law-mu-x.svg)
 
-## Response, partition and field equation
+**In one paragraph.** Every medium has a constitutive law: Hooke's for springs, Ohm's for wires. Gravity's, in GFD, is
 
-For $x=|\nabla\Phi|/a_0$, the GFD drained-exterior response is $\mu(x)=x/(1+x)$. Its complement $1-\mu=1/(1+x)$ and reciprocal symmetry $\mu(1/x)=1-\mu(x)$ are exact. The response is the simple MOND function at the macroscopic level. GFD adds a proposed dual-chamber interpretation; the empirical curve by itself does not distinguish the two mechanisms.
+$$\mu(x)=\frac{x}{1+x},\qquad x=\frac{|\nabla\Phi|}{a_0}.$$
 
-The AQUAL equation is nonlinear:
+It has the same form as MOND's "simple" function. The difference is that MOND chose that function to fit the data. **GFD derives it**: under endpoint, exchange and degree-one premises it is the only possible law, and every alternative breaks a named premise. Its energy is unique and strictly convex. It is the only member of its family that is stable at every acceleration. A net-field rule says where it acts.
 
-$$\nabla\cdot[\mu(|\nabla\Phi|/a_0)\nabla\Phi]=4\pi G\rho.$$
+## What the law says
 
-For spherical symmetry and a regular integrated radial flux, $g_{\rm bar}=GM(<r)/r^2=\mu(g/a_0)g$. Solving the positive quadratic gives $g=(g_{\rm bar}+\sqrt{g_{\rm bar}^2+4a_0g_{\rm bar}})/2$. Setting $g=v^2/r$ gives the historical mass decode $M=r v^4/[G(a_0r+v^2)]$. In a disk, $r^2g_{\rm bar}/G$ is an effective spherical mass proxy, not generally the actual enclosed mass. A general AQUAL solve needs boundary conditions and the actual source geometry.
+The field is a partition between two chambers:
 
-## A conditional microscopic route
+$$\text{TetA share}=\mu=\frac{x}{1+x},\qquad \text{TetB share}=1-\mu=\frac{1}{1+x},\qquad \mu(1/x)=1-\mu(x).$$
 
-The modern unified closure action uses odds $r_\mu=\mu/(1-\mu)$ and a cost $C_b(r_\mu)=r_\mu^2/2+b r_\mu^3/3$. Minimizing $C_b-xr_\mu$ gives $x=r_\mu+b r_\mu^2$. For $b=0$ the simple law follows; $b=1$ gives the proposed internal bound response $x(1-\mu)^2=\mu$. The choice of cost is a physical premise. A bound galaxy can have a drained exterior; do not confuse the exterior response with an empty TetB tile.
+- **Strong field** ($x\gg1$): $\mu\to1$, TetA carries the field, Newton.
+- **$x=1$**: equal shares, the Field Origin.
+- **Weak field** ($x\ll1$): $\mu\simeq x$, TetB carries most of the field, rotation curves go flat.
 
-The Newtonian limit is recovered asymptotically; precision Solar System behaviour requires the complete regime-selection theory, not just the asymptotic statement.
+The law satisfies the screening balance $x(1-\mu)=\mu$ (signal × remaining capacity = used capacity) identically. As a tug of war, TetA pulls with $g$ and TetB with $a_0$, so the field splits as $g=\mu g+\mu a_0$. The TetB part $\mu a_0$ is capped below $a_0$. What standard cosmology attributes to dark matter is, here, the TetB share of real gravity.
 
-## Formal proof foundations — November 2026
+## Why this law and no other
 
-**Established uniqueness and a collective mechanism.** The exchange theorem proves the unique law within the endpoint/exchange/degree-one class; the tug-of-war theorem proves the equivalent scalar odds and necessary premises. The AQUAL proof gives the unique normalized energy and strict convexity. The HR lock proof is a useful negative result: standard HR does not supply $\Omega=x$. The new collective theorem proves $q=z/(1+R)$ for $R=\|z\|$, and $Dq=P/(1+R)-zz^T/[R(1+R)^2]$. This rank-3 cross-face response is a concrete native-engine target. Shared vacancy and work conjugacy remain physical premises.
+| Result | What it shows | Proof |
+|---|---|---|
+| **Uniqueness** | (E) $\mu(0)=0$, (X) exchange closure and (D) degree-one coupling force $\mu=x/(1+x)$; the inversion $x\to1/x$ is derived, and each premise is necessary | [exchange symmetry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-exchange-symmetry/) [T+L] |
+| **The rung $k=1$** | the exchange reduces screening laws $x^n(1-\mu)^m=\mu^p$ to odds $x^k$; $k=1$ is equivalent to flat curves, BTFR, degree one, and both strengths being accelerations | [tug of war](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-tug-of-war/) [T+L] |
+| **Alternatives fail** | the standard $x/\sqrt{1+x^2}$ and exponential forms break the exchange; the bound law gives $\mu(1)=1/\varphi^2\approx0.382$, 11.8% from $\tfrac12$ | tug of war, exchange |
+| **Unique energy** | $F(y)=y-2\sqrt y+2\ln(1+\sqrt y)$, $F'(y)=\mu(\sqrt y)$; $C^2$, strictly convex, elliptic, unique solutions | [AQUAL energy](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/aqual-energy-functional/) [T+L] |
+| **Stable everywhere** | Flanagan's conditions reduce to $\mu'>0$; in $x/(1+x^n)^{1/n}$ only $n=1$ is stable at every acceleration with a bounded tail | [khronon preferred frame](../../proofs/sst-khronon-preferred-frame/) [T+L] |
+| **Collective mechanism** | one shared vacancy across four faces gives $q=z/(1+\lVert z\rVert)$, so $\lVert q\rVert=\mu(\lVert z\rVert)$, with rank-3 cross-face response $Dq=P/(1+R)-zz^T/[R(1+R)^2]$ | [collective settlement](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) (conditional) |
+
+The original page's three-term reading also holds as algebra:
+
+- the $K^2=16$ term sets the range;
+- the $sK$ term provides the flow;
+- the single origin term gives Langmuir saturation, $\mu=x/(1+x)$ for one site.
+
+## From the law to observables
+
+The law enters the AQUAL field equation
+
+$$\nabla\cdot[\mu(|\nabla\Phi|/a_0)\nabla\Phi]=4\pi G\rho,$$
+
+which the [quasi-static proof](../../proofs/sst-quasi-static-limit/) derives from the covariant action. In spherical symmetry $g_{\rm bar}=GM(<r)/r^2=\mu(g/a_0)\,g$, and the positive root is
+
+$$g=\frac{g_{\rm bar}+\sqrt{g_{\rm bar}^2+4a_0g_{\rm bar}}}{2}.$$
+
+Setting $g=v^2/r$ and inverting gives the **mass decoder** $M=rv^4/[G(a_0r+v^2)]$. In the deep field it gives $v^4\to GMa_0$. In a disk, $r^2g_{\rm bar}/G$ is an effective spherical mass proxy; a full AQUAL solve needs the source geometry and boundary conditions. On SPARC this spherical relation reproduces the RAR with 0.181 dex scatter over 164 galaxies and 3,284 points, with nothing fitted per galaxy.
+
+## Where it acts
+
+**A drain belongs to a field, not to a body.** The law acts on a drained field, a galaxy's NET Field. A drainless field (star system, binary, cluster) is pure TetA, so Newton and GR hold there with the bare $G$. The [net-field rule](../../proofs/net-field-rule/) proves that applying any exchange-symmetric law with flat curves to a star's own field must fail, and Cassini excludes it. That is the regime-selection rule, and it is where GFD and MOND make different predictions. The solar system is Newtonian because it is drainless, not merely because $x$ is large.
+
+## A bound law for a different object
+
+The unified closure action writes the response as odds $r_\mu=\mu/(1-\mu)$ with cost $C_b(r_\mu)=r_\mu^2/2+b\,r_\mu^3/3$. Minimizing $C_b-xr_\mu$ gives $x=r_\mu+b\,r_\mu^2$. Setting $b=0$ gives the simple law. Setting $b=1$ gives the bound law $x(1-\mu)^2=\mu$, which describes a self-sourced, bidirectionally coupled field, used for nuclei. The tug-of-war proof shows that this field cannot be exchange-symmetric. A bound galaxy can still have a drained exterior. Do not confuse that exterior response with an empty TetB tile.
+
+The Hassan–Rosen route is a documented negative result. The lock $\beta=(1,0,16,0,1)$ gives the exchange symmetry and the share form $\Omega/(1+\Omega)$, but the weak-field odds stay at 1, so standard HR does not supply $\Omega=x$.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [constitutive law exchange symmetry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-exchange-symmetry/) | 36 + Lean | Endpoint, exchange closure and degree-one coupling uniquely force mu=x/(1+x), including reciprocal inversion; premise counterexamples are supplied. |
-| [constitutive law tug of war](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-tug-of-war/) | 42 + Lean | Scalar share and exchange law, degree-one equivalence, quiet/drive/brake diagnostic, bound-law counterexample. |
-| [aqual energy functional](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/aqual-energy-functional/) | 32 + Lean | Unique normalized F(y), Newtonian/deep expansions, C2 strictly convex gradient energy, ellipticity away from zero gradient and Dirichlet uniqueness. |
-| [bimetric lock constitutive law](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/bimetric-lock-constitutive-law/) | 64 | Palindromic beta gives exchange symmetry; even potential under total inversion; partition odds invert. Standard HR does not furnish Omega=x. |
-| [collective tetrad settlement](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) | 90 | Independent-face obstruction, normalized permutation-invariant quadratic capacity, shared-vacancy vector equilibrium, AQUAL elimination, rank-3 cross-face susceptibility, lossless completed registration. |
+| [constitutive law exchange symmetry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-exchange-symmetry/) | 36 + Lean | Endpoint, exchange closure and degree-one coupling uniquely force $\mu=x/(1+x)$, with the inversion derived and each premise necessary. |
+| [constitutive law tug of war](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-tug-of-war/) | 42 + Lean | The two-number cube share, odds $x^k$ under exchange, four equivalent conditions for $k=1$, quiet/drive/brake, and the bound-law counterexample. |
+| [aqual energy functional](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/aqual-energy-functional/) | 32 + Lean | The unique normalized $F(y)$, Newtonian and deep expansions, a $C^2$ strictly convex energy, ellipticity, and unique Dirichlet solutions. |
+| [bimetric lock constitutive law](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/bimetric-lock-constitutive-law/) | 64 | Palindromic $\beta$ gives the exchange, the potential is even under total inversion, and the share is $\Omega/(1+\Omega)$. Standard HR does not supply $\Omega=x$. |
+| [collective tetrad settlement](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) | 90 | The independent-face obstruction, the shared-vacancy response, AQUAL from a work potential, and the rank-3 cross-face susceptibility as a falsifiable signature. |
 
 ## Research continuity
 
 Related engine synthesis: **Variational action; radial response**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/03-constitutive-law-mu-x.md) · Git blob `0b314497f8262c307420d8f92f9242abb70623ae`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/03-constitutive-law-mu-x.md) · Git blob `0b314497f8262c307420d8f92f9242abb70623ae`.
 
 ---
 

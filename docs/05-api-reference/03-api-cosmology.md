@@ -1,40 +1,69 @@
 # Cosmology API
 
 > **Visual research edition** · DOC-31 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/05-api-reference/03-api-cosmology.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source. The original reference, with every field table, is preserved unchanged below.
 
 ![Cosmology API — explanatory diagram](../diagrams/05-api-reference/03-api-cosmology.svg)
 
-## Two documented data products
+**In one paragraph.** Two GET endpoints return plot-ready bundles for GFD's two cosmological comparisons. The first is **Tully–Fisher velocity evolution**: the prediction $v(z)/v(0)=[H(z)/H_0]^{0.17}$ against nine IFU measurements to $z=3$, all inside its ±6.2% band, where ΛCDM expects 1. The second is the **Hubble constant**: 70.21 km/s/Mpc at tree level and 70.29 with the one-loop factor, against the major measurements. The physics is documented in [The Hubble Constant](../03-fundamental-constants/05-h0-prediction.md) and the [Tully–Fisher evolution manuscript](../../papers/tully-fisher-velocity-evolution/), whose `run_all_validations.py` checks 64 claims. The service may be offline, and this contract was not live-tested for this edition.
 
-`GET /v1/cosmology/tully-fisher` returns observations, a GFD model curve and a comparison baseline. The historical model uses $v(z)/v(0)=[H(z)/H_0]^{0.17}$. The documented query parameters include `z_max`, `n_points`, `H0` and `omega_m`; the response contains the cosmology used. The 0.17 exponent and 6.2% band are model claims, not independently verified uncertainty estimates in this edition.
+## Routes
 
-`GET /v1/cosmology/hubble-constant` returns historical measurements and GFD's quoted tree-level 70.21 and corrected 70.29 km/s/Mpc, with a model band. Coverage of reported observations by a band is not equivalent to a likelihood-based fit or resolution of the Hubble tension.
+| Route | Returns |
+|---|---|
+| `GET /v1/cosmology/tully-fisher` | the 9 IFU observations, the SINS BX442 highlight ($z=2.18$, +27%), the GFD curve and its ±6.2% band, the ΛCDM baseline (flat at 1), the exponent, and the cosmology used |
+| `GET /v1/cosmology/hubble-constant` | historical measurements, GFD 70.21 / 70.29, and the model band |
+
+Query parameters for `tully-fisher` are `z_max` (default 4), `n_points` (200), `H0` (70.0) and `omega_m` (0.30).
 
 ```python
 import requests
+
 base = "https://api.fielddynamics.org/v1/cosmology"
 r = requests.get(f"{base}/tully-fisher", params={"z_max": 4, "n_points": 200}, timeout=30)
 r.raise_for_status()
-product = r.json()
+tf = r.json()
 ```
 
-Check monotonic redshift grids, matched curve/band lengths, positive velocity ratios, and lower/upper ordering. Preserve per-observation errors and citations, distinguish asymmetric uncertainties and model bands, and record the actual parameter values rather than assuming defaults. The endpoints may be offline. The numerical claims remain historical, and no live response or observational re-fit was performed in this upgrade.
+## A local oracle
 
-## Formal proof foundations — November 2026
+For flat ΛCDM background parameters ($H_0$, $\Omega_m$, $\Omega_\Lambda=1-\Omega_m$):
 
-The proof chain establishes the specified time-leg and slow-motion mathematics, not all historical API cosmology claims. Preserve the published curve formulas and bands as documented hypotheses, record model inputs and provenance, and test the returned values independently. No live service verification was performed.
+```python
+import numpy as np
+
+def v_ratio(z, omega_m=0.30, exponent=0.17):
+    """GFD Tully-Fisher evolution v(z)/v(0) = [H(z)/H0]^0.17."""
+    E = np.sqrt(omega_m * (1 + np.asarray(z))**3 + (1 - omega_m))
+    return E ** exponent
+
+band = (4 / np.pi) ** 0.25          # 1.0623: the ±6.2% band, (K/pi)^(1/4)
+```
+
+The exponent 0.17 is derived from the scalar–tensor action in the manuscript. It is not fitted. If $a_0\propto H$ exactly, the exponent would be 1/4.
+
+## Validating a response
+
+- The redshift grid is monotonic, and the curve and band arrays have matched lengths.
+- Velocity ratios are positive, and the lower band lies below the upper band.
+- Per-observation errors and citations are present, with survey and instrument.
+- Asymmetric uncertainties are kept distinct from model bands.
+- Record the parameter values actually returned in `cosmology`; do not assume the defaults.
+
+**What the comparison is.** All nine IFU points lying in the band is a strong consistency result against ΛCDM's flat expectation. Coverage by a band is not a likelihood fit. The $H_0$ band, 66.2–74.7, contains all six major methods, so it does not yet decide between Planck and SH0ES.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [sst covariant time leg](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-covariant-time-leg/) | 16 | Covariant nonnegative y from the time-leg acceleration; static lapse identity; preferred-foliation equations under the stated variation. |
-| [sst khronon preferred frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-khronon-preferred-frame/) | 24 + Lean | Time-leg preferred-foliation identification and stability conditions; khronon density equals phantom density in the specified limit. |
+| [sst covariant time leg](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-covariant-time-leg/) | 16 | Covariant $y\ge0$. SST = Blanchet–Marsat. The FLRW background is exactly GR, and the SST acts on perturbations. |
+| [sst khronon preferred frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-khronon-preferred-frame/) | 24 + Lean | The preferred frame carries the TetB share. Stability at every acceleration. |
 
 ## Research continuity
 
 Related engine synthesis: **Hubble prediction; observational comparison**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/05-api-reference/03-api-cosmology.md) · Git blob `5ed7317bc5157f9ae62fe7fd615c36b1b2f19745`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/05-api-reference/03-api-cosmology.md) · Git blob `5ed7317bc5157f9ae62fe7fd615c36b1b2f19745`.
 
 ---
 

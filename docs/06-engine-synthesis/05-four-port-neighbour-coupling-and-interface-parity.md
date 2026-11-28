@@ -20,6 +20,16 @@ Four exact tetrahedral directions cannot be selected from twelve equal FCC tange
 
 **Next:** construct all neighbour-to-face coordinate maps in each geometry; compare full, central-only and alternative rank-preserving transfer operators under detuning. Require a conservative local ledger and test phase coherence without a common imposed phase. [Modern interface](../../research/hadamard-null-cone-vortex-flywheel/HADAMARD_FLOWER_LATTICE.md) and [optical resonator](../../research/hadamard-null-cone-vortex-flywheel/OPTICAL_FOUR_PORT_RESONATOR.md).
 
+## Proof alignment — November 2026
+
+The proof catalogue now settles part of what this note treats as open. Engine tests and proofs are different kinds of evidence: a historical `PASS` checks the engine against its own criteria, while a proof package establishes a statement under stated premises, often machine-checked in Lean.
+
+| Established | Proof |
+|---|---|
+| A registered field object meets its NET Field through exactly four leading channels, one temporal (clock, the lapse) and three spatial (free fall), with tides at $(s/r_J)^3$. The 1 + 3 count is generic; the tetrahedral content is how the four faces read the ports, with TetA and TetB chiral leaks cancelling. | [sst mountain scale](../../proofs/sst-mountain-scale/) |
+| The settled four-face response has the rank-3 cross-face susceptibility $Dq=P/(1+R)-zz^T/[R(1+R)^2]$, a concrete interface target for the transfer operators above. | [collective tetrad settlement](../../proofs/collective-tetrad-settlement/) |
+| Circulation on the stellated octahedron runs through the Field Origin: with the octahedron removed, nothing circulates on that graph. | [vortices of the stellated octahedron](../../proofs/vortices-of-the-stellated-octahedron/) |
+
 ## Historical test traceability
 
 The following 10 selected classes are assigned to this note. Source links point to the pinned DFP commit; this is a source-based synthesis, not a fresh execution report.

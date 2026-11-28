@@ -1,46 +1,62 @@
 # Field Closure in GR
 
 > **Visual research edition** · DOC-08 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/06-field-closure-in-gr.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![Field Closure in GR — explanatory diagram](../diagrams/01-foundations/06-field-closure-in-gr.svg)
 
-## A correspondence, not an identification
+**In one paragraph.** Field closure is not added to general relativity. GR has always required it: $\det g\neq0$, four independent directions at every point. Five formalisms state the requirement in their own languages. GFD follows it to its consequences, and the proofs carry it into general relativity's own equations. The tetrad equation has two roots that the metric cannot distinguish. The 40 torsion-free connection components are root-blind, so GR, built on them, describes the TetA partition. The covariant time-leg proof places GFD's action inside a known relativistic framework, Blanchet–Marsat preferred-foliation gravity, with an exactly GR cosmological background.
 
-The original page brings together five mathematical languages. The following distinctions make their relationship precise.
+## One condition in five languages
 
-| Framework | Exact condition in its own setting | What is not implied |
-|---|---|---|
-| Metric GR | Nondegenerate metric | A tetrahedral lattice |
-| Tetrad GR | Invertible local coframe | A Euclidean spatial polyhedron |
-| ADM | Hamiltonian and momentum constraints | Four physical propagation ports |
-| Regge calculus | Piecewise-flat simplices | A unique physical triangulation |
-| Quantum tetrahedron | Closed area-normal vectors | A particular GFD action |
+| Formalism | Closure condition | What the four counts | What it does not by itself imply |
+|---|---|---|---|
+| Metric GR (Einstein 1915) | $\det g\neq0$ | 4 independent tangent directions | a tetrahedral lattice |
+| Tetrad gravity (Einstein 1928; Cartan 1922) | $\det e\neq0$ | 4 frame legs | a spatial polyhedron (supplied by the forced-frame theorem) |
+| ADM (1962) | 1 Hamiltonian + 3 momentum constraints | 1 temporal + 3 spatial | four physical propagating signals (the constraints remove gauge freedom) |
+| Regge calculus (1961) | flat simplices glued on shared faces | 4 faces of the 3-simplex | a unique physical triangulation |
+| Loop quantum gravity (Rovelli–Vidotto 2014) | Barbieri closure: four face normals sum to zero | 4 faces of the quantum tetrahedron | a particular GFD action |
 
-A shared structural count is a useful research clue, but each framework has different variables, symmetries and constraints. In particular, the four ADM constraints remove gauge-related freedom rather than identify four independent physical signals.
+Each language has its own variables, symmetries and constraints. The common four reflects one geometric fact: three-dimensional space closes minimally with four faces. Where the original page read a single closure condition into all five, the proofs below make the connection explicit at the level of the tetrad and the action.
 
-## Constructive bridge
+## What the proofs add inside GR
 
-Start with the local frame $e^a{}_\mu$. Define an explicit projection to face records, characterize its kernel, and verify that Lorentz-related frames give equivalent physical predictions. Then derive the discrete action and check the boundary terms. In a finite-volume realization the shared-face conormal flux must agree with opposite signs for adjacent domains. A continuum limit should preserve constraint propagation and yield the two tensor polarizations.
+**The two roots.** $g=e^T\eta e$ gives $\det g=\det\eta\,(\det e)^2$. The closure condition $\det e\neq0$ therefore has two solution components, $\det e>0$ and $\det e<0$, exchanged by spatial parity. GR keeps one by restricting to $SO^+(1,3)$, and the metric cannot detect the choice. ([tetrad scheme](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/tetrad-scheme-two-bounded-regions/))
 
-This approach retains the original closure intuition while making the proposed equivalence a sequence of testable maps rather than a chain of identically named counts.
+**What GR's connection can see.** The connection has $4^3=64$ components: 40 symmetric and 24 antisymmetric (torsion). The [Gram-matrix proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/gram-matrix-tetrad-equation/) shows that the torsion-free condition projects 64 onto 40. For a metric connection, the 24 discarded components are **the only place a connection can tell the roots apart**. The torsion carries the root as the frame does, while the torsion-free part has nothing at first order to carry it. General relativity, built on the 40, is the TetA partition. This is Letter 2's result.
 
-## Formal proof foundations — November 2026
+**Where GFD's action sits.** The [covariant time-leg proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-covariant-time-leg/) defines the SST's variable covariantly from the acceleration of the tetrad's time leg:
 
-The tetrad equation is already treated algebraically in the two-root scheme and Gram proofs. The covariant time-leg proof identifies a nonnegative acceleration scalar and the static lapse gradient, and the quasi-static proof derives the stated SST reduction under its specified reading. These are stronger than analogies between ADM constraint counting and geometric faces; the continuum-to-native-engine identification remains distinct.
+$$y=\frac{c^4a_\mu a^\mu}{a_0^2},\qquad a^\mu=u^\nu\nabla_\nu u^\mu .$$
+
+Then $y\ge0$ always, so no timelike branch is needed. In a static metric $c^2a_i=\partial_i\Phi$ exactly, so $\Phi$ is the metric's lapse potential, not an extra field. The SST as written has the field equations of Blanchet–Marsat's preferred-foliation theory with $f=a_0^2(F-y)$, which gives $\mu=x/(1+x)$ exactly, $\Psi=\Phi$ ($\gamma=1$), and the 00-equation $\nabla^2\Phi=4\pi G(\rho+\rho_{\rm ph})$, with the TetB share appearing as phantom density. The FLRW time leg is geodesic, so the cosmological background is exactly GR. The [quasi-static proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/) derives the weak-field consequences: the AQUAL field equation, the spherical relation and its decoder, $v^4=GMa_0$, the TetB share $\mu a_0<a_0$, and lensing mass equal to dynamical mass.
+
+## The constructive bridge still to build
+
+The remaining step is the discrete-to-continuum identification. The plan:
+
+1. Map the local frame $e^a{}_\mu$ to face records.
+2. Characterize the map's kernel.
+3. Show that Lorentz-related frames give equivalent predictions.
+4. Derive the discrete action with its boundary terms. Adjacent domains must agree on shared-face flux with opposite signs.
+5. Show that the continuum limit preserves constraint propagation and yields the two tensor polarisations.
+
+The [engine synthesis](../06-engine-synthesis/10-variational-action-boundary-flux-and-recursive-gluing.md) tracks this programme.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [tetrad scheme two bounded regions](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/tetrad-scheme-two-bounded-regions/) | 39 + Lean | The tetrad equation has two determinant-root components over C; parity exchanges the roots in three spatial dimensions. |
-| [gram matrix tetrad equation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/gram-matrix-tetrad-equation/) | 76 + Lean | Self Gram is root-blind; cross Gram changes sign. G=4I-J; parity flips orientation; torsion distinguishes root-sensitive connection information. |
-| [sst covariant time leg](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-covariant-time-leg/) | 16 | Covariant nonnegative y from the time-leg acceleration; static lapse identity; preferred-foliation equations under the stated variation. |
-| [sst quasi static limit](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/) | 26 | Under the stated SST reading, quasi-static AQUAL, forward and inverse spherical equations, BTFR, TetB share and gamma=1 follow. |
+| [tetrad scheme two bounded regions](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/tetrad-scheme-two-bounded-regions/) | 39 + Lean | The tetrad equation has exactly two root components, exchanged by spatial parity. The metric is blind to the choice; keeping one root is a convention. |
+| [gram matrix tetrad equation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/gram-matrix-tetrad-equation/) | 76 + Lean | Self Gram is root-blind and cross Gram reverses sign. $M^TM=4I-J$. The torsion-free projection is 64 → 40, and the discarded 24 torsion components are the only metric-connection carrier of the root. |
+| [sst covariant time leg](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-covariant-time-leg/) | 16 | Covariant $y\ge0$ from the time-leg acceleration. $\Phi$ is the lapse. The SST equals Blanchet–Marsat with $f=a_0^2(F-y)$, giving $\mu$ exactly, $\Psi=\Phi$, phantom density, and a GR background. |
+| [sst quasi static limit](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/) | 26 | Quasi-static AQUAL, the forward and inverse spherical equations, the BTFR, the TetB share, the phantom density, well-posedness, and $\gamma=1$. |
 
 ## Research continuity
 
 Related engine synthesis: **Variational action; continuum limit**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/06-field-closure-in-gr.md) · Git blob `982047b1711fddf6eb7ad6bb5f2dc5ad7954cc43`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/06-field-closure-in-gr.md) · Git blob `982047b1711fddf6eb7ad6bb5f2dc5ad7954cc43`.
 
 ---
 
