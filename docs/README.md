@@ -1,212 +1,173 @@
-# Gravity Field Dynamics — Documentation
+# Gravity Field Dynamics
 
-`gravity` `general-relativity` `modified-gravity` `tetrad` `theoretical-physics` `cosmology` `documentation`
+**Research documentation · Field Dynamics Research**  
+Stephen Nelson · November 2026 research edition
 
-**Jump to:** [Index](#index) · [Start here](#start-here) · [Foundations](#foundations) · [Gravitation](#gravitation) · [Fundamental Constants](#fundamental-constants) · [Galactic Dynamics](#galactic-dynamics) · [API Reference](#api-reference) · [Engine Synthesis](#engine-synthesis) · [Formal proofs](#formal-proofs) · [Diagrams](#diagrams) · [Elsewhere in the repository](#elsewhere-in-the-repository)
+[Research repository](../README.md) · [Proof register](PROOF_REGISTER.md) · [Subject index](REFERENCE_INDEX.md#subject-index) · [Documentation website](https://docs.fielddynamics.org)
 
-These pages are the written documentation of the Gravity Field Dynamics (GFD) framework, by Stephen Nelson, Field Dynamics Research. They were originally published at docs.fielddynamics.org and are reproduced here as plain Markdown so they remain readable on GitHub whether or not that site is online. Equations are written in LaTeX and render directly on GitHub.
+## Preface
 
-**November 2026 revision.** Each page in sections 0–5 opens with a revised reading of the page. It starts with an *In one paragraph* summary and an explanatory diagram, gives the proof results that bear on the page, and ends with a *What the proofs establish* table. The page as originally published follows in full under *Original treatment*, with its text unchanged. On 28 November 2026 every revised page was audited against the proof catalogue and rewritten. Results the proofs establish are now stated plainly; earlier drafts had hedged them. Results the earlier drafts omitted have been added: $G$ to 12 ppm with its look-elsewhere test, the $a_0$-free RAR slope test, the Tully–Fisher redshift test, the closed-frame spinor sign, and the null-rotation reading of 21/17/13. Genuine open premises are named once per page. The engine-synthesis notes gained proof-alignment tables. The per-page findings, including errors noted in the preserved originals, are in the [audit log](edition-notes/AUDIT_2026-11-28.md). The [formal proof register](PROOF_REGISTER.md) maps the proofs to the pages, and the earlier task register is in [`edition-notes/`](edition-notes/UPGRADE_TASKS.md).
+Gravity Field Dynamics (GFD) investigates whether the geometry of the relativistic tetrad, together with field closure, can provide a common foundation for gravitation, fundamental constants and galactic dynamics. Its starting point is the dual tetrahedral frame: two parity-related chambers, TetA and TetB, whose geometric completion forms a stellated octahedron. From this foundation, the framework develops a constitutive response, a covariant action and a programme of observational and computational tests.
 
-![From geometry to observation: a reading map for the documentation](diagrams/overview/reading-map.svg)
+This handbook follows the development of that argument. The first four parts move from geometry to dynamics, constants and observation. Part V opens the computational research programme: the recursive field engine, spectral addressing, neighbouring field objects and the registration of closed systems. Technical reference and the mathematical proof apparatus follow as appendices.
 
-Only completed pages are included. The documentation site also planned pages on nuclear physics, gauge and particle physics, quantum theory and cosmology, and several further gravitation topics; those exist only as outlines in the documentation repository and are not reproduced here. The research behind many of them is in [`research/`](../research/) and [`papers/`](../papers/).
+![Reading map from geometric foundations through field dynamics to observation](diagrams/overview/reading-map.svg)
 
-## Index
+## How to use this handbook
 
-**Evidence tags used in the revised pages** (as in the root README): **[T]** mathematical theorem · **[L]** machine-checked in Lean 4 · **[D]** derived under stated physical premises · **[O]** observational comparison · **[E]** exploratory.
+Read the parts in sequence for a systematic introduction, or enter through the route that best suits your purpose.
 
-**Headline results, with their grades:** two-root TetA/TetB geometry and $D=3$ [T+L] · $\mu=x/(1+x)$ forced within its premise class [T+L] · the net-field rule, where $\mu$ acts [T+L] · SPARC RAR, 164 galaxies, 0.181 dex, nothing fitted per galaxy [D/O] · $G=\tfrac{17}{13}\alpha^{21}\hbar c/m_e^2(1+\alpha/2\pi)$ to 12 ppm [D] · $m_e$ to 0.1% [D] · $1/\alpha=137+1/28$ to 2 ppm [E] · $H_0=70.2$ km/s/Mpc [E].
+<a id="reading-paths"></a>
 
-### Sections at a glance
+| Reader | Recommended starting point |
+| --- | --- |
+| New to GFD | [Introduction](#introduction), then [Part I — Foundations](#part-i--foundations) |
+| Physicist or mathematician | [Part II — Gravitation](#part-ii--gravitation), with the [formal proof register](PROOF_REGISTER.md) |
+| Observational researcher | [Part IV — Galactic dynamics](#part-iv--galactic-dynamics), then the [research papers](../papers/) |
+| Computational researcher | [Part V — Engine synthesis](#part-v--engine-synthesis), with the [test coverage index](../tests/engine-synthesis/TEST_COVERAGE_INDEX.md) |
+| Looking up a specific concept | [Subject index](REFERENCE_INDEX.md#subject-index) or [technical reference](#appendix-a--technical-reference) |
 
-| # | Section | What it covers | Pages | Begin with |
-|---|---|---|---:|---|
-| 0 | [Start here](#start-here) | The framework in plain language | 2 | [The Other Root](00-start-here/01-the-other-root.md) |
-| 1 | [Foundations](#foundations) | Field closure, K = 4 and D = 3, the dual tetrahedron, the Field Origin and the stellated octahedron | 10 | [The Gravity Field](01-foundations/01-the-gravity-field.md) |
-| 2 | [Gravitation](#gravitation) | The coupling polynomial, the field equation, μ(x), G, scale invariance and the covariant action | 7 | [Coupling Polynomial](02-gravitation/01-coupling-polynomial-structural-states.md) |
-| 3 | [Fundamental Constants](#fundamental-constants) | α, the electron mass and spin, E = mc², H₀ and the constants suite | 6 | [Fine Structure Constant α](03-fundamental-constants/01-fine-structure-constant-alpha.md) |
-| 4 | [Galactic Dynamics](#galactic-dynamics) | Rotation curves, mass decoding and the radial acceleration relation on SPARC | 3 | [Rotation Curves](04-galactic-dynamics/01-rotation-curves.md) |
-| 5 | [API Reference](#api-reference) | Endpoints of the documentation site's computation API | 3 | [Rotation Curves API](05-api-reference/01-api-rotation-curves.md) |
-| 6 | [Engine Synthesis](#engine-synthesis) | 150 historical DFP engine tests read alongside the current closure, vortex and coupling research | 14 | [Overview](06-engine-synthesis/README.md) |
-| — | [Formal proofs](#formal-proofs) | The proof register and the proof-to-page crosswalk | 1 | [Proof register](PROOF_REGISTER.md) |
+The revised chapters distinguish mathematical results from their physical premises and empirical tests. Evidence notation used throughout: **[T]** mathematical theorem; **[L]** Lean 4 formalisation; **[D]** derivation under stated physical premises; **[O]** observational comparison; **[E]** exploratory result. For the scope of each theorem, consult the [proof register](PROOF_REGISTER.md).
 
-### Reading paths
+<a id="index"></a>
+<a id="sections-at-a-glance"></a>
+<a id="contents"></a>
 
-| If you want | Read in this order |
-|---|---|
-| The ideas, without equations | [The Other Root](00-start-here/01-the-other-root.md) → [Closure of Closures](../CLOSURE_OF_CLOSURES.md) → [The Gravity Field](01-foundations/01-the-gravity-field.md) |
-| The geometry, from first principles | [Field Closure Principle](01-foundations/02-field-closure-principle.md) → [Why K = 4 and D = 3](01-foundations/03-why-k4-d3.md) → [Dual Tetrahedron and Field Origin](01-foundations/04-dual-tetrahedron-field-origin.md) → [The Stellated Octahedron](01-foundations/10-stellated-octahedron.md) |
-| The gravitational law | [Coupling Polynomial](02-gravitation/01-coupling-polynomial-structural-states.md) → [The Field Equation](02-gravitation/02-field-equation.md) → [Constitutive Law μ(x)](02-gravitation/03-constitutive-law-mu-x.md) → [Covariant Completion](02-gravitation/06-covariant-completion.md) |
-| The constants | [Coupling Polynomial](02-gravitation/01-coupling-polynomial-structural-states.md) → [G from Topology](02-gravitation/04-g-from-topology.md) → [Fine Structure Constant α](03-fundamental-constants/01-fine-structure-constant-alpha.md) → [Electron Mass](03-fundamental-constants/02-electron-mass.md) → [Capstone Constants Suite](03-fundamental-constants/06-capstone-constants-suite.md) |
-| The data | [Rotation Curves](04-galactic-dynamics/01-rotation-curves.md) → [Decoded Velocity to Effective Mass](04-galactic-dynamics/02-decoded-velocity-to-effective-mass.md) → [Radial Acceleration Relation](04-galactic-dynamics/03-radial-acceleration-relation.md) |
-| The proofs behind the pages | [Formal proof register](PROOF_REGISTER.md) → [proof-to-page crosswalk](PROOF_TO_DOCUMENTATION.csv) → [`proofs/`](../proofs/README.md) |
-| The engine and its tests | [Engine Synthesis overview](06-engine-synthesis/README.md) → [Recursive Triforce](06-engine-synthesis/02-recursive-triforce-3-plus-1-and-64-address-closure.md) → [Falsification and acceptance gates](06-engine-synthesis/14-falsification-countermodels-and-research-acceptance-gates.md) → [test traceability](../tests/engine-synthesis/TEST_COVERAGE_INDEX.md) |
+## Table of contents
 
-### Find by topic
+<a id="start-here"></a>
 
-| Topic | Pages |
-|---|---|
-| TetA, TetB and the two roots | [The Other Root](00-start-here/01-the-other-root.md) · [Dual Tetrahedron and Field Origin](01-foundations/04-dual-tetrahedron-field-origin.md) · [Bound/unbound states and TetB inventory](06-engine-synthesis/09-bound-unbound-field-states-hydrogen-and-tetb-inventory.md) |
-| Field closure | [Field Closure Principle](01-foundations/02-field-closure-principle.md) · [Field Closure in GR](01-foundations/06-field-closure-in-gr.md) · [Closure of Closures](../CLOSURE_OF_CLOSURES.md) · [Variational action and recursive gluing](06-engine-synthesis/10-variational-action-boundary-flux-and-recursive-gluing.md) |
-| The Field Origin | [Dual Tetrahedron and Field Origin](01-foundations/04-dual-tetrahedron-field-origin.md) · [Native H36 resonance and the Hadamard junction](06-engine-synthesis/06-native-h36-resonance-and-hadamard-junction.md) |
-| Stellated octahedron and the cube | [The Stellated Octahedron](01-foundations/10-stellated-octahedron.md) · [The 28 Geometric Elements](01-foundations/09-twenty-eight-geometric-elements.md) · [Field geometry: cube, sphere and dual tetrahedra](06-engine-synthesis/01-field-geometry-cube-sphere-dual-tetrahedra.md) |
-| Faces, ports and neighbours | [Face Structure and Spin](01-foundations/08-face-structure-and-spin.md) · [Propagation Requires Neighbors](01-foundations/05-propagation-requires-neighbors.md) · [Four-port neighbour coupling](06-engine-synthesis/05-four-port-neighbour-coupling-and-interface-parity.md) |
-| 3+1 and the TIME face | [Why K = 4 and D = 3](01-foundations/03-why-k4-d3.md) · [Recursive Triforce](06-engine-synthesis/02-recursive-triforce-3-plus-1-and-64-address-closure.md) · [TIME-face completion](06-engine-synthesis/08-time-face-completion-clock-and-causal-propagation.md) |
-| Coupling polynomial (21, 17, 13) | [Coupling Polynomial](02-gravitation/01-coupling-polynomial-structural-states.md) · [derivation](02-gravitation/01-coupling-polynomial-structural-states-derivation.md) · [Coupling polynomial, α²¹ and normalization](06-engine-synthesis/12-coupling-polynomial-alpha-21-and-gravitational-normalization.md) |
-| Constitutive law μ(x) and $a_0$ | [Constitutive Law μ(x)](02-gravitation/03-constitutive-law-mu-x.md) · [The Characteristic Scale](01-foundations/07-characteristic-scale.md) |
-| The field equation and the action | [The Field Equation](02-gravitation/02-field-equation.md) · [Covariant Completion](02-gravitation/06-covariant-completion.md) · [Poisson Equation and Scale Invariance](02-gravitation/05-poisson-scale-invariance.md) |
-| G | [G from Topology](02-gravitation/04-g-from-topology.md) · [Coupling polynomial, α²¹ and normalization](06-engine-synthesis/12-coupling-polynomial-alpha-21-and-gravitational-normalization.md) |
-| α, the electron and spin | [Fine Structure Constant α](03-fundamental-constants/01-fine-structure-constant-alpha.md) · [Electron Mass](03-fundamental-constants/02-electron-mass.md) · [Electron Spin](03-fundamental-constants/03-electron-spin.md) |
-| Inverse square, E = mc² and electromagnetism | [Inverse Square, E = mc², Force Hierarchy](03-fundamental-constants/04-inverse-square-emc2-force-hierarchy.md) · [Spherical envelopes, Gauss law and electromagnetism](06-engine-synthesis/11-spherical-field-envelopes-gauss-law-and-electromagnetism.md) |
-| Cosmology and H₀ | [H0 Prediction](03-fundamental-constants/05-h0-prediction.md) · [Cosmology API](05-api-reference/03-api-cosmology.md) |
-| Rotation curves and mass decoding | [Rotation Curves](04-galactic-dynamics/01-rotation-curves.md) · [Decoded Velocity to Effective Mass](04-galactic-dynamics/02-decoded-velocity-to-effective-mass.md) · [Radial Acceleration Relation](04-galactic-dynamics/03-radial-acceleration-relation.md) |
-| Vortex picture | [The Other Root](00-start-here/01-the-other-root.md) · [Vortex circulation, through-flow and stability](06-engine-synthesis/07-vortex-circulation-through-flow-and-stability.md) |
-| π, BBP and the Walsh read | [Pi, BBP, binary addressing and Walsh spectral read](06-engine-synthesis/04-pi-bbp-binary-addressing-and-walsh-spectral-read.md) · [Deterministic engine ledger](06-engine-synthesis/03-deterministic-engine-ledger-and-snapshot-registration.md) |
-| Gravitational waves | [Tensor modes and continuum limit](06-engine-synthesis/13-gravitational-wave-tensor-modes-and-continuum-limit.md) |
-| Formal proofs and Lean audits | [Formal proof register](PROOF_REGISTER.md) · [proof-to-page crosswalk](PROOF_TO_DOCUMENTATION.csv) · [`proofs/`](../proofs/README.md) |
-| Tests, falsification and verification | [Falsification and acceptance gates](06-engine-synthesis/14-falsification-countermodels-and-research-acceptance-gates.md) · [test traceability](../tests/engine-synthesis/TEST_COVERAGE_INDEX.md) · [`tests/`](../tests/README.md) |
+### Introduction
 
-## Contents
+The conceptual motivation for a dual-root field and a hierarchy of closure. No prior knowledge of the GFD formalism is required.
 
-### Start here
+- [The other root](00-start-here/01-the-other-root.md) — the missing-mass problem, the second tetrad root and the two field chambers.
+- [Closure of closures](../CLOSURE_OF_CLOSURES.md) — distributed field accounting, local closure and recursive registration from individual objects to galaxies. *(Companion essay.)*
 
-1. [The Other Root](00-start-here/01-the-other-root.md): the story of the missing mass for a general reader, from Rubin's flat rotation curves to the tug of war between TetA and TetB, what $a_0$ is, and how a galaxy works like a vortex. The same article is at the top level of the repository as [`THE_MISSING_MASS.md`](../THE_MISSING_MASS.md).
-2. [Closure of Closures](../CLOSURE_OF_CLOSURES.md): how gravity might keep its books locally, once and by reference. Every object closes, and to the level above it is a pointer; what the mountain-scale and closure-surface proofs have shown, and what they have not.
+<a id="foundations"></a>
 
-<sub>[↑ Index](#index)</sub>
+### Part I — Foundations
 
-### Foundations
+The geometry comes first. This part develops enclosure and closure, the selection of the four-leg frame in three spatial dimensions, its parity partner, the Field Origin and the completed stellated geometry.
 
-1. [The Gravity Field](01-foundations/01-the-gravity-field.md): gravity as a field that carries its own topology rather than inheriting geometry from a background.
-2. [Field Closure Principle](01-foundations/02-field-closure-principle.md): if the field has parts, those parts must be complete.
-3. [Why K = 4 and D = 3](01-foundations/03-why-k4-d3.md): why closure selects three space dimensions and four faces.
-4. [Dual Tetrahedron and Field Origin](01-foundations/04-dual-tetrahedron-field-origin.md): the tetrahedral field chamber, its dual, and the Field Origin where they meet.
-5. [Propagation Requires Neighbors](01-foundations/05-propagation-requires-neighbors.md): the link between "the field has parts" and "the parts have geometry".
-6. [Field Closure in GR](01-foundations/06-field-closure-in-gr.md): where closure already lives in five independent formalisms of general relativity.
-7. [The Characteristic Scale](01-foundations/07-characteristic-scale.md): the scale at which the field crosses from one regime to the other.
-8. [Face Structure and Spin](01-foundations/08-face-structure-and-spin.md): each face as an active coupling port of the field chamber.
-9. [The 28 Geometric Elements](01-foundations/09-twenty-eight-geometric-elements.md): a count of every component of the field envelope.
-10. [The Stellated Octahedron](01-foundations/10-stellated-octahedron.md): the complete object.
+| Chapter | Title and scope |
+| --- | --- |
+| 1.01 | [The gravity field](01-foundations/01-the-gravity-field.md) — topology carried by the field itself. |
+| 1.02 | [Field closure principle](01-foundations/02-field-closure-principle.md) — geometric enclosure, completeness and collective settlement. |
+| 1.03 | [Why K = 4 and D = 3](01-foundations/03-why-k4-d3.md) — selection of the tetrahedral frame under the stated symmetry and closure premises. |
+| 1.04 | [Dual tetrahedron and Field Origin](01-foundations/04-dual-tetrahedron-field-origin.md) — the two roots and their common origin. |
+| 1.05 | [Propagation requires neighbors](01-foundations/05-propagation-requires-neighbors.md) — the relation between local geometry and propagation. |
+| 1.06 | [Field closure in general relativity](01-foundations/06-field-closure-in-gr.md) — closure across five formulations of GR. |
+| 1.07 | [The characteristic scale](01-foundations/07-characteristic-scale.md) — the acceleration scale $a_0$ and the crossover between field regimes. |
+| 1.08 | [Face structure and spin](01-foundations/08-face-structure-and-spin.md) — the four faces as coupling ports and their relation to spin. |
+| 1.09 | [The twenty-eight geometric elements](01-foundations/09-twenty-eight-geometric-elements.md) — the geometric inventory of the field envelope. |
+| 1.10 | [The stellated octahedron](01-foundations/10-stellated-octahedron.md) — the completed dual-frame geometry. |
 
-<sub>[↑ Index](#index)</sub>
+<a id="gravitation"></a>
 
-### Gravitation
+### Part II — Gravitation
 
-1. [Coupling Polynomial and Structural States](02-gravitation/01-coupling-polynomial-structural-states.md): $f(K,s) = 1 + sK + K^2$ and its values 21, 17 and 13 · [full derivation](02-gravitation/01-coupling-polynomial-structural-states-derivation.md)
-2. [The Field Equation](02-gravitation/02-field-equation.md): from the three structural states to the field equation.
-3. [Constitutive Law μ(x)](02-gravitation/03-constitutive-law-mu-x.md): how the field responds, $\mu = x/(x+1)$.
-4. [G from Topology](02-gravitation/04-g-from-topology.md): the gravitational constant from the coupling polynomial.
-5. [Poisson Equation and Scale Invariance](02-gravitation/05-poisson-scale-invariance.md): closure holding at every scale, from atom to star to galaxy.
-6. [Covariant Completion](02-gravitation/06-covariant-completion.md): the covariant action and what it predicts.
+From a closed geometry to a gravitational law. The structural polynomial supplies the states 21, 17 and 13; the constitutive law governs the acceleration-dependent response. The part proceeds from local response and the net-field rule to scale invariance and covariant completion.
 
-<sub>[↑ Index](#index)</sub>
+| Chapter | Title and scope |
+| --- | --- |
+| 2.01 | [Coupling polynomial and structural states](02-gravitation/01-coupling-polynomial-structural-states.md) — $f(K,s)=1+sK+K^2$ and its three states. |
+| 2.01a | [Coupling polynomial: full derivation](02-gravitation/01-coupling-polynomial-structural-states-derivation.md) — the mathematical development behind the structural states. |
+| 2.02 | [The field equation](02-gravitation/02-field-equation.md) — the transition from structural states to gravitational response. |
+| 2.03 | [Constitutive law μ(x)](02-gravitation/03-constitutive-law-mu-x.md) — the exchange-symmetric response $\mu(x)=x/(1+x)$ and its derivation. |
+| 2.04 | [G from topology](02-gravitation/04-g-from-topology.md) — the proposed normalization of gravitational coupling. |
+| 2.05 | [Poisson equation and scale invariance](02-gravitation/05-poisson-scale-invariance.md) — the field equation across scales and boundary conditions. |
+| 2.06 | [Covariant completion](02-gravitation/06-covariant-completion.md) — the SST action, AQUAL functional, preferred foliation and relativistic limits. |
 
-### Fundamental Constants
+<a id="fundamental-constants"></a>
 
-1. [Fine Structure Constant α](03-fundamental-constants/01-fine-structure-constant-alpha.md)
-2. [Electron Mass](03-fundamental-constants/02-electron-mass.md)
-3. [Electron Spin](03-fundamental-constants/03-electron-spin.md)
-4. [Inverse Square, E = mc², Force Hierarchy](03-fundamental-constants/04-inverse-square-emc2-force-hierarchy.md)
-5. [H0 Prediction](03-fundamental-constants/05-h0-prediction.md)
-6. [Capstone Constants Suite](03-fundamental-constants/06-capstone-constants-suite.md): the constants together, from a single starting equation.
+### Part III — Fundamental constants
 
-<sub>[↑ Index](#index)</sub>
+The framework's geometric and dynamical relations are assembled into a constants programme. These chapters present the proposed connections between coupling, the electron, spin, force hierarchy and the cosmic horizon, with their distinct evidential grades collected in the capstone.
 
-### Galactic Dynamics
+| Chapter | Title and scope |
+| --- | --- |
+| 3.01 | [Fine-structure constant α](03-fundamental-constants/01-fine-structure-constant-alpha.md) — the proposed geometric relation for electromagnetic coupling. |
+| 3.02 | [Electron mass](03-fundamental-constants/02-electron-mass.md) — the closure-scale relation for mass and electron radius. |
+| 3.03 | [Electron spin](03-fundamental-constants/03-electron-spin.md) — closed-frame holonomy and its spinor interpretation. |
+| 3.04 | [Inverse square, E = mc² and force hierarchy](03-fundamental-constants/04-inverse-square-emc2-force-hierarchy.md) — flux, mass–energy and relative coupling strengths. |
+| 3.05 | [Hubble constant H₀](03-fundamental-constants/05-h0-prediction.md) — the proposed relation between the characteristic scale and the horizon. |
+| 3.06 | [Capstone constants suite](03-fundamental-constants/06-capstone-constants-suite.md) — the relations, numerical comparisons and evidence grades in one place. |
 
-1. [Rotation Curves](04-galactic-dynamics/01-rotation-curves.md): predicted rotation curves for SPARC galaxies from baryonic mass alone, alongside MOND and ΛCDM.
-2. [Decoded Velocity to Effective Mass](04-galactic-dynamics/02-decoded-velocity-to-effective-mass.md): the inverse mass-decode pipeline.
-3. [Radial Acceleration Relation](04-galactic-dynamics/03-radial-acceleration-relation.md): observed against baryonic acceleration across the SPARC sample.
+<a id="galactic-dynamics"></a>
 
-<sub>[↑ Index](#index)</sub>
+### Part IV — Galactic dynamics
 
-### API Reference
+The field law meets observation. This part develops the forward prediction of rotation curves, the inverse problem of effective mass and the radial acceleration relation (RAR). The SPARC analysis includes both the fitted-curve comparison and a test of the response slope independent of $a_0$; see chapter 4.03 for the stated sample and assumptions.
 
-1. [Rotation Curves](05-api-reference/01-api-rotation-curves.md): predicted circular velocities for a named SPARC galaxy.
-2. [Galaxy Catalog](05-api-reference/02-api-galaxy-catalog.md): the SPARC catalogue of 175 galaxies.
-3. [Cosmology](05-api-reference/03-api-cosmology.md): plot-ready cosmology data bundles.
+| Chapter | Title and scope |
+| --- | --- |
+| 4.01 | [Rotation curves](04-galactic-dynamics/01-rotation-curves.md) — circular velocities from baryonic mass and comparison with other models. |
+| 4.02 | [Decoded velocity to effective mass](04-galactic-dynamics/02-decoded-velocity-to-effective-mass.md) — the inverse mass-decode pipeline. |
+| 4.03 | [Radial acceleration relation](04-galactic-dynamics/03-radial-acceleration-relation.md) — the SPARC relation, residuals and slope test. |
 
-<sub>[↑ Index](#index)</sub>
+<a id="engine-synthesis"></a>
 
-### Engine Synthesis
+### Part V — Engine synthesis
 
-A connected reading of 150 selected historical DFP engine tests with the current closure, vortex and neighbour-coupling research. Each chapter separates exact algebra, conditional model calculations, physical hypotheses and observations. [Overview](06-engine-synthesis/README.md) · [test traceability](../tests/engine-synthesis/TEST_COVERAGE_INDEX.md) · [diagrams](diagrams/engine-synthesis/)
+The computational counterpart to Parts I–IV. Fourteen chapters bring 150 selected historical Distributed Field Processing (DFP) test classes into contact with the newer closure, spectral, interface and vortex research. Exact identities, model calculations and proposed physical mechanisms are distinguished; the historical tests are not independent experimental validation.
 
-| # | Chapter | Focus | Classes |
-|---:|---|---|---:|
-| 1 | [Field Geometry: Cube, Sphere and Dual Tetrahedra](06-engine-synthesis/01-field-geometry-cube-sphere-dual-tetrahedra.md) | The cube address system, the two parity tetrahedra and their symmetries | 8 |
-| 2 | [Recursive Triforce: the 3+1 Architecture and 64-Address Read](06-engine-synthesis/02-recursive-triforce-3-plus-1-and-64-address-closure.md) | Three spatial faces plus a TIME face; the 4·4·4 = 64 paired-address refinement | 17 |
-| 3 | [Deterministic Engine Ledger and Snapshot Registration](06-engine-synthesis/03-deterministic-engine-ledger-and-snapshot-registration.md) | The single-pass traversal ledger and what it does and does not register | 26 |
-| 4 | [Pi, BBP, Binary Addressing and Walsh Spectral Read](06-engine-synthesis/04-pi-bbp-binary-addressing-and-walsh-spectral-read.md) | The octal π traversal, BBP structure and the Walsh read | 21 |
-| 5 | [Four-Port Neighbour Coupling and Interface Parity](06-engine-synthesis/05-four-port-neighbour-coupling-and-interface-parity.md) | Face channels, the overlap matrix W and neighbour currents | 10 |
-| 6 | [Native H36 Resonance and the Hadamard Junction](06-engine-synthesis/06-native-h36-resonance-and-hadamard-junction.md) | The lossless four-port junction and H36 scattering resonances | 9 |
-| 7 | [Vortex Circulation, Through-Flow and Stability](06-engine-synthesis/07-vortex-circulation-through-flow-and-stability.md) | The fluid and stability simulations and their vortex observables | 16 |
-| 8 | [TIME-Face Completion, Clock and Causal Propagation](06-engine-synthesis/08-time-face-completion-clock-and-causal-propagation.md) | The 3+1 completion event and its 75% null model | 7 |
-| 9 | [Bound/Unbound States, Hydrogen and TetB Inventory](06-engine-synthesis/09-bound-unbound-field-states-hydrogen-and-tetb-inventory.md) | Empty and retained TetB inventory; hydrogen as one activated field | 6 |
-| 10 | [Variational Action, Boundary Flux and Recursive Gluing](06-engine-synthesis/10-variational-action-boundary-flux-and-recursive-gluing.md) | Boundary matching and nested registration without reopening interiors | 8 |
-| 11 | [Spherical Field Envelopes, Gauss Law and Electromagnetism](06-engine-synthesis/11-spherical-field-envelopes-gauss-law-and-electromagnetism.md) | Spherical flux and the inverse-square law | 5 |
-| 12 | [Coupling Polynomial, α²¹ and Gravitational Normalization](06-engine-synthesis/12-coupling-polynomial-alpha-21-and-gravitational-normalization.md) | 21, 17/13 and the 1, 4, 16 grade dimensions | 6 |
-| 13 | [Gravitational Wave Tensor Modes and Continuum Limit](06-engine-synthesis/13-gravitational-wave-tensor-modes-and-continuum-limit.md) | Two transverse-traceless polarizations as a continuum test | 4 |
-| 14 | [Falsification, Countermodels and Research Acceptance Gates](06-engine-synthesis/14-falsification-countermodels-and-research-acceptance-gates.md) | Countermodels and the gates a claim has to pass | 7 |
+[Engine overview](06-engine-synthesis/README.md) · [Test traceability](../tests/engine-synthesis/TEST_COVERAGE_INDEX.md) · [Engine figures](diagrams/engine-synthesis/)
 
-The engine synthesis was written in this repository and is not part of the docs-site copy described [below](#the-full-documentation-site-flask-app).
+| Chapter | Title and scope |
+| --- | --- |
+| 5.01 | [Field geometry: cube, sphere and dual tetrahedra](06-engine-synthesis/01-field-geometry-cube-sphere-dual-tetrahedra.md) — parity, addresses and geometric symmetries. |
+| 5.02 | [Recursive Triforce: 3+1 architecture and 64-address read](06-engine-synthesis/02-recursive-triforce-3-plus-1-and-64-address-closure.md) — spatial faces, TIME face and paired refinement. |
+| 5.03 | [Deterministic engine ledger and snapshot registration](06-engine-synthesis/03-deterministic-engine-ledger-and-snapshot-registration.md) — traversal and registration semantics. |
+| 5.04 | [Pi, BBP, binary addressing and Walsh spectral read](06-engine-synthesis/04-pi-bbp-binary-addressing-and-walsh-spectral-read.md) — digit traversal and spectral addressing. |
+| 5.05 | [Four-port neighbour coupling and interface parity](06-engine-synthesis/05-four-port-neighbour-coupling-and-interface-parity.md) — face channels, overlap matrix and neighbour currents. |
+| 5.06 | [Native H36 resonance and the Hadamard junction](06-engine-synthesis/06-native-h36-resonance-and-hadamard-junction.md) — lossless junction and resonance structure. |
+| 5.07 | [Vortex circulation, through-flow and stability](06-engine-synthesis/07-vortex-circulation-through-flow-and-stability.md) — circulation and stability observables. |
+| 5.08 | [TIME-face completion, clock and causal propagation](06-engine-synthesis/08-time-face-completion-clock-and-causal-propagation.md) — the completion event and its null model. |
+| 5.09 | [Bound/unbound states, hydrogen and TetB inventory](06-engine-synthesis/09-bound-unbound-field-states-hydrogen-and-tetb-inventory.md) — retained inventory and the hydrogen model. |
+| 5.10 | [Variational action, boundary flux and recursive gluing](06-engine-synthesis/10-variational-action-boundary-flux-and-recursive-gluing.md) — the mechanics of nested registration and boundary matching. |
+| 5.11 | [Spherical field envelopes, Gauss law and electromagnetism](06-engine-synthesis/11-spherical-field-envelopes-gauss-law-and-electromagnetism.md) — spherical flux and inverse-square behaviour. |
+| 5.12 | [Coupling polynomial, α²¹ and gravitational normalization](06-engine-synthesis/12-coupling-polynomial-alpha-21-and-gravitational-normalization.md) — the coupling grades and the ratio 17/13. |
+| 5.13 | [Gravitational-wave tensor modes and continuum limit](06-engine-synthesis/13-gravitational-wave-tensor-modes-and-continuum-limit.md) — transverse-traceless modes as a continuum test. |
+| 5.14 | [Falsification, countermodels and research acceptance gates](06-engine-synthesis/14-falsification-countermodels-and-research-acceptance-gates.md) — criteria for accepting or rejecting model claims. |
 
-<sub>[↑ Index](#index)</sub>
+<a id="api-reference"></a>
 
-## Formal proofs
+### Appendix A — Technical reference
 
-The [formal proof register](PROOF_REGISTER.md) lists each proof in the catalogue with its recorded checks, whether it is formalised in Lean, the result it establishes and its scope. The [proof-to-page crosswalk](PROOF_TO_DOCUMENTATION.csv) shows which proofs each page draws on, and every revised page carries its own proof table. The counts are those recorded in the proof catalogue at the time of the revision, not reruns.
+The computation API of the original documentation website, organized by resource. These are endpoint references, not chapters in the physical argument.
 
-![The GFD mathematical proof architecture](diagrams/overview/formal-proof-architecture.svg)
+| Reference | Title and scope |
+| --- | --- |
+| A.01 | [Rotation curves API](05-api-reference/01-api-rotation-curves.md) — predicted circular velocities for a named SPARC galaxy. |
+| A.02 | [Galaxy catalog API](05-api-reference/02-api-galaxy-catalog.md) — the 175-galaxy SPARC catalogue. |
+| A.03 | [Cosmology API](05-api-reference/03-api-cosmology.md) — plot-ready cosmological data bundles. |
 
-<sub>[↑ Index](#index)</sub>
+<a id="formal-proofs"></a>
 
-## Diagrams
+### Appendix B — Mathematical proofs and verification
 
-Documentation figures are kept in [`diagrams/`](diagrams/), one subfolder per section, so `diagrams/02-gravitation/03-constitutive-law-mu-x.svg` belongs to `02-gravitation/03-constitutive-law-mu-x.md`. They are self-contained SVGs that render on GitHub in light and dark themes.
+The formal catalogue records 27 proof packages, 18 formalised in Lean 4, at the revision pinned in the proof register. The register states the established result and the scope boundary of each proof; its check counts are catalogue records, not reruns. For the current catalogue and reproducibility instructions, follow the source links below.
 
-| Folder | Figures |
-|---|---|
-| [`diagrams/overview/`](diagrams/overview/) | The reading map, the proof architecture and the design reference |
-| [`diagrams/00-start-here/`](diagrams/00-start-here/) | One figure per page, named after the page |
-| [`diagrams/01-foundations/`](diagrams/01-foundations/) | One figure per page, named after the page |
-| [`diagrams/02-gravitation/`](diagrams/02-gravitation/) | One figure per page, named after the page |
-| [`diagrams/03-fundamental-constants/`](diagrams/03-fundamental-constants/) | One figure per page, named after the page |
-| [`diagrams/04-galactic-dynamics/`](diagrams/04-galactic-dynamics/) | One figure per page, named after the page |
-| [`diagrams/05-api-reference/`](diagrams/05-api-reference/) | One figure per page, named after the page |
-| [`diagrams/engine-synthesis/`](diagrams/engine-synthesis/) | One figure per engine-synthesis chapter, 01–14 |
-| [`01-foundations/assets/`](01-foundations/assets/) | The original images of the Foundations pages |
-| [`../diagrams/`](../diagrams/) | Repository-wide framework diagrams |
+- [Formal proof register](PROOF_REGISTER.md) — theorem statements, premises, formalisation and recorded checks.
+- [Proof-to-documentation crosswalk](PROOF_TO_DOCUMENTATION.csv) — machine-readable links between proofs and chapters.
+- [Proof catalogue and source packages](../proofs/README.md) — the mathematical development and Lean audits.
+- [Test library](../tests/README.md) — computational tests and traceability.
+- [Documentation audit](edition-notes/AUDIT_2026-11-28.md) — chapter-level proof alignment and corrections.
 
-<sub>[↑ Index](#index)</sub>
+<a id="find-by-topic"></a>
+<a id="diagrams"></a>
+<a id="elsewhere-in-the-repository"></a>
+<a id="the-full-documentation-site-flask-app"></a>
 
-## Elsewhere in the repository
+### Appendix C — Indexes and companion resources
 
-| Where | What |
-|---|---|
-| [Repository README](../README.md) | The framework summary, results on SPARC and status |
-| [`proofs/`](../proofs/README.md) | Curated mathematical proofs and their Lean audits |
-| [`tests/`](../tests/README.md) | Repository-level tests and traceability to the historical engine suite |
-| [`papers/`](../papers/) | Preprints, LaTeX sources and revisions |
-| [`research/`](../research/) | The research trail and numerical investigations |
-| [`RESEARCH_INDEX.md`](../RESEARCH_INDEX.md) | The detailed catalogue of papers and research |
-| [`GFD_COLES_NOTES.md`](../GFD_COLES_NOTES.md) | Condensed technical reference |
-| [`llms.txt`](../llms.txt) | Machine-readable ontology and terminology |
+- [Subject index](REFERENCE_INDEX.md#subject-index) — alphabetical entry points for specific concepts and equations.
+- [Results at a glance](REFERENCE_INDEX.md#results-at-a-glance) — selected results with evidence grades and primary chapters.
+- [Figure library](REFERENCE_INDEX.md#figure-library) — diagrams organized by subject and chapter.
+- [Research resources](REFERENCE_INDEX.md#research-resources) — papers, research notes, machine-readable terminology and the original Flask application.
+- [About this edition](REFERENCE_INDEX.md#about-this-edition) — provenance, revision history and maintenance guidance.
 
-<sub>[↑ Index](#index)</sub>
+---
 
-## The full documentation site (Flask app)
-
-The complete documentation site is available as a separate repository, **[fielddynamics/docs](https://github.com/fielddynamics/docs)**. It is a small Flask application that renders these pages with section navigation, interactive figures and the per-page validation scripts (`tests/validate.py`), and it serves the machine-readable `llms.txt`. To run it locally:
-
-```bash
-git clone https://github.com/fielddynamics/docs
-cd docs
-pip install -r requirements.txt
-python app.py
-```
-
-Then open <http://localhost:5000/framework/>.
-
-The pages in this folder are a copy of the completed pages in that repository, taken in October 2026. The November 2026 revision (diagrams, proof alignment and evidence tags) was made here and has not been applied to the docs repository; the original page text is preserved under each page's *Original treatment*.
+*This handbook contains the completed documentation and the integrated engine synthesis. It does not reproduce unfinished outlines from the original documentation site. The underlying research, proofs and papers are maintained in their respective repository directories.*
