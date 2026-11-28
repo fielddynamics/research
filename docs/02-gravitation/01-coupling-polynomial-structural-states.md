@@ -1,46 +1,72 @@
 # The Coupling Polynomial
 
 > **Visual research edition** · DOC-14 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/01-coupling-polynomial-structural-states.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![The Coupling Polynomial — explanatory diagram](../diagrams/02-gravitation/01-coupling-polynomial-structural-states.svg)
 
-## Three levels, one structural register
+**In one paragraph.** The Foundations section gave the geometry. The coupling polynomial says how deeply it couples:
 
-The polynomial is the bookkeeping language used by GFD to distinguish existence, propagation and interaction. Define $K=4$ and $s\in\{-1,0,+1\}$. The origin contributes 1, the face grade contributes $sK$, and ordered interactions contribute $K^2$.
+$$f(K,s)=1+sK+K^2,\qquad K=4.$$
 
-$$f(K,s)=1+sK+K^2.$$
+It has one term for existence (the origin), one for the face channels (with direction $s$) and one for the full face-to-face interaction. Its three structural states give the integers **21, 17, 13** of TetA, the Field Origin and TetB. These are the integers in Newton's constant $G=\tfrac{17}{13}\alpha^{21}\hbar c/m_e^2$. The proofs show the polynomial is not merely a count. It is the **graded character of a null rotation** on scalar, vector and tensor. Its three states are a row of cyclotomic polynomials. Its 21 is the number of invariant directions of the closure read.
 
-| State | Calculation | Capacity |
+## Building it from the inside out
+
+| Level | What it counts | Term |
 |---|---|---:|
-| +1 | $1+4+16$ | 21 |
-| 0 | $1+0+16$ | 17 |
-| −1 | $1-4+16$ | 13 |
+| Existence | the Field Origin, the precondition $\det e\neq0$ | $1$ |
+| Propagation | the $K$ face channels of one chamber, with direction $s$ | $sK$ |
+| Interaction | every face of TetA paired with every face of TetB, a $K\times K$ matrix | $K^2$ |
 
-The center is the arithmetic mean of the endpoints, $17=(21+13)/2$. The ratio $17/13$ follows exactly once these states are defined. The 21 count also equals $(4^3-1)/(4-1)$, the sum of the internal nodes of a full depth-three four-branch tree, excluding the 64 leaves.
+At full depth, $1+K+K^2=(K^3-1)/(K-1)=21$. This is the number of internal nodes of a complete three-level, four-way tree, whose $K^3=64$ leaves are the Triforce addresses. Only the middle term has a direction. Under parity the even powers of $K$ are unchanged and the odd power changes sign, so the state $s$ is the parity signature of propagation:
 
-## Keep the discrete and continuous reads separate
+| Region | $s$ | $f(4,s)$ | Value | Reading |
+|---|---:|---|---:|---|
+| TetA | $+1$ | $1+4+16$ | **21** | full coupling depth; the exponent in $G$ |
+| Field Origin | $0$ | $1+0+16$ | **17** | coupling capacity, $K^2+1$; numerator of $17/13$ |
+| TetB | $-1$ | $1-4+16$ | **13** | spatial structure, $KD+1$; denominator of $17/13$ |
 
-The structural state $s$ is discrete. The continuous response uses a different variable $\sigma(x)=(x-1)/(x+1)$; replacing $s$ by $\sigma$ is a model construction, not a claim that a field has a fractional number of channels. The resulting capacity is normalized to the response $\mu$ on the next page.
+The three values are equally spaced by $K$, and the centre is the mean of the ends, $17=(21+13)/2$. With integer coefficients there is nothing to tune.
 
-A useful contemporary interpretation is to associate the grades with recursive contrasts and the 64 addresses with the registered read. The original polynomial does not itself specify the physical time evolution, the coupling strength or the source observable. See [the full derivation](01-coupling-polynomial-structural-states-derivation.md) and [the field equation](02-field-equation.md).
+## What the proofs show the polynomial is
 
-## Formal proof foundations — November 2026
+**A null rotation's character.** The [null-rotation proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) works out G's graded operator on blocks of size 1, 4 and 16. Each block is a Sierpiński matrix $A^{\otimes m}$, $A=\begin{pmatrix}1&0\\1&1\end{pmatrix}$. With the 4-block's two bits read as spinor indices, that block is a **null rotation**, a Lorentz transformation that fixes one light ray. Its character on a 4-vector is $\chi=|\mathrm{Tr}A|^2=4=K$, and on a rank-2 tensor $\chi^2$. So the graded trace on scalar ⊕ vector ⊕ tensor is
 
-The polynomial is not supported only by the values 13,17,21: the exact signed recursive counts and the operator character provide structural realizations. The 21 invariant contrasts are graded $1,4,16$; they are not 21 chronological steps. The BBP cyclotomic result is a separate exact identity and does not establish a native pi-driven Walsh generator.
+$$1+s\chi+\chi^2=f(K,s).$$
+
+The three states are distinct operators. TetA is the null rotation itself. TetB is that rotation composed with the total inversion $-1$, not spatial parity. The Field Origin is their even average. This gives an exact form to the original page's reading of $g=\eta\,e\,e$ as "a constraint, a frame and a connection". Null rotations sit exactly on the boundary between rotations ($\chi\le4$) and boosts ($\chi\ge4$).
+
+**A cyclotomic row.** The states are cyclotomic polynomials evaluated at $K$: $13=\Phi_6(K)$, $17=\Phi_4(K)$, $21=\Phi_3(K)$. In the [BBP ladder proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/bbp-coupling-polynomial-ladder/) they form one row of the ladder $X\to X^2$. The BBP formula for $\pi$ lives on that ladder, and closure together with TIME silence selects BBP among its kind.
+
+**The read's invariant directions.** In [Proof 26](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/), the complete read of the 64 addresses, reduced by the tetrad's order-three label rotation, leaves exactly **21 independent contrasts, in grades 1, 4 and 16**: the 21 points of the projective plane over $\mathbb F_4$. These are 21 invariant directions, not 21 time steps. The ratio $17/13=f(4,0)/f(4,-1)$ is inherited directly from the polynomial; no projection normalization is needed.
+
+## From discrete states to a continuous response
+
+$s$ is a discrete structural state. The continuous response uses the Möbius variable $\sigma(x)=(x-1)/(x+1)$, which runs from $-1$ (TetB, $x\to0$) through $0$ (Field Origin, $x=1$) to $+1$ (TetA, $x\to\infty$). It gives the continuous capacity
+
+$$f(x)=17+4\sigma=\frac{21x+13}{x+1},$$
+
+which is the [field equation](02-field-equation.md)'s capacity, normalized to $\mu=x/(1+x)$. This is a continuous interpolation through the three states. It does not claim a fractional number of channels. The [derivation page](01-coupling-polynomial-structural-states-derivation.md) gives the full argument.
+
+## What remains a premise
+
+The polynomial's structure and integers are now exact mathematics. The step to $G$ needs two premises, both stated in the root README and marked *proposed*: one factor of $\alpha$ per coupling level, and the combination rule (21 as exponent, 17/13 as ratio). Proof 26 supplies the conditional mechanism. If the read registers all 21 directions together, as one volume, with $|t|^2=\alpha$ per direction, the collective response is $(17/13)|t|^{42}$. The source vertex, the per-direction gain and the long-wave action that would select it are open.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [g null rotation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) | 41 | Sierpinski tensor blocks factor the Walsh read through a null rotation and boost; K=abs(Tr A)^2=4; graded diagonal count is 21. |
-| [recursive triforce closure](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-triforce-closure/) | 214 + Lean | Proof 23: canonical midpoint lattice admits full depth two, 64 paired addresses, 40/24 pointing parity and explicit A4-equivariant graded connection map, S4 obstruction. |
-| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: sufficient reads, exact susceptibility, reversible three-sweep Walsh, Sierpinski factorization, invariant grades 1/4/16, inventory conservation; conditional collective determinant normalization. |
-| [bbp coupling polynomial ladder](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/bbp-coupling-polynomial-ladder/) | 61 | Cyclotomic state row and BBP pole ladder; specified closure and TIME-silence conditions select the BBP formula within the analyzed class. |
+| [g null rotation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) | 41 | G's blocks are Sierpiński matrices, and the 4-block is a null rotation. $f(\chi,s)=1+s\chi+\chi^2$ is its graded character with $\chi=K=4$. TetA, TetB and the Field Origin are the null rotation, its composition with $-1$, and their even average. The Walsh read factors through the null rotation. |
+| [recursive triforce closure](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-triforce-closure/) | 214 + Lean | Proof 23: 64 paired addresses on the Flower lattice, the 40/24 pointing parity with structural traces 21/17/13, an explicit $A_4$-equivariant graded connection map, and the $S_4$ obstruction. |
+| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: the reversible three-sweep Walsh read, 21 invariant contrasts in grades 1/4/16, inventory conservation, the inherited ratio 17/13, and the conditional collective response $(17/13)|t|^{42}$. |
+| [bbp coupling polynomial ladder](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/bbp-coupling-polynomial-ladder/) | 61 | The states are $\Phi_6,\Phi_4,\Phi_3$ at $K$, one row of the ladder $X\to X^2$. BBP's denominator is the Field Origin column. TIME silence and closure select BBP. |
 
 ## Research continuity
 
 Related engine synthesis: **Coupling hierarchy; field equation**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/01-coupling-polynomial-structural-states.md) · Git blob `1cc915213b9718ec44fff78de64a4693fb9bdbaa`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/01-coupling-polynomial-structural-states.md) · Git blob `1cc915213b9718ec44fff78de64a4693fb9bdbaa`.
 
 ---
 

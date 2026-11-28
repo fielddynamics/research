@@ -1,38 +1,77 @@
 # Poisson Equation and Scale Invariance
 
 > **Visual research edition** · DOC-18 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/05-poisson-scale-invariance.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![Poisson Equation and Scale Invariance — explanatory diagram](../diagrams/02-gravitation/05-poisson-scale-invariance.svg)
 
-## A common local equation, not identical geometric objects
+**In one paragraph.** Field closure holds in atoms, stars, galaxies and clusters, so one rule must govern gravity at every level. The proofs make that rule exact, and they sharpen the claim. Gravity in GFD is **scale-universal**: the same settlement, registration and composition principle applies at each level. It is **not scale-invariant**: $a_0$ sets a crossover, and closure radii scale as $\lambda^{2/3}$ in a flat host. Each bound system registers its own field at its own closure surface, nested registrations telescope exactly, and the $4\pi$ of Poisson's equation is four tetrahedral faces of $\pi$ steradians each.
 
-The Newtonian law $\nabla^2\Phi=4\pi G\rho$ and the drained nonlinear AQUAL law share the same flux normalization. The $4\pi$ is the solid angle of a sphere in three Euclidean dimensions; four equal tetrahedral directional sectors each subtend $\pi$ steradians. This geometrical partition does not alone select a microscopic coupling strength. Define $G=(17/13)G_{\rm bare}$ only when that structural normalization is adopted; avoid applying the ratio a second time to an already effective $G$.
+## Where $4\pi$ comes from
 
-## Recursive field registration
+Gauss's law gives $\oint\mathbf g\cdot d\mathbf A=-4\pi GM$, and the textbook reads $4\pi$ as the area of the unit sphere. GFD reads it as tetrahedral closure: the four faces of a closed tetrahedral envelope each subtend $\pi$ steradians, so $4\pi=K\pi$. The [mountain-scale proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) makes this exact. The total flux through any envelope is $4\pi GM$. For a centred round mass each face carries exactly $\pi GM$. For an asymmetric object the faces differ only by its dipole, which vanishes for a sphere centred on the centre of mass, and part of its quadrupole, suppressed by $(s/R)^2$.
 
-The modern closure-of-closures construction provides a precise version of scale-universal accounting. For a fixed domain $D$ with boundary potential $f$, define $W_D[f]$ by minimizing the field energy with the prescribed trace. Its variation returns the boundary conormal flux. Shifting $f$ by a constant $C$ shifts the functional by $CM_D$ for fixed source mass. Therefore the registered mass is the derivative of the boundary functional along the constant mode.
+The structural ratio enters once:
 
-When adjacent subdomains share a boundary trace, internal flux terms cancel on minimization. A parent may use the child's boundary response without reopening each microscopic record. This is compositional closure; it does not prove that a galaxy is a geometrically enlarged tetrahedron or that all boundary information reduces to one scalar. Overlapping ownership requires a separate accounting rule.
+$$\nabla^2\Phi=K\pi\cdot\frac{K^2+1}{KD+1}\cdot G_{\rm bare}\,\rho=4\pi\,G\,\rho,\qquad G=\tfrac{17}{13}G_{\rm bare}.$$
 
-The same constitutive law can be applied at different scales under its regime assumptions, but a fixed acceleration $a_0$ means it is not generally invariant under arbitrary rescaling of length and acceleration. Deep-field asymptotic scaling and full scale universality are different statements.
+Measured $G$ already contains the 17/13. It must not be applied a second time.
 
-## Formal proof foundations — November 2026
+## One law at every level: the drained case
 
-**The scale-universal closure chain.** The NET Field proof selects the branch. The mountain-scale proof derives the ownership split from the action, proves nested sweep composition $B_kB_j=B_k$, and establishes the anisotropic homoeoid zero-interior-field result. The closure-surface proof locates the saddle radius $r_J^3=GM/(4\Omega^2-\kappa^2)$ and proves the subcritical confinement statement. Every field object closes, including a drained galaxy. Registration at the stagnation surface remains a premise, not the ownership split itself.
+For drained fields the linear Poisson equation becomes the AQUAL equation
+
+$$\nabla\cdot[\mu(|\nabla\Phi|/a_0)\nabla\Phi]=4\pi G\rho,\qquad \mu(x)=\frac{x}{1+x}.$$
+
+Its law is derived ([constitutive law](03-constitutive-law-mu-x.md)), and the equation is the quasi-static limit of the covariant action ([covariant completion](06-covariant-completion.md)). The original page's route is detailed balance: lossless, local closure with finite capacity, saturating one channel at a time. It gives the same function as the exchange-symmetry theorem.
+
+## Registration: closure of closures
+
+Each level registers with the next without the next having to reopen it.
+
+- **Boundary response.** For a domain $D$ with boundary potential $f$, minimize the field energy with that trace to get $W_D[f]$. Its variation returns the boundary flux. Shifting $f$ by a constant $C$ shifts $W_D$ by $CM_D$, so the registered mass is the derivative along the constant mode. When neighbouring subdomains share a trace, the internal fluxes cancel on minimization. A parent uses its child's boundary response without reopening the child's records.
+- **The ownership split is exact.** Each bound system sweeps its own mass onto its own closure sphere. The sweep leaves the field outside exact for any shape, and spheres may overlap and contain other systems. The law's term reads the **mountain**: the total field minus each system's own interior field. That mountain obeys the plain law on the swept density, while each system's own field is Newtonian with the bare $G$, the same for every law. Ownership, not region, decides. Spheres in the solar neighbourhood overlap with filling $\approx0.6$, above percolation.
+- **Registration is the sweep.** With the registered state held fixed, least-energy settlement fills the interior harmonically. This is exactly balayage (Dirichlet's principle), and the energy splits exactly.
+- **Nesting telescopes.** Nested envelopes compose as $B_kB_j=B_k$ (the strong Markov property of balayage). Each is a Poisson field with the same constant.
+- **Where closure sits.** The [closure-surface proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/closure-surface/) finds the surface from the field alone. The two stagnation saddles at $\pm r_J$, with $r_J^3=GM/(4\Omega^2-\kappa^2)$, fix a critical level $E_c=-\tfrac32GM/r_J$. Matter below $E_c$ never leaves its cell. The surface is anisotropic: $r_J\times\tfrac23r_J\times0.50\,r_J$ for the Sun.
+
+## Where the law acts at each level
+
+The [net-field rule](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/net-field-rule/) selects the branch:
+
+| Level | Field | Law inside |
+|---|---|---|
+| Atom, star system, binary, globular cluster | drainless | pure TetA: Newton and GR with the bare $G$ |
+| Galaxy | drained | $\mu(x)$ on its NET Field |
+| Galaxy within its host | closes and registers with the parent | as above, one level up |
+
+Every field object closes, drained or not. The drain decides only whether the law acts inside. Inside a star system the host acts only through free fall and its tide, about $10^{-18}\,\mathrm{m\,s^{-2}}$ at Saturn. The preferred-frame sector is empty there, so $\alpha_1=\alpha_2=0$.
+
+## Scale-universal, not scale-invariant
+
+| Claim | Status |
+|---|---|
+| The same closure, registration and composition rule at every level | theorem under the ownership model (mountain scale, Lean) |
+| Every factor in the field equation is a topological integer or $a_0$ | exact |
+| Self-similar hierarchy | **no**: in a flat host, stretching by $\lambda$ stretches a closure radius by $\lambda^{2/3}$, and $a_0$ sets the law's crossover. A Weyl rescaling is not a symmetry |
+| Deep-field asymptotic scaling ($v^4=GMa_0$) | exact limit, a separate statement |
+
+The remaining premise is narrow and stated: registration happens at the field's stagnation surface. Composition of drained fields beyond the Newtonian registration theorem, and moving relativistic interfaces, are open.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [net field rule](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/net-field-rule/) | 122 + Lean | Drainless/ drained law separation, equivalence of four no-drain conditions, host/free-fall split, shell and wide-binary predictions. |
-| [sst khronon preferred frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-khronon-preferred-frame/) | 24 + Lean | Time-leg preferred-foliation identification and stability conditions; khronon density equals phantom density in the specified limit. |
-| [sst mountain scale](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) | 34 + Lean | Ownership split from action, harmonic least-energy sweep, overlapping envelopes, telescoping, four leading ports, anisotropic shell result and field kink. |
-| [closure surface](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/closure-surface/) | 16 + Lean | Jacobi stagnation saddles define the energy barrier; below-critical matter remains in its connected cell, and the boundary is anisotropic. |
+| [net field rule](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/net-field-rule/) | 122 + Lean | $\mu$ acts only on drained fields. Four equivalent no-drain conditions. Applying $\mu$ to a star's field is forced to fail (Cassini). Globular clusters need the bare $G$ (>8σ). Wide binaries are Newtonian to $(s/r_J)^3$. |
+| [sst khronon preferred frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-khronon-preferred-frame/) | 24 + Lean | The galaxy's field is a flat slope inside a star system and the Sun a drainless dimple. The views meet at the Jacobi radius. The khronon carries the TetB share. $\alpha_1=\alpha_2=0$ inside star systems. |
+| [sst mountain scale](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) | 34 + Lean | The exact ownership split from the action, overlapping envelopes, four ports, $4\pi=K\pi$ face flux, telescoping $B_kB_j=B_k$, registration ⇒ balayage, scale universality ($\lambda^{2/3}$), and no anomalous Cassini quadrupole. |
+| [closure surface](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/closure-surface/) | 16 + Lean | The stagnation saddles at $\pm r_J$ and the critical level $E_c$. Subcritical matter is confined. The surface is anisotropic. The ownership rule reproduces itself. Tests: Oort cloud, α Cen, wide-binary edge, Palomar 14. |
 
 ## Research continuity
 
 Related engine synthesis: **Variational boundary flux; snapshot registration**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/05-poisson-scale-invariance.md) · Git blob `743da349feb8aff33f388bdf596fc2f7a6b20822`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/05-poisson-scale-invariance.md) · Git blob `743da349feb8aff33f388bdf596fc2f7a6b20822`.
 
 ---
 

@@ -1,41 +1,80 @@
 # G from Topology
 
 > **Visual research edition** · DOC-17 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/04-g-from-topology.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![G from Topology — explanatory diagram](../diagrams/02-gravitation/04-g-from-topology.svg)
 
-## A candidate normalization with three factors
+**In one paragraph.** Newton's constant has been measured since Cavendish and never calculated. GFD writes it from the integers of the coupling polynomial:
 
-The historical expression combines the structural ratio, dimensionless attenuation and a dimensional quantum scale:
+$$G=\frac{17}{13}\,\alpha^{21}\,\frac{\hbar c}{m_e^2}\left(1+\frac{\alpha}{2\pi}\right).$$
 
-$$G_{\rm tree}=\frac{17}{13}\alpha^{21}\frac{\hbar c}{m_e^2}.$$
+At tree level this is within 0.12% of the measured value. With the one-loop factor it is within **12 ppm, inside the 22 ppm uncertainty of $G$ itself**. Among **1,953 alternatives** of the same form it is the only one that lands in either window. The integers are exact mathematics. Proof 26 shows how a closure read produces exactly this shape. The step from shape to value rests on two stated premises.
 
-$\hbar c/m_e^2$ has units $\mathrm{m^3\,kg^{-1}\,s^{-2}}$. The prefactor is exact arithmetic from the polynomial. A change of one unit in the exponent multiplies the prediction by $\alpha$ or $1/\alpha$, making the proposed exponent highly constrained **if this formula is assumed**.
+## Three factors
 
-The historical correction multiplies the result by $1+\alpha/(2\pi)$. Its numerical closeness is a useful check, but borrowing the Schwinger factor does not derive a gravitational radiative correction. It must arise from the actual interaction and renormalization scheme.
+| Factor | Value | Origin |
+|---|---|---|
+| Prefactor | $17/13=f(4,0)/f(4,-1)=(K^2+1)/(KD+1)$ | Field Origin capacity over TetB structure. Letter 2: the parity-odd $K$ term is absent from the Christoffel sector, so 17 is the parity-even core the metric couples through |
+| Attenuation | $\alpha^{21}$, $21=f(4,+1)=1+4+16$ | one factor of $\alpha$ per coupling level, over the full depth |
+| Scale | $\hbar c/m_e^2$ | the dimensional anchor, in $\mathrm{m^3\,kg^{-1}\,s^{-2}}$ |
 
-## The modern proof boundary
+Written with the 3 + 1 structure visible:
 
-Proof 26 provides graded invariant dimensions 1, 4 and 16 and a conditional determinant attenuation. The native H36 Hamiltonian supplies a conservative dimensionless response but does not by itself choose the determinant source, the stiffness ratio or the absolute energy scale. The unitarity of the ideal junction precludes attenuation without an explicitly specified complementary channel. A physically independent prediction needs all three ingredients and their dimensions, rather than a numerical inversion of measured $G$.
+$$G=\frac{(3+1)^2+1}{3(3+1)+1}\;\alpha^{1+(3+1)+(3+1)^2}\;\frac{\hbar c}{m_e^2}.$$
 
-A regression test should log the input constants, their versions, the tree result, the correction, and residuals separately. Inverting measured $G$ for an exponent is a sensitivity diagnostic, not an independent prediction.
+## How tight it is
 
-## Formal proof foundations — November 2026
+| Test | Result |
+|---|---|
+| Tree level | $6.666\times10^{-11}$ against $6.6743\times10^{-11}$: 0.12% |
+| With $1+\alpha/2\pi$ | 12 ppm, inside $G$'s 22 ppm measurement uncertainty |
+| Neighbouring exponents | 20 gives 137× too large; 22 gives 137× too small |
+| Exponent from measured $G$ | $n=\log[(13/17)\,Gm_e^2/\hbar c]/\log\alpha\approx21.0$ |
+| Look-elsewhere | among 1,953 forms $(p/q)\alpha^n$ with $p,q\le21$ and $n=18$–24, only $17/13\cdot\alpha^{21}$ lands within 0.12%, and only it lands within 22 ppm with the loop factor ([`look_elsewhere_G.py`](../../research/g_from_topology/look_elsewhere_G.py)) |
 
-Proof 26 Revision 4 proves a reversible 64-address read, invariant contrast grades $1,4,16$, and a conditional collective determinant intensity $abs(t)^{42}$. The resulting normalization is $(17/13)\alpha^{21}$ if $abs(t)^2=\alpha$ and the native action reads the determinant. The ratio is inherited from the polynomial. This is an explicit mechanism-level conditional theorem, substantially beyond a numerical fit; independent physical gain and source selection are still open.
+The exponent is catastrophically sensitive. Each unit costs a factor of 137, so 21 is not one of many workable values. The tree-level residual, 0.12%, matches the Schwinger factor $\alpha/2\pi=0.116\%$. Including it closes the gap by two orders of magnitude with no new parameter. Identifying the residual as a one-loop correction is an interpretation. A gravitational radiative correction still has to be derived from the actual interaction.
+
+## What the proofs establish about the mechanism
+
+[Proof 26](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) starts from the formula as its target and asks how a closing field could produce it.
+
+1. **A read is necessary.** If settlement depends on the environment, a blind closure is impossible.
+2. **The read is three sweeps.** On the 64 Triforce addresses, the complete reversible read is the Walsh–Hadamard transform, factored into three commuting four-way stages, one per level of the Sierpiński subdivision.
+3. **Symmetry leaves 21 directions.** The tetrad's order-three rotation turns the four labels into $\mathbb F_4$. What survives is exactly **21 independent contrasts in grades 1, 4 and 16**, the 21 points of the projective plane over $\mathbb F_4$. This is the same 21 as in $G$'s exponent.
+4. **Finished blocks keep their mass.** A completed block contributes nothing to the contrasts and everything to the common record. A parent can therefore hold a closed child as one pointer.
+5. **The response has G's shape.** If all 21 directions register together, as one volume, the collective response is $(17/13)\,|t|^{42}$. The ratio $17/13$ is inherited directly from the polynomial. With $|t|^2=\alpha$ per direction, this is the tree-level formula.
+
+The [null-rotation proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) shows what G's graded operator is. Its blocks are Sierpiński matrices, the 4-block is a null rotation, and the traces 21, 17, 13 are that null rotation's graded character. G reads the diagonal; counting the filled cells instead misses by $10^{-150}$.
+
+## What remains a premise
+
+| Step | Status |
+|---|---|
+| The integers 21, 17, 13 and $\det(\alpha^I)=\alpha^{\mathrm{Tr}\,I}$ | exact |
+| The value of $G$ at tree level and one loop | matches measurement |
+| Uniqueness among 1,953 alternatives | computed |
+| 21 as the read's invariant directions; the 17/13 inheritance | theorem (Proof 26, Lean) |
+| One factor of $\alpha$ per coupling level | premise (the frame is built from null directions, so its coupling is photonic) |
+| The combination rule: 21 as exponent, 17/13 as ratio, read as a determinant | proposed; Proof 26 makes it conditional on three stated premises: the determinant source read, the per-direction gain, and the source vertex |
+
+Two further points constrain any future derivation. The native H36 Hamiltonian gives a conservative dimensionless response but does not by itself choose the source, the gain or the absolute scale. An ideal unitary junction cannot attenuate without an explicitly specified complementary channel. A regression test should log the input constants and their versions, the tree value, the correction and the residual separately. Inverting measured $G$ for an exponent is a sensitivity check, not a prediction.
+
+The same exponent gives the force hierarchy in one line. Electromagnetism couples through one level and gravity through 21, so their ratio is $\alpha^{20}\approx10^{-43}$. See [the force hierarchy](../03-fundamental-constants/04-inverse-square-emc2-force-hierarchy.md).
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [g null rotation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) | 41 | Sierpinski tensor blocks factor the Walsh read through a null rotation and boost; K=abs(Tr A)^2=4; graded diagonal count is 21. |
-| [recursive triforce closure](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-triforce-closure/) | 214 + Lean | Proof 23: canonical midpoint lattice admits full depth two, 64 paired addresses, 40/24 pointing parity and explicit A4-equivariant graded connection map, S4 obstruction. |
-| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: sufficient reads, exact susceptibility, reversible three-sweep Walsh, Sierpinski factorization, invariant grades 1/4/16, inventory conservation; conditional collective determinant normalization. |
+| [g null rotation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) | 41 | G's blocks are Sierpiński matrices and the 4-block is a null rotation. The traces 21/17/13 are its graded character with $\chi=K=4$. G reads the diagonal. The Walsh read factors through the null rotation. |
+| [recursive triforce closure](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-triforce-closure/) | 214 + Lean | Proof 23: 64 paired addresses, the 40/24 pointing parity with structural traces 21/17/13, and the $A_4$-equivariant graded connection map. |
+| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: the necessity of a read, the three-sweep Walsh read, 21 invariant contrasts in grades 1/4/16, inventory conservation, the inherited 17/13, the conditional $(17/13)|t|^{42}$, and the exact fixed-geometry vortex susceptibility. 36 Lean theorems. |
 
 ## Research continuity
 
 Related engine synthesis: **Coupling hierarchy; H36 resonance**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/04-g-from-topology.md) · Git blob `d32ce1c27cccfe64fced64f589b4f1e70f4a3c3b`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/04-g-from-topology.md) · Git blob `d32ce1c27cccfe64fced64f589b4f1e70f4a3c3b`.
 
 ---
 

@@ -1,40 +1,81 @@
 # Coupling Polynomial and Structural States — Derivation
 
 > **Visual research edition** · DOC-13 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/01-coupling-polynomial-structural-states-derivation.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![Coupling Polynomial and Structural States — Derivation — explanatory diagram](../diagrams/02-gravitation/01-coupling-polynomial-structural-states-derivation.svg)
 
-## What is derived, and from which premises?
+**In one paragraph.** The original page gives three routes to $f(K,s)=1+sK+K^2$: Pascal's row and self-duality, three physical constraints, and component counting in the Hassan–Rosen Hamiltonian. The proofs since then supply a fourth route, which is the strongest. **The polynomial is the graded character of a null rotation**, $1+s\chi+\chi^2$ with $\chi=|\mathrm{Tr}A|^2=4$. Its three states are three exact operators. This page sets out what each route establishes and how they fit together.
 
-The original derivation explores self-duality, three physical constraints, and bimetric Hamiltonian component counting. The common mathematical starting point is a three-level inventory: one origin register, $K$ face-level entries and $K^2$ ordered interaction entries. If only the middle grade changes with a discrete signed structural state $s$, the capacity function is
+## The common starting point
 
-$$f(K,s)=1+sK+K^2,\qquad s\in\{-1,0,+1\}.$$
+Every route uses the same three-level inventory:
 
-With $K=4$, the values are 13, 17 and 21. The midpoint identity is exact. It is important to state the assumptions explicitly: the choice of grades, the signed middle grade and linear addition. Symmetry of the endpoints alone does not determine these premises or select a unique physical coupling.
+- one origin register;
+- $K$ face-level entries, the only grade with a direction;
+- $K^2$ ordered interaction entries.
 
-## Connect the count to the modern read
+A signed state $s\in\{-1,0,+1\}$ acts only on the middle grade, so
 
-The three recursive address factors give 64 leaves. In the C3-invariant weighted prefix construction used in Proof 26, the dimensions of the nonconstant graded spaces are 1, 4 and 16. A uniform per-grade amplitude $t=\sqrt\alpha$ produces a determinant intensity $\alpha^{1+4+16}=\alpha^{21}$; it does not produce amplitude $\alpha^{21/2}$ in every channel. The determinant must be independently selected as the physical source read.
+$$f(K,s)=1+sK+K^2,\qquad f(4,s)\in\{13,17,21\},\qquad 17=\tfrac{21+13}{2}.$$
 
-The bimetric elementary symmetric polynomials supply contraction structures, but the coefficient $\beta_2=16$ is a GFD lock, not a universal consequence of ghost freedom. The historical three derivation routes should therefore be understood as distinct motivations for the structural ansatz. A native Hamiltonian calculation must derive the coupling weights, the ratio 17/13, and the source vertex without fitting the desired answer.
+## Route 1 — Pascal's row and self-duality (geometric)
 
-## Formal proof foundations — November 2026
+Row $K=4$ of Pascal's triangle, $1,4,6,4,1$, is the tetrahedron's full parts list. Its palindrome is self-duality: vertices and faces are both counted by $\binom41=\binom43=4$. That is why one propagation term, $sK$, stands for both. The interaction term equals the row sum, $K^2=2^K=16$.
 
-The structural states are the cyclotomic row $\Phi_6(K),\Phi_4(K),\Phi_3(K)$ in ascending order 13,17,21. The null-rotation proof establishes $K=|\mathrm{Tr}A|^2=4$ and the graded Sierpiński factorization. Proofs 23 and 26 independently recover the signed recursive counts and invariant grades. Revision 4 explicitly inherits $17/13=f(4,0)/f(4,-1)$; no ad hoc projection normalization is needed.
+**What it establishes.** This is a correct account of why the tetrahedron's counts collapse to three terms. One correction to the original: $K^2=2^K$ holds at $K=2$ as well as $K=4$, so this equality alone does not single out $K=4$. The independent $D=3$ theorems do that (see [Why k = 4](../01-foundations/03-why-k4-d3.md)).
+
+## Route 2 — three physical constraints (observational)
+
+- The two tensor polarisations of GW170817: $10-4-4=2$.
+- The simplex theorem: $K=D+1=4$.
+- Ghost-free bimetric coupling: two tetrads with a shared coupling point.
+
+Together these fix $K=4$ and the three-level structure, and they make $s$ the parity signature of the one odd-power term.
+
+**What it establishes.** Consistency of the polynomial with observation and with the bimetric literature. $K=4$ itself is now proved directly by the forced-frame and Hadamard theorems.
+
+## Route 3 — the Hassan–Rosen Hamiltonian (algebraic)
+
+The frame transition matrix $S=E^{-1}L$ has $K^2=16$ entries. Its elementary symmetric polynomials $e_0,e_1,e_2$ carry zero, one and two index contractions: existence, propagation, interaction. The $(3+1)\times(3+1)$ block structure of $S$ is the lapse, shift and triad decomposition. The original also checks the interaction term against data:
+
+$$\frac{a_0}{Gm_e/r_e^2}=\frac{1.22\times10^{-10}}{7.66\times10^{-12}}=15.93\approx K^2=16\quad(0.4\%).$$
+
+**What it establishes.** The contraction structure of bimetric gravity mirrors the three grades. The [bimetric-lock proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/bimetric-lock-constitutive-law/) records the limit of this route plainly. The lock $\beta=(1,0,16,0,1)$ gives the $g\leftrightarrow f$ symmetry, the total-inversion symmetry and the TetB share $\Omega/(1+\Omega)$. Hassan–Rosen is root-blind, however, and does not by itself produce $\mu(x)$. $\beta_2=16$ is GFD's lock, not a consequence of ghost freedom.
+
+## Route 4 — the null rotation (exact)
+
+The [null-rotation proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) gives the operator behind the count:
+
+1. G's graded blocks of size 1, 4 and 16 are Sierpiński matrices $A^{\otimes m}=e^L$, with $A=\begin{pmatrix}1&0\\1&1\end{pmatrix}$. G reads only their diagonal. Counting the filled cells instead ($1+9+81$) would miss G by about $10^{-150}$.
+2. With the 4-block's bits as spinor indices, $X\mapsto AXA^T$ is a **null rotation**: it fixes one light ray, and $(\Lambda-1)^3=0$.
+3. On scalar ⊕ vector ⊕ tensor, the graded character of a Lorentz element is $1+s\chi+\chi^2$. For the null rotation $\chi=|\mathrm{Tr}A|^2=4=K$, which gives 21, 17, 13.
+4. The three states are three operators. TetA is the null rotation. TetB is the null rotation composed with the total inversion $-1$; spatial parity would give 1, not 13. The Field Origin is their even average.
+5. The Walsh–Hadamard read factors as a null rotation, a boost of rapidity $\ln2$ with a $\pi$ twist, and the reverse null rotation. The archive's tetrad frame is the same read, and its legs are a Newman–Penrose null tetrad.
+
+The read alone has $\chi=0$ and gives 1, so the read cannot produce G's numbers by itself; the null rotation does.
+
+## How the routes connect to G
+
+The three address factors give $4^3=64$ leaves. [Proof 26](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) shows that the order-three-invariant contrasts of that read have dimensions 1, 4 and 16, which sum to 21. A uniform per-grade amplitude $t=\sqrt\alpha$, registered collectively as a determinant, gives intensity $\alpha^{1+4+16}=\alpha^{21}$. It does not give an amplitude $\alpha^{21/2}$ in every channel. The ratio $17/13=f(4,0)/f(4,-1)$ is inherited exactly.
+
+What remains to be derived from a native Hamiltonian is why the source read is a determinant, the per-direction gain, and the source vertex. These are the three premises on which the $G$ conclusion is conditional.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [bbp coupling polynomial ladder](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/bbp-coupling-polynomial-ladder/) | 61 | Cyclotomic state row and BBP pole ladder; specified closure and TIME-silence conditions select the BBP formula within the analyzed class. |
-| [g null rotation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) | 41 | Sierpinski tensor blocks factor the Walsh read through a null rotation and boost; K=abs(Tr A)^2=4; graded diagonal count is 21. |
-| [recursive triforce closure](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-triforce-closure/) | 214 + Lean | Proof 23: canonical midpoint lattice admits full depth two, 64 paired addresses, 40/24 pointing parity and explicit A4-equivariant graded connection map, S4 obstruction. |
-| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: sufficient reads, exact susceptibility, reversible three-sweep Walsh, Sierpinski factorization, invariant grades 1/4/16, inventory conservation; conditional collective determinant normalization. |
+| [g null rotation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) | 41 | The Sierpiński blocks are a null rotation, and $f(\chi,s)$ is its graded character with $\chi=K=4$. TetA, TetB and the Field Origin are exact operators. The Walsh read and the tetrad frame factor through the null rotation, and the frame's legs are a Newman–Penrose null tetrad. |
+| [bbp coupling polynomial ladder](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/bbp-coupling-polynomial-ladder/) | 61 | The states are $\Phi_6,\Phi_4,\Phi_3$ at $K$. The BBP pole ladder carries the Field Origin column (5, 17, 257). Closure and TIME silence select BBP. |
+| [recursive triforce closure](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-triforce-closure/) | 214 + Lean | Proof 23: 64 paired addresses, the 40/24 parity with structural traces 21/17/13, the $A_4$-equivariant graded connection map, and the $S_4$ obstruction. |
+| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: the three-sweep Walsh read, 21 invariant contrasts in grades 1/4/16, the inherited 17/13, and the conditional collective determinant response. |
+| [bimetric lock constitutive law](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/bimetric-lock-constitutive-law/) | 64 | What the Hassan–Rosen lock $\beta=(1,0,16,0,1)$ gives (symmetry, total inversion, the TetB share) and why it does not give $\mu(x)$. A documented negative result. |
 
 ## Research continuity
 
 Related engine synthesis: **Coupling hierarchy; recursive Walsh; falsification**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/01-coupling-polynomial-structural-states-derivation.md) · Git blob `9b1592b75a6783fa08c80faeedcd9ae16b72aa85`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/01-coupling-polynomial-structural-states-derivation.md) · Git blob `9b1592b75a6783fa08c80faeedcd9ae16b72aa85`.
 
 ---
 
