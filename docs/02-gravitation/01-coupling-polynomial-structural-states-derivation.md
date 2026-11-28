@@ -1,8 +1,50 @@
-# Coupling Polynomial and Structural States
+# Coupling Polynomial and Structural States — Derivation
 
-## Derivation
+> **Visual research edition** · DOC-13 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/01-coupling-polynomial-structural-states-derivation.md)
+> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
 
-### Introduction
+![Coupling Polynomial and Structural States — Derivation — explanatory diagram](../diagrams/02-gravitation/01-coupling-polynomial-structural-states-derivation.svg)
+
+## What is derived, and from which premises?
+
+The original derivation explores self-duality, three physical constraints, and bimetric Hamiltonian component counting. The common mathematical starting point is a three-level inventory: one origin register, $K$ face-level entries and $K^2$ ordered interaction entries. If only the middle grade changes with a discrete signed structural state $s$, the capacity function is
+
+$$f(K,s)=1+sK+K^2,\qquad s\in\{-1,0,+1\}.$$
+
+With $K=4$, the values are 13, 17 and 21. The midpoint identity is exact. It is important to state the assumptions explicitly: the choice of grades, the signed middle grade and linear addition. Symmetry of the endpoints alone does not determine these premises or select a unique physical coupling.
+
+## Connect the count to the modern read
+
+The three recursive address factors give 64 leaves. In the C3-invariant weighted prefix construction used in Proof 26, the dimensions of the nonconstant graded spaces are 1, 4 and 16. A uniform per-grade amplitude $t=\sqrt\alpha$ produces a determinant intensity $\alpha^{1+4+16}=\alpha^{21}$; it does not produce amplitude $\alpha^{21/2}$ in every channel. The determinant must be independently selected as the physical source read.
+
+The bimetric elementary symmetric polynomials supply contraction structures, but the coefficient $\beta_2=16$ is a GFD lock, not a universal consequence of ghost freedom. The historical three derivation routes should therefore be understood as distinct motivations for the structural ansatz. A native Hamiltonian calculation must derive the coupling weights, the ratio 17/13, and the source vertex without fitting the desired answer.
+
+## Formal proof foundations — November 2026
+
+The structural states are the cyclotomic row $\Phi_6(K),\Phi_4(K),\Phi_3(K)$ in ascending order 13,17,21. The null-rotation proof establishes $K=|\mathrm{Tr}A|^2=4$ and the graded Sierpiński factorization. Proofs 23 and 26 independently recover the signed recursive counts and invariant grades. Revision 4 explicitly inherits $17/13=f(4,0)/f(4,-1)$; no ad hoc projection normalization is needed.
+
+| Proof | Recorded checks | Result established |
+|---|---:|---|
+| [bbp coupling polynomial ladder](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/bbp-coupling-polynomial-ladder/) | 61 | Cyclotomic state row and BBP pole ladder; specified closure and TIME-silence conditions select the BBP formula within the analyzed class. |
+| [g null rotation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) | 41 | Sierpinski tensor blocks factor the Walsh read through a null rotation and boost; K=abs(Tr A)^2=4; graded diagonal count is 21. |
+| [recursive triforce closure](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-triforce-closure/) | 214 + Lean | Proof 23: canonical midpoint lattice admits full depth two, 64 paired addresses, 40/24 pointing parity and explicit A4-equivariant graded connection map, S4 obstruction. |
+| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: sufficient reads, exact susceptibility, reversible three-sweep Walsh, Sierpinski factorization, invariant grades 1/4/16, inventory conservation; conditional collective determinant normalization. |
+
+## Research continuity
+
+Related engine synthesis: **Coupling hierarchy; recursive Walsh; falsification**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
+
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/01-coupling-polynomial-structural-states-derivation.md) · Git blob `9b1592b75a6783fa08c80faeedcd9ae16b72aa85`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+
+---
+
+## Original treatment
+
+*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/01-coupling-polynomial-structural-states-derivation.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
+
+### Derivation
+
+#### Introduction
 
 The [overview page](01-coupling-polynomial-structural-states.md) introduced the coupling polynomial $f(K, s) = 1 + sK + K^2$ by building it from the inside out: one level for existence, one for propagation, one for interaction. You saw how it evaluates to 21, 17, and 13 at the three structural states, and how those three integers propagate through the rest of the framework.
 
@@ -22,7 +64,7 @@ Each derivation is self-contained. You can read any one of them independently. B
 
 ---
 
-### Derivation 1: Self-Duality and Pascal's Row
+#### Derivation 1: Self-Duality and Pascal's Row
 
 This derivation starts from the question that most readers ask first: why does the propagation term contain $K$? The number $K = 4$ is the face count of the tetrahedron. But a tetrahedron also has 4 vertices, 6 edges, and 1 body. Why does the face count appear in the polynomial rather than the vertex count, the edge count, or some other geometric quantity?
 
@@ -92,7 +134,7 @@ The coupling polynomial $f(K, s) = 1 + sK + K^2$ is the unique trinomial whose c
 
 ---
 
-### Derivation 2: Three Physical Constraints
+#### Derivation 2: Three Physical Constraints
 
 This derivation starts from the other direction. Instead of asking what the geometry allows, it asks what the observations require. Three well-established physical facts, each from a different domain of physics, independently force $K = 4$ and the three-term polynomial structure.
 
@@ -154,7 +196,7 @@ Three independent physical constraints, gravitational wave polarizations ($K = 4
 
 ---
 
-### Derivation 3: Component Counting in the Bimetric Hamiltonian
+#### Derivation 3: Component Counting in the Bimetric Hamiltonian
 
 This derivation does not argue that the polynomial should exist. It shows that it already does, written into the standard formalism of bimetric gravity.
 
@@ -230,7 +272,7 @@ The coupling polynomial $f(K) = 1 + K + K^2$ is already written into the Hassan-
 
 ---
 
-### Three Paths, One Polynomial
+#### Three Paths, One Polynomial
 
 The three derivations arrive at $f(K, s) = 1 + sK + K^2$ with $K = 4$ from entirely independent starting points.
 

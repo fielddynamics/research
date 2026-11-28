@@ -30,6 +30,6 @@ pytest tests/
   - **Four-port junction.** The equal-impedance scattering matrix S = J/2 − I is orthogonal and an involution, and −DSD is the normalized Hadamard matrix.
   - **Neighbour overlap.** W has rank 4, the central branch W_c has rank 1, and their central columns agree.
   - **Eight-address read.** The coupon-collector baseline is 8H₈ = 761/35 ≈ 21.743 draws.
-  - **Traceability and links.** The index holds exactly 150 distinct classes, each assigned once, and every relative link and diagram in the synthesis resolves.
+  - **Traceability and links.** The index holds exactly 150 distinct classes, each assigned once, and every relative link and diagram in `docs/` resolves.
 
 The 150 historical classes themselves are not installed or executed here; they live in the [DFP repository](https://github.com/fielddynamics/dfp-gravity-field-model).

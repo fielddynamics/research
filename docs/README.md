@@ -2,13 +2,19 @@
 
 `gravity` `general-relativity` `modified-gravity` `tetrad` `theoretical-physics` `cosmology` `documentation`
 
-**Jump to:** [Index](#index) · [Start here](#start-here) · [Foundations](#foundations) · [Gravitation](#gravitation) · [Fundamental Constants](#fundamental-constants) · [Galactic Dynamics](#galactic-dynamics) · [API Reference](#api-reference) · [Engine Synthesis](#engine-synthesis) · [Diagrams](#diagrams) · [Elsewhere in the repository](#elsewhere-in-the-repository)
+**Jump to:** [Index](#index) · [Start here](#start-here) · [Foundations](#foundations) · [Gravitation](#gravitation) · [Fundamental Constants](#fundamental-constants) · [Galactic Dynamics](#galactic-dynamics) · [API Reference](#api-reference) · [Engine Synthesis](#engine-synthesis) · [Formal proofs](#formal-proofs) · [Diagrams](#diagrams) · [Elsewhere in the repository](#elsewhere-in-the-repository)
 
 These pages are the written documentation of the Gravity Field Dynamics (GFD) framework, by Stephen Nelson, Field Dynamics Research. They were originally published at docs.fielddynamics.org and are reproduced here as plain Markdown so they remain readable on GitHub whether or not that site is online. Equations are written in LaTeX and render directly on GitHub.
+
+**November 2026 revision.** Each page in sections 0–5 now opens with a revised reading of the page: an explanatory diagram, the current proof results that bear on it, and evidence tags (below). The page as originally published follows in full under *Original treatment*, with its text unchanged. The [formal proof register](PROOF_REGISTER.md) maps the proofs to the pages; the revision's task register and verification record are in [`edition-notes/`](edition-notes/UPGRADE_TASKS.md).
+
+![From geometry to observation: a reading map for the documentation](diagrams/overview/reading-map.svg)
 
 Only completed pages are included. The documentation site also planned pages on nuclear physics, gauge and particle physics, quantum theory and cosmology, and several further gravitation topics; those exist only as outlines in the documentation repository and are not reproduced here. The research behind many of them is in [`research/`](../research/) and [`papers/`](../papers/).
 
 ## Index
+
+**Evidence tags used in the revised pages:** **[T]** exact mathematical statement · **[D]** derivation conditional on stated premises · **[E]** exploratory physical model · **[O]** observation or numerical correspondence.
 
 ### Sections at a glance
 
@@ -21,6 +27,7 @@ Only completed pages are included. The documentation site also planned pages on 
 | 4 | [Galactic Dynamics](#galactic-dynamics) | Rotation curves, mass decoding and the radial acceleration relation on SPARC | 3 | [Rotation Curves](04-galactic-dynamics/01-rotation-curves.md) |
 | 5 | [API Reference](#api-reference) | Endpoints of the documentation site's computation API | 3 | [Rotation Curves API](05-api-reference/01-api-rotation-curves.md) |
 | 6 | [Engine Synthesis](#engine-synthesis) | 150 historical DFP engine tests read alongside the current closure, vortex and coupling research | 14 | [Overview](06-engine-synthesis/README.md) |
+| — | [Formal proofs](#formal-proofs) | The proof register and the proof-to-page crosswalk | 1 | [Proof register](PROOF_REGISTER.md) |
 
 ### Reading paths
 
@@ -31,6 +38,7 @@ Only completed pages are included. The documentation site also planned pages on 
 | The gravitational law | [Coupling Polynomial](02-gravitation/01-coupling-polynomial-structural-states.md) → [The Field Equation](02-gravitation/02-field-equation.md) → [Constitutive Law μ(x)](02-gravitation/03-constitutive-law-mu-x.md) → [Covariant Completion](02-gravitation/06-covariant-completion.md) |
 | The constants | [Coupling Polynomial](02-gravitation/01-coupling-polynomial-structural-states.md) → [G from Topology](02-gravitation/04-g-from-topology.md) → [Fine Structure Constant α](03-fundamental-constants/01-fine-structure-constant-alpha.md) → [Electron Mass](03-fundamental-constants/02-electron-mass.md) → [Capstone Constants Suite](03-fundamental-constants/06-capstone-constants-suite.md) |
 | The data | [Rotation Curves](04-galactic-dynamics/01-rotation-curves.md) → [Decoded Velocity to Effective Mass](04-galactic-dynamics/02-decoded-velocity-to-effective-mass.md) → [Radial Acceleration Relation](04-galactic-dynamics/03-radial-acceleration-relation.md) |
+| The proofs behind the pages | [Formal proof register](PROOF_REGISTER.md) → [proof-to-page crosswalk](PROOF_TO_DOCUMENTATION.csv) → [`proofs/`](../proofs/README.md) |
 | The engine and its tests | [Engine Synthesis overview](06-engine-synthesis/README.md) → [Recursive Triforce](06-engine-synthesis/02-recursive-triforce-3-plus-1-and-64-address-closure.md) → [Falsification and acceptance gates](06-engine-synthesis/14-falsification-countermodels-and-research-acceptance-gates.md) → [test traceability](../tests/engine-synthesis/TEST_COVERAGE_INDEX.md) |
 
 ### Find by topic
@@ -54,6 +62,7 @@ Only completed pages are included. The documentation site also planned pages on 
 | Vortex picture | [The Other Root](00-start-here/01-the-other-root.md) · [Vortex circulation, through-flow and stability](06-engine-synthesis/07-vortex-circulation-through-flow-and-stability.md) |
 | π, BBP and the Walsh read | [Pi, BBP, binary addressing and Walsh spectral read](06-engine-synthesis/04-pi-bbp-binary-addressing-and-walsh-spectral-read.md) · [Deterministic engine ledger](06-engine-synthesis/03-deterministic-engine-ledger-and-snapshot-registration.md) |
 | Gravitational waves | [Tensor modes and continuum limit](06-engine-synthesis/13-gravitational-wave-tensor-modes-and-continuum-limit.md) |
+| Formal proofs and Lean audits | [Formal proof register](PROOF_REGISTER.md) · [proof-to-page crosswalk](PROOF_TO_DOCUMENTATION.csv) · [`proofs/`](../proofs/README.md) |
 | Tests, falsification and verification | [Falsification and acceptance gates](06-engine-synthesis/14-falsification-countermodels-and-research-acceptance-gates.md) · [test traceability](../tests/engine-synthesis/TEST_COVERAGE_INDEX.md) · [`tests/`](../tests/README.md) |
 
 ## Contents
@@ -143,12 +152,27 @@ The engine synthesis was written in this repository and is not part of the docs-
 
 <sub>[↑ Index](#index)</sub>
 
+## Formal proofs
+
+The [formal proof register](PROOF_REGISTER.md) lists each proof in the catalogue with its recorded checks, whether it is formalised in Lean, the result it establishes and its scope. The [proof-to-page crosswalk](PROOF_TO_DOCUMENTATION.csv) shows which proofs each page draws on, and every revised page carries its own proof table. The counts are those recorded in the proof catalogue at the time of the revision, not reruns.
+
+![The GFD mathematical proof architecture](diagrams/overview/formal-proof-architecture.svg)
+
+<sub>[↑ Index](#index)</sub>
+
 ## Diagrams
 
-Documentation figures are kept in [`diagrams/`](diagrams/), one subfolder per section. They are self-contained SVGs that render on GitHub in light and dark themes.
+Documentation figures are kept in [`diagrams/`](diagrams/), one subfolder per section, so `diagrams/02-gravitation/03-constitutive-law-mu-x.svg` belongs to `02-gravitation/03-constitutive-law-mu-x.md`. They are self-contained SVGs that render on GitHub in light and dark themes.
 
 | Folder | Figures |
 |---|---|
+| [`diagrams/overview/`](diagrams/overview/) | The reading map, the proof architecture and the design reference |
+| [`diagrams/00-start-here/`](diagrams/00-start-here/) | One figure per page, named after the page |
+| [`diagrams/01-foundations/`](diagrams/01-foundations/) | One figure per page, named after the page |
+| [`diagrams/02-gravitation/`](diagrams/02-gravitation/) | One figure per page, named after the page |
+| [`diagrams/03-fundamental-constants/`](diagrams/03-fundamental-constants/) | One figure per page, named after the page |
+| [`diagrams/04-galactic-dynamics/`](diagrams/04-galactic-dynamics/) | One figure per page, named after the page |
+| [`diagrams/05-api-reference/`](diagrams/05-api-reference/) | One figure per page, named after the page |
 | [`diagrams/engine-synthesis/`](diagrams/engine-synthesis/) | One figure per engine-synthesis chapter, 01–14 |
 | [`01-foundations/assets/`](01-foundations/assets/) | The original images of the Foundations pages |
 | [`../diagrams/`](../diagrams/) | Repository-wide framework diagrams |
@@ -183,4 +207,4 @@ python app.py
 
 Then open <http://localhost:5000/framework/>.
 
-The pages in this folder are a copy of the completed pages in that repository, taken in October 2026. If the two differ, the docs repository holds the source; changes made there are not synchronised here automatically.
+The pages in this folder are a copy of the completed pages in that repository, taken in October 2026. The November 2026 revision (diagrams, proof alignment and evidence tags) was made here and has not been applied to the docs repository; the original page text is preserved under each page's *Original treatment*.

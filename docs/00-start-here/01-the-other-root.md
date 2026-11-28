@@ -1,5 +1,52 @@
 # The Other Root
 
+> **Visual research edition** · DOC-02 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/00-start-here/01-the-other-root.md)
+> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+
+![The Other Root — explanatory diagram](../diagrams/00-start-here/01-the-other-root.svg)
+
+## A galaxy poses a question
+
+Imagine measuring the speed of stars as you move outward across a galaxy. A simple spherical model with most of its mass inside your orbit predicts a falling speed, $v\propto r^{-1/2}$. Observed outer rotation curves often stay approximately flat. This is the missing-mass problem. The standard cosmological explanation uses dark matter; GFD explores a different possibility: a nonlinear response of the gravitational field itself.
+
+Milgrom’s acceleration scale $a_0\sim1.2\times10^{-10}\,\mathrm{m\,s^{-2}}$ identifies the regime where the discrepancy becomes prominent. Define $x=g/a_0$ and the GFD response $\mu=x/(1+x)$. The spherical relation becomes
+
+$$g_{\rm bar}=\frac{g^2}{a_0+g},\qquad g=\frac{g_{\rm bar}+\sqrt{g_{\rm bar}^2+4a_0g_{\rm bar}}}{2}.$$
+
+The other quadratic root is negative when $g_{\rm bar}>0$ and is not a positive acceleration magnitude. The narrative's “other root” motivates a second sector; it should not be confused with proof that the negative root is a physically realized gravitational chamber.
+
+## The proposed mechanism
+
+GFD describes the field through TetA, the observable exterior, and TetB, a proposed interior sector coupled through the Field Origin. A galaxy is a bound field object in the current framework even when its exterior response is drained. The two-chamber picture is a hypothesis about the origin of the nonlinear law, whereas the spherical equation is a calculable prediction once the law is adopted.
+
+## A fair test
+
+Use the same photometric mass, distance, inclination and stellar mass-to-light conventions in every forward comparison. Use independently measured baryonic mass for the inverse comparison. Rotation curves alone cannot distinguish a microscopic GFD interpretation from the identical simple MOND interpolation. Lensing, external-field behaviour and cosmology provide separate tests. See [the constitutive law](../02-gravitation/03-constitutive-law-mu-x.md) and [rotation curves](../04-galactic-dynamics/01-rotation-curves.md).
+
+## Formal proof foundations — November 2026
+
+The missing-mass narrative now has a theorem-backed response: endpoint, exchange closure and degree-one coupling uniquely select the simple law within that class. The tug-of-war proof supplies the quiet/drive/brake diagnostic, while the NET Field and mountain proofs locate where the law acts. A galaxy is a bound field object that can possess a drain; an unbound tile is a different object. These results support a precise alternative to a phenomenological interpolation, without claiming that all cosmological evidence has been resolved.
+
+| Proof | Recorded checks | Result established |
+|---|---:|---|
+| [constitutive law exchange symmetry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-exchange-symmetry/) | 36 + Lean | Endpoint, exchange closure and degree-one coupling uniquely force mu=x/(1+x), including reciprocal inversion; premise counterexamples are supplied. |
+| [constitutive law tug of war](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-tug-of-war/) | 42 + Lean | Scalar share and exchange law, degree-one equivalence, quiet/drive/brake diagnostic, bound-law counterexample. |
+| [net field rule](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/net-field-rule/) | 122 + Lean | Drainless/ drained law separation, equivalence of four no-drain conditions, host/free-fall split, shell and wide-binary predictions. |
+| [sst mountain scale](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) | 34 + Lean | Ownership split from action, harmonic least-energy sweep, overlapping envelopes, telescoping, four leading ports, anisotropic shell result and field kink. |
+| [closure surface](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/closure-surface/) | 16 + Lean | Jacobi stagnation saddles define the energy barrier; below-critical matter remains in its connected cell, and the boundary is anisotropic. |
+
+## Research continuity
+
+Related engine synthesis: **Field equation; radial acceleration relation; bound/unbound states**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
+
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/00-start-here/01-the-other-root.md) · Git blob `bf87c14de917bdfb3a5181ed214e4e37c4715962`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+
+---
+
+## Original treatment
+
+*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/00-start-here/01-the-other-root.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
+
 *For ninety years astronomers have searched for the matter that holds galaxies together. A new reading of Einstein's equations suggests it was never missing. It was set aside.*
 
 **Stephen Nelson** · Field Dynamics Research
@@ -14,7 +61,7 @@ That is not what they found. Out at the edge, where the light fades almost to no
 
 It was as if the galaxies were holding on to their outer stars with far more gravity than the visible matter could supply. Something was missing, and the search for it became one of the great detective stories of modern science.
 
-## The case of the missing mass
+### The case of the missing mass
 
 Rubin was not the first to notice. In 1933 the Swiss astronomer Fritz Zwicky measured how fast galaxies were moving within the Coma cluster, a swarm of more than a thousand galaxies, and concluded that the cluster should have flown apart long ago unless it contained far more mass than it showed. He called the unseen material *dunkle Materie*: dark matter.
 
@@ -24,7 +71,7 @@ The idea has real successes, especially on the largest scales of the universe. B
 
 Absence of evidence is not evidence of absence. But after ninety years it is fair to ask whether we have been looking for the right thing.
 
-## Milgrom's clue
+### Milgrom's clue
 
 In 1983 the Israeli physicist Mordehai Milgrom noticed something about the galaxy data that a missing substance does not easily explain. The trouble always begins at the same *acceleration*.
 
@@ -49,7 +96,7 @@ Everything in our solar system sits far above the line, which is why Newton and 
 
 A missing substance would have to arrange itself, galaxy by galaxy, so that its effects always switched on at the same acceleration. That is a strange coincidence to ask of a cloud of particles. Milgrom proposed instead that gravity itself changes its behaviour below $a_0$.
 
-## The dial
+### The dial
 
 Milgrom's idea, made into a proper field theory with Jacob Bekenstein in 1984, is now called MOND, for Modified Newtonian Dynamics. Its heart is a single function, written $\mu$ and pronounced "mew", that acts like a dial.
 
@@ -63,7 +110,7 @@ MOND works remarkably well for individual galaxies. In 2016 Stacy McGaugh, Feder
 
 MOND has a gap of its own, though. It tells you what the dial must do at the two extremes, but not what it does in between. Infinitely many functions behave correctly at both ends, and for forty years the choice between them was made by hand. A theory that leaves a whole function free has, in effect, a free function in it.
 
-## The second root
+### The second root
 
 To see where Gravity Field Dynamics, or GFD, enters the story, start with an equation every schoolchild meets:
 
@@ -81,7 +128,7 @@ Physics has been here before. In 1928 Paul Dirac wrote down an equation for the 
 
 GFD asks the same question of Einstein's tetrad. What if the second root is not spare, but real?
 
-## Two tetrahedra in a cube
+### Two tetrahedra in a cube
 
 When you draw the four arrows of a tetrad in space, with the pattern its built-in geometry gives them, every pair of arrows alike and every arrow the same length, they are forced into a perfect shape: they point from the centre of a regular tetrahedron to its four corners. The mirror-image root points to the opposite four corners. Together the two tetrahedra interlock to form an eight-pointed star, the stellated octahedron, which fits exactly inside a cube, each tetrahedron taking alternate corners.
 
@@ -89,7 +136,7 @@ GFD calls the two tetrahedra TetA and TetB. TetA is the root general relativity 
 
 The claim is that gravity's field is shared between these two chambers, and that the dial $\mu$ measures the share carried by TetA. When $\mu = 1$, TetA carries everything, and gravity is exactly Einstein's. When $\mu$ is small, most of the field sits in TetB. What astronomers have been calling dark matter is, in this picture, TetB's share of the field: real gravity, from the root that was set aside.
 
-## A tug of war
+### A tug of war
 
 Here is the simplest way to see what the dial does. Picture a rope with a flag tied at its middle, and two teams pulling on it from opposite ends. However hard they pull, the rope never gets longer; all that changes is how much of it each team holds.
 
@@ -107,7 +154,7 @@ $$g = \mu\,g + \mu\,a_0.$$
 
 TetA carries the familiar Newtonian part, $\mu g$. TetB carries $\mu a_0$, which can grow towards $a_0$ but can never exceed it, however much mass is present. The extra gravity has a ceiling, and the ceiling is $a_0$.
 
-## The vortex
+### The vortex
 
 Watch water drain from a bathtub. It rarely goes straight down. Any slight swirl in the water is concentrated as it moves inward, and the column of water is stretched as it falls through the drain, which spins it faster still. A small leaf floating on the surface rides the flow and traces its shape, but the leaf does not set the strength of the vortex. The drain does. Close the drain, and the swirl slowly spreads and dies.
 
@@ -117,7 +164,7 @@ Fluid physics even supplies an exact picture of a steady drain. In 1948 the Dutc
 
 If galaxies are vortices with a TetB drain, why does the solar system show no trace of it? Two reasons. First, every object's own TetB stays inside it, and from outside, gravity reports only the total; the Sun's share is simply part of the Sun's measured pull. Second, the whole solar system rides inside the galaxy's vortex like a pebble in a stream. Zoom in on the pebble and the water around it looks level, because everything nearby is carried along together. Zoom out to the whole galaxy and you can see the stream running downhill. The galaxy's TetB is real, but across something as small as the solar system it is perfectly flat.
 
-## Quiet, drive and brake
+### Quiet, drive and brake
 
 The tug of war gives a new way to read a galaxy. If you know how fast its stars move, you can work out the total gravitational pull at each distance from its centre. If you know how much starlight and gas it holds, you can work out the pull of its visible matter. A companion paper in the archive turns the observed speeds into a "decoded" mass using the dial, and compares it with the mass counted from the light.
 
@@ -125,7 +172,7 @@ The tug-of-war picture says exactly what that comparison measures. At each radiu
 
 The same arithmetic explains why we only see this in galaxies. A given change in TetB's pull shifts the decoded mass by tens of per cent in a galaxy's faint outskirts, but by parts in ten million where gravity is strong. Drive and brake are invisible in the solar system for the same reason TetB is.
 
-## How to test it fairly
+### How to test it fairly
 
 Any new idea about gravity has to be testable, and this one has a subtlety worth spelling out. Because the observed speed of a star already includes TetB's share, any law of gravity at all, looked at one galaxy at a time, can be made to look like GFD with some amount of drive or brake. Fitting rotation curves galaxy by galaxy cannot tell the difference.
 
@@ -133,7 +180,7 @@ What can tell the difference is the pattern across many galaxies. If GFD's law w
 
 The test has pitfalls of its own. Measurement errors in a star's speed enter both sides of the comparison and can masquerade as drive or brake at the extremes, so any honest analysis must simulate those errors first. And because $a_0$ was itself measured from galaxies, only the shape of the result counts as evidence, not its overall level. But the test is clear, and the data to run it already exist.
 
-## What is proven, and what is not
+### What is proven, and what is not
 
 It is worth being precise about what this story rests on, because the difference between mathematics and physics matters here.
 
@@ -141,7 +188,7 @@ The mathematics is solid. That the tetrad equation has two roots, that they are 
 
 The physics rests on a small number of clearly stated premises. That the second root is physically real is the central one. That TetB's strength is a fixed acceleration, $a_0$, is another, and its numerical value is measured, not derived. That galaxies are vortices with a TetB drain is the framework's picture, consistent with the equations but not yet derived from them. These are claims to be tested, and the stacked-galaxy test above is one way to test them.
 
-## The root that was set aside
+### The root that was set aside
 
 There is something quietly satisfying in the shape of this story. For ninety years astronomers have looked for the missing mass in the sky and in detectors deep underground. GFD suggests looking somewhere else: in the algebra of an equation we have been using for a century, at the root we chose not to keep.
 
@@ -149,7 +196,7 @@ Einstein's equations are not wrong in this picture. They are exactly right for T
 
 ---
 
-### Further reading
+#### Further reading
 
 - V. C. Rubin and W. K. Ford, *Rotation of the Andromeda Nebula from a Spectroscopic Survey of Emission Regions*, Astrophysical Journal 159, 379 (1970).
 - F. Zwicky, *Die Rotverschiebung von extragalaktischen Nebeln*, Helvetica Physica Acta 6, 110 (1933).
