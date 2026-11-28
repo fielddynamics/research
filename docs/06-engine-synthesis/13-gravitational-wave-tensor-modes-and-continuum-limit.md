@@ -21,7 +21,7 @@ The proof catalogue now settles part of what this note treats as open. Engine te
 | Established | Proof |
 |---|---|
 | In the SST the tensor sector is carried by the Einstein–Hilbert term. The static weak field gives $\Psi=\Phi$ ($\gamma=1$), and the FLRW background is exactly GR. | [sst covariant time leg](../../proofs/sst-covariant-time-leg/) |
-| The four-bond tight frame behind the leading isotropy $\lambda_-=2|\mathbf k|^2/3$ is proved (closure plus isotropy of the Hadamard frame). | [hadamard cube frame](../../proofs/hadamard-cube-frame/) |
+| The four-bond tight frame behind the leading isotropy $\lambda_-=2\lvert \mathbf k\rvert ^2/3$ is proved (closure plus isotropy of the Hadamard frame). | [hadamard cube frame](../../proofs/hadamard-cube-frame/) |
 | Inside star systems the preferred-frame sector is empty, so $\alpha_1=\alpha_2=0$; steady discs are exact. | [sst khronon preferred frame](../../proofs/sst-khronon-preferred-frame/) |
 
 ## Historical test traceability

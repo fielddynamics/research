@@ -22,7 +22,7 @@ The proof catalogue now settles part of what this note treats as open. Engine te
 
 | Established | Proof |
 |---|---|
-| For every tetrahedrally symmetric Hamiltonian on the stated graphs there are exactly three vortices and three antivortices about each axis, stationary states with exact current $I=(E-\Delta_f-2h)|\rho|^2$ through the Field Origin. This supplies the closed ring currents and zero-circulation control requested above. | [vortices of the stellated octahedron](../../proofs/vortices-of-the-stellated-octahedron/) |
+| For every tetrahedrally symmetric Hamiltonian on the stated graphs there are exactly three vortices and three antivortices about each axis, stationary states with exact current $I=(E-\Delta_f-2h)\lvert \rho\rvert ^2$ through the Field Origin. This supplies the closed ring currents and zero-circulation control requested above. | [vortices of the stellated octahedron](../../proofs/vortices-of-the-stellated-octahedron/) |
 | The 2π/4π test requested above has a proved answer in the closed frame: uniform transport round every Hamiltonian cycle of the cube is the identity on vectors and exactly $-1$ on spinors. With TetB steps transposed, the closure is chiral with exact angles. | [chiral holonomy closed frame](../../proofs/chiral-holonomy-closed-frame/) |
 | Proofs 24 and 25 reconstruct the flywheel current and the core incidence from five realizations of one tetrahedral Gram matrix. | [tetrad flywheel convergence](../../proofs/tetrad-flywheel-convergence/) |
 

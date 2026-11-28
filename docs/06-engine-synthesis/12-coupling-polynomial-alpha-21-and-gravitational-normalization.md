@@ -26,8 +26,8 @@ The proof catalogue now settles part of what this note treats as open. Engine te
 
 | Established | Proof |
 |---|---|
-| 21, 17 and 13 are the graded character $1+s\chi+\chi^2$ of a null rotation, $\chi=|\mathrm{Tr}A|^2=4$. TetA, TetB and the Field Origin are three exact operators, and $G$ reads the Sierpiński blocks' diagonal. | [g null rotation](../../proofs/g-null-rotation/) |
-| The 21 is the dimension of the read's order-three-invariant contrast space (the 21 points of $PG(2,4)$). 17/13 is inherited as $f(4,0)/f(4,-1)$ with no ad hoc normalization, and the collective response $(17/13)|t|^{42}$ follows if the native action reads the determinant. 36 Lean theorems. | [recursive field closure response](../../proofs/recursive-field-closure-response/) |
+| 21, 17 and 13 are the graded character $1+s\chi+\chi^2$ of a null rotation, $\chi=\lvert \mathrm{Tr}A\rvert ^2=4$. TetA, TetB and the Field Origin are three exact operators, and $G$ reads the Sierpiński blocks' diagonal. | [g null rotation](../../proofs/g-null-rotation/) |
+| The 21 is the dimension of the read's order-three-invariant contrast space (the 21 points of $PG(2,4)$). 17/13 is inherited as $f(4,0)/f(4,-1)$ with no ad hoc normalization, and the collective response $(17/13)\lvert t\rvert ^{42}$ follows if the native action reads the determinant. 36 Lean theorems. | [recursive field closure response](../../proofs/recursive-field-closure-response/) |
 
 ## Historical test traceability
 

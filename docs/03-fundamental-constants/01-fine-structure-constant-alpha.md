@@ -58,7 +58,7 @@ None of these proofs derives the measured $\alpha$ from an electromagnetic actio
 |---|---:|---|
 | [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | The two tetrahedra are the cube's parity classes. The bordered simplex is a Hadamard matrix. The Walsh matrix is parity × frame. |
 | [recursive triforce closure](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-triforce-closure/) | 214 + Lean | Proof 23: 64 paired addresses, the 40/24 parity, the graded connection map, and the $S_4$ obstruction. |
-| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: the three-sweep Walsh read, 21 invariant contrasts in grades 1/4/16, and the conditional collective response with $|t|^2=\alpha$. |
+| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: the three-sweep Walsh read, 21 invariant contrasts in grades 1/4/16, and the conditional collective response with $\lvert t\rvert ^2=\alpha$. |
 
 ## Research continuity
 

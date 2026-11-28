@@ -25,7 +25,7 @@ The proof catalogue now settles part of what this note treats as open. Engine te
 | Established | Proof |
 |---|---|
 | The chambers are not only an address convention. A tetrad's legs drawn in three dimensions are **forced** to the regular tetrahedron, and $D=K-1=3$ is the only dimension with exactly one shape. | [forced tetrahedral frame](../../proofs/forced-tetrahedral-frame/) |
-| Exactly two of the sixteen half-space selections are bounded, TetA and TetB. Their intersection is the octahedron $|x|+|y|+|z|\le1$, the core used for the eight-ring model. | [half space two bounded regions](../../proofs/half-space-two-bounded-regions/) |
+| Exactly two of the sixteen half-space selections are bounded, TetA and TetB. Their intersection is the octahedron $\lvert x\rvert +\lvert y\rvert +\lvert z\rvert \le1$, the core used for the eight-ring model. | [half space two bounded regions](../../proofs/half-space-two-bounded-regions/) |
 | The two chambers are the parity classes $xyz=\pm1$, and $\mathrm{Sym}(S)=\mathrm{Sym}(\mathrm{TetA})\times\{\pm I\}$, which answers the chamber-preserving versus chamber-exchanging split proposed above. | [gram matrix tetrad equation](../../proofs/gram-matrix-tetrad-equation/) |
 | A cube simplex bordered by ones is exactly a Hadamard matrix, and a simplex with its parity image fills the cube only at $D=3$. | [hadamard cube frame](../../proofs/hadamard-cube-frame/) |
 

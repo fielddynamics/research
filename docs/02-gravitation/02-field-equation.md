@@ -44,7 +44,7 @@ Three objects are easily confused, so keep them apart:
 |---|---|---|
 | $f(x)$ | coupling capacity, between 13 and 21 | dimensionless |
 | $\mu(x)$ | TetA share, the normalized response, between 0 and 1 | dimensionless |
-| $\nabla\cdot[\mu(|\nabla\Phi|/a_0)\nabla\Phi]=4\pi G\rho$ | the quasi-static field equation that uses $\mu$ | acceleration |
+| $\nabla\cdot[\mu(\lvert \nabla\Phi\rvert /a_0)\nabla\Phi]=4\pi G\rho$ | the quasi-static field equation that uses $\mu$ | acceleration |
 
 The field equation is not assumed. It is the quasi-static weak-field limit of the covariant action (the SST), derived in the [quasi-static proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/). The same proof gives the spherical relation $g_s=g_t^2/(a_0+g_t)$ with its forward solver and decoder, the BTFR $v^4=GMa_0$, the TetB share $a_0\mu<a_0$, and $\gamma=1$. The [AQUAL proof](../../proofs/aqual-energy-functional/) shows that the equation is well posed: its energy is $C^2$ and strictly convex, so solutions are unique for given boundary values.
 

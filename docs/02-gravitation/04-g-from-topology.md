@@ -68,7 +68,7 @@ The same exponent gives the force hierarchy in one line. Electromagnetism couple
 |---|---:|---|
 | [g null rotation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) | 41 | G's blocks are Sierpiński matrices and the 4-block is a null rotation. The traces 21/17/13 are its graded character with $\chi=K=4$. G reads the diagonal. The Walsh read factors through the null rotation. |
 | [recursive triforce closure](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-triforce-closure/) | 214 + Lean | Proof 23: 64 paired addresses, the 40/24 pointing parity with structural traces 21/17/13, and the $A_4$-equivariant graded connection map. |
-| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: the necessity of a read, the three-sweep Walsh read, 21 invariant contrasts in grades 1/4/16, inventory conservation, the inherited 17/13, the conditional $(17/13)|t|^{42}$, and the exact fixed-geometry vortex susceptibility. 36 Lean theorems. |
+| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: the necessity of a read, the three-sweep Walsh read, 21 invariant contrasts in grades 1/4/16, inventory conservation, the inherited 17/13, the conditional $(17/13)\lvert t\rvert ^{42}$, and the exact fixed-geometry vortex susceptibility. 36 Lean theorems. |
 
 ## Research continuity
 
