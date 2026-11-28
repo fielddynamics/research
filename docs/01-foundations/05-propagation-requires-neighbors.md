@@ -1,7 +1,51 @@
 # Propagation Requires Neighbors
 
+> **Visual research edition** · DOC-07 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/05-propagation-requires-neighbors.md)
+> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+
+![Propagation Requires Neighbors — explanatory diagram](../diagrams/01-foundations/05-propagation-requires-neighbors.svg)
+
+## Four reciprocal connections as a candidate mesh
+
+Choose the unit tetrahedral directions $\mathbf n_i=(\pm1,\pm1,\pm1)/\sqrt3$ with an even number of minus signs. An alternating pair of origin sublattices, with directions reversed on the second, realizes four reciprocal bonds per site (diamond topology). The twelve second-neighbour displacement directions are differences of distinct first-neighbour directions. This is not twelve direct contacts.
+
+Let $\ell$ denote bond length. The graph Laplacian has Bloch branches $4\pm|\sum_i e^{i\ell\mathbf k\cdot\mathbf n_i}|$. Near zero wavevector, the lower branch is
+
+$$\lambda_-=\tfrac23\ell^2|\mathbf k|^2+O(\ell^4|\mathbf k|^4).$$
+
+This establishes leading isotropy for the candidate graph. It does not establish the physical propagation speed or a spin-2 wave equation. Higher-order anisotropy is a concrete test target.
+
+## Packing is not connectivity
+
+The historical claim of four active and eight inactive contacts in a twelve-contact shell is a hypothesis, not a consequence of ordinary equal-sphere packing. Regular tetrahedral first directions cannot be selected as four exact FCC nearest directions. The research alternatives include overlapping spherical envelopes, corner-origin spacing and face-bisector spacing. Distinguish the active graph from envelope overlap.
+
+The next step is to use exact Triforce overlaps as reciprocal interface kernels and measure the local flux ledger. Propagation in a continuum does not require a discrete material substrate; this construction is a proposed discrete realization of locality.
+
+## Formal proof foundations — November 2026
+
+Proof 26 establishes a sufficient-read criterion and exact recursive registration; the collective proof establishes that independent nonlinear face commits are inadequate in general. The mountain-scale theorem gives four leading boundary channels (clock and three free-fall components) for a registered object. These are concrete mathematical reasons to investigate the four-port architecture; the physical intercell propagation generator remains a separate target.
+
+| Proof | Recorded checks | Result established |
+|---|---:|---|
+| [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | The bordered sign simplex is Hadamard; closure and isotropy follow. A simplex and its parity partner exhaust the cube only in D=3; W8 factors into parity and frame. |
+| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: sufficient reads, exact susceptibility, reversible three-sweep Walsh, Sierpinski factorization, invariant grades 1/4/16, inventory conservation; conditional collective determinant normalization. |
+| [collective tetrad settlement](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) | 90 | Independent-face obstruction, normalized permutation-invariant quadratic capacity, shared-vacancy vector equilibrium, AQUAL elimination, rank-3 cross-face susceptibility, lossless completed registration. |
+| [sst mountain scale](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) | 34 + Lean | Ownership split from action, harmonic least-energy sweep, overlapping envelopes, telescoping, four leading ports, anisotropic shell result and field kink. |
+
+## Research continuity
+
+Related engine synthesis: **Four-port neighbour coupling; H36 resonance**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
+
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/05-propagation-requires-neighbors.md) · Git blob `fdeab2ff422701fa240390c40bf002ef53e1ed0b`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+
+---
+
+## Original treatment
+
+*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/05-propagation-requires-neighbors.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
+
 The previous pages established that the gravitational field must close, and that closure in three dimensions requires the tetrahedron, a dual pair of them, interlocking as the stellated octahedron. But we moved quickly from "the field has parts" to "the parts have geometry." This page steps back to examine the link between those two ideas more carefully, because it is the most important link in the entire chain.
-## Field Propagation and Field Neighbours
+### Field Propagation and Field Neighbours
 
 Consider how an ocean wave moves across open water. No single water molecule travels from shore to shore. Instead, each molecule pushes its immediate neighbours, and those neighbours push theirs, and the wave passes forward through a chain of local interactions. The wave exists because the water has structure: molecules arranged in proximity, each one coupled to the ones around it.
 
@@ -11,7 +55,7 @@ LIGO detected gravitational waves. Therefore gravity has neighbours. Therefore t
 
 The gravitational field has parts. And those parts have geometry.
 
-## Field Organisation: The k = 4 Topology
+### Field Organisation: The k = 4 Topology
 
 If the gravitational field is a topology of locally coupled regions, the next question is immediate: how are those regions organised? How many neighbours does each field region couple to? Is the arrangement random, or does it follow a rule?
 
@@ -27,7 +71,7 @@ Each field region couples to exactly four neighbours through four shared boundar
 
 [INSERT FIGURE 1]
 
-## Why This Matters
+### Why This Matters
 
 The argument has a logical structure that is worth stating plainly, because it carries the weight of everything that follows.
 

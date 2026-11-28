@@ -1,6 +1,58 @@
 # Capstone Constants Suite
 
-## One Equation, One Geometry, Zero Free Parameters
+> **Visual research edition** · DOC-25 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/06-capstone-constants-suite.md)
+> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+
+![Capstone Constants Suite — explanatory diagram](../diagrams/03-fundamental-constants/06-capstone-constants-suite.svg)
+
+## A dependency-aware summary
+
+The original capstone presents a single geometric framework for several physical constants. To make the comparisons reusable, classify what is exact, what follows from adopted equations and what must be independently derived.
+
+| Quantity | Relationship | Evidence status |
+|---|---|---|
+| $D,K$ | $2(D+1)=2^D$, $K=D+1$ | [T] conditional on address premise |
+| $13,17,21$ | $1+sK+K^2$ | [T] arithmetic |
+| $\mu$ | $x/(1+x)$ | [D] chosen response; observable comparison |
+| $\alpha^{-1}$ | $137+1/28$ | [E/O] numerical candidate |
+| $G$ | $(17/13)\alpha^{21}\hbar c/m_e^2$ | [D/E] source and stiffness selection open |
+| $m_e,r_e$ | two closure/EM equations | [D] scale inputs required |
+| $a_0,H$ | electron and horizon relationships | [D/E] independent inputs matter |
+| spin | candidate aperture correspondence | [E] spinor dynamics open |
+
+## How to avoid accidental circularity
+
+Record which physical constants are measured inputs in each calculation. Do not compare a value reconstructed from itself as an independent measurement. Use the historical residuals as regression targets, with uncertainty and unit metadata. A no-per-galaxy-fit prediction is not equivalent to a parameter-free derivation of every physical constant.
+
+The modern research program can now target the missing edges in the dependency graph: native interface dynamics, collective source selection, dimensional stiffness, causal time and physical tensor modes. The capstone should be a living research index, not a claim that every open mechanism is settled.
+
+## Formal proof foundations — November 2026
+
+The capstone should distinguish four levels: proved finite geometry, proved conditional constitutive/action theorems, conditional operator normalization, and numerical comparisons. Proof 26 gives the exact determinant construction with specified premises; it is not just an exponent coincidence. The collective proof adds a new vector settlement mechanism but inherits a0 and G. This keeps the contributions visible without claiming independent normalization where inputs are shared.
+
+| Proof | Recorded checks | Result established |
+|---|---:|---|
+| [forced tetrahedral frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/forced-tetrahedral-frame/) | 36 + Lean | Equal-length distinct spatial legs with equal pair relations force the regular tetrahedral Gram, unique up to O(3); closure follows. |
+| [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | The bordered sign simplex is Hadamard; closure and isotropy follow. A simplex and its parity partner exhaust the cube only in D=3; W8 factors into parity and frame. |
+| [constitutive law exchange symmetry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-exchange-symmetry/) | 36 + Lean | Endpoint, exchange closure and degree-one coupling uniquely force mu=x/(1+x), including reciprocal inversion; premise counterexamples are supplied. |
+| [aqual energy functional](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/aqual-energy-functional/) | 32 + Lean | Unique normalized F(y), Newtonian/deep expansions, C2 strictly convex gradient energy, ellipticity away from zero gradient and Dirichlet uniqueness. |
+| [g null rotation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) | 41 | Sierpinski tensor blocks factor the Walsh read through a null rotation and boost; K=abs(Tr A)^2=4; graded diagonal count is 21. |
+| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: sufficient reads, exact susceptibility, reversible three-sweep Walsh, Sierpinski factorization, invariant grades 1/4/16, inventory conservation; conditional collective determinant normalization. |
+| [collective tetrad settlement](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) | 90 | Independent-face obstruction, normalized permutation-invariant quadratic capacity, shared-vacancy vector equilibrium, AQUAL elimination, rank-3 cross-face susceptibility, lossless completed registration. |
+
+## Research continuity
+
+Related engine synthesis: **Coupling hierarchy; falsification; action**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
+
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/06-capstone-constants-suite.md) · Git blob `2ad9984626d0a03675c88fa28597580ff28f441d`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+
+---
+
+## Original treatment
+
+*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/06-capstone-constants-suite.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
+
+### One Equation, One Geometry, Zero Free Parameters
 
 Everything in this framework begins with a single equation:
 
@@ -10,7 +62,7 @@ This equation has one positive integer solution: D = 3. From it, two structural 
 
 No parameter in this table is fitted to data. The only empirical inputs are three measured quantities needed to set units: hbar (the quantum of action), c (the speed of light), and one mass scale m_e (which the topology itself recovers to 0.1%). Every pure number, every integer, every ratio, every exponent, is derived from K = 4 and D = 3.
 
-## The Constants
+### The Constants
 
 | Quantity | GFD Prediction | Measured Value | Agreement | How It's Derived |
 |---|---|---|---|---|
@@ -23,7 +75,7 @@ No parameter in this table is fitted to data. The only empirical inputs are thre
 | **Constitutive law mu(x)** | x/(x+1) | Best fit SPARC data | < 5% residuals | Unique solution: lossless, local, single channel closure |
 | **Classical electron radius r_e** | 2.82 fm | 2.818 fm | 0.1% | Three independent routes converge |
 
-## The Fundamental Equations
+### The Fundamental Equations
 
 | Equation | Standard Form | From Topology | Origin |
 |---|---|---|---|
@@ -34,7 +86,7 @@ No parameter in this table is fitted to data. The only empirical inputs are thre
 | **3+1 decomposition** | 3 space + 1 time | 6 spatial faces + 2 temporal faces per stellated octahedron | Face structure geometry |
 | **Spin 1/2** | S = hbar/2 | Temporal fraction (2/8) x total angular momentum (2hbar) | Vortex aperture at Field Origin |
 
-## The Structural Numbers
+### The Structural Numbers
 
 Every integer that appears in the framework traces to K = 4 and D = 3:
 
@@ -51,7 +103,7 @@ Every integer that appears in the framework traces to K = 4 and D = 3:
 | 28 | Total geometric elements (V+E+F) | K(K+D), fine structure fraction 1/28 |
 | 137 | Coupling breadth (distributed states) | 1 + 8 x 17 = 1 + 2K(K^2+1), integer part of 1/alpha |
 
-## What No Other Framework Does
+### What No Other Framework Does
 
 The Standard Model of particle physics has 25+ free parameters. LCDM cosmology adds 6 more. String theory has a landscape of 10^500 possible vacua. Loop quantum gravity has the Immirzi parameter. In every case, fundamental constants are inputs, numbers measured from experiment and inserted by hand.
 

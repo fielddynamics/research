@@ -9,8 +9,8 @@ four-port junction, the neighbour overlap matrix, the coupon-collector baseline
 for the eight-address read, and the integrity of the 150-class traceability
 index. If any of them were wrong, the chapter that leans on it would be wrong.
 These tests recompute each one independently so the claims are not taken on
-trust. A further test confirms that every relative link and diagram in the
-synthesis resolves inside the repository.
+trust. A further test confirms that every relative link and diagram in docs/
+resolves inside the repository.
 
 Run from the repository root:  pytest tests/
 """
@@ -126,19 +126,20 @@ def test_coverage_index_matches_csv():
 
 # 7. Links and diagrams resolve ---------------------------------------------
 
-LINK = re.compile(r"\]\(([^)\s]+)\)")
+LINK = re.compile(r"\]\(([^)\s]+)\)|src=\"([^\"]+)\"")
 
 
 def _local_links(md):
-    for target in LINK.findall(md.read_text()):
-        if target.startswith(("http://", "https://", "mailto:", "#")):
+    for groups in LINK.findall(md.read_text()):
+        target = groups[0] or groups[1]
+        if target.startswith(("http://", "https://", "mailto:", "#", "data:")):
             continue
         yield (md.parent / target.split("#")[0]).resolve()
 
 
 def test_all_relative_links_and_diagrams_resolve():
-    files = (sorted(DOCS.glob("*.md")) + sorted(HERE.rglob("*.md"))
-             + [REPO / "docs" / "README.md", REPO / "tests" / "README.md"])
+    files = (sorted((REPO / "docs").rglob("*.md")) + sorted(HERE.rglob("*.md"))
+             + [REPO / "tests" / "README.md"])
     assert len(list(DOCS.glob("[0-9][0-9]-*.md"))) == 14
     missing = [(f.name, str(p)) for f in files for p in _local_links(f) if not p.exists()]
     assert not missing, missing

@@ -1,6 +1,49 @@
 # Face Structure and Spin
 
-## The Four Active Channels
+> **Visual research edition** · DOC-10 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/08-face-structure-and-spin.md)
+> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+
+![Face Structure and Spin — explanatory diagram](../diagrams/01-foundations/08-face-structure-and-spin.svg)
+
+## Read the geometry at three resolutions
+
+One tetrahedron has four triangular faces. In the original DFP convention, three are labeled spatial and one TIME relative to the selected body diagonal. Each triangular face admits a medial subdivision into four congruent triangles: three corner regions and one central region. The historical ledger activates a corner on a vertex read and the central channel when all three corners have been read.
+
+$$X=C_1C_2C_3\qquad(C_i\in\{0,1\}).$$
+
+This is an exact logical completion rule, not a wave-amplitude law. Refinement yields four faces, sixteen face channels, and sixty-four leaf addresses per chamber or paired-address convention. Across both chambers the original first subdivision has 32 tile records. Do not conflate 64 paired addresses with 128 raw leaves of two independently refined chambers.
+
+## Spin and circulation
+
+The original page links a temporal-face fraction to $\hbar/2$ and the two chambers to a $720^\circ$ return. The face count and arithmetic are exact; physical spin requires a spinor representation. For a genuine spin-$1/2$ state, $U(\theta)=\exp[-i\theta\,\mathbf n\cdot\boldsymbol\sigma/2]$, so $U(2\pi)=-I$ and $U(4\pi)=I$. Rigid Euclidean tetrahedra return after $2\pi$; a phase variable is needed to realize the double cover.
+
+Use the newer vortex dynamics to separate circulation, through-flow and retained inventory. A physical throat must select a phase and carry a conserved current; equal channel counts alone do not produce torque or lock neighbouring vortices. The diamond candidate supplies four reciprocal bonds without assuming twelve rigid contacts.
+
+## Formal proof foundations — November 2026
+
+Proof 23 establishes depth two on the canonical midpoint lattice, 64 paired addresses, 40/24 parity and the explicit graded connection map. Proof 26 establishes the reversible three-sweep Walsh read. The chiral-holonomy proof already obtains $-1$ on spinors for specified uniform transport cycles; the vortex proof establishes winding eigenstates and their currents. The remaining question is physical realization of that transport as the electron spinor, not whether a mathematical spinor holonomy has been exhibited.
+
+| Proof | Recorded checks | Result established |
+|---|---:|---|
+| [recursive triforce closure](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-triforce-closure/) | 214 + Lean | Proof 23: canonical midpoint lattice admits full depth two, 64 paired addresses, 40/24 pointing parity and explicit A4-equivariant graded connection map, S4 obstruction. |
+| [chiral holonomy closed frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/chiral-holonomy-closed-frame/) | 32 | Uniform spherical transport on cube Hamiltonian cycles yields identity on vectors and -1 on spinors; transposed steps give exact chiral angles. |
+| [vortices of the stellated octahedron](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/vortices-of-the-stellated-octahedron/) | 81 | For specified symmetric graphs, exact winding eigenstates, core circulation and interlacing; Triforce winding branches. |
+| [flywheel tetrad geometry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/flywheel-tetrad-geometry/) | 65 + Lean | Proof 24: common cycle and row-closed tetrahedral Gram, orientation-aware isometry, core 3+2 and current reconstruction. |
+| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: sufficient reads, exact susceptibility, reversible three-sweep Walsh, Sierpinski factorization, invariant grades 1/4/16, inventory conservation; conditional collective determinant normalization. |
+
+## Research continuity
+
+Related engine synthesis: **Recursive Triforce; time-face completion; vortex observables**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
+
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/08-face-structure-and-spin.md) · Git blob `4d482e51af01a0970653b1f8a6cc7e6518c77f52`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+
+---
+
+## Original treatment
+
+*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/08-face-structure-and-spin.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
+
+### The Four Active Channels
 
 A tetrahedron has four faces. In field dynamics, each face is not a passive boundary but an active coupling channel, an interface through which the tetrahedral field chamber reads the state of whatever field region sits on the other side. The four faces are the four ports through which all gravitational information enters and leaves the field chamber. Nothing passes through the edges or vertices. The faces are the channels.
 
@@ -16,7 +59,7 @@ This gives each tetrahedron a natural decomposition: three spatial faces and one
 
 ---
 
-## Spin
+### Spin
 
 Everything in the universe rotates. Stars spin. Galaxies spin. Electrons spin. Angular momentum is not a special property that some objects happen to have. It pervades physics at every scale, from subatomic particles to galaxy clusters. Einstein and Cartan showed in 1922 that spacetime geometry and intrinsic spin are intimately connected: where there is torsion in the geometry, there is spin in the matter. (Einstein, 1928; Cartan, 1922) The question is not whether things spin. The question is why they all spin the same way.
 
@@ -24,7 +67,7 @@ Here is what "spin-1/2" means. When you rotate an ordinary object, a ball, a boo
 
 The dual tetrahedral field topology explains both why things spin and why the fundamental spin is 1/2. It does so through two independent routes that arrive at the same answer.
 
-### Route 1: The Vortex Aperture
+#### Route 1: The Vortex Aperture
 
 Think of an hourglass. Sand flows from the upper chamber through a narrow neck into the lower chamber. The neck is not a wall, it is a passage. Angular momentum in the stellated octahedron works the same way. It flows through both tetrahedral chambers, TetA and TetB, passing through the Field Origin that connects them. At the Field Origin itself, the rotational component vanishes, but angular momentum continues through, like sand through the neck.
 How much angular momentum passes through? The answer is determined by the face structure. The stellated octahedron has 8 faces in total: 2 temporal faces (one per chamber, pointing inward toward the Field Origin) and 6 spatial faces (three per chamber, pointing outward into space). Each tetrahedron carries quantized angular momentum $\hbar$ through one closed circuit of its 4 faces, so the dual system carries a total of $2\hbar$. But only the 2 temporal faces point toward the vortex eye at the Field Origin. The 6 spatial faces carry orbital angular momentum that does not pass through.
@@ -37,7 +80,7 @@ S = \left(\frac{2}{8}\right) \times 2\hbar = \frac{\hbar}{2}
 $$
 
 The 2 in the numerator counts temporal faces. The 8 in the denominator counts total faces. The $2\hbar$ is the total angular momentum of both chambers. Every number is fixed by $K = 4$ and $D = 3$.
-### Route 2: The Coupling Polynomial
+#### Route 2: The Coupling Polynomial
 
 The coupling polynomial $f(K, s) = 1 + Ks + K^2$ encodes the complete field dynamics of the stellated octahedron. It evaluates to three structural values: $f(+1) = 21$ in the TetA sector, $f(0) = 17$ at the Field Origin, and $f(-1) = 13$ in the TetB sector. The differences between these values reveal the face channel structure.
 
@@ -50,12 +93,12 @@ S = \left(\frac{K}{2K}\right)\times \hbar = \left(\frac{4}{8}\right)\times \hbar
 
 The intermediate numbers differ from Route 1. Route 1 uses $2/8 \times 2\hbar$. Route 2 uses $4/8 \times \hbar$. But both arrive at $\hbar/2$. Their agreement from independent starting points, one counting faces geometrically, the other reading coupling channels algebraically from the polynomial, is a self consistency check on the topology.
 
-### Why 720 Degrees
+#### Why 720 Degrees
 
 The factor of 1/2 has a direct geometric explanation. The stellated octahedron has two chambers. A 360 degree rotation brings TetA back into alignment but leaves TetB out of phase. A second 360 degree rotation realigns both. This is exactly the $SL(2,\mathbb{C})$ double cover that spinor theory requires: each tetrahedron realises one sheet of the cover, and a full cycle through both sheets requires 720 degrees. The topology does not merely produce the value $\hbar/2$. It produces the 720 degree periodicity that defines what spin-1/2 means.
 The face structure couples fields. The face structure separates space and time. The face structure produces spin. It is one geometry doing three jobs.
 
-## References
+### References
 
 Einstein, A. (1928). Riemann Geometrie mit Aufrechterhaltung des Begriffes des Fernparallelismus. Sitzungsber. Preuss. Akad. Wiss. Phys. Math. Kl. 217, 224.
 

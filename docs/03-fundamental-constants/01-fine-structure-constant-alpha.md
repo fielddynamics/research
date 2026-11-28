@@ -1,6 +1,47 @@
 # The Fine Structure Constant
 
-## The Number That Challenged Physics
+> **Visual research edition** · DOC-20 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/01-fine-structure-constant-alpha.md)
+> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+
+![The Fine Structure Constant — explanatory diagram](../diagrams/03-fundamental-constants/01-fine-structure-constant-alpha.svg)
+
+## Two readings of the structural inventory
+
+The original construction gives an integer contribution $1+8\times17=137$ and a proposed fractional contribution $1/28$ from the scaffold inventory. Thus
+
+$$\alpha_{\rm geom}^{-1}=137+\frac1{28}=137.0357142857\ldots$$
+
+The historical page quotes the reference $137.035999177(12)$. Their relative difference is approximately 2.08 parts per million. This is a close numerical correspondence but not agreement at the precision of the quoted measurement. The inverse-coupling relationship $\alpha=e^2/(4\pi\epsilon_0\hbar c)$ is the standard dimensionless definition in SI units.
+
+## What would make the construction a derivation?
+
+The integer and the fractional inventory are both well-defined arithmetic once the read is chosen. To convert them into a physical prediction, specify the normalized electromagnetic source vertex and the physical observable that returns the reciprocal 28 contribution. Show that alternative ways of counting the same geometry do not change the answer. This matters for the gravitational normalization because the proposed $\alpha^{21}$ amplifies small relative errors in $\alpha$ approximately twenty-onefold.
+
+Retain the measured reference and geometric candidate as separate constants in every test. Do not silently replace one by the other. See [28 Geometric Elements](../01-foundations/09-twenty-eight-geometric-elements.md) and [G from Topology](../02-gravitation/04-g-from-topology.md).
+
+## Formal proof foundations — November 2026
+
+The 28 geometric inventory and the recursive address architecture have exact mathematical foundations. The proposed 137+1/28 reading remains a numerical normalization hypothesis: none of these proof folders establishes the measured fine-structure constant from an independent physical electromagnetic action. Separate the exact count from the physical identification.
+
+| Proof | Recorded checks | Result established |
+|---|---:|---|
+| [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | The bordered sign simplex is Hadamard; closure and isotropy follow. A simplex and its parity partner exhaust the cube only in D=3; W8 factors into parity and frame. |
+| [recursive triforce closure](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-triforce-closure/) | 214 + Lean | Proof 23: canonical midpoint lattice admits full depth two, 64 paired addresses, 40/24 pointing parity and explicit A4-equivariant graded connection map, S4 obstruction. |
+| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: sufficient reads, exact susceptibility, reversible three-sweep Walsh, Sierpinski factorization, invariant grades 1/4/16, inventory conservation; conditional collective determinant normalization. |
+
+## Research continuity
+
+Related engine synthesis: **Coupling hierarchy; geometric inventory**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
+
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/01-fine-structure-constant-alpha.md) · Git blob `0eb728590533afffb6e24314a085d7350b9c0c52`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+
+---
+
+## Original treatment
+
+*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/01-fine-structure-constant-alpha.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
+
+### The Number That Challenged Physics
 
 In 1985, Richard Feynman wrote that the fine structure constant is "one of the greatest damn mysteries of physics: a magic number that comes to us with no understanding by man" (Feynman 1985). Wolfgang Pauli was so focused on it that when he was admitted to hospital and told his room number was 137, he reportedly said he would never leave alive. He did not.
 
@@ -16,7 +57,7 @@ This value is known to better than one part in a billion. For nearly a century, 
 
 The stellated octahedron derives it.
 
-## Two Readings of One Tree
+### Two Readings of One Tree
 
 The coupling polynomial
 
@@ -42,7 +83,7 @@ Think of the stellated octahedron as a tree. Its depth is how far one root reach
 
 Depth and breadth are two measurements of the same tree, read in different directions.
 
-## Why K = 4 and D = 3 Are Not Free Parameters
+### Why K = 4 and D = 3 Are Not Free Parameters
 
 The derivation that follows uses two integers: a face count $K = 4$ and a spatial dimension $D = 3$. Neither is fitted. The simplex theorem fixes $K = D + 1$: in $D$ spatial dimensions, $D + 1$ faces are the minimum required to enclose a volume. For $D = 3$, this gives $K = 4$. The same number appears independently in the ADM formalism (Arnowitt, Deser and Misner 1962) as 4 constraint equations, in tetrad gravity as 4 basis vectors, in loop quantum gravity as 4 faces of the quantum tetrahedron, and in Regge calculus as 4 vertices of the 3-simplex.
 
@@ -58,7 +99,7 @@ which has exactly one positive integer solution: $D = 3$, where both sides equal
 
 Three spatial dimensions are not an input to this framework. They are its first output. The input space of the derivation is not two free parameters. It is zero.
 
-## The Integer: 137
+### The Integer: 137
 
 The breadth counts how many independent ways the two field chambers can couple across the stellated octahedron.
 
@@ -78,7 +119,7 @@ $$
 
 Every number in this formula appears independently in the bimetric gravity literature. The 1 is the identity term $e_0(S) = 1$ in the Hassan-Rosen interaction potential, the existence condition without which the coupling is undefined (Hassan and Rosen 2012). The 8 is the total leg count of two tetrad fields, $2K = 8$ local frame vectors, standard in any tetrad formulation of gravity (Peldan 1994). The 16 components of the coupled face matrix are the full combinatorial coupling space of two vierbeins: in four dimensions, each slot in the interaction four-form can be assigned to either tetrad, giving $K^2 = 16$ channels (since $2^K = K^2$ uniquely at $K = 4$) that reduce under antisymmetry to the five $\beta$-coefficients of ghost-free bimetric gravity (Hinterbichler and Rosen 2012). The coupling depth at each vertex is therefore $f(K,0) = 17$, the polynomial evaluated at the Field Origin. Assembled as one counting argument, these standard results yield 137.
 
-## The Fraction: 1/28
+### The Fraction: 1/28
 
 The integer 137 counts distributed coupling states. The fraction measures the cost of one closed path through the scaffold that supports them.
 
@@ -100,7 +141,7 @@ $$
 
 Predicted: $137.035\,714\,2\ldots$ Measured: $137.035\,999\,1\ldots$ Agreement to two parts per million. The residual of $2.8 \times 10^{-4}$ is consistent with next-order corrections from the same topology and will be addressed in subsequent work.
 
-## The Constant Carries the Topology
+### The Constant Carries the Topology
 
 Take the integer 137 and ask what value of $K$ produces it.
 
@@ -124,7 +165,7 @@ If all you knew was that the integer part of $1/\alpha$ is 137, you could recove
 
 Feynman called it a mystery with no understanding. The stellated octahedron interpretation says: 137 is the breadth of the gravitational coupling topology, and $1/28$ is one cycle through its scaffold. Two readings of one tree. Together they determine how strongly light couples to matter, to a precision of two parts per million, with nothing fitted and nothing assumed. Three spatial dimensions are not an input. They are the unique solution to the closure equation $2(D+1) = 2^D$.
 
-## References
+### References
 
 Arnowitt, R., Deser, S. and Misner, C. W. (1962). "The dynamics of general relativity," in *Gravitation: An Introduction to Current Research*, Wiley.
 

@@ -1,0 +1,285 @@
+{
+  "repository": "fielddynamics/research",
+  "commit": "5fc270b6c639989c227d18dbb70154c21432c1a9",
+  "files": [
+    {
+      "id": "DOC-01",
+      "path": "README.md",
+      "source_path": "docs/README.md",
+      "blob": "daebf7c791ca42f3b5a9d53d26741a54bdc7cb8d",
+      "diagram": "figures/01-README.svg",
+      "bridge": "All synthesis chapters",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-02",
+      "path": "00-start-here/01-the-other-root.md",
+      "source_path": "docs/00-start-here/01-the-other-root.md",
+      "blob": "bf87c14de917bdfb3a5181ed214e4e37c4715962",
+      "diagram": "figures/02-01-the-other-root.svg",
+      "bridge": "Field equation; radial acceleration relation; bound/unbound states",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-03",
+      "path": "01-foundations/01-the-gravity-field.md",
+      "source_path": "docs/01-foundations/01-the-gravity-field.md",
+      "blob": "02d8483e3486016ab8d55fc31222069a84f0e57a",
+      "diagram": "figures/03-01-the-gravity-field.svg",
+      "bridge": "Four-port neighbour coupling; continuum limit",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-04",
+      "path": "01-foundations/02-field-closure-principle.md",
+      "source_path": "docs/01-foundations/02-field-closure-principle.md",
+      "blob": "e4d32f3f59ab7eaf206f651b79fc082e97715fbf",
+      "diagram": "figures/04-02-field-closure-principle.svg",
+      "bridge": "Geometry; variational action; snapshot registration",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-05",
+      "path": "01-foundations/03-why-k4-d3.md",
+      "source_path": "docs/01-foundations/03-why-k4-d3.md",
+      "blob": "5acd46f1a6ccad2272e66e54903a6d0d13897dfa",
+      "diagram": "figures/05-03-why-k4-d3.svg",
+      "bridge": "Geometric symmetry; falsification",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-06",
+      "path": "01-foundations/04-dual-tetrahedron-field-origin.md",
+      "source_path": "docs/01-foundations/04-dual-tetrahedron-field-origin.md",
+      "blob": "9ea589f2bc70c8d8dd9f735c6dfa620a31494f79",
+      "diagram": "figures/06-04-dual-tetrahedron-field-origin.svg",
+      "bridge": "Field geometry; complementary addressing; H36",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-07",
+      "path": "01-foundations/05-propagation-requires-neighbors.md",
+      "source_path": "docs/01-foundations/05-propagation-requires-neighbors.md",
+      "blob": "fdeab2ff422701fa240390c40bf002ef53e1ed0b",
+      "diagram": "figures/07-05-propagation-requires-neighbors.svg",
+      "bridge": "Four-port neighbour coupling; H36 resonance",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-08",
+      "path": "01-foundations/06-field-closure-in-gr.md",
+      "source_path": "docs/01-foundations/06-field-closure-in-gr.md",
+      "blob": "982047b1711fddf6eb7ad6bb5f2dc5ad7954cc43",
+      "diagram": "figures/08-06-field-closure-in-gr.svg",
+      "bridge": "Variational action; continuum limit",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-09",
+      "path": "01-foundations/07-characteristic-scale.md",
+      "source_path": "docs/01-foundations/07-characteristic-scale.md",
+      "blob": "a357f6c5bb74ead6cca9222748f712b67429b6ae",
+      "diagram": "figures/09-07-characteristic-scale.svg",
+      "bridge": "Constitutive law; electron scale; Hubble prediction",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-10",
+      "path": "01-foundations/08-face-structure-and-spin.md",
+      "source_path": "docs/01-foundations/08-face-structure-and-spin.md",
+      "blob": "4d482e51af01a0970653b1f8a6cc7e6518c77f52",
+      "diagram": "figures/10-08-face-structure-and-spin.svg",
+      "bridge": "Recursive Triforce; time-face completion; vortex observables",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-11",
+      "path": "01-foundations/09-twenty-eight-geometric-elements.md",
+      "source_path": "docs/01-foundations/09-twenty-eight-geometric-elements.md",
+      "blob": "da55075d1a77a8fd95296d65e52d863f3c9e7e74",
+      "diagram": "figures/11-09-twenty-eight-geometric-elements.svg",
+      "bridge": "Field geometry; coupling hierarchy; alpha",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-12",
+      "path": "01-foundations/10-stellated-octahedron.md",
+      "source_path": "docs/01-foundations/10-stellated-octahedron.md",
+      "blob": "a081a0e73e755274e27519acc3ae36671865f62a",
+      "diagram": "figures/12-10-stellated-octahedron.svg",
+      "bridge": "Field geometry; H36; recursive Triforce",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-13",
+      "path": "02-gravitation/01-coupling-polynomial-structural-states-derivation.md",
+      "source_path": "docs/02-gravitation/01-coupling-polynomial-structural-states-derivation.md",
+      "blob": "9b1592b75a6783fa08c80faeedcd9ae16b72aa85",
+      "diagram": "figures/13-01-coupling-polynomial-structural-states-derivation.svg",
+      "bridge": "Coupling hierarchy; recursive Walsh; falsification",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-14",
+      "path": "02-gravitation/01-coupling-polynomial-structural-states.md",
+      "source_path": "docs/02-gravitation/01-coupling-polynomial-structural-states.md",
+      "blob": "1cc915213b9718ec44fff78de64a4693fb9bdbaa",
+      "diagram": "figures/14-01-coupling-polynomial-structural-states.svg",
+      "bridge": "Coupling hierarchy; field equation",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-15",
+      "path": "02-gravitation/02-field-equation.md",
+      "source_path": "docs/02-gravitation/02-field-equation.md",
+      "blob": "b2836e2fb8f6887b88e400ed88614c9a87529a22",
+      "diagram": "figures/15-02-field-equation.svg",
+      "bridge": "Coupling hierarchy; constitutive law",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-16",
+      "path": "02-gravitation/03-constitutive-law-mu-x.md",
+      "source_path": "docs/02-gravitation/03-constitutive-law-mu-x.md",
+      "blob": "0b314497f8262c307420d8f92f9242abb70623ae",
+      "diagram": "figures/16-03-constitutive-law-mu-x.svg",
+      "bridge": "Variational action; radial response",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-17",
+      "path": "02-gravitation/04-g-from-topology.md",
+      "source_path": "docs/02-gravitation/04-g-from-topology.md",
+      "blob": "d32ce1c27cccfe64fced64f589b4f1e70f4a3c3b",
+      "diagram": "figures/17-04-g-from-topology.svg",
+      "bridge": "Coupling hierarchy; H36 resonance",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-18",
+      "path": "02-gravitation/05-poisson-scale-invariance.md",
+      "source_path": "docs/02-gravitation/05-poisson-scale-invariance.md",
+      "blob": "743da349feb8aff33f388bdf596fc2f7a6b20822",
+      "diagram": "figures/18-05-poisson-scale-invariance.svg",
+      "bridge": "Variational boundary flux; snapshot registration",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-19",
+      "path": "02-gravitation/06-covariant-completion.md",
+      "source_path": "docs/02-gravitation/06-covariant-completion.md",
+      "blob": "42b003a443c6a4eadd0315cd27cbf62eb9062a5c",
+      "diagram": "figures/19-06-covariant-completion.svg",
+      "bridge": "Variational action; continuum tensor modes",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-20",
+      "path": "03-fundamental-constants/01-fine-structure-constant-alpha.md",
+      "source_path": "docs/03-fundamental-constants/01-fine-structure-constant-alpha.md",
+      "blob": "0eb728590533afffb6e24314a085d7350b9c0c52",
+      "diagram": "figures/20-01-fine-structure-constant-alpha.svg",
+      "bridge": "Coupling hierarchy; geometric inventory",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-21",
+      "path": "03-fundamental-constants/02-electron-mass.md",
+      "source_path": "docs/03-fundamental-constants/02-electron-mass.md",
+      "blob": "6ba04109263dcafd55e5d5041f4df679a6c3c785",
+      "diagram": "figures/21-02-electron-mass.svg",
+      "bridge": "Binding; spherical envelope; gravitational normalization",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-22",
+      "path": "03-fundamental-constants/03-electron-spin.md",
+      "source_path": "docs/03-fundamental-constants/03-electron-spin.md",
+      "blob": "c14cfbe3536cb4bbe241ea603a24e90e2bdffc2f",
+      "diagram": "figures/22-03-electron-spin.svg",
+      "bridge": "Vortex circulation; geometric symmetry",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-23",
+      "path": "03-fundamental-constants/04-inverse-square-emc2-force-hierarchy.md",
+      "source_path": "docs/03-fundamental-constants/04-inverse-square-emc2-force-hierarchy.md",
+      "blob": "5977cd50f3405919e9736cd62b1893d15d18b9c1",
+      "diagram": "figures/23-04-inverse-square-emc2-force-hierarchy.svg",
+      "bridge": "Spherical envelope; coupling normalization; vortex states",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-24",
+      "path": "03-fundamental-constants/05-h0-prediction.md",
+      "source_path": "docs/03-fundamental-constants/05-h0-prediction.md",
+      "blob": "b94e27f2f4db1701dba3f0235d5a0dfc63ccf238",
+      "diagram": "figures/24-05-h0-prediction.svg",
+      "bridge": "Characteristic scale; mass normalization; cosmology API",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-25",
+      "path": "03-fundamental-constants/06-capstone-constants-suite.md",
+      "source_path": "docs/03-fundamental-constants/06-capstone-constants-suite.md",
+      "blob": "2ad9984626d0a03675c88fa28597580ff28f441d",
+      "diagram": "figures/25-06-capstone-constants-suite.svg",
+      "bridge": "Coupling hierarchy; falsification; action",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-26",
+      "path": "04-galactic-dynamics/01-rotation-curves.md",
+      "source_path": "docs/04-galactic-dynamics/01-rotation-curves.md",
+      "blob": "5aa2a3babfa62639a3a169487835b75a4f284892",
+      "diagram": "figures/26-01-rotation-curves.svg",
+      "bridge": "Radial flux; constitutive law; inverse mass",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-27",
+      "path": "04-galactic-dynamics/02-decoded-velocity-to-effective-mass.md",
+      "source_path": "docs/04-galactic-dynamics/02-decoded-velocity-to-effective-mass.md",
+      "blob": "29f5f23c1953838b68516715d9c2073192e37589",
+      "diagram": "figures/27-02-decoded-velocity-to-effective-mass.svg",
+      "bridge": "Constitutive law; snapshot accounting",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-28",
+      "path": "04-galactic-dynamics/03-radial-acceleration-relation.md",
+      "source_path": "docs/04-galactic-dynamics/03-radial-acceleration-relation.md",
+      "blob": "8d53cfa52c23d18f1392d2ebb57884ea3f8bbe32",
+      "diagram": "figures/28-03-radial-acceleration-relation.svg",
+      "bridge": "Constitutive law; forward comparisons",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-29",
+      "path": "05-api-reference/01-api-rotation-curves.md",
+      "source_path": "docs/05-api-reference/01-api-rotation-curves.md",
+      "blob": "76474c455a7b753d1a828584fd3d360dc859c0f9",
+      "diagram": "figures/29-01-api-rotation-curves.svg",
+      "bridge": "Galactic forward and inverse validation",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-30",
+      "path": "05-api-reference/02-api-galaxy-catalog.md",
+      "source_path": "docs/05-api-reference/02-api-galaxy-catalog.md",
+      "blob": "09c5d89bd9abf4c0c3e15325a2b37cd021ab79bc",
+      "diagram": "figures/30-02-api-galaxy-catalog.svg",
+      "bridge": "SPARC provenance; reproducible data selection",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    },
+    {
+      "id": "DOC-31",
+      "path": "05-api-reference/03-api-cosmology.md",
+      "source_path": "docs/05-api-reference/03-api-cosmology.md",
+      "blob": "5ed7317bc5157f9ae62fe7fd615c36b1b2f19745",
+      "diagram": "figures/31-03-api-cosmology.svg",
+      "bridge": "Hubble prediction; observational comparison",
+      "status": "editorial draft + diagram complete; exact original assembly pending"
+    }
+  ]
+}

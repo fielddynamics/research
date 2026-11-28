@@ -1,8 +1,51 @@
 # The Field Equation
 
-## Overview
+> **Visual research edition** · DOC-15 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/02-field-equation.md)
+> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
 
-### Why do we need this equation?
+![The Field Equation — explanatory diagram](../diagrams/02-gravitation/02-field-equation.svg)
+
+## From discrete states to a continuous response
+
+Let $x=g/a_0\ge0$. Introduce the continuous Möbius state $\sigma=(x-1)/(x+1)$. Then
+
+$$f(x)=17+4\sigma(x)=\frac{21x+13}{x+1},\qquad\mu(x)=\frac{f(x)-13}{8}=\frac{x}{1+x}.$$
+
+This is an exact composition of the adopted structural capacity and the chosen Möbius map. The endpoints are 13 and 21; $x=1$ gives the midpoint 17. Inversion $x\mapsto1/x$ sends $\sigma$ to $-\sigma$, so $f(x)+f(1/x)=34$ for positive $x$.
+
+## Read the capacity without confusing the variables
+
+$f$ is dimensionless capacity, not an acceleration or an independently measured physical channel count. $\mu$ is a normalized constitutive response. The differential field equation that uses this response is
+
+$$\nabla\cdot[\mu(|\nabla\Phi|/a_0)\nabla\Phi]=4\pi G\rho.$$
+
+The composition proves the stated algebra, not the uniqueness of the continuous interpolation. Other functions obey the same endpoint and reciprocal symmetry constraints. The next step is to derive the Möbius law from a sufficiently specific physical settlement principle, such as the conditional odds-cost construction in the unified closure action. See [Constitutive Law](03-constitutive-law-mu-x.md).
+
+## Formal proof foundations — November 2026
+
+The exchange theorem proves uniqueness of $\mu$ under the three premises, and the field equation follows in the stated quasi-static SST reduction. The newer collective proof provides a four-face construction: $q=z/(1+\|z\|)$, so the complement flux is $z-q=\mu(\|z\|)z$. This derives the continuous capacity $13+8\mu$ from the shared vacancy rather than merely drawing a dial.
+
+| Proof | Recorded checks | Result established |
+|---|---:|---|
+| [constitutive law exchange symmetry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-exchange-symmetry/) | 36 + Lean | Endpoint, exchange closure and degree-one coupling uniquely force mu=x/(1+x), including reciprocal inversion; premise counterexamples are supplied. |
+| [sst quasi static limit](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/) | 26 | Under the stated SST reading, quasi-static AQUAL, forward and inverse spherical equations, BTFR, TetB share and gamma=1 follow. |
+| [collective tetrad settlement](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) | 90 | Independent-face obstruction, normalized permutation-invariant quadratic capacity, shared-vacancy vector equilibrium, AQUAL elimination, rank-3 cross-face susceptibility, lossless completed registration. |
+
+## Research continuity
+
+Related engine synthesis: **Coupling hierarchy; constitutive law**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
+
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/02-field-equation.md) · Git blob `b2836e2fb8f6887b88e400ed88614c9a87529a22`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+
+---
+
+## Original treatment
+
+*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/02-field-equation.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
+
+### Overview
+
+#### Why do we need this equation?
 
 The coupling polynomial gives us three numbers: 21, 17, and 13. These are the channel counts of the stellated octahedron at its three structural states. At full TetA coupling, the polynomial evaluates to 21. At the field origin, it evaluates to 17. At full TetB coupling, it evaluates to 13.
 
@@ -18,7 +61,7 @@ It turns out there is exactly one way to do this. And the result is the single g
 
 ---
 
-### Making the polynomial continuous
+#### Making the polynomial continuous
 
 The coupling polynomial is
 
@@ -50,7 +93,7 @@ This is the field equation.
 
 ---
 
-### The field equation
+#### The field equation
 
 $$\boxed{f(x) = \frac{21x + 13}{x + 1}}$$
 
@@ -68,7 +111,7 @@ Every number in this equation is topological. The 21 comes from $f(4, +1) = 1 + 
 
 ---
 
-### How it fits into the framework
+#### How it fits into the framework
 
 The field equation is the central object of Gravity Field Dynamics. It sits between the topology and the physics: below it is the stellated octahedron and the coupling polynomial; above it is everything observable.
 
@@ -90,7 +133,7 @@ Everything above the field equation in this chain is derivable from it. Everythi
 
 ---
 
-### Reading the equation
+#### Reading the equation
 
 There is a simple way to think about what $f(x) = (21x + 13)/(x+1)$ is doing physically.
 

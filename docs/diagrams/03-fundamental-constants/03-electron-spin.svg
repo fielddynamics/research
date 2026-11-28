@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="550" viewBox="0 0 1120 550" role="img" aria-label="The spinor acceptance target"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#ABB9CA"/></marker></defs><rect width="1120" height="550" rx="20" fill="#111A27"/>
+<text x="560" y="45" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="29" font-weight="700" fill="#F1F5F9">The spinor acceptance target</text>
+<text x="560" y="78" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#ABB9CA">A physical phase, not simply a rigidly rotated tetrahedron</text>
+<circle cx="180" cy="270" r="90" fill="#6D9BC1" fill-opacity="0.08" stroke="#6D9BC1" stroke-width="2"/>
+<polygon points="180.00,205.00 147.50,261.29 212.50,261.29" fill="#6D9BC1" fill-opacity="0.75" stroke="#111A27" stroke-width="1.2"/>
+<polygon points="147.50,261.29 115.00,317.58 180.00,317.58" fill="#6D9BC1" fill-opacity="0.75" stroke="#111A27" stroke-width="1.2"/>
+<polygon points="212.50,261.29 180.00,317.58 245.00,317.58" fill="#6D9BC1" fill-opacity="0.75" stroke="#111A27" stroke-width="1.2"/>
+<polygon points="147.50,261.29 180.00,317.58 212.50,261.29" fill="#D9AB50" fill-opacity="0.75" stroke="#111A27" stroke-width="1.2"/>
+<text x="180" y="405" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" fill="#6D9BC1">0°  ·  +ψ</text>
+<circle cx="560" cy="270" r="90" fill="#D9AB50" fill-opacity="0.08" stroke="#D9AB50" stroke-width="2"/>
+<polygon points="560.00,205.00 527.50,261.29 592.50,261.29" fill="#6D9BC1" fill-opacity="0.75" stroke="#111A27" stroke-width="1.2"/>
+<polygon points="527.50,261.29 495.00,317.58 560.00,317.58" fill="#6D9BC1" fill-opacity="0.75" stroke="#111A27" stroke-width="1.2"/>
+<polygon points="592.50,261.29 560.00,317.58 625.00,317.58" fill="#6D9BC1" fill-opacity="0.75" stroke="#111A27" stroke-width="1.2"/>
+<polygon points="527.50,261.29 560.00,317.58 592.50,261.29" fill="#D9AB50" fill-opacity="0.75" stroke="#111A27" stroke-width="1.2"/>
+<text x="560" y="405" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" fill="#D9AB50">360°  ·  −ψ</text>
+<circle cx="940" cy="270" r="90" fill="#64B7A3" fill-opacity="0.08" stroke="#64B7A3" stroke-width="2"/>
+<polygon points="940.00,205.00 907.50,261.29 972.50,261.29" fill="#6D9BC1" fill-opacity="0.75" stroke="#111A27" stroke-width="1.2"/>
+<polygon points="907.50,261.29 875.00,317.58 940.00,317.58" fill="#6D9BC1" fill-opacity="0.75" stroke="#111A27" stroke-width="1.2"/>
+<polygon points="972.50,261.29 940.00,317.58 1005.00,317.58" fill="#6D9BC1" fill-opacity="0.75" stroke="#111A27" stroke-width="1.2"/>
+<polygon points="907.50,261.29 940.00,317.58 972.50,261.29" fill="#D9AB50" fill-opacity="0.75" stroke="#111A27" stroke-width="1.2"/>
+<text x="940" y="405" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" fill="#64B7A3">720°  ·  +ψ</text>
+<line x1="282" y1="270" x2="450" y2="270" stroke="#ABB9CA" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="662" y1="270" x2="830" y2="270" stroke="#ABB9CA" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="560" y="490" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" fill="#F1F5F9">U(θ) = exp[−i θ n·σ / 2]</text>
+</svg>

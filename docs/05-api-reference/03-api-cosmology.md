@@ -1,10 +1,52 @@
-# Cosmology
+# Cosmology API
+
+> **Visual research edition** · DOC-31 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/05-api-reference/03-api-cosmology.md)
+> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+
+![Cosmology API — explanatory diagram](../diagrams/05-api-reference/03-api-cosmology.svg)
+
+## Two documented data products
+
+`GET /v1/cosmology/tully-fisher` returns observations, a GFD model curve and a comparison baseline. The historical model uses $v(z)/v(0)=[H(z)/H_0]^{0.17}$. The documented query parameters include `z_max`, `n_points`, `H0` and `omega_m`; the response contains the cosmology used. The 0.17 exponent and 6.2% band are model claims, not independently verified uncertainty estimates in this edition.
+
+`GET /v1/cosmology/hubble-constant` returns historical measurements and GFD's quoted tree-level 70.21 and corrected 70.29 km/s/Mpc, with a model band. Coverage of reported observations by a band is not equivalent to a likelihood-based fit or resolution of the Hubble tension.
+
+```python
+import requests
+base = "https://api.fielddynamics.org/v1/cosmology"
+r = requests.get(f"{base}/tully-fisher", params={"z_max": 4, "n_points": 200}, timeout=30)
+r.raise_for_status()
+product = r.json()
+```
+
+Check monotonic redshift grids, matched curve/band lengths, positive velocity ratios, and lower/upper ordering. Preserve per-observation errors and citations, distinguish asymmetric uncertainties and model bands, and record the actual parameter values rather than assuming defaults. The endpoints may be offline. The numerical claims remain historical, and no live response or observational re-fit was performed in this upgrade.
+
+## Formal proof foundations — November 2026
+
+The proof chain establishes the specified time-leg and slow-motion mathematics, not all historical API cosmology claims. Preserve the published curve formulas and bands as documented hypotheses, record model inputs and provenance, and test the returned values independently. No live service verification was performed.
+
+| Proof | Recorded checks | Result established |
+|---|---:|---|
+| [sst covariant time leg](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-covariant-time-leg/) | 16 | Covariant nonnegative y from the time-leg acceleration; static lapse identity; preferred-foliation equations under the stated variation. |
+| [sst khronon preferred frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-khronon-preferred-frame/) | 24 + Lean | Time-leg preferred-foliation identification and stability conditions; khronon density equals phantom density in the specified limit. |
+
+## Research continuity
+
+Related engine synthesis: **Hubble prediction; observational comparison**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
+
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/05-api-reference/03-api-cosmology.md) · Git blob `5ed7317bc5157f9ae62fe7fd615c36b1b2f19745`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+
+---
+
+## Original treatment
+
+*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/05-api-reference/03-api-cosmology.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
 
 > **Note:** this page documents the separate Field Dynamics web API at `api.fielddynamics.org`. It is kept for reference; the service may be offline, and it is not part of the documentation app.
 
 The cosmology endpoints return plot-ready data bundles for two established results where the GFD covariant completion matches published observational data. Each endpoint is a single GET call that returns observations, the GFD covariant result (derived from the SST action with zero free parameters), and comparison baselines.
 
-## Tully-Fisher Velocity Evolution
+### Tully-Fisher Velocity Evolution
 
 **GET** `/v1/cosmology/tully-fisher`
 
@@ -29,7 +71,7 @@ data = resp.json()
 # data["cosmology"]             -> H0, omega_m, omega_l used
 ```
 
-### Query parameters
+#### Query parameters
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
@@ -38,7 +80,7 @@ data = resp.json()
 | `H0` | float | 70.0 | Hubble constant in km/s/Mpc (50 to 100) |
 | `omega_m` | float | 0.30 | Matter density parameter (0.01 to 0.99) |
 
-### Response fields
+#### Response fields
 
 | Field | Description |
 |-------|-------------|
@@ -66,7 +108,7 @@ data = resp.json()
 
 ---
 
-## Hubble Constant
+### Hubble Constant
 
 **GET** `/v1/cosmology/hubble-constant`
 
@@ -90,7 +132,7 @@ data = resp.json()
 # data["gfd"]["band_high"]      -> 74.65 (upper bound of 6.2% band)
 ```
 
-### Response fields
+#### Response fields
 
 | Field | Description |
 |-------|-------------|

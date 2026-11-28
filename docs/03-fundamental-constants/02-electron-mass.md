@@ -1,12 +1,57 @@
 # Electron Mass
 
-## Why This Matters
+> **Visual research edition** · DOC-21 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/02-electron-mass.md)
+> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+
+![Electron Mass — explanatory diagram](../diagrams/03-fundamental-constants/02-electron-mass.svg)
+
+## Two equations, two unknowns
+
+The original closure calculation combines the proposed gravitational saturation equation and the classical electromagnetic length relation:
+
+$$a_0=K^2Gm/r^2,\qquad m=\alpha\hbar/(rc).$$
+
+Eliminating $m$ gives $r^3=K^2G\alpha\hbar/(a_0c)$. Eliminating $r$ gives
+
+$$m=\left(\frac{a_0\alpha^2\hbar^2}{K^2Gc^2}\right)^{1/3}.$$
+
+This algebra is exact given the inputs and the closure saturation premise. With the values used in the original article, the result is near the measured electron mass and the classical radius near 2.82 fm. The latter is an electromagnetic length scale, not an observed finite electron surface or a measured vortex diameter.
+
+## Independence of the three routes
+
+If the electron-derived $a_0$ is substituted back into the formula, the measured mass is recovered by construction. The same applies to a classical radius calculated from the measured mass. A predictive test must take $a_0$ from independent galaxy data or a justified horizon theory and explicitly declare whether measured $G$ or the candidate topological formula supplies the normalization.
+
+The modern settlement work goes further by treating $Gm_e^2/(\hbar c)$ as a dimensionless coupling. That links the formulas but still leaves a dimensional scale input unless a separate mechanism fixes one. The numerical agreement is a meaningful consistency target, not yet an independent mass-generation mechanism.
+
+## Formal proof foundations — November 2026
+
+The current proof programme provides the conditional G normalization and a unique constitutive law, which make the electron closure equations a meaningful overdetermination target. The classical radius is an energy scale, and equations sharing measured mass or a derived acceleration are not independent. The mass calculation is an exact elimination given its scale premises, not an independent derivation of all dimensionful constants.
+
+| Proof | Recorded checks | Result established |
+|---|---:|---|
+| [g null rotation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) | 41 | Sierpinski tensor blocks factor the Walsh read through a null rotation and boost; K=abs(Tr A)^2=4; graded diagonal count is 21. |
+| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: sufficient reads, exact susceptibility, reversible three-sweep Walsh, Sierpinski factorization, invariant grades 1/4/16, inventory conservation; conditional collective determinant normalization. |
+| [constitutive law exchange symmetry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-exchange-symmetry/) | 36 + Lean | Endpoint, exchange closure and degree-one coupling uniquely force mu=x/(1+x), including reciprocal inversion; premise counterexamples are supplied. |
+
+## Research continuity
+
+Related engine synthesis: **Binding; spherical envelope; gravitational normalization**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
+
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/02-electron-mass.md) · Git blob `6ba04109263dcafd55e5d5041f4df679a6c3c785`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+
+---
+
+## Original treatment
+
+*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/02-electron-mass.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
+
+### Why This Matters
 
 The electron mass is one of the most precisely known quantities in physics: $m_e = 9.109 \times 10^{-31}\ \mathrm{kg}$. Every atom, every chemical bond, every beam of light absorbed or emitted by matter depends on this number. Yet no theory has explained why it takes this value. The Standard Model treats it as a free parameter, a Yukawa coupling measured from experiment and inserted by hand. String theory cannot predict it. Loop quantum gravity does not address it. In every framework that exists, the electron mass is an input. It is given, not derived.
 
 Gravitational Field Dynamics derives it. The electron mass is the unique mass for which gravitational field closure at the quantum scale is consistent with the observed transition acceleration. It links three domains of physics through a single equation: quantum mechanics ($\hbar$), gravity ($G$), and electromagnetism ($\alpha$). The bridge between them is one topological integer: $K = 4$.
 
-## The Two Equations
+### The Two Equations
 
 The derivation uses two independent equations and one identity. Each comes from a different part of the framework, and none uses the electron mass as an input.
 
@@ -34,7 +79,7 @@ $$
 
 This is not a new equation. It is the definition of the classical electron radius expressed as a mass. Physically, it says: mass is the energy cost of completing one electromagnetic closure cycle at speed $c$ across a tile of radius $r$, with $\alpha$ measuring the strength of the coupling. It is the bridge between the electromagnetic description (charge, permittivity) and the gravitational description (tile size, topology) of the same particle.
 
-## The Derivation
+### The Derivation
 
 There are two unknowns: the tile radius $r$ and the mass $m$. There are two equations and one identity. The system is exactly determined.
 
@@ -80,7 +125,7 @@ The measured electron mass is $9.109 \times 10^{-31}\ \mathrm{kg}$. The derivati
 
 No electron mass was used as an input. The only inputs are $\alpha$, $\hbar$, $G$, $c$, $a_0$, and $K = 4$. The electron mass fell out of the algebra.
 
-## Three Roads to One Village
+### Three Roads to One Village
 
 What makes this result compelling is not one derivation but three. The characteristic tile size $r = 2.82\ \mathrm{fm}$ can be reached from three independent domains of physics. Each uses different constants. Each is independent of the others. All three arrive at the same number.
 
@@ -116,12 +161,12 @@ This route uses gravity ($G$), cosmology ($a_0$), and topology ($K = 4$). No ele
 
 Routes 1 and 2 agree to 0.21%. Route 3 recovers the electron mass to 0.1% of the measured value. The convergence is specific to the electron: for the muon, the routes disagree by a factor of three thousand. For the proton, by eighty thousand. Only for the electron do electromagnetic stability and gravitational topology meet at the same scale. This uniqueness is the signature of field closure. The electron is not special because we chose it. It is the particle whose electromagnetic stability boundary coincides with the gravitational closure tile.
 
-## What This Means
+### What This Means
 
 An astronomer measures recession speeds of distant galaxies through a telescope. A particle physicist measures electron deflection in a magnetic field. These experiments use different instruments, scales, and methods. Yet the transition acceleration $a_0$, measured from galaxy rotation curves, and the electron mass, measured in laboratory experiments, are connected by one equation through topology in three-dimensional space. When $a_0$ is itself derived from the Hubble constant (see the Characteristic Scale page), the chain extends from the cosmological horizon to the electron. One topology, one integer, zero free parameters.
 
 When three roads lead to the same village, the village is real. The electron mass is not an arbitrary parameter that happens to take its value. It is the unique mass for which field closure works, the one value that makes the gravitational field self-consistent from the Planck scale to the Hubble horizon, through one topology, with one integer, and zero free parameters.
 
-## References
+### References
 
 Milgrom, M. (1983). "A modification of the Newtonian dynamics as a possible alternative to the hidden mass hypothesis," *Astrophys. J.* 270, 365.

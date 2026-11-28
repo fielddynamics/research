@@ -1,6 +1,47 @@
 # The Hubble Constant
 
-## The Tension
+> **Visual research edition** · DOC-24 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/05-h0-prediction.md)
+> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+
+![The Hubble Constant — explanatory diagram](../diagrams/03-fundamental-constants/05-h0-prediction.svg)
+
+## The historical horizon relation
+
+The documented GFD model uses
+
+$$a_0=\frac{cH}{2\pi}\sqrt{K/\pi},\qquad H=\frac{2\pi a_0}{c\sqrt{K/\pi}}.$$
+
+For $K=4$ and the characteristic scale used by the original article, the reported result is 70.21 km/s/Mpc. The unit conversion is essential: evaluate $H$ in inverse seconds and multiply by one megaparsec in kilometres. The geometric correction $\sqrt{K/\pi}$ is a proposed model factor, not fixed by the definition of the Hubble radius alone.
+
+The original table compares Planck (67.4 ± 0.5), SH0ES (73.04 ± 1.04) and GW170817 (70.0 ± 12.0). These are historical source values, not a claim about the latest measurements. A number between the early and late estimates does not resolve the Hubble tension on its own.
+
+## What a resolution must predict
+
+A theory must compute the early-Universe observables and the late-time distance ladder using the same action, then explain the actual likelihood shifts and systematics. Distinguish the horizon relationship, calibration of $a_0$, correction factor and comparison to observations. If $a_0$ is inferred from $H$ and then inverted, the result is a consistency check rather than a prediction. See [Characteristic Scale](../01-foundations/07-characteristic-scale.md) and the [cosmology API](../05-api-reference/03-api-cosmology.md).
+
+## Formal proof foundations — November 2026
+
+The time-leg and khronon proofs establish specified static and slow-motion equations. They do not derive the horizon correction or resolve the observational Hubble tension by themselves. Keep the historical horizon calculation as a conditional relation and distinguish independently calibrated a0 from a0 inferred from H.
+
+| Proof | Recorded checks | Result established |
+|---|---:|---|
+| [sst covariant time leg](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-covariant-time-leg/) | 16 | Covariant nonnegative y from the time-leg acceleration; static lapse identity; preferred-foliation equations under the stated variation. |
+| [sst khronon preferred frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-khronon-preferred-frame/) | 24 + Lean | Time-leg preferred-foliation identification and stability conditions; khronon density equals phantom density in the specified limit. |
+| [sst quasi static limit](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/) | 26 | Under the stated SST reading, quasi-static AQUAL, forward and inverse spherical equations, BTFR, TetB share and gamma=1 follow. |
+
+## Research continuity
+
+Related engine synthesis: **Characteristic scale; mass normalization; cosmology API**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
+
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/05-h0-prediction.md) · Git blob `b94e27f2f4db1701dba3f0235d5a0dfc63ccf238`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+
+---
+
+## Original treatment
+
+*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/05-h0-prediction.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
+
+### The Tension
 
 The expansion rate of the universe should be a single number. Measure it one way, you get one answer. Measure it another way, you get the same answer. That is how constants are supposed to work.
 
@@ -10,7 +51,7 @@ Both measurements assume the same thing: gravity behaves identically at all scal
 
 Gravitational Field Dynamics predicts the Hubble constant from topology alone, with zero free parameters. The result is $H_0 = 70.21\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$, sitting between Planck and SH0ES, consistent with the only measurement that makes no assumptions about gravity at all: the gravitational wave standard siren GW170817 ($70.0 \pm 12.0\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$).
 
-## The Derivation Chain
+### The Derivation Chain
 
 The prediction follows a chain that begins with $D=3$ and ends with $H$. Every link is derived, none is fitted.
 
@@ -24,7 +65,7 @@ $$
 
 The factor $2\pi$ converts between geometric acceleration and the physical threshold, exactly as in the Unruh relation. The factor $\sqrt{K/\pi}$ is the geometric correction, and it is the heart of the story.
 
-## The Geometric Correction
+### The Geometric Correction
 
 Why $\sqrt{K/\pi}$? Because we measure through a discrete structure to a continuous boundary.
 
@@ -45,7 +86,7 @@ $$
 | GW170817 | 70.0 ± 12.0 | Gravitational wave standard siren |
 | SH0ES (2022) | 73.04 ± 1.04 | Distance ladder + Cepheids |
 
-## What the Tension Actually Means
+### What the Tension Actually Means
 
 The Hubble tension is usually framed as a mystery: why do two careful measurements disagree? Gravitational Field Dynamics reframes it as a diagnosis.
 
@@ -55,7 +96,7 @@ The SH0ES analysis calibrates distances using Newtonian gravity, which assumes i
 
 The GFD prediction of $70.21\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$ is not a split the difference compromise. It is the value topology requires. The tension between 67.4 and 73.04 may not reflect a problem with either measurement. It may reflect a shared assumption, that gravity has no internal structure, on which both teams unknowingly rely.
 
-## The Full Circle
+### The Full Circle
 
 The Hubble constant and electron mass are not independent quantities. They are two outputs of the same closure system. The same two equations, gravitational closure saturation and the Hubble horizon connection, that determine electron mass also determine $H$. Change one, and the other must change with it.
 
