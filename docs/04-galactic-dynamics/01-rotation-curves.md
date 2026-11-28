@@ -1,40 +1,65 @@
 # Rotation Curves & Effective Mass Decoded
 
 > **Visual research edition** · DOC-26 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/04-galactic-dynamics/01-rotation-curves.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page, including its interactive SPARC explorer, is preserved unchanged below.
 
 ![Rotation Curves & Effective Mass Decoded — explanatory diagram](../diagrams/04-galactic-dynamics/01-rotation-curves.svg)
 
-## Forward and inverse experiments answer different questions
+**In one paragraph.** From the visible matter alone, the spherical field equation predicts each galaxy's rotation curve with **no halo and nothing fitted per galaxy**. Read backwards, it turns an observed curve into a decoded mass. On 164 SPARC galaxies (3,284 points) the GFD relation has 0.181 dex scatter, matching the best empirical fit. Comparing decoded with photometric mass measures what the galaxy's interior is doing, its drive, quiet or brake. The original page's explorer lets you check this galaxy by galaxy.
 
-The original interactive explorer compares rotation curves across 175 SPARC galaxies using photometric or parametric baryonic inputs. The spherical GFD relation is
+## Forward: from baryons to velocity
 
-$$g=\frac{g_{\rm bar}+\sqrt{g_{\rm bar}^2+4a_0g_{\rm bar}}}{2},\qquad v=\sqrt{rg}.$$
+The quasi-static limit of the covariant action gives, in spherical symmetry,
 
-The Newtonian baseline has $v_N=\sqrt{rg_{\rm bar}}$. At high acceleration the curves approach each other; for a finite isolated spherical mass at low acceleration, $v^4\to GMa_0$. The illustration is an analytic point-mass example, not a fitted SPARC galaxy. In a disk, a local algebraic prescription is an approximation to the general nonlinear AQUAL boundary-value problem.
+$$g_s=\frac{g_t^2}{a_0+g_t}\quad\Longrightarrow\quad g=\frac{g_{\rm bar}+\sqrt{g_{\rm bar}^2+4a_0g_{\rm bar}}}{2},\qquad v=\sqrt{rg}.$$
 
-## A fair comparison protocol
+At high acceleration this is Newton, $v_N=\sqrt{rg_{\rm bar}}$. For an isolated mass at low acceleration $v^4\to GMa_0$, so the curve goes flat at a speed set by the baryonic mass. The original explorer overlays three frameworks with the same baryonic inputs:
 
-Use the same radii, photometry, distance, inclination, uncertainty and stellar mass-to-light inputs for each framework. Report weighted residuals, sample exclusions and whether any nuisance quantities were fitted. The GFD simple response and simple MOND algebraic prescription are identical under the same assumptions, so curve agreement cannot distinguish their microscopic mechanisms.
+- **GFD**, this relation;
+- **MOND**, with the McGaugh interpolating function;
+- **ΛCDM**, Newton plus a fitted NFW halo, falling back to abundance matching for poorly constrained dwarfs.
 
-The inverse decode uses observed velocity to compute $M_{\rm dec}=rv^4/[G(a_0r+v^2)]$. Do not treat reproduction of the input velocity as evidence; compare the decoded effective mass with an independently inferred baryonic profile. The original HTML explorer relies on the separate web API; consult [the endpoint contract](../05-api-reference/01-api-rotation-curves.md). The API was not contacted for this edition.
+## Inverse: from velocity to mass
 
-## Formal proof foundations — November 2026
+With $g=v^2/r$ the same relation inverts exactly:
 
-The quasi-static proof derives the spherical forward and decoder equations and $v^4=GMa_0$ in the stated regime. The tug-of-war proof gives $M_{dec}/M_{phot}=(g+w)/(g+a_0)$, making quiet, drive and brake quantitative. The NET Field chain explains why the response is applied to the drained galaxy field, not separately to every star. Actual disk data still require appropriate geometry, uncertainty and independent photometry.
+$$M_{\rm dec}(r)=\frac{rv^4}{G(a_0r+v^2)}.$$
+
+No mass model is assumed. The velocity round trip is exact by construction, so the test is the comparison with an independent photometric mass. The [tug-of-war proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-tug-of-war/) shows what that comparison measures:
+
+$$\frac{M_{\rm dec}}{M_{\rm phot}}=\frac{g+w}{g+a_0},$$
+
+where $w$ is TetB's measured strength. The three cases:
+
+- $w=a_0$ is **quiet**: decoded equals photometric;
+- $w>a_0$ is **drive**: the interior pumps the exterior;
+- $w<a_0$ is **brake**.
+
+The Milky Way and NGC 3198 are close to quiet, M33 shows drive, and CamB brakes by 0.77 dex at 1.79 kpc. The original page's picture is a vortex with ping-pong balls riding it. The baryons are the balls, and the drain sets the flow. Weighing the balls and inferring hidden balls misreads the system.
+
+## What a fair comparison needs
+
+- **Same inputs for every framework.** Use the same radii, photometry, distance, inclination, uncertainties and stellar mass-to-light ratios (0.5 disk, 0.7 bulge at 3.6 μm in the SPARC test), and the same $a_0$. Report exclusions and any fitted nuisance parameters.
+- **Geometry.** The spherical relation applied to disk components is the approximation used here. A full three-dimensional AQUAL solve needs the source geometry and boundary conditions, and in a disk $r^2g_{\rm bar}/G$ is an effective spherical mass.
+- **What separates GFD from MOND.** On a single rotation curve, GFD and simple-function MOND share the same algebra. The difference is that MOND chose the function and GFD derives it. The two then part ways on where the law acts. The [net-field rule](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/net-field-rule/) applies $\mu$ to the galaxy's drained field, never to each star, which separates them on the solar system, globular clusters and wide binaries. Stacked across galaxies, GFD's residuals stay flat within ±0.05 dex, while the standard MOND function and the bound law leave distinct shapes.
+- **Reading $a_0$ from the curve alone.** Beyond the visible matter, the flux grows as $r^s$ with $s=2(1-\mu)/(2-\mu)$. That map is its own inverse, and among the standard MOND family only $x/(1+x)$ has this property. The curve's outer slope therefore gives $\mu$, then $x$, then $a_0$, with no mass model.
+
+The explorer calls the separate Field Dynamics API; see [the endpoint contract](../05-api-reference/01-api-rotation-curves.md). This edition did not contact the API.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [sst quasi static limit](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/) | 26 | Under the stated SST reading, quasi-static AQUAL, forward and inverse spherical equations, BTFR, TetB share and gamma=1 follow. |
-| [constitutive law tug of war](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-tug-of-war/) | 42 + Lean | Scalar share and exchange law, degree-one equivalence, quiet/drive/brake diagnostic, bound-law counterexample. |
-| [net field rule](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/net-field-rule/) | 122 + Lean | Drainless/ drained law separation, equivalence of four no-drain conditions, host/free-fall split, shell and wide-binary predictions. |
-| [sst mountain scale](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) | 34 + Lean | Ownership split from action, harmonic least-energy sweep, overlapping envelopes, telescoping, four leading ports, anisotropic shell result and field kink. |
+| [sst quasi static limit](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/) | 26 | From the action: quasi-static AQUAL, the exact spherical forward and inverse equations, the BTFR, the TetB share, the phantom density, and $\gamma=1$. |
+| [constitutive law tug of war](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-tug-of-war/) | 42 + Lean | $M_{\rm dec}/M_{\rm phot}=(g+w)/(g+a_0)$, giving quiet/drive/brake. The Burgers and Lamb–Oseen drain picture. The bound-law counterexample. |
+| [net field rule](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/net-field-rule/) | 122 + Lean | $\mu$ acts on drained fields only. The self-inverse flux exponent $s(\mu)$, unique to $x/(1+x)$. The RAR slope $1/(2-\mu)$ beats the standard law on SPARC. Wide-binary and cluster predictions. |
+| [sst mountain scale](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) | 34 + Lean | The ownership split: each system's own field is Newtonian with the bare $G$, and the host acts by free fall and tide. Overlapping envelopes and telescoping. |
 
 ## Research continuity
 
 Related engine synthesis: **Radial flux; constitutive law; inverse mass**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/04-galactic-dynamics/01-rotation-curves.md) · Git blob `5aa2a3babfa62639a3a169487835b75a4f284892`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/04-galactic-dynamics/01-rotation-curves.md) · Git blob `5aa2a3babfa62639a3a169487835b75a4f284892`.
 
 ---
 

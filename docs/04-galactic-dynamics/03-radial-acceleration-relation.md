@@ -1,37 +1,59 @@
 # Radial Acceleration Relation
 
 > **Visual research edition** · DOC-28 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/04-galactic-dynamics/03-radial-acceleration-relation.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![Radial Acceleration Relation — explanatory diagram](../diagrams/04-galactic-dynamics/03-radial-acceleration-relation.svg)
 
-## The RAR in dimensionless variables
+**In one paragraph.** Across rotationally supported galaxies, the observed acceleration follows the baryonic acceleration along one tight curve, the RAR (McGaugh, Lelli & Schombert 2016). GFD predicts that curve from one shared scale, $a_0$, with **nothing fitted per galaxy**:
 
-At each measured radius, use $g_{\rm obs}=v_{\rm obs}^2/r$ and the Newtonian baryonic acceleration $g_{\rm bar}$ inferred from photometry. Introduce $u=g_{\rm bar}/a_0$ and $w=g_{\rm obs}/a_0$. Under the simple spherical response,
+| Relation | Galaxies | Points | Mean residual | Scatter |
+|---|---:|---:|---:|---:|
+| **GFD** | 164 | 3,284 | −0.027 dex | **0.181 dex** |
+| McGaugh et al. empirical fit | 164 | 3,284 | −0.022 dex | 0.182 dex |
 
-$$u=\frac{w^2}{1+w},\qquad w=\frac{u+\sqrt{u^2+4u}}2.$$
+A second test, which needs no value of $a_0$ at all, checks the law's *shape*. GFD's predicted slope misses the measured one by 0.053, against 0.102 for the standard MOND law, and GFD wins in every one of 200 resamplings.
 
-The logarithmic slope tends to 1/2 for $u\ll1$ and to 1 for $u\gg1$. The plotted analytic GFD curve is the same as simple MOND when the same algebraic assumptions and value of $a_0$ are used. Show the overlap rather than imply two separate predictions.
+## The relation
 
-## Reproducible residuals
+At each radius, $g_{\rm obs}=v_{\rm obs}^2/r$, and $g_{\rm bar}$ is the Newtonian acceleration of the photometric mass. In units of $a_0$, $u=g_{\rm bar}/a_0$ and $w=g_{\rm obs}/a_0$:
 
-The source describes roughly 2,700 radii from the full 175-galaxy SPARC sample. These are historical approximate counts; the actual analysis must record filtering and sample version. Compute residuals in log acceleration, propagate observational and baryonic-model uncertainties, and avoid treating points within the same galaxy as independent measurements when estimating significance. Compare residuals by radius, galaxy and acceleration regime. An observed RAR does not by itself validate the microscopic GFD geometry.
+$$u=\frac{w^2}{1+w},\qquad w=\frac{u+\sqrt{u^2+4u}}{2}.$$
 
-## Formal proof foundations — November 2026
+The logarithmic slope runs from $\tfrac12$ (deep field, $u\ll1$) to 1 (Newtonian, $u\gg1$). The algebraic curve is the same as simple-function MOND with the same $a_0$. The difference is that GFD derives the function, from exchange symmetry and degree one, where MOND chose it.
 
-The fixed simple-law RAR follows from the proven conditional constitutive law. The NET Field proof also gives the exact logarithmic slope $1/(2-\mu)$ on the spherical algebraic branch, which is independent of the numerical value of $a_0$ when expressed in terms of $\mu$. That provides a shape test in addition to curve normalization.
+## Two tests on SPARC
+
+**1. The curve.** The [SPARC letter](../../papers/letter-radial-acceleration-relation-sparc/) uses galaxies with quality flag Q ≤ 2. It fixes stellar mass-to-light ratios at 0.5 (disk) and 0.7 (bulge) at 3.6 μm, and $a_0\approx1.2\times10^{-10}$ m/s². The GFD scatter, 0.181 dex, matches the best empirical fit. In stacked residuals the simple law stays within ±0.05 dex over every bin. The standard MOND function and the bound law leave distinct residual shapes. Because $a_0$ is empirical, the shape of the residuals is the evidence, not their level. Reproduce it with `python sparc_rar.py --from-csv supplementary/sparc_rar.csv`.
+
+**2. The shape, without $a_0$.** The [net-field rule](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/net-field-rule/) shows that the local RAR slope must equal
+
+$$\frac{d\ln g_{\rm obs}}{d\ln g_{\rm bar}}=\frac{1}{2-\mu}.$$
+
+Both sides are measured, so the test needs no value of $a_0$. On 163 SPARC galaxies, GFD's shape misses the measured slope by 0.053 and the standard law's by 0.102. GFD wins in all 200 resamplings of the galaxies.
+
+## Doing it reproducibly
+
+- Record the sample version, the quality cuts and the filtering. The original's "175 galaxies, about 2,700 points" is a historical approximate count; the current test uses 164 galaxies and 3,284 points.
+- Compute residuals in $\log g$. Propagate the observational and baryonic-model uncertainties. Points within one galaxy are not independent when estimating significance.
+- Compare residuals by radius, by galaxy and by acceleration regime.
+- The spherical relation applied to disk components is the approximation used; a full 3D solve is a refinement.
+
+The RAR alone does not separate GFD from simple MOND. The separating tests are where $\mu$ acts (solar system, globular clusters, wide binaries) and the drive/brake map across morphologies.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [constitutive law exchange symmetry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-exchange-symmetry/) | 36 + Lean | Endpoint, exchange closure and degree-one coupling uniquely force mu=x/(1+x), including reciprocal inversion; premise counterexamples are supplied. |
-| [constitutive law tug of war](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-tug-of-war/) | 42 + Lean | Scalar share and exchange law, degree-one equivalence, quiet/drive/brake diagnostic, bound-law counterexample. |
-| [net field rule](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/net-field-rule/) | 122 + Lean | Drainless/ drained law separation, equivalence of four no-drain conditions, host/free-fall split, shell and wide-binary predictions. |
+| [constitutive law exchange symmetry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-exchange-symmetry/) | 36 + Lean | Endpoint, exchange and degree one force $\mu=x/(1+x)$, the curve plotted here. Each premise is necessary. |
+| [constitutive law tug of war](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-tug-of-war/) | 42 + Lean | $k=1$ is equivalent to flat curves and the BTFR. The bound law gives $\mu(1)=1/\varphi^2$, the 11.8% test. |
+| [net field rule](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/net-field-rule/) | 122 + Lean | The slope $1/(2-\mu)$ needs no $a_0$, and GFD beats the standard law (0.053 against 0.102, 200/200 resamplings). The self-inverse flux exponent. Drained-only action. |
 
 ## Research continuity
 
 Related engine synthesis: **Constitutive law; forward comparisons**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/04-galactic-dynamics/03-radial-acceleration-relation.md) · Git blob `8d53cfa52c23d18f1392d2ebb57884ea3f8bbe32`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/04-galactic-dynamics/03-radial-acceleration-relation.md) · Git blob `8d53cfa52c23d18f1392d2ebb57884ea3f8bbe32`.
 
 ---
 

@@ -1,46 +1,85 @@
 # Rotation Curves API
 
 > **Visual research edition** · DOC-29 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/05-api-reference/01-api-rotation-curves.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source. The original reference, with every field table, is preserved unchanged below.
 
 ![Rotation Curves API — explanatory diagram](../diagrams/05-api-reference/01-api-rotation-curves.svg)
 
-## Contract and data flow
+**In one paragraph.** The separate Field Dynamics web API (`api.fielddynamics.org`) serves rotation-curve predictions for named SPARC galaxies under GFD, MOND, Newtonian gravity and ΛCDM, together with GFD's inverse mass decode. It has two routes. *Photometric* evaluates at the observed radii using SPARC's tabulated components. *Parametric* uses analytic profiles on a 500-point grid. The physics behind the GFD numbers is two exact equations, so any response can be checked locally against the oracle below. The service may be offline. This page documents its contract, and the contract was not live-tested for this edition.
 
-The separate Field Dynamics API was documented with two POST routes: `/v1/analysis/rotation-curve/photometric` and `/v1/analysis/rotation-curve/parametric`. The first evaluates at observed radii; the second returns a parametric model and a fine radial grid. Both include the inverse decode. The service may be offline; this is a historical contract, not a live availability guarantee.
+## Routes
+
+| Route | Baryonic input | Radii |
+|---|---|---|
+| `POST /v1/analysis/rotation-curve/photometric` | SPARC `v_gas`, `v_disk`, `v_bul` from deprojected surface photometry | observed radii, one point each |
+| `POST /v1/analysis/rotation-curve/parametric` | Hernquist bulge, exponential disk and gas, from catalogue metadata | 500-point fine grid |
+
+Both return the observed curve, one result per requested framework, and the inverse `decode` block.
 
 ```python
 import requests
+
 url = "https://api.fielddynamics.org/v1/analysis/rotation-curve/photometric"
 r = requests.post(url, json={"galaxy_name": "NGC3198", "frameworks": ["gfd"]}, timeout=30)
 r.raise_for_status()
 data = r.json()
+gfd = next(res for res in data["results"] if res["framework"] == "gfd")
 ```
 
-| Block | Validation |
+## A local oracle for the GFD numbers
+
+The GFD prediction and decode come from the spherical field equation, which the [quasi-static proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/) derives from the action. Use these equations to check returned values at the stated radii and units:
+
+```python
+import numpy as np
+
+G   = 6.67430e-11          # m^3 kg^-1 s^-2
+A0  = 1.2e-10              # m s^-2, the shared empirical scale
+KPC = 3.0857e19            # m
+MSUN = 1.98892e30          # kg
+
+def v_gfd(r_kpc, v_bar_kms):
+    """Forward: baryonic circular speed -> GFD circular speed (km/s)."""
+    r = np.asarray(r_kpc) * KPC
+    g_bar = (np.asarray(v_bar_kms) * 1e3) ** 2 / r
+    g = 0.5 * (g_bar + np.sqrt(g_bar**2 + 4 * A0 * g_bar))
+    return np.sqrt(r * g) / 1e3
+
+def m_decoded(r_kpc, v_kms):
+    """Inverse: observed speed -> decoded enclosed mass (M_sun)."""
+    r = np.asarray(r_kpc) * KPC
+    v = np.asarray(v_kms) * 1e3
+    return r * v**4 / (G * (A0 * r + v**2)) / MSUN
+```
+
+Here $v_{\rm bar}^2=v_{\rm gas}|v_{\rm gas}|+\Upsilon_{\rm disk}v_{\rm disk}^2+\Upsilon_{\rm bul}v_{\rm bul}^2$. SPARC's gas term is signed, and the SPARC test uses $\Upsilon=0.5$ for the disk and 0.7 for the bulge. Small differences from the API arise from the 6.2% smoothing the decode applies first, so compare against `decode.v_obs_smooth_km_s` when it is present.
+
+## Validating a response
+
+| Block | Check |
 |---|---|
-| `observed` | Radius, velocity and uncertainty arrays have the same length; radii are positive |
-| `results[]` | Match by `framework` rather than assuming ordering; predicted velocities align to their own radii |
-| `residuals` | Clarify residual sign, RMS definition and interpolation before comparing |
-| `decode` | Preserve smoothing metadata, raw/smoothed velocity and decoded mass units |
-| `baryonic.mass_model` | Parametric route only as documented; retain assumptions and model parameters |
+| `observed` | radius, velocity and error arrays have equal length; radii are positive |
+| `results[]` | match by `framework`, never by position; predicted velocities align with their own `radius_kpc` |
+| `residuals` | confirm the sign convention (observed − predicted), the RMS definition and any interpolation before comparing |
+| `decode` | keep the raw and smoothed velocities, the smoothing metadata and the mass units ($M_\odot$) |
+| `baryonic.mass_model` | parametric route only: record the profile parameters used |
 
-Velocities are km/s, radii kpc and decoded masses solar masses in the documented fields. Convert explicitly to SI before applying physical equations. For production clients, handle timeouts, non-2xx status, invalid JSON and schema mismatch; cache only with source/version metadata. Do not invent an error schema without live verification.
+Units are km/s, kpc and $M_\odot$. Convert to SI before applying physical equations. Production clients should handle timeouts, non-2xx status codes, invalid JSON and schema drift. Cache only with source and version metadata. The error schema is not documented, so do not assume one.
 
-## Formal proof foundations — November 2026
+**Reading the decode.** The velocity round trip is exact by construction. The scientific output is `decode.residuals[]`, $M_{\rm dec}-M_{\rm forward}$. By the [tug-of-war proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-tug-of-war/), $M_{\rm dec}/M_{\rm phot}=(g+w)/(g+a_0)$, so a positive residual is drive and a negative one is brake. See [Decoded Velocity to Effective Mass](../04-galactic-dynamics/02-decoded-velocity-to-effective-mass.md).
 
-The mathematical contract behind the GFD response is the exact spherical forward/decoder relation from the quasi-static proof. Use it to construct a local deterministic response oracle; compare API outputs at stated units and radii. The service itself has not been contacted or tested in this editorial pass.
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [sst quasi static limit](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/) | 26 | Under the stated SST reading, quasi-static AQUAL, forward and inverse spherical equations, BTFR, TetB share and gamma=1 follow. |
-| [constitutive law tug of war](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-tug-of-war/) | 42 + Lean | Scalar share and exchange law, degree-one equivalence, quiet/drive/brake diagnostic, bound-law counterexample. |
+| [sst quasi static limit](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-quasi-static-limit/) | 26 | The exact spherical forward solver and decoder (the oracle above), the BTFR and the TetB share, from the action. |
+| [constitutive law tug of war](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-tug-of-war/) | 42 + Lean | $M_{\rm dec}/M_{\rm phot}=(g+w)/(g+a_0)$: the meaning of the decode residual. |
 
 ## Research continuity
 
 Related engine synthesis: **Galactic forward and inverse validation**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/05-api-reference/01-api-rotation-curves.md) · Git blob `76474c455a7b753d1a828584fd3d360dc859c0f9`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/05-api-reference/01-api-rotation-curves.md) · Git blob `76474c455a7b753d1a828584fd3d360dc859c0f9`.
 
 ---
 
