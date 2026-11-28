@@ -1,43 +1,66 @@
 # Electron Mass
 
 > **Visual research edition** · DOC-21 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/02-electron-mass.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![Electron Mass — explanatory diagram](../diagrams/03-fundamental-constants/02-electron-mass.svg)
 
+**In one paragraph.** The electron mass is measured, never calculated. GFD obtains it from two equations in two unknowns. The first is **closure saturation**: the topologically amplified pull at a closure tile's boundary equals the galactic transition scale. The second is the electromagnetic definition of the classical radius. The galactic $a_0$, with $\alpha$, $\hbar$, $G$ and $c$, then gives
+
+$$m_e=\left(\frac{a_0\,\alpha^2\hbar^2}{K^2Gc^2}\right)^{1/3}=9.11\times10^{-31}\,\mathrm{kg},$$
+
+within 0.1% of the measured $9.109\times10^{-31}$ kg, with **no electron mass used as an input**. The result is specific: the same routes disagree by a factor of about 3,000 for the muon and 80,000 for the proton. It is graded *derived*.
+
 ## Two equations, two unknowns
 
-The original closure calculation combines the proposed gravitational saturation equation and the classical electromagnetic length relation:
+**Closure saturation.** The tetrad's $K^2=16$ coupling channels amplify the Newtonian pull at a tile of mass $m$ and radius $r$. Closure saturates when that pull reaches the transition scale:
 
-$$a_0=K^2Gm/r^2,\qquad m=\alpha\hbar/(rc).$$
+$$a_0=K^2\frac{Gm}{r^2}.$$
 
-Eliminating $m$ gives $r^3=K^2G\alpha\hbar/(a_0c)$. Eliminating $r$ gives
+**The closure identity.** The classical radius $r_e=e^2/(4\pi\epsilon_0m_ec^2)$, rewritten with $\alpha=e^2/(4\pi\epsilon_0\hbar c)$, reads
 
-$$m=\left(\frac{a_0\alpha^2\hbar^2}{K^2Gc^2}\right)^{1/3}.$$
+$$m=\frac{\alpha\hbar}{rc}.$$
 
-This algebra is exact given the inputs and the closure saturation premise. With the values used in the original article, the result is near the measured electron mass and the classical radius near 2.82 fm. The latter is an electromagnetic length scale, not an observed finite electron surface or a measured vortex diameter.
+Eliminating $m$ gives $r^3=K^2G\alpha\hbar/(a_0c)$. With $a_0=1.22\times10^{-10}\,\mathrm{m\,s^{-2}}$ from galaxy rotation curves, this is $r=2.82$ fm. Then $m=\alpha\hbar/(rc)=9.11\times10^{-31}$ kg. The inputs are $\alpha,\hbar,G,c,a_0$ and $K=4$. The electron mass is an output.
 
-## Independence of the three routes
+## Three routes to one length
 
-If the electron-derived $a_0$ is substituted back into the formula, the measured mass is recovered by construction. The same applies to a classical radius calculated from the measured mass. A predictive test must take $a_0$ from independent galaxy data or a justified horizon theory and explicitly declare whether measured $G$ or the candidate topological formula supplies the normalization.
+| Route | Inputs | Result | Domain |
+|---|---|---|---|
+| 1 · EM stability | $e,\epsilon_0,m_e,c$ | $r_e=2.818$ fm | electromagnetism |
+| 2 · Gravitational topology | $G,K,m_e,a_0$ | $r=K\sqrt{Gm_e/a_0}=2.82$ fm | gravity and galactic dynamics |
+| 3 · Closure topology | $\alpha,\hbar,G,a_0,K,c$ | $r=2.82$ fm, $m=9.11\times10^{-31}$ kg | all four, with no $m_e$ |
 
-The modern settlement work goes further by treating $Gm_e^2/(\hbar c)$ as a dimensionless coupling. That links the formulas but still leaves a dimensional scale input unless a separate mechanism fixes one. The numerical agreement is a meaningful consistency target, not yet an independent mass-generation mechanism.
+Routes 1 and 2 agree to 0.21%. Route 3 predicts the mass to 0.1%. The agreement is specific to the electron, so the relation discriminates: it does not fit every particle. The classical radius is an electromagnetic length scale. It is not an observed electron surface.
 
-## Formal proof foundations — November 2026
+## What makes it a test, and what keeps it honest
 
-The current proof programme provides the conditional G normalization and a unique constitutive law, which make the electron closure equations a meaningful overdetermination target. The classical radius is an energy scale, and equations sharing measured mass or a derived acceleration are not independent. The mass calculation is an exact elimination given its scale premises, not an independent derivation of all dimensionful constants.
+The prediction is independent when $a_0$ comes from galaxy data, which is how it is used here. Two substitutions would make it circular and must be avoided:
+
+- an $a_0$ computed back from the electron (the relation $a_0=K^2Gm_e/r_e^2$, read the other way);
+- an $r_e$ computed from the measured $m_e$.
+
+The original also checks the relation directly: $a_0/(Gm_e/r_e^2)=15.93$ against $K^2=16$ (0.4%).
+
+When the topological $G=\tfrac{17}{13}\alpha^{21}\hbar c/m_e^2$ is used in place of measured $G$, the system links $G$, $m_e$ and $a_0$. The [capstone](06-capstone-constants-suite.md) then has to declare which is the input. One dimensional scale must always be supplied. GFD derives the dimensionless ratios. Both $G$ and $m_e$ are graded *derived* in the root README. Their premises are one $\alpha$ per coupling level and the combination rule.
+
+## Where the proofs stand
+
+The constitutive law that sets $a_0$'s role is a theorem: the exchange proof shows $\mu=x/(1+x)$ is forced. The structure that the $G$ normalization uses has exact operator form: the null-rotation proof and Proof 26's conditional collective response. Closure saturation itself, the $K^2$ amplification at the tile boundary, is a framework premise that the 0.1% agreement tests. A microscopic derivation of it from the native vortex Hamiltonian is open.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [g null rotation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) | 41 | Sierpinski tensor blocks factor the Walsh read through a null rotation and boost; K=abs(Tr A)^2=4; graded diagonal count is 21. |
-| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: sufficient reads, exact susceptibility, reversible three-sweep Walsh, Sierpinski factorization, invariant grades 1/4/16, inventory conservation; conditional collective determinant normalization. |
-| [constitutive law exchange symmetry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-exchange-symmetry/) | 36 + Lean | Endpoint, exchange closure and degree-one coupling uniquely force mu=x/(1+x), including reciprocal inversion; premise counterexamples are supplied. |
+| [g null rotation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) | 41 | G's graded operator is a null rotation with character $\chi=K=4$; the traces 21/17/13. |
+| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: the 21 invariant directions, the inherited 17/13, and the conditional collective response giving $G$'s form. |
+| [constitutive law exchange symmetry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-exchange-symmetry/) | 36 + Lean | Endpoint, exchange and degree one force $\mu=x/(1+x)$, which fixes the role of $a_0$ as the scale at which the chambers balance. |
 
 ## Research continuity
 
 Related engine synthesis: **Binding; spherical envelope; gravitational normalization**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/02-electron-mass.md) · Git blob `6ba04109263dcafd55e5d5041f4df679a6c3c785`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/02-electron-mass.md) · Git blob `6ba04109263dcafd55e5d5041f4df679a6c3c785`.
 
 ---
 

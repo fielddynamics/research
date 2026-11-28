@@ -1,39 +1,70 @@
 # The Fine Structure Constant
 
 > **Visual research edition** · DOC-20 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/01-fine-structure-constant-alpha.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![The Fine Structure Constant — explanatory diagram](../diagrams/03-fundamental-constants/01-fine-structure-constant-alpha.svg)
 
-## Two readings of the structural inventory
+**In one paragraph.** Feynman called $\alpha\approx1/137$ "one of the greatest damn mysteries of physics". GFD reads it from the same structure that gives $G$, in a different direction. $G$ is the *depth* of the coupling tree, $\alpha^{21}$. $\alpha$ is its *breadth*: one global vertex plus eight vertices that each sample the Field Origin depth 17, plus one cycle through the 28-element scaffold:
 
-The original construction gives an integer contribution $1+8\times17=137$ and a proposed fractional contribution $1/28$ from the scaffold inventory. Thus
+$$\frac1\alpha=1+8\times17+\frac1{28}=137.035\,714\ldots$$
 
-$$\alpha_{\rm geom}^{-1}=137+\frac1{28}=137.0357142857\ldots$$
+The measured value is $137.035\,999\,177(12)$, an agreement of **2 parts per million**. The counts are exact. Their identification with the electromagnetic coupling is graded *exploratory*: it is a precise structural reading awaiting a dynamical derivation.
 
-The historical page quotes the reference $137.035999177(12)$. Their relative difference is approximately 2.08 parts per million. This is a close numerical correspondence but not agreement at the precision of the quoted measurement. The inverse-coupling relationship $\alpha=e^2/(4\pi\epsilon_0\hbar c)$ is the standard dimensionless definition in SI units.
+## The integer: 137
 
-## What would make the construction a derivation?
+| Factor | Count | Reading |
+|---|---:|---|
+| Global interaction vertex | 1 | the Field Origin; $e_0(S)=1$ in the Hassan–Rosen potential |
+| Evaluation sites | $2K=8$ | the eight vertices of the two tetrads |
+| Depth at each site | $f(K,0)=1+K^2=17$ | the Field Origin state of the coupling polynomial |
+| **Total** | $1+8\times17=137$ | $=1+2K(K^2+1)$ |
 
-The integer and the fractional inventory are both well-defined arithmetic once the read is chosen. To convert them into a physical prediction, specify the normalized electromagnetic source vertex and the physical observable that returns the reciprocal 28 contribution. Show that alternative ways of counting the same geometry do not change the answer. This matters for the gravitational normalization because the proposed $\alpha^{21}$ amplifies small relative errors in $\alpha$ approximately twenty-onefold.
+Read in reverse, $1+2K(K^2+1)=137$ means $K^3+K=68$, whose only positive integer solution is $K=4$. The integer part of $1/\alpha$ carries the tetrad's face count.
 
-Retain the measured reference and geometric candidate as separate constants in every test. Do not silently replace one by the other. See [28 Geometric Elements](../01-foundations/09-twenty-eight-geometric-elements.md) and [G from Topology](../02-gravitation/04-g-from-topology.md).
+## The fraction: 1/28
 
-## Formal proof foundations — November 2026
+The two chambers have $8+12+8=28=K(K+D)$ vertices, edges and faces (see [28 Geometric Elements](../01-foundations/09-twenty-eight-geometric-elements.md)). The compound is vertex-, edge- and face-transitive, so no element is distinguished. The original reads one closed cycle through all 28 elements as contributing $1/28$.
 
-The 28 geometric inventory and the recursive address architecture have exact mathematical foundations. The proposed 137+1/28 reading remains a numerical normalization hypothesis: none of these proof folders establishes the measured fine-structure constant from an independent physical electromagnetic action. Separate the exact count from the physical identification.
+## How close, and what it would take
+
+| | Value |
+|---|---|
+| GFD | $137.035\,714\,2\ldots$ |
+| Measured (atomic recoil, Parker 2018; Morel 2020) | $137.035\,999\,177(12)$ |
+| Relative difference | $2.08\times10^{-6}$ |
+
+Two parts per million is a striking structural match. It is not agreement at the measurement's precision, which is better than one part in $10^{9}$. The residual, $2.8\times10^{-4}$, is the target for next-order structure. Three steps would make the reading a derivation:
+
+1. Specify the normalized electromagnetic source vertex.
+2. Identify the observable that returns the reciprocal $1/28$.
+3. Show that other ways of counting the same geometry do not change the answer.
+
+This matters for $G$ as well, because $\alpha^{21}$ amplifies a relative error in $\alpha$ about twenty-onefold. In every test, keep the measured $\alpha$ and the geometric candidate as separate constants. The $G$ formula uses the measured value.
+
+## What the proofs establish underneath
+
+The inventory is exact mathematics, and the proofs establish the structures the reading uses:
+
+- the Hadamard frame on the cube's eight vertices;
+- the 64-address recursive Triforce;
+- the complete three-sweep read, whose order-three invariants have dimensions 1, 4 and 16.
+
+None of these proofs derives the measured $\alpha$ from an electromagnetic action. That is the open step, and the reason the reading is graded *exploratory* in the root README.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | The bordered sign simplex is Hadamard; closure and isotropy follow. A simplex and its parity partner exhaust the cube only in D=3; W8 factors into parity and frame. |
-| [recursive triforce closure](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-triforce-closure/) | 214 + Lean | Proof 23: canonical midpoint lattice admits full depth two, 64 paired addresses, 40/24 pointing parity and explicit A4-equivariant graded connection map, S4 obstruction. |
-| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: sufficient reads, exact susceptibility, reversible three-sweep Walsh, Sierpinski factorization, invariant grades 1/4/16, inventory conservation; conditional collective determinant normalization. |
+| [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | The two tetrahedra are the cube's parity classes. The bordered simplex is a Hadamard matrix. The Walsh matrix is parity × frame. |
+| [recursive triforce closure](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-triforce-closure/) | 214 + Lean | Proof 23: 64 paired addresses, the 40/24 parity, the graded connection map, and the $S_4$ obstruction. |
+| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: the three-sweep Walsh read, 21 invariant contrasts in grades 1/4/16, and the conditional collective response with $|t|^2=\alpha$. |
 
 ## Research continuity
 
 Related engine synthesis: **Coupling hierarchy; geometric inventory**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/01-fine-structure-constant-alpha.md) · Git blob `0eb728590533afffb6e24314a085d7350b9c0c52`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/01-fine-structure-constant-alpha.md) · Git blob `0eb728590533afffb6e24314a085d7350b9c0c52`.
 
 ---
 

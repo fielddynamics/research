@@ -1,38 +1,64 @@
 # Electron Spin
 
 > **Visual research edition** · DOC-22 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/03-electron-spin.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![Electron Spin — explanatory diagram](../diagrams/03-fundamental-constants/03-electron-spin.svg)
 
-## A representation-theoretic target
+**In one paragraph.** A spin-½ particle returns to itself only after 720°. Pauli postulated spin; Dirac derived it from relativistic consistency. GFD finds the spinor sign in the closed tetrad frame itself. Carrying the frame around the cube of null directions returns vectors unchanged but **spinors with exactly $-1$**, a proved result. The original page's count, one observable half of a two-chamber vortex cycle giving $\hbar/2$, is the physical reading built on that structure.
 
-The original article associates the throat aperture with half of an angular-momentum quantum and relates the midpoint of 21 and 13 to the balanced dual structure. These are candidate geometric correspondences. The established physical target is a spin-$1/2$ representation, with operators $\mathbf S=\hbar\boldsymbol\sigma/2$, component eigenvalues $\pm\hbar/2$ and $S^2=3\hbar^2/4$.
+## The target
 
-A rotation acts as $U(\theta)=\cos(\theta/2)I-i\sin(\theta/2)\,\mathbf n\cdot\boldsymbol\sigma$. After $2\pi$ the spinor changes sign; after $4\pi$ it returns. The global sign is physically detected only relative to a reference amplitude, not by a classical picture of a rotating sphere.
+Standard spin-½ is a representation, not a spinning ball:
 
-## Connect the vortex to the operator
+$$\mathbf S=\tfrac\hbar2\boldsymbol\sigma,\qquad S_z=\pm\tfrac\hbar2,\qquad S^2=\tfrac34\hbar^2,\qquad U(\theta)=\cos\tfrac\theta2\,I-i\sin\tfrac\theta2\,\mathbf n\cdot\boldsymbol\sigma.$$
 
-The internal H36 amplitudes can carry axial circulation, for example $-i\bar{\mathbf b}\times\mathbf b$, while the polar read $2\operatorname{Re}(\bar a\mathbf b)$ measures a distinct directional observable. The next test is to construct a representation on a stable vortex-state space and derive the angular momentum generator from a symmetry of its action. Two chambers and a half-aperture fraction do not alone establish the commutation relations or spinor double cover.
+$U(2\pi)=-I$ and $U(4\pi)=I$. The sign is detected only relative to a reference amplitude, through interference.
 
-Keep the original geometric proposal as the research hypothesis; use standard spin algebra and phase interference as the acceptance benchmark.
+## What the closed frame gives: proved
 
-## Formal proof foundations — November 2026
+The [chiral-holonomy proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/chiral-holonomy-closed-frame/) works with the closed tetrad frame's eight null directions, the corners of a cube. Every edge joins a TetA corner to a TetB corner.
 
-The holonomy proof obtains identity on vectors and exactly $-1$ on spinors for specified spherical transport cycles, and exact nonclosing chiral rotations after transposition. The vortex and flywheel proofs establish circulation and common frame geometry. This provides concrete mathematical spinor and current structures beyond the original face-ratio argument; identifying the physical electron with the carrier and deriving its quantized angular momentum remains separate.
+1. **One root returns vectors but not spinors.** Uniform transport around any of the cube's six Hamiltonian cycles is parallel transport on the sphere. Every cycle makes four left and four right turns of 60°, so it encloses exactly half the sphere, an area of $2\pi$. The holonomy is the identity on vectors and **exactly $-1$ on spinors**. That is the spin-½ sign, as a Berry phase, from the closed frame.
+2. **Keeping TetB, the frame never closes.** Transpose the TetB steps (the Gram grid's exchange of triangles), and no cycle returns. The turn is exactly $\arccos(-4639/6561)$ or $\arccos(-5983/6561)$, with $6561=3^8$, one for each direction of travel. The closure has a handedness. The spinor versions are exactly $31/81$ and $-17/81$.
+3. **The constitutive law sets the chirality.** Weighted by $\mu$, each step rotates by $\arctan(\sigma\tan\theta)$ with $\sigma=(x-1)/(x+1)$. The chirality vanishes at $x=1$, where the chambers balance.
+
+The [vortex proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/vortices-of-the-stellated-octahedron/) supplies circulation. For every tetrahedrally symmetric Hamiltonian on the stated graphs, there are exactly three vortices and three antivortices about each axis, with current through the Field Origin around an empty core. Every vortex level is shared with its antivortex.
+
+## The original reading: half a cycle
+
+The original page reads spin from the coupling polynomial's three states, $21\to17\to13$, spaced by $K=4$. A full vortex cycle through both chambers spans $2K=8$ levels and carries $\hbar$. A massive particle in 3 + 1 spacetime occupies one chamber, so it sees half the cycle:
+
+$$S=\frac{K}{2K}\,\hbar=\frac\hbar2.$$
+
+Equal spacing, $f(0)=\tfrac12[f(+1)+f(-1)]$, makes the half exact; no other fraction is available. The [face-structure page](../01-foundations/08-face-structure-and-spin.md) gives a second count, $(2/8)\times2\hbar$.
+
+## What is established and what is open
+
+| Statement | Status |
+|---|---|
+| Closed-frame transport gives $-1$ on spinors and $+1$ on vectors | theorem |
+| Keeping TetB makes the closure chiral, with exact angles; the chirality vanishes at $x=1$ | theorem |
+| Exact vortex/antivortex states with current through the Field Origin | theorem |
+| $\hbar/2$ as the observable half of a two-chamber cycle | framework reading; the arithmetic is exact |
+| The electron as this carrier, with $[S_i,S_j]=i\hbar\epsilon_{ijk}S_k$ from a symmetry of the vortex action | open |
+
+The concrete next test is to build a representation on a stable vortex-state space and derive the angular-momentum generator from a symmetry of its action. The internal H36 amplitudes give the handles: the axial circulation $-i\,\bar{\mathbf b}\times\mathbf b$, and the polar read $2\,\mathrm{Re}(\bar a\,\mathbf b)$, a separate directional observable.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [chiral holonomy closed frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/chiral-holonomy-closed-frame/) | 32 | Uniform spherical transport on cube Hamiltonian cycles yields identity on vectors and -1 on spinors; transposed steps give exact chiral angles. |
-| [vortices of the stellated octahedron](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/vortices-of-the-stellated-octahedron/) | 81 | For specified symmetric graphs, exact winding eigenstates, core circulation and interlacing; Triforce winding branches. |
-| [flywheel tetrad geometry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/flywheel-tetrad-geometry/) | 65 + Lean | Proof 24: common cycle and row-closed tetrahedral Gram, orientation-aware isometry, core 3+2 and current reconstruction. |
-| [tetrad flywheel convergence](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/tetrad-flywheel-convergence/) | 297 + Lean | Proof 25: five common frame realizations, unique path-independent partial isometries, intrinsic dual-solid reconstruction and sharp rigidity bounds. |
+| [chiral holonomy closed frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/chiral-holonomy-closed-frame/) | 32 | Uniform transport: identity on vectors, exactly $-1$ on spinors. With TetB transposed, no cycle closes; there are two exact chiral angles. The $\mu$-weighted chirality vanishes at $x=1$. |
+| [vortices of the stellated octahedron](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/vortices-of-the-stellated-octahedron/) | 81 | Exact vortex/antivortex triples about each axis, with current through the Field Origin and shared levels. Six Triforce-face vortices per leg. |
+| [flywheel tetrad geometry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/flywheel-tetrad-geometry/) | 65 + Lean | Proof 24: flywheel frames share the tetrahedral Gram, with an orientation-aware isometry and current reconstruction. |
+| [tetrad flywheel convergence](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/tetrad-flywheel-convergence/) | 297 + Lean | Proof 25: five closure-frame realizations, unique isometries, and intrinsic reconstruction of the dual tetrahedra. |
 
 ## Research continuity
 
 Related engine synthesis: **Vortex circulation; geometric symmetry**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/03-electron-spin.md) · Git blob `c14cfbe3536cb4bbe241ea603a24e90e2bdffc2f`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/03-electron-spin.md) · Git blob `c14cfbe3536cb4bbe241ea603a24e90e2bdffc2f`.
 
 ---
 

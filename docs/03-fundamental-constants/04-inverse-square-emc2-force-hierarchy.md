@@ -1,35 +1,58 @@
 # Mass-Energy Equivalence, Inverse Square and Force Hierarchy
 
 > **Visual research edition** · DOC-23 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/04-inverse-square-emc2-force-hierarchy.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![Mass-Energy Equivalence, Inverse Square and Force Hierarchy — explanatory diagram](../diagrams/03-fundamental-constants/04-inverse-square-emc2-force-hierarchy.svg)
 
-## Three laws, three distinct derivations
+**In one paragraph.** Three textbook facts each get a structural reading in GFD:
 
-Mass-energy equivalence follows in special relativity from $E^2=p^2c^2+m^2c^4$; at rest $E=mc^2$. The GFD interpretation proposes a dual-chamber closure mechanism underlying this relation. That interpretation requires a conserved relativistic stress-energy tensor and the correct Lorentz transformation, not simply multiplication of two propagation speeds.
+- **Inverse square.** The four faces of a closed tetrahedral envelope each carry $\pi$ steradians, so $4\pi=K\pi$. The mountain-scale proof shows each face carries exactly $\pi GM$ of flux.
+- **The force hierarchy.** Electromagnetism couples through one level and gravity through 21, so for two electrons $Gm_e^2/(\alpha\hbar c)=\tfrac{17}{13}\alpha^{20}\approx10^{-43}$, exactly, given the $G$ formula.
+- **$E=mc^2$.** The metric is bilinear in the tetrad, so the conversion factor is a product of two closure speeds, one per chamber.
 
-The inverse-square law follows from conserved radial flux in three-dimensional spherical geometry: $4\pi r^2g=\mathrm{const}$ in the Newtonian source-free exterior. The candidate tetrahedral frame must reproduce this isotropic continuum flux after coarse-graining. In the deep drained nonlinear regime, the radial acceleration instead falls as $1/r$ for an isolated spherical mass.
+The first is proved. The second is an exact consequence of the $G$ formula. The third is an interpretation of a result special relativity already establishes.
 
-The historical force-hierarchy proposal compares a gravitational coupling traversing 21 grades with electromagnetic coupling traversing one. The dimensionless ratio of gravitational to electric coupling for two electrons is $Gm_e^2/(\alpha\hbar c)$. Under the proposed $G$ formula this becomes $(17/13)\alpha^{20}$ exactly. This is conditional on the same $G$ formula and not a separate prediction of the hierarchy.
+## Inverse square: $4\pi=K\pi$
 
-A single field architecture can motivate all three results, but each needs its own physical observable: stress-energy, flux and source coupling respectively.
+In a source-free Newtonian exterior the radial flux is conserved, $4\pi r^2g=4\pi GM$, so $g\propto r^{-2}$ in three dimensions. GFD reads the $4\pi$ as four tetrahedral faces of $\pi$ steradians each. The [mountain-scale proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) makes this exact: total flux $4\pi GM$ for any object, and $\pi GM$ per face for a centred round mass. For an asymmetric object the faces differ only by its dipole and part of its quadrupole. Read at the four face directions, a host field gives the clock and free-fall ports. The two chambers' chiral tidal leaks cancel in the stellated octahedron.
 
-## Formal proof foundations — November 2026
+In a deep drained field the law changes. For an isolated spherical mass, $g\to\sqrt{GMa_0}/r$, a $1/r$ fall-off, which gives flat rotation curves and $v^4=GMa_0$. Drainless fields (star systems) keep the exact inverse square with the bare $G$ ([net-field rule](../../proofs/net-field-rule/)).
 
-The null-rotation factorization and recursive determinant response provide an explicit operator hierarchy. The comparison of gravitational and electromagnetic couplings is conditional on the source vertices and their common normalization. Standard relativistic mass-energy equivalence follows from the energy-momentum invariant; the GFD two-chamber interpretation should be presented as a proposed microscopic realization.
+## The force hierarchy: $\alpha^{20}$
+
+Gravity is about $10^{43}$ times weaker than electromagnetism between two electrons. In GFD this follows from coupling depth. With $G=\tfrac{17}{13}\alpha^{21}\hbar c/m_e^2$, the ratio of the gravitational to the electric coupling is
+
+$$\frac{Gm_e^2}{\alpha\hbar c}=\frac{17}{13}\,\alpha^{20}\approx2.4\times10^{-43}.$$
+
+This is exact given the $G$ formula. It is not a separate prediction, because it inherits the same premises (one $\alpha$ per level and the combination rule). The [null-rotation proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) gives the graded operator behind the 21. The Walsh read alone has character $\chi=0$ and gives 1. That is the single level of electromagnetism. The null rotation has $\chi=4$ and gives 21.
+
+## $E=mc^2$: why squared
+
+Special relativity gives $E^2=p^2c^2+m^2c^4$, and $E=mc^2$ at rest. The original page asks why the factor is $c$ *squared* and gives three converging answers:
+
+| Constraint | Reading |
+|---|---|
+| Dimensional | energy/mass is $L^2T^{-2}$, a squared velocity; a sum of speeds has the wrong dimensions |
+| Structural | $g_{\mu\nu}=\eta_{ab}e^a{}_\mu e^b{}_\nu$ is bilinear in the frame, so $g_{00}$ is a product of two frame components |
+| Exchange | TetA ↔ TetB symmetry makes the two factors equal: $c_{\rm TetA}\,c_{\rm TetB}=c^2$ |
+
+Mass is read as closure energy bound at the Field Origin. The original's closure cycle, $mc^2=\hbar c/(Nr)$ with $N=1/\alpha$, gives $m=\alpha\hbar/(rc)$, the classical-radius relation used on the [electron mass](02-electron-mass.md) page. To become a derivation rather than a reading, this mechanism must reproduce a conserved relativistic stress–energy tensor with the correct Lorentz transformation.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | The bordered sign simplex is Hadamard; closure and isotropy follow. A simplex and its parity partner exhaust the cube only in D=3; W8 factors into parity and frame. |
-| [g null rotation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) | 41 | Sierpinski tensor blocks factor the Walsh read through a null rotation and boost; K=abs(Tr A)^2=4; graded diagonal count is 21. |
-| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: sufficient reads, exact susceptibility, reversible three-sweep Walsh, Sierpinski factorization, invariant grades 1/4/16, inventory conservation; conditional collective determinant normalization. |
+| [sst mountain scale](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) | 34 + Lean | $4\pi=K\pi$: total flux $4\pi GM$, $\pi GM$ per face for a centred round mass, and dipole and quadrupole corrections for asymmetric objects. Four ports, with chiral-leak cancellation. |
+| [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | The frame's closure and isotropy, $\sum n_in_i^T=\tfrac43I$, are what make the coarse-grained flux isotropic. |
+| [g null rotation](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/g-null-rotation/) | 41 | The graded character $1+s\chi+\chi^2$. $\chi=4$ (null rotation) gives 21; the Walsh read alone ($\chi=0$) gives 1. |
+| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: 21 invariant directions, and the conditional collective response giving $\alpha^{21}$. |
 
 ## Research continuity
 
 Related engine synthesis: **Spherical envelope; coupling normalization; vortex states**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/04-inverse-square-emc2-force-hierarchy.md) · Git blob `5977cd50f3405919e9736cd62b1893d15d18b9c1`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/04-inverse-square-emc2-force-hierarchy.md) · Git blob `5977cd50f3405919e9736cd62b1893d15d18b9c1`.
 
 ---
 
