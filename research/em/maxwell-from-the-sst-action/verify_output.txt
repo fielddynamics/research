@@ -1,0 +1,25 @@
+PASS 1  varying A gives d_m(sqrt(-g) e^{-2Phi} F^{mn}) = -sqrt(-g) J^n
+PASS 2  F = dA gives the homogeneous equations dF = 0, independent of e^{-2Phi}
+PASS 3  d_n d_m(sqrt(-g) e^{-2Phi} F^{mn}) = 0, so d_n(sqrt(-g) J^n) = 0
+PASS 4a flat background: -1/4 e^{-2Phi} F^2 = (e^{-2Phi}/2)(E^2 - B^2)
+PASS 4b Gauss law: div(e^{-2Phi} E) = rho, with rho = J^0
+PASS 4c Ampere-Maxwell: curl(e^{-2Phi} B) - d_t(e^{-2Phi} E) = J
+PASS 5a GR alone: epsilon = 1 - 2Phi/c^2 to first order
+PASS 5b GR alone: 1/mu = 1 + 2Phi/c^2, so mu = epsilon (refractive index n = 1 - 2Phi/c^2)
+PASS 5c with the SST factor: epsilon*mu = (1 - 2Phi/c^2)^2, the GR refractive index, unchanged
+PASS 5d with the SST factor: impedance^2 = mu/epsilon = 1 + 4Phi/c^2 (GR alone gives 1)
+PASS 6a constant factor: div(e0 E) = q delta gives E = q/(4 pi e0 r^2)
+PASS 6b alpha_eff = alpha/e^{-2Phi/c^2}, so (c^2/alpha) d alpha/d Phi = 2
+PASS 7a the pulse arrives at the same place with or without the factor (speed c)
+PASS 7b a sharp change in the factor reflects (Z2-Z1)/(Z2+Z1) of the wave
+PASS 7c a gradual change (width 2 wavelengths) reflects almost nothing (geometric optics)
+   predicted annual d alpha/alpha if Phi is the local solar potential: 3.30e-10
+   this coupling k = 2 against the measured k = 1.4e-08 +/- 1.1e-08: 1.8e+08 sigma
+PASS 8  k = 2 lies far outside the clock bound if Phi in the factor is the local solar potential
+   clock sensitivity to an annual d alpha/alpha: ~5.9e-18
+   host-galaxy slope read at Earth: d alpha/alpha ~ 7.0e-16
+   host-galaxy tide only (freely falling frame): d alpha/alpha ~ 3.7e-25
+PASS 9a reading only the host galaxy's potential still exceeds the clock sensitivity
+PASS 9b reading only the host tide (slope removed by free fall) is far below it
+
+18/18 checks pass
