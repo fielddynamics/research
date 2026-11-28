@@ -1,7 +1,7 @@
 # The Other Root
 
 > **Visual research edition** · DOC-02 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/00-start-here/01-the-other-root.md)
-> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page, with its full narrative, citations and further reading, is preserved unchanged below.
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page, with its full narrative, citations and further reading, is preserved below, with corrections listed in the audit log.
 
 ![The Other Root — explanatory diagram](../diagrams/00-start-here/01-the-other-root.svg)
 
@@ -75,7 +75,7 @@ Use the same photometric masses, distances, inclinations and mass-to-light conve
 | [sst mountain scale](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) | 34 + Lean | Derives the net-field rule from the action: an exact ownership split, least-energy (harmonic) registration, nested envelopes that telescope, four leading ports, and no anomalous Cassini quadrupole. |
 | [closure surface](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/closure-surface/) | 16 + Lean | Two stagnation saddles at $\pm r_J$ define the closure surface from the field alone. Matter below the critical energy cannot leave its cell. The surface is anisotropic. |
 
-**Premises still stated as premises.** The proofs establish the mathematics: the two roots, the forced geometry, the selected law, and where it acts. Three things remain physical premises tested against data. First, that TetB participates physically in the field. Second, that the value of $a_0$ is measured, not derived here; closure saturation ties it to the electron, see [constants](../03-fundamental-constants/06-capstone-constants-suite.md). Third, that registration happens at the field's stagnation surface. A full CMB spectrum and relativistic composition of drained fields are open.
+**Premises still stated as premises.** The proofs establish the mathematics: the two roots, the forced geometry, the selected law, and where it acts. Three things remain physical premises tested against data. First, that TetB participates physically in the field. Second, the value of $a_0$: the galactic test takes its measured value, and closure saturation computes it from the electron as $K^2Gm_e/r_e^2=1.225\times10^{-10}$ m/s² [D], see [constants](../03-fundamental-constants/06-capstone-constants-suite.md). Third, that registration happens at the field's stagnation surface. A full CMB spectrum and relativistic composition of drained fields are open.
 
 ## Research continuity
 
@@ -87,7 +87,7 @@ Related engine synthesis: **Field equation; radial acceleration relation; bound/
 
 ## Original treatment
 
-*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/00-start-here/01-the-other-root.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
+*The page as published before the November 2026 revision, preserved without changes to its text, except corrections listed in the [audit log](../edition-notes/AUDIT_2026-11-28.md#corrections-to-preserved-originals) ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/00-start-here/01-the-other-root.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
 
 *For ninety years astronomers have searched for the matter that holds galaxies together. A new reading of Einstein's equations suggests it was never missing. It was set aside.*
 
@@ -228,7 +228,7 @@ It is worth being precise about what this story rests on, because the difference
 
 The mathematics is solid. That the tetrad equation has two roots, that they are mirror images, that their arrows form the stellated octahedron inside a cube, that swapping the chambers forces the odds into a power law, that only one power gives flat rotation curves, and that the decoded mass measures TetB's pull against $a_0$: each of these has been proved and then checked by a computer proof assistant, Lean, which verifies every logical step.
 
-The physics rests on a small number of clearly stated premises. That the second root is physically real is the central one. That TetB's strength is a fixed acceleration, $a_0$, is another, and its numerical value is measured, not derived. That galaxies are vortices with a TetB drain is the framework's picture, consistent with the equations but not yet derived from them. These are claims to be tested, and the stacked-galaxy test above is one way to test them.
+The physics rests on a small number of clearly stated premises. That the second root is physically real is the central one. That TetB's strength is a fixed acceleration, $a_0$, is another; the galactic test takes its measured value, and the electron's closure relation computes it as $K^2Gm_e/r_e^2=1.225\times10^{-10}$ m/s². That a galaxy is a vortex whose drain is TetB is the framework's reading: the vortex equations and the decode identity are exact, and the reading identifies TetB with the drain. These are claims to be tested, and the stacked-galaxy test above is one way to test them.
 
 ### The root that was set aside
 

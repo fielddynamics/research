@@ -1,7 +1,7 @@
 # The Hubble Constant
 
 > **Visual research edition** · DOC-24 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/05-h0-prediction.md)
-> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved below, with corrections listed in the audit log.
 
 ![The Hubble Constant — explanatory diagram](../diagrams/03-fundamental-constants/05-h0-prediction.svg)
 
@@ -64,7 +64,7 @@ Related engine synthesis: **Characteristic scale; mass normalization; cosmology 
 
 ## Original treatment
 
-*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/05-h0-prediction.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
+*The page as published before the November 2026 revision, preserved without changes to its text, except corrections listed in the [audit log](../edition-notes/AUDIT_2026-11-28.md#corrections-to-preserved-originals) ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/05-h0-prediction.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
 
 ### The Tension
 
@@ -74,11 +74,11 @@ The Hubble constant does not cooperate. The Planck satellite, mapping the cosmic
 
 Both measurements assume the same thing: gravity behaves identically at all scales. The same Newton constant, the same inverse square law, the same structureless continuum from the quantum scale to the cosmic horizon. If that assumption is wrong, if gravity has internal structure that modifies its behavior at different acceleration regimes, then both measurements are looking through a lens they do not know is there.
 
-Gravitational Field Dynamics predicts the Hubble constant from topology alone, with zero free parameters. The result is $H_0 = 70.21\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$, sitting between Planck and SH0ES, consistent with the only measurement that makes no assumptions about gravity at all: the gravitational wave standard siren GW170817 ($70.0 \pm 12.0\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$).
+Gravitational Field Dynamics relates the Hubble constant to its one galactic scale, $a_0$, through a horizon relation with a tetrahedral correction. The relation is exploratory [E], a structural reading rather than a derivation, and nothing in it is fitted to the Hubble data. With the measured $a_0$ it gives $H_0 = 70.21\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$, sitting between Planck and SH0ES, consistent with the only measurement that makes no assumptions about gravity at all: the gravitational wave standard siren GW170817 ($70.0 \pm 12.0\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$).
 
-### The Derivation Chain
+### The Relation Chain
 
-The prediction follows a chain that begins with $D=3$ and ends with $H$. Every link is derived, none is fitted.
+The relation follows a chain that begins with $D=3$ and ends with $H$. The geometric links are exact; the horizon step and the tetrahedral correction are the exploratory links, and $a_0$ enters at its measured value. None is fitted to the Hubble data.
 
 The characteristic acceleration $a_0 = 1.2 \times 10^{-10}\ \mathrm{m\ s^{-2}}$ emerged in the Characteristic Scale page as the transition point where the two tetrahedral chambers contribute equally to the gravitational field ($\mu = 1/2$). This scale connects to Hubble expansion through the Hubble horizon.
 
@@ -96,7 +96,7 @@ Why $\sqrt{K/\pi}$? Because we measure through a discrete structure to a continu
 
 The gravitational field has tetrahedral packing, $K=4$ faces per chamber, discrete, angular, flat faced. The Hubble horizon is spherical, continuous, curved, characterized by $\pi$. When you observe universe expansion, you are looking through flat faces of the local field structure out to the curved boundary of the cosmos. The ratio between these two geometries is $\sqrt{K/\pi} = \sqrt{4/\pi} \approx 1.128$.
 
-This is not a fudge factor. It is the same kind of correction that appears whenever you convert between a discrete lattice and a continuous boundary. The ratio of a square area to an inscribed circle area involves the same $\pi$. The gravitational field tetrahedral packing introduces a geometric mismatch with the spherical horizon, and $\sqrt{K/\pi}$ is the exact correction.
+It is not fitted to the Hubble data. It is the same kind of correction that appears whenever you convert between a discrete lattice and a continuous boundary. The ratio of a square area to an inscribed circle area involves the same $\pi$. The gravitational field tetrahedral packing introduces a geometric mismatch with the spherical horizon, and $\sqrt{K/\pi}$ is the correction the relation proposes for it.
 
 Without this correction, the MOND relation $a_0 = cH/(2\pi)$ gives $H = 78.90\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$, a value no observation has measured. With the correction:
 
@@ -107,22 +107,22 @@ $$
 | Measurement | H₀ (km/s/Mpc) | Method |
 |---|---|---|
 | Planck (2020) | 67.4 ± 0.5 | CMB + ΛCDM model |
-| GFD prediction | **70.21** | Topology, zero parameters |
+| GFD relation (exploratory) | **70.21** | Horizon relation, $K=4$, measured $a_0$ |
 | GW170817 | 70.0 ± 12.0 | Gravitational wave standard siren |
 | SH0ES (2022) | 73.04 ± 1.04 | Distance ladder + Cepheids |
 
 ### What the Tension Actually Means
 
-The Hubble tension is usually framed as a mystery: why do two careful measurements disagree? Gravitational Field Dynamics reframes it as a diagnosis.
+The Hubble tension is usually framed as a mystery: why do two careful measurements disagree? In GFD's exploratory reading it becomes a diagnosis.
 
 The Planck analysis infers $H$ by fitting the cosmic microwave background through the $\Lambda$CDM model, which assumes gravity is scale invariant. Below the acceleration scale $a_0$, the dual tetrahedral structure enhances gravitational coupling, an effect $\Lambda$CDM does not account for. This pulls the Planck estimate low.
 
 The SH0ES analysis calibrates distances using Newtonian gravity, which assumes inverse square holds exactly at all accelerations. In regions where accelerations fall below $a_0$, including outskirts of the Cepheid calibration galaxies, the constitutive law $\mu(x) = x/(x+1)$ modifies effective gravitational coupling. This pushes the SH0ES estimate high.
 
-The GFD prediction of $70.21\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$ is not a split the difference compromise. It is the value topology requires. The tension between 67.4 and 73.04 may not reflect a problem with either measurement. It may reflect a shared assumption, that gravity has no internal structure, on which both teams unknowingly rely.
+The GFD value of $70.21\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$ is not a split the difference compromise: it comes from the horizon relation, not from the two measurements. The tension between 67.4 and 73.04 may not reflect a problem with either measurement. It may reflect a shared assumption, that gravity has no internal structure, on which both teams unknowingly rely.
 
 ### The Full Circle
 
-The Hubble constant and electron mass are not independent quantities. They are two outputs of the same closure system. The same two equations, gravitational closure saturation and the Hubble horizon connection, that determine electron mass also determine $H$. Change one, and the other must change with it.
+If the horizon relation holds, the Hubble constant and the electron mass are not independent quantities, but two outputs of the same closure system. Closure saturation (derived) and the Hubble horizon connection (exploratory) together tie the electron mass to $H$. Change one, and the other must change with it.
 
-An astronomer telescope and a particle physicist spectrometer, instruments separated by centuries of development and forty orders of magnitude in scale, are measuring the same topology. The Hubble constant is the cosmological echo of the stellated octahedron closure requirement, projected through $\sqrt{K/\pi}$ from discrete to continuous, from tile to horizon, from $K=4$ to the expanding universe.
+On that reading, an astronomer telescope and a particle physicist spectrometer, instruments separated by centuries of development and forty orders of magnitude in scale, are measuring the same topology. The Hubble constant is the cosmological echo of the stellated octahedron closure requirement, projected through $\sqrt{K/\pi}$ from discrete to continuous, from tile to horizon, from $K=4$ to the expanding universe.

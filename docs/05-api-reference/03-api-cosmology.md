@@ -1,7 +1,7 @@
 # Cosmology API
 
 > **Visual research edition** · DOC-31 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/05-api-reference/03-api-cosmology.md)
-> The sections down to *Original treatment* are an editorial reading of the source. The original reference, with every field table, is preserved unchanged below.
+> The sections down to *Original treatment* are an editorial reading of the source. The original reference, with every field table, is preserved below, with corrections listed in the audit log.
 
 ![Cosmology API — explanatory diagram](../diagrams/05-api-reference/03-api-cosmology.svg)
 
@@ -69,7 +69,7 @@ Related engine synthesis: **Hubble prediction; observational comparison**. See t
 
 ## Original treatment
 
-*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/05-api-reference/03-api-cosmology.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
+*The page as published before the November 2026 revision, preserved without changes to its text, except corrections listed in the [audit log](../edition-notes/AUDIT_2026-11-28.md#corrections-to-preserved-originals) ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/05-api-reference/03-api-cosmology.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
 
 > **Note:** this page documents the separate Field Dynamics web API at `api.fielddynamics.org`. It is kept for reference; the service may be offline, and it is not part of the documentation app.
 
@@ -177,11 +177,11 @@ data = resp.json()
 | `measurements[].instrument` | Instrument used |
 | `measurements[].telescope` | Telescope facility |
 | `measurements[].color` | Suggested plot color for this measurement |
-| `gfd.tree_level` | GFD tree-level H0 derivation (70.21 km/s/Mpc) |
-| `gfd.one_loop` | GFD one-loop H0 derivation (70.29 km/s/Mpc) |
+| `gfd.tree_level` | GFD tree-level H0 from the horizon relation, exploratory (70.21 km/s/Mpc) |
+| `gfd.one_loop` | GFD one-loop H0 from the horizon relation, exploratory (70.29 km/s/Mpc) |
 | `gfd.range_pct` | Measurement cage range (6.2%) |
-| `gfd.band_low` | Lower bound of the GFD derived band |
-| `gfd.band_high` | Upper bound of the GFD derived band |
+| `gfd.band_low` | Lower bound of the GFD band |
+| `gfd.band_high` | Upper bound of the GFD band |
 | `gfd.equation` | Human-readable equation string |
 | `gfd.a0` | Acceleration scale used (1.2e-10 m/s^2) |
 | `gfd.k` | Topological parameter (k=4) |

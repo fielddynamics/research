@@ -1,11 +1,11 @@
 # The Characteristic Scale
 
 > **Visual research edition** · DOC-09 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/07-characteristic-scale.md)
-> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved below, with corrections listed in the audit log.
 
 ![The Characteristic Scale — explanatory diagram](../diagrams/01-foundations/07-characteristic-scale.svg)
 
-**In one paragraph.** Every galaxy departs from Newton at the same acceleration, $a_0\approx1.2\times10^{-10}\,\mathrm{m\,s^{-2}}$. In GFD this is where the two chambers balance. The constitutive law $\mu=x/(1+x)$, with $x=g/a_0$, gives $\mu(1)=\tfrac12$ exactly: at $a_0$, TetA and TetB each carry half the field. In the coupling polynomial's state variable this point is $s=0$, the Field Origin. The geometry fixes the *shape* of the transition. One measured number, $a_0$, converts it into physical units: one measurement, not one per galaxy.
+**In one paragraph.** Every galaxy departs from Newton at the same acceleration, $a_0\approx1.2\times10^{-10}\,\mathrm{m\,s^{-2}}$. In GFD, $a_0$ is **TetB's pull**: TetA pulls with the local field $g$, TetB pulls with $a_0$, and each chamber's share is its pull over the total, so $\mu=g/(g+a_0)=x/(1+x)$. Where $g=a_0$ the two pulls are equal and the chambers balance; $\mu(1)=\tfrac12$ exactly gives $\mu(1)=\tfrac12$ exactly: at $a_0$, TetA and TetB each carry half the field. In the coupling polynomial's state variable this point is $s=0$, the Field Origin. The geometry fixes the *shape* of the transition. One measured number, $a_0$, converts it into physical units: one measurement, not one per galaxy.
 
 ## A transition, not a wall
 
@@ -24,6 +24,29 @@ The complement and the inversion are exact identities:
 $$1-\mu=\frac{1}{1+x},\qquad \mu(1/x)=1-\mu(x).$$
 
 $x=1$ is the fixed point of the exchange between the chambers. The Möbius map $s=(x-1)/(x+1)$ sends it to $s=0$, and the continuous capacity $f=17+4s=(21x+13)/(x+1)$ passes through the Field Origin's value 17 there. In a drained field the TetB part of the field is $(1-\mu)g=\mu a_0$. It rises towards $a_0$ but never exceeds it. This is a statement about how the field splits, not a literal mass fraction outside spherical symmetry.
+
+## $a_0$ is TetB's pull: quiet, drive and brake
+
+The [tug-of-war proof](../../proofs/constitutive-law-tug-of-war/) [T+L] reads the constitutive law as two pulls on one field:
+
+| Chamber | Pull | Share of the field | What it carries |
+|---|---|---|---|
+| TetA | $g$, the local field | $\mu=g/(g+a_0)$ | $\mu g=g_{\rm bar}$, the Newtonian part of visible matter |
+| TetB | $a_0$ | $1-\mu=a_0/(g+a_0)$ | $\mu a_0$, which rises towards $a_0$ but never exceeds it |
+
+So $g=\mu g+\mu a_0$, and what is called dark matter is TetB's share, read through Newtonian analysis: missing over visible $=a_0/g$.
+
+$a_0$ is TetB's pull in a **quiet** interior. A galaxy's interior can make TetB pull harder or more softly than that. The mass decode measures TetB's actual pull at each radius, $w=g(g-g_{\rm bar})/g_{\rm bar}$, and compares it with $a_0$:
+
+$$\frac{M_{\rm dec}}{M_{\rm phot}}=\frac{g+w}{g+a_0}.$$
+
+| TetB's pull | Decoded vs photometric mass | Interior |
+|---|---|---|
+| $w=a_0$ | equal | quiet |
+| $w>a_0$ | decoded above photometric | drive |
+| $w<a_0$ | decoded below photometric | brake |
+
+The difference $(w-a_0)/(g+a_0)$ is large in a galaxy's outskirts and vanishes where $g\gg a_0$, which is why drive and brake never show in the solar system. A galaxy's drive or brake is measured as the area between its decoded and photometric mass curves ([decoding letter](../../papers/letter-decoding-mass-from-rotation-curves/)). The law itself is tested across galaxies, where the stacked median of $w/a_0$ should be flat at 1, never by refitting one galaxy. See [Decoded velocity to effective mass](../04-galactic-dynamics/02-decoded-velocity-to-effective-mass.md).
 
 ## Why this law, and why it holds everywhere
 
@@ -58,7 +81,7 @@ Related engine synthesis: **Constitutive law; electron scale; Hubble prediction*
 
 ## Original treatment
 
-*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/07-characteristic-scale.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
+*The page as published before the November 2026 revision, preserved without changes to its text, except corrections listed in the [audit log](../edition-notes/AUDIT_2026-11-28.md#corrections-to-preserved-originals) ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/07-characteristic-scale.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
 
 ### Why a Transition Scale Must Exist
 
@@ -77,7 +100,7 @@ Milgrom identified this scale empirically in 1983. He noticed that the rotation 
 In field closure, the observable acceleration ratio x = a/a₀ measures where you are relative to the transition. The constitutive law μ(x) = x/(x+1) interpolates smoothly between two regimes:
 
 When x is much greater than 1, strong field, well above a₀, the constitutive law gives μ ≈ 1. Gravity behaves as Newton described. The field closure topology is fully engaged, all coupling channels are active, and the Newtonian inverse square law holds to extraordinary precision. This is the regime of the solar system, of laboratory gravity, of everything humans directly experience.
-When x is much less than 1, weak field, well below a₀, the constitutive law gives μ ≈ x. The Newtonian source accounts for only a small fraction of the total gravitational effect. The dual chamber, TetB, contributes the rest. This is the regime of the outer edges of galaxies, where rotation curves flatten and the need for dark matter was first inferred. The field is not weaker here. It is differently structured: the topology's second chamber is doing most of the work.
+When x is much less than 1, weak field, well below a₀, the constitutive law gives μ ≈ x. The Newtonian source accounts for only a small fraction of the total gravitational effect. The rest is TetB's share, 1 − μ, which reaches the exterior through the galaxy's drain. This is the deep field, at the outer edges of galaxies, where rotation curves flatten and the need for dark matter was first inferred. The deep field is not TetB: the stars there orbit in TetA, the exterior, while TetB remains the throat interior beyond the Field Origin. The field is not weaker here. It is differently shared: TetB's share carries most of it.
 At x = 1, exactly at a₀, the constitutive law gives μ(1) = 1/2. This is the transition point, and it has a precise geometric meaning. The conformal map that relates the observable ratio x to the internal state parameter s gives s(1) = 0: the Field Origin, the exact centre of the stellated octahedron where the two tetrahedral chambers meet. At the characteristic scale, the two chambers contribute equally. Half the gravitational effect comes from the primary spacetime chamber, half from the dual. The transition is not approximate. It is the midpoint of the topology.
 ### Why This Matters
 

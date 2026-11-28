@@ -75,7 +75,7 @@ From a closed geometry to a gravitational law. The structural polynomial supplie
 | 2.01a | [Coupling polynomial: full derivation](02-gravitation/01-coupling-polynomial-structural-states-derivation.md) — the mathematical development behind the structural states. |
 | 2.02 | [The field equation](02-gravitation/02-field-equation.md) — the transition from structural states to gravitational response. |
 | 2.03 | [Constitutive law μ(x)](02-gravitation/03-constitutive-law-mu-x.md) — the exchange-symmetric response $\mu(x)=x/(1+x)$ and its derivation. |
-| 2.04 | [G from topology](02-gravitation/04-g-from-topology.md) — the proposed normalization of gravitational coupling. |
+| 2.04 | [G from topology](02-gravitation/04-g-from-topology.md) — Newton's constant from the coupling polynomial, $\alpha^{21}$ and the electron mass, derived under stated premises. |
 | 2.05 | [Poisson equation and scale invariance](02-gravitation/05-poisson-scale-invariance.md) — the field equation across scales and boundary conditions. |
 | 2.06 | [Covariant completion](02-gravitation/06-covariant-completion.md) — the SST action, AQUAL functional, preferred foliation and relativistic limits. |
 
@@ -83,15 +83,15 @@ From a closed geometry to a gravitational law. The structural polynomial supplie
 
 ### Part III — Fundamental constants
 
-The framework's geometric and dynamical relations are assembled into a constants programme. These chapters present the proposed connections between coupling, the electron, spin, force hierarchy and the cosmic horizon, with their distinct evidential grades collected in the capstone.
+The framework's geometric and dynamical relations are assembled into a constants programme: coupling, the electron, spin, the force hierarchy and the cosmic horizon. Newton's constant and the electron mass are derived under stated premises **[D]**; the structural reading of $\alpha$ and the Hubble-scale relation are exploratory **[E]**. The capstone collects every relation with its grade.
 
 | Chapter | Title and scope |
 | --- | --- |
-| 3.01 | [Fine-structure constant α](03-fundamental-constants/01-fine-structure-constant-alpha.md) — the proposed geometric relation for electromagnetic coupling. |
-| 3.02 | [Electron mass](03-fundamental-constants/02-electron-mass.md) — the closure-scale relation for mass and electron radius. |
+| 3.01 | [Fine-structure constant α](03-fundamental-constants/01-fine-structure-constant-alpha.md) — the structural reading of electromagnetic coupling, $1/\alpha=137+1/28$ (exploratory). |
+| 3.02 | [Electron mass](03-fundamental-constants/02-electron-mass.md) — three routes to the closure scale and the derivation of $m_e$ from closure saturation. |
 | 3.03 | [Electron spin](03-fundamental-constants/03-electron-spin.md) — closed-frame holonomy and its spinor interpretation. |
 | 3.04 | [Inverse square, E = mc² and force hierarchy](03-fundamental-constants/04-inverse-square-emc2-force-hierarchy.md) — flux, mass–energy and relative coupling strengths. |
-| 3.05 | [Hubble constant H₀](03-fundamental-constants/05-h0-prediction.md) — the proposed relation between the characteristic scale and the horizon. |
+| 3.05 | [Hubble constant H₀](03-fundamental-constants/05-h0-prediction.md) — the exploratory relation between the characteristic scale and the horizon. |
 | 3.06 | [Capstone constants suite](03-fundamental-constants/06-capstone-constants-suite.md) — the relations, numerical comparisons and evidence grades in one place. |
 
 <a id="galactic-dynamics"></a>

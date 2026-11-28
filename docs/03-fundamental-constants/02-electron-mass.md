@@ -1,7 +1,7 @@
 # Electron Mass
 
 > **Visual research edition** · DOC-21 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/02-electron-mass.md)
-> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved below, with corrections listed in the audit log.
 
 ![Electron Mass — explanatory diagram](../diagrams/03-fundamental-constants/02-electron-mass.svg)
 
@@ -66,7 +66,7 @@ Related engine synthesis: **Binding; spherical envelope; gravitational normaliza
 
 ## Original treatment
 
-*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/02-electron-mass.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
+*The page as published before the November 2026 revision, preserved without changes to its text, except corrections listed in the [audit log](../edition-notes/AUDIT_2026-11-28.md#corrections-to-preserved-originals) ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/02-electron-mass.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
 
 ### Why This Matters
 
@@ -86,7 +86,7 @@ $$
 
 This is not a postulate. It is the condition that the topologically amplified gravitational acceleration at the closure tile boundary matches the transition scale $a_0$, whose measured value is given in Equation 2.
 
-**Equation 2: The transition acceleration.** The transition acceleration $a_0 \approx 1.22 \times 10^{-10}\ \mathrm{m/s^2}$ was identified empirically by Milgrom (1983) from the point in galaxy rotation curves where Newtonian dynamics breaks down. It has since been measured consistently across hundreds of galaxies spanning five decades in mass, from gas-rich dwarfs to massive spirals. Within this framework, $a_0$ is not a free parameter; it is derivable from the Hubble constant through horizon thermodynamics (see the Characteristic Scale page). For the present derivation, we take its measured value directly:
+**Equation 2: The transition acceleration.** The transition acceleration $a_0 \approx 1.22 \times 10^{-10}\ \mathrm{m/s^2}$ was identified empirically by Milgrom (1983) from the point in galaxy rotation curves where Newtonian dynamics breaks down. It has since been measured consistently across hundreds of galaxies spanning five decades in mass, from gas-rich dwarfs to massive spirals. Within this framework, $a_0$ is not a free parameter: it is never fitted galaxy by galaxy, and closure saturation ties it to the electron. Its relation to the Hubble constant through horizon thermodynamics is exploratory (see the Characteristic Scale page). For the present derivation, we take its measured value directly:
 
 $$
 a_0 = 1.22 \times 10^{-10}\ \mathrm{m/s^2}
@@ -186,7 +186,7 @@ Routes 1 and 2 agree to 0.21%. Route 3 recovers the electron mass to 0.1% of the
 
 ### What This Means
 
-An astronomer measures recession speeds of distant galaxies through a telescope. A particle physicist measures electron deflection in a magnetic field. These experiments use different instruments, scales, and methods. Yet the transition acceleration $a_0$, measured from galaxy rotation curves, and the electron mass, measured in laboratory experiments, are connected by one equation through topology in three-dimensional space. When $a_0$ is itself derived from the Hubble constant (see the Characteristic Scale page), the chain extends from the cosmological horizon to the electron. One topology, one integer, zero free parameters.
+An astronomer measures recession speeds of distant galaxies through a telescope. A particle physicist measures electron deflection in a magnetic field. These experiments use different instruments, scales, and methods. Yet the transition acceleration $a_0$, measured from galaxy rotation curves, and the electron mass, measured in laboratory experiments, are connected by one equation through topology in three-dimensional space. An exploratory horizon relation further connects $a_0$ to the Hubble constant (see the Characteristic Scale page); if it holds, the chain extends from the cosmological horizon to the electron. One topology, one integer, zero free parameters.
 
 When three roads lead to the same village, the village is real. The electron mass is not an arbitrary parameter that happens to take its value. It is the unique mass for which field closure works, the one value that makes the gravitational field self-consistent from the Planck scale to the Hubble horizon, through one topology, with one integer, and zero free parameters.
 

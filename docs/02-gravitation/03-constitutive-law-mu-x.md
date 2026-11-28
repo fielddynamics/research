@@ -1,7 +1,7 @@
 # Constitutive Law μ(x)
 
 > **Visual research edition** · DOC-16 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/03-constitutive-law-mu-x.md)
-> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved below, with corrections listed in the audit log.
 
 ![Constitutive Law μ(x) — explanatory diagram](../diagrams/02-gravitation/03-constitutive-law-mu-x.svg)
 
@@ -82,7 +82,7 @@ Related engine synthesis: **Variational action; radial response**. See the [150-
 
 ## Original treatment
 
-*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/03-constitutive-law-mu-x.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
+*The page as published before the November 2026 revision, preserved without changes to its text, except corrections listed in the [audit log](../edition-notes/AUDIT_2026-11-28.md#corrections-to-preserved-originals) ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/03-constitutive-law-mu-x.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
 
 ### Overview
 
@@ -104,7 +104,7 @@ It does not decline. The rotation curve stays flat, all the way out to the farth
 The standard response is dark matter: an invisible substance, five times more abundant than ordinary matter, arranged in a halo around every galaxy, fine tuned to produce exactly the flat rotation curve we observe. It has never been directly detected.
 The constitutive law offers a different explanation. It says the gravitational field has two chambers, TetA and TetB, coupled at the Field Origin. At high accelerations, TetA does all the work and gravity looks Newtonian. At low accelerations, TetB picks up the slack, contributing additional gravitational effect that keeps rotation curves flat. The constitutive law μ(x) governs the handoff between them.
 When x is much larger than 1, strong field, well above the characteristic scale $a_0$, the constitutive law gives $\mu \approx 1$. All coupling channels are active. Newton inverse square law holds. This is the regime of the solar system, of laboratory experiments, and of everything humans directly experience.
-When x is much smaller than 1, weak field, well below $a_0$, the constitutive law gives $\mu \approx x$. The Newtonian contribution from visible matter accounts for only a fraction of the total gravitational effect. TetB, the dual chamber, provides the rest. This is the regime of the outer edges of galaxies, where rotation curves flatten and the need for dark matter was first inferred.
+When x is much smaller than 1, weak field, well below $a_0$, the constitutive law gives $\mu \approx x$. The Newtonian contribution from visible matter accounts for only a fraction of the total gravitational effect. The rest is TetB's share, $1-\mu$, which reaches the exterior through the galaxy's drain. This is the deep field, at the outer edges of galaxies, where rotation curves flatten and the need for dark matter was first inferred. The deep field is not TetB: the stars there orbit in TetA, the exterior, while TetB remains the throat interior beyond the Field Origin.
 At $x = 1$, exactly at $a_0$, the constitutive law gives $\mu(1) = 1/2$. This is the Field Origin, the geometric center of the stellated octahedron where the two chambers meet face to face and contribute equally. Half the gravitational effect comes from TetA, half from TetB. The transition is not gradual or approximate. It is the midpoint of the topology.
 ### Where It Comes From: Three Terms of One Polynomial
 

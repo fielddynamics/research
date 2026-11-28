@@ -12,7 +12,7 @@ A packing count is not sufficient to establish a stable physical state: $k=4$ de
 
 ## Connection to current closure research
 
-The proposed unbound constitutive relation is $x(1-\mu)=\mu$. The bound relation is $x(1-\mu)^2=\mu$. Defining $r=\mu/(1-\mu)$ gives $x=r$ and $x=r+r^2$. Their interpolation follows from a candidate generator $C_b(r)=r^2/2+br^3/3$ with discrete $b=0,1$; this is a conditional variational representation, not a microscopic derivation of the feedback choice. The drainless regime is distinct. A microscopic model must explain why occupancy changes the relevant response sector and how the exterior read remains causal.
+The one-directional law $x(1-\mu)=\mu$, that is $\mu=x/(x+1)$ [T+L], governs a galaxy's exterior field: matter sources the field and the field does not source itself. It is not the law of an unbound state; a galaxy is never unbound, since its TetB is occupied through its drain (`llms.txt`, Rule 10). The bound law $x(1-\mu)^2=\mu$ belongs to nuclei (Paper XIII), the self-consistent form in which each partner is both source and response. Defining $r=\mu/(1-\mu)$ gives $x=r$ and $x=r+r^2$. Their interpolation follows from a candidate generator $C_b(r)=r^2/2+br^3/3$ with discrete $b=0,1$; this is a conditional variational representation, not a microscopic derivation of the feedback choice. The drainless regime is distinct. A microscopic model must explain why occupancy changes the relevant response sector and how the exterior read remains causal.
 
 **Next:** start with $N_B=0,1$, fixed geometry and a specified energy transfer. Compute equilibrium, susceptibility, charge-compatible exterior response and barrier height. Test whether the same interaction produces the expected inward/outward sign, radial falloff and clock change. Do not assume that the proton/electron are physically the proposed field/vortex merely because the count matches hydrogen.
 
@@ -22,9 +22,9 @@ The proof catalogue now settles part of what this note treats as open. Engine te
 
 | Established | Proof |
 |---|---|
-| The bound law $x(1-\mu)^2=\mu$ is proved **not** exchange-symmetric. It gives $\mu(1)=1/\varphi^2$, 11.8% from the unbound $\tfrac12$, which makes the two sectors observationally distinct. | [constitutive law tug of war](../../proofs/constitutive-law-tug-of-war/) |
+| The bound law $x(1-\mu)^2=\mu$ is proved **not** exchange-symmetric. It gives $\mu(1)=1/\varphi^2$, 11.8% from the one-directional law's $\tfrac12$, which makes the two sectors observationally distinct. | [constitutive law tug of war](../../proofs/constitutive-law-tug-of-war/) |
 | Drainless fields are pure TetA with the bare $G$, with four equivalent no-drain conditions. The drain belongs to a field, not a body, and every field object closes either way. | [net field rule](../../proofs/net-field-rule/) |
-| The energy of the unbound law is unique, $C^2$ and strictly convex, so its stationary states are unique for given boundary data. This is the field-level counterpart of the positive second variation requested above for the unbound branch. | [aqual energy functional](../../proofs/aqual-energy-functional/) |
+| The energy of the one-directional law is unique, $C^2$ and strictly convex, so its stationary states are unique for given boundary data. This is the field-level counterpart of the positive second variation requested above for the one-directional branch. | [aqual energy functional](../../proofs/aqual-energy-functional/) |
 
 ## Historical test traceability
 

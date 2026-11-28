@@ -1,6 +1,6 @@
 # Formal proof register and documentation crosswalk
 
-Source: [GFD proof catalogue at e6b09c656085](https://github.com/fielddynamics/research/blob/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/README.md). The catalogue holds **27 proof packages, 18 of them formalised in Lean 4**. The root README's count of 26 packages and 2,062 scripted checks predates the collective-settlement proof (90 checks). Counts are those recorded in each package, not reruns made for this edition. Proof 26's count excludes its 568 optional appendix checks. Inherited or overlapping assertions should not be summed into a claim of independent validation.
+Source: [GFD proof catalogue at e6b09c656085](https://github.com/fielddynamics/research/blob/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/README.md). The catalogue holds **27 proof packages, 18 of them formalised in Lean 4**. Together the packages record 2,152 scripted checks, the collective-settlement proof's 90 included. Counts are those recorded in each package, not reruns made for this edition. Proof 26's count excludes its 568 optional appendix checks. Inherited or overlapping assertions should not be summed into a claim of independent validation.
 
 Each row states what the proof **establishes** and, separately, its **scope boundary**: the premise or modelling choice outside the theorem. The distinction is between a theorem and its physical interpretation. A result established under named premises is presented as established. Revised 28 November 2026; see the [audit log](edition-notes/AUDIT_2026-11-28.md).
 

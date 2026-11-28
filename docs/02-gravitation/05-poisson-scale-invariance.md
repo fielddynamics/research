@@ -1,7 +1,7 @@
 # Poisson Equation and Scale Invariance
 
 > **Visual research edition** · DOC-18 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/05-poisson-scale-invariance.md)
-> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved below, with corrections listed in the audit log.
 
 ![Poisson Equation and Scale Invariance — explanatory diagram](../diagrams/02-gravitation/05-poisson-scale-invariance.svg)
 
@@ -77,7 +77,7 @@ Related engine synthesis: **Variational boundary flux; snapshot registration**. 
 
 ## Original treatment
 
-*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/05-poisson-scale-invariance.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
+*The page as published before the November 2026 revision, preserved without changes to its text, except corrections listed in the [audit log](../edition-notes/AUDIT_2026-11-28.md#corrections-to-preserved-originals) ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/02-gravitation/05-poisson-scale-invariance.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
 
 ### The Scale Problem
 
@@ -142,7 +142,7 @@ $$
 $$
 
 This single equation contains all Newtonian gravity (in strong field limit) and all galactic dynamics (in weak field limit). It is not two theories glued together. It is one field equation with one constitutive law, both derived from same topology. Transition between Newton and deep field regime is not a boundary between two theories. It is constitutive response of gravitational field as coupling channels approach saturation.
-Scale invariance is preserved because $\mu(x)$ depends only on ratio $x = |\nabla \Phi|/a_0$, and $a_0$ itself is derived from topology through Hubble horizon connection. No factor in equation depends on absolute scale of system. Equation works for atoms, stars, galaxies, and clusters, not because tuned separately at each scale, but because every number in it is a topological constant of stellated octahedron.
+Scale invariance is preserved because $\mu(x)$ depends only on ratio $x = |\nabla \Phi|/a_0$, and $a_0$ is the framework's one physical scale, the same everywhere: measured, or computed from the electron's closure relation (its link to the Hubble horizon is exploratory). No factor in the equation depends on the absolute scale of the system. The same rule of settlement, registration and composition holds at every level. The equation acts on every field that has a drain, as a galaxy's does; inside a drainless system (a star system, a binary or a cluster) gravity is Newton and general relativity with the bare $G$, by the net-field rule. Nothing is tuned separately at each scale: every number in the equation comes from the stellated octahedron and the one scale $a_0$.
 
 ### References
 

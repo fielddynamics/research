@@ -16,7 +16,7 @@ Status tags used throughout this file (the same as GFD_COLES_NOTES.md):
   [D] derived: follows from the framework's stated assumptions
   [E] exploratory: a numerical correspondence or extension, not yet a derivation
   [O] observational: a comparison with data
-Formal proofs: 26 proofs, 2,062 scripted checks, 18 machine-checked in Lean 4 (proofs/README.md).
+Formal proofs: 27 proofs, 2,152 scripted checks (plus 568 optional appendix checks in Proof 26), 18 machine-checked in Lean 4 (proofs/README.md).
 Strongest results:
   - [T+L] mu(x) = x/(x+1) selected premise by premise (exchange symmetry, screening, accelerations as strengths).
   - [O] SPARC (164 galaxies, 3284 points, no per-galaxy fit): scatter 0.181 dex, median residual within
@@ -618,5 +618,5 @@ This repository: MIT License (LICENSE).
 Papers deposited on Zenodo carry the licence shown on their Zenodo records.
 Copyright (c) 2024-2026 Stephen Nelson, Field Dynamics Research
 
-Last updated: 2026-11-21
+Last updated: 2026-11-28
 Author: Stephen Nelson

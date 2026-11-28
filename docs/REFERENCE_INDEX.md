@@ -8,7 +8,7 @@ Use this page for subject lookup, selected mathematical and empirical results, f
 
 | Subject | Primary reading | Related reading |
 | --- | --- | --- |
-| Acceleration scale, $a_0$ | [Characteristic scale](01-foundations/07-characteristic-scale.md) | [Constitutive law](02-gravitation/03-constitutive-law-mu-x.md), [Hubble constant](03-fundamental-constants/05-h0-prediction.md) |
+| Acceleration scale, $a_0$ (TetB's pull) | [Characteristic scale](01-foundations/07-characteristic-scale.md) | [Constitutive law](02-gravitation/03-constitutive-law-mu-x.md), [Tug-of-war proof](../proofs/constitutive-law-tug-of-war/), [Hubble constant](03-fundamental-constants/05-h0-prediction.md) |
 | AQUAL, action and field equations | [Covariant completion](02-gravitation/06-covariant-completion.md) | [Field equation](02-gravitation/02-field-equation.md), [Poisson equation](02-gravitation/05-poisson-scale-invariance.md), [AQUAL proof](../proofs/aqual-energy-functional/) |
 | BBP, π and spectral addressing | [Pi, BBP and Walsh read](06-engine-synthesis/04-pi-bbp-binary-addressing-and-walsh-spectral-read.md) | [Engine ledger](06-engine-synthesis/03-deterministic-engine-ledger-and-snapshot-registration.md) |
 | Bound and unbound fields | [Bound/unbound states and TetB inventory](06-engine-synthesis/09-bound-unbound-field-states-hydrogen-and-tetb-inventory.md) | [The other root](00-start-here/01-the-other-root.md) |
@@ -18,6 +18,7 @@ Use this page for subject lookup, selected mathematical and empirical results, f
 | Cosmology, H₀ and redshift | [Hubble constant](03-fundamental-constants/05-h0-prediction.md) | [Constants suite](03-fundamental-constants/06-capstone-constants-suite.md), [Cosmology API](05-api-reference/03-api-cosmology.md) |
 | Coupling polynomial, 21/17/13 | [Structural states](02-gravitation/01-coupling-polynomial-structural-states.md) | [Full derivation](02-gravitation/01-coupling-polynomial-structural-states-derivation.md), [Gravitational normalization](06-engine-synthesis/12-coupling-polynomial-alpha-21-and-gravitational-normalization.md) |
 | Cube and Hadamard geometry | [Field geometry](06-engine-synthesis/01-field-geometry-cube-sphere-dual-tetrahedra.md) | [Hadamard cube frame proof](../proofs/hadamard-cube-frame/), [Hadamard junction](06-engine-synthesis/06-native-h36-resonance-and-hadamard-junction.md) |
+| Drive, brake and quiet interiors | [Characteristic scale](01-foundations/07-characteristic-scale.md#a_0-is-tetbs-pull-quiet-drive-and-brake) | [Mass decoding](04-galactic-dynamics/02-decoded-velocity-to-effective-mass.md), [Decoding letter](../papers/letter-decoding-mass-from-rotation-curves/) |
 | Dimensions, $K=4$, $D=3$ | [Why K = 4 and D = 3](01-foundations/03-why-k4-d3.md) | [Forced tetrahedral frame](../proofs/forced-tetrahedral-frame/) |
 | Dual tetrahedron, TetA and TetB | [Dual tetrahedron and Field Origin](01-foundations/04-dual-tetrahedron-field-origin.md) | [The other root](00-start-here/01-the-other-root.md), [Bound/unbound states](06-engine-synthesis/09-bound-unbound-field-states-hydrogen-and-tetb-inventory.md) |
 | Electron mass, radius and spin | [Electron mass](03-fundamental-constants/02-electron-mass.md) | [Electron spin](03-fundamental-constants/03-electron-spin.md), [Closed-frame holonomy proof](../proofs/chiral-holonomy-closed-frame/) |
@@ -46,6 +47,11 @@ This is a navigation summary of results reported in the November 2026 documentat
 | $f(K,s)=1+sK+K^2$ gives 21, 17 and 13 at $K=4$; null-rotation character | T | [Coupling polynomial](02-gravitation/01-coupling-polynomial-structural-states.md) |
 | $\mu(x)=x/(1+x)$, unique within its specified premise class | T+L | [Constitutive law](02-gravitation/03-constitutive-law-mu-x.md) |
 | Net-field rule, specifying where the response acts | T+L | [Net-field proof](../proofs/net-field-rule/) |
+| The net-field rule from the action: each bound system read at its own Jacobi radius; nested closures telescope, so closing in stages equals closing at once | T+L | [Mountain-scale proof](../proofs/sst-mountain-scale/) |
+| Solar System: no anomalous Cassini quadrupole, residuals below ~10⁻³⁰ s⁻² against the 2026 bound (1.6 ± 1.8) × 10⁻²⁷ s⁻² | T+L | [Mountain-scale proof](../proofs/sst-mountain-scale/) |
+| Closure surface: the field's stagnation surface is the surface matter cannot leave; matter snaps to a neighbouring cell only through its two stagnation points | T+L | [Closure-surface proof](../proofs/closure-surface/) |
+| Palomar 14 and Palomar 4 velocity dispersions require the bare $G$ | O | [Net-field proof](../proofs/net-field-rule/) |
+| Gravity as the response of recursive field closure (Proof 26): the three-sweep Walsh read and its 21 invariant directions; conditional response $(17/13)\alpha^{21}$ | T+L (finite theorems), D (G conclusion, premises stated) | [Proof 26](../proofs/recursive-field-closure-response/) |
 | AQUAL energy functional and covariant action results within the stipulated action | See proof scopes | [Covariant completion](02-gravitation/06-covariant-completion.md) |
 | SPARC RAR: 164 galaxies, 3,284 points, 0.181 dex scatter, no per-galaxy fit; separate $a_0$-independent slope test | D/O | [RAR](04-galactic-dynamics/03-radial-acceleration-relation.md) |
 | $G=\frac{17}{13}\alpha^{21}\frac{\hbar c}{m_e^2}(1+\frac{\alpha}{2\pi})$, reported agreement of 12 ppm; comparison against 1,953 alternatives | D | [G from topology](02-gravitation/04-g-from-topology.md), [Constants suite](03-fundamental-constants/06-capstone-constants-suite.md) |

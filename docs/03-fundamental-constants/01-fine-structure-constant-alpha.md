@@ -1,7 +1,7 @@
 # The Fine Structure Constant
 
 > **Visual research edition** · DOC-20 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/01-fine-structure-constant-alpha.md)
-> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved below, with corrections listed in the audit log.
 
 ![The Fine Structure Constant — explanatory diagram](../diagrams/03-fundamental-constants/01-fine-structure-constant-alpha.svg)
 
@@ -70,7 +70,7 @@ Related engine synthesis: **Coupling hierarchy; geometric inventory**. See the [
 
 ## Original treatment
 
-*The page as published before the November 2026 revision, preserved without changes to its text ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/01-fine-structure-constant-alpha.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
+*The page as published before the November 2026 revision, preserved without changes to its text, except corrections listed in the [audit log](../edition-notes/AUDIT_2026-11-28.md#corrections-to-preserved-originals) ([pinned source](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/03-fundamental-constants/01-fine-structure-constant-alpha.md)). Its headings are shifted down one level to sit under this section. The revision above is a newer reading of the same material.*
 
 ### The Number That Challenged Physics
 
@@ -86,7 +86,7 @@ as determined by atomic recoil measurements (Parker et al. 2018, Morel et al. 20
 
 This value is known to better than one part in a billion. For nearly a century, no theory has explained why it takes this value. Every major framework, including the Standard Model, quantum electrodynamics, and string theory, treats $\alpha$ as a free parameter measured from experiment. None derives it.
 
-The stellated octahedron derives it.
+The stellated octahedron offers a structural reading of it, graded exploratory [E]: the integer 137 comes from the coupling breadth, and the 1/28 is a reading of the field's geometric inventory, not a derivation.
 
 ### Two Readings of One Tree
 
@@ -116,7 +116,7 @@ Depth and breadth are two measurements of the same tree, read in different direc
 
 ### Why K = 4 and D = 3 Are Not Free Parameters
 
-The derivation that follows uses two integers: a face count $K = 4$ and a spatial dimension $D = 3$. Neither is fitted. The simplex theorem fixes $K = D + 1$: in $D$ spatial dimensions, $D + 1$ faces are the minimum required to enclose a volume. For $D = 3$, this gives $K = 4$. The same number appears independently in the ADM formalism (Arnowitt, Deser and Misner 1962) as 4 constraint equations, in tetrad gravity as 4 basis vectors, in loop quantum gravity as 4 faces of the quantum tetrahedron, and in Regge calculus as 4 vertices of the 3-simplex.
+The reading that follows uses two integers: a face count $K = 4$ and a spatial dimension $D = 3$. Neither is fitted. The simplex theorem fixes $K = D + 1$: in $D$ spatial dimensions, $D + 1$ faces are the minimum required to enclose a volume. For $D = 3$, this gives $K = 4$. The same number appears independently in the ADM formalism (Arnowitt, Deser and Misner 1962) as 4 constraint equations, in tetrad gravity as 4 basis vectors, in loop quantum gravity as 4 faces of the quantum tetrahedron, and in Regge calculus as 4 vertices of the 3-simplex.
 
 The value $D = 3$ requires no assumption. We live in three spatial dimensions and one of time. General relativity works in any number of dimensions; string theory proposes ten or eleven. The equations do not select three. But field closure does.
 
@@ -128,7 +128,7 @@ $$
 
 which has exactly one positive integer solution: $D = 3$, where both sides equal 8. For $D < 3$ the left side exceeds the right; for $D > 3$ the exponential dominates and the gap only widens.
 
-Three spatial dimensions are not an input to this framework. They are its first output. The input space of the derivation is not two free parameters. It is zero.
+Three spatial dimensions are not an input to this framework. They are its first output. The geometric input of the reading is not two free parameters. It is zero.
 
 ### The Integer: 137
 
@@ -170,7 +170,7 @@ $$
 \frac{1}{\alpha} = 137 + \frac{1}{28} = 137.0357\ldots
 $$
 
-Predicted: $137.035\,714\,2\ldots$ Measured: $137.035\,999\,1\ldots$ Agreement to two parts per million. The residual of $2.8 \times 10^{-4}$ is consistent with next-order corrections from the same topology and will be addressed in subsequent work.
+Structural reading: $137.035\,714\,2\ldots$ Measured: $137.035\,999\,1\ldots$ Agreement to two parts per million. The residual of $2.8 \times 10^{-4}$ is consistent with next-order corrections from the same topology and will be addressed in subsequent work.
 
 ### The Constant Carries the Topology
 
@@ -192,7 +192,7 @@ $$
 K = 4
 $$
 
-If all you knew was that the integer part of $1/\alpha$ is 137, you could recover $K = 4$ by algebra alone, and from $K = D + 1$ recover $D = 3$. The entire input space of the derivation is encoded in the output. The most precisely measured constant in physics carries the topology of the gravitational field in its digits. The number does not only come from the geometry. It also encodes the geometry, so that the geometry can be read back from the number.
+If all you knew was that the integer part of $1/\alpha$ is 137, you could recover $K = 4$ by algebra alone, and from $K = D + 1$ recover $D = 3$. The entire geometric input of the reading is encoded in the output. The most precisely measured constant in physics carries the topology of the gravitational field in its digits. The number does not only come from the geometry. It also encodes the geometry, so that the geometry can be read back from the number.
 
 Feynman called it a mystery with no understanding. The stellated octahedron interpretation says: 137 is the breadth of the gravitational coupling topology, and $1/28$ is one cycle through its scaffold. Two readings of one tree. Together they determine how strongly light couples to matter, to a precision of two parts per million, with nothing fitted and nothing assumed. Three spatial dimensions are not an input. They are the unique solution to the closure equation $2(D+1) = 2^D$.
 
