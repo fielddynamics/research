@@ -100,7 +100,7 @@ This bears on Section 5. The clocks that test $\alpha$ are themselves atoms, so 
 ## What comes next
 
 1. **Settle which $\Phi$ the factor reads** (Section 5), then predict the cosmological drift of $\alpha$ for the chosen reading.
-2. **Write the equations on the cube.** The cube's corners carry $\mathrm{Cl}(3,0)$ ([coupling algebra](../../coupling-algebra/)), in which Maxwell's equations are one equation for $F=\mathbf E+I\mathbf B$. The Bianchi identity should follow from the grading.
+2. **Write the equations on the cube.** Done in [Maxwell's equations on the cube](../maxwell-on-the-cube/): the cube's four grades are Maxwell's four equations, and electric–magnetic duality is the exchange of the two tetrahedra.
 3. **Charge.** Ask whether the chamber-odd read $q=n_B-n_A$ ([matter, vortex and charge](../../hadamard-null-cone-vortex-flywheel/MATTER_VORTEX_CHARGE.md)) can couple to $A_\mu$ with a continuity equation.
 
 ## Reproduce

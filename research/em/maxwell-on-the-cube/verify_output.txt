@@ -1,0 +1,24 @@
+PASS 1a the eight corners carry the eight blades of Cl(3,0), once each
+PASS 1b a blade's grade is its corner's distance from the scalar corner
+PASS 1c grades split the corners 1 + 3 + 3 + 1
+PASS 1d e_i e_i = 1 and e_i e_j = -e_j e_i: the algebra is Cl(3,0)
+PASS 1e I = e1e2e3 squares to -1 and commutes with everything
+PASS 2a TetA corners carry 1, e12, e13, e23 (even); TetB carry e1, e2, e3, I (odd)
+PASS 2b with (-,-,-) as 1 the labels swap: TetA odd, TetB even (coupling-algebra section 5)
+PASS 3a F = E + I B sits on grades 1 and 2: six corners, three per tetrahedron
+PASS 3b grade 0 (1 corner) is Gauss's law: div E = rho
+PASS 3c grade 1 (3 corners) is Ampere-Maxwell: curl B - d_t E = J
+PASS 3d grade 2 (3 corners) is Faraday: curl E + d_t B = 0
+PASS 3e grade 3 (1 corner) is the absence of magnetic charge: div B = 0
+PASS 4a a cube edge (one sign flipped) always joins a TetA corner to a TetB corner
+PASS 4b multiplying by e_i moves a blade to the corner one edge away
+PASS 5a the antipodal map s -> -s exchanges TetA and TetB (three is odd)
+PASS 5b on the blades it is multiplication by I, up to sign: grade k -> 3 - k (Hodge dual)
+PASS 5c duality F -> I F sends E to the B corners and B to the E corners: E -> I E, B -> -E
+PASS 5d the source-free equation is unchanged by duality (I commutes with d_t + nabla)
+PASS 5e duality sends the electric sources (grades 0, 1) to magnetic ones (grades 3, 2)
+PASS 6a F^2 = (E^2 - B^2) + 2 I (E.B): only the 1 corner and the I corner
+PASS 7a a plane wave along z with E along x, B along y solves (d_t + nabla) F = 0
+PASS 7b the plane wave is null: F^2 = 0 (E^2 = B^2 and E.B = 0)
+
+22/22 checks pass
