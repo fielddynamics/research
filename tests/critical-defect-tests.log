@@ -1,0 +1,117 @@
+## C03: Collapse both full and filtered links to filtered.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_two_cell_receiver_history_exposes_link_choice ______________
+test_native_observability.py:100: in test_two_cell_receiver_history_exposes_link_choice
+    assert np.linalg.norm(full - filt) > 0.15
+E   AssertionError: assert np.float64(0.0) > 0.15
+E    +  where np.float64(0.0) = <function norm at 0x7f6ee0560ef0>((array([ 0.00000000e+00+0.00000000e+00j,  0.00000000e+00+0.00000000e+00j,\n        0.00000000e+00+0.00000000e+00j,  0.00...458349e-18j,  1.03832226e-19+3.99928206e-18j,\n       -1.39996244e-18+8.89108107e-19j, -5.94465878e-19+3.79721835e-19j]) - array([ 0.00000000e+00+0.00000000e+00j,  0.00000000e+00+0.00000000e+00j,\n        0.00000000e+00+0.00000000e+00j,  0.00...458349e-18j,  1.03832226e-19+3.99928206e-18j,\n       -1.39996244e-18+8.89108107e-19j, -5.94465878e-19+3.79721835e-19j])))
+E    +    where <function norm at 0x7f6ee0560ef0> = <module 'numpy.linalg' from '/opt/pyvenv/lib/python3.13/site-packages/numpy/linalg/__init__.py'>.norm
+E    +      where <module 'numpy.linalg' from '/opt/pyvenv/lib/python3.13/site-packages/numpy/linalg/__init__.py'> = np.linalg
+=========================== short test summary info ============================
+FAILED test_native_observability.py::test_two_cell_receiver_history_exposes_link_choice - AssertionError: assert np.float64(0.0) > 0.15
+ +  where np.float64(0.0) = <function norm at 0x7f6ee0560ef0>((array([ 0.00000000e+00+0.00000000e+00j,  0.00000000e+00+0.00000000e+00j,\n        0.00000000e+00+0.00000000e+00j,  0.00...458349e-18j,  1.03832226e-19+3.99928206e-18j,\n       -1.39996244e-18+8.89108107e-19j, -5.94465878e-19+3.79721835e-19j]) - array([ 0.00000000e+00+0.00000000e+00j,  0.00000000e+00+0.00000000e+00j,\n        0.00000000e+00+0.00000000e+00j,  0.00...458349e-18j,  1.03832226e-19+3.99928206e-18j,\n       -1.39996244e-18+8.89108107e-19j, -5.94465878e-19+3.79721835e-19j])))
+ +    where <function norm at 0x7f6ee0560ef0> = <module 'numpy.linalg' from '/opt/pyvenv/lib/python3.13/site-packages/numpy/linalg/__init__.py'>.norm
+ +      where <module 'numpy.linalg' from '/opt/pyvenv/lib/python3.13/site-packages/numpy/linalg/__init__.py'> = np.linalg
+1 failed in 0.21s
+
+
+## C14: Remove time transport from asynchronous observation.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_time_transport_recovers_common_snapshot_from_asynchronous_reads _____
+test_read_controller.py:115: in test_time_transport_recovers_common_snapshot_from_asynchronous_reads
+    assert np.linalg.norm(y - z) > 0.04
+E   AssertionError: assert np.float64(0.0) > 0.04
+E    +  where np.float64(0.0) = <function norm at 0x7fc0ceb654f0>((array([ 0.00478992+0.07630024j,  0.19048136+0.14609207j,\n        0.17156606-0.02899166j, -0.07148679-0.113962j  ,\n    ...85j,\n       -0.10416726+0.06898983j,  0.05393218-0.07310204j,\n        0.10047457+0.15216144j, -0.04202723+0.08478022j]) - array([ 0.00478992+0.07630024j,  0.19048136+0.14609207j,\n        0.17156606-0.02899166j, -0.07148679-0.113962j  ,\n    ...85j,\n       -0.10416726+0.06898983j,  0.05393218-0.07310204j,\n        0.10047457+0.15216144j, -0.04202723+0.08478022j])))
+E    +    where <function norm at 0x7fc0ceb654f0> = <module 'numpy.linalg' from '/opt/pyvenv/lib/python3.13/site-packages/numpy/linalg/__init__.py'>.norm
+E    +      where <module 'numpy.linalg' from '/opt/pyvenv/lib/python3.13/site-packages/numpy/linalg/__init__.py'> = np.linalg
+=========================== short test summary info ============================
+FAILED test_read_controller.py::test_time_transport_recovers_common_snapshot_from_asynchronous_reads - AssertionError: assert np.float64(0.0) > 0.04
+ +  where np.float64(0.0) = <function norm at 0x7fc0ceb654f0>((array([ 0.00478992+0.07630024j,  0.19048136+0.14609207j,\n        0.17156606-0.02899166j, -0.07148679-0.113962j  ,\n    ...85j,\n       -0.10416726+0.06898983j,  0.05393218-0.07310204j,\n        0.10047457+0.15216144j, -0.04202723+0.08478022j]) - array([ 0.00478992+0.07630024j,  0.19048136+0.14609207j,\n        0.17156606-0.02899166j, -0.07148679-0.113962j  ,\n    ...85j,\n       -0.10416726+0.06898983j,  0.05393218-0.07310204j,\n        0.10047457+0.15216144j, -0.04202723+0.08478022j])))
+ +    where <function norm at 0x7fc0ceb654f0> = <module 'numpy.linalg' from '/opt/pyvenv/lib/python3.13/site-packages/numpy/linalg/__init__.py'>.norm
+ +      where <module 'numpy.linalg' from '/opt/pyvenv/lib/python3.13/site-packages/numpy/linalg/__init__.py'> = np.linalg
+1 failed in 0.15s
+
+
+## C28: Remove shared vacancy feedback.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_small_signal_frequency_response_matches_linearized_settlement ______
+test_settlement_dynamics.py:217: in test_small_signal_frequency_response_matches_linearized_settlement
+    np.testing.assert_allclose(gain, expected, rtol=3e-05, atol=1e-07)
+E   AssertionError: 
+E   Not equal to tolerance rtol=3e-05, atol=1e-07
+E   
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 0.52288687
+E   Max relative difference among violations: 5.12882453
+E    ACTUAL: array(0.371747-0.483271j)
+E    DESIRED: array(0.093545-0.040536j)
+=========================== short test summary info ============================
+FAILED test_settlement_dynamics.py::test_small_signal_frequency_response_matches_linearized_settlement - AssertionError: 
+Not equal to tolerance rtol=3e-05, atol=1e-07
+
+Mismatched elements: 1 / 1 (100%)
+Max absolute difference among violations: 0.52288687
+Max relative difference among violations: 5.12882453
+ ACTUAL: array(0.371747-0.483271j)
+ DESIRED: array(0.093545-0.040536j)
+1 failed in 0.42s
+
+
+## C37: Discard eliminated interior response.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_linear_boundary_schur_gluing_is_associative _______________
+test_boundary_response.py:186: in test_linear_boundary_schur_gluing_is_associative
+    np.testing.assert_allclose(direct, target, atol=1e-12)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=1e-12
+E   
+E   Mismatched elements: 4 / 4 (100%)
+E   Max absolute difference among violations: 0.76338028
+E   Max relative difference among violations: 3.22619048
+E    ACTUAL: array([[1. , 0. ],
+E          [0. , 0.5]])
+E    DESIRED: array([[ 0.23662, -0.23662],
+E          [-0.23662,  0.23662]])
+=========================== short test summary info ============================
+FAILED test_boundary_response.py::test_linear_boundary_schur_gluing_is_associative - AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=1e-12
+
+Mismatched elements: 4 / 4 (100%)
+Max absolute difference among violations: 0.76338028
+Max relative difference among violations: 3.22619048
+ ACTUAL: array([[1. , 0. ],
+       [0. , 0.5]])
+ DESIRED: array([[ 0.23662, -0.23662],
+       [-0.23662,  0.23662]])
+1 failed in 0.38s
+
+
+## C43: Replace multiplicative shared lapse by arithmetic mean.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_mixed_lapse_derivatives_detect_shared_link_energy ____________
+test_energy_clock.py:86: in test_mixed_lapse_derivatives_detect_shared_link_energy
+    np.testing.assert_allclose(mixed, e / 4, rtol=1e-06)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-06, atol=0
+E   
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference among violations: 0.33333333
+E   Max relative difference among violations: 1.
+E    ACTUAL: array(5.551115e-11)
+E    DESIRED: array(-0.333333)
+=========================== short test summary info ============================
+FAILED test_energy_clock.py::test_mixed_lapse_derivatives_detect_shared_link_energy - AssertionError: 
+Not equal to tolerance rtol=1e-06, atol=0
+
+Mismatched elements: 1 / 1 (100%)
+Max absolute difference among violations: 0.33333333
+Max relative difference among violations: 1.
+ ACTUAL: array(5.551115e-11)
+ DESIRED: array(-0.333333)
+1 failed in 0.42s
+

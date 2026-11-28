@@ -1,0 +1,10 @@
+suite,test_function,deliberate_defect,result,pytest_summary
+port-communication,test_lateral_impulse_distinguishes_transfer_orders,Full interface substituted for filtered interface,DETECTED,4 failed in 0.24s
+collective-vortex,test_dark_subspace_is_invariant_and_filtered_link_cannot_recruit,Full link substituted for filtered link,DETECTED,2 failed in 0.17s
+three-sweep-dynamics,test_three_radix_four_sweeps_equal_walsh_on_complete_basis,Remove third radix-four sweep,DETECTED,1 failed in 0.06s
+inventory-registration,test_full_port_read_resolves_entire_filtered_dark_subspace,Replace full observation with filtered read,DETECTED,1 failed in 0.16s
+inventory-registration,test_work_read_requires_energy_zero_convention,Ignore energy reference offset,DETECTED,3 failed in 0.18s
+gravitational-settlement,test_same_trace_and_dimension_do_not_fix_collective_determinant,Replace nonuniform gain by uniform gain,DETECTED,3 failed in 0.34s
+recursive-closure,test_reassignment_updates_both_partitions_and_preserves_inventory,Stale source owner (omit removal),DETECTED,3 failed in 0.08s
+recursive-closure,test_same_mass_and_quadrupole_can_hide_higher_multipoles,Force exact equality of two exterior fields,DETECTED,3 failed in 0.08s
+field-origin,test_nonlinear_port_mixing_has_quadratic_leading_residual,Freeze nonlinear gain,DETECTED,2 failed in 0.37s
