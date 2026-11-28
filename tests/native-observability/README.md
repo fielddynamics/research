@@ -1,131 +1,59 @@
-# Native observability and transport
+# Native observability
 
-**Research question.** Can existing ports expose a complete dynamical state and transfer energy correctly?
+Explorations of what port histories reveal about the native H36 cell. These are explorations: each test asks a question of a model built from GFD's own structures and records what the model shows. None of them sets what the field must do.
 
-**Sources:** [primary](https://github.com/fielddynamics/research/blob/c7c1bce01c140bcb9cb86ea0e67ba852b586b5e5/research/distributed-vortex-recruitment/research/energy-registration/README.md) · [companion](https://github.com/fielddynamics/research/blob/c7c1bce01c140bcb9cb86ea0e67ba852b586b5e5/research/distributed-vortex-recruitment/research/gfd-causal-workload-research/native_cell.py). See [source and scope register](../CRITICAL_SOURCES.md).
+The native H36 cell comes from the shared fixture in [`conftest.py`](../conftest.py).
 
-All quantities are dimensionless unless explicitly indicated. Tests are independently named and unparameterized; loops test a single analytical property, not extra case counts. A counterexample passing means the stated alternative fails, not that GFD is physically validated.
+```bash
+python -m pytest tests/native-observability
+```
 
-Run: `python -m pytest tests/native-observability/ -v` from the repository root.
+## [`test_finite_history_can_reconstruct_native_state`](test_native_observability.py#L19)
 
-## Individual experiments
+**Question.** Can a short history of port readings recover a cell's whole state?
 
-### C01 · Finite history can reconstruct native state
+**What the model shows.** Full-port readings at four times recover all 36 complex coordinates; a single snapshot does not.
 
-[Python implementation](test_native_observability.py#L19) · `test_finite_history_can_reconstruct_native_state`
+**Open.** Noise and unknown driving are not included.
 
-**Type:** Independent numerical reconstruction.
+**Source.** [`research/distributed-vortex-recruitment/research/energy-registration/README.md`](../../research/distributed-vortex-recruitment/research/energy-registration/README.md)
 
-**Purpose and method.** Finite-time measurement replaces ideal derivatives. Full ports at t=0,.2,.4,.6 must reconstruct all 36 complex coordinates by SVD; one snapshot must not. This tests known isolated H36, not a physical detector.
+## [`test_two_cell_receiver_history_exposes_link_choice`](test_native_observability.py#L38)
 
-**Acceptance.** SVD minimum > 0.01; reconstruct arbitrary coherent state to 1e-11.
+**Question.** Could a receiving cell tell which kind of link it is joined by?
 
-**Interpretation.** Finite isolated coherent histories are sufficient; noise robustness and unknown driving remain open.
+**What the model shows.** Its port history over eight times differs clearly between a full and a filtered link.
 
-### C02 · Sampling aliases distinct native eigenenergies
+**Open.** Which link the field uses.
 
-[Python implementation](test_native_observability.py#L46) · `test_sampling_aliases_distinct_native_eigenenergies`
+**Source.** [`research/distributed-vortex-recruitment/research/energy-registration/README.md`](../../research/distributed-vortex-recruitment/research/energy-registration/README.md)
 
-**Type:** Native counterexample.
+## [`test_cell_read_depends_on_neighbours`](test_native_observability.py#L56)
 
-**Purpose and method.** Sampling once per π aliases eigenvalues 0 and 2. Compare propagator restricted to their eigenspaces with a noncommensurate interval; a read clock must avoid this alias. No π clock is inferred.
+**Question.** Can a cell be read as if it were alone when its neighbour is active?
 
-**Acceptance.** Two eigenstates give equal scalar samples at 0, π, 2π; at t=.3 their readings differ >.4.
+**What the model shows.** No: reading it with an isolated model leaves a state error and a residual, so the read depends on the neighbour.
 
-**Interpretation.** A sampling law needs an anti-aliasing argument, not simply a count.
+**Open.** This agrees with Proof 26's starting point, that a closure depends on its neighbours and so reads them; how it reads them is open.
 
-### C03 · Two cell receiver history exposes link choice
+**Source.** [`research/distributed-vortex-recruitment/research/energy-registration/README.md`](../../research/distributed-vortex-recruitment/research/energy-registration/README.md)
 
-[Python implementation](test_native_observability.py#L77) · `test_two_cell_receiver_history_exposes_link_choice`
+## [`test_graph_distance_controls_first_nonzero_transfer`](test_native_observability.py#L80)
 
-**Type:** Native model discriminator.
+**Question.** How does a signal first reach a site three links away?
 
-**Purpose and method.** Use only receiver full-port histories at eight fixed times. Compare visibility of a lateral launch across the two inherited interfaces; measurable histories must differ, rather than just instantaneous matrices.
+**What the model shows.** Transfer starts at the third order in time, with the amplitude the shortest path predicts.
 
-**Acceptance.** Receiver histories differ in L2 by >.15 for full versus filtered overlap.
+**Open.** Hopping gives an onset set by distance, not a strict light cone.
 
-**Interpretation.** A detector could discriminate candidate interface models.
+**Source.** [`research/distributed-vortex-recruitment/research/energy-registration/README.md`](../../research/distributed-vortex-recruitment/research/energy-registration/README.md)
 
-### C04 · Unknown neighbor drive biases isolated inverse
+## [`test_symmetry_breaking_brightens_dark_mode`](test_native_observability.py#L101)
 
-[Python implementation](test_native_observability.py#L103) · `test_unknown_neighbor_drive_biases_isolated_inverse`
+**Question.** Can a dark mode become visible at the ports?
 
-**Type:** Native counterexample.
+**What the model shows.** A single onsite change breaks its cancellation, and its energy appears in the filtered read.
 
-**Purpose and method.** Reconstruct a driven source using an isolated-cell observation model. A known two-cell evolution with occupied receiver produces residual and state bias; a perfect isolated inversion is not valid for arbitrary neighbors.
+**Open.** Which physical asymmetry, if any, does this.
 
-**Acceptance.** Isolated inverse incurs state error >.01 and residual >.001.
-
-**Interpretation.** Include neighbor dynamics or an input estimator in a physical read.
-
-### C05 · Energy reconstruction is sensitive to phase not power
-
-[Python implementation](test_native_observability.py#L133) · `test_energy_reconstruction_is_sensitive_to_phase_not_power`
-
-**Type:** Native counterexample.
-
-**Purpose and method.** Choose an existing native bond and compare equal-coordinate-power states with opposite relative phase. Their energy differs by twice the bond magnitude; an intensity-only ledger cannot recover it.
-
-**Acceptance.** Equal populations; energy difference equals twice the existing bond weight.
-
-**Interpretation.** An intensity ledger is insufficient for phase-sensitive energy.
-
-### C06 · Owned energy continuity matches commutator
-
-[Python implementation](test_native_observability.py#L159) · `test_owned_energy_continuity_matches_commutator`
-
-**Type:** Independent numerical derivative.
-
-**Purpose and method.** For a native two-cell pair use the inherited symmetric ownership operator E_A={P_A,H}/2. The time derivative of its expectation must match i[H,E_A] and cancel E_B's derivative. This tests local energy accounting, not mass.
-
-**Acceptance.** Finite-difference owned energy agrees with commutator to 1e-9; rates cancel.
-
-**Interpretation.** Symmetric ownership gives a local conservation identity in this model.
-
-### C07 · Local energy current differs from probability current
-
-[Python implementation](test_native_observability.py#L192) · `test_local_energy_current_differs_from_probability_current`
-
-**Type:** Native operator discriminator.
-
-**Purpose and method.** Compute norm and owned-energy current operators across the native link. They cannot be scalar multiples; local probability transfer is not a sufficient energy transfer observable.
-
-**Acceptance.** Energy-current operator residual after fitting norm current exceeds .5.
-
-**Interpretation.** A norm-current channel cannot generally stand in for energy transfer.
-
-### C08 · Graph distance controls first nonzero transfer
-
-[Python implementation](test_native_observability.py#L217) · `test_graph_distance_controls_first_nonzero_transfer`
-
-**Type:** Native short-time asymptotics.
-
-**Purpose and method.** For a native pair select a connected source/target separated by at least three edges. Powers below graph distance must vanish; the first nonzero Taylor coefficient predicts propagator transfer at small time. This is not a strict relativistic light cone.
-
-**Acceptance.** For distance 3, lower powers vanish; leading amplitude agrees within 2e-4 relative.
-
-**Interpretation.** Local hopping gives distance-dependent onset, not a strict causal cone.
-
-### C09 · Rank one defect can brighten dark mode
-
-[Python implementation](test_native_observability.py#L247) · `test_rank_one_defect_can_brighten_dark_mode`
-
-**Type:** Candidate perturbation.
-
-**Purpose and method.** An onsite defect on a port-supported dark eigenvector breaks its cancellation. Verify C H'ψ becomes visible while C Hψ vanishes. One possible symmetry-breaking diagnostic, not an inherited defect mechanism.
-
-**Acceptance.** Original filtered derivative <1e-9; defective derivative >1e-3.
-
-**Interpretation.** Onsite symmetry breaking can expose hidden energy; physical defects are not selected.
-
-### C10 · Nonunitary observation is not physical hopping
-
-[Python implementation](test_native_observability.py#L277) · `test_nonunitary_observation_is_not_physical_hopping`
-
-**Type:** Native operator countermodel.
-
-**Purpose and method.** The inherited W has singular values below one. Treating W as a standalone step loses norm on contrasts; embedding it as a Hermitian coupling conserves norm. Distinguish an overlap from a physical evolution law.
-
-**Acceptance.** Overlap contracts contrast norm below .3; Hermitian embedding preserves norm and transfers >.2 amplitude.
-
-**Interpretation.** Separate a coupling matrix from a physical time propagator.
+**Source.** [`research/distributed-vortex-recruitment/research/energy-registration/README.md`](../../research/distributed-vortex-recruitment/research/energy-registration/README.md)

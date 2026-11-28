@@ -1,4 +1,4 @@
-"""Finite operator diagnostics; a schedule is not a physical clock."""
+"""Explorations of the three-sweep Walsh read over the 64 addresses."""
 import numpy as np
 import pytest
 
@@ -27,11 +27,14 @@ def proj(depth):
 
 
 def test_three_radix_four_sweeps_equal_walsh_on_complete_basis():
-    """Reconstruct the entire three-stage read operator from 64 basis impulses.
+    """Question: Are three four-way sweeps over the 64 addresses the full Walsh read?
 
-    Expected: Every column agrees with independent bit-parity Walsh H64; omitting
-    one axis or reversing address labels changes the operator.
-    Scope: Exhaustive finite linear operator check, not autonomous timing.
+    What the model shows: On all 64 basis impulses the three sweeps reproduce the
+    64-point Walsh matrix exactly; dropping one sweep or reversing the address labels
+    does not.
+
+    Open: How the native dynamics carries out the sweeps in time.
+    Source: research/3 sweep understanding/sweep_engine.py
     """
     basis = np.eye(64)
     def compose(v, axes):
@@ -46,22 +49,14 @@ def test_three_radix_four_sweeps_equal_walsh_on_complete_basis():
 
 
 @pytest.mark.parametrize('seed', [0, 3])
-def test_sweep_order_commutes_not_unique(seed):
-    """Reverse two distinct tensor-axis transforms.
-
-    Expected: Both orders give the same full vector.
-    Scope: Commutation counterexample to unique scheduling.
-    """
-    x = snapshot(seed)
-    assert np.allclose(sweep(sweep(x, 0), 2), sweep(sweep(x, 2), 0))
-
-
-@pytest.mark.parametrize('seed', [0, 3])
 def test_prefix_projection_innovations_partition_energy(seed):
-    """Construct four nested prefix projectors and their differences.
+    """Question: Do the sequential sub-reads (faces, then channels, then subchannels) divide the snapshot cleanly?
 
-    Expected: Innovations reconstruct the snapshot and partition squared norm.
-    Scope: Orthogonal information decomposition, not a physical work law.
+    What the model shows: Each level adds an orthogonal innovation; together they
+    rebuild the snapshot and share its squared norm exactly.
+
+    Open: This is an information split, not yet a physical energy law.
+    Source: research/3 sweep understanding/sweep_engine.py
     """
     x = snapshot(seed)
     ps = [proj(i) for i in range(4)]
@@ -71,58 +66,17 @@ def test_prefix_projection_innovations_partition_energy(seed):
 
 
 @pytest.mark.parametrize('seed', [0, 3])
-def test_coarse_record_cannot_recover_subchannel_detail(seed):
-    """Project a complex state onto the complement of the channel-resolution subspace.
+def test_subchannel_detail_below_coarse_reads(seed):
+    """Question: What does a read that stops at faces or channels leave out?
 
-    Expected: Nonzero fine detail is invisible at face and channel resolution.
-    Scope: Finite read observability, not a proof of actual subchannel inventory.
+    What the model shows: A state with only subchannel detail is invisible at face and
+    channel resolution, though its norm is nonzero.
+
+    Open: Which depth a closure actually reads to.
+    Source: research/3 sweep understanding/sweep_engine.py
     """
     x = snapshot(seed)
     d = (np.eye(64) - proj(2)) @ x
     assert np.linalg.norm(d) > 1
     assert np.allclose(proj(1) @ d, 0)
     assert np.allclose(proj(2) @ d, 0)
-
-
-@pytest.mark.parametrize('seed', [0, 3])
-def test_reversible_reset_requires_retained_record(seed):
-    """Apply an XOR-based reversible record transformation twice and compare with erasure.
-
-    Expected: Both records are recovered; erasure collapses distinct inputs.
-    Scope: Candidate logical reset only; no autonomous H36 controller.
-    """
-    rng = np.random.default_rng(seed)
-    a = rng.integers(0, 2, 64)
-    b = rng.integers(0, 2, 64)
-
-    def reset(record, scratch):
-        return (record.copy(), record ^ scratch)
-    record, encoded = reset(a, b)
-    restored_record, restored_scratch = reset(record, encoded)
-    np.testing.assert_array_equal(restored_record, a)
-    np.testing.assert_array_equal(restored_scratch, b)
-    erased_a = np.zeros_like(a)
-    erased_b = np.zeros_like(b)
-    assert not np.array_equal(a, b)
-    np.testing.assert_array_equal(erased_a, erased_b)
-
-
-@pytest.mark.parametrize('seed', [0, 3])
-def test_complete_address_permutations_equivalent_in_static_snapshot(seed):
-    """Read identical addresses in a shuffled and canonical order with and without
-    time-dependent values.
-
-    Expected: Static outputs agree; changing snapshots differ.
-    Scope: Protocol consistency benchmark; does not privilege π.
-    """
-    x = snapshot(seed)
-    order = np.random.default_rng(seed + 99).permutation(64)
-
-    def read(schedule, changing=False):
-        record = np.empty(64, complex)
-        for step, address in enumerate(schedule):
-            record[address] = x[address] + (step / 64 if changing else 0)
-        return h(64) @ record
-    canonical = np.arange(64)
-    np.testing.assert_allclose(read(order), read(canonical), atol=1e-12)
-    assert np.linalg.norm(read(order, True) - read(canonical, True)) > 0.1

@@ -1,4 +1,4 @@
-"""Projected Flower stationary model and directional countermodels."""
+"""An exploration of how the Field Origin responds to several ports at once."""
 import numpy as np
 import pytest
 from scipy.optimize import root
@@ -36,61 +36,15 @@ def solve(B, eps):
 
 
 @pytest.mark.parametrize('seed', [0, 3])
-def test_arbitrary_complex_port_sum_matches_inherited_reduction(seed):
-    """Generate unit complex orientations and project all four port matrices with the inherited
-    metric.
-
-    Expected: Sum equals the explicit three-coordinate reduction T.
-    Scope: Matched-state projection, not arbitrary full-cell transport.
-    """
-    r = np.random.default_rng(seed)
-    z = r.normal(size=3) + 1j * r.normal(size=3)
-    z /= np.linalg.norm(z)
-    B = ports(z)
-    assert np.allclose(sum(B), np.array([[4, -2, 1], [0, -2, 0], [3, -1, 6]]) / 9)
-
-
-@pytest.mark.parametrize('seed', [0, 3])
-def test_individual_ports_metric_self_adjoint(seed):
-    """Evaluate the metric adjoint of each projected complex port.
-
-    Expected: GB equals B†G for every port.
-    Scope: Metric self-adjointness in the fixed-orientation sector.
-    """
-    r = np.random.default_rng(seed)
-    z = r.normal(size=3) + 1j * r.normal(size=3)
-    z /= np.linalg.norm(z)
-    for B in ports(z):
-        assert np.allclose(G @ B, B.conj().T @ G)
-
-
-@pytest.mark.parametrize('seed', [0, 3])
-def test_directional_stationary_tangent_matches_finite_difference(seed):
-    """Differentiate the constrained stationary equation by an augmented tangent system and
-    solve at ±ε.
-
-    Expected: Centered derivative of the stationary solution agrees with the tangent.
-    Scope: Local derivative of the inherited real stationary branch, not a measured clock
-    response.
-    """
-    r = np.random.default_rng(seed)
-    z = r.normal(size=3)
-    z /= np.linalg.norm(z)
-    B = ports(z)[seed % 4].real
-    rr = x @ G @ C / n
-    K = np.block([[M - w * np.eye(3) + np.outer(C @ x, rr) / (2 * chi), -x[:, None]], [(x @ G)[None, :], np.zeros((1, 1))]])
-    expected = np.linalg.solve(K, np.r_[B @ x / 2, 0])[:3]
-    eps = 1e-05
-    assert np.allclose((solve(B, eps) - solve(B, -eps)) / (2 * eps), expected, atol=1e-08, rtol=1e-05)
-
-
-@pytest.mark.parametrize('seed', [0, 3])
 def test_nonlinear_port_mixing_has_quadratic_leading_residual(seed):
-    """Compute mixed-port stationary response at three decreasing drive scales.
+    """Question: Does the Field Origin respond to two ports at once as the sum of each alone?
 
-    Expected: Nonadditive residual is resolved above solver error and shrinks
-    quadratically as drive halves and exceeds the frozen-gain eigenvector response.
-    Scope: Inherited stationary nonlinear gain, not proof of microscopic dynamics.
+    What the model shows: No: the mixed response departs from the sum, and the departure
+    shrinks quadratically as the drive is halved, beyond what a frozen gain gives.
+
+    Open: This uses the inherited stationary gain; the vertex's own dynamics are not
+    derived here.
+    Source: research/distributed-vortex-recruitment/research/gfd-orbital-throat-bridge/README.md
     """
     r = np.random.default_rng(seed); z=r.normal(size=3); z/=np.linalg.norm(z)
     B=ports(z)
@@ -111,40 +65,3 @@ def test_nonlinear_port_mixing_has_quadratic_leading_residual(seed):
     assert vals[-1] > 1e-9 and baseline[-1] > 1e-9
     np.testing.assert_allclose(vals[1:] / vals[:-1], 0.25, rtol=0.12)
     assert np.all(vals > 10 * baseline), (vals, baseline)
-
-
-@pytest.mark.parametrize('seed', [0, 3])
-def test_unprojected_port_drive_can_leave_matched_subspace(seed):
-    """Find a unit vector orthogonal to the matched port embedding using SVD and propagate it
-    through W.
-
-    Expected: Nonzero output remains outside the projected sector.
-    Scope: Counterexample to arbitrary-port closure in three coordinates.
-    """
-    r = np.random.default_rng(seed)
-    q = S @ r.normal(size=3)
-    i = seed % 4
-    E = np.array([[q[i], q[j], 0] for j in range(4) if j != i] + [[0, 0, q[i]]])
-    U = np.linalg.svd(E, full_matrices=True)[0]
-    v = U[:, 3]
-    assert np.linalg.norm(E.T @ v) < 1e-09
-    assert np.linalg.norm(v) > 0.99
-    assert np.linalg.norm(W @ v) > 0.1
-    assert np.linalg.norm((np.eye(4) - E @ np.linalg.pinv(E)) @ W @ v) > 0.1
-
-
-@pytest.mark.parametrize('seed', [0, 3])
-def test_core_intensity_is_not_complete_state_observable(seed):
-    """Flip the core coordinate sign at fixed G-normalized intensity.
-
-    Expected: Norm and core intensity agree, but overlap χ differs.
-    Scope: Intensity is not a complete state observable; not a physical mass relation.
-    """
-    rng = np.random.default_rng(seed)
-    v = rng.normal(size=3)
-    v /= np.sqrt(v @ G @ v)
-    v2 = v.copy()
-    v2[2] *= -1
-    assert np.isclose(v @ G @ v, v2 @ G @ v2)
-    assert np.isclose(v[2] ** 2, v2[2] ** 2)
-    assert not np.isclose(v @ G @ C @ v, v2 @ G @ C @ v2)

@@ -2,7 +2,7 @@
 
 Repository-level tests and test traceability for Gravity Field Dynamics.
 
-The curated mathematical proofs carry their own checks and Lean audits in [`proofs/`](../proofs/README.md), and individual research packages keep their scripts beside the work in [`research/`](../research/). This folder holds tests that span the repository: traceability to the historical DFP engine suite, checks of the documentation built on it, and new cross-research discovery experiments.
+The curated mathematical proofs carry their own checks and Lean audits in [`proofs/`](../proofs/README.md), and individual research packages keep their scripts beside the work in [`research/`](../research/). This folder holds tests that span the repository: traceability to the historical DFP engine suite, checks of the documentation built on it, and exploration suites.
 
 ## Running
 
@@ -13,43 +13,35 @@ pip install numpy scipy pytest
 python -m pytest tests/
 ```
 
-## Contents
+## Exploration suites
 
-| Folder | What it holds | Cases |
+Each exploration asks a question of a model built from GFD's own structures (the native H36 cell, the three-sweep Walsh read, the Field Origin, shared settlement, recursive closure) and records what the model shows. They are explorations: none of them sets what the field must do, and a result about a model is not a result about the field. Each test's docstring and its suite's README give the question, what the model shows, a vortex reading where one is genuine, what stays open, and the research or proof it explores. The native cell comes from the shared fixture in [`conftest.py`](conftest.py).
+
+| Folder | Explores | Tests |
 |---|---|---:|
-| [`engine-synthesis/`](engine-synthesis/) | Tests and traceability for the [GFD engine synthesis](../docs/06-engine-synthesis/README.md) | Existing |
-| [`port-communication/`](port-communication/) | Four-port communication | 32 |
-| [`collective-vortex/`](collective-vortex/) | Collective vortex dynamics | 20 |
-| [`three-sweep-dynamics/`](three-sweep-dynamics/) | Three-sweep dynamics | 11 |
-| [`field-origin/`](field-origin/) | Field Origin response | 12 |
-| [`inventory-registration/`](inventory-registration/) | Inventory registration | 21 |
-| [`gravitational-settlement/`](gravitational-settlement/) | Gravitational settlement | 31 |
-| [`recursive-closure/`](recursive-closure/) | Recursive closure | 22 |
-| [`continuum-physics/`](continuum-physics/) | Continuum physics | 24 |
-| [`native-observability/`](native-observability/) | Finite native read and energy transport | 10 |
-| [`read-controller/`](read-controller/) | Snapshot, state constraints and read operations | 10 |
-| [`settlement-dynamics/`](settlement-dynamics/) | Time-dependent collective settlement | 10 |
-| [`boundary-response/`](boundary-response/) | Flux matching and operator gluing | 10 |
-| [`energy-clock/`](energy-clock/) | Energy ownership, clock and normalization | 10 |
-| | **Discovery cases (both editions)** | **223** |
+| [`three-sweep-dynamics/`](three-sweep-dynamics/) | Three-sweep read | 3 |
+| [`read-controller/`](read-controller/) | Sequential reads | 2 |
+| [`native-observability/`](native-observability/) | Native observability | 5 |
+| [`collective-vortex/`](collective-vortex/) | Collective vortex | 2 |
+| [`port-communication/`](port-communication/) | Port communication | 2 |
+| [`inventory-registration/`](inventory-registration/) | Inventory registration | 2 |
+| [`field-origin/`](field-origin/) | Field Origin response | 1 |
+| [`gravitational-settlement/`](gravitational-settlement/) | Shared settlement | 1 |
+| [`settlement-dynamics/`](settlement-dynamics/) | Settlement dynamics | 3 |
+| [`recursive-closure/`](recursive-closure/) | Recursive closure | 3 |
+| [`boundary-response/`](boundary-response/) | Boundary response | 5 |
+| [`continuum-physics/`](continuum-physics/) | Continuum limit | 2 |
+| | **Total** | **31** |
 
-## Critical extension — 50 distinct experiments
+### What the explorations show so far
 
-The five new suites add 50 unparameterized test functions, bringing the combined discovery library to 108 functions and 223 cases. They concentrate on unresolved transitions between native transport, the three-sweep read, collective settlement, boundary registration and energy-to-clock response. Every experiment has an individual specification and source link. The previous eight suites remain unchanged.
-
-[Research findings and dependency order](CRITICAL_RESEARCH_FINDINGS.md) · [Source register](CRITICAL_SOURCES.md) · [Test catalogue](critical-test-catalogue.csv) · [Quality and verification](CRITICAL_VERIFICATION.md) · [Case results](critical-case-results.csv)
-
-Run only the extension:
-
-```bash
-python -m pytest tests/native-observability tests/read-controller tests/settlement-dynamics tests/boundary-response tests/energy-clock
-```
-
-## Earlier discovery suites
-
-The original eight discovery suites contain 58 test functions with 173 parameterized cases. Each function has an inline mathematical docstring and a detailed README specification covering purpose, method, parameter values, acceptance criterion, research source and interpretation. Nine experiments were strengthened and repetitive parameter sweeps pruned (250 → 173 cases); nine targeted deliberate defects were detected. They reuse existing mathematics and test cross-research interfaces, candidate mechanisms and discriminating countermodels. No standalone engine is introduced. `conftest.py` supplies only the inherited H36 geometry fixture. The research and proof folders remain the authorities for their mathematics.
-
-[Source register](DISCOVERY_SOURCES.md) · [Test catalogue (CSV)](discovery-test-catalogue.csv) · [Recorded execution](DISCOVERY_VERIFICATION.md) · [Quality audit](DISCOVERY_AUDIT.md) · [Individual case results](discovery-case-results.csv) · [Targeted defect checks](discovery-mutation-results.csv)
+- **The read.** Three four-way sweeps over the 64 addresses are exactly the 64-point Walsh read, and the sequential sub-reads (faces, channels, subchannels) split a snapshot into orthogonal parts. In a live cell the order of sequential reads changes the record. Reads taken one address at a time still give one common-time snapshot when the cell's dynamics are carried along.
+- **Neighbours.** A cell read as if it were alone, while its neighbour is active, gives a biased state. This agrees with Proof 26's starting point, that a closure depends on its neighbours and so reads them. A receiving cell's port history could tell a full link from a filtered one.
+- **Circulation and dark modes.** Circulation follows phase, not intensity. Some of the cell's flow never shows at its ports; a full link can draw it into a neighbour, a filtered link cannot, and a small asymmetry can make it visible. Circulation around a closed loop belongs to the loop, not to any edge.
+- **The Field Origin.** Its response to two ports at once is not the sum of each alone; the departure is quadratic in the drive.
+- **Settlement.** Under Proof 27's optional rate, settlement relaxes faster along a drive than across it, trails a turning drive like a stirred vortex, and has a definite frequency response.
+- **Closure and pointers.** Closing in stages gives the same record as closing at once, and ownership stays single-valued when matter snaps to a neighbouring cell. A pointer's mass, first and second moments do not fix its near field, and equal inventories can respond differently at the boundary. A nonlinear child can be registered by its boundary energy, linear children glue exactly, and a host field answers along and across itself differently, as the mountain-scale proof finds at the Sun.
+- **The continuum.** The cube lattice becomes isotropic at long wavelengths, and the Walsh read of a cube's corners gives the field's gradient to second order.
 
 ## Historical `engine-synthesis/`
 

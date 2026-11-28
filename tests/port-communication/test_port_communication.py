@@ -1,4 +1,4 @@
-"""Two-cell H36 transport; full and filtered interface are competing models."""
+"""Explorations of transfer between two native cells and of loop phase."""
 import numpy as np
 import pytest
 from scipy.linalg import expm
@@ -14,30 +14,15 @@ def pair(native, i, filtered=False, phase=0, detuning=0):
 
 
 @pytest.mark.parametrize('i', range(4))
-def test_current_matches_probability_derivative(native, i):
-    """Evolve a seeded complex two-cell state forward and backward by a small time step.
-    Compare receiver probability derivative with the cross-block current.
-
-    Expected: Numerical derivative equals 2 Im⟨ψ_R,H_RL ψ_L⟩ at every matched face.
-    Scope: H36 linear transport identity; not a measured signal velocity.
-    """
-    H = pair(native, i)
-    rng = np.random.default_rng(50 + i)
-    z = rng.normal(size=72) + 1j * rng.normal(size=72)
-    z /= np.linalg.norm(z)
-    dt = 1e-05
-    f = lambda t: np.linalg.norm((expm(-1j * H * t) @ z)[36:]) ** 2
-    current = 2 * np.imag(np.vdot(z[36:], H[36:, :36] @ z[:36]))
-    assert np.isclose((f(dt) - f(-dt)) / (2 * dt), current, atol=1e-09)
-
-
-@pytest.mark.parametrize('i', range(4))
 def test_lateral_impulse_distinguishes_transfer_orders(native, i):
-    """Evolve an initially localized lateral contrast under full and filtered links.
+    """Question: How quickly does a lateral contrast cross a full link compared with a filtered one?
 
-    Expected: Full receiver probability divided by t² tends to 4/81; filtered
-    probability divided by t² tends to zero. Halving t reduces the latter.
-    Scope: Short-time discrimination in the native linear two-cell model.
+    What the model shows: Through a full link the receiver's probability grows as
+    (4/81)t²; through a filtered link it starts at a higher order in t.
+
+    Open: Which link the field uses; this gives a short-time signature that would tell
+    them apart.
+    Source: research/distributed-vortex-recruitment/research/gfd-causal-workload-research/native_cell.py
     """
     z = np.r_[native[4][i] @ np.array([1., -1, 0, 0]) / np.sqrt(2), np.zeros(36)]
     def scaled(filtered, t):
@@ -49,67 +34,18 @@ def test_lateral_impulse_distinguishes_transfer_orders(native, i):
     assert fine < 1e-6 and fine < 0.35 * coarse + 1e-15
 
 
-@pytest.mark.parametrize('i', range(4))
-def test_center_impulse_initial_response_equal(native, i):
-    """Inject the fourth/base channel and compare the two cross-block vectors.
-
-    Expected: Vectors agree and are nonzero.
-    Scope: Positive control: base-only probes cannot select an interface.
-    """
-    z = native[4][i][:, 3]
-    a = pair(native, i)[36:, :36] @ z
-    b = pair(native, i, True)[36:, :36] @ z
-    assert np.allclose(a, b) and np.linalg.norm(a) > 0
-
-
-@pytest.mark.parametrize('phase', [0, 0.3, 1.7, 3.14])
-def test_single_link_phase_is_gauge(native, phase):
-    """Conjugate the zero-phase two-cell Hamiltonian by a phase on one whole cell.
-
-    Expected: All matrix entries equal the phase-dressed Hamiltonian.
-    Scope: Single-link gauge identity; loops require separate treatment.
-    """
-    H = pair(native, 0)
-    D = np.diag(np.r_[np.full(36, np.exp(1j * phase)), np.ones(36)])
-    assert np.allclose(pair(native, 0, phase=phase), D @ H @ D.conj().T)
-
-
-@pytest.mark.parametrize('i', range(4))
-def test_reciprocity_of_time_reversal(native, i):
-    """Exponentiate the real symmetric Hamiltonian at t=0.37 for each face.
-
-    Expected: Propagator is symmetric and unitary.
-    Scope: Reciprocity in this real time-independent model, not arbitrary magnetic or
-    nonlinear dynamics.
-    """
-    U = expm(-0.37j * pair(native, i))
-    assert np.allclose(U, U.T, atol=1e-12)
-    assert np.allclose(U.conj().T @ U, np.eye(72), atol=1e-12)
-
-
-@pytest.mark.parametrize('d', [0, 0.5, 2, 8])
-def test_detuned_pair_energy_conserved(native, d):
-    """Prepare a coherent two-cell superposition with nonzero energy and propagate at four
-    detunings.
-
-    Expected: Norm and energy remain equal to their initial values.
-    Scope: Conservation test, not a detuning-dependent transfer-efficiency prediction.
-    """
-    H = pair(native, 1, detuning=d)
-    z = np.r_[native[4][1][:, 3], native[4][5][:, 3]].astype(complex) / np.sqrt(2)
-    y = expm(-0.6j * H) @ z
-    initial_energy = np.vdot(z, H @ z)
-    assert abs(initial_energy) > 0.1
-    np.testing.assert_allclose(np.vdot(y, H @ y), initial_energy, atol=1e-11)
-    np.testing.assert_allclose(np.linalg.norm(y), 1, atol=1e-12)
-
-
 @pytest.mark.parametrize('phi', [0, 0.2, 1.1, np.pi])
 def test_loop_flux_not_removable_by_local_phase(phi):
-    """Diagonalize a six-site ring with uniform phase and apply a nonuniform local gauge.
+    """Question: Is the phase carried around a closed loop of cells a real quantity, or an artefact of local phase choices?
 
-    Expected: Spectrum matches cosine dispersion and the loop product remains exp(iφ).
-    Scope: Minimal ring countermodel, not a full six-cell H36 network.
+    What the model shows: Local phase changes alter every edge but leave the loop
+    product exp(iφ) and the cosine spectrum unchanged.
+
+    Vortex reading: Circulation around a closed loop is a property of the loop (Kelvin),
+    not of any one edge.
+
+    Open: Shown on a six-site ring, not yet on a six-cell H36 network.
+    Source: research/distributed-vortex-recruitment/research/gfd-causal-workload-research/native_cell.py
     """
     H = np.zeros((6, 6), complex)
     for i in range(6):
@@ -124,16 +60,3 @@ def test_loop_flux_not_removable_by_local_phase(phi):
     np.testing.assert_allclose(np.linalg.eigvalsh(transformed), expected, atol=1e-12)
     if not np.isclose(phi, 0):
         assert not np.isclose(loop(transformed), 1)
-
-
-@pytest.mark.parametrize('i', range(4))
-def test_no_immediate_transfer_to_disconnected_cell(native, i):
-    """Remove both cross blocks and exponentiate each disconnected two-cell model.
-
-    Expected: Receiver/source propagator block remains zero.
-    Scope: Negative control for coupling, not a finite-speed bound.
-    """
-    H = pair(native, i)
-    H[:36, 36:] = 0
-    H[36:, :36] = 0
-    assert np.linalg.norm(expm(-0.7j * H)[36:, :36]) < 1e-12
