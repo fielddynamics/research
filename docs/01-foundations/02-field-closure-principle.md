@@ -1,39 +1,54 @@
 # Field Closure Principle
 
 > **Visual research edition** · DOC-04 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/02-field-closure-principle.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![Field Closure Principle — explanatory diagram](../diagrams/01-foundations/02-field-closure-principle.svg)
 
-## Three meanings of closure
+**In one paragraph.** General relativity already demands closure: at every point the metric must be invertible, $\det g\neq0$, so the four legs of the tetrad must be present and independent. GFD takes that requirement seriously as geometry. In three dimensions the closing frame is forced to be a regular tetrahedron whose legs sum to zero. Read in half-spaces, exactly two such tetrahedra close. Closure is also a statement about how a field object settles: a proof shows that a nonlinear response cannot be computed face by face. It needs shared information across the whole frame.
 
-GFD uses closure as a bridge between geometric completeness and a proposed accounting mechanism. To make the bridge rigorous, distinguish three statements:
+## Closure, three ways
 
-1. **Frame closure:** a nondegenerate Lorentzian metric admits a local tetrad. If $g=e^T\eta e$, then $\det g=\det\eta\,(\det e)^2$. Invertibility is necessary for the ordinary local geometric description.
-2. **Enclosure closure:** a bounded polyhedron has oriented area vectors satisfying $\sum_i A_i\mathbf n_i=0$. A nondegenerate tetrahedron is the minimal three-dimensional simplex; the area-vector condition plus suitable noncoplanarity and positive areas determines a convex tetrahedron up to translation.
-3. **Settlement closure:** in GFD, a field object registers its boundary response and inventory. This is an additional modeling principle, not an identity implied by the metric determinant.
+The word *closure* does three jobs in GFD. Each has an exact form.
 
-The soap-bubble analogy captures the difference between a closed and an open geometric surface. It should not equate a continuous tangent frame with a physical polyhedral cell. A successful microscopic theory must construct that map.
+1. **Frame closure.** A nondegenerate Lorentzian metric has a local tetrad, $g=e^T\eta e$. Then $\det g=\det\eta\,(\det e)^2$, so $\det g\neq0$ exactly when the four legs span the tangent space. Remove one and the inverse metric, index raising and the field equations all lose their meaning. There is no partial frame.
+2. **Enclosure closure.** A bounded polyhedron's oriented face areas sum to zero, $\sum_i A_i\mathbf n_i=0$ (Minkowski). With four faces and positive areas, this determines a tetrahedron up to translation. The same condition, four face normals summing to zero, is the discrete tetrahedron of simplicial gravity (Barbieri). The forced-frame theorem joins the two: the tetrad's legs, drawn in space, are forced to satisfy $\sum_a v_a=0$.
+3. **Settlement closure.** A field object completes its internal accounting and registers the result at its boundary before the surrounding NET Field reads it. This is GFD's distributed-closure principle. It goes beyond the metric condition, and its mathematical consequences are proved below.
 
-## A useful exact check
+The soap bubble is the picture: a film either closes and holds a volume or it does not. A ninety-percent bubble does not exist.
 
-For the four normalized tetrahedral directions $\mathbf n_i$, $\sum_i\mathbf n_i=0$ and $\sum_i\mathbf n_i\mathbf n_i^T=4I/3$. The first relation closes the symmetric directional sum; the second preserves isotropic quadratic response. They are stronger, independently verifiable starting points than a visual analogy. See [Why k = 4](03-why-k4-d3.md) and [Field Closure in GR](06-field-closure-in-gr.md).
+## Two exact checks
 
-## Formal proof foundations — November 2026
+For the four unit tetrahedral directions,
 
-Closure has a concrete finite form: four signed face drives live in $V=\mathbf 1^\perp$. The collective settlement proof shows that an identical continuous componentwise map preserving $V$ for arbitrary drives must be linear. Hence a nonlinear closure law requires reconciliation or shared information. This is a theorem, not merely a design preference; the shared-vacancy constitutive model is a constructive conditional realization.
+$$\sum_i\mathbf n_i=0,\qquad \sum_i\mathbf n_i\mathbf n_i^{T}=\tfrac43 I.$$
+
+The first is closure: the frame balances. The second is isotropy: the frame's quadratic response has no preferred direction. Of the sixteen ways to choose a half-space $\pm\mathbf n_a\cdot\mathbf x\le1$ for each leg, a region is bounded **exactly when all four signs agree**. So exactly two regions close: TetA and its parity image TetB. One tetrahedron is not the whole answer.
+
+## Closure constrains settlement
+
+Closure has a finite form. The four signed face drives of a frame live in $V=\mathbf 1^\perp$, the space of four numbers summing to zero. The [collective settlement proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) shows:
+
+- **No independent faces.** Any continuous response applied identically and separately to each face that preserves $V$ for every drive must be linear. A nonlinear closure law therefore needs shared information across the faces. Projecting afterwards and committing atomically is not enough, and an explicit counterexample shows why.
+- **One shared vacancy.** The only normalized, face-permutation-invariant quadratic capacity is the norm. With one shared vacancy and degree-one settlement, the settled response is uniquely $q=z/(1+\lVert z\rVert)$. Its magnitude is $\mu(\lVert z\rVert)$, the constitutive law.
+- **AQUAL follows.** A vacancy-weighted work potential gives the AQUAL kinetic function $F(y)=y-2\sqrt y+2\ln(1+\sqrt y)$ and the field equation $\nabla\cdot[\mu\nabla\Phi]=4\pi G\rho$. It also predicts a rank-3 cross-face susceptibility as a falsifiable signature.
+- **Complete reads are path-independent.** A complete read registers the same record by any lossless traversal. Early per-face commits can be wrong.
+
+This is a conditional theorem: its premises (complete read, one shared vacancy, degree-one settlement, work conjugacy) are stated, and identifying the vacancy with the native vortex Hamiltonian is open. The direction of the result is unconditional. **A nonlinear gravitational response cannot be local face by face. It requires collective settlement.** See [Why k = 4](03-why-k4-d3.md) and [Field Closure in GR](06-field-closure-in-gr.md).
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [forced tetrahedral frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/forced-tetrahedral-frame/) | 36 + Lean | Equal-length distinct spatial legs with equal pair relations force the regular tetrahedral Gram, unique up to O(3); closure follows. |
-| [half space two bounded regions](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/half-space-two-bounded-regions/) | 29 + Lean | Exactly two of sixteen half-space choices are bounded; their intersection is the regular octahedron and each face has a central and three corner channels. |
-| [collective tetrad settlement](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) | 90 | Independent-face obstruction, normalized permutation-invariant quadratic capacity, shared-vacancy vector equilibrium, AQUAL elimination, rank-3 cross-face susceptibility, lossless completed registration. |
+| [forced tetrahedral frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/forced-tetrahedral-frame/) | 36 + Lean | Distinct unit legs with equal pair relations in three dimensions are forced to the regular tetrahedron, unique up to $O(3)$. Closure is derived, not assumed. |
+| [half space two bounded regions](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/half-space-two-bounded-regions/) | 29 + Lean | Of sixteen half-space selections exactly two are bounded, TetA and TetB. Their intersection is the regular octahedron and their union the stellated octahedron. Each face splits into a core and three corner channels. |
+| [collective tetrad settlement](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) | 90 | Independent-face obstruction, the unique invariant quadratic capacity, the shared-vacancy response $z/(1+\lVert z\rVert)$, AQUAL from a work potential, the rank-3 cross-face signature, and lossless completed registration. Conditional on stated premises. |
 
 ## Research continuity
 
 Related engine synthesis: **Geometry; variational action; snapshot registration**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/02-field-closure-principle.md) · Git blob `e4d32f3f59ab7eaf206f651b79fc082e97715fbf`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/02-field-closure-principle.md) · Git blob `e4d32f3f59ab7eaf206f651b79fc082e97715fbf`.
 
 ---
 

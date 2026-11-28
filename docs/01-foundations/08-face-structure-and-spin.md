@@ -1,41 +1,65 @@
 # Face Structure and Spin
 
 > **Visual research edition** · DOC-10 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/08-face-structure-and-spin.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![Face Structure and Spin — explanatory diagram](../diagrams/01-foundations/08-face-structure-and-spin.svg)
 
-## Read the geometry at three resolutions
+**In one paragraph.** A tetrahedron's four faces are its four ports. When TetB interpenetrates TetA, each face splits into a central channel and three corners, giving 16 channels per chamber. Refined once more, that gives the 64 paired addresses of the recursive Triforce. The same structure separates one temporal channel from three spatial ones. It also carries spin: transporting the frame around the cube of null directions returns vectors unchanged and **spinors with a factor of $-1$**, the 720° property of spin-½, derived exactly. Keeping TetB distinct makes the closure chiral.
 
-One tetrahedron has four triangular faces. In the original DFP convention, three are labeled spatial and one TIME relative to the selected body diagonal. Each triangular face admits a medial subdivision into four congruent triangles: three corner regions and one central region. The historical ledger activates a corner on a vertex read and the central channel when all three corners have been read.
+## Faces, channels, addresses
+
+Each vertex of TetB pierces the opposite face of TetA along a body diagonal, through the face's centroid. The medial subdivision splits each face into four equal triangles: three corner regions and one central region. The half-space proof derives this split as the face's core and three corner channels. The counts:
+
+| Level | Per chamber | What it is |
+|---|---:|---|
+| Faces | 4 | the ports |
+| Face channels | 16 | core + 3 corners per face |
+| Paired leaf addresses (depth 2) | 64 | the recursive Triforce ledger |
+
+Across both chambers the first subdivision gives 32 tile records. The 64 *paired* addresses should not be confused with the 128 raw leaves of two independently refined chambers.
+
+**Completion rule.** In the DFP ledger, a corner activates when its vertex is read, and the central channel completes when all three corners are read:
 
 $$X=C_1C_2C_3\qquad(C_i\in\{0,1\}).$$
 
-This is an exact logical completion rule, not a wave-amplitude law. Refinement yields four faces, sixteen face channels, and sixty-four leaf addresses per chamber or paired-address convention. Across both chambers the original first subdivision has 32 tile records. Do not conflate 64 paired addresses with 128 raw leaves of two independently refined chambers.
+This is an exact logical completion rule. It is not a wave-amplitude law.
 
-## Spin and circulation
+## Three plus one
 
-The original page links a temporal-face fraction to $\hbar/2$ and the two chambers to a $720^\circ$ return. The face count and arithmetic are exact; physical spin requires a spinor representation. For a genuine spin-$1/2$ state, $U(\theta)=\exp[-i\theta\,\mathbf n\cdot\boldsymbol\sigma/2]$, so $U(2\pi)=-I$ and $U(4\pi)=I$. Rigid Euclidean tetrahedra return after $2\pi$; a phase variable is needed to realize the double cover.
+The three corner sub-channels are shared infrastructure, each appearing on three sibling faces. The central sub-channel is unique to its face and couples through the Field Origin to the partner face in the other chamber. Relative to a chosen body diagonal, this gives each tetrahedron three spatial faces and one temporal face. The proofs show the 3 + 1 split arising from three independent directions:
 
-Use the newer vortex dynamics to separate circulation, through-flow and retained inventory. A physical throat must select a phase and carry a conserved current; equal channel counts alone do not produce torque or lock neighbouring vortices. The diamond candidate supplies four reciprocal bonds without assuming twelve rigid contacts.
+- **The four ports** ([mountain scale](../../proofs/sst-mountain-scale/)): a field object meets its NET Field through one temporal channel (clock rate) and three spatial channels (free fall).
+- **The Walsh read** ([Walsh eigenmodes](../../proofs/walsh-eigenmodes-of-the-cube/)): one root reads exactly four of the cube's eight modes: the constant mode (time, on the null cone) and the three vector modes $x,y,z$ (space). That is TetA's 3 + 1. Field closure with both roots reads the whole spectrum.
+- **The null tetrad** ([null rotation](../../proofs/g-null-rotation/)): read in spinor form, the frame's legs are a Newman–Penrose null tetrad, two real light rays and a complex-conjugate null pair.
 
-## Formal proof foundations — November 2026
+## Spin from the closed frame
 
-Proof 23 establishes depth two on the canonical midpoint lattice, 64 paired addresses, 40/24 parity and the explicit graded connection map. Proof 26 establishes the reversible three-sweep Walsh read. The chiral-holonomy proof already obtains $-1$ on spinors for specified uniform transport cycles; the vortex proof establishes winding eigenstates and their currents. The remaining question is physical realization of that transport as the electron spinor, not whether a mathematical spinor holonomy has been exhibited.
+Spin-½ means a 360° rotation does not restore the state; 720° does. For a genuine spinor, $U(\theta)=\exp[-i\theta\,\mathbf n\cdot\boldsymbol\sigma/2]$ gives $U(2\pi)=-I$ and $U(4\pi)=I$. A rigid Euclidean tetrahedron returns after 360°, so the double cover must come from somewhere else. The [chiral-holonomy proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/chiral-holonomy-closed-frame/) shows where.
+
+- **TetA alone returns vectors but not spinors.** The closed frame's eight null directions are the cube's corners. Carry the frame around any Hamiltonian cycle of the cube by uniform transport. Every cycle makes four left and four right turns of 60°, so it encloses exactly half the sphere, area $2\pi$. The holonomy is the identity on vectors and **exactly $-1$ on spinors**. That is the spin-½ sign, as a Berry phase, from the closed frame.
+- **Keeping TetB, the frame never closes, and the closure has a handedness.** Transpose the steps that leave TetB corners (the Gram grid's exchange of triangles). Then no cycle closes. The turn is exactly $\arccos(-4639/6561)$ or $\arccos(-5983/6561)$, with $6561=3^8$, one value for each direction of travel. Relabelling TetA and TetB is the same as reversing direction.
+- **The constitutive law controls the chirality.** Weighted by $\mu$, each step rotates by $\arctan(\sigma\tan\theta)$ with $\sigma=(x-1)/(x+1)$. The chirality vanishes at $x=1$, exactly where the chambers balance.
+
+The [vortex proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/vortices-of-the-stellated-octahedron/) supplies the circulation: exact winding eigenstates whose current runs through the Field Origin around an empty core. About each leg, the Triforce faces carry six vortices.
+
+**The $\hbar/2$ counts.** The original page reaches $\hbar/2$ by two face counts: $(2/8)\times2\hbar$ from temporal faces, and $(4/8)\times\hbar$ from the coupling polynomial's differences $21-17=17-13=4$. The arithmetic is exact. The holonomy result above is the stronger statement: it derives the spinor sign. What remains open is identifying that transport with the electron's own spinor, and showing that a physical throat selects a phase and carries a conserved current. Equal channel counts alone do not produce torque or lock neighbouring vortices.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [recursive triforce closure](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-triforce-closure/) | 214 + Lean | Proof 23: canonical midpoint lattice admits full depth two, 64 paired addresses, 40/24 pointing parity and explicit A4-equivariant graded connection map, S4 obstruction. |
-| [chiral holonomy closed frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/chiral-holonomy-closed-frame/) | 32 | Uniform spherical transport on cube Hamiltonian cycles yields identity on vectors and -1 on spinors; transposed steps give exact chiral angles. |
-| [vortices of the stellated octahedron](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/vortices-of-the-stellated-octahedron/) | 81 | For specified symmetric graphs, exact winding eigenstates, core circulation and interlacing; Triforce winding branches. |
-| [flywheel tetrad geometry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/flywheel-tetrad-geometry/) | 65 + Lean | Proof 24: common cycle and row-closed tetrahedral Gram, orientation-aware isometry, core 3+2 and current reconstruction. |
-| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: sufficient reads, exact susceptibility, reversible three-sweep Walsh, Sierpinski factorization, invariant grades 1/4/16, inventory conservation; conditional collective determinant normalization. |
+| [recursive triforce closure](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-triforce-closure/) | 214 + Lean | Proof 23: the canonical midpoint (Flower) lattice fits complete subdivision to depth two, giving 64 paired addresses with tetrahedral symmetry on all levels. Pointing parity splits them 40/24. Gives an explicit $A_4$-equivariant graded connection map and the $S_4$ obstruction. |
+| [chiral holonomy closed frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/chiral-holonomy-closed-frame/) | 32 | Uniform transport round any Hamiltonian cycle: identity on vectors, exactly $-1$ on spinors. With TetB transposed, no cycle closes and the two exact angles make the closure chiral. The $\mu$-weighted chirality vanishes at $x=1$. |
+| [vortices of the stellated octahedron](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/vortices-of-the-stellated-octahedron/) | 81 | For every tetrahedrally symmetric Hamiltonian on the stated graphs: three vortices and three antivortices per axis, with current through the Field Origin. Six Triforce-face vortices per leg. Certified exactly. |
+| [flywheel tetrad geometry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/flywheel-tetrad-geometry/) | 65 + Lean | Proof 24: cycle and row-closed flywheel frames share the tetrahedral Gram, with an orientation-aware isometry, the core 3+2 split and current reconstruction. |
+| [recursive field closure response](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/recursive-field-closure-response/) | 532 + Lean | Proof 26 Rev 4: the necessity of a read, the reversible three-sweep Walsh read of the 64 addresses, 21 invariant directions in grades 1/4/16, and inventory conservation. |
 
 ## Research continuity
 
 Related engine synthesis: **Recursive Triforce; time-face completion; vortex observables**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/08-face-structure-and-spin.md) · Git blob `4d482e51af01a0970653b1f8a6cc7e6518c77f52`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/08-face-structure-and-spin.md) · Git blob `4d482e51af01a0970653b1f8a6cc7e6518c77f52`.
 
 ---
 

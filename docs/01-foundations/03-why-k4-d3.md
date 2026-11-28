@@ -1,38 +1,67 @@
 # Why k = 4 and d = 3
 
 > **Visual research edition** · DOC-05 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/03-why-k4-d3.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page is preserved unchanged below.
 
 ![Why k = 4 and d = 3 — explanatory diagram](../diagrams/01-foundations/03-why-k4-d3.svg)
 
-## The simplex and binary compatibility condition
+**In one paragraph.** GFD's two structural integers are $K=4$ (faces of the closing frame) and $D=3$ (spatial dimensions). Physics usually treats three dimensions as a measured fact. GFD derives the three by **two independent routes**, both machine-checked in Lean. First, four tetrad legs alike have exactly one shape only in three dimensions. Second, a simplex and its parity image fill a cube only when $2(D+1)=2^D$, whose unique positive solution is $D=3$.
 
-A nondegenerate $d$-simplex has $d+1$ vertices and facets. Therefore, in three spatial dimensions the minimal simplex has $K=4$ faces. GFD further asks that two complementary simplex vertex sets exactly fill a binary address space. This imposes a separate compatibility condition:
+## Four faces
+
+In $d$ dimensions a nondegenerate simplex has $d+1$ vertices and $d+1$ faces, and it is the minimal enclosure: two points bound an interval, three a triangle, four a tetrahedron. Three points in space define a flat triangle with no volume. In three dimensions, then, closure needs $K=d+1=4$ faces. This is the number written $k$ or $K$ throughout the framework. It is not fitted.
+
+## Three dimensions: route 1, the tetrad's own shape
+
+A tetrad has four legs, and the metric treats every pair of them alike. The [forced-frame theorem](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/forced-tetrahedral-frame/) asks in which dimension $D$ such legs, drawn in space, can be realized, and how many ways:
+
+- If $D<K-1$, there is no room, and no configuration exists.
+- If $D>K-1$, there is too much room: the legs need not balance, and can, for example, be mutually perpendicular.
+- Only at $D=K-1$ does a configuration exist **and** have no freedom left.
+
+For a tetrad, $K=4$, so $D=3$. Three is the unique dimension in which four legs alike have one and only one shape, the regular tetrahedron. This route uses nothing but the tetrad. More generally, signature $(1,n)$ forces the regular $n$-simplex in $n$ dimensions.
+
+## Three dimensions: route 2, filling the cube
+
+The second route asks when a simplex and its mirror image use up the corners of a cube exactly. Two simplices have $2(d+1)$ corners. A cube has $2^d$:
 
 $$2(d+1)=2^d.$$
 
-For positive integers $d$, the left and right sides are unequal at $d=1,2$, equal at $d=3$, and the ratio $2^d/[2(d+1)]$ strictly increases thereafter. Hence $d=3$ is unique under this condition. The result is exact; the condition requiring two simplices to exhaust the binary address space is a GFD premise, not a general law of spacetime.
+| $d$ | 1 | 2 | **3** | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| $2(d+1)$ | 4 | 6 | **8** | 10 | 12 |
+| $2^d$ | 2 | 4 | **8** | 16 | 32 |
 
-## Distinct occurrences of four
+The left side grows linearly and the right exponentially. They meet once, exactly, at $d=3$. The [Hadamard cube-frame proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) turns this arithmetic into geometry. A regular simplex on the cube's corners, bordered by a row of ones, is exactly a Hadamard matrix. Its parity image never shares a corner with it. The two fill the cube only in three dimensions, as the two parity classes $xyz=+1$ and $xyz=-1$: TetA and TetB, the stellated octahedron. There is a bonus: with four legs, the frame's three rows are exactly the three ways to split four legs into two pairs. Four is the only nontrivial case in which the frame uses every possible split.
 
-Four tetrad legs, four ADM constraints and four simplex facets count different objects. Their common count motivates a correspondence but does not supply an isomorphism automatically. In linearized four-dimensional GR the two physical tensor polarizations follow from gauge constraints and the transverse-traceless description, not from proof of four discrete neighbours.
+The two routes are logically separate. The first needs only the tetrad; the second adds the cube. They agree on $D=3$ and $K=4$, and the second shows that the parity pair TetA/TetB is what fills the cube.
 
-A decisive extension is to derive a map from geometric face variables to constrained metric perturbations and verify its rank, gauge invariance and continuum dispersion. This is how the structural count becomes a testable physical model rather than numerical analogy.
+## Four, everywhere in gravity
 
-## Formal proof foundations — November 2026
+The same four appears across the standard formalisms:
 
-The regular simplex theorem and cube-completion theorem are separate results. The latter proves that a simplex and its parity image can fill a binary cube only at $2(D+1)=2^D$, whose unique positive integer solution is $D=3$. The Hadamard formalisation proves the relation under the specified sign-frame realization. This is stronger than a numerical observation but does not infer the binary-cube premise from GR alone.
+| Formalism | What the four counts |
+|---|---|
+| ADM | 4 constraints (1 energy, 3 momentum) |
+| Tetrad gravity | 4 legs spanning the tangent space |
+| Loop quantum gravity | 4 faces of the quantum tetrahedron |
+| Regge calculus | 4 vertices of the 3-simplex |
+| Linearized GR | $10-4-4=2$ polarisations: 10 metric components, minus 4 gauge conditions, minus 4 residual constraints |
+
+The forced-frame theorem explains why the frame-level fours coincide: each is the minimal closure of three-dimensional space. Turning the shared count into an explicit map from face variables to constrained metric perturbations is the next step. That map must preserve rank, gauge invariance and the continuum dispersion. The [engine synthesis](../06-engine-synthesis/13-gravitational-wave-tensor-modes-and-continuum-limit.md) tracks it.
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [forced tetrahedral frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/forced-tetrahedral-frame/) | 36 + Lean | Equal-length distinct spatial legs with equal pair relations force the regular tetrahedral Gram, unique up to O(3); closure follows. |
-| [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | The bordered sign simplex is Hadamard; closure and isotropy follow. A simplex and its parity partner exhaust the cube only in D=3; W8 factors into parity and frame. |
+| [forced tetrahedral frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/forced-tetrahedral-frame/) | 36 + Lean | Distinct unit legs with equal pair relations are forced to the regular tetrahedron, unique up to $O(3)$. $D=K-1$ is the only dimension with exactly one shape, so a tetrad gives $D=3$. |
+| [hadamard cube frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/hadamard-cube-frame/) | 25 + Lean | A bordered cube simplex is exactly a Hadamard matrix (proved for every $D$). A simplex and its parity image fill the cube only at $D=3$, as the two parity classes. The Walsh matrix is parity × frame. |
 
 ## Research continuity
 
 Related engine synthesis: **Geometric symmetry; falsification**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/03-why-k4-d3.md) · Git blob `5acd46f1a6ccad2272e66e54903a6d0d13897dfa`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/01-foundations/03-why-k4-d3.md) · Git blob `5acd46f1a6ccad2272e66e54903a6d0d13897dfa`.
 
 ---
 

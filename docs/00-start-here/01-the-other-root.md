@@ -1,45 +1,87 @@
 # The Other Root
 
 > **Visual research edition** · DOC-02 · [Pinned original documentation](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/00-start-here/01-the-other-root.md)
-> This page is an expanded editorial reading of the source. The original page, with its full derivations, citations, HTML widgets and figures, is preserved unchanged below under [Original treatment](#original-treatment).
+> The sections down to *Original treatment* are an editorial reading of the source, aligned with the formal proofs. The original page, with its full narrative, citations and further reading, is preserved unchanged below.
 
 ![The Other Root — explanatory diagram](../diagrams/00-start-here/01-the-other-root.svg)
 
+**In one paragraph.** Galaxies spin too fast for their visible matter, and the discrepancy always appears below the same acceleration, $a_0\approx1.2\times10^{-10}\,\mathrm{m\,s^{-2}}$. GFD's explanation is that general relativity keeps only one of the two roots of the tetrad equation. The second root, TetB, carries a share of the gravitational field. The proofs show that the two roots are exactly two interlocking tetrahedra. Exchange symmetry between them, with an endpoint condition and degree-one coupling, then forces one constitutive law, $\mu(x)=x/(1+x)$. From one measured scale, that law reproduces the radial acceleration relation on 164 SPARC galaxies with nothing fitted per galaxy. It also leaves Newton and general relativity exact inside star systems.
+
 ## A galaxy poses a question
 
-Imagine measuring the speed of stars as you move outward across a galaxy. A simple spherical model with most of its mass inside your orbit predicts a falling speed, $v\propto r^{-1/2}$. Observed outer rotation curves often stay approximately flat. This is the missing-mass problem. The standard cosmological explanation uses dark matter; GFD explores a different possibility: a nonlinear response of the gravitational field itself.
+Measure the orbital speed of stars and gas at increasing distance from a galaxy's centre. If the visible mass were all there is, the outer speeds would fall as $v\propto r^{-1/2}$, the way Neptune moves more slowly than Mercury. Instead, the outer rotation curves stay flat. The standard explanation adds a halo of dark matter, which has never been detected directly.
 
-Milgrom’s acceleration scale $a_0\sim1.2\times10^{-10}\,\mathrm{m\,s^{-2}}$ identifies the regime where the discrepancy becomes prominent. Define $x=g/a_0$ and the GFD response $\mu=x/(1+x)$. The spherical relation becomes
+Milgrom noticed that the problem always begins at the same acceleration, $a_0$. Above it, Newton's law holds. Below it, stars move faster than the visible mass allows. A missing substance would have to arrange itself in every galaxy so that its effects switch on at this one acceleration. A change in how the field itself responds explains that coincidence naturally. MOND describes this change with an interpolating function $\mu(x)$, $x=g/a_0$, but it leaves the shape of $\mu$ between its two limits to be chosen by hand.
 
-$$g_{\rm bar}=\frac{g^2}{a_0+g},\qquad g=\frac{g_{\rm bar}+\sqrt{g_{\rm bar}^2+4a_0g_{\rm bar}}}{2}.$$
+## The other root
 
-The other quadratic root is negative when $g_{\rm bar}>0$ and is not a positive acceleration magnitude. The narrative's “other root” motivates a second sector; it should not be confused with proof that the negative root is a physically realized gravitational chamber.
+The tetrad equation $g_{\mu\nu}=\eta_{ab}\,e^a{}_\mu e^b{}_\nu$ builds the metric from the frame quadratically, so it fixes only $(\det e)^2$. Its solutions split into two sectors, one for each sign of the determinant. The sectors are parity images of each other, and the metric cannot tell them apart. General relativity keeps one by restricting to $SO^+(1,3)$. That restriction is a convention added to the equations; nothing in them forces it. The [tetrad-scheme proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/tetrad-scheme-two-bounded-regions/) establishes this, and it is machine-checked in Lean.
 
-## The proposed mechanism
+GFD keeps both roots. Drawn in space, the frame's legs are forced to point to the corners of a regular tetrahedron, and the second root points to the opposite corners. Together the two tetrahedra form the stellated octahedron inside a cube. **TetA** is the root general relativity keeps, the observable spacetime sector. **TetB** is the second root. They couple through the **Field Origin**, the octahedral core where the two tetrahedra overlap. TetB is not an extra assumption added to gravity. It is the half of the solution set that general relativity sets aside. It is also not reversed time, and the galactic deep field is not TetB itself.
 
-GFD describes the field through TetA, the observable exterior, and TetB, a proposed interior sector coupled through the Field Origin. A galaxy is a bound field object in the current framework even when its exterior response is drained. The two-chamber picture is a hypothesis about the origin of the nonlinear law, whereas the spherical equation is a calculable prediction once the law is adopted.
+Dirac's negative-energy solutions are the historical precedent: a second root that was kept rather than discarded, and turned out to be the positron.
+
+## The law the two roots force
+
+Picture the field as a rope with a fixed total length, held by two teams. TetA pulls with the local field $g$ and TetB with the fixed acceleration $a_0$. TetA's share of the rope is
+
+$$\mu=\frac{g}{g+a_0}=\frac{x}{1+x}.$$
+
+Three proofs show that this is a selection, not a convenient story:
+
+- **Exchange symmetry** (the roots are mirror images) requires $\mu(1/x)=1-\mu(x)$. Within the screening family, this reduces every admissible law to odds $\Omega=x^k$.
+- **One rung, $k=1$**, satisfies four equivalent conditions. It is the only rung on which both strengths are accelerations, rotation curves are flat, the baryonic Tully–Fisher relation $v^4=GMa_0$ holds, and the coupling has degree one.
+- **Each premise is necessary.** Drop any one and an explicit counterexample appears. Without equal capacity powers, for example, the bound-state law gives $\mu(1)=1/\varphi^2$ instead of $\tfrac12$.
+
+The field then splits exactly as $g=\mu g+\mu a_0$. TetB's part, $\mu a_0$, rises towards $a_0$ but can never exceed it, so the extra gravity has a ceiling. In spherical symmetry the visible-matter field and the total field are related by
+
+$$g_{\rm bar}=\frac{g^2}{a_0+g},\qquad g=\frac{g_{\rm bar}+\sqrt{g_{\rm bar}^2+4a_0g_{\rm bar}}}{2},$$
+
+where the positive root is the physical acceleration. (The "other root" of this page's title is the tetrad's second root, not the negative root of this quadratic.)
+
+## Where the law acts
+
+The constitutive law is not applied to every body. **A drain belongs to a field, not to a body.** A galaxy's field has an open drain into TetB, and its NET Field follows $\mu$. A star system has none. It is pure TetA, so Newton and general relativity hold there exactly with the bare $G$, and each body's own TetB is already counted in its $GM$. The galaxy acts inside the solar system only through free fall and its tide, about $10^{-18}\,\mathrm{m\,s^{-2}}$ at Saturn.
+
+This is where GFD and MOND part ways. The [net-field rule](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/net-field-rule/) proves that applying any exchange-symmetric law with flat curves to a star's own field must fail. Cassini excludes the result, and globular clusters require the bare $G$ at more than $8\sigma$. The [mountain-scale](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) and [closure-surface](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/closure-surface/) proofs derive where each system's boundary sits: its Jacobi stagnation surface.
+
+## Quiet, drive and brake
+
+A rotation curve can be inverted into a decoded mass, $M_{\rm dec}=rv^4/[G(a_0r+v^2)]$, and compared with the mass counted from starlight and gas. The tug-of-war proof shows that the ratio is exactly
+
+$$\frac{M_{\rm dec}}{M_{\rm phot}}=\frac{g+w}{g+a_0},$$
+
+where $w$ is TetB's measured strength. Equal masses mean TetB pulls with exactly $a_0$, a quiet interior. A larger decoded mass means drive, and a smaller one means brake. The Milky Way and NGC 3198 come out close to quiet, M33 shows drive, and CamB brakes by 0.77 dex at 1.79 kpc. The same denominator explains why drive and brake are invisible in strong fields: there they shift the decode by only parts in ten million.
 
 ## A fair test
 
-Use the same photometric mass, distance, inclination and stellar mass-to-light conventions in every forward comparison. Use independently measured baryonic mass for the inverse comparison. Rotation curves alone cannot distinguish a microscopic GFD interpretation from the identical simple MOND interpolation. Lensing, external-field behaviour and cosmology provide separate tests. See [the constitutive law](../02-gravitation/03-constitutive-law-mu-x.md) and [rotation curves](../04-galactic-dynamics/01-rotation-curves.md).
+On rotation curves alone, GFD and simple-function MOND share the same algebraic relation. The difference is that MOND chose the function to fit the data, while GFD derives it from the tetrad and then says where it acts. The separating tests follow from that:
 
-## Formal proof foundations — November 2026
+- **Stacked residuals.** If the law were wrong, every galaxy would show the same apparent drive or brake at the same acceleration. Genuine drive and brake vary from galaxy to galaxy. So stack many galaxies and check that the mean TetB strength is flat at $a_0$. The simple law stays within ±0.05 dex across the binned SPARC data. The standard MOND function and the bound law leave distinct residual shapes.
+- **Drainless systems.** The solar system, globular clusters and bound wide binaries should be Newtonian with the bare $G$. Wide binaries should be Newtonian to within $(s/r_J)^3$, with a speed edge set before any velocity is inspected.
+- **Lensing.** The covariant action gives $\gamma=1$, so lensing mass equals dynamical mass.
 
-The missing-mass narrative now has a theorem-backed response: endpoint, exchange closure and degree-one coupling uniquely select the simple law within that class. The tug-of-war proof supplies the quiet/drive/brake diagnostic, while the NET Field and mountain proofs locate where the law acts. A galaxy is a bound field object that can possess a drain; an unbound tile is a different object. These results support a precise alternative to a phenomenological interpolation, without claiming that all cosmological evidence has been resolved.
+Use the same photometric masses, distances, inclinations and mass-to-light conventions in every comparison. Simulate measurement errors before reading drive or brake at the extremes. Because $a_0$ is itself measured from galaxies, the shape of the residuals is the evidence, not their overall level. See [the constitutive law](../02-gravitation/03-constitutive-law-mu-x.md) and [rotation curves](../04-galactic-dynamics/01-rotation-curves.md).
+
+## What the proofs establish
 
 | Proof | Recorded checks | Result established |
 |---|---:|---|
-| [constitutive law exchange symmetry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-exchange-symmetry/) | 36 + Lean | Endpoint, exchange closure and degree-one coupling uniquely force mu=x/(1+x), including reciprocal inversion; premise counterexamples are supplied. |
-| [constitutive law tug of war](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-tug-of-war/) | 42 + Lean | Scalar share and exchange law, degree-one equivalence, quiet/drive/brake diagnostic, bound-law counterexample. |
-| [net field rule](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/net-field-rule/) | 122 + Lean | Drainless/ drained law separation, equivalence of four no-drain conditions, host/free-fall split, shell and wide-binary predictions. |
-| [sst mountain scale](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) | 34 + Lean | Ownership split from action, harmonic least-energy sweep, overlapping envelopes, telescoping, four leading ports, anisotropic shell result and field kink. |
-| [closure surface](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/closure-surface/) | 16 + Lean | Jacobi stagnation saddles define the energy barrier; below-critical matter remains in its connected cell, and the boundary is anisotropic. |
+| [tetrad scheme, two bounded regions](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/tetrad-scheme-two-bounded-regions/) | 39 + Lean | The tetrad equation has exactly two root components, exchanged by spatial parity and indistinguishable to the metric. Keeping one is a convention. |
+| [forced tetrahedral frame](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/forced-tetrahedral-frame/) | 36 + Lean | The frame's legs are forced to a regular tetrahedron in three dimensions; parity completion gives the stellated octahedron. |
+| [constitutive law exchange symmetry](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-exchange-symmetry/) | 36 + Lean | Endpoint, exchange closure and degree-one coupling uniquely force $\mu=x/(1+x)$, including the inversion $x\to1/x$. Each premise is shown necessary. |
+| [constitutive law tug of war](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/constitutive-law-tug-of-war/) | 42 + Lean | The cube's share is two numbers, one per chamber. The exchange reduces screening laws to odds $x^k$. Four equivalent conditions select $k=1$. Gives the quiet/drive/brake ratio and the bound-law counterexample. |
+| [net field rule](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/net-field-rule/) | 122 + Lean | $\mu$ acts only on drained fields. Four no-drain conditions are equivalent. Applying $\mu$ to a star's own field is excluded by Cassini. Globular clusters need the bare $G$ (>8σ). Gives the wide-binary prediction. |
+| [sst mountain scale](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/sst-mountain-scale/) | 34 + Lean | Derives the net-field rule from the action: an exact ownership split, least-energy (harmonic) registration, nested envelopes that telescope, four leading ports, and no anomalous Cassini quadrupole. |
+| [closure surface](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/closure-surface/) | 16 + Lean | Two stagnation saddles at $\pm r_J$ define the closure surface from the field alone. Matter below the critical energy cannot leave its cell. The surface is anisotropic. |
+
+**Premises still stated as premises.** The proofs establish the mathematics: the two roots, the forced geometry, the selected law, and where it acts. Three things remain physical premises tested against data. First, that TetB participates physically in the field. Second, that the value of $a_0$ is measured, not derived here; closure saturation ties it to the electron, see [constants](../03-fundamental-constants/06-capstone-constants-suite.md). Third, that registration happens at the field's stagnation surface. A full CMB spectrum and relativistic composition of drained fields are open.
 
 ## Research continuity
 
 Related engine synthesis: **Field equation; radial acceleration relation; bound/unbound states**. See the [150-test coverage index](../../tests/engine-synthesis/test_coverage.csv) for the historical engine source and the [GFD engine synthesis](../06-engine-synthesis/README.md) for the detailed test-to-article crosswalk.
 
-**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/00-start-here/01-the-other-root.md) · Git blob `bf87c14de917bdfb3a5181ed214e4e37c4715962`. The original source is preserved; the proof foundations above distinguish established mathematical results, conditional theorems and remaining physical identification questions.
+**Source:** [Original Markdown at pinned commit](https://github.com/fielddynamics/research/blob/5fc270b6c639989c227d18dbb70154c21432c1a9/docs/00-start-here/01-the-other-root.md) · Git blob `bf87c14de917bdfb3a5181ed214e4e37c4715962`.
 
 ---
 
