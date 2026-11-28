@@ -4,11 +4,11 @@
 
 ## Conditional constant relations [T given inputs]
 
-The inherited algebra reference gives $r_e=\alpha\hbar/(m_ec)$ and $a_0=K^2 Gm_e/r_e^2$. Combining these with the conditional topology normalization $G=(17/13)\alpha^{21}\hbar c/m_e^2(1+\alpha/2\pi)$ yields
+The inherited algebra reference gives $r_e=\alpha\hbar/(m_ec)$ and $a_0=K^2 Gm_e/r_e^2$. Combining these with Newton's constant from the coupling polynomial, $G=(17/13)\alpha^{21}\hbar c/m_e^2(1+\alpha/2\pi)$, derived [D] with its premises stated (one factor of $\alpha$ per coupling level and the combination rule), yields
 
 $$a_0=K^2\frac{17}{13}\alpha^{19}\frac{m_ec^3}{\hbar}(1+\alpha/2\pi).$$
 
-At fixed $m_e$ the logarithmic sensitivity is $19+\alpha/(2\pi+\alpha)$. The earlier EM geometric approximation $\alpha^{-1}=137+1/28$ differs from the cited 2022 CODATA reference by −2.079 ppm and shifts the conditional G prediction by about +43.66 ppm at fixed mass. This is a dependence relation, not an independent derivation of $\alpha$ or $G$. A geometric count of 28 unordered vertex pairs does not select equal physical weights or the inverse coupling normalization. See EM09 for calculations.
+At fixed $m_e$ the logarithmic sensitivity is $19+\alpha/(2\pi+\alpha)$. The earlier EM geometric approximation $\alpha^{-1}=137+1/28$ differs from the cited 2022 CODATA reference by −2.079 ppm and shifts the value of the G formula by about +43.66 ppm at fixed mass. This is a dependence relation, not an independent derivation of $\alpha$ or $G$. A geometric count of 28 unordered vertex pairs does not select equal physical weights or the inverse coupling normalization. See EM09 for calculations.
 
 ## Gauge representations [T/B/E]
 

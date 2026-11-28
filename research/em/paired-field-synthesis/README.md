@@ -19,7 +19,7 @@ The eight constituent face vortices remain in the inventory. The four correspond
 | [05 — Polar, axial and TIME-face dynamics](chapters/05-polar-axial-and-time-face.md) | Phase, scalar and directional response | Exact slow interference of selected modes; symmetry of face designation |
 | [06 — Clifford, spinor and Maxwell bridge](chapters/06-clifford-spinor-maxwell.md) | Signed transport, gauge, SST medium | Reciprocal duality and geometric phase; physical mapping remains open |
 | [07 — Neighbours and recursive settlement](chapters/07-neighbours-and-recursive-settlement.md) | Four-port interaction, boundary ledger, radiation | Leading transfer rank, recursive response and observation programme |
-| [08 — Constants, charge assignments and backreaction](chapters/08-constants-and-backreaction.md) | α, G, a₀, gauge groups | Conditional α¹⁹ relationship, local coupling caveat |
+| [08 — Constants, charge assignments and backreaction](chapters/08-constants-and-backreaction.md) | α, G, a₀, gauge groups | a₀ through G's derived formula (α¹⁹), local coupling caveat |
 | [09 — Research agenda](chapters/09-research-agenda.md) | Exploratory work packages | Next experiments and algebraic questions without imposed outcomes |
 
 ## Evidence and reproducibility

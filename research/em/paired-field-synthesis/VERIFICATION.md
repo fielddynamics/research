@@ -45,7 +45,7 @@ Every test includes a docstring, source-derived fixture or independent calculati
 
 - Maxwell from the SST is conditional on the inherited action; the Clifford cube gives a representation of Maxwell, not an independent derivation from H36. The previous upstream notes were read, not copied or rerun. EM01–EM12 were rerun in this package.
 - The Berry curvature, signed cube holonomy and graph gauge current are distinct mathematical objects pending a native electromagnetic dictionary.
-- Fine-structure and electroweak numerical comparisons retain the earlier stated benchmark inputs; no latest-data claim. The G expression remains conditional, and no physical normalization is established here.
+- Fine-structure and electroweak numerical comparisons retain the earlier stated benchmark inputs; no latest-data claim. The G expression is the framework's derived formula [D], with its premises stated in the root README; this volume establishes no new normalization.
 - Stage VII nonlinear loading is a separate model; the finite-window crossover was reproduced by the exploratory suite, not established as a bifurcation.
 - Neither the physical TIME face nor a conserved microscopic electric charge, photon polarization map, three-sweep controller or fully covariant coupled-cell dynamics is derived in this volume.
 

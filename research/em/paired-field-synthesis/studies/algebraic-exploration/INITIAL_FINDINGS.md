@@ -30,7 +30,7 @@ This is an exact algebraic result for the existing model and a new calculation i
 
 ## 5. Constants and particle assignments
 
-[EM09](tasks/EM09-fine-structure-and-gravity.md) eliminates G and the classical radius from the inherited equations, yielding the α^19 relation. The inverse-alpha approximation differs from the 2022 CODATA value by −2.079 ppm. At fixed electron mass, replacing measured α by the geometric approximation increases the conditional G formula by approximately 43.66 ppm; the two numerical approximations should not be treated as independent exact predictions.
+[EM09](tasks/EM09-fine-structure-and-gravity.md) eliminates G and the classical radius from the inherited equations, yielding the α^19 relation. The inverse-alpha approximation differs from the 2022 CODATA value by −2.079 ppm. At fixed electron mass, replacing measured α by the geometric approximation increases the value of the G formula by approximately 43.66 ppm; the two numerical approximations should not be treated as independent exact predictions.
 
 [EM10](tasks/EM10-gauge-groups-and-mixing.md) computes an illustrative one-loop crossing for sin²θ_W=1/4 at ~3.68 TeV with stated measured reference inputs. The two inverse coupling ratio crossings disagree and are far outside a credible shared perturbative matching scale. This is a benchmark for a proposed gauge kinetic model, not a GFD prediction of that energy. [EM11](tasks/EM11-charge-quantization-and-anomalies.md) rewrites the signed popcount map in Walsh grades 2 and 3; antipodal complement is not charge conjugation for this map. The general color-number anomaly family shows the importance of deriving the gauge representation itself.
 

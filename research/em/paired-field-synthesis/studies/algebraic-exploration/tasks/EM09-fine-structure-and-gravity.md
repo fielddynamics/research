@@ -12,7 +12,7 @@ $$\alpha_{geom}^{-1}=8f(4,0)+1+\binom82^{-1}=137+\frac1{28}.$$
 
 The pair count 28 decomposes 12+12+4 by Hamming distance. It also equals dim Λ²R⁸; this is a different space from the six-dimensional Λ²R⁴ of the spacetime electromagnetic tensor. The canonical antisymmetric pair representation splits 4+4 chambers into 6 within A, 6 within B, 16 cross-chamber pairs. A uniform 1/28 weight is an arithmetic invariant, but geometry also supplies nonuniform pair classes. Investigate actual spectral weights and effective couplings rather than assume the uniform reciprocal. The 2022 CODATA inverse α is 137.035999177(21); the candidate differs by about −2.08 ppm, much larger than measurement uncertainty. This is an interesting approximate identity, not an exact determination of α.
 
-An existing algebraic connection to gravity is worth working through. From the classical electron scale $r_e=\alpha\hbar/(m_ec)$ and inherited $a_0=K^2Gm_e/r_e^2$, insert the conditional topology relation $G=(17/13)\alpha^{21}(\hbar c/m_e^2)(1+\alpha/(2\pi))$. Eliminating G and r_e yields
+An existing algebraic connection to gravity is worth working through. From the classical electron scale $r_e=\alpha\hbar/(m_ec)$ and inherited $a_0=K^2Gm_e/r_e^2$, insert the topology relation for Newton's constant, $G=(17/13)\alpha^{21}(\hbar c/m_e^2)(1+\alpha/(2\pi))$, derived [D] with its premises stated in the root README. Eliminating G and r_e yields
 
 $$\boxed{a_0=K^2\frac{17}{13}\alpha^{19}\frac{m_ec^3}{\hbar}\left(1+\frac{\alpha}{2\pi}\right).}$$
 
