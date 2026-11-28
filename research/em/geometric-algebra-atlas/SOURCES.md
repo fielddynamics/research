@@ -15,6 +15,8 @@ The following identifiers preserve the relationship between the supplied images 
 | 07 | 1795891307366.jpg | Twelve radial arms, central annulus, three-sector motifs |
 | 08 | 1795891350330.jpg | Same visible design as plate 05 |
 | 09 | 1795891361091.jpg | Three-face cube and surrounding trefoils; unseen perimeter idealized |
+| 10 | 1795893111322.jpg | Eight curved blades, inner annulus, spokes, outer boundary |
+| 11 | 1795893122784.jpg | Twelve approximate radial arms; idealized interleaved chains |
 
 ## GFD sources
 
@@ -29,3 +31,13 @@ The following identifiers preserve the relationship between the supplied images 
 - Previous local package `gfd_geometric_intersections.zip`: copied `native_h36.py`, `spatial_algebra.py`, `geometry.py` without changes. The current suite retests its cycle metric and lift.
 
 The current atlas extends these algebraic constructions. Neither the original repository's complete suite nor its Lean proofs were rerun in this package.
+
+## Chapters 10–11: additional sources
+
+- [Stage VII sustained flywheel](https://github.com/fielddynamics/research/blob/main/research/hadamard-null-cone-vortex-flywheel/SUSTAINED_TRIFORCE_FLYWHEEL.md): collective ansatz, weights, current convention.
+- [Eight-vortex core flywheel](https://github.com/fielddynamics/research/tree/main/research/vortex-induced-triforce-refinement/core-flywheel): core current and cubic sign read.
+- [Collective engine](https://github.com/fielddynamics/research/tree/main/research/vortex-induced-triforce-refinement/collective-engine): row-mean coordinates, core difference map.
+- [Distributed vortex recruitment](https://github.com/fielddynamics/research/tree/main/research/distributed-vortex-recruitment): native overlap and diamond-lattice continuation.
+- [Matter, vortex and charge](https://github.com/fielddynamics/research/blob/main/research/hadamard-null-cone-vortex-flywheel/MATTER_VORTEX_CHARGE.md): bare occupation difference is not conserved.
+
+The new derivations use the source identities explicitly recorded in the two chapters and the unchanged local native H36 fixture. The Stage VII matrix and current formulas are tested in their stated reduced model, not by rerunning the full upstream nonlinear proof.
