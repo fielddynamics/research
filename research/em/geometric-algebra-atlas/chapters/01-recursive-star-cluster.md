@@ -19,4 +19,12 @@ A fivefold exterior should not be forced into the tetrahedral symmetry group. Ex
 
 **Verification:** `test_01_fivefold_cycle_and_hub`; see the [common response and closure synthesis](../SYNTHESIS.md).
 
+## Further algebra and relation to GFD
+
+**The Origin as a hub on the four faces [T].** Couple a central node with weight $g$ to the four faces of the tetrahedron, which couple to each other with weight 1 (the complete graph $K_4$). The common sector is $\begin{pmatrix}0&2g\\2g&3\end{pmatrix}$, so the two collective frequencies are $\tfrac12\left(3\pm\sqrt{9+16g^2}\right)$; the three face contrasts stay at $-1$. The five-node system has the full symmetry $S_5$, which contains rotations of order five, **only at $g=1$**, when the centre is coupled exactly like a fifth face. For every other $g$ its symmetry is $S_4$, which has no element of order five.
+
+**Relation to GFD.** In GFD the Field Origin is not a fifth face: its coupling state $s=0$ gives $f(4,0)=17$, distinct from the chambers' 21 and 13. And a fivefold cell would be the simplex of four dimensions, which fails the closure condition $2(D+1)=2^D$ ($10\neq16$); $D=3$ is its only solution. So within GFD a fivefold order cannot belong to one cell. If it appears, it has to come from how closed cells are arranged above the cell, which is what the plate's global arrangement of local sixfold stars suggests. This says where to look; it does not predict that such arrangements occur.
+
+**Tests:** `test_01_hub_common_sector`, `test_01_fivefold_symmetry_only_at_equal_coupling`, `test_01_closure_selects_three_dimensions_not_four` in [`test_gfd_relations.py`](../test_gfd_relations.py).
+
 See [source register](../SOURCES.md) for the inherited mathematical context.

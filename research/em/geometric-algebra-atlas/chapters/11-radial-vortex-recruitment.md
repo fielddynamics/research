@@ -139,6 +139,30 @@ The new exact bridge from Chapter 10 to Chapter 11 is the pair of native-interfa
 
 The next calculations should be: (1) solve the self-consistent nonlinear stationary state plus its exterior on a large diamond patch, using the inherited nonlinear feedback rather than an invented fixed source; (2) continue the full/filtered kernel continuously and map the pole residues at the actual stationary frequency; (3) determine whether a conserved dressed charge register supplies a monopole while keeping the circulation read axial; (4) calculate angular envelope level sets from the Green function rather than assigning the illustrated circle radii to lattice distances; and (5) connect the resulting source and boundary susceptibility to the recursive registration functional of Proof 26. The gradient/axial edge basis of Chapter 07 gives an explicit language for comparing these responses against Maxwell, without assuming Maxwell propagation is already derived from H36.
 
+## Further algebra and relation to GFD
+
+**The twelve directions are the cube's edge neighbours [T].** In GFD's tiling by identical cubes (corners at odd coordinates, centres at even), the twelve two-step displacements $q_{ij}=s_i-s_j$ are exactly the centres of the twelve cubes that share an edge with a given cube. The path is out to a shared corner along $s_i$ and in to the neighbour's centre along $-s_j$.
+
+**Only those twelve meet the cube chamber to chamber [T].** Classify each of the 26 neighbours by the corners it shares, and by whether each shared corner belongs to the same chamber for both cubes:
+
+| Neighbour | Number | Shared corners | Chambers at contact |
+|---|---|---|---|
+| shares an edge | 12 | 2 | one TetA–TetA and one TetB–TetB: matched |
+| shares a face | 6 | 4 | all TetA–TetB: reversed |
+| shares a corner | 8 | 1 | TetA–TetB: reversed |
+
+Each of a cube's four TetA corners is shared, chamber-matched, with exactly three edge neighbours, so $12=4\times3$, the ordered pairs of the four active directions.
+
+**Relation to GFD.** The framework holds that each stellated octahedron has twelve neighbours, of which four are active. This offers a candidate exact reading of that statement: the twelve chamber-matched neighbours, reached through the four active directions. The contact table is exact; the identification with the framework's twelve is a reading.
+
+**The source beyond its dipole [T].** Expanding the coherent four-port source one order further,
+
+$$F_z(\mathbf k)=4i\,\mathbf k\cdot z-4\left(z_xk_yk_z+z_yk_zk_x+z_zk_xk_y\right)+O(k^3).$$
+
+It has no monopole and a dipole, and its next term is the tetrahedral tensor of [Plate 10](10-eightfold-collective-flywheel.md). That term is the cell's signature, the first place its field departs from a spherical source. A Coulomb monopole still needs a conserved signed source, as above.
+
+**Tests:** `test_11_twelve_directions_are_the_edge_neighbours`, `test_11_contact_chambers_of_the_26_neighbours`, `test_11_source_second_order_is_the_tetrahedral_tensor`.
+
 ## 10. Reproduction and provenance
 
 `flywheel_recruitment.py` implements the two inherited reduced matrices, the actual Flower source maps, the five-cell evolution, and the Bloch derivative. `test_flywheel_recruitment.py` compares the identities to native blocks and independent finite differences. `draw_flywheel_recruitment.py` produces the editable plates and two scientific figures. Execute from the atlas root:

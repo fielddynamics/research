@@ -17,4 +17,18 @@ Calculate projected images of phase-conjugate compact states and compare intensi
 
 **Verification:** `test_06_sixfold_hub_dark_windings`, `test_14_cycle_lift_metric_and_exterior`, `test_18_phase_conjugate_intensity_and_current`. These checks are shared with plate 05 and not counted twice.
 
+## Further algebra and relation to GFD
+
+**Phase conjugation is time reversal [T].** The windings $m$ and $6-m$ have the same intensities and opposite currents. On the cube the same operation is reversion, which leaves vectors and the scalar alone and flips the bivectors and $I$:
+
+$$\widetilde F=\mathbf E-I\mathbf B,$$
+
+the time-reversed field, with $\mathbf E$ kept and $\mathbf B$ reversed. The flywheel shows the same thing ([Plate 10](10-eightfold-collective-flywheel.md)): conjugating the orientation, $z\to\bar z$, keeps every port intensity $|q_i|^2$ and reverses the circulation $C$.
+
+**Relation to GFD.** Intensities are even under time reversal; currents and circulation are odd. That is the exact reason an intensity-only picture cannot tell the two flowers apart, and why a GFD pointer that must distinguish handedness has to keep a phase-sensitive record.
+
+**Vortex reading.** A vortex and the same vortex run backwards have the same pressure field and opposite swirl.
+
+**Test:** `test_08_conjugate_windings_and_reversion`.
+
 See [source register](../SOURCES.md) for the inherited mathematical context.

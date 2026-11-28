@@ -21,4 +21,14 @@ Use the exact pair/triple areas to compare additive versus collective overlap re
 
 **Verification:** `test_02_star_overlap_and_lens`, `test_03_cube_projection_area_and_hidden_coordinate`, `test_13_trefoil_common_intersection`.
 
+## Further algebra and relation to GFD
+
+**The cube's corners are a Fano plane [T].** Take the seven corners other than the scalar 1, and call three of them a line when one is the product of the other two, up to sign. That gives the seven points and seven lines of the Fano plane, $\mathrm{PG}(2,2)$. TetA's three bivector corners form one line: they close under multiplication, as the units of the quaternions do. TetB's four corners contain no line at all. The threefold rotation about the $1$–$I$ axis preserves every structure here.
+
+**Proof 26's plane is three Fano planes [T].** Proof 26's 21 invariant directions are the points of $\mathrm{PG}(2,4)$, counted $1+4+16$, which is $f(4,+1)=1+K+K^2$. That plane splits into three disjoint Fano planes (Baer subplanes), one of which is its binary points: $21=7+7+7$.
+
+**Relation to GFD.** The incidence geometry of one cube's corners sits inside Proof 26's 21 directions three times over. The two threefold operations differ, though. This plate's is a rotation of the cube's axes; Proof 26's is multiplication by a cube root of unity in the field of four elements. The partition is an exact fact about the two planes, not an identification of either with physics.
+
+**Tests:** `test_09_fano_plane_on_the_cube`, `test_09_proof26_plane_is_three_fano_planes`.
+
 See [source register](../SOURCES.md) for the inherited mathematical context.

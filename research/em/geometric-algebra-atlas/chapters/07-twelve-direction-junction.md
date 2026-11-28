@@ -26,4 +26,20 @@ They satisfy $D^TD=A^TA=16I$, $D^TA=0$, and $BA=0$. The explicit orthogonal map 
 
 **Verification:** `test_08_tetra_edge_polar_axial_isometry`–`test_12_twelve_direction_structure_factor`, `test_17_sixfold_anisotropy_in_structure_factor`.
 
+## Further algebra and relation to GFD
+
+**The tetrahedron's edges and the cube's field corners are one representation [T].** Send an edge record $f$ to the multivector
+
+$$\Phi(f)=\mathbf e+I\,\mathbf b,\qquad (\mathbf e,\mathbf b)=U^Tf,$$
+
+on the cube's grades 1 and 2 ([Maxwell's equations on the cube](../../maxwell-on-the-cube/)). Three exact statements follow:
+
+- for all 24 tetrahedral symmetries, $\Phi$ carries the signed edge action to the action on the cube's grades: $R$ on the vector part, and $\det(R)\,R$ on the bivector part read as an axial vector;
+- the edge duality $\mathcal J$ is multiplication by $I$: $\Phi(\mathcal Jf)=I\,\Phi(f)$;
+- the edge Maxwell symbol is the geometric product with $\mathbf k$, keeping grades 1 and 2: $\Phi(\mathcal M(\mathbf k)f)=\langle\mathbf k\,\Phi(f)\rangle_{1,2}$. The grades it drops, $\mathbf k\cdot\mathbf E$ and $\mathbf k\cdot\mathbf B$, are the Gauss and no-monopole constraints, which are the symbol's two zero directions.
+
+**Relation to GFD.** The edge dictionary of this plate and the cube equation $(\partial_t+\nabla)F=J$ are the same structure written two ways. The six edges of a tetrahedron carry one electromagnetic field, the cube's six field corners carry the same field, and the duality and the wave operator agree. This is still kinematic: the native H36 dynamics has not been shown to produce this operator.
+
+**Tests:** `test_07_edge_space_intertwines_all_24_symmetries`, `test_07_edge_duality_is_multiplication_by_I`, `test_07_maxwell_symbol_is_the_geometric_product_with_k`.
+
 See [source register](../SOURCES.md) for the inherited mathematical context.

@@ -19,4 +19,16 @@ Determine level sets of microscopic intensity and axial read for single and over
 
 **Verification:** `test_06_sixfold_hub_dark_windings`, `test_14_cycle_lift_metric_and_exterior`.
 
+## Further algebra and relation to GFD
+
+**The Flower of Life is the cube tiling seen along a body diagonal [T].** Take GFD's lattice of identical cubes, each holding one stellated octahedron, with cube corners at odd coordinates. View it along the axis through a cube's $1$ and $I$ corners. Every corner projects onto a triangular lattice of spacing $\sqrt{8/3}$. Circles of that radius centred on the lattice points are the Flower of Life: each circle passes through the centres of its six neighbours.
+
+**One cube is the seed [T].** A single cube's $1$ and $I$ corners project to the centre, and its six field corners to a hexagon of radius $\sqrt{8/3}$. The central circle passes through all six. Each petal circle passes through the centre and its two hexagon neighbours, and those are always corners of the other chamber: the $\mathbf E$ and $\mathbf B$ petals alternate ([Plate 02](02-stellated-circular-envelope.md)).
+
+![The Flower of Life from the cube tiling](../figures/16-flower-of-life-from-the-cube-tiling.svg)
+
+**Relation to GFD.** The framework's lattice of identical cubes already contains the Flower of Life, exactly, as its view down a body diagonal. This complements the diamond-honeycomb construction above. It is a projection, so depth is hidden ([Plates 03](03-hexagonal-block-wireframe.md) and [04](04-trisected-cube-network.md) show what a projection loses). It is a geometric result, not a field result: whether the field's own level sets reproduce these circles is the open question for the vortex-flywheel research.
+
+**Tests:** `test_05_cube_tiling_projects_to_the_flower_lattice`, `test_05_one_cube_is_the_seed_of_life`.
+
 See [source register](../SOURCES.md) for the inherited mathematical context.

@@ -19,4 +19,20 @@ Construct a projected overlap matrix $C_{ij}=A_2(R,|x_i-x_j|)$ with a separate i
 
 **Verification:** `test_02_star_overlap_and_lens`, `test_03_cube_projection_area_and_hidden_coordinate`.
 
+## Further algebra and relation to GFD
+
+**The hexagram is the field of Maxwell's equation on the cube [T].** Label the cube's corners by the basis of $\mathrm{Cl}(3,0)$, with $(+,+,+)$ as the scalar 1 ([Maxwell's equations on the cube](../../maxwell-on-the-cube/)). The viewing axis $(1,1,1)$ of this plate runs through two corners: the scalar $1$ and the pseudoscalar $I$. Both project to the centre. The six others form the two triangles:
+
+| Projected position | Corners | In Maxwell's equation |
+|---|---|---|
+| centre | $1$ and $I$ | where the invariants sit: $F^2=(E^2-B^2)+2I\,\mathbf E\cdot\mathbf B$ |
+| TetA triangle | $e_{12},e_{13},e_{23}$ | the three components of $\mathbf B$ |
+| TetB triangle | $e_1,e_2,e_3$ | the three components of $\mathbf E$ |
+
+The half-turn that carries one triangle onto the other is the projection of the antipodal map $s\to-s$, the exchange of the two tetrahedra. With the Clifford signs included, that map is multiplication by $I$, the electric–magnetic duality.
+
+**Relation to GFD.** The plate's two interlaced triangles are exactly the six field corners of Maxwell's equation as the cube carries it, and its centre is the pair of corners on which the field's two Lorentz invariants live. The labels place $\mathbf E$ and $\mathbf B$ in the algebra; both fields are observed in TetA's spacetime. With $(-,-,-)$ as 1 the triangle labels swap and nothing else changes.
+
+**Tests:** `test_02_projection_along_scalar_pseudoscalar_axis`, `test_02_invariants_sit_on_the_centre_pair`.
+
 See [source register](../SOURCES.md) for the inherited mathematical context.

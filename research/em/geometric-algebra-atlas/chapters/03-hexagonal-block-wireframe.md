@@ -16,4 +16,14 @@ A useful extension is to distinguish the visible surface graph (three rhombi and
 
 **Verification:** `test_03_cube_projection_area_and_hidden_coordinate`, `test_05_axial_quotient_schur`.
 
+## Further algebra and relation to GFD
+
+**Each cube face carries one edge of each tetrahedron [T].** Every face of the cube has two diagonals. One joins two TetA corners and is an edge of TetA; the other joins two TetB corners and is an edge of TetB. They cross at right angles at the centre of the face. In the Clifford labels, the link between the ends of each diagonal is the face's own bivector: $e_{23}$ for the two faces normal to $x$, $e_{13}$ for $y$, $e_{12}$ for $z$. So the six faces correspond one to one to the six edges of TetA, and to the six edges of TetB, and opposite faces correspond to opposite edges, which share one axis.
+
+**Relation to GFD.** The three rhombi this plate shows are three planes of rotation, $e_{23}$, $e_{13}$ and $e_{12}$: the three components of $\mathbf B$ in the cube's algebra. Each holds one edge of each tetrahedron. This places [Plate 07](07-twelve-direction-junction.md)'s edge field on the cube: the six edges of a tetrahedron, which carry one field $F$, are the six faces of the cube that encloses it. The hidden three faces are the same three planes seen from the other side.
+
+**Vortex reading.** A bivector is a plane of rotation, so each face is one plane of circulation, crossed by one edge of each tetrahedron.
+
+**Test:** `test_03_faces_hold_one_edge_of_each_tetrahedron`.
+
 See [source register](../SOURCES.md) for the inherited mathematical context.

@@ -109,6 +109,22 @@ The eight constituent rings, four paired directions and shared core are conseque
 3. Compare opposite chirality with equal intensity and equal total model energy under the full and filtered interfaces. Which exterior phase-sensitive observables distinguish them?
 4. Explore whether the native Stage VII nonlinear feedback preserves the current–port complement or generates additional Walsh grades. Do not assume a universal current–charge normalization or infer a physical drain from a circulating stationary state.
 
+## Further algebra and relation to GFD
+
+**The flywheel as four vortex tubes through the Field Origin.** The outward ring currents satisfy $j_{-s}=-j_s$ [T]. Measured about the common axis through $s$ and $-s$, a stellation and its antipode therefore circulate the same way: they are the two ends of one vortex tube that passes through the Field Origin, with the same circulation at both ends. There are four tubes, one along each tetrad axis, with strengths $A_0\,s_i\cdot C$. Since $S^TS=4I$, the four tubes rebuild the collective rotation exactly,
+
+$$C=\frac{S^Tj_A}{4A_0},$$
+
+so TetA's four records already carry everything and TetB's four are their continuations. The total $\sum_sj_s$ vanishes.
+
+![The flywheel as four vortex tubes](../figures/17-flywheel-as-four-vortex-tubes.svg)
+
+**Vortex reading.** Helmholtz's theorem says a vortex tube keeps its circulation along its length and cannot end inside the fluid. Here each tube enters at one stellation and leaves at the antipodal one, through the throat. That is GFD's vortex picture, spiral, throat, spiral; the antisymmetry $j_{-s}=-j_s$ is exactly what it requires. Reading the pairs as tubes is the interpretation; the identities are exact.
+
+**One tetrahedral tensor [T].** The third moment $\sum_i s_{ia}s_{ib}s_{ic}=4|\epsilon_{abc}|$ is the only cubic invariant of the frame. It gives this chapter's handedness read $Q_3=6A_0^3C_xC_yC_z$, and it gives the second-order term of the source in [Plate 11](11-radial-vortex-recruitment.md).
+
+**Tests:** `test_10_four_tubes_through_the_origin`, `test_10_11_one_tetrahedral_tensor`.
+
 ## 9. Reproduction and provenance
 
 Run `python -m pytest -q test_flywheel_recruitment.py` from the atlas root. The twelve tests jointly cover both chapters. The collective embedding, current dictionary, Walsh reconstruction, cubic read and capacity law are checked independently; the interface calculations are compared to the actual H36 hopping blocks. The earlier core Hodge and geometry proofs are cited, not rerun. See [Chapter 11](11-radial-vortex-recruitment.md) for the spatial continuation, [source register](../SOURCES.md), and [verification](../VERIFICATION.md).

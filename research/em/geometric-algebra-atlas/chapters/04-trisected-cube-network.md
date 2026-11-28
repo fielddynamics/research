@@ -27,4 +27,20 @@ This is an exact testbed for a closure pointer that preserves an eliminated resp
 
 **Verification:** `test_04_trisection_spectral_decimation`, `test_05_axial_quotient_schur`, `test_16_cube_axial_cycle_count`.
 
+## Further algebra and relation to GFD
+
+**Any subdivision, in closed form [T].** Put $m$ interior sites on each edge of a cube whose corners have degree $D$. Eliminating the interior sites gives a Schur complement on the corners that depends only on the cube's adjacency, so the spectrum is
+
+$$zU_m(z/2)-D\,U_{m-1}(z/2)=D-2j\quad\text{(Walsh grade $j$, multiplicity $\tbinom Dj$)},$$
+
+together with the interior roots of $U_m(z/2)=0$, each four times (the number of edges minus corners). Here $U_m$ is the Chebyshev polynomial of the second kind. This was checked against the full graphs for $m=1,2,3$.
+
+**The 4 in $z^3-4z$ is $K$ [T].** For trisection, $m=2$, the map is $zU_2-DU_1=z^3-(D+1)z$. With $D=3$ corners meeting at each vertex, the coefficient is $D+1=K=4$. It follows from the cube, not from counting.
+
+**Registration never mixes Walsh grades [T].** The corner response is diagonal in the Walsh basis, with eigenvalue $\dfrac{z^3-4z-(3-2j)}{z^2-1}$ on grade $j$. Eliminating hidden sites changes how strongly each grade responds at each frequency, but never mixes one grade with another.
+
+**Relation to GFD.** In Proof 26 a closed child registers by its boundary record and is not reopened. In this exact model, the record a subdivided cell leaves on its corners is a function of the cube's Walsh grades alone, grade by grade. This is edge subdivision, not the Triforce subdivision of faces; it is a solvable testbed for registration, not a derivation of it.
+
+**Tests:** `test_04_general_subdivision_spectrum`, `test_04_trisection_map_is_z_cubed_minus_K_z`, `test_04_registration_never_mixes_walsh_grades`.
+
 See [source register](../SOURCES.md) for the inherited mathematical context.
