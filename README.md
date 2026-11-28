@@ -314,7 +314,8 @@ The [complete publication catalogue](RESEARCH_INDEX.md#papers) retains all paper
 |---|---|
 | [`papers/`](papers/) | Preprints, LaTeX sources, supplementary material and revisions |
 | [`proofs/`](proofs/README.md) | Curated mathematical proof packages and Lean audits |
-| [`docs/`](docs/README.md) | Guided framework documentation |
+| [`docs/`](docs/README.md) | Guided framework documentation, including the engine synthesis and its diagrams |
+| [`tests/`](tests/README.md) | Repository-level tests and traceability to the historical DFP engine suite (`pytest tests/`) |
 | [`research/`](research/) | Research trail, numerical investigations, exploratory work and superseded approaches |
 | [`diagrams/`](diagrams/) | Visual explanations of the framework and closure architecture |
 | [`GFD_COLES_NOTES.md`](GFD_COLES_NOTES.md) | Condensed technical reference organized by topic and paper |

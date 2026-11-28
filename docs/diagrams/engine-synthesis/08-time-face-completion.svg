@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="570" viewBox="0 0 1120 570" role="img" aria-label="The 3+1 completion event"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#ABB9CA"/></marker></defs><rect width="1120" height="570" rx="20" fill="#111A27"/>
+<text x="560" y="45" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="29" font-weight="700" fill="#F1F5F9">The 3+1 completion event</text>
+<text x="560" y="78" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#ABB9CA">Four distinct vertices read in any order: one face completes, then three tie</text>
+<rect x="50" y="130" width="180" height="65" rx="14" fill="#6D9BC1" fill-opacity=".16" stroke="#6D9BC1" stroke-width="2"/>
+<text x="140.0" y="169.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="600" fill="#F1F5F9">Vertex 1</text>
+<text x="140" y="236" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#ABB9CA">Read 1</text>
+<rect x="330" y="130" width="180" height="65" rx="14" fill="#6D9BC1" fill-opacity=".16" stroke="#6D9BC1" stroke-width="2"/>
+<text x="420.0" y="169.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="600" fill="#F1F5F9">Vertex 2</text>
+<text x="420" y="236" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#ABB9CA">Read 2</text>
+<rect x="610" y="130" width="180" height="65" rx="14" fill="#6D9BC1" fill-opacity=".16" stroke="#6D9BC1" stroke-width="2"/>
+<text x="700.0" y="169.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="600" fill="#F1F5F9">Vertex 3</text>
+<text x="700" y="236" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#ABB9CA">Read 3</text>
+<rect x="890" y="130" width="180" height="65" rx="14" fill="#6D9BC1" fill-opacity=".16" stroke="#6D9BC1" stroke-width="2"/>
+<text x="980.0" y="169.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="600" fill="#F1F5F9">Vertex 4</text>
+<text x="980" y="236" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#ABB9CA">Read 4</text>
+<line x1="140" y1="250" x2="980" y2="250" stroke="#ABB9CA" stroke-width="2.2"/>
+<line x1="700" y1="250" x2="700" y2="295" stroke="#ABB9CA" stroke-width="2.2"/>
+<line x1="980" y1="250" x2="980" y2="295" stroke="#ABB9CA" stroke-width="2.2"/>
+<rect x="580" y="295" width="240" height="88" rx="14" fill="#64B7A3" fill-opacity=".16" stroke="#64B7A3" stroke-width="2"/>
+<text x="700.0" y="333.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="600" fill="#F1F5F9">One face</text>
+<text x="700.0" y="358.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#F1F5F9">completes</text>
+<rect x="860" y="295" width="240" height="88" rx="14" fill="#D9AB50" fill-opacity=".16" stroke="#D9AB50" stroke-width="2"/>
+<text x="980.0" y="333.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="600" fill="#F1F5F9">Three faces</text>
+<text x="980.0" y="358.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#F1F5F9">complete together</text>
+<text x="560" y="440" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="600" fill="#F1F5F9">Designated face ties for last in 3 of 4 possible omission cases</text>
+<text x="560" y="486" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" fill="#D9AB50">Unbiased expectation: 75% weak last; 0% strictly last</text>
+</svg>
