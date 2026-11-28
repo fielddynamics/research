@@ -1,0 +1,12 @@
+PASS paired addresses and exact parity block separation (17 + 19)
+PASS within-face clique and cross-chamber rank-one pair blocks
+PASS exact common and directional Origin equations
+PASS exact characteristic polynomials
+PASS all 144 Origin resolvent entries against original 36-coordinate equations
+PASS exact Origin-visible dimensions 3 + 12; invariant invisible complement 21
+PASS all 24 simultaneous paired-label permutations preserve tile blocks
+scalar [{'frequency': -7.0752801327735515, 'origin_weight': 0.08489864123436604}, {'frequency': -1.3809919151056524, 'origin_weight': 0.4292267185096501}, {'frequency': 2.456272047879204, 'origin_weight': 0.4858746402559837}]
+polar [{'frequency': -5.25184434927079, 'origin_weight': 0.12786899603957758}, {'frequency': -1.3740518372603794, 'origin_weight': 0.4128203853542369}, {'frequency': 1.3562206725045725, 'origin_weight': 0.13745399370279046}, {'frequency': 3.269675514026597, 'origin_weight': 0.32185662490339517}]
+All paired-face algebra checks passed.
+PASS exact mutually orthogonal Lanczos chains, full-H intertwining
+PASS filtered-port history sees 11 additional dimensions beyond Origin history

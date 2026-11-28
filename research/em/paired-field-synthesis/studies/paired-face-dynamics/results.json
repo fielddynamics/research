@@ -1,0 +1,56 @@
+{
+  "even_charpoly": "lambda**2*(lambda - 2)**3*(lambda**3 - 7*lambda + 2)**3*(lambda**3 + 6*lambda**2 - 11*lambda - 24)",
+  "odd_charpoly": "lambda**3*(lambda - 3)*(lambda - 2)**2*(lambda + 1)*(lambda**4 + 2*lambda**3 - 19*lambda**2 - 4*lambda + 32)**3",
+  "origin_visible": 15,
+  "origin_invisible": 21,
+  "even_visible": 3,
+  "odd_visible": 12,
+  "even_invisible": 14,
+  "odd_invisible": 7,
+  "scalar_transfer_denominator": "lambda**3 + 6*lambda**2 - 11*lambda - 24",
+  "polar_transfer_denominator": "lambda**4 + 2*lambda**3 - 19*lambda**2 - 4*lambda + 32",
+  "origin_spectral_weights": {
+    "scalar": [
+      {
+        "frequency": -7.0752801327735515,
+        "origin_weight": 0.08489864123436604
+      },
+      {
+        "frequency": -1.3809919151056524,
+        "origin_weight": 0.4292267185096501
+      },
+      {
+        "frequency": 2.456272047879204,
+        "origin_weight": 0.4858746402559837
+      }
+    ],
+    "polar": [
+      {
+        "frequency": -5.25184434927079,
+        "origin_weight": 0.12786899603957758
+      },
+      {
+        "frequency": -1.3740518372603794,
+        "origin_weight": 0.4128203853542369
+      },
+      {
+        "frequency": 1.3562206725045725,
+        "origin_weight": 0.13745399370279046
+      },
+      {
+        "frequency": 3.269675514026597,
+        "origin_weight": 0.32185662490339517
+      }
+    ]
+  },
+  "zero_frequency_scalar_self": "1/8",
+  "zero_frequency_polar_self": "1/8",
+  "filtered_history_rank": 26,
+  "origin_and_filtered_invisible": 10,
+  "exact_chains": [
+    "Matrix([[0, 2*sqrt(2), 0], [2*sqrt(2), -3, 2*sqrt(3)], [0, 2*sqrt(3), -3]])",
+    "Matrix([[0, 2*sqrt(2), 0, 0], [2*sqrt(2), -1, 2*sqrt(2), 0], [0, 2*sqrt(2), -2, sqrt(2)], [0, 0, sqrt(2), 1]])",
+    "Matrix([[0, 2*sqrt(2), 0, 0], [2*sqrt(2), -1, 2*sqrt(2), 0], [0, 2*sqrt(2), -2, sqrt(2)], [0, 0, sqrt(2), 1]])",
+    "Matrix([[0, 2*sqrt(2), 0, 0], [2*sqrt(2), -1, 2*sqrt(2), 0], [0, 2*sqrt(2), -2, sqrt(2)], [0, 0, sqrt(2), 1]])"
+  ]
+}
