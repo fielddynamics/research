@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" role="img" aria-label="Four-port coupling and interface geometry"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#ABB9CA"/></marker></defs><rect width="1120" height="640" rx="20" fill="#111A27"/>
+<text x="560" y="45" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="29" font-weight="700" fill="#F1F5F9">Four-port coupling and interface geometry</text>
+<text x="560" y="78" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#ABB9CA">Four reciprocal direct bonds; geometric overlap is a separate relation</text>
+<circle cx="560" cy="160" r="80" fill="#6D9BC1" fill-opacity="0.08" stroke="#6D9BC1" stroke-width="2"/>
+<line x1="560" y1="320" x2="560" y2="160" stroke="#64B7A3" stroke-width="2.2" marker-end="url(#arrow)"/>
+<circle cx="560" cy="160" r="6" fill="#6D9BC1" fill-opacity="1" stroke="#6D9BC1" stroke-width="2"/>
+<circle cx="265" cy="320" r="80" fill="#6D9BC1" fill-opacity="0.08" stroke="#6D9BC1" stroke-width="2"/>
+<line x1="560" y1="320" x2="265" y2="320" stroke="#64B7A3" stroke-width="2.2" marker-end="url(#arrow)"/>
+<circle cx="265" cy="320" r="6" fill="#6D9BC1" fill-opacity="1" stroke="#6D9BC1" stroke-width="2"/>
+<circle cx="855" cy="320" r="80" fill="#6D9BC1" fill-opacity="0.08" stroke="#6D9BC1" stroke-width="2"/>
+<line x1="560" y1="320" x2="855" y2="320" stroke="#64B7A3" stroke-width="2.2" marker-end="url(#arrow)"/>
+<circle cx="855" cy="320" r="6" fill="#6D9BC1" fill-opacity="1" stroke="#6D9BC1" stroke-width="2"/>
+<circle cx="560" cy="480" r="80" fill="#6D9BC1" fill-opacity="0.08" stroke="#6D9BC1" stroke-width="2"/>
+<line x1="560" y1="320" x2="560" y2="480" stroke="#64B7A3" stroke-width="2.2" marker-end="url(#arrow)"/>
+<circle cx="560" cy="480" r="6" fill="#6D9BC1" fill-opacity="1" stroke="#6D9BC1" stroke-width="2"/>
+<circle cx="560" cy="320" r="90" fill="#D9AB50" fill-opacity="0.11" stroke="#D9AB50" stroke-width="2"/>
+<circle cx="560" cy="320" r="8" fill="#D9AB50" fill-opacity="1" stroke="#D9AB50" stroke-width="2"/>
+<text x="560" y="301" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" fill="#D9AB50">O</text>
+<text x="560" y="594" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="600" fill="#F1F5F9">Face bisector: d = 2R/3   |   Corner-origin: d = R   |   Tangency: d = 2R</text>
+</svg>

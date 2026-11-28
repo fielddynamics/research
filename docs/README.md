@@ -56,6 +56,31 @@ Only completed pages are included. The documentation site also planned pages on 
 2. [Galaxy Catalog](05-api-reference/02-api-galaxy-catalog.md)
 3. [Cosmology](05-api-reference/03-api-cosmology.md)
 
+### Engine Synthesis
+
+A connected reading of 150 selected historical DFP engine tests with the current closure, vortex and neighbour-coupling research. [Overview](06-engine-synthesis/README.md) · [test traceability](../tests/engine-synthesis/TEST_COVERAGE_INDEX.md)
+
+1. [Field Geometry: Cube, Sphere and Dual Tetrahedra](06-engine-synthesis/01-field-geometry-cube-sphere-dual-tetrahedra.md)
+2. [Recursive Triforce: the 3+1 Architecture and 64-Address Read](06-engine-synthesis/02-recursive-triforce-3-plus-1-and-64-address-closure.md)
+3. [Deterministic Engine Ledger and Snapshot Registration](06-engine-synthesis/03-deterministic-engine-ledger-and-snapshot-registration.md)
+4. [Pi, BBP, Binary Addressing and Walsh Spectral Read](06-engine-synthesis/04-pi-bbp-binary-addressing-and-walsh-spectral-read.md)
+5. [Four-Port Neighbour Coupling and Interface Parity](06-engine-synthesis/05-four-port-neighbour-coupling-and-interface-parity.md)
+6. [Native H36 Resonance and the Hadamard Junction](06-engine-synthesis/06-native-h36-resonance-and-hadamard-junction.md)
+7. [Vortex Circulation, Through-Flow and Stability](06-engine-synthesis/07-vortex-circulation-through-flow-and-stability.md)
+8. [TIME-Face Completion, Clock and Causal Propagation](06-engine-synthesis/08-time-face-completion-clock-and-causal-propagation.md)
+9. [Bound/Unbound States, Hydrogen and TetB Inventory](06-engine-synthesis/09-bound-unbound-field-states-hydrogen-and-tetb-inventory.md)
+10. [Variational Action, Boundary Flux and Recursive Gluing](06-engine-synthesis/10-variational-action-boundary-flux-and-recursive-gluing.md)
+11. [Spherical Field Envelopes, Gauss Law and Electromagnetism](06-engine-synthesis/11-spherical-field-envelopes-gauss-law-and-electromagnetism.md)
+12. [Coupling Polynomial, α²¹ and Gravitational Normalization](06-engine-synthesis/12-coupling-polynomial-alpha-21-and-gravitational-normalization.md)
+13. [Gravitational Wave Tensor Modes and Continuum Limit](06-engine-synthesis/13-gravitational-wave-tensor-modes-and-continuum-limit.md)
+14. [Falsification, Countermodels and Research Acceptance Gates](06-engine-synthesis/14-falsification-countermodels-and-research-acceptance-gates.md)
+
+The engine synthesis was written in this repository and is not part of the docs-site copy described below. Its diagrams are in [`diagrams/engine-synthesis/`](diagrams/engine-synthesis/).
+
+## Diagrams
+
+Documentation figures are kept in [`diagrams/`](diagrams/), one subfolder per section. They are self-contained SVGs that render on GitHub in light and dark themes. (The repository-wide framework diagrams remain in the top-level [`diagrams/`](../diagrams/) folder; the Foundations pages keep their original images in `01-foundations/assets/`.)
+
 ## The full documentation site (Flask app)
 
 The complete documentation site is available as a separate repository, **[fielddynamics/docs](https://github.com/fielddynamics/docs)**. It is a small Flask application that renders these pages with section navigation, interactive figures and the per-page validation scripts (`tests/validate.py`), and it serves the machine-readable `llms.txt`. To run it locally:
