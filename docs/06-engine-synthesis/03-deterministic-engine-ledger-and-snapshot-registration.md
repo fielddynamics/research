@@ -18,6 +18,16 @@ The historical cross-checks examine integrity, complement, per-orbit face target
 
 An extension can use immutable records with child ID, epoch, boundary signature, owned charge and version. A parent aggregates disjoint owned sources exactly once, while retaining a boundary response functional where required. Reject stale or duplicate records and explicitly define common-time sampling. The current [snapshot accounting](../../FIELD_CLOSURE_AND_SNAPSHOT_ACCOUNTING.md) and [closure of closures](../../CLOSURE_OF_CLOSURES.md) notes motivate this design.
 
+## Proof alignment — November 2026
+
+The proof catalogue now settles part of what this note treats as open. Engine tests and proofs are different kinds of evidence: a historical `PASS` checks the engine against its own criteria, while a proof package establishes a statement under stated premises, often machine-checked in Lean.
+
+| Established | Proof |
+|---|---|
+| Completed blocks contribute nothing to the read's contrasts and everything to the common record, so a parent can hold a closed child as one pointer (inventory conservation). | [recursive field closure response](../../proofs/recursive-field-closure-response/) |
+| A complete read registers the same record by any lossless traversal, while early per-face commits can be wrong. This is the formal version of the one-ledger rule above. | [collective tetrad settlement](../../proofs/collective-tetrad-settlement/) |
+| Registration with a fixed registered state is exactly balayage, nested registrations telescope ($B_kB_j=B_k$), and ownership is single-valued even where closure spheres overlap. | [sst mountain scale](../../proofs/sst-mountain-scale/) |
+
 ## Historical test traceability
 
 The following 26 selected classes are assigned to this note. Source links point to the pinned DFP commit; this is a source-based synthesis, not a fresh execution report.

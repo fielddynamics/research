@@ -12,7 +12,17 @@ The four-port diamond graph with normalized bonds has $\Gamma(\mathbf k)=\sum_i 
 
 ## Acceptance test for a physical network
 
-Construct a linearized action with explicit variables and constraints; calculate its principal symbol and dispersion for every mode, not just a scalar projection. Check positive kinetic energy, stable frequencies, gauge redundancy, speed and tensor coupling to conserved stress-energy. The modern scalar AQUAL response must not be mistaken for a complete relativistic theory. Any clock/lapse modification needs a consistent tensor and matter sector. The wave test should be a falsifiable constraint: if extra propagating modes persist or speeds are incompatible, revise the candidate dynamics.
+Construct a linearized action with explicit variables and constraints; calculate its principal symbol and dispersion for every mode, not just a scalar projection. Check positive kinetic energy, stable frequencies, gauge redundancy, speed and tensor coupling to conserved stress-energy. The quasi-static AQUAL response is the weak-field limit of the covariant SST; it is not by itself the theory's full tensor spectrum, which still has to be computed. Any clock/lapse modification needs a consistent tensor and matter sector. The wave test should be a falsifiable constraint: if extra propagating modes persist or speeds are incompatible, revise the candidate dynamics.
+
+## Proof alignment — November 2026
+
+The proof catalogue now settles part of what this note treats as open. Engine tests and proofs are different kinds of evidence: a historical `PASS` checks the engine against its own criteria, while a proof package establishes a statement under stated premises, often machine-checked in Lean.
+
+| Established | Proof |
+|---|---|
+| In the SST the tensor sector is carried by the Einstein–Hilbert term. The static weak field gives $\Psi=\Phi$ ($\gamma=1$), and the FLRW background is exactly GR. | [sst covariant time leg](../../proofs/sst-covariant-time-leg/) |
+| The four-bond tight frame behind the leading isotropy $\lambda_-=2|\mathbf k|^2/3$ is proved (closure plus isotropy of the Hadamard frame). | [hadamard cube frame](../../proofs/hadamard-cube-frame/) |
+| Inside star systems the preferred-frame sector is empty, so $\alpha_1=\alpha_2=0$; steady discs are exact. | [sst khronon preferred frame](../../proofs/sst-khronon-preferred-frame/) |
 
 ## Historical test traceability
 

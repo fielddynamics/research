@@ -41,6 +41,21 @@ The central open question is how complete neighbouring field objects exchange am
 - Recursive boundary gluing allows additive owned-source registration under the specified static functional; nonlinear boundary response generally cannot be replaced with a single scalar.
 - The structural counts 1,4,16 do not themselves select the physical source or attenuation factor; a conservative unitary map alone cannot supply alpha^21.
 
+## Proof alignment — November 2026
+
+Each note now ends with a **Proof alignment** table recording what the [proof catalogue](../../proofs/README.md) has since established for its topic. Several of the questions posed here as open now have exact answers:
+
+- the forced tetrahedral frame and the two bounded chambers (notes 01, 02);
+- the three-sweep factorization of the 64-address read and its 21 invariant directions (02, 04, 12);
+- lossless complete-read registration and balayage telescoping (03, 10);
+- the four derived ports (05, 08);
+- exact vortex currents through the Field Origin and the closed-frame spinor sign $-1$ (07);
+- the net-field rule and the non-exchange-symmetric bound law (09);
+- $4\pi=K\pi$ face flux (11);
+- the null-rotation character behind 21/17/13 (12).
+
+What remains open is mostly the *physical generator*: the native dynamics that realize these proved structures, and their tensor and causal completion.
+
 ## Navigation and reproducibility
 
 [150-class traceability index](../../tests/engine-synthesis/TEST_COVERAGE_INDEX.md) · [Machine-readable coverage CSV](../../tests/engine-synthesis/test_coverage.csv) · [Verification and caveats](../../tests/engine-synthesis/verification/SYNTHESIS_CHECKS.md)

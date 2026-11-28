@@ -16,6 +16,16 @@ The winding probes project a vertex trace about an axis. A projected phase windi
 
 Build an energy and norm ledger across all eight rings and the central degrees of freedom. Vary initial phases, coupling kernels, resolution, perturbation amplitude, time step and seed. Distinguish Lyapunov stability of a conservative system from convergence of a dissipative system. Derive torque from the generator rather than from a face ratio. If spin-1/2 is a target, test the rotational representation (including 2π/4π behaviour), not merely the arithmetic $2/8\times2=1/2$.
 
+## Proof alignment — November 2026
+
+The proof catalogue now settles part of what this note treats as open. Engine tests and proofs are different kinds of evidence: a historical `PASS` checks the engine against its own criteria, while a proof package establishes a statement under stated premises, often machine-checked in Lean.
+
+| Established | Proof |
+|---|---|
+| For every tetrahedrally symmetric Hamiltonian on the stated graphs there are exactly three vortices and three antivortices about each axis, stationary states with exact current $I=(E-\Delta_f-2h)|\rho|^2$ through the Field Origin. This supplies the closed ring currents and zero-circulation control requested above. | [vortices of the stellated octahedron](../../proofs/vortices-of-the-stellated-octahedron/) |
+| The 2π/4π test requested above has a proved answer in the closed frame: uniform transport round every Hamiltonian cycle of the cube is the identity on vectors and exactly $-1$ on spinors. With TetB steps transposed, the closure is chiral with exact angles. | [chiral holonomy closed frame](../../proofs/chiral-holonomy-closed-frame/) |
+| Proofs 24 and 25 reconstruct the flywheel current and the core incidence from five realizations of one tetrahedral Gram matrix. | [tetrad flywheel convergence](../../proofs/tetrad-flywheel-convergence/) |
+
 ## Historical test traceability
 
 The following 16 selected classes are assigned to this note. Source links point to the pinned DFP commit; this is a source-based synthesis, not a fresh execution report.

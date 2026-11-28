@@ -16,6 +16,16 @@ In the earlier four-port discovery suite, the reconstructed H36 and chosen centr
 
 A closed mesh should determine its own normal modes: $\det[I-\mathcal P(\omega,\mathbf k)S_{native}(\omega)]=0$, with a specified propagation operator. Search for self-consistent branches, test dispersion, phase stability and response to detuning. A static real-frequency scattering root is not proof of synchronization or autonomous oscillation. An exact lossless network preserves norm; attraction to a phase-locked state needs dissipation, coarse graining, or a justified dynamical selection rule.
 
+## Proof alignment — November 2026
+
+The proof catalogue now settles part of what this note treats as open. Engine tests and proofs are different kinds of evidence: a historical `PASS` checks the engine against its own criteria, while a proof package establishes a statement under stated premises, often machine-checked in Lean.
+
+| Established | Proof |
+|---|---|
+| A single coupling knot at the Field Origin settles at the strength-weighted mean of the two chambers, and removing it leaves their series combination. This is why a central junction gives a clean share $\mu=x/(1+x)$, and why direct edge links spoil it. | [constitutive law tug of war](../../proofs/constitutive-law-tug-of-war/) |
+| The cube's Walsh matrix is exactly $H_2\otimes\hat H$, parity times frame, which is the basis relation behind $h_4=-DSD$. | [hadamard cube frame](../../proofs/hadamard-cube-frame/) |
+| Proof 26 computes the exact fixed-geometry vortex susceptibility on the inherited flywheel branch: settlement changes the vortex state, not the geometry. | [recursive field closure response](../../proofs/recursive-field-closure-response/) |
+
 ## Historical test traceability
 
 The following 9 selected classes are assigned to this note. Source links point to the pinned DFP commit; this is a source-based synthesis, not a fresh execution report.

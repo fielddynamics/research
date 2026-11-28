@@ -18,6 +18,17 @@ Construct the exact 4×3 direction frame, enumerate all 48 signed permutation ma
 
 **Boundary:** minimum simplex closure does not prove that physical spacetime has exactly four discrete neighbours. The sphere is an envelope hypothesis, not a measured electron boundary. See the [modern Flower lattice](../../research/hadamard-null-cone-vortex-flywheel/HADAMARD_FLOWER_LATTICE.md).
 
+## Proof alignment — November 2026
+
+The proof catalogue now settles part of what this note treats as open. Engine tests and proofs are different kinds of evidence: a historical `PASS` checks the engine against its own criteria, while a proof package establishes a statement under stated premises, often machine-checked in Lean.
+
+| Established | Proof |
+|---|---|
+| The chambers are not only an address convention. A tetrad's legs drawn in three dimensions are **forced** to the regular tetrahedron, and $D=K-1=3$ is the only dimension with exactly one shape. | [forced tetrahedral frame](../../proofs/forced-tetrahedral-frame/) |
+| Exactly two of the sixteen half-space selections are bounded, TetA and TetB. Their intersection is the octahedron $|x|+|y|+|z|\le1$, the core used for the eight-ring model. | [half space two bounded regions](../../proofs/half-space-two-bounded-regions/) |
+| The two chambers are the parity classes $xyz=\pm1$, and $\mathrm{Sym}(S)=\mathrm{Sym}(\mathrm{TetA})\times\{\pm I\}$, which answers the chamber-preserving versus chamber-exchanging split proposed above. | [gram matrix tetrad equation](../../proofs/gram-matrix-tetrad-equation/) |
+| A cube simplex bordered by ones is exactly a Hadamard matrix, and a simplex with its parity image fills the cube only at $D=3$. | [hadamard cube frame](../../proofs/hadamard-cube-frame/) |
+
 ## Historical test traceability
 
 The following 8 selected classes are assigned to this note. Source links point to the pinned DFP commit; this is a source-based synthesis, not a fresh execution report.

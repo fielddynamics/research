@@ -22,6 +22,16 @@ The modern BBP notes report first full directed-pair coverage at 332 transitions
 
 **Next:** record the sequence of operators, not merely visited labels, and compare the realized transform with $h_4^{\otimes3}$ on a full basis. Quantify phase error and test whether the ordering is forced. [Modern π bridge](../../research/unified-closure-action/pi_sweep_extension/PI_SWEEP_GRAVITY_BRIDGE.md).
 
+## Proof alignment — November 2026
+
+The proof catalogue now settles part of what this note treats as open. Engine tests and proofs are different kinds of evidence: a historical `PASS` checks the engine against its own criteria, while a proof package establishes a statement under stated premises, often machine-checked in Lean.
+
+| Established | Proof |
+|---|---|
+| The coupling polynomial's states are $\Phi_6,\Phi_4,\Phi_3$ at $K$. BBP's denominator is the Field Origin column $\Phi_2,\Phi_4,\Phi_8$, and TIME silence and closure select the BBP formula through its last factor. The BBP link is therefore an exact cyclotomic identity, not only a numerical analogy. | [bbp coupling polynomial ladder](../../proofs/bbp-coupling-polynomial-ladder/) |
+| The Walsh–Hadamard read factors exactly through a null rotation: null rotation, boost $\ln2$ with a $\pi$ twist, reverse null rotation. | [g null rotation](../../proofs/g-null-rotation/) |
+| The three-sweep factorization of the 64-address read is a theorem (Lean); comparing the realized transform with $h_4^{\otimes3}$ is now a comparison against a proved target. | [recursive field closure response](../../proofs/recursive-field-closure-response/) |
+
 ## Historical test traceability
 
 The following 21 selected classes are assigned to this note. Source links point to the pinned DFP commit; this is a source-based synthesis, not a fresh execution report.

@@ -16,6 +16,16 @@ The proposed unbound constitutive relation is $x(1-\mu)=\mu$. The bound relation
 
 **Next:** start with $N_B=0,1$, fixed geometry and a specified energy transfer. Compute equilibrium, susceptibility, charge-compatible exterior response and barrier height. Test whether the same interaction produces the expected inward/outward sign, radial falloff and clock change. Do not assume that the proton/electron are physically the proposed field/vortex merely because the count matches hydrogen.
 
+## Proof alignment — November 2026
+
+The proof catalogue now settles part of what this note treats as open. Engine tests and proofs are different kinds of evidence: a historical `PASS` checks the engine against its own criteria, while a proof package establishes a statement under stated premises, often machine-checked in Lean.
+
+| Established | Proof |
+|---|---|
+| The bound law $x(1-\mu)^2=\mu$ is proved **not** exchange-symmetric. It gives $\mu(1)=1/\varphi^2$, 11.8% from the unbound $\tfrac12$, which makes the two sectors observationally distinct. | [constitutive law tug of war](../../proofs/constitutive-law-tug-of-war/) |
+| Drainless fields are pure TetA with the bare $G$, with four equivalent no-drain conditions. The drain belongs to a field, not a body, and every field object closes either way. | [net field rule](../../proofs/net-field-rule/) |
+| The energy of the unbound law is unique, $C^2$ and strictly convex, so its stationary states are unique for given boundary data. This is the field-level counterpart of the positive second variation requested above for the unbound branch. | [aqual energy functional](../../proofs/aqual-energy-functional/) |
+
 ## Historical test traceability
 
 The following 6 selected classes are assigned to this note. Source links point to the pinned DFP commit; this is a source-based synthesis, not a fresh execution report.
