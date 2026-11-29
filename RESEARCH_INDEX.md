@@ -385,6 +385,7 @@ Most research folders follow the same pattern: a **`*_synthesis.md`** that expla
 | Folder | Contents |
 |---|---|
 | [`em/`](research/em/) | Electromagnetic sector: gauge structure S₄ → A₄ → V₄, coupling constants |
+| [`gfd-geometric-algebra/`](research/gfd-geometric-algebra/) | Geometric algebra atlas (moved out of `em/`): eleven geometric plates, each with an SVG reconstruction and a chapter carrying its algebra to GFD — the exact polar/axial edge basis, spectral decimation of the trisected cube, the twelve-direction junction, the eightfold collective flywheel and radial vortex recruitment; a second research pass on plates 01–09; consolidated studies of the collective flywheel and twelve-direction settlement (200 tests) |
 | [`mass-spectrum-particle-physics/`](research/mass-spectrum-particle-physics/) | Particle mass spectrum from A₄ → V₄ × Z₃ |
 | [`proton/`](research/proton/) | Proton–electron mass ratio proof chain |
 | [`photonic/`](research/photonic/) | Photon equations, "light substrate" suites and teaching notes |

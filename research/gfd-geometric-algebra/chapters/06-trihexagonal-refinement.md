@@ -27,7 +27,7 @@ $$\begin{pmatrix}u\\v\end{pmatrix}_{d+1}=\begin{pmatrix}3&1\\1&3\end{pmatrix}\be
 
 whose eigenvalues are $4$ and $2$. Hence $u_d,v_d=(4^d\pm2^d)/2$, exactly the planar counts $n(n\pm1)/2$ at $n=2^d$. The total grows as $D+1=K=4$, from three corner children and one central; the orientation difference grows as $D-1=2$.
 
-**Relation to GFD.** This is [Proof 23](../../../../proofs/recursive-triforce-closure/)'s Theorem 4 on one face. At depth 2 each face has 10 upward and 6 downward tiles; on the four faces that is $40/24$, the count of the affine connection's 40 root-blind components and 24 torsion components. Proof 23 also settles the caution above about representations: an equivariant map exists under rotations, and reflections obstruct it. The plate's triangles are the Triforce refinement drawn flat.
+**Relation to GFD.** This is [Proof 23](../../../proofs/recursive-triforce-closure/)'s Theorem 4 on one face. At depth 2 each face has 10 upward and 6 downward tiles; on the four faces that is $40/24$, the count of the affine connection's 40 root-blind components and 24 torsion components. Proof 23 also settles the caution above about representations: an equivariant map exists under rotations, and reflections obstruct it. The plate's triangles are the Triforce refinement drawn flat.
 
 **Test:** `test_06_pointing_recursion_and_proof23`.
 

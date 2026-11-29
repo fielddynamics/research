@@ -32,7 +32,7 @@ They satisfy $D^TD=A^TA=16I$, $D^TA=0$, and $BA=0$. The explicit orthogonal map 
 
 $$\Phi(f)=\mathbf e+I\,\mathbf b,\qquad (\mathbf e,\mathbf b)=U^Tf,$$
 
-on the cube's grades 1 and 2 ([Maxwell's equations on the cube](../../maxwell-on-the-cube/)). Three exact statements follow:
+on the cube's grades 1 and 2 ([Maxwell's equations on the cube](../../em/maxwell-on-the-cube/)). Three exact statements follow:
 
 - for all 24 tetrahedral symmetries, $\Phi$ carries the signed edge action to the action on the cube's grades: $R$ on the vector part, and $\det(R)\,R$ on the bivector part read as an axial vector;
 - the edge duality $\mathcal J$ is multiplication by $I$: $\Phi(\mathcal Jf)=I\,\Phi(f)$;

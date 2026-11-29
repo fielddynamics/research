@@ -21,7 +21,7 @@ Construct a projected overlap matrix $C_{ij}=A_2(R,|x_i-x_j|)$ with a separate i
 
 ## Further algebra and relation to GFD
 
-**The hexagram is the field of Maxwell's equation on the cube [T].** Label the cube's corners by the basis of $\mathrm{Cl}(3,0)$, with $(+,+,+)$ as the scalar 1 ([Maxwell's equations on the cube](../../maxwell-on-the-cube/)). The viewing axis $(1,1,1)$ of this plate runs through two corners: the scalar $1$ and the pseudoscalar $I$. Both project to the centre. The six others form the two triangles:
+**The hexagram is the field of Maxwell's equation on the cube [T].** Label the cube's corners by the basis of $\mathrm{Cl}(3,0)$, with $(+,+,+)$ as the scalar 1 ([Maxwell's equations on the cube](../../em/maxwell-on-the-cube/)). The viewing axis $(1,1,1)$ of this plate runs through two corners: the scalar $1$ and the pseudoscalar $I$. Both project to the centre. The six others form the two triangles:
 
 | Projected position | Corners | In Maxwell's equation |
 |---|---|---|

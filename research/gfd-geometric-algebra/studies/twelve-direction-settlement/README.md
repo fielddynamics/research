@@ -11,7 +11,7 @@ The exact unloaded Stage VII lattice reduction in Chapter 15 produces a scalar s
 3. [Collective nonlinear settlement on the FCC lattice](03-collective-aqual-discretization.md) — local four-face capacity, exact six-edge flux, conservative twelve-neighbour assembly, Hessian and continuum AQUAL.
 4. [Research synthesis and next experiment](04-native-to-settlement-bridge.md) — what is now connected and what remains open.
 
-See [Verification](VERIFICATION.md) and [Sources](SOURCES.md). The inherited modules are copied unchanged from the preceding study. `twelve_direction.py` implements the new equations. `generate.py` produces all figures and numerical records. The archive is additive and intended for `research/em/geometric-algebra-atlas/studies/twelve-direction-settlement/`.
+See [Verification](VERIFICATION.md) and [Sources](SOURCES.md). The inherited modules are copied unchanged from the preceding study. `twelve_direction.py` implements the new equations. `generate.py` produces all figures and numerical records. The archive is additive and intended for `research/gfd-geometric-algebra/studies/twelve-direction-settlement/`.
 
 ```sh
 pip install -r requirements.txt
