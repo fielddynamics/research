@@ -41,3 +41,21 @@ The current atlas extends these algebraic constructions. Neither the original re
 - [Matter, vortex and charge](https://github.com/fielddynamics/research/blob/main/research/hadamard-null-cone-vortex-flywheel/MATTER_VORTEX_CHARGE.md): bare occupation difference is not conserved.
 
 The new derivations use the source identities explicitly recorded in the two chapters and the unchanged local native H36 fixture. The Stage VII matrix and current formulas are tested in their stated reduced model, not by rerunning the full upstream nonlinear proof.
+
+
+## Subsequent study provenance
+
+- [Collective study source and verification register](studies/collective-flywheel-and-recruitment/VERIFICATION.md), [continuation](studies/collective-flywheel-and-recruitment/CONTINUATION_VERIFICATION.md), and [energy/spatial extension](studies/collective-flywheel-and-recruitment/NEXT_VERIFICATION.md).
+- [Twelve-direction source register](studies/twelve-direction-settlement/SOURCES.md).
+- [Proof 27 — Collective tetrad settlement](https://github.com/fielddynamics/research/tree/main/proofs/collective-tetrad-settlement) supplies the conditional constitutive energy; [Proof 26 — Recursive field closure response](https://github.com/fielddynamics/research/tree/main/proofs/recursive-field-closure-response) supplies the recursive elimination context.
+
+## Second research pass — freshly inspected source blobs
+
+The four sources below were reopened for this investigation. The new calculations used the archived H36 and lattice implementations unchanged; this is not a complete upstream source audit.
+
+- `research/gfd_algebra.py`: blob `a9925f19e24fb53340750834b0675fc6deffc644` (coupling polynomial, prior sign-frame dictionary).
+- `proofs/recursive-triforce-closure/README.md`: blob `8259a69daa4a94f8949916ac1f90e7e1ffe80ec6` (simultaneous address action and pointing).
+- `proofs/recursive-field-closure-response/PROOF_26.md`: blob `50f50f2a618842f1de8526e6ae35e638c3846971` (rotation-invariant 1/4/16 grades, physical pointing compression, conditional determinant and recursive boundary context).
+- `proofs/collective-tetrad-settlement/PROOF.md`: blob `af677017d4d91383ced5aca1cfdf8504e88751f1` (shared vacancy and flux tangent, explicitly conditional physical identification).
+
+Chapter 01's nested polygon graph, Chapter 02's disk Gram and conservative completion, Chapters 03–04's cube graph and Chapter 09's quartic overlap energy are specified mathematical comparators. Chapter 05 uses the native filtered lattice but adds a clearly labelled cell-local nonlinearity. Chapter 07 uses the conditional inherited settlement energy rather than deriving it from the coherent vortex model. Chapter 08 uses native linear dynamics. No physical measurement, geometric calibration or inference about TetB accessibility is claimed.

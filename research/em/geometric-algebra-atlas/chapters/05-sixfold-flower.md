@@ -32,3 +32,52 @@ Determine level sets of microscopic intensity and axial read for single and over
 **Tests:** `test_05_cube_tiling_projects_to_the_flower_lattice`, `test_05_one_cube_is_the_seed_of_life`.
 
 See [source register](../SOURCES.md) for the inherited mathematical context.
+
+
+## Algebraic investigation — Coherent interference of native compact rings
+
+For real compact eigenstates $u,v$ at the same contrast root, $\psi=u+iv$ remains an eigenstate, including all empty exterior cells. Its intensity is $u_j^2+v_j^2$ and the oriented bond current for real hopping is $J_{j\to k}=-2H_{jk}(u_jv_k-v_ju_k)$, in units $\hbar=1$. The divergence vanishes by the shared eigen-equation. This allows overlapping compact rings to carry stationary currents without a nonzero exterior amplitude. The test constructs two distinct six-cell loops from the inherited filtered H36 implementation and checks the complete residual. It does not assert that every overlap has nonzero current or that the full interface preserves compactness.
+
+**Verification:** `test_chapter_investigations.py`, task 05. The analytical extension uses the model and geometry specified above.
+
+
+## Second investigation — Local cycle metric and nonlinear merger of adjacent rings
+
+**Question.** The sixfold flower has multiple radial layers. Instead of imposing circles as force envelopes, examine how the native six-cell rings actually combine into a larger structure. The earlier global overlap identity is not sufficient to determine nonlinear interaction, because that depends on how occupation is distributed locally.
+
+### 1. Local isometry of the native cycle lift
+
+For the filtered H36 construction let $f$ be a complex edge flow satisfying $Bf=0$, and choose any contrast frequency $\omega$ with $r(\omega)=\pm1$. At each vertex the four incident edge amplitudes form a zero-sum vector $f_v$ (unused ports are zero). The inherited lifted state is obtained from the local resolvent and the port embeddings $P,Q$. The contrast part of $P^*(\omega I-H)^{-2}P$ is $-r'(\omega)I$; the same is true on the opposite sublattice with $Q$. This follows by differentiating the rational port response and restricting to the contrast sector. Thus the earlier global identity refines to an exact **local** identity:
+
+$$\|(T_\omega f)_v\|^2=-r'(\omega)\sum_{e\ni v}|f_e|^2.$$
+
+Every edge contributes at two vertices, giving total norm $-2r'\|f\|^2$. For a normalized state,
+
+$$n_v=\frac{\sum_{e\ni v}|f_e|^2}{2\|f\|^2}.$$
+
+This removes the need to reconstruct 36 coordinates per cell when evaluating any energy depending only on cell norm. It does not remove the need for those coordinates when evaluating microscopic currents or the Stage VII cross-chamber nonlinear gain. The local formula was checked on a generic complex cycle in the 60-cell layer, independently at all fourteen contrast roots.
+
+### 2. Two adjacent rings and an exact phase energy
+
+Let $f,g$ be equal six-edge flows sharing one edge with the same sign. Then $\|f\|^2=\|g\|^2=6$ and $f^*g=1$. For $h=f+e^{i\theta}g$, put $c=\cos\theta$. The ten-cell union has eight outer cells with incident load 2 and two shared cells with incident load $4+2c$. Its total edge norm is $12+2c$. The normalized occupation therefore gives
+
+$$\boxed{\sum_v n_v^2=\frac{c^2+4c+8}{2(c+6)^2}.}$$
+
+For the explicit candidate cell-local energy $E=\psi^*H_{\rm net}\psi+\frac\gamma2\sum_v n_v^2$, the linear term remains $\omega$ for all phases. Its nonlinear term varies with phase, with derivative of the occupation-square sum equal to $4(c+1)/(c+6)^3$. In the equal-amplitude family, it is minimized at $\theta=\pi$ and maximized at $\theta=0$ for positive $\gamma$. Quadrature is not an extremum in this constrained phase family. This comparison concerns the added cell-local Kerr interaction, not the original Stage VII saturation law.
+
+![Native ring loads and phase energy](../figures/advanced-05.svg)
+
+### 3. An exact larger nonlinear standing state
+
+At $\theta=\pi$ the shared edge cancels. All ten cells have occupation $1/10$; the support is the ten-edge perimeter of the two-ring union. For the candidate nonlinear evolution $i\dot\psi_v=(H_{\rm net}\psi)_v+\gamma n_v\psi_v$, this is an exact stationary solution with
+
+$$\omega_{10}=\omega+\gamma/10.$$
+
+Compare the single six-cell ring $\omega_6=\omega+\gamma/6$. The frequency shift at equal norm depends on the support size, without adding a new local mode. At quadrature the occupation is nonuniform and the original eigenstate fails the nonlinear stationary equation (verified by the full residual including empty exterior cells). The result gives a constructive route to larger compact configurations: any closed flow with uniform incident load on occupied vertices produces this exact solution under the specified nonlinearity. Whether the flow is dynamically stable or energetically preferred among *all* cycle states is a separate question.
+
+### 4. Intersection with GFD
+
+This links the spatial cycle structure of the flower, local inventory registration, nonlinear frequency modulation in Chapter 10 and boundary invisibility in Chapter 11. In particular, the inherited linear metric dictates the quartic energy in edge coordinates; it is not an arbitrary fitted nonlinear ring coupling. An arbitrary projected cycle evolution would require projection of the nonlinear vector field and need not stay in a fixed linear eigenspace. The next experiment is to use the actual local Stage VII gain as the nonlinear term on an explicitly justified lattice and test whether uniform load is still sufficient. No binding energy of a physical particle has been derived here.
+
+**Reproduce:** `test_05_native_cycle_local_metric_and_nonlinear_perimeter`, `test_05_overlap_not_stationary_kerr`, `test_05_local_metric_all_contrast_frequencies`. The full residual is computed using the inherited real-space interaction, not an artificial ten-site ring Hamiltonian.
+

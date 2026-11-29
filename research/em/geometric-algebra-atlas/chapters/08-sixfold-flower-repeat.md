@@ -32,3 +32,42 @@ the time-reversed field, with $\mathbf E$ kept and $\mathbf B$ reversed. The fly
 **Test:** `test_08_conjugate_windings_and_reversion`.
 
 See [source register](../SOURCES.md) for the inherited mathematical context.
+
+
+## Algebraic investigation — Phase-sensitive boundary records
+
+For normalized sixfold winding $x_j=e^{2\pi imj/6}/\sqrt6$, define $Z=\sum_j\bar x_jx_{j+1}=e^{2\pi im/6}$. The ring energy is $2\Re Z$ and oriented current is proportional to $\Im Z$. Thus a complex bond read distinguishes conjugate windings that have identical intensity and energy. This provides a concrete candidate for the phase-sensitive part of a closure record. It is not a claim that the physical pointer stores Z, nor an independent geometric observation from Chapter 05.
+
+**Verification:** `test_chapter_investigations.py`, task 08. The analytical extension uses the model and geometry specified above.
+
+
+## Second investigation — Basis-independent circulation in the native two-ring eigenspace
+
+**Question.** This is the repeated sixfold reference, so the geometry is shared with Chapter 05. Here the focus is different: when two compact modes overlap, what circulation is actually intrinsic to their two-dimensional eigenspace rather than to the chosen pair of basis vectors?
+
+### 1. Remove the artificial equal-coefficient constraint
+
+Let $u,v$ be real, normalized native eigenvectors at the same contrast root, with $c=u^Tv$. The earlier equal-amplitude family $u+e^{i\theta}v$ maximizes its signed current at $\cos\theta=-c$; however, changing to another real basis changes the value of $c$. To find a basis-independent optimum, orthonormalize the eigenspace to $e_1,e_2$ and write $\psi=\alpha e_1+\beta e_2$, $|\alpha|^2+|\beta|^2=1$. For real hopping and the outgoing-current convention $J_{j\to k}=-2H_{jk}\Im(\bar\psi_j\psi_k)$,
+
+$$J_{j\to k}=-2H_{jk}\det\begin{pmatrix}e_{1j}&e_{2j}\\e_{1k}&e_{2k}\end{pmatrix}\Im(\bar\alpha\beta).$$
+
+All bond currents within this two-real-mode space are proportional to a single coherence. Its maximum magnitude is $1/2$, reached at equal magnitudes and relative phase $\pm\pi/2$ **in the orthonormal basis**. Hence
+
+$$\boxed{\max|J_{j\to k}|=|H_{jk}|\,|e_{1j}e_{2k}-e_{2j}e_{1k}|.}$$
+
+Under a real orthogonal basis change the minor changes only by determinant sign. Thus the magnitude is basis invariant, and the same optimal states maximize any nonzero linear combination of bond currents and any positive homogeneous norm of the current vector. In a space of more than two real modes, different antisymmetric coherences need not have a common maximizer.
+
+### 2. Native numerical investigation
+
+Construct two adjacent hexagonal cycle lifts sharing one edge (Chapter 05) at the largest root of $r(\omega)=1$, $\omega\simeq3.4312970113$. Their overlap is $1/6$. In the nonorthogonal equal-amplitude family the positive phase optimum occurs at $\arccos(-1/6)=99.594068^\circ$. The basis-independent computation gives a largest tested **intracell bond** current of 0.02749501737 in dimensionless units for unit total norm. We computed the signed current as a Hermitian quadratic form on the actual two-dimensional subspace, found its extremal eigenvalues, and repeated the calculation after an invertible real basis change. The extremal values agree.
+
+![Basis-independent bond current](../figures/advanced-08.svg)
+
+This is stronger than picking a phase and seeing a current in a diagram. It establishes the maximum microscopic bond current possible within the chosen native subspace, with no invented intercell interaction. It is not a maximum over all degenerate lattice eigenvectors or all possible nonlinear stationary states. Intercell net transfer can still vanish despite microscopic currents, as in Chapter 10–11's earlier studies.
+
+### 3. Intersection with GFD
+
+The energy is constant across the degenerate subspace and the conjugate states have the same intensity. A signed circulation read supplies additional information. The two-mode construction is an explicit example of a phase-sensitive invariant that is independent of the choice of cycle basis. It naturally complements Chapter 10's orientation-Gram and signed current reads and the six-edge axial representation in Chapter 07. A future closure record might register the projected current operator on the retained space, not a phase angle tied to an arbitrary pair of overlapping rings. The mathematical current is not yet physical electric charge or magnetic moment, and the repeated reference provides no independent geometric evidence.
+
+**Reproduce:** `test_08_basis_independent_current_optimum`; full residual and local norm of the same pair are checked by Chapter 05's tests.
+

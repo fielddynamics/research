@@ -27,3 +27,50 @@ A useful extension is to distinguish the visible surface graph (three rhombi and
 **Test:** `test_03_faces_hold_one_edge_of_each_tetrahedron`.
 
 See [source register](../SOURCES.md) for the inherited mathematical context.
+
+
+## Algebraic investigation — Recovering the hidden coordinate dynamically
+
+Let $h=(e_{---}-e_{+++})/\sqrt2$, $P=I-hh^T$ and $A$ be cube adjacency. Then $Ph=0$, but $\|PAh\|^2=3$. The stacked observation $[P;PA]$ has rank eight: a static merged projection loses one degree, while the first derivative of the read under $i\dot x=Ax$ restores it. Explicitly $h^Tx=(PAh)^T(PAx-PAPx)/3$. This is a candidate observation principle for GFD closure, not evidence of observational access to TetB. It depends on the chosen cube comparator and availability of complex derivative data.
+
+**Verification:** `test_chapter_investigations.py`, task 03. The analytical extension uses the model and geometry specified above.
+
+
+## Second investigation — The time-separated information content of a projected cube
+
+**Question.** The cube-like block can display a common centre while concealing the difference of two axial vertices. Can the visible dynamics recover that difference? We now calculate the complete finite-time conditioning of this observation, not merely its formal rank.
+
+### 1. Walsh decomposition of the missing coordinate
+
+Take cube adjacency $A=X_1+X_2+X_3$. Let $h=(e_{---}-e_{+++})/\sqrt2$ and $P=I-hh^T$. The normalized Walsh expansion of $h$ is supported only on odd grades: three grade-one characters with eigenvalue 1 and one grade-three character with eigenvalue -3. Each coefficient has squared magnitude $1/4$. Therefore
+
+$$c(t)=h^*e^{-itA}h=\frac34e^{-it}+\frac14e^{3it},$$
+
+$$|c(t)|^2=1-\frac34\sin^2(2t).$$
+
+This follows directly from the eight-corner Walsh algebra in `gfd_algebra.py`. It makes no assignment of the eliminated difference to physical time or to a chamber hidden from observation.
+
+### 2. Optimal separation of two coherent reads
+
+Suppose the complex projected amplitude is measured twice, at 0 and $t$, with the comparator Hamiltonian known. The measurement Gram matrix is
+
+$$G_2=P+e^{itA}Pe^{-itA}=2I-hh^*-h_t h_t^*,\quad h_t=e^{itA}h.$$
+
+The last two projectors have nonzero eigenvalues $1\pm|c(t)|$. Hence the exact observation spectrum is
+
+$$\{2\ (6\text{ times}),\ 1+|c(t)|,\ 1-|c(t)|\}.$$
+
+The weakest observable direction is best resolved at $t=\pi/4$ modulo $\pi/2$, where its Gram eigenvalue is $1/2$. At multiples of $\pi/2$ the missing coordinate is invisible again, despite having taken two reads. The best singular-value condition number is $\sqrt{2/(1/2)}=2$. The original derivative reconstruction $\|PAh\|^2=3$ is the infinitesimal limit: $1-|c(t)|\sim3t^2/2$.
+
+![Conditioning of projected reads](../figures/advanced-03.svg)
+
+### 3. Generalization to repeated reads
+
+For $m$ observations at times $t_j$, $G_m=mI-\sum_jh_{t_j}h_{t_j}^*$. All missing directions lie in a two-dimensional subspace spanned by the normalized grade-one projection of $h$ and the grade-three character. In that basis the sum of missing projectors has diagonal $(3m/4,m/4)$ and off-diagonal proportional to $\sum_j e^{4it_j}$. Its largest eigenvalue is at least $3m/4$, so $\lambda_{\min}(G_m)\le m/4$. The bound is attained by phases with $\sum_j e^{4it_j}=0$. In particular more samples improve absolute conditioning but cannot make this observation isotropic. This follows by a two-by-two eigenvalue calculation and gives an explicit sampling design within this comparator.
+
+### 4. Intersection with GFD
+
+This is an example of the difference between **coordinate visibility, dynamic observability and physical accessibility**. Proof 26's lossless closure read can retain a missing coordinate through a calibrated dynamical observation or a Schur response (Chapter 04). A visually complete projected envelope alone supplies neither. The finite-time example also illustrates why repeated read schedules cannot be justified solely by address coverage. All time variables here are dimensionless graph evolution parameters. The measurement premise is access to complex projected amplitudes, not mere image intensities, and the cube comparator is not the native H36 Hamiltonian. The next extension would apply the same Gram calculation to H36 Origin and port histories with unknown neighbour inputs.
+
+**Reproduce:** `test_03_finite_time_observability` compares the formula with a full matrix exponential; `test_03_multiple_read_bound` checks optimal schedules with 2, 3 and 5 samples; see also the previous first-derivative reconstruction test.
+

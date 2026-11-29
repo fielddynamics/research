@@ -44,3 +44,48 @@ together with the interior roots of $U_m(z/2)=0$, each four times (the number of
 **Tests:** `test_04_general_subdivision_spectrum`, `test_04_trisection_map_is_z_cubed_minus_K_z`, `test_04_registration_never_mixes_walsh_grades`.
 
 See [source register](../SOURCES.md) for the inherited mathematical context.
+
+
+## Algebraic investigation — Arbitrary edge refinement and exact closure
+
+For an edge split into $n$ bonds define $U_0=1,U_1=z,U_j=zU_{j-1}-U_{j-2}$ (Chebyshev polynomials at $z/2$). The interior chain resolvent has diagonal endpoint $U_{n-2}/U_{n-1}$ and opposite endpoint $1/U_{n-1}$ by tridiagonal cofactors. Hence $K_n=[(zU_{n-1}-3U_{n-2})I-A_\square]/U_{n-1}$. The determinant is $U_{n-1}^4\det[(zU_{n-1}-3U_{n-2})I-A_\square]$, by Schur elimination of twelve chains; extend polynomially at poles. For $n=3$ this reproduces the chapter's cubic. This gives an exact family of frequency-dependent closure pointers; it does not establish a physical subdivision clock or the native Triforce recursion.
+
+**Verification:** `test_chapter_investigations.py`, task 04. The analytical extension uses the model and geometry specified above.
+
+
+## Second investigation — Exceptional modes and the static limit of recursive spectral closure
+
+**Question.** The ideal 31-position diagram hides one axial coordinate and has a chain of subdivisions on every edge. We previously obtained a rational boundary response, but the denominator vanishes at a family of internal chain frequencies. What information actually disappears at these poles?
+
+### 1. All exceptional frequencies
+
+Let each cube edge contain $n$ unit bonds, so the graph has $8+12(n-1)$ vertices. At an interior chain pole
+
+$$z_k=2\cos(k\pi/n),\quad k=1,\ldots,n-1,$$
+
+put zero amplitude on the eight original vertices and on edge $e$ use
+
+$$\psi_e(j)=f_e\sin(k\pi j/n),\qquad j=1,\ldots,n-1.$$
+
+The interior recurrence is exactly the eigen-equation. The original vertices impose a signed incidence condition $B_k f=0$, with entries 1 at the edge's initial vertex and $(-1)^{k+1}$ at its terminal vertex. For even $k$ this is ordinary oriented incidence; for odd $k$ it is unsigned incidence. The cube is connected and bipartite, so both have rank seven (a sign flip on one bipartition relates their ranks). Therefore there are exactly five independent zero-boundary modes at each pole.
+
+The full multiplicity follows from the previous polynomial $U_{n-1}^4\det(p_n(z)I-A_\square)$, $p_n=zU_{n-1}-3U_{n-2}$. At $z_k$, $p_n=3(-1)^k$, an extremal simple cube eigenvalue. Chebyshev differentiation gives $p_n'(z_k)=-z_kU'_{n-1}(z_k)/2$. Thus for nonzero poles the extra factor is simple: the full multiplicity is five. When $n=2m$ and $k=m$, $z_k=0$ and the first nonzero term of $p_n-p_n(0)$ has coefficient $(-1)^{m-1}m(3m-1)/2$ at $z^2$. Hence the zero-frequency multiplicity is six. Its extra eigenstate has original-vertex values satisfying $\psi_v=(-1)^k\psi_u$ across each cube edge and interior amplitudes $\psi_u\cos(\pi j/2)$. It is visible at the retained vertices.
+
+![Exceptional frequencies of subdivided cubes](../figures/advanced-04.svg)
+
+The distinction is particularly relevant to Chapter 05: these are compact cycle modes invisible to the retained vertex read, but now realized inside a finite refined cube, not in the filtered H36 diamond lattice. Both use an incidence kernel; their frequencies and physical premises are different.
+
+### 2. Static potential closure is a different operator
+
+For the graph Laplacian $L=\operatorname{diag}(\deg)-A$ with unit conductances, fixing endpoint potentials on one chain minimizes its energy at the linear interpolation $\phi_j=(1-j/n)\phi_u+(j/n)\phi_v$. Substitution yields $\sum_{j=0}^{n-1}(\phi_{j+1}-\phi_j)^2=(\phi_v-\phi_u)^2/n$. Consequently exact static elimination on the cube gives
+
+$$L_{\rm eff}=\frac1n(3I-A_\square).$$
+
+This is distinct from setting the spectral variable $z=0$ in the adjacency resolvent. An equal-conductance path series reduces boundary stiffness, but not by the same rule as the wave's spectral decimation. To preserve a physical continuum conductivity upon mesh refinement, conductances must be normalized for the geometric cell sizes; topology alone does not prescribe that normalization.
+
+### 3. Intersection with GFD
+
+The combination of the rational spectral response, exceptional internal inventory, and exact static conductance is a useful model for a closure pointer that tracks more than one type of response. Proof 26's Schur construction should not be interpreted as retaining every internal eigenmode; dark residues can disappear. Chapter 11's gravitational settlement is variational and uses a scalar potential, so static rather than adjacency-frequency elimination is the directly comparable construction. The next problem is to construct a nonlinear tetrahedral settlement boundary operator under actual Triforce refinement and quantify its scale-dependent coefficients. Neither an edge refinement frequency nor its integer pole multiplicity establishes a physical timing rule.
+
+**Reproduce:** `test_04_pole_modes` explicitly constructs the five internal modes at each chain pole for $n=2,\ldots,8$, checks the sixth at zero, and independently diagonalizes each graph; `test_04_static_laplacian_decimation` computes the static Schur complement for four lengths.
+

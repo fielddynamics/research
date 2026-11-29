@@ -60,3 +60,8 @@ The previous native filtered cycle lift has a precise metric: $T_\omega^\dagger 
 4. Continue nonlinear mode evolution with the inherited nonlinear vortex law. Record whether the localized cycle subspace survives, leaks or reorganizes; do not impose localization.
 
 All proposed next investigations are tasks, not claims of completed physical derivations.
+
+
+## Consolidated continuation
+
+The full flywheel and radial algebra is now integrated into [Chapter 10](chapters/10-eightfold-collective-flywheel.md) and [Chapter 11](chapters/11-radial-vortex-recruitment.md). The [twelve-direction settlement study](studies/twelve-direction-settlement/README.md) establishes a geometric intersection with Proof 27: a shared tetrahedral gradient norm yields a conservative nonlinear FCC operator. It does not derive the constitutive law from the native Hamiltonian. The [model dictionary](MODEL_DICTIONARY.md) distinguishes physical and model variables.

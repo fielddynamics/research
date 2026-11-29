@@ -36,3 +36,54 @@ The half-turn that carries one triangle onto the other is the projection of the 
 **Tests:** `test_02_projection_along_scalar_pseudoscalar_axis`, `test_02_invariants_sit_on_the_centre_pair`.
 
 See [source register](../SOURCES.md) for the inherited mathematical context.
+
+
+## Algebraic investigation — Circular overlap as a positive response kernel
+
+Let $c_j=A_2(1,2r\sin(\pi j/6))$ for $j=0,\ldots,5$, using zero overlap beyond distance two. The sixfold Gram eigenvalues are $\lambda_m=c_0+2c_1\cos(m\pi/3)+2c_2\cos(2m\pi/3)+c_3(-1)^m$. Positivity follows because $C_{ij}=\langle 1_{D_i},1_{D_j}\rangle$; it is not a dynamical stability assumption. The inherited Flower matrix has eigenvalues $-2/9$ twice and $(5\pm2)/9$ once each (the common block is $[[4,\sqrt3],[\sqrt3,6]]/9$). Consequently no positive Gram matrix can equal W under orthogonal identification. Signed transfer or a different input/output basis is needed. This distinguishes geometric overlap from hopping in the GFD EM algebra.
+
+**Verification:** `test_chapter_investigations.py`, task 02. The analytical extension uses the model and geometry specified above.
+
+
+## Second investigation — Geometry, signed coupling and conservative transfer
+
+**Question.** Can circular overlap account for the sign structure of the native Flower interface? The six outer disks, the two interlaced triangles and the paired smaller rings suggest two distinct operations: positive spatial overlap and a signed contrast transfer. They should be tested separately rather than merged into one area count.
+
+### 1. Spectral onset from a circular envelope
+
+Place six unit disks at $x_j=r e^{ij\pi/3}$. Their Gram matrix has first row $c_j=A_2(1,2r\sin(j\pi/6))$. The eigenvalues are the six discrete Fourier coefficients. At $r=0$ this is the rank-one matrix $\pi J_6$. For small nonnegative $r$, the lens expansion is
+
+$$A_2(1,d)=\pi-2d+\frac{d^3}{12}+O(d^5).$$
+
+Consequently the five contrast eigenvalues activate linearly:
+
+$$\begin{aligned}\lambda_0&=6\pi-(8+4\sqrt3)r+O(r^3),\\\lambda_{1,5}&=(2+2\sqrt3)r+O(r^3),\\\lambda_{2,4}&=(2\sqrt3-2)r+O(r^3),\\\lambda_3&=(8-4\sqrt3)r+O(r^3).\end{aligned}$$
+
+The nonanalytic onset as a function of signed displacement reflects the hard boundary of the indicator disks. This is not the smooth overlap of physical vortices. It shows that a geometry that visually shares a common region can have a very poorly conditioned contrast read as its lobes converge. At $r\ge2$ all six disks have disjoint interiors, so the six eigenvalues coincide at $\pi$. The spectrum between these limits is computed from the exact lens, not fitted.
+
+![Overlap spectrum and native signed transfer](../figures/advanced-02.svg)
+
+### 2. Exact signed factorization of the native Flower matrix
+
+The actual four-channel interface is
+
+$$W=\frac19\begin{pmatrix}0&2&2&1\\2&0&2&1\\2&2&0&1\\1&1&1&6\end{pmatrix}.$$
+
+Let $P_-={\rm diag}(I_3-J_3/3,0)$ project onto the two lateral contrasts. On that subspace $W=-2I/9$; on the remaining common-lateral/core block the eigenvalues are $1/3,7/9$. Define
+
+$$J_s=I-2P_-,\qquad W_+=W+\frac49P_-.$$
+
+Then $W_+>0$, $J_s^2=I$, $W_+J_s=J_sW_+$, and $W=W_+J_s$. In particular $W_+=(W^2)^{1/2}$. Unlike the earlier comparison of dimensions, this decomposes the **actual** inherited interface into a positive metric and a sign reversal. Negative lateral hopping cannot be recovered by a same-basis positive disk Gram matrix. A cross-basis interpretation can encode it as a contrast reflection.
+
+Because all singular values of $W$ are below one, an explicit conservative mathematical completion is
+
+$$\mathcal U=\begin{pmatrix}W&\sqrt{I-W^2}\\\sqrt{I-W^2}&-W\end{pmatrix},\qquad \mathcal U^*\mathcal U=I_8.$$
+
+For input $(v,0)$ the output norm in the complementary register is $v^*(I-W^2)v$. The three distinct transmitted intensity fractions are $4/81$, $1/9$, $49/81$; the complementary fractions are $77/81$, $8/9$, $32/81$. The four-port block is a hopping matrix in H36, not intrinsically a stand-alone unitary scattering matrix. This construction is an existence example, not an inherited additional register or physical mechanism of attenuation.
+
+### 3. Intersection with GFD
+
+The plate makes positive overlap, signed direction and two complementary envelopes visually distinct. The algebra now shows precisely how a positive transfer magnitude can coexist with a sign-changing operator. This connects the Flower interface to the Clifford-sign/unsigned-Walsh distinction in the EM research. It also clarifies Proof 26's conditional attenuation: ordinary norm conservation in an enlarged register can coexist with reduced transmitted norm, but does not select $\alpha$ or the determinant read. The six-disk spectrum and four-channel interface have different dimensions and no canonical matching is claimed. The next native calculation should derive a cross-basis overlap from actual subtriangle modes, rather than choose disk radii to reproduce the matrix.
+
+**Reproduce:** `test_02_disk_small_separation_spectrum` and `test_02_signed_transfer_dilation`. Exact lens coefficients, native eigenvalues and conserved dilation norm are independently checked.
+
