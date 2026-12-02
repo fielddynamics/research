@@ -88,3 +88,58 @@ class EpicycleSeries:
                     vel[i] += dtp * f[i] + tp * w * g[i]
             col += 2 * m
         return pos, vel
+
+
+def _smooth(u):
+    """Degree-7 smoothstep (C^3) and its derivative on [0, 1]."""
+    if u <= 0.0:
+        return 0.0, 0.0
+    if u >= 1.0:
+        return 1.0, 0.0
+    w = u**4 * (35 - 84 * u + 70 * u * u - 20 * u**3)
+    dw = 140 * u**3 * (1 - u) ** 3
+    return w, dw
+
+
+class EpicycleArchive:
+    """EPA1 container: eras of EpicycleSeries blended over their overlaps."""
+
+    def __init__(self, data):
+        magic, n, ov_days = struct.unpack_from("<4sId", data)
+        if magic != b"EPA1":
+            raise ValueError("not an EPA1 container")
+        pos = 16
+        self.cores = struct.unpack_from(f"<{n + 1}d", data, pos)
+        pos += 8 * (n + 1)
+        lens = struct.unpack_from(f"<{n}I", data, pos)
+        pos += 4 * n
+        self.eras = []
+        for size in lens:
+            self.eras.append(EpicycleSeries(data[pos : pos + size]))
+            pos += size
+        self.ov = ov_days * 86400.0
+
+    def state(self, et):
+        if not self.cores[0] <= et <= self.cores[-1]:
+            raise ValueError("epoch outside the archive's coverage")
+        c, ov, n = self.cores, self.ov, len(self.eras)
+        pos, vel = [0.0] * 3, [0.0] * 3
+        for k, era in enumerate(self.eras):
+            lo = c[k] - ov if k > 0 else -math.inf
+            hi = c[k + 1] + ov if k < n - 1 else math.inf
+            if not lo <= et <= hi:
+                continue
+            w, dw = 1.0, 0.0
+            if k > 0:
+                a, da = _smooth((et - (c[k] - ov)) / (2 * ov))
+                w, dw = w * a, dw * a + w * da / (2 * ov)
+            if k < n - 1:
+                b, db = _smooth((et - (c[k + 1] - ov)) / (2 * ov))
+                w, dw = w * (1 - b), dw * (1 - b) - w * db / (2 * ov)
+            if w == 0.0 and dw == 0.0:
+                continue
+            p, v = era.state(et)
+            for i in range(3):
+                pos[i] += w * p[i]
+                vel[i] += w * v[i] + dw * p[i]
+        return pos, vel

@@ -48,7 +48,7 @@ def main():
     for sid in a.sids:
         info = json.loads((a.fits / f"{sid}.eras.json").read_text())
         c = info["cores_et"]
-        step = STEP_DAYS[sid] * DAY
+        step = info.get("step_days", STEP_DAYS[sid]) * DAY
         blobs, rows = [], []
         clock = time.time()
         for k in range(info["eras"]):
@@ -59,7 +59,7 @@ def main():
             t = np.concatenate([t, te])
             x = signal(sid, t)
             codec.round_frequencies(S)  # lines stay sorted; coefficients anchor the refit
-            correct(S, t, x, rounds=3, n_fixed=te.size)
+            correct(S, t, x, rounds=2, n_fixed=te.size)
             rng = np.random.default_rng(2000 + sid + 31 * k)
             ts = np.concatenate([rng.uniform(e0, e1, 40_000), [e0, e1],
                                  e0 + rng.uniform(0, 64 * DAY, 2000), e1 - rng.uniform(0, 64 * DAY, 2000)])

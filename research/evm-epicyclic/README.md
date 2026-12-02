@@ -85,11 +85,26 @@ there are no join discontinuities.
 
 ```sh
 # from the evm checkout's environment (numpy, scipy, jplephem)
-python fit_signals.py --target-m 0.08 --out fits 1 2 3 4 5 6 7 8 9 10
-python fit_signals.py --target-m 0.08 --out fits 301
-python quantize.py --fits fits --out packed 1 2 3 4 5 6 7 8 9 10 301
+python fit_signals.py --out fits 9 8 7 6 5 10 4 2 1 3 301   # per-signal eras from epi/eras.py
+python quantize.py --fits fits --out packed 9 8 7 6 5 10 4 2 1 3 301
 python evaluate_all.py --packed packed --out results.json
 ```
 
+Run fits and quantization one at a time on a 15 GB machine: the
+largest solves hold a ~4 GB design matrix. `EPI_QR_MEM` (bytes, default
+5e9) caps the single-shot QR; above it the solver streams row chunks.
 `epi/source.py` points at `/home/user/fielddynamics/evm/de442s.bsp`;
 change `KERNEL` for another location.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `epi/source.py` | The 11 independent signals and the reconstruction of all 14 NAIF targets |
+| `epi/fit.py` | Discovery, band ownership, deferent choice, Tikhonov QR, anchored solvers |
+| `epi/eras.py` | Era boundaries, smooth C³ overlap blending, EPA1 container |
+| `epi/codec.py` | EPI1 integer packing (NumPy) |
+| `epi/runtime.py` | Standard-library decoder: position and analytic velocity, era blending |
+| `fit_signals.py`, `fit_era.py` | Fitting drivers |
+| `quantize.py` | Frequency rounding, anchored refit, step bisection, decoded holdout |
+| `evaluate_all.py` | 14 targets, local/SSB/105-pair errors against the kernel |

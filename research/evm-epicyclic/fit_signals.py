@@ -44,11 +44,12 @@ def main():
     ap.add_argument("--out", type=Path, default=Path("fits"))
     ap.add_argument("--target-m", type=float, default=0.08)
     ap.add_argument("--eras", type=int, help="override the per-signal era count")
+    ap.add_argument("--step-days", type=float, help="override the per-signal sample step")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     k0, k1 = span()
     for sid in a.sids:
-        step = STEP_DAYS[sid] * DAY
+        step = (a.step_days or STEP_DAYS[sid]) * DAY
         E = a.eras or eras.ERAS[sid]
         c = eras.cores(k0, k1, E, step)
         total = time.time()
@@ -76,7 +77,7 @@ def main():
             (a.out / f"{sid}.{k}.json").write_text(json.dumps(m, indent=1))
         (a.out / f"{sid}.eras.json").write_text(json.dumps(
             {"sid": sid, "eras": E, "cores_et": [float(v) for v in c],
-             "overlap_days": eras.OVERLAP_DAYS, "step_days": STEP_DAYS[sid],
+             "overlap_days": eras.OVERLAP_DAYS, "step_days": step / DAY,
              "fit_seconds": round(time.time() - total, 1)}, indent=1))
 
 
