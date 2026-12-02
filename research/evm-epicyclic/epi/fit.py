@@ -127,9 +127,9 @@ def solve_sub(S, t, x, fit_ratio, rng, chunk=None, ridge=RIDGE, n_fixed=0, ancho
     idx = np.concatenate([idx, np.arange(m, t.size)])
     n = idx.size
     ts, xs = t[idx], x[idx]
-    # one blocked LAPACK QR when it fits in ~5 GB, else streamed chunks
-    mem = float(os.environ.get("EPI_QR_MEM", 5e9))
-    chunk = chunk or (n if (n + K) * (K + 3) * 8 <= mem else max(1024, K))
+    # one blocked LAPACK QR when the stacked system fits, else streamed chunks
+    mem = float(os.environ.get("EPI_QR_MEM", 1.5e9))  # peak RSS is ~3x this
+    chunk = chunk or (n if (n + K) * (K + 3) * 8 <= mem else max(1024, K // 2))
     c0 = remap(anchor, S)
     d = np.zeros(K)
     for lo in range(0, n, chunk):
@@ -141,9 +141,15 @@ def solve_sub(S, t, x, fit_ratio, rng, chunk=None, ridge=RIDGE, n_fixed=0, ancho
     W[:, K:] = -ridge * (c0 * d[:, None])  # ridge acts on the total coefficients
     for lo in range(0, n, chunk):
         A = S.design(ts[lo : lo + chunk])
-        r = xs[lo : lo + chunk] - A @ c0
-        W = sla.qr(np.vstack([W, np.hstack([A / d, r])]), mode="r", overwrite_a=True,
-                   check_finite=False)[0][: K + 3]
+        m_ = A.shape[0]
+        block = np.empty((K + 3 + m_, K + 3))  # one stacked buffer, no temporaries
+        block[: K + 3] = W if W.shape[0] == K + 3 else np.vstack([W, np.zeros((K + 3 - W.shape[0], K + 3))])
+        block[K + 3 :, K:] = xs[lo : lo + chunk] - A @ c0
+        A /= d
+        block[K + 3 :, :K] = A
+        del A, W
+        W = sla.qr(block, mode="r", overwrite_a=True, check_finite=False)[0][: K + 3]
+        del block
     dc = sla.solve_triangular(W[:K, :K], W[:K, K:], check_finite=False)
     S.coef = c0 + dc / d[:, None]
     return x - S(t)
