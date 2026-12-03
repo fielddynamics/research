@@ -45,6 +45,7 @@ def main():
     ap.add_argument("--target-m", type=float, default=0.08)
     ap.add_argument("--eras", type=int, help="override the per-signal era count")
     ap.add_argument("--step-days", type=float, help="override the per-signal sample step")
+    ap.add_argument("--only-eras", type=int, nargs="+", help="fit only these era indices (resume)")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     k0, k1 = span()
@@ -53,7 +54,7 @@ def main():
         E = a.eras or eras.ERAS[sid]
         c = eras.cores(k0, k1, E, step)
         total = time.time()
-        for k in range(E):
+        for k in a.only_eras if a.only_eras else range(E):
             t0, t1 = eras.fit_interval(c, k, k0, k1, step)
             t = t0 + np.arange(round((t1 - t0) / step) + 1) * step
             clock = time.time()
