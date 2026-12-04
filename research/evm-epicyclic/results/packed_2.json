@@ -1,0 +1,27 @@
+{
+ "sid": 2,
+ "name": "Venus bary",
+ "eras": [
+  {
+   "era": 0,
+   "lines": 1180,
+   "cols": 11777,
+   "q_m": 0.002741500195881189,
+   "float_selection_max_m": 0.07696392560762032,
+   "bytes": 168364
+  },
+  {
+   "era": 1,
+   "lines": 1197,
+   "cols": 11869,
+   "q_m": 0.002411705194239334,
+   "float_selection_max_m": 0.08167942958885598,
+   "bytes": 171528
+  }
+ ],
+ "bytes": 339940,
+ "holdout_max_m": 0.2168493854478074,
+ "holdout_rms_m": 0.07776528993518947,
+ "endpoint_max_m": 0.10346252018775687,
+ "seconds": 1267.6
+}

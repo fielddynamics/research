@@ -1,0 +1,27 @@
+{
+ "sid": 4,
+ "name": "Mars bary",
+ "eras": [
+  {
+   "era": 0,
+   "lines": 953,
+   "cols": 11427,
+   "q_m": 0.002982698631809511,
+   "float_selection_max_m": 0.05541754516438969,
+   "bytes": 173856
+  },
+  {
+   "era": 1,
+   "lines": 935,
+   "cols": 11348,
+   "q_m": 0.002838735964758755,
+   "float_selection_max_m": 0.055931982946651575,
+   "bytes": 172356
+  }
+ ],
+ "bytes": 346260,
+ "holdout_max_m": 0.22677971145726109,
+ "holdout_rms_m": 0.08451199609098131,
+ "endpoint_max_m": 0.14387265459929474,
+ "seconds": 1185.9
+}

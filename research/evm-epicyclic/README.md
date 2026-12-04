@@ -4,7 +4,48 @@ Research prototype for [`fielddynamics/evm`](https://github.com/fielddynamics/ev
 built on the repository's `de442s.bsp` (1849-12-26 to 2150-01-22 TDB).
 Goal: minimum file size with sub-metre accuracy, and much faster runs.
 
-RESULTS_TABLE
+## Results (measured, decoded models vs. the original kernel)
+
+Same kernel and span as EVM (1849-12-26 to 2150-01-22). 54,002 epochs:
+uniform random over the span, both endpoints, and dense samples near both
+ends. Covers 12 of the 14 targets. The Moon was fitted (12 eras,
+0.047–0.084 m before packing), but a container restart killed its packing
+step, so Earth (399) and Moon (301) are not in this table yet.
+
+| | EVM, same 12 targets | Epicyclic |
+| --- | ---: | ---: |
+| Total bytes | 7,481,440 | **2,306,892** (3.2x smaller) |
+| Worst error over all 78 reference pairs | up to 1.25 m | **0.360 m** |
+
+| Signal | Packed bytes | Decoded max | EVM bytes | Ratio |
+| --- | ---: | ---: | ---: | ---: |
+| Pluto | 11,000 | 0.223 m | 481,632 | 44x |
+| Neptune | 11,056 | 0.207 m | 481,632 | 44x |
+| Uranus | 14,328 | 0.196 m | 481,632 | 34x |
+| Saturn | 23,404 | 0.218 m | 481,632 | 21x |
+| Jupiter | 28,056 | 0.212 m | 481,632 | 17x |
+| Sun | 25,972 | 0.207 m | 452,928 | 17x |
+| Mars | 346,260 | 0.227 m | 481,632 | 1.4x |
+| Venus (= 299) | 339,940 | 0.217 m | 614,752 + 614,752 | 3.6x |
+| Mercury (= 199) | 1,121,160 | 0.222 m | 1,147,232 + 1,147,232 | 2.0x |
+| Earth–Moon bary | 385,716 | 0.220 m | 614,752 | 1.6x |
+
+Velocity error is at most 0.0002 mm/s (EVM: 0.072 mm/s). A standard-library
+query takes about 0.8 ms (EVM: 1.84 ms).
+
+### What is and is not compact yet
+
+* **Smooth signals (Sun, outer planets): 17–44x smaller.** A few hundred
+  epicycles with slow modulation describe 300 years.
+* **Fast, eccentric signals (Mercury, Venus, Mars, EMB): 1.4–2x.**
+  Measured on Mars: 78% of the bytes are modulation coefficients of
+  degree 2 or more, at about 36 bits each, i.e. 1e5–1e6 km values that
+  cancel between overlapping neighbouring epicycles. Those bits store
+  numerical cancellation, not physics. Removing it (strict band
+  ownership with the endpoints handled by the deferent, or a
+  degree-weighted ridge) is the next step.
+* **Fit time:** seconds to 2 minutes for the smooth signals; 15–30 minutes
+  per era for the dense ones, because QR cost grows as K^3.
 
 ## Why the current EVM is large and slow
 
