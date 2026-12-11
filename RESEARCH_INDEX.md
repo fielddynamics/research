@@ -26,6 +26,14 @@ This is MOND's "simple" interpolating function, but here it is not chosen: the e
 
 ---
 
+## December 2026 research updates
+
+- [Quantum Compute projective BCH study](<research/quantum compute/projective-bch/>)
+- [Spherical AQUAL boundary response](research/aqual/spherical-boundary-response/)
+- [Unified-action algebraic bridge audit](research/unified-closure-action/algebraic-bridges/)
+- [Flywheel, resonance and settlement studies](research/hadamard-null-cone-vortex-flywheel/closure-audit/)
+- [Proof and research dependency graph](proofs/DAG.md)
+
 ## What is GFD?
 
 <img src="docs/01-foundations/assets/stellated_octahedron.png" alt="The stellated octahedron: two interlocking tetrahedra, TetA and TetB, around a central octahedron" width="420" align="right">

@@ -1,0 +1,26 @@
+{
+  "experiment": "internal-beat",
+  "hypothesis": "A native scalar singlet can provide an internal beat for reading circulation handedness, even with purely intensity-based detection and the nonlinear vertex present.",
+  "opened_at": "2026-12-11T19:20:26.273227+00:00",
+  "upstream_revision": "f5f13cef538128ebfcf5a11158127a017b57f153",
+  "input_sha256": {
+    "experiments/internal_beat.py": "81127b83b0be848cc2f578714e86aab35fdb641059298d28220a1dafb775908f",
+    "../stage_vii.py": "6f7c78aa7de32f304a4dcdf95339d3304d5acac918e309fb390f390cc56ec701"
+  },
+  "python_version": "3.12.14",
+  "return_code": 0,
+  "outcome": "verified",
+  "result_keys": [
+    "scalar_pilot_frequency",
+    "balanced_winding_frequency",
+    "beat_frequency",
+    "records"
+  ],
+  "closed_at": "2026-12-11T19:20:28.594310+00:00",
+  "command": [
+    "python",
+    "experiments/internal_beat.py",
+    "--output",
+    "runs/20261211T192026Z-internal-beat-ubko161_/results.json"
+  ]
+}

@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,graphicx,microtype,xcolor,fancyhdr}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\definecolor{navy}{HTML}{172554}
+\definecolor{ink}{HTML}{172133}
+\definecolor{muted}{HTML}{475569}
+\definecolor{rulegray}{HTML}{BFCBDC}
+\definecolor{accent}{HTML}{0369A1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Gravity Field Dynamics}
+\fancyhead[R]{\small\color{muted}Technical Note GFD-TN-001 \quad v1.1}
+\fancyfoot[L]{\small\color{muted}Research release}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.67em}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\hyp}{{}_2 F_1}
+\newcommand{\heading}[1]{\vspace{0.5em}{\large\bfseries\color{navy}#1}\par}
+\title{Spherical boundary response of the drained AQUAL law}
+\author{Gravity Field Dynamics research audit}
+\date{11 December 2026}
+\graphicspath{{../figures/}}
+\begin{document}
+\color{ink}
+
+{\small\bfseries\color{accent}GFD-TN-001 \quad TECHNICAL NOTE \quad VERSION 1.1}\par
+\vspace{0.7em}
+{\huge\bfseries\color{navy}Spherical boundary response\\[2pt]of the drained AQUAL law}\par
+\vspace{0.4em}
+{\large Exact multipole spectrum, inverse field-strength calibration,\\[1pt]and verification of the research dependency graph}\par
+\vspace{0.8em}
+{\small\color{muted}11 December 2026 \quad $\vert$ \quad Research release}
+\vspace{0.45em}
+
+\noindent{\color{rulegray}\rule{\linewidth}{0.55pt}}
+
+\heading{Abstract}
+The drained law $\mu(x)=x/(1+x)$ gives a closed-form exterior boundary response for every spherical harmonic degree $\ell\geq1$. The radial modes reduce to the Gauss hypergeometric equation. For $\ell\geq2$, the normalized response varies strictly monotonically between its Newtonian and deep-field limits. The dipole is exact at every radius. Consequently, the quadrupole-to-dipole ratio determines the local normalized field strength and predicts the higher multipoles within the static spherical model.
+
+\[
+  \Lambda_1=\frac{2\mu}{R},\qquad
+  \frac32<\frac{\Lambda_2}{\Lambda_1}<\sqrt{3}
+  \quad (0<x<\infty).
+\]
+
+\heading{What was verified}
+\begin{tabularx}{\linewidth}{@{}p{0.26\linewidth}X@{}}
+\toprule
+Evidence & Result \\
+\midrule
+Algebra & Symbolic reduction of the radial operator, exact dipole, and analytic monotonicity proof. \\
+Numerical reproduction & 1,692 direct ODE comparisons, nine high-precision integral comparisons, and 141 numerical inversions of the quadrupole ratio. \\
+Dependency audit & 58 nodes, 113 edges, seven tiers, eight bridges, and seven research results. Direct imports for 18 Lean source modules reconciled to a pinned Git commit. \\
+Upstream qualification & The graph audit checks source imports and linked artifacts. The upstream proof suites and Lean compilation retain their own verification steps. \\
+\bottomrule
+\end{tabularx}
+
+\heading{Scope}
+The derivation assumes a spherically symmetric, static AQUAL background, a vacuum exterior, and infinitesimal boundary perturbations. The independent audit treats mathematical derivation, numerical reproduction, and upstream toolchain status as distinct evidence. The bridge registry on page~\pageref{sec:registry} gives the scope of each claim.
+
+\clearpage
+\section{From collective settlement to a boundary operator}
+
+Let $x=|\nabla\Phi|/a_0$, where $a_0>0$ is the model acceleration scale, and let $R$ denote radial distance. On the three-dimensional contrast subspace of the Proof~27 construction, use the drained vector correction $\mathbf q_*(\mathbf x)=\mathbf x/(1+x)$. Its radial and transverse susceptibilities are
+\[
+ \chi_r=(1+x)^{-2},\qquad \chi_t=(1+x)^{-1}.
+\]
+Eliminating the correction $\mathbf q$ from the convex settlement energy gives flux $\mathbf x-\mathbf q_*(\mathbf x)$. Its derivative has eigenvalues $A=1-\chi_r=d(x\mu)/dx$ along the field and $\mu=1-\chi_t$ transverse to it. These are the longitudinal and transverse entries in the static linearized AQUAL operator. In the causal scalar completion with fixed foliation and locally static nonzero gradient, the same coefficients give
+\begin{equation}
+ \frac{c^2}{v_\perp^2}-1=\frac{A}{\mu}-1=1-\mu.
+ \label{eq:cone}
+\end{equation}
+
+For baryonic mass $M$ within the sphere, the exterior background satisfies
+\[
+ R^2 x\mu(x)=\frac{GM}{a_0}=R_*^2,\qquad
+ \rho=\frac R{R_*}=\frac{\sqrt{1+x}}{x}.
+\]
+The first variation satisfies $\nabla\cdot[(A\hat R\hat R^\mathsf{T}+
+\mu(I-\hat R\hat R^\mathsf{T}))\nabla\delta\Phi]=0$. Write $\delta\Phi=u_\ell(R)Y_{\ell m}$. Then
+\begin{equation}
+ \frac{d}{dR}\left(R^2 A\frac{du_\ell}{dR}\right)
+       -\ell(\ell+1)\mu u_\ell=0,\qquad
+ \Lambda_\ell=-A\frac{u_\ell'(R)}{u_\ell(R)} .
+ \label{eq:radial}
+\end{equation}
+Here $\Lambda_\ell$ is the eigenvalue of the map from the perturbation of boundary potential to its outward constitutive flux. The exterior normal on its inner sphere points toward the origin. The boundary condition selects the mode that decays as $R\to\infty$. The sector $\ell=0$ changes the monopole and uses a different boundary condition.
+
+\section{Closed form for every decaying multipole}
+
+Writing \eqref{eq:radial} in $x$, with $L=\ell(\ell+1)$, gives
+\begin{equation}
+ u_{xx}+\left(\frac1x-\frac{1}{2(1+x)}\right)u_x
+    -\frac{L(x+2)}{4x^2(1+x)}u=0.
+ \label{eq:xode}
+\end{equation}
+Let $\kappa=\sqrt{L/2}$ and write $u=x^\kappa v$. Then
+\[
+ x(1+x)v_{xx}+[c_h+(a_h+b_h+1)x]v_x+a_hb_hv=0,
+\]
+where $a_h=\kappa+\ell/2$, $b_h=\kappa-(\ell+1)/2$, and $c_h=1+2\kappa$. This is the Gauss equation at argument $-x$. Its solution regular at $x=0$ selects the decaying branch
+\begin{equation}
+ u_\ell(x)=C_\ell x^\kappa \hyp(a_h,b_h;c_h;-x).
+ \label{eq:mode}
+\end{equation}
+The normalization $C_\ell$ cancels from the boundary map. Differentiating the background flux in $R$ gives the useful identity
+\begin{equation}
+ Y_\ell(x)\equiv\frac{R\Lambda_\ell}{\mu}=2x\,\frac{u_{\ell,x}}{u_\ell}.
+ \label{eq:response}
+\end{equation}
+For $\ell=1$, $b_h=0$ and $u_1\propto x$. This is the infinitesimal translation of the background monopole, with $Y_1=2$ exactly.
+
+\clearpage
+\section{Monotonicity and an inverse measurement}
+
+Set $z=\mu=x/(1+x)$. For $\ell\geq2$, $a_h> b_h>0$ and $c_h>b_h$. The Euler integral for $\hyp(a_h,b_h;c_h;-x)$ has a positive integrand proportional to
+$t^{b_h-1}(1-t)^{c_h-b_h-1}(1+xt)^{-a_h}$. Its logarithmic derivative is negative, so $Y_\ell<2\kappa$ at every $x>0$. For the other endpoint, the Pfaff transformation gives
+\[
+ \hyp(a_h,b_h;c_h;-x)=(1+x)^{-b_h}H(z),\qquad
+ H(z)=\hyp(c_h-a_h,b_h;c_h;z).
+\]
+Here $H'>0$ on $(0,1)$, and $H$ and $H'$ have finite limits at $1$ for $\ell\geq2$. Thus
+\begin{equation}
+ Y_\ell=2\kappa-2b_h z+2z(1-z)\,\frac{H'(z)}{H(z)},\qquad
+ \ell+1<Y_\ell<\sqrt{2\ell(\ell+1)} .
+ \label{eq:bounds}
+\end{equation}
+The bounds are the limits at $x=\infty$ and $x=0$ respectively.
+
+For strict monotonicity, \eqref{eq:xode} implies the Riccati equation
+\[
+ \frac{dY_\ell}{d\ln x}
+    =\frac12\{L(2-z)+zY_\ell-Y_\ell^2\}.
+\]
+Let $S(z)$ be the positive root of $S^2-zS-L(2-z)=0$. For $\ell\geq2$, $S(0)=2\kappa<L$ and $S$ decreases, since $S_z=(S-L)/(2S-z)<0$. From \eqref{eq:mode},
+\[
+ Y_\ell(0)=S(0),\qquad
+ Y_{\ell,x}(0)=\frac{2\kappa-L}{2(1+2\kappa)}
+      >\frac{2\kappa-L}{4\kappa}=S_z(0).
+\]
+Because $z_x(0)=1$, $Y_\ell>S(z)$ for small positive $x$. At any later contact, $d(Y_\ell-S)/d\ln x=-z(1-z)S_z>0$, ruling out a crossing from above. The right side of the Riccati equation is therefore strictly negative for all $x>0$. The response increases strictly with $R$.
+
+\heading{A parameter-free consistency relation}
+At a single sphere, $\Lambda_2/\Lambda_1=Y_2/2$ determines $\mu$ and $x$ uniquely for a finite nonzero field. At $R=R_*$, the model predicts $\Lambda_2/\Lambda_1=1.621396088$. With the same boundary normalization, the recovered $\mu$ predicts every $\Lambda_\ell/\Lambda_1=Y_\ell/2$. The dipole and fixed-foliation cone also satisfy
+\begin{equation}
+  \frac{c^2}{v_\perp^2}-1=1-\frac{R\Lambda_1}{2}.
+  \label{eq:decision}
+\end{equation}
+In the spherical Laplace boundary problem the quadrupole-to-dipole ratio is $3/2$ at every radius. A controlled comparison can drive dipole and quadrupole boundary data on the same simulated exterior and compare the measured flux responses to \eqref{eq:bounds} and \eqref{eq:decision}. Inferring them from an astronomical system would require an observation model for the perturbation, geometry, and external field.
+
+\clearpage
+\section{Numerical validation}
+
+\includegraphics[width=\linewidth]{spherical-spectrum.pdf}
+
+{\small\textbf{Figure 1.} \textit{Left} The normalized spectrum approaches the spherical Laplace limit at small radius and has separate deep-field limits for $\ell\geq2$. \textit{Right} The quadrupole-to-dipole ratio is one-to-one in the local constitutive share.}
+
+\medskip
+The main evaluator uses the positive-argument Pfaff form in \eqref{eq:bounds}. A separate integration starts from the decaying asymptote at $R/R_*=10^8$ and solves the original radial slope equation in $\ln R$. A third evaluation uses the logarithmic derivative of the Euler integral at 65 decimal digits. The ODE comparison spans $\ell=1,\ldots,12$ and 141 radii over $10^{-3}\leq R/R_*\leq10^4$.
+
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Comparison & Samples & Maximum absolute difference \\
+\midrule
+Closed form versus radial ODE for $Y_\ell$ & 1,692 & $6.74\times10^{-10}$ \\
+Closed form versus radial ODE for $Y_\ell$, $\ell\geq2$ & 1,551 & $3.10\times10^{-12}$ \\
+Closed form versus high-precision Euler integral for $Y_\ell$ & 9 & $1.78\times10^{-15}$ \\
+Recovered share versus input share & 141 & $3.11\times10^{-15}$ \\
+\bottomrule
+\end{tabularx}
+
+\heading{Reproduction}
+\begin{tabularx}{\linewidth}{@{}p{0.29\linewidth}X@{}}
+\toprule
+Artifact & Purpose \\
+\midrule
+\texttt{verify\_gfd\_dag.py} & Manifest structure, source imports, and research artifacts. The verifier is under the repository proofs directory. \\
+\texttt{spherical\_response.py} & Symbolic reduction, three numerical evaluations, inversion, and plotting. \\
+\texttt{results.json} & Machine-readable numerical evidence for the spherical response. \\
+\texttt{dag\_manifest.json} & Repository proof and research dependency manifest, in the proofs directory. \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\section{Bridge and evidence registry}\label{sec:registry}
+
+The repository manifest extends the earlier 51-node graph to 58 nodes. The corrected import lists match 20 direct edges across 18 canonical Lean source files at the pinned repository commit
+\href{https://github.com/fielddynamics/research/tree/f5f13cef538128ebfcf5a11158127a017b57f153}{\texttt{f5f13ce}}. The 2,152 primary checks and 568 appendix checks are declared totals. The advertised 101-check suite was unavailable in the supplied files and pinned revision. The Lean umbrella was inspected as source. No kernel run was available.
+
+\begin{tabularx}{\linewidth}{@{}p{0.09\linewidth}p{0.36\linewidth}X@{}}
+\toprule
+ID & Verified statement or calculation & Conditions for the broader interpretation \\
+\midrule
+B1 & Capacity laws and both induction duals. & Fenchel--Young equality requires a conjugate pair. \\
+B2 & Ranks $1,4,16$ and three graded determinant exponents. & Deriving the CMB running exponent needs a physical clock transfer law and a cosmological time normalization. \\
+B3 & Inverse transverse speed excess $1-\mu$ in the exterior. & Fixed foliation and a locally static, nonzero background gradient. \\
+B4 & Clock and settlement elimination agree. Exact difference given by a square. & Lapse interpretation and the gravitational constraints require separate analysis. \\
+B5 & Radial and transverse settlement susceptibilities and the contrast determinant. & Projected contrast subspace and the constitutive settlement cost. \\
+B6 & Spherical flux, linearized multipole spectrum, and inverse quadrupole calibration. & Static spherical vacuum exterior with a decaying perturbation. \\
+B7 & Diagonal elementary-symmetric potential $49(1+w)$. & Identification with the drive or flux uses a stated clock law. \\
+B8 & Algebraic vanishing of the projected potential where $\bar\mu=1$. & An atomic-clock prediction requires the explicit matter coupling and observable. \\
+\bottomrule
+\end{tabularx}
+
+\heading{Known boundaries of the result}
+The fixed-foliation principal symbol degenerates at $x=0$. The homogeneous CMB cone, time-dependent exterior responses, non-spherical corrections, and the coupled metric and khronon characteristics remain open in this calculation. The spectrum follows from the specified AQUAL law. A microscopic flywheel derivation would additionally need to recover that constitutive law and its linear response coefficients.
+
+\heading{Source references}
+GFD \href{https://github.com/fielddynamics/research/tree/f5f13cef538128ebfcf5a11158127a017b57f153/proofs/collective-tetrad-settlement}{Proof 27, Collective Tetrad Settlement}.
+GFD \href{https://github.com/fielddynamics/research/tree/f5f13cef538128ebfcf5a11158127a017b57f153/proofs/aqual-energy-functional}{AQUAL energy functional}.
+NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/15}{Chapter 15, Hypergeometric Function}, especially the differential equation, integral representations, and linear transformations.
+\end{document}

@@ -1,0 +1,246 @@
+{
+  "qubo_oracle_certified_targets": 512,
+  "decision_variables": 21,
+  "independent_parity_constraints": 9,
+  "variables_including_binary_slack": 51,
+  "couplers": 570,
+  "reads_per_case": 20,
+  "steps": 8000,
+  "selection_seed": 20261211,
+  "results_by_moment_rank": {
+    "2": {
+      "instances": 10,
+      "raw_qubo_ground_state_hits": 0,
+      "instances_with_any_feasible_projected_read": 0,
+      "instances_with_any_optimal_projected_read": 0,
+      "details": [
+        {
+          "target": 549,
+          "exact_minimum_selected_lines": 1,
+          "best_raw_qubo_energy": 153.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 583,
+          "exact_minimum_selected_lines": 1,
+          "best_raw_qubo_energy": 81.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 611,
+          "exact_minimum_selected_lines": 1,
+          "best_raw_qubo_energy": 205.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 16529,
+          "exact_minimum_selected_lines": 1,
+          "best_raw_qubo_energy": 120.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 23040,
+          "exact_minimum_selected_lines": 1,
+          "best_raw_qubo_energy": 93.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 23221,
+          "exact_minimum_selected_lines": 1,
+          "best_raw_qubo_energy": 168.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 23531,
+          "exact_minimum_selected_lines": 1,
+          "best_raw_qubo_energy": 121.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 28403,
+          "exact_minimum_selected_lines": 1,
+          "best_raw_qubo_energy": 110.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 28477,
+          "exact_minimum_selected_lines": 1,
+          "best_raw_qubo_energy": 194.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 30208,
+          "exact_minimum_selected_lines": 1,
+          "best_raw_qubo_energy": 158.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        }
+      ]
+    },
+    "4": {
+      "instances": 10,
+      "raw_qubo_ground_state_hits": 0,
+      "instances_with_any_feasible_projected_read": 0,
+      "instances_with_any_optimal_projected_read": 0,
+      "details": [
+        {
+          "target": 6726,
+          "exact_minimum_selected_lines": 2,
+          "best_raw_qubo_energy": 136.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 6801,
+          "exact_minimum_selected_lines": 2,
+          "best_raw_qubo_energy": 101.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 6837,
+          "exact_minimum_selected_lines": 2,
+          "best_raw_qubo_energy": 129.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 11921,
+          "exact_minimum_selected_lines": 2,
+          "best_raw_qubo_energy": 145.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 13704,
+          "exact_minimum_selected_lines": 2,
+          "best_raw_qubo_energy": 163.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 14140,
+          "exact_minimum_selected_lines": 2,
+          "best_raw_qubo_energy": 129.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 22672,
+          "exact_minimum_selected_lines": 2,
+          "best_raw_qubo_energy": 100.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 28040,
+          "exact_minimum_selected_lines": 2,
+          "best_raw_qubo_energy": 206.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 28476,
+          "exact_minimum_selected_lines": 2,
+          "best_raw_qubo_energy": 152.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 30422,
+          "exact_minimum_selected_lines": 2,
+          "best_raw_qubo_energy": 44.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        }
+      ]
+    },
+    "6": {
+      "instances": 10,
+      "raw_qubo_ground_state_hits": 0,
+      "instances_with_any_feasible_projected_read": 0,
+      "instances_with_any_optimal_projected_read": 0,
+      "details": [
+        {
+          "target": 6145,
+          "exact_minimum_selected_lines": 3,
+          "best_raw_qubo_energy": 246.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 6606,
+          "exact_minimum_selected_lines": 3,
+          "best_raw_qubo_energy": 168.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 11777,
+          "exact_minimum_selected_lines": 3,
+          "best_raw_qubo_energy": 144.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 11813,
+          "exact_minimum_selected_lines": 3,
+          "best_raw_qubo_energy": 149.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 16735,
+          "exact_minimum_selected_lines": 3,
+          "best_raw_qubo_energy": 222.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 17077,
+          "exact_minimum_selected_lines": 3,
+          "best_raw_qubo_energy": 66.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 17275,
+          "exact_minimum_selected_lines": 3,
+          "best_raw_qubo_energy": 185.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 23139,
+          "exact_minimum_selected_lines": 3,
+          "best_raw_qubo_energy": 155.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 23184,
+          "exact_minimum_selected_lines": 3,
+          "best_raw_qubo_energy": 208.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        },
+        {
+          "target": 30124,
+          "exact_minimum_selected_lines": 3,
+          "best_raw_qubo_energy": 135.0,
+          "number_of_feasible_projected_reads": 0,
+          "best_projected_weight": null
+        }
+      ]
+    }
+  }
+}

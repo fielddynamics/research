@@ -1,0 +1,129 @@
+{
+  "frequency_projection": {
+    "unperturbed_frequencies": [
+      -11.20380814267137,
+      -0.6961918573286291,
+      1.0
+    ],
+    "exact_frequencies": [
+      "-119/20 - sqrt(11041)/20",
+      "-119/20 + sqrt(11041)/20",
+      "1"
+    ],
+    "same_frequency_matrix_elements": [
+      1.2772744203178228,
+      -0.11060775365115623,
+      -0.16666666666666666
+    ],
+    "cross_frequency_squared_kernel_fraction": 0.777141093634165,
+    "exact_cross_frequency_squared_kernel_fraction": "1158356/1490535",
+    "one_mode_locking_detuning_bound_at_unit_norm": 0.2900188323917137
+  },
+  "kernel_in_mode_basis": [
+    [
+      1.277274420317823,
+      0.15934306460975786,
+      -1.694379815972566
+    ],
+    [
+      0.15934306460975795,
+      -0.1106077536511563,
+      0.1340370400809471
+    ],
+    [
+      -1.6943798159725663,
+      0.13403704008094708,
+      -0.16666666666666669
+    ]
+  ],
+  "projected_winding_locking": [
+    {
+      "detuning": 0.0,
+      "imbalance": 0.0
+    },
+    {
+      "detuning": 0.07250470809792844,
+      "imbalance": 0.35180459953472104
+    },
+    {
+      "detuning": 0.1450094161958569,
+      "imbalance": 0.662861892101106
+    },
+    {
+      "detuning": 0.2610169491525424,
+      "imbalance": 0.9792828279723015
+    },
+    {
+      "detuning": 0.28711864406779664,
+      "imbalance": 0.9997440252727864
+    }
+  ],
+  "phase_average_exchange": [
+    {
+      "preparation": "same_winding_frequency",
+      "leading_average_scaled_flux": 0.0725047080979284,
+      "full_native_runs": [
+        {
+          "initial_amplitude_scale": 0.05,
+          "scaled_mean_occupation_flux": 0.07289952271686724
+        },
+        {
+          "initial_amplitude_scale": 0.02,
+          "scaled_mean_occupation_flux": 0.07256748655587095
+        },
+        {
+          "initial_amplitude_scale": 0.01,
+          "scaled_mean_occupation_flux": 0.07252038875837025
+        },
+        {
+          "initial_amplitude_scale": 0.005,
+          "scaled_mean_occupation_flux": 0.0725086273712801
+        }
+      ]
+    },
+    {
+      "preparation": "single_detuned_pair",
+      "leading_average_scaled_flux": 0.0,
+      "full_native_runs": [
+        {
+          "initial_amplitude_scale": 0.05,
+          "scaled_mean_occupation_flux": 0.00015727750075103595
+        },
+        {
+          "initial_amplitude_scale": 0.02,
+          "scaled_mean_occupation_flux": 1.971338274991505e-05
+        },
+        {
+          "initial_amplitude_scale": 0.01,
+          "scaled_mean_occupation_flux": 4.722617124423745e-06
+        },
+        {
+          "initial_amplitude_scale": 0.005,
+          "scaled_mean_occupation_flux": 1.1500072385630935e-06
+        }
+      ]
+    },
+    {
+      "preparation": "two_frequency_swapped_pair",
+      "leading_average_scaled_flux": 0.9614405869459681,
+      "full_native_runs": [
+        {
+          "initial_amplitude_scale": 0.05,
+          "scaled_mean_occupation_flux": 0.938213413091677
+        },
+        {
+          "initial_amplitude_scale": 0.02,
+          "scaled_mean_occupation_flux": 0.9576962684034687
+        },
+        {
+          "initial_amplitude_scale": 0.01,
+          "scaled_mean_occupation_flux": 0.9605034797476266
+        },
+        {
+          "initial_amplitude_scale": 0.005,
+          "scaled_mean_occupation_flux": 0.9612062429986842
+        }
+      ]
+    }
+  ]
+}

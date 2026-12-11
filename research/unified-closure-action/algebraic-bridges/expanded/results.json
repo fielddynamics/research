@@ -1,0 +1,84 @@
+{
+  "manifest": {
+    "nodes": 51,
+    "edges": 103,
+    "tiers": {
+      "0": 5,
+      "1": 4,
+      "2": 8,
+      "3": 7,
+      "4": 10,
+      "5": 10,
+      "6": 7
+    },
+    "umbrella_modules": 18,
+    "lean_declarations_in_umbrella": 6,
+    "declared_lean_import_edges": 24,
+    "source_lean_import_edges": 20,
+    "lean_import_mismatches": {
+      "TetradScheme": {
+        "direct_imports": [
+          "HalfSpaceTwoBoundedRegions"
+        ],
+        "manifest": [
+          "ForcedTetrahedralFrame",
+          "HalfSpaceTwoBoundedRegions"
+        ]
+      },
+      "GramMatrixTetradEquation": {
+        "direct_imports": [
+          "TetradScheme"
+        ],
+        "manifest": [
+          "ForcedTetrahedralFrame",
+          "HalfSpaceTwoBoundedRegions",
+          "TetradScheme"
+        ]
+      },
+      "BimondInteraction": {
+        "direct_imports": [
+          "AqualEnergy",
+          "TetradScheme"
+        ],
+        "manifest": [
+          "AqualEnergy",
+          "ConstitutiveLaw",
+          "TetradScheme"
+        ]
+      }
+    },
+    "source_commit": "f5f13cef538128ebfcf5a11158127a017b57f153"
+  },
+  "exterior_modes": {
+    "radii_in_transition_units": [
+      0.001,
+      0.1,
+      1.0,
+      10.0,
+      1000.0
+    ],
+    "R_times_DtN_over_mu": {
+      "1": [
+        1.9999999999362577,
+        2.0000000000067213,
+        1.9999999999800933,
+        2.000000000052411,
+        2.0000000000133995
+      ],
+      "2": [
+        3.0000009998879147,
+        3.0095189405482103,
+        3.24279217634652,
+        3.4362774086078307,
+        3.4638176394461855
+      ],
+      "3": [
+        4.000001599794486,
+        4.015465019996527,
+        4.445675146384813,
+        4.84024775624603,
+        4.898377743828919
+      ]
+    }
+  }
+}

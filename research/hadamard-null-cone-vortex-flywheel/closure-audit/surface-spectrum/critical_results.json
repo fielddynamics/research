@@ -1,0 +1,454 @@
+{
+  "onsite_zero_modes_complex": 3,
+  "onsite_positive_gap": 4.395521924169399,
+  "port_minors_unscaled": [
+    "-4 + 4*I",
+    "-4 - 4*I",
+    "-4 - 4*I",
+    "-4 + 4*I"
+  ],
+  "unscaled_port_left_relation": [
+    "-1",
+    "I",
+    "-I",
+    "1"
+  ],
+  "normal_chain_zero_diagonal": 0.28462253149426553,
+  "normal_chain_zero_hopping_magnitude": 0.1423112657471327,
+  "compact_modes": [
+    {
+      "q": [
+        0,
+        0
+      ],
+      "surface_complex_nullity": 2,
+      "interior_complex_nullity": 2
+    },
+    {
+      "q": [
+        0.005,
+        0.0
+      ],
+      "surface_complex_nullity": 2,
+      "interior_complex_nullity": 1,
+      "exposed_wave_weight": 0.500737423872022,
+      "boundary_excess_polar_variation_singular_values": [
+        1.0499087622245509,
+        0.6082547026355096
+      ]
+    },
+    {
+      "q": [
+        0.0,
+        0.005
+      ],
+      "surface_complex_nullity": 2,
+      "interior_complex_nullity": 1,
+      "exposed_wave_weight": 0.49926997883378077,
+      "boundary_excess_polar_variation_singular_values": [
+        1.1859819307230928,
+        0.25527227078782216
+      ]
+    },
+    {
+      "q": [
+        0.1,
+        0.07
+      ],
+      "surface_complex_nullity": 2,
+      "interior_complex_nullity": 1,
+      "exposed_wave_weight": 0.5078197199620088,
+      "boundary_excess_polar_variation_singular_values": [
+        1.148680366100983,
+        0.282068650516543
+      ]
+    },
+    {
+      "q": [
+        0.5,
+        0.15
+      ],
+      "surface_complex_nullity": 2,
+      "interior_complex_nullity": 1,
+      "exposed_wave_weight": 0.5801422941477443,
+      "boundary_excess_polar_variation_singular_values": [
+        1.1444930033005536,
+        0.48908608217188243
+      ]
+    }
+  ],
+  "positive_thresholds": [
+    {
+      "q": [
+        0.0,
+        0.0
+      ],
+      "depth": 16,
+      "bulk_positive_edge": 0.0,
+      "slab_positive_edge": 0.0009816578411876245,
+      "slab_minus_bulk": 0.0009816578411876245
+    },
+    {
+      "q": [
+        0.0,
+        0.0
+      ],
+      "depth": 32,
+      "bulk_positive_edge": 0.0,
+      "slab_positive_edge": 0.0002457825109893645,
+      "slab_minus_bulk": 0.0002457825109893645
+    },
+    {
+      "q": [
+        0.0,
+        0.0
+      ],
+      "depth": 64,
+      "bulk_positive_edge": 0.0,
+      "slab_positive_edge": 6.146861727068662e-05,
+      "slab_minus_bulk": 6.146861727068662e-05
+    },
+    {
+      "q": [
+        0.0,
+        0.0
+      ],
+      "depth": 128,
+      "bulk_positive_edge": 0.0,
+      "slab_positive_edge": 1.536859094845491e-05,
+      "slab_minus_bulk": 1.536859094845491e-05
+    },
+    {
+      "q": [
+        0.005,
+        0.0
+      ],
+      "depth": 16,
+      "bulk_positive_edge": 6.024585996470525e-07,
+      "slab_positive_edge": 0.0009822598169441782,
+      "slab_minus_bulk": 0.000981657358344531
+    },
+    {
+      "q": [
+        0.005,
+        0.0
+      ],
+      "depth": 32,
+      "bulk_positive_edge": 6.024585996470525e-07,
+      "slab_positive_edge": 0.0002463848483709895,
+      "slab_minus_bulk": 0.0002457823897713424
+    },
+    {
+      "q": [
+        0.005,
+        0.0
+      ],
+      "depth": 64,
+      "bulk_positive_edge": 6.024585996470525e-07,
+      "slab_positive_edge": 6.207104553417503e-05,
+      "slab_minus_bulk": 6.146858693452799e-05
+    },
+    {
+      "q": [
+        0.005,
+        0.0
+      ],
+      "depth": 128,
+      "bulk_positive_edge": 6.024585996470525e-07,
+      "slab_positive_edge": 1.5971041961692205e-05,
+      "slab_minus_bulk": 1.5368583362045152e-05
+    },
+    {
+      "q": [
+        0.01,
+        0.0
+      ],
+      "depth": 16,
+      "bulk_positive_edge": 2.4098264605927346e-06,
+      "slab_positive_edge": 0.0009840657362696912,
+      "slab_minus_bulk": 0.0009816559098090984
+    },
+    {
+      "q": [
+        0.01,
+        0.0
+      ],
+      "depth": 32,
+      "bulk_positive_edge": 2.4098264605927346e-06,
+      "slab_positive_edge": 0.00024819185257700263,
+      "slab_minus_bulk": 0.0002457820261164099
+    },
+    {
+      "q": [
+        0.01,
+        0.0
+      ],
+      "depth": 64,
+      "bulk_positive_edge": 2.4098264605927346e-06,
+      "slab_positive_edge": 6.387832238634767e-05,
+      "slab_minus_bulk": 6.146849592575493e-05
+    },
+    {
+      "q": [
+        0.01,
+        0.0
+      ],
+      "depth": 128,
+      "bulk_positive_edge": 2.4098264605927346e-06,
+      "slab_positive_edge": 1.7778387064235394e-05,
+      "slab_minus_bulk": 1.536856060364266e-05
+    },
+    {
+      "q": [
+        0.02,
+        0.0
+      ],
+      "depth": 16,
+      "bulk_positive_edge": 9.639178842721532e-06,
+      "slab_positive_edge": 0.0009912892944053252,
+      "slab_minus_bulk": 0.0009816501155626037
+    },
+    {
+      "q": [
+        0.02,
+        0.0
+      ],
+      "depth": 32,
+      "bulk_positive_edge": 9.639178842721532e-06,
+      "slab_positive_edge": 0.00025541975031155963,
+      "slab_minus_bulk": 0.0002457805714688381
+    },
+    {
+      "q": [
+        0.02,
+        0.0
+      ],
+      "depth": 64,
+      "bulk_positive_edge": 9.639178842721532e-06,
+      "slab_positive_edge": 7.110731072631287e-05,
+      "slab_minus_bulk": 6.146813188359133e-05
+    },
+    {
+      "q": [
+        0.02,
+        0.0
+      ],
+      "depth": 128,
+      "bulk_positive_edge": 9.639178842721532e-06,
+      "slab_positive_edge": 2.5007648409786072e-05,
+      "slab_minus_bulk": 1.536846956706454e-05
+    },
+    {
+      "q": [
+        0.04,
+        0.0
+      ],
+      "depth": 16,
+      "bulk_positive_edge": 3.8554683294653454e-05,
+      "slab_positive_edge": 0.001020181620219208,
+      "slab_minus_bulk": 0.0009816269369245546
+    },
+    {
+      "q": [
+        0.04,
+        0.0
+      ],
+      "depth": 32,
+      "bulk_positive_edge": 3.8554683294653454e-05,
+      "slab_positive_edge": 0.0002843294357688355,
+      "slab_minus_bulk": 0.00024577475247418207
+    },
+    {
+      "q": [
+        0.04,
+        0.0
+      ],
+      "depth": 64,
+      "bulk_positive_edge": 3.8554683294653454e-05,
+      "slab_positive_edge": 0.00010002135891905429,
+      "slab_minus_bulk": 6.146667562440084e-05
+    },
+    {
+      "q": [
+        0.04,
+        0.0
+      ],
+      "depth": 128,
+      "bulk_positive_edge": 3.8554683294653454e-05,
+      "slab_positive_edge": 5.3922788725660856e-05,
+      "slab_minus_bulk": 1.5368105431007402e-05
+    }
+  ],
+  "added_boundary_term": {
+    "added_boundary_stiffness": 0.0005,
+    "finite_slab_green_error": 2.185181529057445e-07,
+    "weighted_density_proxy_at_q_0p005": [
+      159.1506855122448,
+      159.15084755167442,
+      159.14931123042442,
+      159.15092240773214
+    ],
+    "surface_poles": [
+      {
+        "q": [
+          0.005,
+          0.0
+        ],
+        "surface_energy": 1.6914659181333412e-09,
+        "positive_bulk_edge": 6.024585996470525e-07,
+        "energy_over_q_squared": 6.765863672533364e-05,
+        "exposed_polar_port_weight": 0.13531365355637673
+      },
+      {
+        "q": [
+          0.01,
+          0.0
+        ],
+        "surface_energy": 6.786610189073264e-09,
+        "positive_bulk_edge": 2.4098264605927346e-06,
+        "energy_over_q_squared": 6.786610189073263e-05,
+        "exposed_polar_port_weight": 0.13572931493477838
+      },
+      {
+        "q": [
+          0.02,
+          0.0
+        ],
+        "surface_energy": 2.731359729540786e-08,
+        "positive_bulk_edge": 9.639178842721532e-06,
+        "energy_over_q_squared": 6.828399323851964e-05,
+        "exposed_polar_port_weight": 0.13656540791893396
+      },
+      {
+        "q": [
+          0.04,
+          0.0
+        ],
+        "surface_energy": 1.1060175391376721e-07,
+        "positive_bulk_edge": 3.8554683294653454e-05,
+        "energy_over_q_squared": 6.91260961961045e-05,
+        "exposed_polar_port_weight": 0.1382564483650225
+      },
+      {
+        "q": [
+          0.0,
+          0.005
+        ],
+        "surface_energy": 1.7221231689424877e-09,
+        "positive_bulk_edge": 6.024585996783241e-07,
+        "energy_over_q_squared": 6.888492675769951e-05,
+        "exposed_polar_port_weight": 0.1377663082785038
+      },
+      {
+        "q": [
+          0.0,
+          0.01
+        ],
+        "surface_energy": 7.0312147385921355e-09,
+        "positive_bulk_edge": 2.4098264605978567e-06,
+        "energy_over_q_squared": 7.031214738592135e-05,
+        "exposed_polar_port_weight": 0.14062139806891555
+      },
+      {
+        "q": [
+          0.0,
+          0.02
+        ],
+        "surface_energy": 2.9259825888416928e-08,
+        "positive_bulk_edge": 9.639178842694238e-06,
+        "energy_over_q_squared": 7.314956472104232e-05,
+        "exposed_polar_port_weight": 0.1462965277458768
+      },
+      {
+        "q": [
+          0.0,
+          0.04
+        ],
+        "surface_energy": 1.2599996278688631e-07,
+        "positive_bulk_edge": 3.8554683294536374e-05,
+        "energy_over_q_squared": 7.874997674180395e-05,
+        "exposed_polar_port_weight": 0.15750537237216194
+      },
+      {
+        "q": [
+          0.0035355339059327372,
+          0.0035355339059327372
+        ],
+        "surface_energy": 1.7030164527804958e-09,
+        "positive_bulk_edge": 2.2967201146428714e-07,
+        "energy_over_q_squared": 6.812065811121982e-05,
+        "exposed_polar_port_weight": 0.13623649518323927
+      },
+      {
+        "q": [
+          0.0070710678118654745,
+          0.0070710678118654745
+        ],
+        "surface_energy": 6.87873164980833e-09,
+        "positive_bulk_edge": 9.186871454567568e-07,
+        "energy_over_q_squared": 6.878731649808329e-05,
+        "exposed_polar_port_weight": 0.13756898171201287
+      },
+      {
+        "q": [
+          0.014142135623730949,
+          0.014142135623730949
+        ],
+        "surface_energy": 2.8046017308345404e-08,
+        "positive_bulk_edge": 3.6747348494781156e-06,
+        "energy_over_q_squared": 7.011504327086351e-05,
+        "exposed_polar_port_weight": 0.14022073414487407
+      },
+      {
+        "q": [
+          0.028284271247461898,
+          0.028284271247461898
+        ],
+        "surface_energy": 1.1638847805407732e-07,
+        "positive_bulk_edge": 1.4698719683143167e-05,
+        "energy_over_q_squared": 7.274279878379832e-05,
+        "exposed_polar_port_weight": 0.14547150920653698
+      },
+      {
+        "q": [
+          0.0035355339059327372,
+          -0.0035355339059327372
+        ],
+        "surface_energy": 1.684194693198722e-09,
+        "positive_bulk_edge": 9.752447051622706e-07,
+        "energy_over_q_squared": 6.736778772794888e-05,
+        "exposed_polar_port_weight": 0.1347321716709827
+      },
+      {
+        "q": [
+          0.0070710678118654745,
+          -0.0070710678118654745
+        ],
+        "surface_energy": 6.728741752640046e-09,
+        "positive_bulk_edge": 3.9009578860942505e-06,
+        "energy_over_q_squared": 6.728741752640045e-05,
+        "exposed_polar_port_weight": 0.13457212825504786
+      },
+      {
+        "q": [
+          0.014142135623730949,
+          -0.014142135623730949
+        ],
+        "surface_energy": 2.6855479561793605e-08,
+        "positive_bulk_edge": 1.5603496600732432e-05,
+        "energy_over_q_squared": 6.7138698904484e-05,
+        "exposed_polar_port_weight": 0.1342740566579548
+      },
+      {
+        "q": [
+          0.028284271247461898,
+          -0.028284271247461898
+        ],
+        "surface_energy": 1.0701381639857707e-07,
+        "positive_bulk_edge": 6.240862737635992e-05,
+        "energy_over_q_squared": 6.688363524911067e-05,
+        "exposed_polar_port_weight": 0.13376525808607698
+      }
+    ]
+  }
+}

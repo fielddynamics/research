@@ -8,6 +8,12 @@
 
 This folder holds the computing side of GFD: networks of coupled oscillators, built on GFD's coupling and constitutive law, used to solve hard optimisation problems. Its main result is the oscillator Ising machine.
 
+## Latest research · Projective BCH codes and orbit decoding
+
+The [projective BCH study](projective-bch/) connects Proof 26's 21 address orbits to an exact CSS check-space construction. Its `[[64,26,8]]` parent is an extended BCH code. The address three-cycle acts on nine pairs of logical coordinates and fixes eight others. The classical oscillator pilot produced no feasible syndrome in its 30 test cases. The exact reference solves all 512 invariant targets.
+
+[Technical note (PDF)](projective-bch/GFD-quantum-code-context.pdf) · [Python verification](projective-bch/verify_projective_bch.py) · [Benchmark results](projective-bch/oscillator-results.json)
+
 ## The oscillator Ising machine
 
 **[`oscillator ising machine/`](<oscillator ising machine/>)** turns the GFD oscillator into a solver for the problems D-Wave's quantum annealers solve: find spins $s_i = \pm 1$ that minimise
@@ -48,6 +54,7 @@ python benchmark.py                 # writes RESULTS.md, about 8 minutes
 ```
 quantum compute/
 ├── README.md                    this page
+├── projective-bch/               exact code and syndrome benchmark
 ├── oscillator ising machine/    the D-Wave-class solver
 ├── graph solver/                the original graph solver, gate bridge and syntheses
 ├── t-bit algebra/               t-bit theory, verification and experiments

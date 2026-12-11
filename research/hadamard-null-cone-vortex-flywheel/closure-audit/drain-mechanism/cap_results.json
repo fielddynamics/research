@@ -1,0 +1,814 @@
+{
+  "records": [
+    {
+      "q": [
+        0.0025,
+        0.0
+      ],
+      "depth": 1,
+      "cap_static_stiffness": 2.908327396753939e-06,
+      "half_space_static_stiffness": 0.0012331422325475246,
+      "active_positive_edge": 1.5061477864775025e-07,
+      "cap_positive_edge": 2.18946180744278e-07,
+      "matched": {
+        "stiffness": 6.973731469370038e-10,
+        "active_flat_contact_weight": 0.00024135203570278363,
+        "exposed_polar_weight": 0.00023643786096461298,
+        "fraction_of_norm_in_cap": 0.003174574560433243,
+        "stiffness_over_inplane_q_squared": 0.0001115797035099206,
+        "stiffness_over_inplane_q_cubed": 0.04463188140396823
+      },
+      "opposite_chamber_return": {
+        "stiffness": 1.1516043705966485e-07,
+        "active_flat_contact_weight": 0.08357606592419609,
+        "exposed_polar_weight": 0.03671661227165544,
+        "fraction_of_norm_in_cap": 0.5257794938798828,
+        "stiffness_over_inplane_q_squared": 0.018425669929546376,
+        "stiffness_over_inplane_q_cubed": 7.370267971818549
+      },
+      "both_contacts": [
+        {
+          "stiffness": 6.971145036970227e-10,
+          "stiffness_over_q_squared": 0.00011153832059152363,
+          "polar_weight": 0.0004270649517349567
+        },
+        {
+          "stiffness": 1.1516066411307679e-07,
+          "stiffness_over_q_squared": 0.018425706258092284,
+          "polar_weight": 0.03671632651449565
+        }
+      ]
+    },
+    {
+      "q": [
+        0.0025,
+        0.0
+      ],
+      "depth": 2,
+      "cap_static_stiffness": 5.816614027997147e-06,
+      "half_space_static_stiffness": 0.0012331422325475246,
+      "active_positive_edge": 1.5061477864775025e-07,
+      "cap_positive_edge": 2.1894618101331327e-07,
+      "matched": {
+        "stiffness": 1.3857564948254045e-09,
+        "active_flat_contact_weight": 0.00024135203570278363,
+        "exposed_polar_weight": 0.00023364486435689563,
+        "fraction_of_norm_in_cap": 0.006287496324432193,
+        "stiffness_over_inplane_q_squared": 0.0002217210391720647,
+        "stiffness_over_inplane_q_cubed": 0.08868841566882588
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.0025,
+        0.0
+      ],
+      "depth": 4,
+      "cap_static_stiffness": 1.1632935712529994e-05,
+      "half_space_static_stiffness": 0.0012331422325475246,
+      "active_positive_edge": 1.5061477864775025e-07,
+      "cap_positive_edge": 2.1894618089533428e-07,
+      "matched": {
+        "stiffness": 2.736315872037766e-09,
+        "active_flat_contact_weight": 0.00024135203570278363,
+        "exposed_polar_weight": 0.00022822669220740543,
+        "fraction_of_norm_in_cap": 0.01233516436532391,
+        "stiffness_over_inplane_q_squared": 0.00043781053952604256,
+        "stiffness_over_inplane_q_cubed": 0.17512421581041698
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.0025,
+        0.0
+      ],
+      "depth": 8,
+      "cap_static_stiffness": 2.3263668340109405e-05,
+      "half_space_static_stiffness": 0.0012331422325475246,
+      "active_positive_edge": 1.5061477864775025e-07,
+      "cap_positive_edge": 2.1894618065124448e-07,
+      "matched": {
+        "stiffness": 5.337622138963377e-09,
+        "active_flat_contact_weight": 0.00024135203570278363,
+        "exposed_polar_weight": 0.00021800981830098236,
+        "fraction_of_norm_in_cap": 0.02376099762925212,
+        "stiffness_over_inplane_q_squared": 0.0008540195422341403,
+        "stiffness_over_inplane_q_cubed": 0.3416078168936561
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.005,
+        0.0
+      ],
+      "depth": 1,
+      "cap_static_stiffness": 1.1633167991083953e-05,
+      "half_space_static_stiffness": 0.002464759959318698,
+      "active_positive_edge": 6.024585996470525e-07,
+      "cap_positive_edge": 8.75784395883744e-07,
+      "matched": {
+        "stiffness": 5.543005891497571e-09,
+        "active_flat_contact_weight": 0.00048270338165274496,
+        "exposed_polar_weight": 0.0004676349733180308,
+        "fraction_of_norm_in_cap": 0.006287488186897688,
+        "stiffness_over_inplane_q_squared": 0.00022172023565990282,
+        "stiffness_over_inplane_q_cubed": 0.044344047131980556
+      },
+      "opposite_chamber_return": {
+        "stiffness": 4.6023055162721326e-07,
+        "active_flat_contact_weight": 0.08346251644630359,
+        "exposed_polar_weight": 0.036566480519756125,
+        "fraction_of_norm_in_cap": 0.5251118436498462,
+        "stiffness_over_inplane_q_squared": 0.01840922206508853,
+        "stiffness_over_inplane_q_cubed": 3.6818444130177053
+      },
+      "both_contacts": [
+        {
+          "stiffness": 5.538876379448489e-09,
+          "stiffness_over_q_squared": 0.00022155505517793954,
+          "polar_weight": 0.000848499430592096
+        },
+        {
+          "stiffness": 4.6023417535593525e-07,
+          "stiffness_over_q_squared": 0.01840936701423741,
+          "polar_weight": 0.036565334261351896
+        }
+      ]
+    },
+    {
+      "q": [
+        0.005,
+        0.0
+      ],
+      "depth": 2,
+      "cap_static_stiffness": 2.3265683656146595e-05,
+      "half_space_static_stiffness": 0.002464759959318698,
+      "active_positive_edge": 6.024585996470525e-07,
+      "cap_positive_edge": 8.7578439606774e-07,
+      "matched": {
+        "stiffness": 1.0945224338565743e-08,
+        "active_flat_contact_weight": 0.00048270338165274496,
+        "exposed_polar_weight": 0.00045679711872701666,
+        "fraction_of_norm_in_cap": 0.01233514279225095,
+        "stiffness_over_inplane_q_squared": 0.0004378089735426297,
+        "stiffness_over_inplane_q_cubed": 0.08756179470852593
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.005,
+        0.0
+      ],
+      "depth": 4,
+      "cap_static_stiffness": 4.6526690677709274e-05,
+      "half_space_static_stiffness": 0.002464759959318698,
+      "active_positive_edge": 6.024585996470525e-07,
+      "cap_positive_edge": 8.757843963003665e-07,
+      "matched": {
+        "stiffness": 2.1350414255672457e-08,
+        "active_flat_contact_weight": 0.00048270338165274496,
+        "exposed_polar_weight": 0.0004363597123393656,
+        "fraction_of_norm_in_cap": 0.023760906830692003,
+        "stiffness_over_inplane_q_squared": 0.0008540165702268982,
+        "stiffness_over_inplane_q_cubed": 0.17080331404537963
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.005,
+        0.0
+      ],
+      "depth": 8,
+      "cap_static_stiffness": 9.30181529380144e-05,
+      "half_space_static_stiffness": 0.002464759959318698,
+      "active_positive_edge": 6.024585996470525e-07,
+      "cap_positive_edge": 8.757843961406929e-07,
+      "matched": {
+        "stiffness": 4.0707541743523965e-08,
+        "active_flat_contact_weight": 0.00048270338165274496,
+        "exposed_polar_weight": 0.00039983867391085227,
+        "fraction_of_norm_in_cap": 0.044237284603740774,
+        "stiffness_over_inplane_q_squared": 0.0016283016697409586,
+        "stiffness_over_inplane_q_cubed": 0.32566033394819166
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.01,
+        0.0
+      ],
+      "depth": 1,
+      "cap_static_stiffness": 4.653040602842207e-05,
+      "half_space_static_stiffness": 0.004923413987576821,
+      "active_positive_edge": 2.4098264605927346e-06,
+      "cap_positive_edge": 3.5031323095554225e-06,
+      "matched": {
+        "stiffness": 4.3780270683839807e-08,
+        "active_flat_contact_weight": 0.0009654012452557197,
+        "exposed_polar_weight": 0.0009149612117908854,
+        "fraction_of_norm_in_cap": 0.012334910684614295,
+        "stiffness_over_inplane_q_squared": 0.00043780270683839803,
+        "stiffness_over_inplane_q_cubed": 0.0437802706838398
+      },
+      "opposite_chamber_return": {
+        "stiffness": 1.8376107346963745e-06,
+        "active_flat_contact_weight": 0.08323573978192154,
+        "exposed_polar_weight": 0.03626823692110242,
+        "fraction_of_norm_in_cap": 0.5237652602146137,
+        "stiffness_over_inplane_q_squared": 0.018376107346963745,
+        "stiffness_over_inplane_q_cubed": 1.8376107346963741
+      },
+      "both_contacts": [
+        {
+          "stiffness": 4.3714474250682004e-08,
+          "stiffness_over_q_squared": 0.00043714474250682,
+          "polar_weight": 0.0016751691999496374
+        },
+        {
+          "stiffness": 1.8376688398057928e-06,
+          "stiffness_over_q_squared": 0.018376688398057926,
+          "polar_weight": 0.03626363394316958
+        }
+      ]
+    },
+    {
+      "q": [
+        0.01,
+        0.0
+      ],
+      "depth": 2,
+      "cap_static_stiffness": 9.305037677644698e-05,
+      "half_space_static_stiffness": 0.004923413987576821,
+      "active_positive_edge": 2.4098264605927346e-06,
+      "cap_positive_edge": 3.5031323092079624e-06,
+      "matched": {
+        "stiffness": 8.540046845820362e-08,
+        "active_flat_contact_weight": 0.0009654012452557197,
+        "exposed_polar_weight": 0.0008740757368405504,
+        "fraction_of_norm_in_cap": 0.02376045901844644,
+        "stiffness_over_inplane_q_squared": 0.0008540046845820362,
+        "stiffness_over_inplane_q_cubed": 0.08540046845820361
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.01,
+        0.0
+      ],
+      "depth": 4,
+      "cap_static_stiffness": 0.0001860259750789319,
+      "half_space_static_stiffness": 0.004923413987576821,
+      "active_positive_edge": 2.4098264605927346e-06,
+      "cap_positive_edge": 3.503132309633254e-06,
+      "matched": {
+        "stiffness": 1.6282801678824212e-07,
+        "active_flat_contact_weight": 0.0009654012452557197,
+        "exposed_polar_weight": 0.0008010117893877246,
+        "fraction_of_norm_in_cap": 0.04423652822383677,
+        "stiffness_over_inplane_q_squared": 0.0016282801678824213,
+        "stiffness_over_inplane_q_cubed": 0.1628280167882421
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.01,
+        0.0
+      ],
+      "depth": 8,
+      "cap_static_stiffness": 0.0003714896073748152,
+      "half_space_static_stiffness": 0.004923413987576821,
+      "active_positive_edge": 2.4098264605927346e-06,
+      "cap_positive_edge": 3.503132309663767e-06,
+      "matched": {
+        "stiffness": 2.9817355355448534e-07,
+        "active_flat_contact_weight": 0.0009654012452557197,
+        "exposed_polar_weight": 0.0006823228324746298,
+        "fraction_of_norm_in_cap": 0.07758200994384289,
+        "stiffness_over_inplane_q_squared": 0.0029817355355448534,
+        "stiffness_over_inplane_q_cubed": 0.29817355355448527
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.02,
+        0.0
+      ],
+      "depth": 1,
+      "cap_static_stiffness": 0.00018608537694748525,
+      "half_space_static_stiffness": 0.009822342064039058,
+      "active_positive_edge": 9.639178842721532e-06,
+      "cap_positive_edge": 1.401244478352057e-05,
+      "matched": {
+        "stiffness": 3.4158285604305305e-07,
+        "active_flat_contact_weight": 0.0019307583469136368,
+        "exposed_polar_weight": 0.0017535625486464733,
+        "fraction_of_norm_in_cap": 0.02375874326734634,
+        "stiffness_over_inplane_q_squared": 0.0008539571401076326,
+        "stiffness_over_inplane_q_cubed": 0.042697857005381624
+      },
+      "opposite_chamber_return": {
+        "stiffness": 7.323602210897845e-06,
+        "active_flat_contact_weight": 0.08278350279642166,
+        "exposed_polar_weight": 0.035679832788488845,
+        "fraction_of_norm_in_cap": 0.5210271363633588,
+        "stiffness_over_inplane_q_squared": 0.018309005527244612,
+        "stiffness_over_inplane_q_cubed": 0.9154502763622304
+      },
+      "both_contacts": [
+        {
+          "stiffness": 3.405387147045521e-07,
+          "stiffness_over_q_squared": 0.0008513467867613802,
+          "polar_weight": 0.0032682660617516976
+        },
+        {
+          "stiffness": 7.324535615361533e-06,
+          "stiffness_over_q_squared": 0.01831133903840383,
+          "polar_weight": 0.03566127927735742
+        }
+      ]
+    },
+    {
+      "q": [
+        0.02,
+        0.0
+      ],
+      "depth": 2,
+      "cap_static_stiffness": 0.00037200391896007306,
+      "half_space_static_stiffness": 0.009822342064039058,
+      "active_positive_edge": 9.639178842721532e-06,
+      "cap_positive_edge": 1.4012444783771021e-05,
+      "matched": {
+        "stiffness": 6.512776633452818e-07,
+        "active_flat_contact_weight": 0.0019307583469136368,
+        "exposed_polar_weight": 0.0016073519641476167,
+        "fraction_of_norm_in_cap": 0.0442335741248851,
+        "stiffness_over_inplane_q_squared": 0.0016281941583632046,
+        "stiffness_over_inplane_q_cubed": 0.08140970791816021
+      },
+      "opposite_chamber_return": {
+        "stiffness": 9.608393578548928e-06,
+        "active_flat_contact_weight": 0.08278350279642166,
+        "exposed_polar_weight": 0.022652141470921965,
+        "fraction_of_norm_in_cap": 0.6702025767476343,
+        "stiffness_over_inplane_q_squared": 0.024020983946372317,
+        "stiffness_over_inplane_q_cubed": 1.2010491973186157
+      }
+    },
+    {
+      "q": [
+        0.02,
+        0.0
+      ],
+      "depth": 4,
+      "cap_static_stiffness": 0.0007428144366261705,
+      "half_space_static_stiffness": 0.009822342064039058,
+      "active_positive_edge": 9.639178842721532e-06,
+      "cap_positive_edge": 1.4012444783834991e-05,
+      "matched": {
+        "stiffness": 1.1926367933729674e-06,
+        "active_flat_contact_weight": 0.0019307583469136368,
+        "exposed_polar_weight": 0.0013697827552786991,
+        "fraction_of_norm_in_cap": 0.07757745767571267,
+        "stiffness_over_inplane_q_squared": 0.0029815919834324184,
+        "stiffness_over_inplane_q_cubed": 0.1490795991716209
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.02,
+        0.0
+      ],
+      "depth": 8,
+      "cap_static_stiffness": 0.0014767145210083756,
+      "half_space_static_stiffness": 0.009822342064039058,
+      "active_positive_edge": 9.639178842721532e-06,
+      "cap_positive_edge": 1.4012444783753896e-05,
+      "matched": {
+        "stiffness": 2.046270885384338e-06,
+        "active_flat_contact_weight": 0.0019307583469136368,
+        "exposed_polar_weight": 0.0010391292471675136,
+        "fraction_of_norm_in_cap": 0.12364215089290911,
+        "stiffness_over_inplane_q_squared": 0.005115677213460845,
+        "stiffness_over_inplane_q_cubed": 0.2557838606730422
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.0017677669529663686,
+        0.0017677669529663686
+      ],
+      "depth": 1,
+      "cap_static_stiffness": 1.454166642650077e-06,
+      "half_space_static_stiffness": 0.0008721210113623046,
+      "active_positive_edge": 5.74180141033534e-08,
+      "cap_positive_edge": 1.0947309675870259e-07,
+      "matched": {
+        "stiffness": 3.087425655337351e-10,
+        "active_flat_contact_weight": 0.00021349078194377282,
+        "exposed_polar_weight": 0.0008105340775726894,
+        "fraction_of_norm_in_cap": 0.0028126830379303597,
+        "stiffness_over_inplane_q_squared": 4.9398810485397624e-05,
+        "stiffness_over_inplane_q_cubed": 0.01975952419415905
+      },
+      "opposite_chamber_return": null,
+      "both_contacts": [
+        {
+          "stiffness": 3.085157799288015e-10,
+          "stiffness_over_q_squared": 4.936252478860825e-05,
+          "polar_weight": 0.00045283640961513275
+        }
+      ]
+    },
+    {
+      "q": [
+        0.0017677669529663686,
+        0.0017677669529663686
+      ],
+      "depth": 2,
+      "cap_static_stiffness": 2.9083230824957835e-06,
+      "half_space_static_stiffness": 0.0008721210113623046,
+      "active_positive_edge": 5.74180141033534e-08,
+      "cap_positive_edge": 1.0947309639893863e-07,
+      "matched": {
+        "stiffness": 6.14107705423161e-10,
+        "active_flat_contact_weight": 0.00021349078194377282,
+        "exposed_polar_weight": 0.0008053554455870108,
+        "fraction_of_norm_in_cap": 0.005579589924641359,
+        "stiffness_over_inplane_q_squared": 9.825723286770578e-05,
+        "stiffness_over_inplane_q_cubed": 0.03930289314708231
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.0017677669529663686,
+        0.0017677669529663686
+      ],
+      "depth": 4,
+      "cap_static_stiffness": 5.816573078139854e-06,
+      "half_space_static_stiffness": 0.0008721210113623046,
+      "active_positive_edge": 5.74180141033534e-08,
+      "cap_positive_edge": 1.0947309638754806e-07,
+      "matched": {
+        "stiffness": 1.2149460629717562e-09,
+        "active_flat_contact_weight": 0.00021349078194377282,
+        "exposed_polar_weight": 0.0007952571807389232,
+        "fraction_of_norm_in_cap": 0.010980604399225645,
+        "stiffness_over_inplane_q_squared": 0.00019439137007548103,
+        "stiffness_over_inplane_q_cubed": 0.07775654803019241
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.0017677669529663686,
+        0.0017677669529663686
+      ],
+      "depth": 8,
+      "cap_static_stiffness": 1.1632595343199945e-05,
+      "half_space_static_stiffness": 0.0008721210113623046,
+      "active_positive_edge": 5.74180141033534e-08,
+      "cap_positive_edge": 1.0947309643645962e-07,
+      "matched": {
+        "stiffness": 2.3786535694412038e-09,
+        "active_flat_contact_weight": 0.00021349078194377282,
+        "exposed_polar_weight": 0.0007758958530430574,
+        "fraction_of_norm_in_cap": 0.02127717018400295,
+        "stiffness_over_inplane_q_squared": 0.0003805845711105927,
+        "stiffness_over_inplane_q_cubed": 0.15223382844423708
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.0035355339059327372,
+        0.0035355339059327372
+      ],
+      "depth": 1,
+      "cap_static_stiffness": 5.816631199826846e-06,
+      "half_space_static_stiffness": 0.0017434800664930426,
+      "active_positive_edge": 2.2967201146428714e-07,
+      "cap_positive_edge": 4.37892307411959e-07,
+      "matched": {
+        "stiffness": 2.456425651654764e-09,
+        "active_flat_contact_weight": 0.0004269811294787288,
+        "exposed_polar_weight": 0.0016093087930633874,
+        "fraction_of_norm_in_cap": 0.00557962743124877,
+        "stiffness_over_inplane_q_squared": 9.825702606619058e-05,
+        "stiffness_over_inplane_q_cubed": 0.019651405213238115
+      },
+      "opposite_chamber_return": null,
+      "both_contacts": [
+        {
+          "stiffness": 2.452841119675975e-09,
+          "stiffness_over_q_squared": 9.811364478703903e-05,
+          "polar_weight": 0.000897750427835583
+        }
+      ]
+    },
+    {
+      "q": [
+        0.0035355339059327372,
+        0.0035355339059327372
+      ],
+      "depth": 2,
+      "cap_static_stiffness": 1.1633099305204976e-05,
+      "half_space_static_stiffness": 0.0017434800664930426,
+      "active_positive_edge": 2.2967201146428714e-07,
+      "cap_positive_edge": 4.378923071691027e-07,
+      "matched": {
+        "stiffness": 4.859774161098013e-09,
+        "active_flat_contact_weight": 0.0004269811294787288,
+        "exposed_polar_weight": 0.001589118546423275,
+        "fraction_of_norm_in_cap": 0.01098056066416037,
+        "stiffness_over_inplane_q_squared": 0.00019439096644392057,
+        "stiffness_over_inplane_q_cubed": 0.03887819328878411
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.0035355339059327372,
+        0.0035355339059327372
+      ],
+      "depth": 4,
+      "cap_static_stiffness": 2.326502933531417e-05,
+      "half_space_static_stiffness": 0.0017434800664930426,
+      "active_positive_edge": 2.2967201146428714e-07,
+      "cap_positive_edge": 4.378923073824302e-07,
+      "matched": {
+        "stiffness": 9.514595005078837e-09,
+        "active_flat_contact_weight": 0.0004269811294787288,
+        "exposed_polar_weight": 0.0015504447351673309,
+        "fraction_of_norm_in_cap": 0.021277139709366167,
+        "stiffness_over_inplane_q_squared": 0.00038058380020315356,
+        "stiffness_over_inplane_q_cubed": 0.07611676004063071
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.0035355339059327372,
+        0.0035355339059327372
+      ],
+      "depth": 8,
+      "cap_static_stiffness": 4.652124815166359e-05,
+      "half_space_static_stiffness": 0.0017434800664930426,
+      "active_positive_edge": 2.2967201146428714e-07,
+      "cap_positive_edge": 4.37892307425564e-07,
+      "matched": {
+        "stiffness": 1.826333953613889e-08,
+        "active_flat_contact_weight": 0.0004269811294787288,
+        "exposed_polar_weight": 0.0014792718327465602,
+        "fraction_of_norm_in_cap": 0.040040857624292374,
+        "stiffness_over_inplane_q_squared": 0.0007305335814455558,
+        "stiffness_over_inplane_q_cubed": 0.14610671628911115
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.0070710678118654745,
+        0.0070710678118654745
+      ],
+      "depth": 1,
+      "cap_static_stiffness": 2.3265958330815567e-05,
+      "half_space_static_stiffness": 0.0034839094761373217,
+      "active_positive_edge": 9.186871454567568e-07,
+      "cap_positive_edge": 1.7515679140350203e-06,
+      "matched": {
+        "stiffness": 1.9438934398951547e-08,
+        "active_flat_contact_weight": 0.0008539587867552422,
+        "exposed_polar_weight": 0.003172669551233871,
+        "fraction_of_norm_in_cap": 0.010980448409608745,
+        "stiffness_over_inplane_q_squared": 0.00019438934398951553,
+        "stiffness_over_inplane_q_cubed": 0.01943893439895155
+      },
+      "opposite_chamber_return": null,
+      "both_contacts": [
+        {
+          "stiffness": 1.9382949868749994e-08,
+          "stiffness_over_q_squared": 0.00019382949868749998,
+          "polar_weight": 0.0017646157425642147
+        }
+      ]
+    },
+    {
+      "q": [
+        0.0070710678118654745,
+        0.0070710678118654745
+      ],
+      "depth": 2,
+      "cap_static_stiffness": 4.6529307496887675e-05,
+      "half_space_static_stiffness": 0.0034839094761373217,
+      "active_positive_edge": 9.186871454567568e-07,
+      "cap_positive_edge": 1.751567913668513e-06,
+      "matched": {
+        "stiffness": 3.805807059276172e-08,
+        "active_flat_contact_weight": 0.0008539587867552422,
+        "exposed_polar_weight": 0.003095498530557396,
+        "fraction_of_norm_in_cap": 0.021276906885939112,
+        "stiffness_over_inplane_q_squared": 0.0003805807059276173,
+        "stiffness_over_inplane_q_cubed": 0.03805807059276173
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.0070710678118654745,
+        0.0070710678118654745
+      ],
+      "depth": 4,
+      "cap_static_stiffness": 9.303991240221907e-05,
+      "half_space_static_stiffness": 0.0034839094761373217,
+      "active_positive_edge": 9.186871454567568e-07,
+      "cap_positive_edge": 1.7515679137992508e-06,
+      "matched": {
+        "stiffness": 7.30527931221148e-08,
+        "active_flat_contact_weight": 0.0008539587867552422,
+        "exposed_polar_weight": 0.0029534831670808386,
+        "fraction_of_norm_in_cap": 0.04004046707986522,
+        "stiffness_over_inplane_q_squared": 0.0007305279312211482,
+        "stiffness_over_inplane_q_cubed": 0.07305279312211481
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.0070710678118654745,
+        0.0070710678118654745
+      ],
+      "depth": 8,
+      "cap_static_stiffness": 0.0001859390206553856,
+      "half_space_static_stiffness": 0.0034839094761373217,
+      "active_positive_edge": 9.186871454567568e-07,
+      "cap_positive_edge": 1.7515679138840301e-06,
+      "matched": {
+        "stiffness": 1.353194527291594e-07,
+        "active_flat_contact_weight": 0.0008539587867552422,
+        "exposed_polar_weight": 0.002710164739517892,
+        "fraction_of_norm_in_cap": 0.07149524969443592,
+        "stiffness_over_inplane_q_squared": 0.0013531945272915943,
+        "stiffness_over_inplane_q_cubed": 0.13531945272915943
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.014142135623730949,
+        0.014142135623730949
+      ],
+      "depth": 1,
+      "cap_static_stiffness": 9.305477009167152e-05,
+      "half_space_static_stiffness": 0.006955594133310371,
+      "active_positive_edge": 3.6747348494781156e-06,
+      "cap_positive_edge": 7.006250543858358e-06,
+      "matched": {
+        "stiffness": 1.5222733045392984e-07,
+        "active_flat_contact_weight": 0.0017078897953012515,
+        "exposed_polar_weight": 0.006169495300447845,
+        "fraction_of_norm_in_cap": 0.02127605053030676,
+        "stiffness_over_inplane_q_squared": 0.0003805683261348247,
+        "stiffness_over_inplane_q_cubed": 0.019028416306741236
+      },
+      "opposite_chamber_return": null,
+      "both_contacts": [
+        {
+          "stiffness": 1.5137285397333926e-07,
+          "stiffness_over_q_squared": 0.00037843213493334824,
+          "polar_weight": 0.0034115916829723443
+        }
+      ]
+    },
+    {
+      "q": [
+        0.014142135623730949,
+        0.014142135623730949
+      ],
+      "depth": 2,
+      "cap_static_stiffness": 0.00018606780989202345,
+      "half_space_static_stiffness": 0.006955594133310371,
+      "active_positive_edge": 3.6747348494781156e-06,
+      "cap_positive_edge": 7.006250544077001e-06,
+      "matched": {
+        "stiffness": 2.922021301356944e-07,
+        "active_flat_contact_weight": 0.0017078897953012515,
+        "exposed_polar_weight": 0.005886779579382374,
+        "fraction_of_norm_in_cap": 0.04003895726205117,
+        "stiffness_over_inplane_q_squared": 0.0007305053253392361,
+        "stiffness_over_inplane_q_cubed": 0.03652526626696181
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.014142135623730949,
+        0.014142135623730949
+      ],
+      "depth": 4,
+      "cap_static_stiffness": 0.00037183676071059424,
+      "half_space_static_stiffness": 0.006955594133310371,
+      "active_positive_edge": 3.6747348494781156e-06,
+      "cap_positive_edge": 7.006250544104423e-06,
+      "matched": {
+        "stiffness": 5.4126251314607e-07,
+        "active_flat_contact_weight": 0.0017078897953012515,
+        "exposed_polar_weight": 0.005402363473442852,
+        "fraction_of_norm_in_cap": 0.07149286000844222,
+        "stiffness_over_inplane_q_squared": 0.0013531562828651752,
+        "stiffness_over_inplane_q_cubed": 0.06765781414325876
+      },
+      "opposite_chamber_return": null
+    },
+    {
+      "q": [
+        0.014142135623730949,
+        0.014142135623730949
+      ],
+      "depth": 8,
+      "cap_static_stiffness": 0.0007414311139034567,
+      "half_space_static_stiffness": 0.006955594133310371,
+      "active_positive_edge": 3.6747348494781156e-06,
+      "cap_positive_edge": 7.0062505443359234e-06,
+      "matched": {
+        "stiffness": 9.450111280687209e-07,
+        "active_flat_contact_weight": 0.0017078897953012515,
+        "exposed_polar_weight": 0.004664226788422455,
+        "fraction_of_norm_in_cap": 0.11697390767868793,
+        "stiffness_over_inplane_q_squared": 0.002362527820171803,
+        "stiffness_over_inplane_q_cubed": 0.11812639100859014
+      },
+      "opposite_chamber_return": null
+    }
+  ],
+  "small_q_exponents": {
+    "cap_static_stiffness": 1.9999560926983995,
+    "half_space_static_stiffness": 0.9986599211649827,
+    "matched": {
+      "stiffness": 2.9861031257231385,
+      "active_flat_contact_weight": 0.999994846167075,
+      "exposed_polar_weight": 0.9761247551533551
+    },
+    "opposite_chamber_return": {
+      "stiffness": 1.998057057549208,
+      "active_flat_contact_weight": -0.0029433619334364226,
+      "exposed_polar_weight": -0.008863168725448905
+    }
+  },
+  "contact_green_finite_slab_absolute_errors": {
+    "matched": 3.0591706945415353e-10,
+    "opposite_chamber_return": 1.314901965088211e-09
+  },
+  "example_cap_scalar_occupation_per_site": {
+    "matched": 34.50087844758235,
+    "opposite_chamber_return": 28.66261094135319
+  },
+  "one_trace_occupation_geometry": {
+    "matched": {
+      "reference_trace_over_pure_circular_trace_at_same_occupation": 1.6004616862938716,
+      "minimum_scalar_modal_amplitude_at_reference_trace": 2.662213301571791,
+      "minimum_scalar_modal_amplitude_at_pure_circular_trace": 0.0,
+      "unit_occupation_threshold_density_at_zero_for_uniform_compatible_phase": 2.1499195513154756
+    },
+    "opposite_chamber_return": {
+      "reference_trace_over_pure_circular_trace_at_same_occupation": 1.6370714411828813,
+      "minimum_scalar_modal_amplitude_at_reference_trace": 2.70304196600504,
+      "minimum_scalar_modal_amplitude_at_pure_circular_trace": 5.551115123125783e-17,
+      "unit_occupation_threshold_density_at_zero_for_uniform_compatible_phase": 2.184156342981709
+    }
+  },
+  "two_prescribed_traces_determinant_magnitude": 0.0036015261244771225,
+  "rows_from_scalar_and_circular_amplitudes": [
+    [
+      [
+        -0.38802631872632837,
+        0.0
+      ],
+      [
+        -0.18306973225383014,
+        -0.18306973225382986
+      ]
+    ],
+    [
+      [
+        -0.35967637220898246,
+        0.0
+      ],
+      [
+        -0.16313118610321226,
+        -0.1631311861032123
+      ]
+    ]
+  ]
+}

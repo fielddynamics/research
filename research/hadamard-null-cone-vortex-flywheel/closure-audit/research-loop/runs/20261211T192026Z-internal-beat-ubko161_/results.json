@@ -1,0 +1,103 @@
+{
+  "scalar_pilot_frequency": 1.1842009170571073,
+  "balanced_winding_frequency": 1.1,
+  "beat_frequency": 0.0842009170571072,
+  "records": [
+    {
+      "pilot_amplitude": 0.02,
+      "true_handedness": 1,
+      "one_contrast": {
+        "normalized_beat_strength": 0.00033424974783403954
+      },
+      "two_contrasts": {
+        "normalized_beat_strength": 0.058779115032990506,
+        "decoded_handedness": [
+          9.711639361880413e-15,
+          -9.327923852677566e-15,
+          0.9999945104775602
+        ],
+        "error": 5.489522439838801e-06
+      }
+    },
+    {
+      "pilot_amplitude": 0.02,
+      "true_handedness": -1,
+      "one_contrast": {
+        "normalized_beat_strength": 0.0003342497478370131
+      },
+      "two_contrasts": {
+        "normalized_beat_strength": 0.05877911503299267,
+        "decoded_handedness": [
+          -1.0482385673451985e-14,
+          -6.144109457469972e-15,
+          -0.9999945104775599
+        ],
+        "error": 5.4895224400608456e-06
+      }
+    },
+    {
+      "pilot_amplitude": 0.01,
+      "true_handedness": 1,
+      "one_contrast": {
+        "normalized_beat_strength": 0.00016711811901944275
+      },
+      "two_contrasts": {
+        "normalized_beat_strength": 0.05879387022096161,
+        "decoded_handedness": [
+          -5.871011800237756e-15,
+          -1.881327399879657e-14,
+          0.9999996579572143
+        ],
+        "error": 3.4204278565042104e-07
+      }
+    },
+    {
+      "pilot_amplitude": 0.01,
+      "true_handedness": -1,
+      "one_contrast": {
+        "normalized_beat_strength": 0.00016711811903123602
+      },
+      "two_contrasts": {
+        "normalized_beat_strength": 0.0587938702209584,
+        "decoded_handedness": [
+          3.7722144869660717e-14,
+          -1.652731041120561e-14,
+          -0.9999996579572142
+        ],
+        "error": 3.420427857614452e-07
+      }
+    },
+    {
+      "pilot_amplitude": 0.005,
+      "true_handedness": 1,
+      "one_contrast": {
+        "normalized_beat_strength": 8.342197852591484e-05
+      },
+      "two_contrasts": {
+        "normalized_beat_strength": 0.05879750713371902,
+        "decoded_handedness": [
+          6.377268564432968e-15,
+          -1.1329869277807953e-14,
+          0.9999999786364067
+        ],
+        "error": 2.1363593338822944e-08
+      }
+    },
+    {
+      "pilot_amplitude": 0.005,
+      "true_handedness": -1,
+      "one_contrast": {
+        "normalized_beat_strength": 8.342197852296867e-05
+      },
+      "two_contrasts": {
+        "normalized_beat_strength": 0.05879750713372066,
+        "decoded_handedness": [
+          8.159184414279914e-14,
+          -8.199125586467154e-14,
+          -0.9999999786364064
+        ],
+        "error": 2.1363593561176736e-08
+      }
+    }
+  ]
+}

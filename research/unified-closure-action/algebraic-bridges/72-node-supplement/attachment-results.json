@@ -1,0 +1,46 @@
+{
+  "attachment_sha256": {
+    "GFD_72_NODE_DAG_SUMMARY.md": "8472a9f1ce64b94a968f611f35d26c8d2d9213c1363a180259d5724c35da385e",
+    "verify_gfd_algebraic_bridges.py": "ef11c2e59be8c5da3e1196e672073f57fb4eaa9cd9eb976dd60566446ed6bc11",
+    "verify_gfd_dag.py": "fdafdc5dd536de0d7fa399607ba5a17d8258610dd3c98811578b3871cc62f9c2",
+    "ALGEBRAIC_BRIDGES.md": "a588e7c6b93b52d104bf6b69129238118e21f9431d33f74e2b7212f396b5528d",
+    "GFD-TN-001.pdf": "c104ab4dadb20b0728a0c02b54bba788964e562280f80253a574a74db8f89a05"
+  },
+  "tier_counts_declared_in_summary": {
+    "0": 5,
+    "1": 4,
+    "2": 8,
+    "3": 8,
+    "4": 10,
+    "5": 12,
+    "6": 12
+  },
+  "sum_of_declared_tier_counts": 59,
+  "tier_counts_from_catalog_assuming_unchanged_non_bridge_nodes": {
+    "0": 5,
+    "1": 4,
+    "2": 8,
+    "3": 11,
+    "4": 14,
+    "5": 16,
+    "6": 14
+  },
+  "sum_from_catalog_and_baseline": 72,
+  "bridge_runner_counts": {
+    "1": 30,
+    "2": 6,
+    "3": 10,
+    "4": 20,
+    "5": 4,
+    "6": 12,
+    "7": 15,
+    "8": 4
+  },
+  "bridge_runner_total_in_standard_python": 101,
+  "matching_release_copies": {
+    "technical_note": true,
+    "dag_verifier": true,
+    "B1_to_B8_specification": true
+  },
+  "schema_2_edge_manifest": "unavailable"
+}

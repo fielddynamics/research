@@ -8,6 +8,10 @@ This folder collects three stages of research on geometric π addressing, closur
 | II. Unified closure action | Three commuting subcycles whose invariant determinants give α, α⁴ and α¹⁶ (product α²¹), one odds variable for both constitutive responses, a common static generating action, recursive registration with exact charge composition, and the causality and coupling problems still open | [`unification/UNIFIED_CLOSURE_ACTION.md`](unification/UNIFIED_CLOSURE_ACTION.md) | `unification/verify_unified_closure.py` (43 checks) |
 | III. Octal π sweep and gravity | The BBP circular transfer function, circular addressing and binary phase operations, exact settlement after address coverage, angular averaging to the first surviving multipole, and three circular sweeps as projection operators | [`pi_sweep_extension/PI_SWEEP_GRAVITY_BRIDGE.md`](pi_sweep_extension/PI_SWEEP_GRAVITY_BRIDGE.md) | `pi_sweep_extension/verify_pi_sweep.py` (70 checks) |
 
+## Algebraic bridge audit
+
+The [bridge audit](algebraic-bridges/) connects the exterior and bound settlement costs through one auxiliary-clock identity. It also checks the spectral, causal and teleparallel claims and records the evidence behind the [dependency manifest](../../proofs/DAG.md).
+
 ## Reading order
 
 1. [`COMPLETE_ILLUSTRATED_RESEARCH.md`](COMPLETE_ILLUSTRATED_RESEARCH.md) (or its offline [HTML edition](COMPLETE_ILLUSTRATED_RESEARCH.html)) brings all three stages together in one illustrated document: Part I is stage I, Part II is stage II, Part III is stage III, and Part IV adds further visuals.

@@ -1,0 +1,990 @@
+{
+  "full": {
+    "bulk_bottom": -7.4423205673932795,
+    "positive_form_onsite_gap": 1.8389972312572977,
+    "slabs": [
+      {
+        "q": [
+          0.0,
+          0.0
+        ],
+        "depth": 16,
+        "compensated": false,
+        "energy": -7.441475014297491,
+        "bulk_projected_edge": -7.442320567393301,
+        "energy_minus_projected_edge": 0.0008455530958100255,
+        "edge_two_layer_weight": 0.030913358755635348,
+        "layer_ipr": 0.0908874752362216,
+        "exposed_scalar_weight": 6.482349440774406e-05,
+        "exposed_polar_weight": 4.970244333646164e-07
+      },
+      {
+        "q": [
+          0.0,
+          0.0
+        ],
+        "depth": 32,
+        "compensated": false,
+        "energy": -7.442102652340373,
+        "bulk_projected_edge": -7.442320567393301,
+        "energy_minus_projected_edge": 0.00021791505292778623,
+        "edge_two_layer_weight": 0.004140023051145538,
+        "layer_ipr": 0.04616320783789417,
+        "exposed_scalar_weight": 8.487616529283723e-06,
+        "exposed_polar_weight": 6.526643012492474e-08
+      },
+      {
+        "q": [
+          0.0,
+          0.0
+        ],
+        "depth": 64,
+        "compensated": false,
+        "energy": -7.442265256033466,
+        "bulk_projected_edge": -7.442320567393301,
+        "energy_minus_projected_edge": 5.5311359834497864e-05,
+        "edge_two_layer_weight": 0.0005326090280714708,
+        "layer_ipr": 0.023259866770707596,
+        "exposed_scalar_weight": 1.0855700005232686e-06,
+        "exposed_polar_weight": 8.353868917316346e-09
+      },
+      {
+        "q": [
+          0.0,
+          0.0
+        ],
+        "depth": 128,
+        "compensated": false,
+        "energy": -7.442306634387854,
+        "bulk_projected_edge": -7.442320567393301,
+        "energy_minus_projected_edge": 1.3933005447164248e-05,
+        "edge_two_layer_weight": 6.744017458537414e-05,
+        "layer_ipr": 0.011674369350335178,
+        "exposed_scalar_weight": 1.3725356666585507e-07,
+        "exposed_polar_weight": 1.0564192856033927e-09
+      },
+      {
+        "q": [
+          0.0,
+          0.0
+        ],
+        "depth": 16,
+        "compensated": true,
+        "energy": -7.4423205673933,
+        "bulk_projected_edge": -7.442320567393301,
+        "energy_minus_projected_edge": 8.881784197001252e-16,
+        "edge_two_layer_weight": 0.25000000000000766,
+        "layer_ipr": 0.06249999999999998,
+        "exposed_scalar_weight": 0.0024191301302321435,
+        "exposed_polar_weight": 6.018647666166462e-35
+      },
+      {
+        "q": [
+          0.0,
+          0.0
+        ],
+        "depth": 32,
+        "compensated": true,
+        "energy": -7.4423205673933,
+        "bulk_projected_edge": -7.442320567393301,
+        "energy_minus_projected_edge": 8.881784197001252e-16,
+        "edge_two_layer_weight": 0.12499999999998854,
+        "layer_ipr": 0.03125,
+        "exposed_scalar_weight": 0.0012095650651151725,
+        "exposed_polar_weight": 1.1667348900937648e-35
+      },
+      {
+        "q": [
+          0.0,
+          0.0
+        ],
+        "depth": 64,
+        "compensated": true,
+        "energy": -7.4423205673933,
+        "bulk_projected_edge": -7.442320567393301,
+        "energy_minus_projected_edge": 8.881784197001252e-16,
+        "edge_two_layer_weight": 0.06249999999998139,
+        "layer_ipr": 0.015625000000000007,
+        "exposed_scalar_weight": 0.0006047825325563383,
+        "exposed_polar_weight": 1.738259446949865e-35
+      },
+      {
+        "q": [
+          0.0,
+          0.0
+        ],
+        "depth": 128,
+        "compensated": true,
+        "energy": -7.4423205673933,
+        "bulk_projected_edge": -7.442320567393301,
+        "energy_minus_projected_edge": 8.881784197001252e-16,
+        "edge_two_layer_weight": 0.03124999999994935,
+        "layer_ipr": 0.007812500000000003,
+        "exposed_scalar_weight": 0.00030239126627784775,
+        "exposed_polar_weight": 9.65669963878423e-36
+      },
+      {
+        "q": [
+          0.05,
+          0.0
+        ],
+        "depth": 16,
+        "compensated": false,
+        "energy": -7.441423244308154,
+        "bulk_projected_edge": -7.442268780387659,
+        "energy_minus_projected_edge": 0.0008455360795052158,
+        "edge_two_layer_weight": 0.030912886789356903,
+        "layer_ipr": 0.0908876569026231,
+        "exposed_scalar_weight": 6.481484412100143e-05,
+        "exposed_polar_weight": 4.976705673389243e-07
+      },
+      {
+        "q": [
+          0.05,
+          0.0
+        ],
+        "depth": 32,
+        "compensated": false,
+        "energy": -7.442050870251383,
+        "bulk_projected_edge": -7.442268780387659,
+        "energy_minus_projected_edge": 0.0002179101362758118,
+        "edge_two_layer_weight": 0.004139945724886797,
+        "layer_ipr": 0.04616325777711946,
+        "exposed_scalar_weight": 8.486451434599602e-06,
+        "exposed_polar_weight": 6.535112507675528e-08
+      },
+      {
+        "q": [
+          0.05,
+          0.0
+        ],
+        "depth": 64,
+        "compensated": false,
+        "energy": -7.442213470342037,
+        "bulk_projected_edge": -7.442268780387659,
+        "energy_minus_projected_edge": 5.531004562175923e-05,
+        "edge_two_layer_weight": 0.0005325981497004795,
+        "layer_ipr": 0.02325987988627108,
+        "exposed_scalar_weight": 1.085418987619073e-06,
+        "exposed_polar_weight": 8.364697416809566e-09
+      },
+      {
+        "q": [
+          0.05,
+          0.0
+        ],
+        "depth": 128,
+        "compensated": false,
+        "energy": -7.442254847721538,
+        "bulk_projected_edge": -7.442268780387659,
+        "energy_minus_projected_edge": 1.3932666121263537e-05,
+        "edge_two_layer_weight": 6.743873781199305e-05,
+        "layer_ipr": 0.011674372712529758,
+        "exposed_scalar_weight": 1.3723434971991942e-07,
+        "exposed_polar_weight": 1.0577877938261758e-09
+      },
+      {
+        "q": [
+          0.05,
+          0.0
+        ],
+        "depth": 16,
+        "compensated": true,
+        "energy": -7.442268780011393,
+        "bulk_projected_edge": -7.442268780387659,
+        "energy_minus_projected_edge": 3.7626612936492165e-10,
+        "edge_two_layer_weight": 0.24999988959350727,
+        "layer_ipr": 0.06250000000000558,
+        "exposed_scalar_weight": 0.002419139637324688,
+        "exposed_polar_weight": 1.5765416890070807e-08
+      },
+      {
+        "q": [
+          0.05,
+          0.0
+        ],
+        "depth": 32,
+        "compensated": true,
+        "energy": -7.442268780199526,
+        "bulk_projected_edge": -7.442268780387659,
+        "energy_minus_projected_edge": 1.8813306468246083e-10,
+        "edge_two_layer_weight": 0.12499986025051926,
+        "layer_ipr": 0.03125000000001166,
+        "exposed_scalar_weight": 0.0012095689895031082,
+        "exposed_polar_weight": 7.882703052461675e-09
+      },
+      {
+        "q": [
+          0.05,
+          0.0
+        ],
+        "depth": 64,
+        "compensated": true,
+        "energy": -7.442268780293592,
+        "bulk_projected_edge": -7.442268780387659,
+        "energy_minus_projected_edge": 9.406697643044026e-11,
+        "edge_two_layer_weight": 0.06249984440674563,
+        "layer_ipr": 0.015625000000023627,
+        "exposed_scalar_weight": 0.000604783662531232,
+        "exposed_polar_weight": 3.941346105445222e-09
+      },
+      {
+        "q": [
+          0.05,
+          0.0
+        ],
+        "depth": 128,
+        "compensated": true,
+        "energy": -7.442268780340625,
+        "bulk_projected_edge": -7.442268780387659,
+        "energy_minus_projected_edge": 4.703348821522013e-11,
+        "edge_two_layer_weight": 0.03124983619203498,
+        "layer_ipr": 0.007812500000047403,
+        "exposed_scalar_weight": 0.00030239099828199476,
+        "exposed_polar_weight": 1.9706676248969e-09
+      },
+      {
+        "q": [
+          0.15,
+          0.15
+        ],
+        "depth": 16,
+        "compensated": false,
+        "energy": -7.441009261092527,
+        "bulk_projected_edge": -7.44185466027217,
+        "energy_minus_projected_edge": 0.0008453991796422144,
+        "edge_two_layer_weight": 0.030909108221587343,
+        "layer_ipr": 0.09088911151571848,
+        "exposed_scalar_weight": 6.474557569291771e-05,
+        "exposed_polar_weight": 5.028361235845385e-07
+      },
+      {
+        "q": [
+          0.15,
+          0.15
+        ],
+        "depth": 32,
+        "compensated": false,
+        "energy": -7.4416367896707385,
+        "bulk_projected_edge": -7.44185466027217,
+        "energy_minus_projected_edge": 0.0002178706014310805,
+        "edge_two_layer_weight": 0.004139326644855119,
+        "layer_ipr": 0.04616365767203078,
+        "exposed_scalar_weight": 8.477122099268852e-06,
+        "exposed_polar_weight": 6.602820168572476e-08
+      },
+      {
+        "q": [
+          0.15,
+          0.15
+        ],
+        "depth": 64,
+        "compensated": false,
+        "energy": -7.44179936079185,
+        "bulk_projected_edge": -7.44185466027217,
+        "energy_minus_projected_edge": 5.5299480319348504e-05,
+        "edge_two_layer_weight": 0.0005325110562626576,
+        "layer_ipr": 0.023259984914539764,
+        "exposed_scalar_weight": 1.0842097918935198e-06,
+        "exposed_polar_weight": 8.45126215970618e-09
+      },
+      {
+        "q": [
+          0.15,
+          0.15
+        ],
+        "depth": 128,
+        "compensated": false,
+        "energy": -7.4418407303337,
+        "bulk_projected_edge": -7.44185466027217,
+        "energy_minus_projected_edge": 1.3929938469381398e-05,
+        "edge_two_layer_weight": 6.742723482310256e-05,
+        "layer_ipr": 0.011674399637101847,
+        "exposed_scalar_weight": 1.370804762955711e-07,
+        "exposed_polar_weight": 1.0687277682627448e-09
+      },
+      {
+        "q": [
+          0.15,
+          0.15
+        ],
+        "depth": 16,
+        "compensated": true,
+        "energy": -7.441854656889899,
+        "bulk_projected_edge": -7.44185466027217,
+        "energy_minus_projected_edge": 3.3822704637032075e-09,
+        "edge_two_layer_weight": 0.24999900739786363,
+        "layer_ipr": 0.06250000000045072,
+        "exposed_scalar_weight": 0.0024192157234969535,
+        "exposed_polar_weight": 1.4180887057079266e-07
+      },
+      {
+        "q": [
+          0.15,
+          0.15
+        ],
+        "depth": 32,
+        "compensated": true,
+        "energy": -7.44185465858104,
+        "bulk_projected_edge": -7.44185466027217,
+        "energy_minus_projected_edge": 1.6911299027810855e-09,
+        "edge_two_layer_weight": 0.12499874356453218,
+        "layer_ipr": 0.03125000000094341,
+        "exposed_scalar_weight": 0.001209600406704939,
+        "exposed_polar_weight": 7.090399918060089e-08
+      },
+      {
+        "q": [
+          0.15,
+          0.15
+        ],
+        "depth": 64,
+        "compensated": true,
+        "energy": -7.4418546594266095,
+        "bulk_projected_edge": -7.44185466027217,
+        "energy_minus_projected_edge": 8.455600664092344e-10,
+        "edge_two_layer_weight": 0.06249860111314226,
+        "layer_ipr": 0.015625000001909882,
+        "exposed_scalar_weight": 0.0006047927208400089,
+        "exposed_polar_weight": 3.545156120577796e-08
+      },
+      {
+        "q": [
+          0.15,
+          0.15
+        ],
+        "depth": 128,
+        "compensated": true,
+        "energy": -7.441854659849395,
+        "bulk_projected_edge": -7.44185466027217,
+        "energy_minus_projected_edge": 4.22774704134099e-10,
+        "edge_two_layer_weight": 0.03124852726891092,
+        "layer_ipr": 0.007812500003831765,
+        "exposed_scalar_weight": 0.00030238887118549474,
+        "exposed_polar_weight": 1.7725341656945193e-08
+      }
+    ],
+    "surface_green": [
+      {
+        "q": 0.16,
+        "compensated": false,
+        "scalar_green": 1.0281628643384189,
+        "polar_green_trace": 0.523573769103695,
+        "scalar_to_polar_norm": 0.059766489830476666,
+        "example_inplane_read": 0.006353389006732743,
+        "passive_drain_scalar_green_magnitude": 1.0227711228604297
+      },
+      {
+        "q": 0.16,
+        "compensated": true,
+        "scalar_green": 10.511104692461203,
+        "polar_green_trace": 0.5249083186477406,
+        "scalar_to_polar_norm": 0.08491625765451419,
+        "example_inplane_read": 0.07088526407869852,
+        "passive_drain_scalar_green_magnitude": 7.245018806896183
+      },
+      {
+        "q": 0.08,
+        "compensated": false,
+        "scalar_green": 1.0731798915651658,
+        "polar_green_trace": 0.5238582060475216,
+        "scalar_to_polar_norm": 0.0633845565727056,
+        "example_inplane_read": 0.0033963042976412933,
+        "passive_drain_scalar_green_magnitude": 1.067052778898877
+      },
+      {
+        "q": 0.08,
+        "compensated": true,
+        "scalar_green": 21.506292243801575,
+        "polar_green_trace": 0.5245890229292637,
+        "scalar_to_polar_norm": 0.08873357477091262,
+        "example_inplane_read": 0.07430759786492404,
+        "passive_drain_scalar_green_magnitude": 9.06768291528323
+      },
+      {
+        "q": 0.04,
+        "compensated": false,
+        "scalar_green": 1.0963789409931777,
+        "polar_green_trace": 0.5240200153699214,
+        "scalar_to_polar_norm": 0.06532967054261424,
+        "example_inplane_read": 0.001755242923596482,
+        "passive_drain_scalar_green_magnitude": 1.089848264814633
+      },
+      {
+        "q": 0.04,
+        "compensated": true,
+        "scalar_green": 43.518664128141054,
+        "polar_green_trace": 0.5244178095382522,
+        "scalar_to_polar_norm": 0.09071450407849119,
+        "example_inplane_read": 0.0760794926669766,
+        "passive_drain_scalar_green_magnitude": 9.746006272660363
+      },
+      {
+        "q": 0.02,
+        "compensated": false,
+        "scalar_green": 1.108146973780606,
+        "polar_green_trace": 0.5241062438599502,
+        "scalar_to_polar_norm": 0.066338620793348,
+        "example_inplane_read": 0.0008921703745114493,
+        "passive_drain_scalar_green_magnitude": 1.10140503790087
+      },
+      {
+        "q": 0.02,
+        "compensated": true,
+        "scalar_green": 87.55442191673485,
+        "polar_green_trace": 0.5243291420718326,
+        "scalar_to_polar_norm": 0.09172360134301788,
+        "example_inplane_read": 0.0769811234815204,
+        "passive_drain_scalar_green_magnitude": 9.935406323495835
+      },
+      {
+        "q": 0.01,
+        "compensated": false,
+        "scalar_green": 1.1140725347040836,
+        "polar_green_trace": 0.5241507454100137,
+        "scalar_to_polar_norm": 0.0668524981022398,
+        "example_inplane_read": 0.0004497570939229713,
+        "passive_drain_scalar_green_magnitude": 1.1072225355858145
+      },
+      {
+        "q": 0.01,
+        "compensated": true,
+        "scalar_green": 175.63144709914334,
+        "polar_green_trace": 0.524284020901332,
+        "scalar_to_polar_norm": 0.0922328813440648,
+        "example_inplane_read": 0.07743592465214576,
+        "passive_drain_scalar_green_magnitude": 9.983829961034946
+      },
+      {
+        "q": 0.005,
+        "compensated": false,
+        "scalar_green": 1.1170456243176823,
+        "polar_green_trace": 0.5241733502552248,
+        "scalar_to_polar_norm": 0.06711182569958882,
+        "example_inplane_read": 0.00022580086738644545,
+        "passive_drain_scalar_green_magnitude": 1.1101409772391224
+      },
+      {
+        "q": 0.005,
+        "compensated": true,
+        "scalar_green": 351.78825684470473,
+        "polar_green_trace": 0.5242612606060827,
+        "scalar_to_polar_norm": 0.09248871452254959,
+        "example_inplane_read": 0.07766433084321694,
+        "passive_drain_scalar_green_magnitude": 9.99596220535724
+      },
+      {
+        "q": 0.0025,
+        "compensated": false,
+        "scalar_green": 1.118534736564812,
+        "polar_green_trace": 0.5241847421139122,
+        "scalar_to_polar_norm": 0.06724209156131383,
+        "example_inplane_read": 0.00011313155731854473,
+        "passive_drain_scalar_green_magnitude": 1.1116026104210532
+      },
+      {
+        "q": 0.0025,
+        "compensated": true,
+        "scalar_green": 704.1032906019584,
+        "polar_green_trace": 0.5242498301704077,
+        "scalar_to_polar_norm": 0.09261693485027178,
+        "example_inplane_read": 0.07777879019308231,
+        "passive_drain_scalar_green_magnitude": 9.99899160296205
+      }
+    ]
+  },
+  "filtered": {
+    "bulk_bottom": -7.363072671294416,
+    "positive_form_onsite_gap": 1.8514783774604417,
+    "slabs": [
+      {
+        "q": [
+          0.0,
+          0.0
+        ],
+        "depth": 16,
+        "compensated": false,
+        "energy": -7.362361136856509,
+        "bulk_projected_edge": -7.363072671294438,
+        "energy_minus_projected_edge": 0.0007115344379284849,
+        "edge_two_layer_weight": 0.03148768466307057,
+        "layer_ipr": 0.09067839594725502,
+        "exposed_scalar_weight": 7.147693843032999e-05,
+        "exposed_polar_weight": 4.1343424602880554e-07
+      },
+      {
+        "q": [
+          0.0,
+          0.0
+        ],
+        "depth": 32,
+        "compensated": false,
+        "energy": -7.3628888622682895,
+        "bulk_projected_edge": -7.363072671294438,
+        "energy_minus_projected_edge": 0.00018380902614811845,
+        "edge_two_layer_weight": 0.004232862058340951,
+        "layer_ipr": 0.04610860169043496,
+        "exposed_scalar_weight": 9.393956194802118e-06,
+        "exposed_polar_weight": 5.4508859220766664e-08
+      },
+      {
+        "q": [
+          0.0,
+          0.0
+        ],
+        "depth": 64,
+        "compensated": false,
+        "energy": -7.36302596079682,
+        "bulk_projected_edge": -7.363072671294438,
+        "energy_minus_projected_edge": 4.6710497617397095e-05,
+        "edge_two_layer_weight": 0.0005455738253431589,
+        "layer_ipr": 0.023245912381408766,
+        "exposed_scalar_weight": 1.2037200169713748e-06,
+        "exposed_polar_weight": 6.9903928350685425e-09
+      },
+      {
+        "q": [
+          0.0,
+          0.0
+        ],
+        "depth": 128,
+        "compensated": false,
+        "energy": -7.363060897748458,
+        "bulk_projected_edge": -7.363072671294438,
+        "energy_minus_projected_edge": 1.1773545979920641e-05,
+        "edge_two_layer_weight": 6.91458983135511e-05,
+        "layer_ipr": 0.011670842086536104,
+        "exposed_scalar_weight": 1.5233191358075937e-07,
+        "exposed_polar_weight": 8.848264123020123e-10
+      },
+      {
+        "q": [
+          0.0,
+          0.0
+        ],
+        "depth": 16,
+        "compensated": true,
+        "energy": -7.363072671294437,
+        "bulk_projected_edge": -7.363072671294438,
+        "energy_minus_projected_edge": 8.881784197001252e-16,
+        "edge_two_layer_weight": 0.25000000000001654,
+        "layer_ipr": 0.06250000000000004,
+        "exposed_scalar_weight": 0.0025256307929496014,
+        "exposed_polar_weight": 9.476513251911623e-36
+      },
+      {
+        "q": [
+          0.0,
+          0.0
+        ],
+        "depth": 32,
+        "compensated": true,
+        "energy": -7.363072671294437,
+        "bulk_projected_edge": -7.363072671294438,
+        "energy_minus_projected_edge": 8.881784197001252e-16,
+        "edge_two_layer_weight": 0.12500000000000386,
+        "layer_ipr": 0.031250000000000035,
+        "exposed_scalar_weight": 0.0012628153964749191,
+        "exposed_polar_weight": 2.859585948583731e-35
+      },
+      {
+        "q": [
+          0.0,
+          0.0
+        ],
+        "depth": 64,
+        "compensated": true,
+        "energy": -7.363072671294437,
+        "bulk_projected_edge": -7.363072671294438,
+        "energy_minus_projected_edge": 8.881784197001252e-16,
+        "edge_two_layer_weight": 0.06250000000000265,
+        "layer_ipr": 0.015625,
+        "exposed_scalar_weight": 0.0006314076982372661,
+        "exposed_polar_weight": 1.1507171047469008e-35
+      },
+      {
+        "q": [
+          0.0,
+          0.0
+        ],
+        "depth": 128,
+        "compensated": true,
+        "energy": -7.363072671294437,
+        "bulk_projected_edge": -7.363072671294438,
+        "energy_minus_projected_edge": 8.881784197001252e-16,
+        "edge_two_layer_weight": 0.03124999999999035,
+        "layer_ipr": 0.007812499999999998,
+        "exposed_scalar_weight": 0.00031570384911970464,
+        "exposed_polar_weight": 1.386663498175611e-35
+      },
+      {
+        "q": [
+          0.05,
+          0.0
+        ],
+        "depth": 16,
+        "compensated": false,
+        "energy": -7.362317368324805,
+        "bulk_projected_edge": -7.363028884252158,
+        "energy_minus_projected_edge": 0.000711515927352302,
+        "edge_two_layer_weight": 0.031487182671629296,
+        "layer_ipr": 0.09067858615370172,
+        "exposed_scalar_weight": 7.14673690784388e-05,
+        "exposed_polar_weight": 4.1399178677278176e-07
+      },
+      {
+        "q": [
+          0.05,
+          0.0
+        ],
+        "depth": 32,
+        "compensated": false,
+        "energy": -7.362845080472124,
+        "bulk_projected_edge": -7.363028884252158,
+        "energy_minus_projected_edge": 0.00018380378003346465,
+        "edge_two_layer_weight": 0.004232779469399931,
+        "layer_ipr": 0.04610865392072015,
+        "exposed_scalar_weight": 9.392661039203723e-06,
+        "exposed_polar_weight": 5.458223134315796e-08
+      },
+      {
+        "q": [
+          0.05,
+          0.0
+        ],
+        "depth": 64,
+        "compensated": false,
+        "energy": -7.362982175145936,
+        "bulk_projected_edge": -7.363028884252158,
+        "energy_minus_projected_edge": 4.670910622195379e-05,
+        "edge_two_layer_weight": 0.0005455621835928055,
+        "layer_ipr": 0.023245926090679832,
+        "exposed_scalar_weight": 1.2035517466275414e-06,
+        "exposed_polar_weight": 6.999791560229226e-09
+      },
+      {
+        "q": [
+          0.05,
+          0.0
+        ],
+        "depth": 128,
+        "compensated": false,
+        "energy": -7.363017111064172,
+        "bulk_projected_edge": -7.363028884252158,
+        "energy_minus_projected_edge": 1.1773187985397726e-05,
+        "edge_two_layer_weight": 6.914435924998088e-05,
+        "layer_ipr": 0.01167084559989976,
+        "exposed_scalar_weight": 1.5231047540535243e-07,
+        "exposed_polar_weight": 8.860153317348586e-10
+      },
+      {
+        "q": [
+          0.05,
+          0.0
+        ],
+        "depth": 16,
+        "compensated": true,
+        "energy": -7.363028884252157,
+        "bulk_projected_edge": -7.363028884252158,
+        "energy_minus_projected_edge": 8.881784197001252e-16,
+        "edge_two_layer_weight": 0.2500000000000042,
+        "layer_ipr": 0.06250000000000004,
+        "exposed_scalar_weight": 0.0025256356899056656,
+        "exposed_polar_weight": 1.321772578287519e-08
+      },
+      {
+        "q": [
+          0.05,
+          0.0
+        ],
+        "depth": 32,
+        "compensated": true,
+        "energy": -7.363028884252157,
+        "bulk_projected_edge": -7.363028884252158,
+        "energy_minus_projected_edge": 8.881784197001252e-16,
+        "edge_two_layer_weight": 0.12499999999997469,
+        "layer_ipr": 0.031249999999999986,
+        "exposed_scalar_weight": 0.0012628178449529627,
+        "exposed_polar_weight": 6.608862891438122e-09
+      },
+      {
+        "q": [
+          0.05,
+          0.0
+        ],
+        "depth": 64,
+        "compensated": true,
+        "energy": -7.363028884252157,
+        "bulk_projected_edge": -7.363028884252158,
+        "energy_minus_projected_edge": 8.881784197001252e-16,
+        "edge_two_layer_weight": 0.06250000000000527,
+        "layer_ipr": 0.015624999999999991,
+        "exposed_scalar_weight": 0.0006314089224762948,
+        "exposed_polar_weight": 3.304431445718214e-09
+      },
+      {
+        "q": [
+          0.05,
+          0.0
+        ],
+        "depth": 128,
+        "compensated": true,
+        "energy": -7.363028884252157,
+        "bulk_projected_edge": -7.363028884252158,
+        "energy_minus_projected_edge": 8.881784197001252e-16,
+        "edge_two_layer_weight": 0.03124999999999355,
+        "layer_ipr": 0.007812499999999998,
+        "exposed_scalar_weight": 0.00031570446123702897,
+        "exposed_polar_weight": 1.652215722853217e-09
+      },
+      {
+        "q": [
+          0.15,
+          0.15
+        ],
+        "depth": 16,
+        "compensated": false,
+        "energy": -7.361967379190396,
+        "bulk_projected_edge": -7.362678746394836,
+        "energy_minus_projected_edge": 0.0007113672044400943,
+        "edge_two_layer_weight": 0.0314831633762712,
+        "layer_ipr": 0.09068010926613759,
+        "exposed_scalar_weight": 7.139074219645911e-05,
+        "exposed_polar_weight": 4.184483555838381e-07
+      },
+      {
+        "q": [
+          0.15,
+          0.15
+        ],
+        "depth": 32,
+        "compensated": false,
+        "energy": -7.362494984751578,
+        "bulk_projected_edge": -7.362678746394836,
+        "energy_minus_projected_edge": 0.00018376164325850652,
+        "edge_two_layer_weight": 0.004232118202014789,
+        "layer_ipr": 0.046109072190593514,
+        "exposed_scalar_weight": 9.382290398573568e-06,
+        "exposed_polar_weight": 5.5168693526748224e-08
+      },
+      {
+        "q": [
+          0.15,
+          0.15
+        ],
+        "depth": 64,
+        "compensated": false,
+        "energy": -7.362632048462806,
+        "bulk_projected_edge": -7.362678746394836,
+        "energy_minus_projected_edge": 4.6697932030603795e-05,
+        "edge_two_layer_weight": 0.0005454689710556585,
+        "layer_ipr": 0.023246035880473484,
+        "exposed_scalar_weight": 1.2022043842041078e-06,
+        "exposed_polar_weight": 7.07491404085198e-09
+      },
+      {
+        "q": [
+          0.15,
+          0.15
+        ],
+        "depth": 128,
+        "compensated": false,
+        "energy": -7.362666976081701,
+        "bulk_projected_edge": -7.362678746394836,
+        "energy_minus_projected_edge": 1.177031313570609e-05,
+        "edge_two_layer_weight": 6.913203634574446e-05,
+        "layer_ipr": 0.01167087373687909,
+        "exposed_scalar_weight": 1.521388184291851e-07,
+        "exposed_polar_weight": 8.955180817508722e-10
+      },
+      {
+        "q": [
+          0.15,
+          0.15
+        ],
+        "depth": 16,
+        "compensated": true,
+        "energy": -7.3626787463948355,
+        "bulk_projected_edge": -7.362678746394836,
+        "energy_minus_projected_edge": 8.881784197001252e-16,
+        "edge_two_layer_weight": 0.24999999999999703,
+        "layer_ipr": 0.06249999999999997,
+        "exposed_scalar_weight": 0.002525674889702687,
+        "exposed_polar_weight": 1.1887818367998663e-07
+      },
+      {
+        "q": [
+          0.15,
+          0.15
+        ],
+        "depth": 32,
+        "compensated": true,
+        "energy": -7.3626787463948355,
+        "bulk_projected_edge": -7.362678746394836,
+        "energy_minus_projected_edge": 8.881784197001252e-16,
+        "edge_two_layer_weight": 0.12500000000001568,
+        "layer_ipr": 0.03125000000000001,
+        "exposed_scalar_weight": 0.00126283744485091,
+        "exposed_polar_weight": 5.943909183997316e-08
+      },
+      {
+        "q": [
+          0.15,
+          0.15
+        ],
+        "depth": 64,
+        "compensated": true,
+        "energy": -7.3626787463948355,
+        "bulk_projected_edge": -7.362678746394836,
+        "energy_minus_projected_edge": 8.881784197001252e-16,
+        "edge_two_layer_weight": 0.06249999999999712,
+        "layer_ipr": 0.015624999999999997,
+        "exposed_scalar_weight": 0.0006314187224260967,
+        "exposed_polar_weight": 2.9719545920016844e-08
+      },
+      {
+        "q": [
+          0.15,
+          0.15
+        ],
+        "depth": 128,
+        "compensated": true,
+        "energy": -7.3626787463948355,
+        "bulk_projected_edge": -7.362678746394836,
+        "energy_minus_projected_edge": 8.881784197001252e-16,
+        "edge_two_layer_weight": 0.0312499999999926,
+        "layer_ipr": 0.007812500000000005,
+        "exposed_scalar_weight": 0.0003157093612148958,
+        "exposed_polar_weight": 1.4859772960095238e-08
+      }
+    ],
+    "surface_green": [
+      {
+        "q": 0.16,
+        "compensated": false,
+        "scalar_green": 1.2752341833065661,
+        "polar_green_trace": 0.5333842973067657,
+        "scalar_to_polar_norm": 0.06600006592279253,
+        "example_inplane_read": 0.007229095689473982,
+        "passive_drain_scalar_green_magnitude": 1.264989890728597
+      },
+      {
+        "q": 0.16,
+        "compensated": true,
+        "scalar_green": 12.951569500884583,
+        "polar_green_trace": 0.5346623853260529,
+        "scalar_to_polar_norm": 0.0939226185342138,
+        "example_inplane_read": 0.07843337853815371,
+        "passive_drain_scalar_green_magnitude": 7.915224076735573
+      },
+      {
+        "q": 0.08,
+        "compensated": false,
+        "scalar_green": 1.334129313243055,
+        "polar_green_trace": 0.5336639499761527,
+        "scalar_to_polar_norm": 0.07010140548227654,
+        "example_inplane_read": 0.003869841660630787,
+        "passive_drain_scalar_green_magnitude": 1.3224124046616852
+      },
+      {
+        "q": 0.08,
+        "compensated": true,
+        "scalar_green": 26.528061559741452,
+        "polar_green_trace": 0.5343458550745088,
+        "scalar_to_polar_norm": 0.09814712697574093,
+        "example_inplane_read": 0.08222131758162073,
+        "passive_drain_scalar_green_magnitude": 9.357250418356054
+      },
+      {
+        "q": 0.04,
+        "compensated": false,
+        "scalar_green": 1.3645434564824406,
+        "polar_green_trace": 0.5338237266016193,
+        "scalar_to_polar_norm": 0.07231383855849081,
+        "example_inplane_read": 0.002001416883338154,
+        "passive_drain_scalar_green_magnitude": 1.3520143985578672
+      },
+      {
+        "q": 0.04,
+        "compensated": true,
+        "scalar_green": 53.70818621161603,
+        "polar_green_trace": 0.5341761027378007,
+        "scalar_to_polar_norm": 0.10033944999548085,
+        "example_inplane_read": 0.08418256995188515,
+        "passive_drain_scalar_green_magnitude": 9.831044337347715
+      },
+      {
+        "q": 0.02,
+        "compensated": false,
+        "scalar_green": 1.379987896684769,
+        "polar_green_trace": 0.5339090492167047,
+        "scalar_to_polar_norm": 0.07346342052334269,
+        "example_inplane_read": 0.0010176709091891125,
+        "passive_drain_scalar_green_magnitude": 1.3670326283911922
+      },
+      {
+        "q": 0.02,
+        "compensated": true,
+        "scalar_green": 108.08202410959993,
+        "polar_green_trace": 0.5340881864318884,
+        "scalar_to_polar_norm": 0.10145625531279633,
+        "example_inplane_read": 0.08518057273355376,
+        "passive_drain_scalar_green_magnitude": 9.957470952924009
+      },
+      {
+        "q": 0.01,
+        "compensated": false,
+        "scalar_green": 1.3877688361451672,
+        "polar_green_trace": 0.5339531282804044,
+        "scalar_to_polar_norm": 0.07404942788271379,
+        "example_inplane_read": 0.0005131186340128222,
+        "passive_drain_scalar_green_magnitude": 1.3745952797738903
+      },
+      {
+        "q": 0.01,
+        "compensated": true,
+        "scalar_green": 216.8364972582801,
+        "polar_green_trace": 0.5340434461376837,
+        "scalar_to_polar_norm": 0.10201990017806503,
+        "example_inplane_read": 0.08568399027167267,
+        "passive_drain_scalar_green_magnitude": 9.989382722814959
+      },
+      {
+        "q": 0.005,
+        "compensated": false,
+        "scalar_green": 1.3916739023169489,
+        "polar_green_trace": 0.5339755298662345,
+        "scalar_to_polar_norm": 0.07434528307766,
+        "example_inplane_read": 0.00025763544760899445,
+        "passive_drain_scalar_green_magnitude": 1.3783898874644465
+      },
+      {
+        "q": 0.005,
+        "compensated": true,
+        "scalar_green": 434.3488486485524,
+        "polar_green_trace": 0.5340208776222208,
+        "scalar_to_polar_norm": 0.10230304480778159,
+        "example_inplane_read": 0.08593681339959425,
+        "passive_drain_scalar_green_magnitude": 9.997350767670051
+      },
+      {
+        "q": 0.0025,
+        "compensated": false,
+        "scalar_green": 1.3936300737945801,
+        "polar_green_trace": 0.5339868221386888,
+        "scalar_to_polar_norm": 0.07449392951810568,
+        "example_inplane_read": 0.00012908742437830082,
+        "passive_drain_scalar_green_magnitude": 1.3802904987443512
+      },
+      {
+        "q": 0.0025,
+        "compensated": true,
+        "scalar_green": 869.3753034196554,
+        "polar_green_trace": 0.53400954341412,
+        "scalar_to_polar_norm": 0.10244495445158663,
+        "example_inplane_read": 0.08606350959559582,
+        "passive_drain_scalar_green_magnitude": 9.999338526707763
+      }
+    ]
+  }
+}

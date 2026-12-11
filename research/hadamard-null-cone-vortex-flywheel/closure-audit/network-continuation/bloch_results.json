@@ -1,0 +1,472 @@
+{
+  "full": {
+    "occupation_ratio": 1.1,
+    "total_axial_cost": 0.24972863361827077,
+    "real_space_error": 2.496403084251142e-10,
+    "unrepaired_zone_center_growth": 1.2099050328038523,
+    "repaired_zone_center_growth": 5.785372474608963e-07,
+    "largest_sampled_growth": {
+      "angles": [
+        3.141592653589793,
+        3.141592653589793,
+        -2.617993877991494
+      ],
+      "growth_rate": 0.641903721671342
+    },
+    "sample_count": 943,
+    "ray_probes": [
+      {
+        "angles": [
+          0.001,
+          0.0,
+          0.0
+        ],
+        "growth_rate": 0.0009597182650333637
+      },
+      {
+        "angles": [
+          0.003,
+          0.0,
+          0.0
+        ],
+        "growth_rate": 0.0028790192839782966
+      },
+      {
+        "angles": [
+          0.01,
+          0.0,
+          0.0
+        ],
+        "growth_rate": 0.009591623868602276
+      },
+      {
+        "angles": [
+          0.03,
+          0.0,
+          0.0
+        ],
+        "growth_rate": 0.028642620370556208
+      },
+      {
+        "angles": [
+          0.1,
+          0.0,
+          0.0
+        ],
+        "growth_rate": 0.09126781045509699
+      },
+      {
+        "angles": [
+          0.3,
+          0.0,
+          0.0
+        ],
+        "growth_rate": 0.22480893566979523
+      },
+      {
+        "angles": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "growth_rate": 0.46864010455858734
+      },
+      {
+        "angles": [
+          3.141592653589793,
+          0.0,
+          0.0
+        ],
+        "growth_rate": 0.6418593313676989
+      },
+      {
+        "angles": [
+          0.001,
+          0.001,
+          0.0
+        ],
+        "growth_rate": 0.0013640696193834502
+      },
+      {
+        "angles": [
+          0.003,
+          0.003,
+          0.0
+        ],
+        "growth_rate": 0.004091773974955727
+      },
+      {
+        "angles": [
+          0.01,
+          0.01,
+          0.0
+        ],
+        "growth_rate": 0.013622840560636144
+      },
+      {
+        "angles": [
+          0.03,
+          0.03,
+          0.0
+        ],
+        "growth_rate": 0.0404522350534537
+      },
+      {
+        "angles": [
+          0.1,
+          0.1,
+          0.0
+        ],
+        "growth_rate": 0.12347246213644908
+      },
+      {
+        "angles": [
+          0.3,
+          0.3,
+          0.0
+        ],
+        "growth_rate": 0.2771685401873128
+      },
+      {
+        "angles": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "growth_rate": 0.5240063729243423
+      },
+      {
+        "angles": [
+          3.141592653589793,
+          3.141592653589793,
+          0.0
+        ],
+        "growth_rate": 0.5878029601850867
+      },
+      {
+        "angles": [
+          0.001,
+          0.001,
+          0.001
+        ],
+        "growth_rate": 0.0009597182897480754
+      },
+      {
+        "angles": [
+          0.003,
+          0.003,
+          0.003
+        ],
+        "growth_rate": 0.002879019251151173
+      },
+      {
+        "angles": [
+          0.01,
+          0.01,
+          0.01
+        ],
+        "growth_rate": 0.009591623859877258
+      },
+      {
+        "angles": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "growth_rate": 0.028642620370984567
+      },
+      {
+        "angles": [
+          0.1,
+          0.1,
+          0.1
+        ],
+        "growth_rate": 0.09126781045471911
+      },
+      {
+        "angles": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "growth_rate": 0.22480893566968446
+      },
+      {
+        "angles": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "growth_rate": 0.468640104558582
+      },
+      {
+        "angles": [
+          3.141592653589793,
+          3.141592653589793,
+          3.141592653589793
+        ],
+        "growth_rate": 0.641859331367703
+      }
+    ],
+    "long_wavelength_winding_phase": {
+      "probe": [
+        0.001,
+        0.0,
+        0.0
+      ],
+      "growth_rate": 0.0009597182556160987,
+      "squared_winding_phase_overlap": 0.9999996883127232,
+      "growth_at_eight_times_pair_cost": 0.0009718340638415062,
+      "pure_winding_frequency_derivative_in_occupation": -4.089968207845433
+    },
+    "local_winding_cost": {
+      "local_winding_cost": 0.5145,
+      "total_axial_mismatch_cost": 0.24972863361827077,
+      "largest_sampled_growth": 5.715855878355368e-11,
+      "sample_count": 943,
+      "real_space_error": 4.574367551413161e-10
+    },
+    "critical_read": {
+      "local_winding_cost": 0.48999999999999994,
+      "per_cell_scalar_occupation": 12.538132637782013,
+      "per_cell_total_occupation": 30.493997478935576,
+      "isotropic_susceptibility": 11.819685626686294,
+      "real_space_error": 3.559748051884526e-10
+    }
+  },
+  "filtered": {
+    "occupation_ratio": 1.1,
+    "total_axial_cost": 0.2500075206611181,
+    "real_space_error": 1.6056489471338864e-10,
+    "unrepaired_zone_center_growth": 1.182802638881213,
+    "repaired_zone_center_growth": 6.423843701523213e-07,
+    "largest_sampled_growth": {
+      "angles": [
+        0.5235987755982988,
+        3.141592653589793,
+        0.0
+      ],
+      "growth_rate": 0.6213350734908403
+    },
+    "sample_count": 943,
+    "ray_probes": [
+      {
+        "angles": [
+          0.001,
+          0.0,
+          0.0
+        ],
+        "growth_rate": 0.0007527468752360257
+      },
+      {
+        "angles": [
+          0.003,
+          0.0,
+          0.0
+        ],
+        "growth_rate": 0.002258201555472942
+      },
+      {
+        "angles": [
+          0.01,
+          0.0,
+          0.0
+        ],
+        "growth_rate": 0.007525885532535522
+      },
+      {
+        "angles": [
+          0.03,
+          0.0,
+          0.0
+        ],
+        "growth_rate": 0.022539596315165267
+      },
+      {
+        "angles": [
+          0.1,
+          0.0,
+          0.0
+        ],
+        "growth_rate": 0.07378497117053198
+      },
+      {
+        "angles": [
+          0.3,
+          0.0,
+          0.0
+        ],
+        "growth_rate": 0.19827235427326828
+      },
+      {
+        "angles": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "growth_rate": 0.4476046318086645
+      },
+      {
+        "angles": [
+          3.141592653589793,
+          0.0,
+          0.0
+        ],
+        "growth_rate": 0.6210191620035406
+      },
+      {
+        "angles": [
+          0.001,
+          0.001,
+          0.0
+        ],
+        "growth_rate": 0.001071423463082539
+      },
+      {
+        "angles": [
+          0.003,
+          0.003,
+          0.0
+        ],
+        "growth_rate": 0.003214126208107308
+      },
+      {
+        "angles": [
+          0.01,
+          0.01,
+          0.0
+        ],
+        "growth_rate": 0.010708314892679021
+      },
+      {
+        "angles": [
+          0.03,
+          0.03,
+          0.0
+        ],
+        "growth_rate": 0.03198380810371461
+      },
+      {
+        "angles": [
+          0.1,
+          0.1,
+          0.0
+        ],
+        "growth_rate": 0.10204464617268204
+      },
+      {
+        "angles": [
+          0.3,
+          0.3,
+          0.0
+        ],
+        "growth_rate": 0.2501983495899801
+      },
+      {
+        "angles": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "growth_rate": 0.500998141539312
+      },
+      {
+        "angles": [
+          3.141592653589793,
+          3.141592653589793,
+          0.0
+        ],
+        "growth_rate": 0.5712507930656234
+      },
+      {
+        "angles": [
+          0.001,
+          0.001,
+          0.001
+        ],
+        "growth_rate": 0.0007527469038259742
+      },
+      {
+        "angles": [
+          0.003,
+          0.003,
+          0.003
+        ],
+        "growth_rate": 0.0022582015274951075
+      },
+      {
+        "angles": [
+          0.01,
+          0.01,
+          0.01
+        ],
+        "growth_rate": 0.007525885534870124
+      },
+      {
+        "angles": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "growth_rate": 0.0225395963151254
+      },
+      {
+        "angles": [
+          0.1,
+          0.1,
+          0.1
+        ],
+        "growth_rate": 0.07378497117022677
+      },
+      {
+        "angles": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "growth_rate": 0.1982723542732314
+      },
+      {
+        "angles": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "growth_rate": 0.44760463180866383
+      },
+      {
+        "angles": [
+          3.141592653589793,
+          3.141592653589793,
+          3.141592653589793
+        ],
+        "growth_rate": 0.6210191620035457
+      }
+    ],
+    "long_wavelength_winding_phase": {
+      "probe": [
+        0.001,
+        0.0,
+        0.0
+      ],
+      "growth_rate": 0.0007527469068861605,
+      "squared_winding_phase_overlap": 0.9999997957594189,
+      "growth_at_eight_times_pair_cost": 0.0007615339403173849,
+      "pure_winding_frequency_derivative_in_occupation": -2.6984754085401628
+    },
+    "local_winding_cost": {
+      "local_winding_cost": 0.5145,
+      "total_axial_mismatch_cost": 0.0,
+      "largest_sampled_growth": 2.187825276355096e-08,
+      "sample_count": 943,
+      "real_space_error": 3.5506531048667966e-10
+    },
+    "critical_read": {
+      "local_winding_cost": 0.48999999999999994,
+      "per_cell_scalar_occupation": 12.554560484271711,
+      "per_cell_total_occupation": 30.255119166955073,
+      "isotropic_susceptibility": 13.062434498020004,
+      "real_space_error": 3.1304114855856824e-10
+    }
+  }
+}

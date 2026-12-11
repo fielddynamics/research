@@ -1,0 +1,454 @@
+{
+  "phase": {
+    "full_quadratic_port_weight": "4*m**2*qi**2/3 + 2*m*qi**2*w/3 + 8*qi**2*v**2/27 + 2*qi**2*w**2/3 - 8*v**2/9",
+    "filtered_quadratic_port_weight": "qi**2*(m + 2*w)**2/6"
+  },
+  "full": {
+    "bare_dimer": {
+      "frequency": -7.183172683312749,
+      "spectral_gap": 0.1803458921283836,
+      "one_origin_polar_read_norm": 0.0071474880217187,
+      "susceptibility_eigenvalues": [
+        0.029705153214715417,
+        0.030142290381353548,
+        0.03014229038135355
+      ]
+    },
+    "bare_four_bond_cell": {
+      "frequency": -7.442320567393281,
+      "spectral_gap": 0.698801487324582,
+      "one_origin_polar_read_norm": 1.88109865116967e-17,
+      "susceptibility_eigenvalues": [
+        0.026039567090079492,
+        0.026039567090079492,
+        0.026039567090079492
+      ]
+    },
+    "axial_four_bond_cell": [
+      {
+        "frequency": -7.442320567393281,
+        "resolvent": 0.1780226339177978,
+        "resolvent_squared": 0.04963957729924121,
+        "norm_ratio": 1.01,
+        "odd_to_even_polar_resolvent_ratio": 0.9447552910766589,
+        "scalar_odd_resolvent": 0.25043879377623873,
+        "per_cell_norm_threshold": 17.955864841153552,
+        "one_origin_polar_read_norm": 0.5645301157166006,
+        "one_origin_axial_read_norm": 11.463802560482073,
+        "smallest_absolute_ring_mean": 0.014414548624013812,
+        "stationary_residual": 9.319820925870624e-14,
+        "susceptibility": [
+          [
+            5.741816949010904,
+            -1.7726253173471867e-14,
+            6.336923401612673e-15
+          ],
+          [
+            -1.7822774392675867e-14,
+            5.8290008786902145,
+            7.704124843543928e-15
+          ],
+          [
+            6.702223531155192e-15,
+            7.688495977455794e-15,
+            0.16926976584867834
+          ]
+        ],
+        "susceptibility_eigenvalues": [
+          0.1692697658486786,
+          5.741816949010905,
+          5.829000878690213
+        ],
+        "response_per_total_norm_eigenvalues": [
+          0.0046668269408231475,
+          0.1583039114668229,
+          0.1607076030522296
+        ],
+        "smallest_absolute_odd_hessian_eigenvalue": 0.23763046699887136,
+        "scalar_to_vortex_exchange_curvature_per_cell": -0.19972885852906583,
+        "scalar_tangent_curvature_per_cell": 13.713833730630958,
+        "max_growth_even_and_odd": [
+          6.499970952080839e-07,
+          1.2099050328038505
+        ],
+        "optional_axial_mismatch_cost_threshold": 0.23783679392216264,
+        "optional_axial_mismatch_cost_max_growth_odd": 3.4191399711502868e-15
+      },
+      {
+        "frequency": -7.442320567393281,
+        "resolvent": 0.1780226339177978,
+        "resolvent_squared": 0.04963957729924121,
+        "norm_ratio": 1.1,
+        "odd_to_even_polar_resolvent_ratio": 0.9447552910766589,
+        "scalar_odd_resolvent": 0.25043879377623873,
+        "per_cell_norm_threshold": 17.955864841153552,
+        "one_origin_polar_read_norm": 1.7852009734228753,
+        "one_origin_axial_read_norm": 11.463802560482073,
+        "smallest_absolute_ring_mean": 0.014414548624013812,
+        "stationary_residual": 1.0142505731103347e-13,
+        "susceptibility": [
+          [
+            5.740513554059457,
+            -1.7952756782389445e-14,
+            4.663286286551563e-15
+          ],
+          [
+            -1.817703099853891e-14,
+            6.612352850852588,
+            6.616304800966458e-15
+          ],
+          [
+            5.3165741894879034e-15,
+            6.460016140085e-15,
+            1.6926976584867814
+          ]
+        ],
+        "susceptibility_eigenvalues": [
+          1.6926976584867814,
+          5.740513554059457,
+          6.612352850852583
+        ],
+        "response_per_total_norm_eigenvalues": [
+          0.04284995645664878,
+          0.14531877833998363,
+          0.1673890374423551
+        ],
+        "smallest_absolute_odd_hessian_eigenvalue": 0.23763046699887544,
+        "scalar_to_vortex_exchange_curvature_per_cell": -0.19972885852906583,
+        "scalar_tangent_curvature_per_cell": 13.713833730630958,
+        "max_growth_even_and_odd": [
+          6.948135473095606e-07,
+          1.2099050328038523
+        ],
+        "optional_axial_mismatch_cost_threshold": 0.23783679392216264,
+        "optional_axial_mismatch_cost_max_growth_odd": 2.775557561562893e-15
+      },
+      {
+        "frequency": -7.442320567393281,
+        "resolvent": 0.1780226339177978,
+        "resolvent_squared": 0.04963957729924121,
+        "norm_ratio": 1.5,
+        "odd_to_even_polar_resolvent_ratio": 0.9447552910766589,
+        "scalar_odd_resolvent": 0.25043879377623873,
+        "per_cell_norm_threshold": 17.955864841153552,
+        "one_origin_polar_read_norm": 3.991830730072342,
+        "one_origin_axial_read_norm": 11.463802560482073,
+        "smallest_absolute_ring_mean": 0.014414548624013812,
+        "stationary_residual": 1.3091625397326813e-13,
+        "susceptibility": [
+          [
+            5.734720687608581,
+            -1.772335393276219e-14,
+            -4.24172192746333e-15
+          ],
+          [
+            -1.8758475661116163e-14,
+            10.09391717157425,
+            1.7815490561777063e-15
+          ],
+          [
+            -2.2026235410203526e-15,
+            1.0001057517703502e-15,
+            8.463488292433897
+          ]
+        ],
+        "susceptibility_eigenvalues": [
+          5.734720687608581,
+          8.463488292433897,
+          10.093917171574246
+        ],
+        "response_per_total_norm_eigenvalues": [
+          0.1064595651307758,
+          0.15711650700771207,
+          0.18738384850613848
+        ],
+        "smallest_absolute_odd_hessian_eigenvalue": 0.2376304669988729,
+        "scalar_to_vortex_exchange_curvature_per_cell": -0.19972885852906583,
+        "scalar_tangent_curvature_per_cell": 13.713833730630958,
+        "max_growth_even_and_odd": [
+          6.523385139347983e-07,
+          1.2099050328038508
+        ],
+        "optional_axial_mismatch_cost_threshold": 0.23783679392216264,
+        "optional_axial_mismatch_cost_max_growth_odd": 5.065392549852277e-16
+      },
+      {
+        "frequency": -7.442320567393281,
+        "resolvent": 0.1780226339177978,
+        "resolvent_squared": 0.04963957729924121,
+        "norm_ratio": 2.0,
+        "odd_to_even_polar_resolvent_ratio": 0.9447552910766589,
+        "scalar_odd_resolvent": 0.25043879377623873,
+        "per_cell_norm_threshold": 17.955864841153552,
+        "one_origin_polar_read_norm": 5.645301157165999,
+        "one_origin_axial_read_norm": 11.463802560482073,
+        "smallest_absolute_ring_mean": 0.014414548624013803,
+        "stationary_residual": 1.5793717468284085e-13,
+        "susceptibility": [
+          [
+            5.727479604544986,
+            -1.764663346038133e-14,
+            -1.5551785639781266e-14
+          ],
+          [
+            -1.909281734715013e-14,
+            14.445872572476326,
+            -4.261895624808227e-15
+          ],
+          [
+            -1.2286512044014203e-14,
+            -5.824782233623003e-15,
+            16.92697658486779
+          ]
+        ],
+        "susceptibility_eigenvalues": [
+          5.727479604544986,
+          14.445872572476326,
+          16.92697658486779
+        ],
+        "response_per_total_norm_eigenvalues": [
+          0.0797438560494454,
+          0.20113028111248954,
+          0.23567476051156802
+        ],
+        "smallest_absolute_odd_hessian_eigenvalue": 0.23763046699887277,
+        "scalar_to_vortex_exchange_curvature_per_cell": -0.19972885852906583,
+        "scalar_tangent_curvature_per_cell": 13.713833730630958,
+        "max_growth_even_and_odd": [
+          6.468914906285341e-07,
+          1.209905032803851
+        ],
+        "optional_axial_mismatch_cost_threshold": 0.23783679392216264,
+        "optional_axial_mismatch_cost_max_growth_odd": 2.6645352591003757e-15
+      }
+    ],
+    "resolvent_ratio_certificate": [
+      0.944755048349113,
+      0.9447555273527134
+    ]
+  },
+  "filtered": {
+    "bare_dimer": {
+      "frequency": -7.156613914539626,
+      "spectral_gap": 0.14029501970732738,
+      "one_origin_polar_read_norm": 0.005965461634366265,
+      "susceptibility_eigenvalues": [
+        0.030418842123029387,
+        0.030905932158190288,
+        0.030905932158190298
+      ]
+    },
+    "bare_four_bond_cell": {
+      "frequency": -7.363072671294416,
+      "spectral_gap": 0.5497513115902652,
+      "one_origin_polar_read_norm": 1.9904744925466613e-17,
+      "susceptibility_eigenvalues": [
+        0.027730925450676753,
+        0.02773092545067676,
+        0.02773092545067676
+      ]
+    },
+    "axial_four_bond_cell": [
+      {
+        "frequency": -7.363072671294416,
+        "resolvent": 0.1812193865554291,
+        "resolvent_squared": 0.0516175066109015,
+        "norm_ratio": 1.01,
+        "odd_to_even_polar_resolvent_ratio": 0.9466945337168018,
+        "scalar_odd_resolvent": 0.2820375452434402,
+        "per_cell_norm_threshold": 17.70055868268338,
+        "one_origin_polar_read_norm": 0.5676335258663524,
+        "one_origin_axial_read_norm": 11.261578384751854,
+        "smallest_absolute_ring_mean": 0.01577721318448685,
+        "stationary_residual": 1.020646898905303e-13,
+        "susceptibility": [
+          [
+            6.352229757336971,
+            -2.1507227529125248e-14,
+            9.682921370406557e-15
+          ],
+          [
+            -2.1439477647087793e-14,
+            6.446980342575706,
+            1.0815400499005827e-14
+          ],
+          [
+            9.06856289699621e-15,
+            1.0837584205069644e-14,
+            0.18416605556249843
+          ]
+        ],
+        "susceptibility_eigenvalues": [
+          0.1841660555624981,
+          6.352229757336973,
+          6.446980342575706
+        ],
+        "response_per_total_norm_eigenvalues": [
+          0.005150759152257369,
+          0.17765926223435705,
+          0.18030924809961074
+        ],
+        "smallest_absolute_odd_hessian_eigenvalue": 0.2207226530872756,
+        "scalar_to_vortex_exchange_curvature_per_cell": -0.1983447271934211,
+        "scalar_tangent_curvature_per_cell": 13.770095186481042,
+        "max_growth_even_and_odd": [
+          6.489704891807831e-07,
+          1.1828026388812198
+        ],
+        "optional_axial_mismatch_cost_threshold": 0.23810240062963625,
+        "optional_axial_mismatch_cost_max_growth_odd": 3.552713678800501e-15
+      },
+      {
+        "frequency": -7.363072671294416,
+        "resolvent": 0.1812193865554291,
+        "resolvent_squared": 0.0516175066109015,
+        "norm_ratio": 1.1,
+        "odd_to_even_polar_resolvent_ratio": 0.9466945337168018,
+        "scalar_odd_resolvent": 0.2820375452434402,
+        "per_cell_norm_threshold": 17.70055868268338,
+        "one_origin_polar_read_norm": 1.7950148180097747,
+        "one_origin_axial_read_norm": 11.261578384751854,
+        "smallest_absolute_ring_mean": 0.01577721318448683,
+        "stationary_residual": 1.0940120172182196e-13,
+        "susceptibility": [
+          [
+            6.350914955733726,
+            -2.1919493825547032e-14,
+            7.425559077223827e-15
+          ],
+          [
+            -2.1589091879723888e-14,
+            7.298420808121088,
+            9.139651106817357e-15
+          ],
+          [
+            5.823882981233632e-15,
+            9.36148816745579e-15,
+            1.8416605556249814
+          ]
+        ],
+        "susceptibility_eigenvalues": [
+          1.841660555624981,
+          6.350914955733728,
+          7.298420808121081
+        ],
+        "response_per_total_norm_eigenvalues": [
+          0.04729333403436311,
+          0.16308974067342155,
+          0.18742142907256967
+        ],
+        "smallest_absolute_odd_hessian_eigenvalue": 0.22072265308727854,
+        "scalar_to_vortex_exchange_curvature_per_cell": -0.1983447271934211,
+        "scalar_tangent_curvature_per_cell": 13.770095186481042,
+        "max_growth_even_and_odd": [
+          6.182825967677808e-07,
+          1.1828026388812105
+        ],
+        "optional_axial_mismatch_cost_threshold": 0.23810240062963625,
+        "optional_axial_mismatch_cost_max_growth_odd": 2.282896094385478e-15
+      },
+      {
+        "frequency": -7.363072671294416,
+        "resolvent": 0.1812193865554291,
+        "resolvent_squared": 0.0516175066109015,
+        "norm_ratio": 1.5,
+        "odd_to_even_polar_resolvent_ratio": 0.9466945337168018,
+        "scalar_odd_resolvent": 0.2820375452434402,
+        "per_cell_norm_threshold": 17.70055868268338,
+        "one_origin_polar_read_norm": 4.013775153689268,
+        "one_origin_axial_read_norm": 11.261578384751854,
+        "smallest_absolute_ring_mean": 0.01577721318448679,
+        "stationary_residual": 1.3551485260047732e-13,
+        "susceptibility": [
+          [
+            6.345071393052649,
+            -2.2585761069128684e-14,
+            -3.002813140338945e-15
+          ],
+          [
+            -2.1831470803456587e-14,
+            11.082600654989434,
+            1.6918760304242574e-15
+          ],
+          [
+            -7.017883319850245e-15,
+            2.8010613336166334e-15,
+            9.208302778124898
+          ]
+        ],
+        "susceptibility_eigenvalues": [
+          6.345071393052649,
+          9.208302778124898,
+          11.08260065498944
+        ],
+        "response_per_total_norm_eigenvalues": [
+          0.11948909837254819,
+          0.17340889145933128,
+          0.20870528916942513
+        ],
+        "smallest_absolute_odd_hessian_eigenvalue": 0.22072265308728506,
+        "scalar_to_vortex_exchange_curvature_per_cell": -0.1983447271934211,
+        "scalar_tangent_curvature_per_cell": 13.770095186481042,
+        "max_growth_even_and_odd": [
+          6.938243449485123e-07,
+          1.1828026388812136
+        ],
+        "optional_axial_mismatch_cost_threshold": 0.23810240062963625,
+        "optional_axial_mismatch_cost_max_growth_odd": 1.5543122344752192e-15
+      },
+      {
+        "frequency": -7.363072671294416,
+        "resolvent": 0.1812193865554291,
+        "resolvent_squared": 0.0516175066109015,
+        "norm_ratio": 2.0,
+        "odd_to_even_polar_resolvent_ratio": 0.9466945337168018,
+        "scalar_odd_resolvent": 0.2820375452434402,
+        "per_cell_norm_threshold": 17.70055868268338,
+        "one_origin_polar_read_norm": 5.676335258663517,
+        "one_origin_axial_read_norm": 11.261578384751854,
+        "smallest_absolute_ring_mean": 0.01577721318448679,
+        "stationary_residual": 1.6457233599995038e-13,
+        "susceptibility": [
+          [
+            6.337766939701302,
+            -2.22156110439986e-14,
+            -1.5948816692001843e-14
+          ],
+          [
+            -2.1961212350082054e-14,
+            15.812825463574875,
+            -7.61784281506723e-15
+          ],
+          [
+            -2.2746044125359717e-14,
+            -5.3994722086822975e-15,
+            18.416605556249802
+          ]
+        ],
+        "susceptibility_eigenvalues": [
+          6.337766939701302,
+          15.812825463574876,
+          18.4166055562498
+        ],
+        "response_per_total_norm_eigenvalues": [
+          0.08951365679069777,
+          0.22333794298601306,
+          0.260113337188997
+        ],
+        "smallest_absolute_odd_hessian_eigenvalue": 0.22072265308729372,
+        "scalar_to_vortex_exchange_curvature_per_cell": -0.1983447271934211,
+        "scalar_tangent_curvature_per_cell": 13.770095186481042,
+        "max_growth_even_and_odd": [
+          6.665680071301882e-07,
+          1.1828026388812196
+        ],
+        "optional_axial_mismatch_cost_threshold": 0.23810240062963625,
+        "optional_axial_mismatch_cost_max_growth_odd": 1.609823385706477e-15
+      }
+    ],
+    "resolvent_ratio_certificate": [
+      0.9466942789727198,
+      0.9466947729242814
+    ]
+  }
+}

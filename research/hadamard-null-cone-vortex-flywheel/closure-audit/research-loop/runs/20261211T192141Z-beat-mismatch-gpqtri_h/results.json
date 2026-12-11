@@ -1,0 +1,21 @@
+{
+  "coherent_mismatch_stiffness": 0.006914577562200649,
+  "runs": [
+    {
+      "quartic_intensity_contrast_included": false,
+      "minimum_occupation_outside_one_orientation": 0.24999999996373695,
+      "maximum_occupation_outside_one_orientation": 0.25000000002268413,
+      "maximum_spatial_gram_drift": 7.252642930666335e-11,
+      "maximum_norm_error": 1.4505263656872103e-10,
+      "maximum_energy_error": 2.0059552977014228e-12
+    },
+    {
+      "quartic_intensity_contrast_included": true,
+      "minimum_occupation_outside_one_orientation": 0.2254950436539358,
+      "maximum_occupation_outside_one_orientation": 0.28940280721105616,
+      "maximum_spatial_gram_drift": 0.06303092114514468,
+      "maximum_norm_error": 2.357247730344625e-10,
+      "maximum_energy_error": 3.523905126034954e-12
+    }
+  ]
+}

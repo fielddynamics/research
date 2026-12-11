@@ -19,6 +19,8 @@ Proofs marked **+ Lean** also have a `lean/` folder with a Lean 4 / Mathlib form
 
 **New readers:** begin with [Proof 25, the convergence synthesis](tetrad-flywheel-convergence/), then follow its source/premise table. [Root reading path](../README.md#reading-path-from-the-tetrad-to-the-collective-flywheel) · [Focused convergence diagram](../diagrams/gfd-tetrad-flywheel-convergence.svg).
 
+The [dependency graph](DAG.md) records formal proof dependencies, direct Lean imports, and the seven research results added in December 2026.
+
 | Proof | Result | Checks |
 |---|---|---|
 | [`half-space-two-bounded-regions/`](half-space-two-bounded-regions/) | Letter 1's Route 1 as a standalone proof. The four tetrahedral projections $v_a$ satisfy one relation, $\sum v_a = 0$; of the $2^4 = 16$ half-space selections $\pm v_a \le 1$, a region is bounded exactly when all four signs agree, so exactly two close: TetA and its parity image TetB, the tetrahedra on $-\mathbf n_a$ and $\mathbf n_a$. Their intersection is the regular octahedron $|x|+|y|+|z| \le 1$, their union the stellated octahedron, and each face of TetA splits into a core and three corners, sixteen convex channels. Every statement is also machine-checked in Lean 4, all fourteen mixed selections by one explicit escape ray | 29/29 + Lean |

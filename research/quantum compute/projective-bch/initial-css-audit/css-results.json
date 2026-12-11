@@ -1,0 +1,67 @@
+{
+  "field_address_space": {
+    "points": 64,
+    "fixed_points": 1,
+    "length_three_orbits": 21
+  },
+  "walsh_reed_muller": {
+    "parameters": [
+      64,
+      20,
+      8
+    ],
+    "x_rank": 22,
+    "z_rank": 22,
+    "distinct_weight_at_most_three_syndromes_for_x_errors": 43745,
+    "distinct_weight_at_most_three_syndromes_for_z_errors": 43745,
+    "omega_permutation_preserves_both_stabilizer_spaces": true,
+    "logical_weight_eight_support": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63
+    ]
+  },
+  "symplectically_invariant_subcode": {
+    "parameters": [
+      64,
+      21,
+      8
+    ],
+    "x_rank": 21,
+    "z_rank": 22,
+    "distinct_weight_at_most_three_syndromes_for_x_errors": 43745,
+    "distinct_weight_at_most_three_syndromes_for_z_errors": 43745,
+    "omega_permutation_preserves_both_stabilizer_spaces": true,
+    "logical_weight_eight_support": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63
+    ]
+  },
+  "extra_logical_pair": {
+    "x_logical_weight": 16,
+    "z_logical_weight": 8,
+    "z_logical_support": [
+      0,
+      16,
+      32,
+      52,
+      56,
+      61,
+      62,
+      63
+    ],
+    "anticommutes": true
+  },
+  "standard_rm_code_bare_transversal_T_witness_weight": 28
+}

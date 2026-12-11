@@ -1,0 +1,815 @@
+{
+  "schema_version": "1.2.0",
+  "framework": "Gravity Field Dynamics (GFD)",
+  "author": "Stephen Nelson",
+  "orcid": "0009-0008-6190-3269",
+  "repository": "https://github.com/fielddynamics/research",
+  "expected_totals": {
+    "proof_packages": 27,
+    "primary_checks": 2152,
+    "appendix_checks": 568,
+    "lean_formalisations": 18,
+    "algebraic_bridges": 8
+  },
+  "status_hierarchy": {
+    "INPUT": 0,
+    "PREMISE": 0,
+    "T+L": 1,
+    "T": 2,
+    "D": 3,
+    "O": 4,
+    "E": 4
+  },
+  "tiers": {
+    "0": "Empirical Inputs & Stated Physical Premises",
+    "1": "Foundational Dual-Tetrad & Cube Geometry",
+    "2": "Connection Split, Walsh Modes & Triforce Ledger",
+    "3": "Coupling Polynomial & Collective Settlement",
+    "4": "Constitutive Law, AQUAL Energy & Covariant SST Action",
+    "5": "Multi-Scale Closure, Balayage Registration & Derived Scales",
+    "6": "Observational Predictions [O] & Exploratory Leaves [E]"
+  },
+  "nodes": [
+    {
+      "id": "T0_empirical_constants",
+      "tier": 0,
+      "kind": "input",
+      "title": "Measured CODATA / Empirical Baseline Constants (hbar, c, alpha, m_e, empirical a_0)",
+      "status": "INPUT",
+      "depends_on": []
+    },
+    {
+      "id": "T0_premise_tetrad_realisation",
+      "tier": 0,
+      "kind": "premise",
+      "title": "Spatial Transcription Principle: equal leg magnitude and pairwise relation of eta",
+      "status": "PREMISE",
+      "depends_on": []
+    },
+    {
+      "id": "T0_premise_one_directional_screening",
+      "tier": 0,
+      "kind": "premise",
+      "title": "Mass-Action Screening Form and Acceleration-Strength Equivalence",
+      "status": "PREMISE",
+      "depends_on": []
+    },
+    {
+      "id": "T0_premise_jacobi_registration",
+      "tier": 0,
+      "kind": "premise",
+      "title": "Closure Registration at Hill Stagnation Surface Sigma_Jacobi",
+      "status": "PREMISE",
+      "depends_on": []
+    },
+    {
+      "id": "T0_premise_proof26_source",
+      "tier": 0,
+      "kind": "premise",
+      "title": "Proof 26 Physical Premises: Determinant Read on PG(2,4), |t|^2 = alpha, Isotropic Source Action",
+      "status": "PREMISE",
+      "depends_on": []
+    },
+    {
+      "id": "P03_forced_frame",
+      "tier": 1,
+      "kind": "proof",
+      "folder": "forced-tetrahedral-frame",
+      "title": "Forced Regular Tetrahedral Frame from Lorentz Signature Pattern",
+      "status": "T+L",
+      "checks": 36,
+      "lean": true,
+      "lean_module": "ForcedTetrahedralFrame",
+      "lean_imports": [],
+      "equations": [
+        "Eq(1)",
+        "Eq(3)",
+        "Eq(4)"
+      ],
+      "depends_on": [
+        "T0_premise_tetrad_realisation"
+      ]
+    },
+    {
+      "id": "P01_half_space",
+      "tier": 1,
+      "kind": "proof",
+      "folder": "half-space-two-bounded-regions",
+      "title": "Two Bounded Half-Space Regions (TetA, TetB) and 16 Boundary Channels",
+      "status": "T+L",
+      "checks": 29,
+      "lean": true,
+      "lean_module": "HalfSpaceTwoBoundedRegions",
+      "lean_imports": [
+        "ForcedTetrahedralFrame"
+      ],
+      "equations": [
+        "Eq(2)"
+      ],
+      "depends_on": [
+        "P03_forced_frame"
+      ]
+    },
+    {
+      "id": "P02_tetrad_scheme",
+      "tier": 1,
+      "kind": "proof",
+      "folder": "tetrad-scheme-two-bounded-regions",
+      "title": "Quadratic Tetrad Scheme X_g = X_+ U X_- and Spatial Parity Root Swap",
+      "status": "T+L",
+      "checks": 39,
+      "lean": true,
+      "lean_module": "TetradScheme",
+      "lean_imports": [
+        "HalfSpaceTwoBoundedRegions"
+      ],
+      "equations": [
+        "Eq(3a)"
+      ],
+      "depends_on": [
+        "P01_half_space",
+        "P03_forced_frame"
+      ]
+    },
+    {
+      "id": "P04_hadamard_frame",
+      "tier": 1,
+      "kind": "proof",
+      "folder": "hadamard-cube-frame",
+      "title": "Dimension Lock 2(D+1) = 2^D => D=3, K=4 and Hadamard Kernel W_8 = H_2 (x) H_4",
+      "status": "T+L",
+      "checks": 25,
+      "lean": true,
+      "lean_module": "HadamardCubeFrame",
+      "lean_imports": [
+        "ForcedTetrahedralFrame"
+      ],
+      "equations": [
+        "Eq(1)",
+        "Eq(2)"
+      ],
+      "depends_on": [
+        "P03_forced_frame"
+      ]
+    },
+    {
+      "id": "P06_gram_matrix",
+      "tier": 2,
+      "kind": "proof",
+      "folder": "gram-matrix-tetrad-equation",
+      "title": "Dual-Root Gram Matrices G = 4I - J and 64 = 40 + 24 Connection Projection",
+      "status": "T+L",
+      "checks": 76,
+      "lean": true,
+      "lean_module": "GramMatrixTetradEquation",
+      "lean_imports": [
+        "TetradScheme"
+      ],
+      "equations": [
+        "Eq(3a)"
+      ],
+      "depends_on": [
+        "P02_tetrad_scheme",
+        "P01_half_space",
+        "P03_forced_frame"
+      ]
+    },
+    {
+      "id": "P05_torsion_s4",
+      "tier": 2,
+      "kind": "proof",
+      "folder": "torsion-regular-representation",
+      "title": "24-Component Torsion Sector as Regular Representation R[S_4]",
+      "status": "T",
+      "checks": 36,
+      "lean": false,
+      "depends_on": [
+        "P06_gram_matrix"
+      ]
+    },
+    {
+      "id": "P10_chiral_holonomy",
+      "tier": 2,
+      "kind": "proof",
+      "folder": "chiral-holonomy-closed-frame",
+      "title": "Chiral Holonomy on Closed Null-Cube Cycles and Parity Reversal",
+      "status": "T",
+      "checks": 32,
+      "lean": false,
+      "depends_on": [
+        "P06_gram_matrix",
+        "P04_hadamard_frame"
+      ]
+    },
+    {
+      "id": "P16_vortices",
+      "tier": 2,
+      "kind": "proof",
+      "folder": "vortices-of-the-stellated-octahedron",
+      "title": "Vortices and Antivortices on the Stellated Octahedron Core Graph",
+      "status": "T",
+      "checks": 81,
+      "lean": false,
+      "depends_on": [
+        "P01_half_space",
+        "P04_hadamard_frame"
+      ]
+    },
+    {
+      "id": "P17_walsh_eigenmodes",
+      "tier": 2,
+      "kind": "proof",
+      "folder": "walsh-eigenmodes-of-the-cube",
+      "title": "Walsh Eigenmodes of the 3-Cube and Decoupling of Scalar mu from T_2 Vortices",
+      "status": "T+L",
+      "checks": 47,
+      "lean": true,
+      "lean_module": "WalshEigenmodes",
+      "lean_imports": [
+        "GramMatrixTetradEquation"
+      ],
+      "depends_on": [
+        "P06_gram_matrix",
+        "P04_hadamard_frame"
+      ]
+    },
+    {
+      "id": "P23_triforce_closure",
+      "tier": 2,
+      "kind": "proof",
+      "folder": "recursive-triforce-closure",
+      "title": "Recursive Triforce Closure: 64 Paired Addresses, Depth-2 Lattice and A_4 Dictionary",
+      "status": "T+L",
+      "checks": 214,
+      "lean": true,
+      "lean_module": "RecursiveTriforceClosure",
+      "lean_imports": [
+        "HalfSpaceTwoBoundedRegions"
+      ],
+      "depends_on": [
+        "P01_half_space"
+      ]
+    },
+    {
+      "id": "P24_flywheel_geometry",
+      "tier": 2,
+      "kind": "proof",
+      "folder": "flywheel-tetrad-geometry",
+      "title": "Intrinsic Tetrahedral Geometry of the Collective Eight-Vortex Flywheel",
+      "status": "T+L",
+      "checks": 65,
+      "lean": true,
+      "lean_module": "FlywheelTetradGeometry",
+      "lean_imports": [
+        "RecursiveTriforceClosure"
+      ],
+      "depends_on": [
+        "P23_triforce_closure"
+      ]
+    },
+    {
+      "id": "P25_flywheel_convergence",
+      "tier": 2,
+      "kind": "proof",
+      "folder": "tetrad-flywheel-convergence",
+      "title": "Convergence of Five Tetrad and Collective Flywheel Realizations onto G = 4I - J",
+      "status": "T+L",
+      "checks": 297,
+      "lean": true,
+      "lean_module": "TetradFlywheelConvergence",
+      "lean_imports": [
+        "FlywheelTetradGeometry"
+      ],
+      "depends_on": [
+        "P24_flywheel_geometry",
+        "P06_gram_matrix"
+      ]
+    },
+    {
+      "id": "T3_coupling_polynomial",
+      "tier": 3,
+      "kind": "equation",
+      "title": "Graded Sector Trace Polynomial f(K, s) = 1 + sK + K^2 -> {21, 17, 13} at K=4",
+      "status": "T",
+      "equations": [
+        "Eq(5)",
+        "Eq(6)",
+        "Eq(7)",
+        "Eq(8)",
+        "Eq(9)",
+        "Eq(10)",
+        "Eq(11)"
+      ],
+      "depends_on": [
+        "P06_gram_matrix",
+        "P04_hadamard_frame"
+      ]
+    },
+    {
+      "id": "P11_bbp_ladder",
+      "tier": 3,
+      "kind": "proof",
+      "folder": "bbp-coupling-polynomial-ladder",
+      "title": "Cyclotomic Rungs of f(K, s) and Octahedral Mirror-Plane BBP Ladder",
+      "status": "T",
+      "checks": 61,
+      "lean": false,
+      "depends_on": [
+        "T3_coupling_polynomial",
+        "P23_triforce_closure"
+      ]
+    },
+    {
+      "id": "P12_g_null_rotation",
+      "tier": 3,
+      "kind": "proof",
+      "folder": "g-null-rotation",
+      "title": "Sierpinski Unipotent Blocks S_m = A^(x)m, Null Rotation and Diagonal Trace 21",
+      "status": "T",
+      "checks": 41,
+      "lean": false,
+      "depends_on": [
+        "T3_coupling_polynomial",
+        "P23_triforce_closure"
+      ]
+    },
+    {
+      "id": "P26_closure_response",
+      "tier": 3,
+      "kind": "proof",
+      "folder": "recursive-field-closure-response",
+      "title": "Three-Sweep Walsh Accounting, 21 Invariant PG(2,4) Contrasts and Conditional G Form",
+      "status": "T+L",
+      "checks": 532,
+      "appendix_checks": 568,
+      "lean": true,
+      "lean_module": "RecursiveFieldClosureResponse",
+      "lean_imports": [
+        "RecursiveTriforceClosure"
+      ],
+      "notes": "36 finite/algebraic theorems machine-checked in Lean; physical G conclusion is [D] conditional on T0_premise_proof26_source.",
+      "depends_on": [
+        "P23_triforce_closure",
+        "P25_flywheel_convergence",
+        "T3_coupling_polynomial",
+        "P12_g_null_rotation"
+      ]
+    },
+    {
+      "id": "B2_spectral_determinant_bridge",
+      "tier": 3,
+      "kind": "bridge",
+      "title": "Bridge 2: Graded Subcycle Determinant det(J_s^dagger J_s) = alpha^{f(K, s)}",
+      "status": "T",
+      "depends_on": [
+        "T3_coupling_polynomial",
+        "P26_closure_response"
+      ]
+    },
+    {
+      "id": "P27_collective_settlement",
+      "tier": 3,
+      "kind": "proof",
+      "folder": "collective-tetrad-settlement",
+      "title": "Independent-Face Obstruction, Shared Quadratic Vacancy and Convex Work Potential W(b)",
+      "status": "T",
+      "checks": 90,
+      "lean": false,
+      "depends_on": [
+        "P04_hadamard_frame",
+        "P26_closure_response"
+      ]
+    },
+    {
+      "id": "B5_polar_schur_susceptibility",
+      "tier": 3,
+      "kind": "bridge",
+      "title": "Bridge 5: Polar Time-Leg Schur Complement & Rank-3 Cross-Face Susceptibility Spectrum",
+      "status": "T",
+      "depends_on": [
+        "P27_collective_settlement",
+        "P17_walsh_eigenmodes"
+      ]
+    },
+    {
+      "id": "P07_exchange_symmetry",
+      "tier": 4,
+      "kind": "proof",
+      "folder": "constitutive-law-exchange-symmetry",
+      "title": "Uniqueness of mu(x) = x/(x+1) from Chamber Exchange Closure and Bilinearity",
+      "status": "T+L",
+      "checks": 36,
+      "lean": true,
+      "lean_module": "ConstitutiveLaw",
+      "lean_imports": [],
+      "equations": [
+        "Eq(13)",
+        "Eq(14)",
+        "Eq(15)",
+        "Eq(16)"
+      ],
+      "depends_on": [
+        "P02_tetrad_scheme",
+        "T3_coupling_polynomial"
+      ]
+    },
+    {
+      "id": "P18_tug_of_war",
+      "tier": 4,
+      "kind": "proof",
+      "folder": "constitutive-law-tug-of-war",
+      "title": "Tug-of-War Selection of k=1, Premise Necessity and Mass-Decoding Strength w",
+      "status": "T+L",
+      "checks": 42,
+      "lean": true,
+      "lean_module": "TugOfWar",
+      "lean_imports": [
+        "WalshEigenmodes",
+        "ConstitutiveLaw"
+      ],
+      "equations": [
+        "Eq(16)",
+        "Eq(23)"
+      ],
+      "depends_on": [
+        "P17_walsh_eigenmodes",
+        "P07_exchange_symmetry",
+        "T0_premise_one_directional_screening"
+      ]
+    },
+    {
+      "id": "P08_aqual_functional",
+      "tier": 4,
+      "kind": "proof",
+      "folder": "aqual-energy-functional",
+      "title": "Closed-Form AQUAL Energy Functional F(y) = y - 2*sqrt(y) + 2*ln(1+sqrt(y)) and Convexity",
+      "status": "T+L",
+      "checks": 32,
+      "lean": true,
+      "lean_module": "AqualEnergy",
+      "lean_imports": [
+        "ConstitutiveLaw"
+      ],
+      "equations": [
+        "Eq(17)"
+      ],
+      "depends_on": [
+        "P07_exchange_symmetry",
+        "B5_polar_schur_susceptibility"
+      ]
+    },
+    {
+      "id": "B1_regime_duality_fenchel",
+      "tier": 4,
+      "kind": "bridge",
+      "title": "Bridge 1: Unified Regime-Duality C_b(r) & Exact Legendre-Fenchel Induction Duals L_b*(zeta)",
+      "status": "T",
+      "depends_on": [
+        "P07_exchange_symmetry",
+        "P08_aqual_functional",
+        "T3_coupling_polynomial"
+      ]
+    },
+    {
+      "id": "B4_teleparallel_clock_bridge",
+      "tier": 4,
+      "kind": "bridge",
+      "title": "Bridge 4: Teleparallel Auxiliary Clock w = (1-b)^(-1) & Proof 27 Settlement Potential W(b)",
+      "status": "T",
+      "depends_on": [
+        "P27_collective_settlement",
+        "P08_aqual_functional"
+      ]
+    },
+    {
+      "id": "P09_bimond_energy",
+      "tier": 4,
+      "kind": "proof",
+      "folder": "bimetric-two-potential-energy",
+      "title": "Nonrelativistic BIMOND Two-Potential Legendre Dual of F(y)",
+      "status": "T+L",
+      "checks": 39,
+      "lean": true,
+      "lean_module": "BimondInteraction",
+      "lean_imports": [
+        "AqualEnergy",
+        "TetradScheme"
+      ],
+      "depends_on": [
+        "P08_aqual_functional",
+        "P07_exchange_symmetry",
+        "P02_tetrad_scheme"
+      ]
+    },
+    {
+      "id": "P15_bimetric_lock",
+      "tier": 4,
+      "kind": "proof",
+      "folder": "bimetric-lock-constitutive-law",
+      "title": "Parallel UV Branch: Hassan-Rosen Bimetric Lock beta = {1,0,16,0,1} and Decoupling Scope",
+      "status": "T",
+      "checks": 64,
+      "lean": false,
+      "notes": "Kept parallel to SST: proves beta={1,0,16,0,1} from symmetry/rank while showing isotropic HR decoupling yields M/r^3.",
+      "depends_on": [
+        "P02_tetrad_scheme",
+        "T3_coupling_polynomial"
+      ]
+    },
+    {
+      "id": "B7_bimetric_timeleg_lock",
+      "tier": 4,
+      "kind": "bridge",
+      "title": "Bridge 7: Bimetric Time-Leg Lock V_GFD(diag(w,1,1,1)) = 49*(1+w) -> Omega = x",
+      "status": "T",
+      "depends_on": [
+        "P15_bimetric_lock",
+        "B4_teleparallel_clock_bridge"
+      ]
+    },
+    {
+      "id": "P13_sst_quasi_static",
+      "tier": 4,
+      "kind": "proof",
+      "folder": "sst-quasi-static-limit",
+      "title": "Four-Term SST Covariant Action Quasi-Static Limit, Spherical Field Eq and gamma = 1",
+      "status": "D",
+      "checks": 26,
+      "lean": false,
+      "equations": [
+        "Eq(18)",
+        "Eq(19)",
+        "Eq(20)",
+        "Eq(21)",
+        "Eq(22)",
+        "Eq(23)",
+        "Eq(24)",
+        "Eq(25)"
+      ],
+      "depends_on": [
+        "P08_aqual_functional",
+        "T3_coupling_polynomial"
+      ]
+    },
+    {
+      "id": "P14_sst_time_leg",
+      "tier": 4,
+      "kind": "proof",
+      "folder": "sst-covariant-time-leg",
+      "title": "Covariant Time-Leg Invariant y = c^4 (a . a)/a_0^2 and Blanchet-Marsat Equivalence",
+      "status": "D",
+      "checks": 16,
+      "lean": false,
+      "equations": [
+        "Eq(18)"
+      ],
+      "depends_on": [
+        "P13_sst_quasi_static",
+        "B7_bimetric_timeleg_lock"
+      ]
+    },
+    {
+      "id": "P19_net_field_rule",
+      "tier": 5,
+      "kind": "proof",
+      "folder": "net-field-rule",
+      "title": "Net-Field Rule: Drained vs Drainless Fields and Bare G inside Bound Systems",
+      "status": "T+L",
+      "checks": 122,
+      "lean": true,
+      "lean_module": "NetFieldRule",
+      "lean_imports": [
+        "TugOfWar",
+        "ConstitutiveLaw"
+      ],
+      "depends_on": [
+        "P18_tug_of_war",
+        "P07_exchange_symmetry"
+      ]
+    },
+    {
+      "id": "P20_sst_khronon",
+      "tier": 5,
+      "kind": "proof",
+      "folder": "sst-khronon-preferred-frame",
+      "title": "Preferred-Frame Khronon Stability (beta=lambda=0) and Solar-System alpha_1 = alpha_2 = 0",
+      "status": "T+L",
+      "checks": 24,
+      "lean": true,
+      "lean_module": "KhrononPreferredFrame",
+      "lean_imports": [
+        "NetFieldRule",
+        "ConstitutiveLaw"
+      ],
+      "depends_on": [
+        "P19_net_field_rule",
+        "P07_exchange_symmetry",
+        "P14_sst_time_leg"
+      ]
+    },
+    {
+      "id": "B3_causal_cone_anisotropy",
+      "tier": 5,
+      "kind": "bridge",
+      "title": "Bridge 3: Causal Foliation Characteristic Anisotropy c^2/v_perp^2 - 1 == 1 - mu(x)",
+      "status": "T",
+      "depends_on": [
+        "P20_sst_khronon",
+        "P08_aqual_functional"
+      ]
+    },
+    {
+      "id": "P21_sst_mountain_scale",
+      "tier": 5,
+      "kind": "proof",
+      "folder": "sst-mountain-scale",
+      "title": "Mountain Scale: Overlapping Jacobi Balayage, Telescoping Envelopes and Cassini Q_2 Bound",
+      "status": "T+L",
+      "checks": 34,
+      "lean": true,
+      "lean_module": "MountainScale",
+      "lean_imports": [
+        "KhrononPreferredFrame"
+      ],
+      "depends_on": [
+        "P20_sst_khronon"
+      ]
+    },
+    {
+      "id": "B6_drained_dtn_functional",
+      "tier": 5,
+      "kind": "bridge",
+      "title": "Bridge 6: Drained Dirichlet-to-Neumann (DtN) Boundary Functional & Pointer Renormalization",
+      "status": "T",
+      "depends_on": [
+        "P21_sst_mountain_scale",
+        "P08_aqual_functional"
+      ]
+    },
+    {
+      "id": "B8_tetb_gauge_screening",
+      "tier": 5,
+      "kind": "bridge",
+      "title": "Bridge 8: TetB-Projected Gauge Coupling Phi_TetB = (1 - mu_bar)*Phi_bar (Zero Solar Clock Shift)",
+      "status": "T",
+      "depends_on": [
+        "P21_sst_mountain_scale",
+        "P13_sst_quasi_static"
+      ]
+    },
+    {
+      "id": "P22_closure_surface",
+      "tier": 5,
+      "kind": "proof",
+      "folder": "closure-surface",
+      "title": "Hill Stagnation Surface Sigma_Jacobi as Dynamical Matter Retention Boundary",
+      "status": "T+L",
+      "checks": 16,
+      "lean": true,
+      "lean_module": "ClosureSurface",
+      "lean_imports": [
+        "MountainScale"
+      ],
+      "depends_on": [
+        "P21_sst_mountain_scale",
+        "T0_premise_jacobi_registration"
+      ]
+    },
+    {
+      "id": "T5_derived_newton_g",
+      "tier": 5,
+      "kind": "equation",
+      "title": "Conditional Derivation of Newton's Constant G = (17/13) alpha^21 (hbar c / m_e^2)(1 + alpha/2pi)",
+      "status": "D",
+      "equations": [
+        "Eq(12)"
+      ],
+      "depends_on": [
+        "B2_spectral_determinant_bridge",
+        "T0_premise_proof26_source",
+        "T0_empirical_constants"
+      ]
+    },
+    {
+      "id": "T5_derived_scale_a0",
+      "tier": 5,
+      "kind": "equation",
+      "title": "Forward Closure Scale a_0 = K^2 G m_e / r_e^2 = 1.225e-10 m/s^2 (Mode B Forward Chain)",
+      "status": "D",
+      "depends_on": [
+        "T5_derived_newton_g",
+        "T3_coupling_polynomial",
+        "T0_empirical_constants"
+      ]
+    },
+    {
+      "id": "R_cmb_enhancement",
+      "tier": 5,
+      "kind": "research",
+      "title": "CMB Recombination Enhancement E=6.46, Tiling Exponent 1-1/pi, Compton-Clock Limit & Acoustic BTFR",
+      "status": "D",
+      "depends_on": [
+        "P13_sst_quasi_static",
+        "T5_derived_scale_a0",
+        "B2_spectral_determinant_bridge",
+        "B3_causal_cone_anisotropy",
+        "B8_tetb_gauge_screening"
+      ]
+    },
+    {
+      "id": "T6_obs_sparc_rar_decoder",
+      "tier": 6,
+      "kind": "observable",
+      "title": "SPARC RAR (164 Galaxies, 3284 Points, sigma=0.181 dex), Mass Decoder & Stacked D(x)",
+      "status": "O",
+      "equations": [
+        "Eq(20)",
+        "Eq(21)",
+        "Eq(22)",
+        "Eq(23)",
+        "Eq(24)",
+        "Eq(25)"
+      ],
+      "depends_on": [
+        "P13_sst_quasi_static",
+        "P18_tug_of_war",
+        "P22_closure_surface",
+        "B6_drained_dtn_functional",
+        "T0_empirical_constants"
+      ]
+    },
+    {
+      "id": "T6_obs_solar_clusters_cassini",
+      "tier": 6,
+      "kind": "observable",
+      "title": "Local GR Recovery: Cassini Q_2 < 1e-30 s^-2, Palomar 14/4 Bare G & Wide-Binary Edge",
+      "status": "O",
+      "depends_on": [
+        "P19_net_field_rule",
+        "P21_sst_mountain_scale",
+        "P22_closure_surface",
+        "B8_tetb_gauge_screening"
+      ]
+    },
+    {
+      "id": "T6_obs_tully_fisher_z",
+      "tier": 6,
+      "kind": "observable",
+      "title": "Redshift Tully-Fisher Velocity Evolution v(z)/v(0) = [H(z)/H_0]^0.17",
+      "status": "O",
+      "depends_on": [
+        "P13_sst_quasi_static",
+        "T5_derived_scale_a0",
+        "R_cmb_enhancement"
+      ]
+    },
+    {
+      "id": "T6_obs_cmb_planck_benchmarks",
+      "tier": 6,
+      "kind": "observable",
+      "title": "CMB Planck 2018 Omega_m/Omega_b = 6.36 +- 0.10, Omega_b/Omega_c = 0.187 & CMB-S4 Lensing Test",
+      "status": "O",
+      "depends_on": [
+        "R_cmb_enhancement"
+      ]
+    },
+    {
+      "id": "T6_exp_hubble_and_me_check",
+      "tier": 6,
+      "kind": "exploratory",
+      "title": "Hubble Parameter H_0 = 69.92-70.29 km/s/Mpc (+/-6.2% Cage) & Reverse m_e Consistency Check",
+      "status": "E",
+      "depends_on": [
+        "T5_derived_scale_a0",
+        "T3_coupling_polynomial"
+      ]
+    },
+    {
+      "id": "T6_exp_fine_structure_alpha",
+      "tier": 6,
+      "kind": "exploratory",
+      "title": "Exploratory Geometric Reading 1/alpha = 2^3(4^2+1) + 1 + 1/[4(4+3)] = 137 + 1/28",
+      "status": "E",
+      "equations": [
+        "Eq(26)",
+        "Eq(27)"
+      ],
+      "depends_on": [
+        "P04_hadamard_frame",
+        "T3_coupling_polynomial"
+      ]
+    },
+    {
+      "id": "T6_exp_nuclear_bound_walk",
+      "tier": 6,
+      "kind": "exploratory",
+      "title": "Nuclear Magic Numbers {2,8,20,28,50,82,126} & Sierpinski Bound-Law Walk mu_b(x)",
+      "status": "E",
+      "depends_on": [
+        "B1_regime_duality_fenchel",
+        "P23_triforce_closure",
+        "T0_empirical_constants"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "grades": [
+    {
+      "read": "uniform",
+      "coherent_rank": 0,
+      "intensity_rank_on_real_polarization": 0,
+      "fraction_of_winding_norm": 0.0
+    },
+    {
+      "read": "one contrast",
+      "coherent_rank": 3,
+      "intensity_rank_on_real_polarization": 4,
+      "fraction_of_winding_norm": 0.6666666666666666
+    },
+    {
+      "read": "two contrasts",
+      "coherent_rank": 3,
+      "intensity_rank_on_real_polarization": 6,
+      "fraction_of_winding_norm": 0.3333333333333333
+    },
+    {
+      "read": "full",
+      "coherent_rank": 3,
+      "intensity_rank_on_real_polarization": 6,
+      "fraction_of_winding_norm": 1.0
+    }
+  ],
+  "chirality": {
+    "opposite_handedness_intensity_difference": 0.0,
+    "quarter_period_reconstruction_max_error": 5.266250202865052e-16
+  },
+  "coherent_registration": {
+    "rotation_error_with_calibrated_coherent_response": 7.803168692941014e-16,
+    "pilot_assumption": "Calibrated complex coupling and phase-resolved cross-response."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "constant_read_surface_correction": "-x*(log(x) - 1)",
+  "normalized_read_coupling_power": 0.3333333333333333,
+  "normalized_threshold_power": 0.6666666666666666,
+  "phase_locked_real_density_at_zero": 0.7071067811865476,
+  "complex_amplitude_density_slope_at_zero": 1.0,
+  "quadrature": [
+    {
+      "drive": 0.02,
+      "locked_real_energy_over_cubed_drive": 0.0883892315870437,
+      "unlocked_complex_energy_over_fourth_power_drive": 0.02500071434524567
+    },
+    {
+      "drive": 0.01,
+      "locked_real_energy_over_cubed_drive": 0.08838856862264031,
+      "unlocked_complex_energy_over_fourth_power_drive": 0.02500017857514893
+    },
+    {
+      "drive": 0.005,
+      "locked_real_energy_over_cubed_drive": 0.08838840289125151,
+      "unlocked_complex_energy_over_fourth_power_drive": 0.025000044643089664
+    },
+    {
+      "drive": 0.0025,
+      "locked_real_energy_over_cubed_drive": 0.08838836145901124,
+      "unlocked_complex_energy_over_fourth_power_drive": 0.025000011160728818
+    }
+  ]
+}

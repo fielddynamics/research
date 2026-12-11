@@ -1,0 +1,376 @@
+{
+  "repository": "fielddynamics/research",
+  "commit": "f5f13cef538128ebfcf5a11158127a017b57f153",
+  "sources": [
+    {
+      "module": "ForcedTetrahedralFrame",
+      "path": "proofs/forced-tetrahedral-frame/lean/ForcedTetrahedralFrame.lean",
+      "blob_sha": "c4c8d11f5f7cc98e313df897db264dd29c404a28",
+      "imports": [
+        [
+          1,
+          "Mathlib.Analysis.Real.Sqrt"
+        ],
+        [
+          2,
+          "Mathlib.LinearAlgebra.Matrix.Rank"
+        ],
+        [
+          3,
+          "Mathlib.LinearAlgebra.UnitaryGroup"
+        ],
+        [
+          4,
+          "Mathlib.Tactic.LinearCombination"
+        ]
+      ]
+    },
+    {
+      "module": "HalfSpaceTwoBoundedRegions",
+      "path": "proofs/half-space-two-bounded-regions/lean/HalfSpaceTwoBoundedRegions.lean",
+      "blob_sha": "acd80323adc31862254eddc6258f7bee1faf12e6",
+      "imports": [
+        [
+          1,
+          "ForcedTetrahedralFrame"
+        ],
+        [
+          2,
+          "Mathlib.Analysis.Convex.Basic"
+        ],
+        [
+          3,
+          "Mathlib.Analysis.Normed.Group.Bounded"
+        ],
+        [
+          4,
+          "Mathlib.Analysis.Normed.Group.Constructions"
+        ],
+        [
+          5,
+          "Mathlib.Analysis.Normed.Group.Real"
+        ]
+      ]
+    },
+    {
+      "module": "TetradScheme",
+      "path": "proofs/tetrad-scheme-two-bounded-regions/lean/TetradScheme.lean",
+      "blob_sha": "27b6c6ea6870834c1b80911a6320bfd306332b3a",
+      "imports": [
+        [
+          1,
+          "HalfSpaceTwoBoundedRegions"
+        ],
+        [
+          2,
+          "Mathlib.Topology.Instances.Matrix"
+        ]
+      ]
+    },
+    {
+      "module": "HadamardCubeFrame",
+      "path": "proofs/hadamard-cube-frame/lean/HadamardCubeFrame.lean",
+      "blob_sha": "e651aaab3e0297535e3e483518c9ea96930dc315",
+      "imports": [
+        [
+          1,
+          "ForcedTetrahedralFrame"
+        ]
+      ]
+    },
+    {
+      "module": "GramMatrixTetradEquation",
+      "path": "proofs/gram-matrix-tetrad-equation/lean/GramMatrixTetradEquation.lean",
+      "blob_sha": "87bfe7efc7cc36cd31d406cea3c1a1beacc7ce54",
+      "imports": [
+        [
+          1,
+          "TetradScheme"
+        ],
+        [
+          2,
+          "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+        ]
+      ]
+    },
+    {
+      "module": "WalshEigenmodes",
+      "path": "proofs/walsh-eigenmodes-of-the-cube/lean/WalshEigenmodes.lean",
+      "blob_sha": "3e0219554d308e37a8174f6bc20ba0f789251282",
+      "imports": [
+        [
+          1,
+          "GramMatrixTetradEquation"
+        ],
+        [
+          2,
+          "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic"
+        ]
+      ]
+    },
+    {
+      "module": "RecursiveTriforceClosure",
+      "path": "proofs/recursive-triforce-closure/lean/RecursiveTriforceClosure.lean",
+      "blob_sha": "304f3832eff458035aa37a8b5eec865cb551e63d",
+      "imports": [
+        [
+          1,
+          "HalfSpaceTwoBoundedRegions"
+        ],
+        [
+          2,
+          "Mathlib"
+        ]
+      ]
+    },
+    {
+      "module": "FlywheelTetradGeometry",
+      "path": "proofs/flywheel-tetrad-geometry/lean/FlywheelTetradGeometry.lean",
+      "blob_sha": "313335d0d922f55dd4aa4a2261cadbc3c6347073",
+      "imports": [
+        [
+          1,
+          "RecursiveTriforceClosure"
+        ],
+        [
+          2,
+          "Mathlib"
+        ]
+      ]
+    },
+    {
+      "module": "TetradFlywheelConvergence",
+      "path": "proofs/tetrad-flywheel-convergence/lean/TetradFlywheelConvergence.lean",
+      "blob_sha": "7f4aeeb32b1803a5053362cfc3a19abfec089f4a",
+      "imports": [
+        [
+          1,
+          "FlywheelTetradGeometry"
+        ],
+        [
+          2,
+          "Mathlib"
+        ]
+      ]
+    },
+    {
+      "module": "RecursiveFieldClosureResponse",
+      "path": "proofs/recursive-field-closure-response/lean/RecursiveFieldClosureResponse.lean",
+      "blob_sha": "572288006f07cf1b2903d38840f29d4f2e87d2b0",
+      "imports": [
+        [
+          1,
+          "RecursiveTriforceClosure"
+        ],
+        [
+          2,
+          "Mathlib"
+        ]
+      ]
+    },
+    {
+      "module": "ConstitutiveLaw",
+      "path": "proofs/constitutive-law-exchange-symmetry/lean/ConstitutiveLaw.lean",
+      "blob_sha": "958e43cbca81e3aa885650fad224947e2db8336d",
+      "imports": [
+        [
+          1,
+          "Mathlib.Topology.Order.IntermediateValue"
+        ],
+        [
+          2,
+          "Mathlib.Topology.Algebra.Order.Field"
+        ],
+        [
+          3,
+          "Mathlib.Analysis.Normed.Group.Real"
+        ],
+        [
+          4,
+          "Mathlib.Tactic.LinearCombination"
+        ]
+      ]
+    },
+    {
+      "module": "TugOfWar",
+      "path": "proofs/constitutive-law-tug-of-war/lean/TugOfWar.lean",
+      "blob_sha": "7f6d4025085fcfde64ada84f200549dc3905020c",
+      "imports": [
+        [
+          1,
+          "WalshEigenmodes"
+        ],
+        [
+          2,
+          "ConstitutiveLaw"
+        ],
+        [
+          3,
+          "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+        ],
+        [
+          4,
+          "Mathlib.Analysis.SpecialFunctions.Log.Basic"
+        ],
+        [
+          5,
+          "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+        ],
+        [
+          6,
+          "Mathlib.Analysis.SpecialFunctions.Sqrt"
+        ],
+        [
+          7,
+          "Mathlib.Analysis.Calculus.Deriv.Inv"
+        ],
+        [
+          8,
+          "Mathlib.Analysis.Calculus.Deriv.Pow"
+        ]
+      ]
+    },
+    {
+      "module": "AqualEnergy",
+      "path": "proofs/aqual-energy-functional/lean/AqualEnergy.lean",
+      "blob_sha": "9304fa1b803284df380c558dd73180d184a93e8c",
+      "imports": [
+        [
+          1,
+          "ConstitutiveLaw"
+        ],
+        [
+          2,
+          "Mathlib.Analysis.SpecialFunctions.Log.Deriv"
+        ],
+        [
+          3,
+          "Mathlib.Analysis.SpecialFunctions.Sqrt"
+        ],
+        [
+          4,
+          "Mathlib.Analysis.InnerProductSpace.Calculus"
+        ],
+        [
+          5,
+          "Mathlib.Analysis.Convex.StrictConvexSpace"
+        ],
+        [
+          6,
+          "Mathlib.Analysis.InnerProductSpace.Convex"
+        ],
+        [
+          7,
+          "Mathlib.Analysis.Convex.Deriv"
+        ],
+        [
+          8,
+          "Mathlib.Analysis.Calculus.Deriv.MeanValue"
+        ]
+      ]
+    },
+    {
+      "module": "BimondInteraction",
+      "path": "proofs/bimetric-two-potential-energy/lean/BimondInteraction.lean",
+      "blob_sha": "1731a1c03587ab7ff8f7dca36464ebba175b4658",
+      "imports": [
+        [
+          1,
+          "AqualEnergy"
+        ],
+        [
+          2,
+          "TetradScheme"
+        ],
+        [
+          3,
+          "Mathlib.Analysis.SpecialFunctions.Arsinh"
+        ],
+        [
+          4,
+          "Mathlib.Analysis.Calculus.Deriv.Inverse"
+        ]
+      ]
+    },
+    {
+      "module": "NetFieldRule",
+      "path": "proofs/net-field-rule/lean/NetFieldRule.lean",
+      "blob_sha": "b08956212bffffff956710a2b3a9f47e7a64801d",
+      "imports": [
+        [
+          1,
+          "TugOfWar"
+        ],
+        [
+          2,
+          "ConstitutiveLaw"
+        ],
+        [
+          3,
+          "Mathlib.Analysis.SpecialFunctions.Sqrt"
+        ],
+        [
+          4,
+          "Mathlib.Analysis.SpecialFunctions.Log.Deriv"
+        ],
+        [
+          5,
+          "Mathlib.Analysis.Calculus.Deriv.Inv"
+        ],
+        [
+          6,
+          "Mathlib.Analysis.Calculus.Deriv.Pow"
+        ],
+        [
+          7,
+          "Mathlib.LinearAlgebra.Basis.Defs"
+        ]
+      ]
+    },
+    {
+      "module": "KhrononPreferredFrame",
+      "path": "proofs/sst-khronon-preferred-frame/lean/KhrononPreferredFrame.lean",
+      "blob_sha": "3126533d961c51c5fe6b00240645290b3729c3d8",
+      "imports": [
+        [
+          1,
+          "NetFieldRule"
+        ],
+        [
+          2,
+          "ConstitutiveLaw"
+        ],
+        [
+          3,
+          "Mathlib.Analysis.SpecialFunctions.Sqrt"
+        ],
+        [
+          4,
+          "Mathlib.Analysis.Calculus.MeanValue"
+        ]
+      ]
+    },
+    {
+      "module": "MountainScale",
+      "path": "proofs/sst-mountain-scale/lean/MountainScale.lean",
+      "blob_sha": "b539396c9548635ec4bef337bad323cb8b9914f0",
+      "imports": [
+        [
+          1,
+          "KhrononPreferredFrame"
+        ]
+      ]
+    },
+    {
+      "module": "ClosureSurface",
+      "path": "proofs/closure-surface/lean/ClosureSurface.lean",
+      "blob_sha": "e25bc3aba2accb6ca02b57884a1ed62b6ab8e7b9",
+      "imports": [
+        [
+          1,
+          "MountainScale"
+        ]
+      ]
+    }
+  ]
+}

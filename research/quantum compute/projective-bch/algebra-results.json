@@ -1,0 +1,93 @@
+{
+  "invariant_moment_count_by_binary_rank": {
+    "0": 1,
+    "2": 21,
+    "4": 210,
+    "6": 280
+  },
+  "minimum_orbit_count_by_rank": {
+    "0": 0,
+    "2": 1,
+    "4": 2,
+    "6": 3
+  },
+  "minimum_orbit_invariant_error_weight_by_rank": {
+    "0": 0,
+    "2": 4,
+    "4": 6,
+    "6": 10
+  },
+  "minimum_unrestricted_error_weight_by_rank": {
+    "0": 0,
+    "2": 4,
+    "4": 6,
+    "6": 8
+  },
+  "bch_equivalence": {
+    "trace_self_dual_gf8_basis": [
+      3,
+      5,
+      7
+    ],
+    "released_moment_space_size": 8,
+    "all_nonzero_released_moments_have_rank": 6,
+    "classical_extended_bch_parameters": [
+      64,
+      45,
+      8
+    ],
+    "bch_check_space_equals_gfd_check_space": true,
+    "earlier_21_qubit_code_is_a_fixed_subcode": true,
+    "css_parameters": [
+      64,
+      26,
+      8
+    ],
+    "distinct_syndromes_through_weight_three": 43745,
+    "weight_eight_logical_support": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63
+    ],
+    "check_matrix_hex_rows": [
+      "ffffffffffffffff",
+      "aaaaaaaaaaaaaaaa",
+      "cccccccccccccccc",
+      "f0f0f0f0f0f0f0f0",
+      "ff00ff00ff00ff00",
+      "ffff0000ffff0000",
+      "ffffffff00000000",
+      "a0a0a0a0a0a0a0a0",
+      "aaaa0000aaaa0000",
+      "6ac06ac06ac06ac0",
+      "cc00cc00cc00cc00",
+      "6666aaaacccc0000",
+      "cccccccc00000000",
+      "d222d22278887888",
+      "f0f00000f0f00000",
+      "f05af05aaa00aa00",
+      "ffaa00aa5500aa00",
+      "ff00ff0000000000",
+      "77dd882222882288"
+    ],
+    "logical_order_three_action": {
+      "symmetric_rm_64_20_8": {
+        "fixed_logical_coordinates": 2,
+        "two_dimensional_order_three_blocks": 9
+      },
+      "earlier_64_21_8": {
+        "fixed_logical_coordinates": 3,
+        "two_dimensional_order_three_blocks": 9
+      },
+      "symmetric_extended_bch_64_26_8": {
+        "fixed_logical_coordinates": 8,
+        "two_dimensional_order_three_blocks": 9
+      }
+    }
+  }
+}

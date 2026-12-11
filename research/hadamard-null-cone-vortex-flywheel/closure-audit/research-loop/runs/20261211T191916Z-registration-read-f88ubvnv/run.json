@@ -1,0 +1,25 @@
+{
+  "experiment": "registration-read",
+  "hypothesis": "The resonant winding carrier may contain sufficient directional information in a restricted recursive read, but intensity alone may lose circulation handedness.",
+  "opened_at": "2026-12-11T19:19:16.307416+00:00",
+  "upstream_revision": "f5f13cef538128ebfcf5a11158127a017b57f153",
+  "input_sha256": {
+    "experiments/registration_read.py": "e2967a64ce568b4fd8b426712888732cc6f765fc7bb4bbf3a30d90d0bd2d94a7",
+    "../stage_vii.py": "6f7c78aa7de32f304a4dcdf95339d3304d5acac918e309fb390f390cc56ec701"
+  },
+  "python_version": "3.12.14",
+  "return_code": 0,
+  "outcome": "verified",
+  "result_keys": [
+    "grades",
+    "chirality",
+    "coherent_registration"
+  ],
+  "closed_at": "2026-12-11T19:19:17.175357+00:00",
+  "command": [
+    "python",
+    "experiments/registration_read.py",
+    "--output",
+    "runs/20261211T191916Z-registration-read-f88ubvnv/results.json"
+  ]
+}

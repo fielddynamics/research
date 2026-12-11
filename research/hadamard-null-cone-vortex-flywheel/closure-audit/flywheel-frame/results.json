@@ -1,0 +1,66 @@
+{
+  "geometry_from_currents": [
+    {
+      "time": 0.0,
+      "normalized_ring_gram_error": 8.881784197001252e-16,
+      "core_angular_current_norm_over_three_probes": 0.0
+    },
+    {
+      "time": 0.03,
+      "normalized_ring_gram_error": 2.220446049250313e-15,
+      "core_angular_current_norm_over_three_probes": 0.001829548452247104
+    },
+    {
+      "time": 0.2,
+      "normalized_ring_gram_error": 1.3322676295501878e-15,
+      "core_angular_current_norm_over_three_probes": 0.05209623122746226
+    },
+    {
+      "time": 1.0,
+      "normalized_ring_gram_error": 2.6645352591003757e-15,
+      "core_angular_current_norm_over_three_probes": 0.022710075956463842
+    },
+    {
+      "time": 3.0,
+      "normalized_ring_gram_error": 1.0658141036401503e-14,
+      "core_angular_current_norm_over_three_probes": 0.05464049159687889
+    },
+    {
+      "time": 9.0,
+      "normalized_ring_gram_error": 1.1102230246251565e-14,
+      "core_angular_current_norm_over_three_probes": 0.015792033899819737
+    }
+  ],
+  "relative_registration": [
+    {
+      "angular_separation_degrees": 0,
+      "initial_A_occupation": 0.5,
+      "unavoidable_occupation_outside_one_common_orientation": 0.0,
+      "max_spatial_gram_drift": 6.094125208312051e-12
+    },
+    {
+      "angular_separation_degrees": 60,
+      "initial_A_occupation": 0.5,
+      "unavoidable_occupation_outside_one_common_orientation": 0.125,
+      "max_spatial_gram_drift": 5.230538224765343e-12
+    },
+    {
+      "angular_separation_degrees": 90,
+      "initial_A_occupation": 0.5,
+      "unavoidable_occupation_outside_one_common_orientation": 0.25,
+      "max_spatial_gram_drift": 1.1315282044678215e-11
+    },
+    {
+      "angular_separation_degrees": 180,
+      "initial_A_occupation": 0.5,
+      "unavoidable_occupation_outside_one_common_orientation": 0.5,
+      "max_spatial_gram_drift": 9.889422614151828e-12
+    },
+    {
+      "angular_separation_degrees": 90,
+      "initial_A_occupation": 0.7,
+      "unavoidable_occupation_outside_one_common_orientation": 0.19586187348508904,
+      "max_spatial_gram_drift": 9.179268456449568e-12
+    }
+  ]
+}

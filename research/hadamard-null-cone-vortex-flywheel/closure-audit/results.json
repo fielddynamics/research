@@ -1,0 +1,333 @@
+{
+  "vortex": {
+    "filtered": {
+      "zero_drive_slope": -0.7246248244252236,
+      "gain_derivative_in_drive_squared": -8.352763985557749,
+      "slope_derivative_in_drive_squared": -24.66198108426457,
+      "sweep": [
+        {
+          "drive": 0.001,
+          "gain": 0.9999916469662739,
+          "signed_correction_per_drive": -0.7246494871654885,
+          "normalized_native": 1.0000340351854278,
+          "proof27_correction_per_drive": 0.9990009990009991,
+          "native_longitudinal_correction": -0.7246988141645244,
+          "proof27_longitudinal_correction": 0.9980029960049943
+        },
+        {
+          "drive": 0.01,
+          "gain": 0.9991620103701984,
+          "signed_correction_per_drive": -0.7270986591248411,
+          "normalized_native": 1.0034139524568175,
+          "proof27_correction_per_drive": 0.9900990099009901,
+          "native_longitudinal_correction": -0.7320616925629445,
+          "proof27_longitudinal_correction": 0.9802960494069208
+        },
+        {
+          "drive": 0.03,
+          "gain": 0.9922516276591027,
+          "signed_correction_per_drive": -0.7474704799715137,
+          "normalized_native": 1.0315275640251649,
+          "proof27_correction_per_drive": 0.970873786407767,
+          "native_longitudinal_correction": -0.7945364935764426,
+          "proof27_longitudinal_correction": 0.9425959091337544
+        },
+        {
+          "drive": 0.04,
+          "gain": 0.9858711947218392,
+          "signed_correction_per_drive": -0.7662356002272311,
+          "normalized_native": 1.057423889438253,
+          "proof27_correction_per_drive": 0.9615384615384615,
+          "native_longitudinal_correction": -0.8542340933001864,
+          "proof27_longitudinal_correction": 0.9245562130177514
+        },
+        {
+          "drive": 0.07,
+          "gain": 0.9495662575673567,
+          "signed_correction_per_drive": -0.8722308197446682,
+          "normalized_native": 1.2036998876439633,
+          "proof27_correction_per_drive": 0.9345794392523364,
+          "native_longitudinal_correction": -1.2496476728481754,
+          "proof27_longitudinal_correction": 0.8734387282732116
+        }
+      ],
+      "full_stationarity_residual": 2.6120317479997635e-15,
+      "energy_gradient_error": 3.86716320838726e-10,
+      "energy_hessian_error": 2.2656368503010863e-08,
+      "fold_gain": 0.8497813876932857,
+      "fold_drive": 0.0923588699039392
+    },
+    "full": {
+      "zero_drive_slope": -1.1282619945294596,
+      "gain_derivative_in_drive_squared": -7.847958870776507,
+      "slope_derivative_in_drive_squared": -21.771130275506145,
+      "sweep": [
+        {
+          "drive": 0.001,
+          "gain": 0.9999921518025746,
+          "signed_correction_per_drive": -1.1282837662912422,
+          "normalized_native": 1.0000192967253068,
+          "proof27_correction_per_drive": 0.9990009990009991,
+          "native_longitudinal_correction": -1.1283273110778886,
+          "proof27_longitudinal_correction": 0.9980029960049943
+        },
+        {
+          "drive": 0.01,
+          "gain": 0.9992128053675058,
+          "signed_correction_per_drive": -1.1304454576362761,
+          "normalized_native": 1.0019352447546788,
+          "proof27_correction_per_drive": 0.9900990099009901,
+          "native_longitudinal_correction": -1.1348251552369133,
+          "proof27_longitudinal_correction": 0.9802960494069208
+        },
+        {
+          "drive": 0.03,
+          "gain": 0.9927333175965148,
+          "signed_correction_per_drive": -1.1483948219826159,
+          "normalized_native": 1.0178441067329869,
+          "proof27_correction_per_drive": 0.970873786407767,
+          "native_longitudinal_correction": -1.1897964222257935,
+          "proof27_longitudinal_correction": 0.9425959091337544
+        },
+        {
+          "drive": 0.04,
+          "gain": 0.9867714927365221,
+          "signed_correction_per_drive": -1.164874430236472,
+          "normalized_native": 1.0324502960168231,
+          "proof27_correction_per_drive": 0.9615384615384615,
+          "native_longitudinal_correction": -1.242022332776984,
+          "proof27_longitudinal_correction": 0.9245562130177514
+        },
+        {
+          "drive": 0.07,
+          "gain": 0.9533876296134723,
+          "signed_correction_per_drive": -1.2565476983930763,
+          "normalized_native": 1.1137020519042815,
+          "proof27_correction_per_drive": 0.9345794392523364,
+          "native_longitudinal_correction": -1.577049243638818,
+          "proof27_longitudinal_correction": 0.8734387282732116
+        }
+      ],
+      "full_stationarity_residual": 2.285018776177219e-15,
+      "energy_gradient_error": 3.582929658424488e-10,
+      "energy_hessian_error": 1.6656154205778333e-08,
+      "fold_gain": 0.8500936155334857,
+      "fold_drive": 0.09517052407959237
+    }
+  },
+  "interface": {
+    "max_analytic_ode_error": 2.121858244663599e-12,
+    "harmonics": [
+      {
+        "ell": 0,
+        "radius_over_r_M": 0.03,
+        "R_times_admittance": 0.0,
+        "scattered_over_incident": 0.0
+      },
+      {
+        "ell": 0,
+        "radius_over_r_M": 0.1,
+        "R_times_admittance": 0.0,
+        "scattered_over_incident": 0.0
+      },
+      {
+        "ell": 0,
+        "radius_over_r_M": 0.3,
+        "R_times_admittance": 0.0,
+        "scattered_over_incident": 0.0
+      },
+      {
+        "ell": 0,
+        "radius_over_r_M": 1.0,
+        "R_times_admittance": 0.0,
+        "scattered_over_incident": 0.0
+      },
+      {
+        "ell": 0,
+        "radius_over_r_M": 3.0,
+        "R_times_admittance": 0.0,
+        "scattered_over_incident": 0.0
+      },
+      {
+        "ell": 0,
+        "radius_over_r_M": 10.0,
+        "R_times_admittance": 0.0,
+        "scattered_over_incident": 0.0
+      },
+      {
+        "ell": 0,
+        "radius_over_r_M": 100.0,
+        "R_times_admittance": 0.0,
+        "scattered_over_incident": 0.0
+      },
+      {
+        "ell": 1,
+        "radius_over_r_M": 0.03,
+        "R_times_admittance": 0.999640328234152,
+        "scattered_over_incident": 0.0001199049640927052
+      },
+      {
+        "ell": 1,
+        "radius_over_r_M": 0.1,
+        "R_times_admittance": 0.9960400371214082,
+        "scattered_over_incident": 0.0013217322964737554
+      },
+      {
+        "ell": 1,
+        "radius_over_r_M": 0.3,
+        "R_times_admittance": 0.9669359145364008,
+        "scattered_over_incident": 0.011144185926498388
+      },
+      {
+        "ell": 1,
+        "radius_over_r_M": 1.0,
+        "R_times_admittance": 0.7819129410184622,
+        "scattered_over_incident": 0.07839463836768946
+      },
+      {
+        "ell": 1,
+        "radius_over_r_M": 3.0,
+        "R_times_admittance": 0.4482224031301681,
+        "scattered_over_incident": 0.22537886924176423
+      },
+      {
+        "ell": 1,
+        "radius_over_r_M": 10.0,
+        "R_times_admittance": 0.1746097748714476,
+        "scattered_over_incident": 0.37955785661698566
+      },
+      {
+        "ell": 1,
+        "radius_over_r_M": 100.0,
+        "R_times_admittance": 0.019707182581171948,
+        "scattered_over_incident": 0.4853638318828081
+      },
+      {
+        "ell": 2,
+        "radius_over_r_M": 0.03,
+        "R_times_admittance": 1.9992292246974535,
+        "scattered_over_incident": 0.00015417882795586173
+      },
+      {
+        "ell": 2,
+        "radius_over_r_M": 0.1,
+        "R_times_admittance": 1.9915084653679596,
+        "scattered_over_incident": 0.0017011960794930698
+      },
+      {
+        "ell": 2,
+        "radius_over_r_M": 0.3,
+        "R_times_admittance": 1.9288194666044922,
+        "scattered_over_incident": 0.014441700264697396
+      },
+      {
+        "ell": 2,
+        "radius_over_r_M": 1.0,
+        "R_times_admittance": 1.5293839883282567,
+        "scattered_over_incident": 0.10390287352197804
+      },
+      {
+        "ell": 2,
+        "radius_over_r_M": 3.0,
+        "R_times_admittance": 0.8384060328926297,
+        "scattered_over_incident": 0.30262404684477606
+      },
+      {
+        "ell": 2,
+        "radius_over_r_M": 10.0,
+        "R_times_admittance": 0.31271068567868404,
+        "scattered_over_incident": 0.5093379635039382
+      },
+      {
+        "ell": 2,
+        "radius_over_r_M": 100.0,
+        "R_times_admittance": 0.03427880560499742,
+        "scattered_over_incident": 0.6478380268694729
+      },
+      {
+        "ell": 3,
+        "radius_over_r_M": 0.03,
+        "R_times_admittance": 2.9988009729183593,
+        "scattered_over_incident": 0.00017131892823931636
+      },
+      {
+        "ell": 3,
+        "radius_over_r_M": 0.1,
+        "R_times_admittance": 2.986785877373297,
+        "scattered_over_incident": 0.0018913020748921193
+      },
+      {
+        "ell": 3,
+        "radius_over_r_M": 0.3,
+        "R_times_admittance": 2.889005325032687,
+        "scattered_over_incident": 0.01611185791423181
+      },
+      {
+        "ell": 3,
+        "radius_over_r_M": 1.0,
+        "R_times_admittance": 2.266707513120154,
+        "scattered_over_incident": 0.11701399584145329
+      },
+      {
+        "ell": 3,
+        "radius_over_r_M": 3.0,
+        "R_times_admittance": 1.217248584005022,
+        "scattered_over_incident": 0.3417033686032358
+      },
+      {
+        "ell": 3,
+        "radius_over_r_M": 10.0,
+        "R_times_admittance": 0.44666912351651483,
+        "scattered_over_incident": 0.5742120237775326
+      },
+      {
+        "ell": 3,
+        "radius_over_r_M": 100.0,
+        "R_times_admittance": 0.04853121039929286,
+        "scattered_over_incident": 0.7290221159761329
+      },
+      {
+        "ell": 4,
+        "radius_over_r_M": 0.03,
+        "R_times_admittance": 3.9983649250094895,
+        "scattered_over_incident": 0.00018170801074827455
+      },
+      {
+        "ell": 4,
+        "radius_over_r_M": 0.1,
+        "R_times_admittance": 3.981976301581161,
+        "scattered_over_incident": 0.0020066517449691184
+      },
+      {
+        "ell": 4,
+        "radius_over_r_M": 0.3,
+        "R_times_admittance": 3.8484154074650307,
+        "scattered_over_incident": 0.017131269900267546
+      },
+      {
+        "ell": 4,
+        "radius_over_r_M": 1.0,
+        "R_times_admittance": 2.999772417399845,
+        "scattered_over_incident": 0.12503200471361128
+      },
+      {
+        "ell": 4,
+        "radius_over_r_M": 3.0,
+        "R_times_admittance": 1.5921774040277834,
+        "scattered_over_incident": 0.3652545203806334
+      },
+      {
+        "ell": 4,
+        "radius_over_r_M": 10.0,
+        "R_times_admittance": 0.579384120817667,
+        "scattered_over_incident": 0.6130812658012578
+      },
+      {
+        "ell": 4,
+        "radius_over_r_M": 100.0,
+        "R_times_admittance": 0.06268552475100374,
+        "scattered_over_incident": 0.7777126301840848
+      }
+    ]
+  }
+}

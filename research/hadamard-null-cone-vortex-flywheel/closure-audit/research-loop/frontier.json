@@ -1,0 +1,38 @@
+{
+  "upstream": {
+    "repository": "fielddynamics/research",
+    "revision": "f5f13cef538128ebfcf5a11158127a017b57f153"
+  },
+  "objective": "Find which recursive time-face observables can produce directional registration and an ordered drain response in the flywheel, and record counterexamples and unproven physical premises.",
+  "next_question": "Derive or rule out an address-by-address intensity comparison in the native vertex and identify a source for the common scalar reference. A prepared scalar pilot makes handedness observable, and the proposed full beat-mismatch energy can change the spatial Gram. Neither result establishes physical reference selection or relaxation.",
+  "experiments": {
+    "registration-read": {
+      "script": "experiments/registration_read.py",
+      "dependencies": [
+        "../stage_vii.py"
+      ],
+      "hypothesis": "The resonant winding carrier may contain sufficient directional information in a restricted recursive read, but intensity alone may lose circulation handedness.",
+      "status": "verified",
+      "last_run": "runs/20261211T191916Z-registration-read-f88ubvnv"
+    },
+    "internal-beat": {
+      "script": "experiments/internal_beat.py",
+      "dependencies": [
+        "../stage_vii.py"
+      ],
+      "hypothesis": "A native scalar singlet can provide an internal beat for reading circulation handedness, even with purely intensity-based detection and the nonlinear vertex present.",
+      "status": "verified",
+      "last_run": "runs/20261211T192026Z-internal-beat-ubko161_"
+    },
+    "beat-mismatch": {
+      "script": "experiments/beat_mismatch.py",
+      "dependencies": [
+        "../stage_vii.py",
+        "experiments/internal_beat.py"
+      ],
+      "hypothesis": "Averaged directional beat mismatch may supply a relative phase comparison. Test whether the coherent part or the full intensity contrast can change the previously conserved spatial Gram.",
+      "status": "verified",
+      "last_run": "runs/20261211T192141Z-beat-mismatch-gpqtri_h"
+    }
+  }
+}

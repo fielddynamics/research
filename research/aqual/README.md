@@ -7,6 +7,10 @@ Field Dynamics Research · November 2026 · research consolidation, v2
 
 ![Research architecture](figures/01_architecture.svg)
 
+## Spherical boundary response
+
+The [static exterior study](spherical-boundary-response/) gives a closed-form response for every decaying multipole. The quadrupole-to-dipole ratio determines the local field strength within that model. [Technical note (PDF)](spherical-boundary-response/GFD-TN-001.pdf) · [Numerical results](spherical-boundary-response/results.json)
+
 ## 1. Start with the entire chain
 
 Let $g_t=|\nabla\Phi|$ be the total acceleration, $g_s$ the source/Newtonian acceleration in a symmetry-reduced field, $x=g_t/a_0$, and $y=x^2$. The static AQUAL functional is
