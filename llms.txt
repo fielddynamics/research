@@ -9,6 +9,7 @@ Documentation: docs/README.md
 - [Spherical AQUAL boundary response](research/aqual/spherical-boundary-response/)
 - [Unified-action algebraic bridge audit](research/unified-closure-action/algebraic-bridges/)
 - [Flywheel, resonance and settlement studies](research/hadamard-null-cone-vortex-flywheel/closure-audit/)
+- [Proof 28 and AME2020 evaluation of isobar error floors](proofs/isobar-error-floor/)
 - [Proof and research dependency graph](proofs/DAG.md)
 
 ## One-sentence summary
@@ -24,7 +25,7 @@ Status tags used throughout this file (the same as GFD_COLES_NOTES.md):
   [D] derived: follows from the framework's stated assumptions
   [E] exploratory: a numerical correspondence or extension, not yet a derivation
   [O] observational: a comparison with data
-Formal proofs: 27 proofs, 2,152 scripted checks (plus 568 optional appendix checks in Proof 26), 18 machine-checked in Lean 4 (proofs/README.md).
+Formal proofs: 28 proofs, 2,185 scripted checks (plus 568 optional appendix checks in Proof 26), 18 machine-checked in Lean 4 (proofs/README.md).
 Strongest results:
   - [T+L] mu(x) = x/(x+1) selected premise by premise (exchange symmetry, screening, accelerations as strengths).
   - [O] SPARC (164 galaxies, 3284 points, no per-galaxy fit): scatter 0.181 dex, median residual within

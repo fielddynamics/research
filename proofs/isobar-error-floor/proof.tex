@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\usepackage[pdfborder={0 0 0}]{hyperref}
+\definecolor{inkblue}{HTML}{17436B}
+\hypersetup{colorlinks=true,urlcolor=inkblue,linkcolor=inkblue,
+  pdftitle={GFD Proof 28 - Isobar error floors for mass-only nuclear binding}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\mev}{\ensuremath{\mathrm{MeV}}}
+
+\begin{document}
+\noindent\textcolor{inkblue}{\small GRAVITY FIELD DYNAMICS \hfill PROOF 28 $\vert$ DECEMBER 2026}
+\par\smallskip\hrule\medskip
+{\LARGE\bfseries Isobar error floors for mass-only nuclear binding\par}
+\vspace{0.5em}
+
+\begin{abstract}
+A binding law that assigns one value to each mass number has sharp, attainable
+error floors given by the within-isobar variation of the target. The same
+restriction applies to two-neutron separation gaps. On 2,081 evaluated AME2020
+masses through $A=208$ on common FRDM(2012) and HFB-14 coverage, the smallest
+possible mean absolute mass error is $9.640\,\mev$. At $A=132$, the evaluated
+tin and tellurium two-neutron gaps differ by $6.037450\,\mev$, a direct target
+for an isotope-dependent correction to a bulk binding law.
+\end{abstract}
+
+\section{Sharp floors for total binding \texorpdfstring{\textnormal{[T]}}{[T]}}
+
+Let a nonempty finite dataset contain observed total binding energies $y_{Aj}$
+at mass numbers $A=Z+N$ with $1\leq j\leq n_A$ and $M=\sum_A n_A$.
+Consider any model $B(Z,N)=g(A)$ with $g$ real-valued. Using the same free
+hydrogen-atom and neutron mass references for both bindings, the atomic
+mass-excess residual equals $y_{Aj}-g(A)$. The absolute and squared mass errors
+therefore equal the corresponding binding errors.
+
+\begin{theorem}[Isobar error floors]
+Let $m_A$ be a median, $\bar y_A$ the mean, and $u_A,\ell_A$ the maximum and
+minimum of the observed bindings for mass number $A$. The minimum MAE, RMS and
+maximum absolute error over all $g$ are, respectively,
+\begin{align}
+  E_1 &= \frac1M\sum_{A,j}|y_{Aj}-m_A|, \\
+  E_2 &= \left(\frac1M\sum_{A,j}(y_{Aj}-\bar y_A)^2\right)^{1/2}, \\
+  E_\infty &= \frac12\max_A(u_A-\ell_A).
+\end{align}
+The group medians, means and midpoints attain their respective minima.
+\end{theorem}
+
+\begin{proof}
+For each $A$, sort the observations and pair the smallest with the largest,
+then the next smallest with the next largest, and continue inwards. Each pair
+$\ell,u$ contributes $|\ell-g(A)|+|u-g(A)|\ge u-\ell$ by the triangle
+inequality. A median lies between each paired set of endpoints and coincides
+with the unpaired observation when $n_A$ is odd. It thus attains every lower
+bound in the group. Summation and division by $M$ give $E_1$.
+
+For squared error, expanding about the mean gives
+\begin{equation}
+\sum_j(y_{Aj}-g(A))^2
+=\sum_j(y_{Aj}-\bar y_A)^2+n_A(\bar y_A-g(A))^2,
+\label{eq:decomposition}
+\end{equation}
+since $\sum_j(y_{Aj}-\bar y_A)=0$. The second term is nonnegative and
+vanishes at $g(A)=\bar y_A$. Summing, dividing by $M$, and taking the square
+root gives $E_2$.
+
+The two endpoints imply
+$\max_j|y_{Aj}-g(A)|\ge (u_A-\ell_A)/2$. Choosing the midpoint
+$(u_A+\ell_A)/2$ attains this bound for every group. Taking the maximum over
+$A$ gives $E_\infty$.
+\end{proof}
+
+For MAE in binding energy per nucleon, the factor $1/A$ multiplies every
+residual in a group. Its median still attains the bound. The same lower bounds
+hold for a restricted family of smooth or anchored curves.
+
+\section{Two-neutron gaps and a correction target \texorpdfstring{\textnormal{[T]}}{[T]}}
+
+Define the gap as the drop in the two-neutron separation energy across the
+center $(Z,N)$,
+\begin{equation}
+  D_{2n}B(Z,N)=2B(Z,N)-B(Z,N-2)-B(Z,N+2).
+\end{equation}
+For $B=g(A)$, this is $d_A=2g(A)-g(A-2)-g(A+2)$, independent of the proton
+and neutron counts at fixed $A$. Theorem~1 gives sharp floors over any finite
+sample of gap observations. To see attainability, assign $d_A$ the group
+median, mean or midpoint for the desired loss and assign arbitrary values at
+unused centers. Given two initial $g$ values per parity, the recurrence
+$g(A+2)=2g(A)-g(A-2)-d_A$ realizes all assigned values on that parity.
+The optimizers for masses and gaps are defined for their respective
+objectives.
+
+For a model $B=g(A)+h(Z,N)$ with a fixed proposed correction $h$, let
+$h_{Aj}$ be its evaluations and let $\bar h_A$ be the isobar mean. Applying
+\eqref{eq:decomposition} to $y_{Aj}-h_{Aj}$ gives the minimum squared error
+after allowing arbitrary recalibration of $g$,
+\begin{equation}
+\min_g \frac1M\sum_{A,j}(y_{Aj}-g(A)-h_{Aj})^2
+=\frac1M\sum_{A,j}
+\big[(y_{Aj}-\bar y_A)-(h_{Aj}-\bar h_A)\big]^2 .
+\end{equation}
+This criterion scores the isotope-sensitive part of $h$. Shifting $h$ by
+any function of $A$ leaves it invariant. Also, for two centers $i,k$ at the
+same $A$,
+\begin{equation}
+(D_{2n}B)_i-(D_{2n}B)_k=(D_{2n}h)_i-(D_{2n}h)_k.
+\label{eq:gap-contrast}
+\end{equation}
+Either quantity can test a candidate correction independently of the bulk
+curve.
+
+\section{What the bound requires of a GFD extension}
+
+The bound-law walk and sector envelope in Paper XIII yield a bulk curve
+$g(A)$. Equation~\eqref{eq:gap-contrast} requires any isotope-resolved
+correction to supply the full tin--tellurium contrast from Section~\ref{sec:ame2020} to match both evaluated gaps. In the existing per-nucleon budget convention
+$h=9\,\mev\, A\,\delta c$, with dimensionless $\delta c$,
+the required contrast in $D_{2n}(A\,\delta c)$ is $6.037450/9$.
+\href{https://github.com/fielddynamics/research/tree/main/papers/13-nuclear-binding-bidirectional-sst}{Paper XIII}\enspace
+\href{https://github.com/fielddynamics/research/tree/main/research/matter/Mev\%20binding\%20energy\%20with\%20full\%20equations}{GFD binding-energy budget}
+
+The oxygen-16 excitation between two states of the same isotope requires
+a state-sensitive term because their $A$, $Z$ and $N$ all agree. The
+beryllium-8 breakup energy involves different mass numbers. Its bulk
+contribution is $2g(4)-g(8)$, so the within-isobar cancellation applies
+only to the former case. Deriving and testing the correction for these
+observables is a separate physical problem.
+
+\clearpage
+\section{AME2020 evaluation \texorpdfstring{\textnormal{[O]}}{[O]}}
+\label{sec:ame2020}
+
+Use evaluated AME2020 masses with unmarked mass excesses, restricted to
+$A\leq208$ and the common calculated coverage of FRDM(2012) and HFB-14.
+The theoretical mass tables define coverage. For each selected AME2020
+mass excess $M_{\rm ex}$, the evaluated total binding is
+$Z M_{\rm ex}({}^{1}\mathrm{H})+N M_{\rm ex}(n)-M_{\rm ex}(Z,N)$.
+For gaps, require an even-even center and both of its neighbors to be present
+in that mass sample. The mixed subset retains all triplets at mass numbers
+with both magic and nonmagic neutron counts available. The relevant
+conventional neutron magic counts are $8,20,28,50,82,126$.
+\href{https://doi.org/10.1088/1674-1137/abddaf}{AME2020}\enspace
+\href{https://arxiv.org/abs/1508.06294}{FRDM(2012)}\enspace
+\href{https://www-nds.iaea.org/RIPL-3/masses/mass-hfb14.dat}{HFB-14}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Sample & Points & Distinct $A$ & MAE & RMS & Worst case \\
+\midrule
+Binding, common coverage & 2,081 & 193 & 9.640 & 12.433 & 33.009 \\
+Binding, Paper XIII overlap & 75 & 73 & 0.056 & 0.247 & 1.233 \\
+Gaps, even-even centers & 456 & 95 & 0.513 & 1.146 & 5.234 \\
+Gaps, mixed neutron counts & 156 & 33 & 0.975 & 1.637 & 4.072 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\textit{Sharp sample-specific error floors. MAE, RMS and worst case are in MeV.}
+\end{center}
+
+Of the 193 mass numbers in the broad sample, 192 have multiple nuclides.
+Only two of the 73 mass numbers in the Paper XIII overlap have multiple
+nuclides. The broad sample also gives a per-nucleon MAE floor of
+$104.511\,\mathrm{keV/nucleon}$. These floors quantify the flexibility of
+an arbitrary $g$ evaluated on the selected observations.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Nuclide & $Z$ & $N$ & $D_{2n}B$ (MeV) \\
+\midrule
+\({}^{132}\mathrm{Sn}\) & 50 & 82 & 6.52713200 \\
+\({}^{132}\mathrm{Te}\) & 52 & 80 & 0.48968200 \\
+\({}^{132}\mathrm{Xe}\) & 54 & 78 & 0.55164059 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Tin and tellurium differ by $6.037450\,\mev$. Consequently either tin or
+tellurium must have an error of at least $3.018725\,\mev$ under any common
+prediction. The half-spread bound is attained for the pair at the midpoint.
+
+\paragraph{Reproduction.}
+The proof package includes the evaluated sample, its provenance, and a
+Python verifier with 33 checks. The computations use rational arithmetic
+with numerical rounding for displayed results.
+
+\end{document}

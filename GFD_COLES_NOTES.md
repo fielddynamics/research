@@ -1140,6 +1140,8 @@ vs CODATA 137.035999177 (0.00021%). $2^d = 8$ orthants; $k^2+1 = 17$ = 16 tetrad
 
 **Limitations, as stated.** Few-body nuclei ($A<12$). Shell-closure fine structure is deferred to a "shell-by-shell decomposition".
 
+**Isobar limit [T] and AME2020 evaluation [O].** Any total binding curve that depends only on mass number assigns identical binding and two-neutron gaps to all isobars. On 2,081 common-coverage AME2020 nuclei through $A=208$, the sharp mass MAE floor is 9.640 MeV. At $A=132$ the tin and tellurium neutron gaps differ by 6.037450 MeV, which an isotope-sensitive correction must supply to match both values exactly. [Proof 28](proofs/isobar-error-floor/)
+
 ## Companion — Topological Field Closure: A Bidirectional Derivation of the Hubble Constant and the Electron Mass
 
 *Short PDF (DFP-era vocabulary, lower-case $k$). Zenodo 10.5281/zenodo.18371849, with a Python 3.6+ validation suite. Status: [E].*

@@ -32,6 +32,7 @@ This is MOND's "simple" interpolating function, but here it is not chosen: the e
 - [Spherical AQUAL boundary response](research/aqual/spherical-boundary-response/)
 - [Unified-action algebraic bridge audit](research/unified-closure-action/algebraic-bridges/)
 - [Flywheel, resonance and settlement studies](research/hadamard-null-cone-vortex-flywheel/closure-audit/)
+- [Isobar error floors for nuclear binding](proofs/isobar-error-floor/)
 - [Proof and research dependency graph](proofs/DAG.md)
 
 ## What is GFD?
@@ -127,6 +128,7 @@ Each claim is graded by what supports it. **Theorem**: proved, with a script tha
 | Tully–Fisher velocities rise with redshift as [H(z)/H₀]^0.17 | Derived; compared with nine IFU measurements to z = 3 | [Paper X](papers/10-two-scale-kinematics-tully-fisher-h0/); [`tully-fisher-velocity-evolution/`](papers/tully-fisher-velocity-evolution/) (64 claims) |
 | G and mₑ follow from the integers {13, 17, 21} of the coupling polynomial, given stated premises; α and H₀ are structural readings | G, mₑ derived; α, H₀ exploratory | [`docs/03-fundamental-constants/`](docs/03-fundamental-constants/); [Paper VI validation](papers/06-gravitational-constant-from-topology/validation/run_all_validations.py); [look-elsewhere test](research/g_from_topology/) |
 | Nuclear magic numbers and binding energies from the bound form of the constitutive law | Exploratory | [Paper XI](papers/11-nuclear-shells-tetrahedral-packing/); [Paper XIII](papers/13-nuclear-binding-bidirectional-sst/) |
+| A mass-number-only binding law has sharp within-isobar error floors for total binding and two-neutron gaps | Theorem with AME2020 evaluation | [Proof 28](proofs/isobar-error-floor/) |
 
 **The argument in four lines** (the machine-readable chain is in [`llms.txt`](llms.txt); a condensed digest of every paper with its algebra is in [`GFD_COLES_NOTES.md`](GFD_COLES_NOTES.md)):
 
@@ -204,7 +206,7 @@ pip install numpy scipy sympy mpmath matplotlib
 | Script | Checks |
 |---|---|
 | [`papers/letter-radial-acceleration-relation-sparc/sparc_rar.py`](papers/letter-radial-acceleration-relation-sparc/sparc_rar.py) `--from-csv supplementary/sparc_rar.csv` | SPARC radial acceleration relation: figure, mean and scatter |
-| [`proofs/*/verify_*.py`](proofs/README.md) | The twenty-five formal proofs: 24 + 34 + 36 + 25 + 39 + 36 + 39 + 32 + 61 + 41 + 26 + 16 + 64 + 76 + 81 + 47 + 29 + 42 + 122 + 32 + 36 + 16 + 214 + 65 + 297 = 1,530 checks; seventeen also machine-checked in Lean 4 |
+| [Proof package verifiers](proofs/README.md) | Twenty-eight proofs with 2,185 primary checks and 568 optional appendix checks. Eighteen also have Lean 4 formalisations. |
 | [`papers/letter-1-tetrad-frame-geometry/Supplementary/run_all_validations.py`](papers/letter-1-tetrad-frame-geometry/Supplementary/run_all_validations.py) | Letter 1: tetrad frame geometry (29 claims) |
 | [`papers/letter-2-other-half-of-gravity-torsion/v2/Supplementary/run_all_validations.py`](papers/letter-2-other-half-of-gravity-torsion/v2/Supplementary/run_all_validations.py) | Letters 1–2: geometry, torsion = TetB (52 claims) |
 | [`papers/letter-3-field-closure-of-tetrad-frame/Supplementary/run_all_validations.py`](papers/letter-3-field-closure-of-tetrad-frame/Supplementary/run_all_validations.py) | Letter 3: 40/24 split, polynomial identity, partition (52 claims) |

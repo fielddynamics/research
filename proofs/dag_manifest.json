@@ -5,14 +5,14 @@
   "orcid": "0009-0008-6190-3269",
   "repository": "https://github.com/fielddynamics/research",
   "expected_totals": {
-    "proof_packages": 27,
-    "primary_checks": 2152,
+    "proof_packages": 28,
+    "primary_checks": 2185,
     "appendix_checks": 568,
     "lean_formalisations": 18,
     "algebraic_bridges": 8,
-    "nodes": 58,
-    "edges": 113,
-    "research_results": 7
+    "nodes": 61,
+    "edges": 115,
+    "research_results": 8
   },
   "status_hierarchy": {
     "INPUT": 0,
@@ -29,7 +29,7 @@
     "2": "Connection Split, Walsh Modes & Triforce Ledger",
     "3": "Coupling Polynomial & Collective Settlement",
     "4": "Constitutive Law, AQUAL Energy & Covariant SST Action",
-    "5": "Multi-Scale Closure, Balayage Registration & Derived Scales",
+    "5": "Multi-Scale Closure, Balayage Registration, Derived Scales & Model Identifiability",
     "6": "Observational Predictions [O] & Exploratory Leaves [E]"
   },
   "nodes": [
@@ -40,6 +40,18 @@
       "title": "Measured CODATA / Empirical Baseline Constants (hbar, c, alpha, m_e, empirical a_0)",
       "status": "INPUT",
       "depends_on": []
+    },
+    {
+      "id": "T0_ame2020_common_a208",
+      "tier": 0,
+      "kind": "input",
+      "title": "AME2020 evaluated masses on common FRDM(2012) and HFB-14 coverage through A=208",
+      "status": "INPUT",
+      "depends_on": [],
+      "artifacts": [
+        "proofs/isobar-error-floor/data/ame2020-common-a208.csv",
+        "proofs/isobar-error-floor/data/SOURCES.md"
+      ]
     },
     {
       "id": "T0_premise_tetrad_realisation",
@@ -803,6 +815,22 @@
       ]
     },
     {
+      "id": "P28_isobar_error_floors",
+      "tier": 5,
+      "kind": "proof",
+      "folder": "isobar-error-floor",
+      "title": "Sharp isobar error floors for mass-only nuclear binding and neutron gaps",
+      "status": "T",
+      "checks": 33,
+      "lean": false,
+      "depends_on": [],
+      "artifacts": [
+        "proofs/isobar-error-floor/proof.tex",
+        "proofs/isobar-error-floor/GFD-Proof-28.pdf",
+        "proofs/isobar-error-floor/verify_isobar_error_floor.py"
+      ]
+    },
+    {
       "id": "T6_exp_nuclear_bound_walk",
       "tier": 6,
       "kind": "exploratory",
@@ -921,6 +949,20 @@
         "research/hadamard-null-cone-vortex-flywheel/closure-audit/time-face-resonance/REPORT.md",
         "research/hadamard-null-cone-vortex-flywheel/closure-audit/research-loop/REPORT.md",
         "research/hadamard-null-cone-vortex-flywheel/closure-audit/drain-mechanism/REPORT.md"
+      ]
+    },
+    {
+      "id": "R_ame2020_isobar_error_floors",
+      "tier": 6,
+      "kind": "research-result",
+      "title": "AME2020 binding and two-neutron-gap floors with a fixed-A tin-tellurium contrast",
+      "status": "O",
+      "depends_on": [
+        "P28_isobar_error_floors",
+        "T0_ame2020_common_a208"
+      ],
+      "artifacts": [
+        "proofs/isobar-error-floor/README.md"
       ]
     }
   ],
