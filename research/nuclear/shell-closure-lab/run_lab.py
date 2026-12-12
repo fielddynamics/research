@@ -40,6 +40,7 @@ PROGRAMS = [
     ("test-28-equilibrium-bound", "verify_equilibrium.py"),
     ("test-29-recursive-packing", "verify_packing.py"),
     ("test-30-origin-neighbors", "verify_neighbors.py"),
+    ("test-31-two-input-screen", "verify_screen.py"),
 ]
 
 
