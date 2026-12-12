@@ -56,6 +56,8 @@ PROGRAMS = [
     ("test-44-oxygen-screening", "verify_screening.py"),
     ("test-45-hexagram-return", "verify_return.py"),
     ("test-46-quartet-modes", "verify_modes.py"),
+    ("test-47-closure-curves", "verify_curves.py"),
+    ("test-48-mode-routing", "verify_energy.py"),
 ]
 
 
