@@ -105,7 +105,7 @@ def plot(shares, estimates):
                          "axes.spines.top": False, "axes.spines.right": False,
                          "axes.spines.left": False, "axes.spines.bottom": False})
     fig = plt.figure(figsize=(11, 8.5))
-    fig.text(.06, .94, "FIELD DYNAMICS     /     NUCLEAR SHELL CLOSURE LAB                                        TESTS 55 – 57",
+    fig.text(.06, .94, "FIELD DYNAMICS     /     NUCLEAR SHELL CLOSURE LAB                                        TESTS 55 – 58",
              color=teal, weight="bold", size=10)
     fig.text(.06, .865, "Where the energy difference comes from", weight="bold", size=24)
     fig.text(.06, .822, "At fixed profile, winding changes the current and redistributes power. The native energy stays constant.", size=12)
@@ -144,7 +144,7 @@ def plot(shares, estimates):
                 weight="bold", size=9)
     ax.axvline(target()*1000, color=gold, lw=1.6, ls="--")
     ax.text(target()*1000+2, 1.7, "Mass residual\n112.83 keV", va="center", color=gold, weight="bold")
-    fig.text(.06, .081, "The stationary pair differs in exchange symmetry. Closed evolution conserves those weights.", weight="bold", size=11)
+    fig.text(.06, .081, "Closed evolution preserves exchange weights. The quarter-turn state is also linearly unstable.", weight="bold", size=11)
     fig.text(.06, .045, "AME2020 neutral atoms   ·   D = 2Q₃ − Q₄   ·   This residual compares nuclei. It is distinct from the 14.4367 MeV oxygen gain.", size=10)
     for ext in ("pdf", "png"):
         fig.savefig(HERE/f"settlement.{ext}", dpi=170)
