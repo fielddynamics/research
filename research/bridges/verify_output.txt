@@ -1,0 +1,75 @@
+
+=== A. Maxwell on the cube, lifted to the spacetime algebra Cl(1,3) ===
+[PASS] A1 Gamma_mu generate Cl(1,3) with signature (-,+,+,+)
+[PASS] A2 sigma_k = Gamma_k Gamma_0 generate Cl(3,0): the cube's algebra is the time leg's relative space
+[PASS] A3 cube pseudoscalar I = sigma1 sigma2 sigma3 equals the spacetime pseudoscalar Gamma0123  (sign: -)
+[PASS] A4 I^2 = -1 and I commutes with every sigma_k (a complex structure on the even algebra)
+[PASS] A5 TetA's three non-scalar corners are the rotation generators (spatial bivectors, square -1)
+[PASS] A6 TetB's three vector corners are the boost generators (bivectors with the time leg, square +1)
+[PASS] A7 multiplying by I (the corner-exchange of the Maxwell note) sends each boost to a rotation
+[PASS] A8 i*I equals the chirality operator gamma5, so (1 +- iI)/2 are the Weyl projectors
+[PASS] A9 L+- = (R -+ iB)/2 commute: so(1,3)_C = sl(2,C)_L + sl(2,C)_R, the self-dual split  (max |[L+,L-]| = 0.0e+00)
+[PASS] A10 in the Pauli representation sigma_x sigma_y sigma_z = i: F = E + IB is (E + iB).sigma
+[PASS] A11 (d_t + nabla)F = 0 for a circular wave, and for every duality rotation e^{I theta}F  (max residual 3.1e-11)
+
+=== B. The cube as single-qubit geometry ===
+[PASS] B1 GFD's eight half-spaces +-v_i <= 1 are the eight facets of the octahedron |x|+|y|+|z| <= 1
+[PASS] B2 the six single-qubit stabilizer states (+-x,+-y,+-z) are its vertices: core octahedron = stabilizer polytope
+[PASS] B3 the eight T-type magic states (+-1,+-1,+-1)/sqrt3 are the cube corners; each lies above exactly one face
+[PASS] B4 TetA = {max v_i <= 1} holds the four even-corner magic states, TetB the four odd ones
+[PASS] B5 each tetrahedron is a qubit SIC-POVM: |<a|b>|^2 = 1/3, sum E_a = I, informationally complete
+[PASS] B6 the SIC overlap 1/3 is the forced frame's Gram entry: (1 + n_a.n_b)/2 with n_a.n_b = -1/3
+[PASS] B7 r -> -r is rho -> sigma_y rho^T sigma_y (antiunitary spin flip; det -1, no unitary does it)
+[PASS] B8 the optimal universal-NOT image -r/3 of every magic state lies inside the stabilizer octahedron  (|x|+|y|+|z| = 0.577)
+[PASS] B9 the Bloch z-coordinate of (sqrt(mu), sqrt(1-mu)) is GFD's share difference sigma = (x-1)/(x+1)
+[PASS] B10 exchange x -> 1/x (mu <-> 1-mu) is the X gate on that meridian (a unitary)
+
+=== C. The SST's fourth term against the Einstein equivalence principle ===
+[PASS] C1 annual solar potential at Earth: dPhi/c^2 = 1.65e-10 (semi-amplitude)  (1.649e-10)
+[PASS] C2 full local potential: d alpha/alpha = 3.3e-10, ~1e8 sigma above the clock limit  (3.30e-10, 1.8e+08 sigma)
+[PASS] C3 galactic slope read at Earth: d alpha/alpha ~ 7e-16, two orders above the clocks' annual stability  (6.63e-16, x365)
+[PASS] C3b the slope signal is almost exactly anti-phased with the solar one, so Lange et al.'s fit sees it directly  (apparent (c^2/alpha) d alpha/dPhi = -3.9e-06 vs 14(11)e-9)
+[PASS] C4 galactic tide only: d alpha/alpha ~ 1e-24, invisible  (7.5e-25)
+[PASS] C5 full local potential: eta(Ti,Pt) ~ 4e-3 against MICROSCOPE's 2.7e-15 (excluded by ~1e12)  (eta = 4.1e-03)
+[PASS] C6 galactic slope: Be-Ti pulled differently toward the Galactic Centre by ~6e-13 m/s^2 vs Eot-Wash 3.1e-15  (6.1e-13 m/s^2 (198 sigma); Be-Al 3.9e-13 (151 sigma))
+[PASS] C6b galactic tide only: the Be-Ti free-fall difference at Earth is ~1e-21 m/s^2, invisible  (6.9e-22 m/s^2)
+[PASS] C7 a factor constant across the star system (the pointer reading) gives no clock signal and no force  (grad Phi_reg = 0 inside the cell)
+[PASS] C8 pointer reading: stars within 50 pc differ by <~7 ppb, under the solar-twin limit of ~50 ppb  (6.9 ppb)
+[PASS] C9 pointer reading: a star system at R = 4 kpc vs the Sun differs by ~0.8 ppm  (0.85 ppm)
+[PASS] C11 pointer reading: alpha rises outward through the Galaxy by ~0.14 ppm per kpc at the solar circle  (137 ppb/kpc)
+[PASS] C10 pointer reading: a typical quasar absorber vs the lab differs by ~+1 to +2 ppm (quasar limits ~1 ppm)  (+1.66 ppm)
+
+=== D. Horizon temperatures ===
+[PASS] D1 T_GH = T_Unruh gives a = cH (no 2 pi)  (a = H*c)
+[PASS] D2 at H0 = 70: cH = 6.8e-10 m/s^2 = 5.7 a0; cH/2pi = 1.08e-10 is the empirical coincidence  (cH = 6.801e-10, cH/2pi = 1.082e-10)
+
+=== E. The fourth term's factor as a khronon coupling ===
+[PASS] E1 e^{-2 Phi/c^2} = N^{-2} = -c^2 g^{mu nu} d_mu T d_nu T: the factor is the khronon's norm
+[PASS] E2 relabelling the time T -> f(T) multiplies it by f'^2: the factor fixes a normalisation of time
+[PASS] E3 FLRW in cosmic time has N = 1, so the factor is exactly 1 on the background  (a cosmological role needs a time other than cosmic time)
+
+=== F. The TetB share 1 - mu in the languages already bridged ===
+[PASS] F AQUAL Hessian anisotropy (x mu)'/mu = 1 + (1-mu)
+[PASS] F RAQUAL wave-speed ratio c_par^2/c_perp^2 = 2 - mu = 1 + (1-mu)
+[PASS] F flux vorticity coefficient mu' = (1-mu)^2 (khronon along-field inertia)
+[PASS] F Einstein-aether G_N/G = 1/(1 - c14/2) = 1/mu with c14 = 2(1-mu)
+[PASS] F QUMOND/BIMOND second field (1-mu) g = a0 mu (at g = x a0)
+[PASS] F throat channel 1/g_B = 1/g + 1/a0 gives g_B = (1-mu) g
+[PASS] F two-state partition Z = 1 + x: TetB occupation 1/Z = 1-mu
+[PASS] F chiral holonomy weight sigma = 2 mu - 1 = 1 - 2(1-mu)
+[PASS] F dark-matter dictionary M_DM/M_bar = (1-mu)/mu = 1/x
+[PASS] F Bloch: TetB share = probability of |1> = (1 - r_z)/2
+
+=== G. The magic-number gate is the Mayer-Jensen spin-orbit regrouping ===
+[PASS] G1 GFD's M(n) = 2[T(n) - G(n)] equals the spin-orbit shell closures for every shell  ([2, 8, 20, 28, 50, 82, 126, 184, 258])
+[PASS] G2 2T(n) are exactly the harmonic-oscillator closures HO(n-1)
+[PASS] G3 the gate 2G = N(N+1) is the oscillator shell (N+1)(N+2) minus its j = N+1/2 intruder (2N+2)
+[PASS] G4 the gate's onset n = K = 4 is the f-shell (N = 3), where spin-orbit first moves a closure (20 -> 28)
+
+=== H. The coupling polynomial and the strong reflection PT ===
+[PASS] H1 trace of PT on Lambda^4 V + V + V(x)V is 1 - 4 + 16 = 13 = f(4,-1): PT acts as (-1)^rank
+[PASS] H2 the PT-even part has dimension 1 + 16 = 17 = f(4,0), the whole space 21 = f(4,+1)
+[PASS] H3 -1 = exp(pi (L01 + L23)) lies in the identity component of SO(4) ~ complexified Lorentz group (Jost)
+[PASS] H4 spatial parity has det -1 (switches the scheme's components); PT has det +1 (does not)
+
+57/57 checks passed

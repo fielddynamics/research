@@ -34,6 +34,7 @@ This is MOND's "simple" interpolating function, but here it is not chosen: the e
 - [Flywheel, resonance and settlement studies](research/hadamard-null-cone-vortex-flywheel/closure-audit/)
 - [Isobar error floors for nuclear binding](proofs/isobar-error-floor/)
 - [Proof and research dependency graph](proofs/DAG.md)
+- [Bridges from the proofs to known physics](research/bridges/)
 
 ## What is GFD?
 
