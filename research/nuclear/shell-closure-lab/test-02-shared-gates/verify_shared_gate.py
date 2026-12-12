@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
-FIRST = HERE.parents[1]/'nuclear'/'shell-closure-lab'/'test-01-independent-pairs'
+FIRST = HERE.parent/'test-01-independent-pairs'
 sys.path.insert(0,str(FIRST))
 from verify_isotope_benchmark import XI, links, read, table, xiii
 
