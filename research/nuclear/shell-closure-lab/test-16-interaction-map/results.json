@@ -1,0 +1,32 @@
+{
+  "sites": 663,
+  "identifiable": 655,
+  "support_local": 653,
+  "rms_independent_noise": 0.0436616875,
+  "rms_wide": 0.0503757719,
+  "wide_squared_fraction": 0.0102396276,
+  "rms": {
+    "zero": 0.4978283575,
+    "constant": 0.4590488599,
+    "directional": 0.4802446391,
+    "gate_3": 0.4985626651,
+    "full_3": 0.513226902,
+    "current": 0.4781657504
+  },
+  "mae": {
+    "zero": 0.3515800695,
+    "constant": 0.3200256848,
+    "directional": 0.3429853758,
+    "gate_3": 0.3493585864,
+    "full_3": 0.3591239653,
+    "current": 0.3343517077
+  },
+  "raw_contrast_rms": {
+    "zero": 0.9629159566,
+    "constant": 0.9252863626,
+    "directional": 0.9442302469,
+    "gate_3": 0.9720743875,
+    "full_3": 0.9757628934,
+    "current": 0.9681003146
+  }
+}

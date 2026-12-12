@@ -25,6 +25,7 @@ PROGRAMS = [
     ("test-13-mixed-asymmetry", "verify_asymmetry.py"),
     ("test-14-circulation", "verify_circulation.py"),
     ("test-15-spectral-counts", "verify_counts.py"),
+    ("test-16-interaction-map", "verify_map.py"),
 ]
 
 
