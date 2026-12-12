@@ -4,6 +4,8 @@
 
 [Tetrahedral rotation](test-09-tetrahedral-phase/) · [Third-turn bound](test-10-third-turn-bound/) · [Tin-132 figure](test-09-tetrahedral-phase/tetrahedral-phase.pdf) · [Data sources](data/SOURCES.md) · [Verification task](TASK.md) · [Completed tasks 11–15](NEXT_TEST.md)
 
+**Next research** · [Five TetB chamber tasks, Tests 21–25](TETB_PLAN.md)
+
 ## Latest result · Can the exterior see every contact?
 
 [Chamber study](test-20-tetb-chamber/) · [Diagram PDF](test-20-tetb-chamber/chamber.pdf) · [All 65 occupancies](test-20-tetb-chamber/packing.csv)
