@@ -1,10 +1,20 @@
 # Nuclear Shell Closure Lab
 
-**Nineteen completed tests · AME2020 · 2,548 nuclei across 110 elements**
+**Twenty completed tests · AME2020 · 2,548 nuclei across 110 elements**
 
 [Tetrahedral rotation](test-09-tetrahedral-phase/) · [Third-turn bound](test-10-third-turn-bound/) · [Tin-132 figure](test-09-tetrahedral-phase/tetrahedral-phase.pdf) · [Data sources](data/SOURCES.md) · [Verification task](TASK.md) · [Completed tasks 11–15](NEXT_TEST.md)
 
-## Latest results · Distance to the nearest shell boundary
+## Latest result · Can the exterior see every contact?
+
+[Chamber study](test-20-tetb-chamber/) · [Diagram PDF](test-20-tetb-chamber/chamber.pdf) · [All 65 occupancies](test-20-tetb-chamber/packing.csv)
+
+**The first octahedral gap in a Sierpiński tetrahedron coincides with the regular TetA–TetB intersection.** Three recursive corner choices yield 64 cells. All 64 reach the exterior, yet 12 of their 126 contacts lie inside the chamber. These links select a four-dimensional subspace of the 16 invariant fine modes.
+
+![Exterior and chamber connectivity](test-20-tetb-chamber/chamber.png)
+
+With an equal cost per occupied–empty contact, the first $k$ addresses in base-four order achieve the global minimum for every $k$ from 0 to 64, even when the optimizer can rearrange all cells. Dropping the 12 internal links breaks this agreement at 16 counts. A 16-cell corner has four complete quartets and three outgoing links under both rules. The contact model is a proposed resonance graph. A third spatial subdivision exceeds the midpoint lattice in Proof 23. Test 20 has no fitted energy or assigned particle species.
+
+## Previous results · Distance to the nearest shell boundary
 
 [Tests 16–18 protocol](PROTOCOL_16_18.md) · [Test 19 protocol](test-19-parity-transfer/PROTOCOL.md) · [Interaction map](test-16-interaction-map/interaction-map.pdf) · [Odd-inventory results](test-19-parity-transfer/) · [Figure PDF](test-19-parity-transfer/parity-transfer.pdf)
 
@@ -88,6 +98,7 @@ This discrepancy constrains a whole class of models. With the current shell widt
 | [17 · Element transfer](test-17-element-transfer/) | Can unseen element groups be predicted? | The model selector beats both controls in only two of five groups. |
 | [18 · Missing masses](test-18-missing-masses/) | Can we reconstruct missing measurements? | The global method identifies 655 sites. Local comparisons cover 653. |
 | [19 · Parity transfer](test-19-parity-transfer/) | Does valence distance transfer beyond even-even nuclei? | The frozen rule beats the two controls in all three groups. Most recovery gains occur at low Z. |
+| [20 · TetB chamber](test-20-tetb-chamber/) | Can packing select a recursive order without a prescribed history? | The full graph admits an optimal prefix at every count. Twelve buried contacts distinguish it from the exterior control. |
 
 ## Gap errors and binding errors measure different things
 
@@ -105,6 +116,6 @@ From the repository root run the following command with NumPy, SymPy and Matplot
 python research/nuclear/shell-closure-lab/run_lab.py --plot
 ~~~
 
-The [runner](run_lab.py) starts from the input tables in a temporary directory, runs the nineteen tests in order and compares 62 numerical files byte for byte. It also checks the twenty regenerated figure formats, the [summary PDF](make_summary.py) format and local links. The original files stay intact. Omit **--plot** to skip rendering. The recorded environment used Python 3.12.14, NumPy 2.3.5, SymPy 1.14.0 and Matplotlib 3.10.8. Different numerical libraries can change last-digit rounding.
+The [runner](run_lab.py) starts from the input tables in a temporary directory, runs the twenty tests in order and compares 66 numerical files byte for byte. It also checks the twenty-two regenerated figure formats, the [summary PDF](make_summary.py) format and local links. The original files stay intact. Omit **--plot** to skip rendering. The recorded environment used Python 3.12.14, NumPy 2.3.5, SymPy 1.14.0 and Matplotlib 3.10.8. Different numerical libraries can change last-digit rounding.
 
-Each folder has a lab record, executable calculation and numerical evidence. Tests 01–03 include the underlying research notes and figures. Tests 04–06 verify selected findings from Test 03 through separate calculations on its mass and gap rows. Tests 07–08 decompose the same residuals and propagate nine published mass uncertainties. Tests 09–10 compare geometric phase hypotheses and derive conditional bounds. Tests 11–15 distinguish geometry, current, spectral counts and mass predictions. Tests 16–19 map the complete set of contrasts and check transfer across elements and parity groups. These are checks of the same evaluation. Optional re-extraction of the operators also requires SciPy. The [template](TEMPLATE.md) records how to document a new test.
+Each folder has a lab record, executable calculation and numerical evidence. Tests 01–03 include the underlying research notes and figures. Tests 04–06 verify selected findings from Test 03 through separate calculations on its mass and gap rows. Tests 07–08 decompose the same residuals and propagate nine published mass uncertainties. Tests 09–10 compare geometric phase hypotheses and derive conditional bounds. Tests 11–15 distinguish geometry, current, spectral counts and mass predictions. Tests 16–19 map the complete set of contrasts and check transfer across elements and parity groups. These are checks of the same evaluation. Test 20 is a geometric test independent of the mass data. Optional re-extraction of the operators also requires SciPy. The [template](TEMPLATE.md) records how to document a new test.
