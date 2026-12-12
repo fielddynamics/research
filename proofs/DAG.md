@@ -1,6 +1,6 @@
 # GFD proof and research dependencies
 
-The [machine-readable manifest](dag_manifest.json) records 61 nodes and 115 dependencies across seven tiers. It includes 28 proof packages, eight earlier algebraic bridges, and eight research results added in December 2026. The proof totals of 2,185 primary and 568 appendix checks are catalog metadata.
+The [machine-readable manifest](dag_manifest.json) records 63 nodes and 119 dependencies across seven tiers. It includes 30 proof packages, eight earlier algebraic bridges, and eight research results added in December 2026. The proof totals of 2,247 primary and 568 appendix checks are catalog metadata.
 
 | Research result | Evidence |
 | --- | --- |
@@ -13,7 +13,7 @@ The [machine-readable manifest](dag_manifest.json) records 61 nodes and 115 depe
 | Flywheel frame, resonance, and conditional settlement tests | [Flywheel study series](../research/hadamard-null-cone-vortex-flywheel/closure-audit/) |
 | AME2020 binding and two-neutron gap floors | [Proof 28 data application](isobar-error-floor/#ame2020-application-o) |
 
-The new research dependencies are shown below. Arrows point from prerequisites to results.
+Selected proof and research dependencies are shown below. Arrows point from prerequisites to results.
 
 ~~~mermaid
 flowchart TD
@@ -29,6 +29,10 @@ flowchart TD
     P25["Proof 25 · Flywheel convergence"] --> Flywheel["Flywheel and resonance studies"]
     P28["Proof 28 · Sharp isobar error floors"] --> Nuclear["AME2020 isobar error floors"]
     AME["AME2020 common mass sample"] --> Nuclear
+    P04["Proof 4 · Hadamard cube frame"] --> P29["Proof 29 · AQUAL angular geometry"]
+    P08["Proof 8 · AQUAL energy"] --> P29
+    P23["Proof 23 · Recursive Triforce closure"] --> P30["Proof 30 · Orbital connection refinement"]
+    P29 --> P30
 ~~~
 
 From the repository root, run:

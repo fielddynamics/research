@@ -13,3 +13,5 @@ With the dependencies in [requirements.txt](requirements.txt), run:
     python spherical_response.py
 
 The script reports numerical results as JSON and renders the spectrum. The companion [unified-action audit](../../unified-closure-action/algebraic-bridges/) derives the two settlement regimes and records the scope of the cone assumptions.
+
+[Proof 29](../../../proofs/aqual-angular-geometry/) gives the exact angular correspondence with central-field atomic orbitals and derives the induced second-order quadrupole for a dipolar trace on a finite annulus.

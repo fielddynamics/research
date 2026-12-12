@@ -5,13 +5,13 @@
   "orcid": "0009-0008-6190-3269",
   "repository": "https://github.com/fielddynamics/research",
   "expected_totals": {
-    "proof_packages": 28,
-    "primary_checks": 2185,
+    "proof_packages": 30,
+    "primary_checks": 2247,
     "appendix_checks": 568,
     "lean_formalisations": 18,
     "algebraic_bridges": 8,
-    "nodes": 61,
-    "edges": 115,
+    "nodes": 63,
+    "edges": 119,
     "research_results": 8
   },
   "status_hierarchy": {
@@ -828,6 +828,49 @@
         "proofs/isobar-error-floor/proof.tex",
         "proofs/isobar-error-floor/GFD-Proof-28.pdf",
         "proofs/isobar-error-floor/verify_isobar_error_floor.py"
+      ]
+    },
+    {
+      "id": "P29_aqual_angular_geometry",
+      "tier": 5,
+      "kind": "proof",
+      "folder": "aqual-angular-geometry",
+      "title": "AQUAL angular correspondence, tetrahedral selection and forced dipole-to-quadrupole mixing",
+      "status": "T",
+      "checks": 24,
+      "lean": false,
+      "depends_on": [
+        "P04_hadamard_frame",
+        "P08_aqual_functional"
+      ],
+      "artifacts": [
+        "proofs/aqual-angular-geometry/PROOF.md",
+        "proofs/aqual-angular-geometry/GFD-Proof-29.pdf",
+        "proofs/aqual-angular-geometry/verify_aqual_angular_geometry.py",
+        "proofs/aqual-angular-geometry/plot_geometry.py",
+        "proofs/aqual-angular-geometry/figures/angular-mode-atlas.pdf",
+        "proofs/aqual-angular-geometry/figures/tetrahedral-harmonics.pdf",
+        "proofs/aqual-angular-geometry/figures/hydrogen-radial-nodes.pdf",
+        "proofs/aqual-angular-geometry/figures/dipole-quadrupole-mixing.pdf"
+      ]
+    },
+    {
+      "id": "P30_orbital_connection_refinement",
+      "tier": 5,
+      "kind": "proof",
+      "folder": "orbital-connection-refinement",
+      "title": "Orbital refinement into connection slots and the trace-free axial-free torsion injection",
+      "status": "T",
+      "checks": 38,
+      "lean": false,
+      "depends_on": [
+        "P23_triforce_closure",
+        "P29_aqual_angular_geometry"
+      ],
+      "artifacts": [
+        "proofs/orbital-connection-refinement/PROOF.md",
+        "proofs/orbital-connection-refinement/GFD-Proof-30.pdf",
+        "proofs/orbital-connection-refinement/verify_orbital_connection_refinement.py"
       ]
     },
     {
