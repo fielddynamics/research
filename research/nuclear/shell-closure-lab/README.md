@@ -1,10 +1,24 @@
 # Nuclear Shell Closure Lab
 
-**Fifteen completed tests · AME2020 · 2,548 nuclei across 110 elements**
+**Nineteen completed tests · AME2020 · 2,548 nuclei across 110 elements**
 
 [Tetrahedral rotation](test-09-tetrahedral-phase/) · [Third-turn bound](test-10-third-turn-bound/) · [Tin-132 figure](test-09-tetrahedral-phase/tetrahedral-phase.pdf) · [Data sources](data/SOURCES.md) · [Verification task](TASK.md) · [Completed tasks 11–15](NEXT_TEST.md)
 
-## Latest results · What six masses can tell us
+## Latest results · Distance to the nearest shell boundary
+
+[Tests 16–18 protocol](PROTOCOL_16_18.md) · [Test 19 protocol](test-19-parity-transfer/PROTOCOL.md) · [Interaction map](test-16-interaction-map/interaction-map.pdf) · [Odd-inventory results](test-19-parity-transfer/) · [Figure PDF](test-19-parity-transfer/parity-transfer.pdf)
+
+**Distance to the nearer shell boundary transferred better than the parabolic sharing rule in all three odd-inventory groups.** For a shell with $k$ of $L$ pairs present, write $d=\min(k,L-k)$. The old load is $d(1-d/L)$. Replacing it with $d$ preserves both closures and increases the weight near half filling. Both trials use the same harmonic sharing function.
+
+![Held-out comparisons and missing binding energies](test-19-parity-transfer/parity-transfer.png)
+
+**What improved.** After the even-even studies, Test 19 froze the distance rule and applied it to different nuclei. Mean absolute error fell from 0.42134 to 0.40979 MeV on 1,084 six-mass comparisons and from 0.36609 to 0.35340 MeV on 1,810 local recoveries. Most recovery improvement was at low proton counts. With the earlier coefficient kept fixed, the new shape still improved both pooled results. On 1,541 matched odd-inventory nuclei the stand-alone binding error decreased from 0.9584% to 0.9246%. FRDM2012 and HFB14 achieved 0.0787% and 0.0955%.
+
+**What failed.** Tests 17–18 held out groups of elements. Automatically selecting a model on the remaining data missed both primary MAE criteria in the missing-mass test. The simple rotational prefix overlap vanishes on 325 of 357 six-mass comparisons. Even freely weighting its three linear grades leaves 283 unchanged. The distance rule came from that exploration and is an empirical candidate. The original binding model is unchanged.
+
+**What the map means.** Of 663 even-even sites, 655 participate in at least one of the 403 independent comparisons. Helium-4 is among the eight sites where no conclusion is possible. The projection isolates departures from additivity without identifying a unique physical source. Measurements overlap and AME2020 was used throughout.
+
+## Previous results · What six masses can tell us
 
 [One-page PDF](shell-lab-11-15.pdf) · [Five-test protocol](PROTOCOL_11_15.md) · [Exact rank calculation](test-13-mixed-asymmetry/verify_asymmetry.py) · [Measured contrasts](test-13-mixed-asymmetry/asymmetry.csv)
 
@@ -70,6 +84,10 @@ This discrepancy constrains a whole class of models. With the current shell widt
 | [13 · Mixed asymmetry](test-13-mixed-asymmetry/) | What survives bulk subtraction? | 403 independent contrasts span the nonadditive information on this grid. |
 | [14 · Circulation](test-14-circulation/) | Does opposite vacancy rotation change binding? | Third turns preserve real energies. Net gate current averages to zero. |
 | [15 · Spectral counts](test-15-spectral-counts/) | Are 13, 17 and 21 energy levels? | They are signed traces. The full spectra fail the energy checks. |
+| [16 · Interaction map](test-16-interaction-map/) | Does the choice of contrasts change the map? | Orthogonal projection gives the same minimum-norm residual for every complete basis. |
+| [17 · Element transfer](test-17-element-transfer/) | Can unseen element groups be predicted? | The model selector beats both controls in only two of five groups. |
+| [18 · Missing masses](test-18-missing-masses/) | Can we reconstruct missing measurements? | The global method identifies 655 sites. Local comparisons cover 653. |
+| [19 · Parity transfer](test-19-parity-transfer/) | Does valence distance transfer beyond even-even nuclei? | The frozen rule beats the two controls in all three groups. Most recovery gains occur at low Z. |
 
 ## Gap errors and binding errors measure different things
 
@@ -87,6 +105,6 @@ From the repository root run the following command with NumPy, SymPy and Matplot
 python research/nuclear/shell-closure-lab/run_lab.py --plot
 ~~~
 
-The [runner](run_lab.py) starts from the input tables in a temporary directory, runs the fifteen tests in order and compares 50 numerical files byte for byte. It also checks the sixteen regenerated figure formats, the [summary PDF](make_summary.py) format and local links. The original files stay intact. Omit **--plot** to skip rendering. The recorded environment used Python 3.12.14, NumPy 2.3.5, SymPy 1.14.0 and Matplotlib 3.10.8. Different numerical libraries can change last-digit rounding.
+The [runner](run_lab.py) starts from the input tables in a temporary directory, runs the nineteen tests in order and compares 62 numerical files byte for byte. It also checks the twenty regenerated figure formats, the [summary PDF](make_summary.py) format and local links. The original files stay intact. Omit **--plot** to skip rendering. The recorded environment used Python 3.12.14, NumPy 2.3.5, SymPy 1.14.0 and Matplotlib 3.10.8. Different numerical libraries can change last-digit rounding.
 
-Each folder has a lab record, executable calculation and numerical evidence. Tests 01–03 include the underlying research notes and figures. Tests 04–06 verify selected findings from Test 03 through separate calculations on its mass and gap rows. Tests 07–08 decompose the same residuals and propagate nine published mass uncertainties. Tests 09–10 compare geometric phase hypotheses and derive conditional bounds. Tests 11–15 distinguish geometry, current, spectral counts and mass predictions. These are checks of the same evaluation. Optional re-extraction of the operators also requires SciPy. The [template](TEMPLATE.md) records how to document a new test.
+Each folder has a lab record, executable calculation and numerical evidence. Tests 01–03 include the underlying research notes and figures. Tests 04–06 verify selected findings from Test 03 through separate calculations on its mass and gap rows. Tests 07–08 decompose the same residuals and propagate nine published mass uncertainties. Tests 09–10 compare geometric phase hypotheses and derive conditional bounds. Tests 11–15 distinguish geometry, current, spectral counts and mass predictions. Tests 16–19 map the complete set of contrasts and check transfer across elements and parity groups. These are checks of the same evaluation. Optional re-extraction of the operators also requires SciPy. The [template](TEMPLATE.md) records how to document a new test.

@@ -27,7 +27,7 @@ The selection wins 2 of 5 bands. Choosing valence distance throughout gives 0.21
 
 Let $G(p,q)=\sum_{i<p,j<q}K_{ij}$ for proton and neutron pair counts, with periodic $K=Q-E_{64}$ as in Test 03. For the local Test 13 stencil each rectangle leaves just one entry with a minus sign. Therefore
 
-$$\mathcal A[G](p,q)=K_{p,q-1}-K_{p-1,q}=Q_{p,q-1}-Q_{p-1,q}.$$
+$$\mathcal A_G(p,q)=K_{p,q-1}-K_{p-1,q}=Q_{p,q-1}-Q_{p-1,q}.$$
 
 The uniform term cancels. A $Q$ entry vanishes unless the addresses are in the same simultaneous rotation orbit. The code checks the formula on all 400 local comparisons. The total response is nonzero on only **32 of 357** primary rows. For any multiple of this template above the frozen baseline the other 325 rows already contribute 0.20049 MeV to the mean absolute error. Allowing arbitrary independent linear grade weights increases the union of active rows to **74**. The other 283 impose a floor of 0.16830 MeV. The floors assume perfect predictions everywhere else.
 
