@@ -1,0 +1,168 @@
+{
+  "pooled": {
+    "1,1": {
+      "degrees": [
+        40,
+        40
+      ],
+      "denominator": 5184,
+      "negative": 11,
+      "positive": 1667,
+      "zero": 3,
+      "violation_MeV": 0.9922174306,
+      "sigma_max": 3.53e-05,
+      "threshold_error_floor": null
+    },
+    "2,1": {
+      "degrees": [
+        48,
+        48
+      ],
+      "denominator": 373248,
+      "negative": 0,
+      "positive": 2400,
+      "zero": 1,
+      "violation_MeV": 0.039992366100001675,
+      "sigma_max": 7.045e-05,
+      "threshold_error_floor": 0.0066653943500002795
+    },
+    "3,1": {
+      "degrees": [
+        64,
+        64
+      ],
+      "denominator": 26873856,
+      "negative": 0,
+      "positive": 4224,
+      "zero": 1,
+      "violation_MeV": -0.9122326984000004,
+      "sigma_max": 0.0001056,
+      "threshold_error_floor": 0.0
+    },
+    "1,2": {
+      "degrees": [
+        76,
+        76
+      ],
+      "denominator": 1119744,
+      "negative": 3975,
+      "positive": 1953,
+      "zero": 1,
+      "violation_MeV": 2.9366599257000017,
+      "sigma_max": 3.575e-05,
+      "threshold_error_floor": null
+    },
+    "3,2": {
+      "degrees": [
+        84,
+        84
+      ],
+      "denominator": 1934917632,
+      "negative": 0,
+      "positive": 7224,
+      "zero": 1,
+      "violation_MeV": 1.0322097966999975,
+      "sigma_max": 0.00010575,
+      "threshold_error_floor": 0.10322097966999974
+    },
+    "4,3": {
+      "degrees": [
+        124,
+        124
+      ],
+      "denominator": 10030613004288,
+      "negative": 13,
+      "positive": 15611,
+      "zero": 1,
+      "violation_MeV": 2.024427227299994,
+      "sigma_max": 0.00014105,
+      "threshold_error_floor": null
+    }
+  },
+  "averaged": {
+    "1,1": {
+      "degrees": [
+        22,
+        21
+      ],
+      "denominator": 324,
+      "negative": 0,
+      "positive": 468,
+      "zero": 38,
+      "violation_MeV": 0.9922174306,
+      "sigma_max": 3.53e-05,
+      "threshold_error_floor": 0.24805435765
+    },
+    "2,1": {
+      "degrees": [
+        30,
+        27
+      ],
+      "denominator": 5832,
+      "negative": 0,
+      "positive": 805,
+      "zero": 63,
+      "violation_MeV": 0.039992366100001675,
+      "sigma_max": 7.045e-05,
+      "threshold_error_floor": 0.0066653943500002795
+    },
+    "3,1": {
+      "degrees": [
+        40,
+        36
+      ],
+      "denominator": 104976,
+      "negative": 0,
+      "positive": 1393,
+      "zero": 124,
+      "violation_MeV": -0.9122326984000004,
+      "sigma_max": 0.0001056,
+      "threshold_error_floor": 0.0
+    },
+    "1,2": {
+      "degrees": [
+        40,
+        39
+      ],
+      "denominator": 34992,
+      "negative": 1001,
+      "positive": 597,
+      "zero": 42,
+      "violation_MeV": 2.9366599257000017,
+      "sigma_max": 3.575e-05,
+      "threshold_error_floor": null
+    },
+    "3,2": {
+      "degrees": [
+        50,
+        45
+      ],
+      "denominator": 1889568,
+      "negative": 0,
+      "positive": 2192,
+      "zero": 154,
+      "violation_MeV": 1.0322097966999975,
+      "sigma_max": 0.00010575,
+      "threshold_error_floor": 0.10322097966999974
+    },
+    "4,3": {
+      "degrees": [
+        70,
+        66
+      ],
+      "denominator": 612220032,
+      "negative": 0,
+      "positive": 4472,
+      "zero": 285,
+      "violation_MeV": 2.024427227299994,
+      "sigma_max": 0.00014105,
+      "threshold_error_floor": 0.14460194480714245
+    }
+  },
+  "required_MeV": [
+    6.4955014786,
+    7.4477265431,
+    9.3921690382
+  ],
+  "conditional_oxygen_lower": 14.95277054835
+}
