@@ -30,6 +30,7 @@ PROGRAMS = [
     ("test-18-missing-masses", "verify_recovery.py"),
     ("test-19-parity-transfer", "verify_parity.py"),
     ("test-20-tetb-chamber", "verify_chamber.py"),
+    ("test-21-junction-strength", "verify_weights.py"),
 ]
 
 

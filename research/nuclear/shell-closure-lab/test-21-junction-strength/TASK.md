@@ -1,6 +1,6 @@
 # Task 21 · How strong must the twelve interior contacts be?
 
-**Planned · Start here · Exact optimization**
+**Completed · Start here · Exact optimization**
 
 [Plan](../TETB_PLAN.md) · [Contact list](../test-20-tetb-chamber/contacts.csv) · [Optimizer](../test-20-tetb-chamber/verify_chamber.py)
 
@@ -10,10 +10,10 @@ For a binary configuration $b$, hold the 114 exterior contacts at unit strength.
 
 $$E_\lambda(b)=C_{\rm out}(b)+\lambda C_{\rm in}(b),\qquad \lambda\ge0,\qquad \sum_i b_i=k.$$
 
-- [ ] Extend the Test 20 recursion. For each population, corner mask and interior cut count retain the smallest exterior cut, tie count and witness. Take the lower envelope of the resulting lines using rational breakpoints.
-- [ ] For each $k=0,\ldots,64$ find the full interval where the first $k$ addresses are optimal, including endpoint ties. Intersect all 65 intervals. Separately record when a complete quartet and a complete 16-cell corner cease to be minimizers.
-- [ ] Check $\lambda=0,1$ against the archived tables. Check complement symmetry and brute-force small cases. For a control, move the 12 weighted links to a different disjoint matching of existing edges using a published deterministic permutation or seed. Preserve the graph and label any change in weighted degrees.
-- [ ] Plot the breakpoints and save a counterexample configuration for each lost optimum.
+- [x] Extend the Test 20 recursion. For each population, corner mask and interior cut count retain the smallest exterior cut, tie count and witness. Take the lower envelope of the resulting lines using rational breakpoints.
+- [x] For each $k=0,\ldots,64$ find the full interval where the first $k$ addresses are optimal, including endpoint ties. Intersect all 65 intervals. Separately record when a complete quartet and a complete 16-cell corner cease to be minimizers.
+- [x] Check $\lambda=0,1$ against the archived tables. Check complement symmetry and brute-force small cases. For a control, move the 12 weighted links to a different disjoint matching of existing edges using a published deterministic permutation or seed. Preserve the graph and label any change in weighted degrees.
+- [x] Plot the breakpoints and save a counterexample configuration for each lost optimum.
 
 **Early check.** At $k=2$ the prefix 000,001 costs 5. The competing pair 012,021 has four exterior mismatches and two interior ones. Prefix optimality therefore requires $\lambda\ge1/2$. Check whether another count imposes a stronger condition.
 
