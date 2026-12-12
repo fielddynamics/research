@@ -68,6 +68,10 @@ PROGRAMS = [
     ("test-56-chamber-phase", "verify_phase.py"),
     ("test-57-face-intensity", "verify_intensity.py"),
     ("test-58-quadrature-stability", "verify_stability.py"),
+    ("test-59-boundary-ports", "verify_boundary.py"),
+    ("test-60-return-window", "verify_window.py"),
+    ("test-61-phase-drift", "verify_drift.py"),
+    ("test-62-intensity-lock", "verify_lock.py"),
 ]
 
 
@@ -93,6 +97,11 @@ def main(draw):
         graph = Path("hadamard-null-cone-vortex-flywheel/closure-audit/stage_vii.py")
         (work.parents[1]/graph).parent.mkdir(parents=True)
         shutil.copyfile(ROOT.parents[1]/graph, work.parents[1]/graph)
+        ports = graph.with_name("solve_closure.py")
+        shutil.copyfile(ROOT.parents[1]/ports, work.parents[1]/ports)
+        beat = graph.parent / "research-loop/experiments/internal_beat.py"
+        (work.parents[1]/beat).parent.mkdir(parents=True)
+        shutil.copyfile(ROOT.parents[1]/beat, work.parents[1]/beat)
         for name in ["delta-polynomial.csv", "loading-gaps.csv"]:
             shutil.copyfile(ROOT.parents[1] / "isobar-contrast" / name, inputs / name)
         shutil.copytree(ROOT / "data", work / "data")

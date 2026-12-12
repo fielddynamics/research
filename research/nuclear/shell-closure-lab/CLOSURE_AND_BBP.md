@@ -14,6 +14,12 @@ Three different statements involve equal shares. The BBP coefficients have equal
 
 [The operator calculation](test-55-native-settlement/) shows that circulating the axes at fixed profile costs exactly zero native energy. [Counting the entire face](test-57-face-intensity/) reverses the centre contrast and limits a separate collective cost to 97.865 keV under the stated unit-drive convention. [A different stationary profile](test-56-chamber-phase/) gives 104.235 keV at the default parameter and assumed conversion, compared with the known 112.829570 keV residual. The [stability calculation](test-58-quadrature-stability/) finds a growing perturbation even at fixed symmetry weights. Neither mechanism derives a nuclear mass correction.
 
+## What a chamber boundary can change
+
+The [existing filtered receiver](test-59-boundary-ports/) couples to the transverse disturbance while remaining silent on both reference states. In a model that feeds the difference between registered faces back into the cell, [a finite interval](test-60-return-window/) suppresses exponential growth. Even then a tiny change in exchange weights permits [large nonlinear beats](test-61-phase-drift/). The strength of this return is an added parameter.
+
+[Comparing the local intensities](test-62-intensity-lock/) removes the zero-frequency linear drift of total chamber share at the tested strength 21 and native axis orientation. Two remaining disturbances are visible in the original tile intensities and in the squared difference of coherent amplitudes. They are invisible in the separate two-contrast intensities at first order. This distinction gives a direct test of what a boundary measurement can detect. Both added terms vanish at the reference states, so the 8.595 keV discrepancy remains.
+
 ## Where to start
 
 | Question | Experiments | Report |
