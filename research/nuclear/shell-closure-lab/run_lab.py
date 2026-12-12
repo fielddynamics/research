@@ -58,6 +58,10 @@ PROGRAMS = [
     ("test-46-quartet-modes", "verify_modes.py"),
     ("test-47-closure-curves", "verify_curves.py"),
     ("test-48-mode-routing", "verify_energy.py"),
+    ("test-49-reset-symmetry", "verify_symmetry.py"),
+    ("test-50-orientation-cycle", "verify_cycle.py"),
+    ("test-51-address-memory", "verify_memory.py"),
+    ("test-52-midpoint-controls", "verify_midpoints.py"),
 ]
 
 
