@@ -3,7 +3,13 @@ import argparse
 import csv
 import json
 import numpy as np
-from verify_isotope_benchmark import HERE, XI, links, read, table, xiii
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+FIRST = HERE.parents[1]/'nuclear'/'shell-closure-lab'/'test-01-independent-pairs'
+sys.path.insert(0,str(FIRST))
+from verify_isotope_benchmark import XI, links, read, table, xiii
 
 
 def projected(limit):
@@ -26,7 +32,7 @@ def projected(limit):
     gram = fields.conj()@fields.T
     r = np.diag(gram).real.copy()
     r[abs(r)<1e-12] = 0
-    with (HERE/'pair-response.csv').open() as fp:
+    with (FIRST/'pair-response.csv').open() as fp:
         old = [float(row['response']) for row in csv.DictReader(fp)]
     np.testing.assert_allclose(r,old,rtol=0,atol=6e-11)
     error = np.max(abs(gram-r[np.minimum.outer(np.arange(limit+1),np.arange(limit+1))]))
@@ -94,7 +100,7 @@ def contact(z,n):
 def all_masses():
     # Use the exact same nuclides and reference models as the parent benchmark.
     from verify_isotope_benchmark import metrics
-    with (HERE/'isotopes.csv').open() as fp:
+    with (FIRST/'isotopes.csv').open() as fp:
         rows = list(csv.DictReader(fp))
     def column(k):
         return np.array([float(row[k]) if row[k] else np.nan for row in rows])
@@ -112,7 +118,7 @@ def all_masses():
     assert len(a)==2548 and common.sum()==2081
     masks = dict(all=a>0,common_208=common,in_range=(a>=4)&(a<=208),
                  paper_81=np.isfinite(column('archive_BA_MeV')),odd=(z%2+n%2)>0)
-    table('shared-masses.csv',[dict(isotope=row['isotope'],Z=int(z[i]),N=int(n[i]),
+    table(HERE/'shared-masses.csv',[dict(isotope=row['isotope'],Z=int(z[i]),N=int(n[i]),
            matched=int(common[i]),AME2020_MeV=truth[i],**{k+'_MeV':v[i] for k,v in pred.items()})
            for i,row in enumerate(rows)])
     return {label:{k:metrics(truth[m],v[m],a[m]) for k,v in pred.items() if np.isfinite(v[m]).all()}
@@ -150,7 +156,7 @@ def run():
         lookup = {(int(row['Z']),int(row['N'])):row for row in csv.DictReader(fp)}
     refs = {k:np.array([float(lookup[key][k+'_MeV'] or 'nan') for key in keys])
             for k in ['FRDM2012','HFB14']}
-    with (HERE/'gaps.csv').open() as fp:
+    with (FIRST/'gaps.csv').open() as fp:
         old = {(int(row['Z']),int(row['N'])):row for row in csv.DictReader(fp)}
     for test,(idx,coef) in filters.items():
         center = idx[:,0]
@@ -214,7 +220,7 @@ def run():
         result[test] = {label:stats(target,trial,mask) for label,mask in masks.items()}
         result[test]['diagnostics'] = extra
         result[test]['common_208'] = stats(target,{**trial,**ref},both)
-        table('shared-'+test+'.csv',[dict(isotope=names[j],Z=z[j],N=n[j],
+        table(HERE/('shared-'+test+'.csv'),[dict(isotope=names[j],Z=z[j],N=n[j],
             in_range=int(masks['range'][i]),matched=int(both[i]),touches_NeqZ=int(touch[i]),
             AME2020_MeV=target[i],
             **({ 'unchanged_input':int(quiet[i]) } if test in ('mixed','change') else {}),

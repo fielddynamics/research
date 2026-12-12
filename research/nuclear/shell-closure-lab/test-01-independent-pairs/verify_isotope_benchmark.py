@@ -20,7 +20,7 @@ GOLDEN = (np.sqrt(5)-2)/2
 
 
 def read(stem):
-    path = HERE/'data'/(stem+'.csv')
+    path = HERE.parent/'data'/(stem+'.csv')
     # Digest the original CSV representation even after a Git LF checkout.
     raw = path.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
     assert hashlib.sha256(raw).hexdigest()==HASHES[stem]
@@ -97,7 +97,7 @@ def profile(limit):
         if m%4==0:
             assert abs(r[m]-m)<1e-11
     assert Counter(delta[2:65])=={0:21,1:21,2:21}
-    with (HERE.parent/'delta-polynomial.csv').open(newline='') as fp:
+    with (HERE.parents[2]/'isobar-contrast'/'delta-polynomial.csv').open(newline='') as fp:
         old = list(csv.DictReader(fp))
     assert len(old)==63
     for row in old:
@@ -249,7 +249,7 @@ def run():
         return 2*B[centers]-B[low]-B[high]
     gp={k:gap(v) for k,v in pred.items()}
     obs=gap(t)
-    with (HERE.parent/'loading-gaps.csv').open(newline='') as fp:
+    with (HERE.parents[2]/'isobar-contrast'/'loading-gaps.csv').open(newline='') as fp:
         source = {(int(r['Z']),int(r['N'])):r for r in csv.DictReader(fp)}
     assert len(centers)==len(source)==551
     for i,j in enumerate(centers):
