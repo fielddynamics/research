@@ -11,6 +11,10 @@ Field Dynamics Research · November 2026 · research consolidation, v2
 
 The [static exterior study](spherical-boundary-response/) gives a closed-form response for every decaying multipole. The quadrupole-to-dipole ratio determines the local field strength within that model. [Technical note (PDF)](spherical-boundary-response/GFD-TN-001.pdf) · [Numerical results](spherical-boundary-response/results.json)
 
+## Einstein–aether dictionary
+
+The [aether dictionary](aether-dictionary/) places the SST inside Einstein–aether theory: c₁₃ = c₂ = 0 and c₁₄ = 2(1 − μ), twice the TetB share, so the aether's G_N = G/(1 − c₁₄/2) is G/μ and no extra completion is needed. It also gives the bound law's kinetic functional in closed form and shows the flux's vorticity coefficient is the khronon's along-field inertia, (1 − μ)². 27 checks.
+
 ## 1. Start with the entire chain
 
 Let $g_t=|\nabla\Phi|$ be the total acceleration, $g_s$ the source/Newtonian acceleration in a symmetry-reduced field, $x=g_t/a_0$, and $y=x^2$. The static AQUAL functional is

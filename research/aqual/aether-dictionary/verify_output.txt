@@ -1,0 +1,36 @@
+A. The SST as a corner of the Einstein-aether / khronometric family
+PASS A1 c13 = 0 gives a luminal tensor mode: c_T^2 = 1/(1 - c13) = 1
+PASS A2 f'(a) = 2a(mu - 1) gives c14_eff = 2(1 - mu): twice the TetB share
+PASS A3 G_N/G = 1/(1 - c14/2) equals 1/mu: the constitutive boost g_t = g_s/mu
+PASS A4 the ghost-free window 0 < c14 < 2 is 0 < 1 - mu < 1: c14 -> 2 only as x -> 0 (pure TetB), -> 0 as x -> oo
+PASS A5 c2 = 0 gives a non-propagating aether scalar: the khronon fluid of the khronon proof, Theorem 1
+PASS A6 the alpha2 pole matches the khronon proof: c2*alpha2 -> -c14**2/(c14 - 2), the repo's lambda*alpha2 -> -alpha^2/(alpha - 2)
+PASS A7 alpha1 = -4 c14 at c13 = 0
+PASS A8 alpha1 read pointwise at 1 AU: -8(1 - mu) = -1.62e-07 (bound ~1e-5)
+PASS A9 G_cosmo/G_N at c13 = c2 = 0 is mu
+
+B. The odds generator r + b r^2 = x
+PASS B1 b = 0 gives the drained law
+PASS B2 b = 1 gives the bound law x(1 - mu)^2 = mu
+PASS B3 the TetA/TetB exchange (x -> 1/x, r -> 1/r) holds only at b = 0: defect = b*(b*r + r**2 + 1)/(r**2*(b*r + 1))
+PASS B4 the bound law's kinetic functional: F1(y) = y + sqrt(y) - (4 sqrt(y) + 1)^(3/2)/6 + 1/6, dF1/dy = mu_b
+PASS B5 bound TetB share equals the bound odds: x(1 - mu_b) = sqrt(4*x + 1)/2 - 1/2
+PASS B6 drained TetB share equals mu and is capped at a0
+PASS B7 bound share grows like sqrt(x)
+PASS B8 the bound law passes Flanagan's stability test: mu_b' > 0 and share' = 1/sqrt(1 + 4x) > 0
+PASS B9 bound law at x = 1: mu_b(1) = phi^-2
+
+C. Flux vorticity and the khronon's along-field inertia
+PASS C1 mu' = (1 - mu)^2 for the drained law: the khronon proof's h_par = (1 - mu)^2 / 4 pi G
+PASS C2 curl J = mu'(x) grad x x grad Phi, two-body field, by finite differences: |curl J| = 3.9878e-02
+PASS C3 a single mass is curl-free: |curl J| = 7.1e-11 against 4.0e-02 for two masses
+
+D. Audit of the summary document's other claims
+PASS D1 hexagram {6/2} graph: 12 vertices, 18 edges, stated characteristic polynomial
+PASS D2 magic-number formula: M(1..9) = [2, 8, 20, 28, 50, 82, 126, 184, 258]
+PASS D3 (17/13) alpha^21 without the one-loop factor is 0.12% off: G m_e^2/hbar c over (17/13) alpha^21 = 1.001174; with (1 + alpha/2pi): 1.0000121
+PASS D4 the stated residual band (-0.035 to +0.059 MeV/A) does not reproduce: O16 -0.022, Ca40 +0.081, Fe56 +0.058, Ni62 +0.068, Zr90 +0.025, Sn120 +0.026, Pb208 -0.035
+PASS D5 areal scaling gives surface/volume ~1.38 (3/2 asymptotically); data ~1.10-1.13: fitted 1.384; the A^-1/3 shape is right, the size is ~22% high
+PASS D6 208 has more than one reading: 3K^3 + K^2 = f(4,-1) K^2 = 208
+
+27/27 checks passed
