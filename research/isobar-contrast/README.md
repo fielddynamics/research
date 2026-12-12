@@ -1,5 +1,7 @@
 # What the 21 invariant contrasts can store
 
+The [delta polynomial](DELTA_POLYNOMIAL.md) counts new cycles at every addition and recovers the filtered resonance weights using only the local response and graph incidence.
+
 The [recursive quartet network](RECURSIVE_QUARTETS.md) derives the 21 invariant loop modes, tests which polarizations drive them and compares 128 spectra with shell positions.
 
 The [packing and resonance test](PACKING_RESONANCE.md) compares seven shell closures with recursive tetrahedral counts and follows four circular inputs through all 144 internal coordinates.

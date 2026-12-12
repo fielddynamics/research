@@ -2,6 +2,8 @@
 
 [Verifier](verify_recursive_quartets.py) · [Results](recursive-quartets.json) · [Full scan](quartets-full.csv) · [Filtered scan](quartets-filtered.csv) · [Figure PDF](recursive-quartets.pdf) · [Previous study](PACKING_RESONANCE.md)
 
+The [follow-up polynomial calculation](DELTA_POLYNOMIAL.md) counts the zero-, one- and two-loop additions and derives the filtered weights for the sequential scan.
+
 **Result.** The 64-cell network has 63 independent graph cycles. A threefold rotation leaves 21 independent combinations unchanged. With the filtered Flower interface all 63 cycles occur at a single model frequency. Synchronized input has zero overlap with that group. Independent clockwise and counterclockwise input components can span it. The test of nuclear shell positions fails beyond 8.
 
 ![Peak weights and the invariant input span](recursive-quartets.png)
