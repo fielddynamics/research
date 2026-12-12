@@ -1,12 +1,18 @@
 # Nuclear Shell Closure Lab
 
-**Twenty-nine completed tests · AME2020 · 2,548 nuclei across 110 elements**
+**Thirty-two completed tests · AME2020 · 2,548 nuclei across 110 elements**
 
 [Tetrahedral rotation](test-09-tetrahedral-phase/) · [Third-turn bound](test-10-third-turn-bound/) · [Tin-132 figure](test-09-tetrahedral-phase/tetrahedral-phase.pdf) · [Data sources](data/SOURCES.md) · [Verification task](TASK.md) · [Completed tasks 11–15](NEXT_TEST.md)
 
 **Tests 21–25** · [One-page report](shell-lab-21-25.pdf) · [Plan and findings](TETB_PLAN.md) · [Frozen analysis](test-25-chamber-transfer/PROTOCOL.md)
 
-## Latest result · Four helium nuclei and a 64-cell chamber
+## Latest results · What does one more neutron change?
+
+[Tests 30–31 diagram](test-31-two-input-screen/origin-neighbors.pdf) · [Quartet diagram](test-32-alpha-steps/alpha-steps.pdf)
+
+One extra neutron increases the binding gained from adding a proton by **5.006827 MeV for O-16** and **1.158237 MeV for Zn-64**. Centered comparisons of neighbors at mass 64 reveal a rise near nickel. Two trial conversions of the equilibrium occupancy into binding fail a three-sign test. Along sequences that advance by two protons and two neutrons, an exact cancellation gives an independent lower bound for a family of polynomial models. These observations probe the dependence on composition. Ground-state masses alone cannot determine a capture mechanism.
+
+## Test 29 · Four helium nuclei and a 64-cell chamber
 
 [Test 29](test-29-recursive-packing/) · [One-page diagram](test-29-recursive-packing/packing.pdf)
 
@@ -132,6 +138,9 @@ This discrepancy constrains a whole class of models. With the current shell widt
 | [27 · Quartet curvature](test-27-quartet-curvature/) | Can fixed correlated states account for the oxygen residual? | Restricting a common quadratic state leaves a discrepancy of −6.535 MeV in a four-mass combination. |
 | [28 · Equilibrium bound](test-28-equilibrium-bound/) | Does rearrangement under both penalties evade the limitation? | A polynomial inequality excludes the three exact thresholds at any positive common temperature. |
 | [29 · Recursive packing](test-29-recursive-packing/) | Does the oxygen gain transfer to four identical 16-cell groups? | A fixed fractional gain fails. Zinc and germanium have different species inventories. |
+| [30 · Neighboring nuclei](test-30-origin-neighbors/) | What changes when a neutron is added? | The centered response at Ni-64 exceeds the Fe/Zn average by 62.91 keV per pair after charge subtraction. |
+| [31 · Two-input screening](test-31-two-input-screen/) | Can total and balanced loading interpolate between the observations? | Neither trial energy rule recovers all three signs for any common scale. |
+| [32 · Quartet steps](test-32-alpha-steps/) | Does a smooth composition polynomial suffice? | On 45 masses the symmetric degree-ten family has a maximum central-value error of at least 39.39 keV. |
 
 ## Gap errors and binding errors measure different things
 
@@ -149,6 +158,6 @@ From the repository root run the following command with NumPy, SymPy and Matplot
 python research/nuclear/shell-closure-lab/run_lab.py --plot
 ~~~
 
-The [runner](run_lab.py) starts from the input tables in a temporary directory, runs all 29 tests in order and compares 102 numerical files byte for byte. It also checks the formats of 36 regenerated figures and three summary PDFs ([11–15](make_summary.py), [21–25](make_chamber_summary.py), [26–28](make_energy_summary.py)) and local links. The original files stay intact. Omit **--plot** to skip rendering. The recorded environment used Python 3.12.14, NumPy 2.3.5, SymPy 1.14.0 and Matplotlib 3.10.8. Different numerical libraries can change last-digit rounding.
+The [runner](run_lab.py) starts from the input tables in a temporary directory, runs all 32 tests in order and compares 116 numerical files byte for byte. It also checks the formats of 40 regenerated figures and three summary PDFs ([11–15](make_summary.py), [21–25](make_chamber_summary.py), [26–28](make_energy_summary.py)) and local links. The original files stay intact. Omit **--plot** to skip rendering. The recorded environment used Python 3.12.14, NumPy 2.3.5, SymPy 1.14.0 and Matplotlib 3.10.8. Different numerical libraries can change last-digit rounding.
 
 Each folder has a lab record, executable calculation and numerical evidence. Tests 01–03 include the underlying research notes and figures. Tests 04–06 verify selected findings from Test 03 through separate calculations on its mass and gap rows. Tests 07–08 decompose the same residuals and propagate nine published mass uncertainties. Tests 09–10 compare geometric phase hypotheses and derive conditional bounds. Tests 11–15 distinguish geometry, current, spectral counts and mass predictions. Tests 16–19 map the complete set of contrasts and check transfer across elements and parity groups. These are checks of the same evaluation. Tests 20–23 investigate contact geometry, boundary response and species placement. Tests 24–25 check the resulting one-sector law against AME2020. Tests 26–28 examine charge correlations, the MeV conversion and equilibrium rearrangement. Optional re-extraction of the operators also requires SciPy. The [template](TEMPLATE.md) records how to document a new test.
