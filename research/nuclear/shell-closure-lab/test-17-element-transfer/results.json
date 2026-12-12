@@ -1,0 +1,175 @@
+{
+  "scores": {
+    "primary": {
+      "count": 357,
+      "MAE": {
+        "zero": 0.2332288956,
+        "constant": 0.2192510589,
+        "directional": 0.2296784161,
+        "gate_3": 0.2258326539,
+        "full_3": 0.2429638112,
+        "current": 0.2238463099,
+        "parabolic": 0.2222261778,
+        "valence": 0.2188601345,
+        "product": 0.229674085,
+        "ledger": 0.2322920593,
+        "grade1": 0.2344306011,
+        "grade2": 0.2318422358,
+        "grade3": 0.2333918107,
+        "periodic": 0.2330504318,
+        "selected": 0.2313859511
+      }
+    },
+    "closure": {
+      "count": 50,
+      "MAE": {
+        "zero": 0.4864079952,
+        "constant": 0.4071796721,
+        "directional": 0.4471229702,
+        "gate_3": 0.4275110717,
+        "full_3": 0.5466481121,
+        "current": 0.4484820769,
+        "parabolic": 0.4269892078,
+        "valence": 0.427678778,
+        "product": 0.4810573436,
+        "ledger": 0.4840800308,
+        "grade1": 0.4883202807,
+        "grade2": 0.4842470852,
+        "grade3": 0.4869283282,
+        "periodic": 0.4852025955,
+        "selected": 0.4822349753
+      }
+    },
+    "interior": {
+      "count": 307,
+      "MAE": {
+        "zero": 0.1919945146,
+        "constant": 0.1886437929,
+        "directional": 0.1942639936,
+        "gate_3": 0.1929860061,
+        "full_3": 0.1935038274,
+        "current": 0.1872606801,
+        "parabolic": 0.1888771501,
+        "valence": 0.1848505835,
+        "product": 0.1887321863,
+        "ledger": 0.1912842463,
+        "grade1": 0.1930804904,
+        "grade2": 0.1907339542,
+        "grade3": 0.1920992182,
+        "periodic": 0.1919833042,
+        "selected": 0.1905310612
+      }
+    },
+    "excluded": {
+      "count": 43,
+      "MAE": {
+        "zero": 1.8394536243,
+        "constant": 1.8041740406,
+        "directional": 1.8525105629,
+        "gate_3": 1.8609892514,
+        "full_3": 1.8492570263,
+        "current": 1.8491345765,
+        "parabolic": 1.816263986,
+        "valence": 1.8129443951,
+        "product": 1.8179116758,
+        "ledger": 1.839824895,
+        "grade1": 1.8483479756,
+        "grade2": 1.8278600717,
+        "grade3": 1.8460104812,
+        "periodic": 1.8393758079,
+        "selected": 1.8237857396
+      }
+    },
+    "wide": {
+      "count": 3,
+      "MAE": {
+        "zero": 0.9682643381,
+        "constant": 0.9338254646,
+        "directional": 1.2137459765,
+        "gate_3": 1.0793744947,
+        "full_3": 0.9788967301,
+        "current": 0.9826712184,
+        "parabolic": 0.9408170662,
+        "valence": 0.999116905,
+        "product": 1.1156318261,
+        "ledger": 0.9682643381,
+        "grade1": 0.9870578509,
+        "grade2": 0.9584811044,
+        "grade3": 0.9682643381,
+        "periodic": 0.9706455729,
+        "selected": 1.0016821231
+      }
+    }
+  },
+  "wins": 2,
+  "passed": false,
+  "choices": [
+    "valence",
+    "valence",
+    "constant",
+    "current",
+    "current"
+  ],
+  "support": {
+    "zero": {
+      "active": 0,
+      "floor_MAE": 0.2332288956
+    },
+    "constant": {
+      "active": 344,
+      "floor_MAE": 0.0099655241
+    },
+    "directional": {
+      "active": 345,
+      "floor_MAE": 0.0093275094
+    },
+    "gate_3": {
+      "active": 345,
+      "floor_MAE": 0.0093275094
+    },
+    "full_3": {
+      "active": 345,
+      "floor_MAE": 0.0093275094
+    },
+    "current": {
+      "active": 329,
+      "floor_MAE": 0.0118666893
+    },
+    "parabolic": {
+      "active": 344,
+      "floor_MAE": 0.0099655241
+    },
+    "valence": {
+      "active": 318,
+      "floor_MAE": 0.053432113
+    },
+    "product": {
+      "active": 90,
+      "floor_MAE": 0.1535548023
+    },
+    "ledger": {
+      "active": 32,
+      "floor_MAE": 0.2004875965
+    },
+    "grade1": {
+      "active": 13,
+      "floor_MAE": 0.2251465381
+    },
+    "grade2": {
+      "active": 55,
+      "floor_MAE": 0.1952967007
+    },
+    "grade3": {
+      "active": 68,
+      "floor_MAE": 0.1724611812
+    },
+    "periodic": {
+      "active": 216,
+      "floor_MAE": 0.0860103024
+    },
+    "any_grade": {
+      "active": 74,
+      "floor_MAE": 0.1683014603
+    }
+  }
+}

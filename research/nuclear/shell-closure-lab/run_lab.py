@@ -26,6 +26,7 @@ PROGRAMS = [
     ("test-14-circulation", "verify_circulation.py"),
     ("test-15-spectral-counts", "verify_counts.py"),
     ("test-16-interaction-map", "verify_map.py"),
+    ("test-17-element-transfer", "verify_transfer.py"),
 ]
 
 
