@@ -1,0 +1,3 @@
+# Test 44 · Three energy differences and two readings of screening
+
+Use AME2020 atomic masses and the exact difference of the exterior and bound screening functions. Compute the oxygen energy gain, the remainder after four unit-drive terms, and the carbon-referenced shortfall. Solve for the effective drive on every positive branch. Compare with adding individual terms and with sharing a pair response. The observed shortfall suggested the 1/64 test before this task. Check its uncertainty and all complete scaled input triples with measured child, three-child and four-child inventories. Include a sensitivity check for the atomic convention.
