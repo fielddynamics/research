@@ -1,0 +1,7 @@
+# Test 20 · Is a chamber distinguishable from its exterior?
+
+**Geometry and model selection exercise.** Use the regular dual tetrahedra of Proof 23. Replace the surface register by three nested half-size corner choices in a single TetB tetrahedron. Check the first removed region against the intersection. Enumerate the cells, contacts, and incidences with the original exterior through depth four. Check agreement with the existing recursive quartet graph. A contact means one common vertex in this construction. This is an assumed coupling criterion.
+
+At depth three compare the full graph with the same 64 cells when only contacts on the four exterior faces are retained. This deletion control isolates the role of buried contacts. Separately count a triangulated 64-tile boundary with edge sharing. The three objects need not be equivalent.
+
+For each occupation from 0 through 64 minimize the number of unlike contacts over all binary configurations. Compare with filling in the published address order. As a sensitivity check also maximize occupied–occupied contacts. Keep all contacts at unit weight. Verify the optimizer by exhaustive enumeration through depth two and keep witnesses for every depth-three result. A difference in optimum or in the response of a specified configuration distinguishes the assumed coupling rules. No mapping from a cell to a particle, no isotope selection, no fitted scale and no claim of physical preference.
