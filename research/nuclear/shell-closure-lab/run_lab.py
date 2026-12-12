@@ -27,6 +27,7 @@ PROGRAMS = [
     ("test-15-spectral-counts", "verify_counts.py"),
     ("test-16-interaction-map", "verify_map.py"),
     ("test-17-element-transfer", "verify_transfer.py"),
+    ("test-18-missing-masses", "verify_recovery.py"),
 ]
 
 
