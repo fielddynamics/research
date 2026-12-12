@@ -1,0 +1,38 @@
+{
+  "full": {
+    "kernel": "full",
+    "ratio": "5/8",
+    "ceiling": "25/41",
+    "ranks": [
+      4,
+      4
+    ],
+    "max_grid_score": 0.023500749297609595,
+    "best_phase": [
+      0,
+      0,
+      0,
+      2
+    ],
+    "smallest_bias": -0.004487342536683921,
+    "largest_bias": -0.0007676704993315603
+  },
+  "filtered": {
+    "kernel": "filtered",
+    "ratio": "1/2",
+    "ceiling": "1/2",
+    "ranks": [
+      4,
+      2
+    ],
+    "max_grid_score": 0.004265609191285017,
+    "best_phase": [
+      0,
+      1,
+      3,
+      0
+    ],
+    "smallest_bias": -0.004260932933890573,
+    "largest_bias": -0.001448537650318662
+  }
+}
