@@ -19,6 +19,7 @@ PROGRAMS = [
     ("test-07-particle-hole", "verify_direction.py"),
     ("test-08-exchange-bound", "verify_exchange.py"),
     ("test-09-tetrahedral-phase", "verify_tetrahedral_phase.py"),
+    ("test-10-third-turn-bound", "verify_third_turn.py"),
 ]
 
 
