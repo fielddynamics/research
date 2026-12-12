@@ -64,6 +64,10 @@ PROGRAMS = [
     ("test-52-midpoint-controls", "verify_midpoints.py"),
     ("test-53-pi-100k", "verify_periods.py"),
     ("test-54-bbp-core", "verify_core.py"),
+    ("test-55-native-settlement", "verify_settlement.py"),
+    ("test-56-chamber-phase", "verify_phase.py"),
+    ("test-57-face-intensity", "verify_intensity.py"),
+    ("test-58-quadrature-stability", "verify_stability.py"),
 ]
 
 
@@ -86,6 +90,9 @@ def main(draw):
         work = Path(tmp) / "research/nuclear/shell-closure-lab"
         inputs = work.parents[1] / "isobar-contrast"
         inputs.mkdir(parents=True)
+        graph = Path("hadamard-null-cone-vortex-flywheel/closure-audit/stage_vii.py")
+        (work.parents[1]/graph).parent.mkdir(parents=True)
+        shutil.copyfile(ROOT.parents[1]/graph, work.parents[1]/graph)
         for name in ["delta-polynomial.csv", "loading-gaps.csv"]:
             shutil.copyfile(ROOT.parents[1] / "isobar-contrast" / name, inputs / name)
         shutil.copytree(ROOT / "data", work / "data")

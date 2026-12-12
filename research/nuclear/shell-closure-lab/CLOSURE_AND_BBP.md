@@ -6,6 +6,14 @@ The near poles of the Bailey–Borwein–Plouffe (BBP) formula yield exactly the
 
 ![BBP mirror plane and the core viewed along the body diagonal](test-54-bbp-core/bbp-core.png)
 
+## What survives in the nonlinear model
+
+[Tests 55–58 in one figure](test-57-face-intensity/settlement.pdf)
+
+Three different statements involve equal shares. The BBP coefficients have equal squared magnitudes. An equal-amplitude pair of chambers also has equal chamber power at any relative phase. Equal **exchange-parity** weights arise for matched profiles at quadrature. Only this last split determines a conserved symmetry constraint in the chamber comparison.
+
+[The operator calculation](test-55-native-settlement/) shows that circulating the axes at fixed profile costs exactly zero native energy. [Counting the entire face](test-57-face-intensity/) reverses the centre contrast and limits a separate collective cost to 97.865 keV under the stated unit-drive convention. [A different stationary profile](test-56-chamber-phase/) gives 104.235 keV at the default parameter and assumed conversion, compared with the known 112.829570 keV residual. The [stability calculation](test-58-quadrature-stability/) finds a growing perturbation even at fixed symmetry weights. Neither mechanism derives a nuclear mass correction.
+
 ## Where to start
 
 | Question | Experiments | Report |
