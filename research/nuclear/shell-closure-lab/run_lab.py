@@ -47,6 +47,9 @@ PROGRAMS = [
     ("test-35-native-midpoint", "verify_native.py"),
     ("test-36-shell-turn", "verify_turn.py"),
     ("test-37-odd-occupancy", "verify_odd.py"),
+    ("test-38-facing-ports", "verify_ports.py"),
+    ("test-39-released-field", "verify_release.py"),
+    ("test-40-resonant-step", "verify_resonance.py"),
 ]
 
 

@@ -1,10 +1,12 @@
 # Nuclear Shell Closure Lab
 
-**Thirty-seven completed tests · AME2020 · 2,548 nuclei across 110 elements**
+**Forty completed tests · AME2020 · 2,548 nuclei across 110 elements**
 
 [Tetrahedral rotation](test-09-tetrahedral-phase/) · [Third-turn bound](test-10-third-turn-bound/) · [Tin-132 figure](test-09-tetrahedral-phase/tetrahedral-phase.pdf) · [Data sources](data/SOURCES.md) · [Verification task](TASK.md) · [Completed tasks 11–15](NEXT_TEST.md)
 
 **Tests 21–25** · [One-page report](shell-lab-21-25.pdf) · [Plan and findings](TETB_PLAN.md) · [Frozen analysis](test-25-chamber-transfer/PROTOCOL.md)
+
+**Tests 38–40** · [Transfer and release diagram](test-40-resonant-step/transfer.pdf) · [Facing ports](test-38-facing-ports/) · [Time-average theorem](test-39-released-field/) · [Resonant drive](test-40-resonant-step/)
 
 **Tests 35–37** · [The Field Origin and the midpoint shift](test-37-odd-occupancy/midpoint.pdf) · [Exact limit](test-35-native-midpoint/) · [Energy benchmark](test-36-shell-turn/) · [Third moment](test-37-odd-occupancy/)
 
@@ -152,6 +154,9 @@ This discrepancy constrains a whole class of models. With the current shell widt
 | [35 · Native midpoint](test-35-native-midpoint/) | Which layer profiles can the Origin generate? | Linear drive at the Origin alone limits the two-level shape score to 80% under the one-profile hypothesis. |
 | [36 · Midpoint energy](test-36-shell-turn/) | Can the inherited rule predict the sign and size? | The shell rule gives the two signs. A common scale must miss one midpoint shift by at least 0.489 MeV. |
 | [37 · Signed occupancy](test-37-odd-occupancy/) | Does a cubic term explain the difference between Be-8 and C-12? | It comes close locally and worsens mean midpoint accuracy. |
+| [38 · Facing ports](test-38-facing-ports/) | Can a neighboring winding state generate parity? | Both port kernels give the same leading parity amplitude before the receiving Origin responds. |
+| [39 · Released field](test-39-released-field/) | What survives disconnection? | Parity power is conserved, while the signed chamber difference has zero long-time mean for every initial state. |
+| [40 · Resonant step](test-40-resonant-step/) | Can a single axial drive sustain the step? | Three drive frequencies work with prescribed port ratios. An autonomous exchange-symmetric or antisymmetric pair cannot return those ratios. |
 
 ## Gap errors and binding errors measure different things
 
@@ -169,6 +174,6 @@ From the repository root run the following command with NumPy, SymPy and Matplot
 python research/nuclear/shell-closure-lab/run_lab.py --plot
 ~~~
 
-The [runner](run_lab.py) starts from the input tables in a temporary directory, runs all 37 tests in order and compares 127 numerical files byte for byte. It also checks the formats of 46 regenerated figures and three summary PDFs ([11–15](make_summary.py), [21–25](make_chamber_summary.py), [26–28](make_energy_summary.py)) and local links. The original files stay intact. Omit **--plot** to skip rendering. The recorded environment used Python 3.12.14, NumPy 2.3.5, SymPy 1.14.0 and Matplotlib 3.10.8. Different numerical libraries can change last-digit rounding.
+The [runner](run_lab.py) starts from the input tables in a temporary directory, runs all 40 tests in order and compares 137 numerical files byte for byte. It also checks the formats of 48 regenerated figures and three summary PDFs ([11–15](make_summary.py), [21–25](make_chamber_summary.py), [26–28](make_energy_summary.py)) and local links. The original files stay intact. Omit **--plot** to skip rendering. The recorded environment used Python 3.12.14, NumPy 2.3.5, SymPy 1.14.0 and Matplotlib 3.10.8. Different numerical libraries can change last-digit rounding.
 
 Each folder has a lab record, executable calculation and numerical evidence. Tests 01–03 include the underlying research notes and figures. Tests 04–06 verify selected findings from Test 03 through separate calculations on its mass and gap rows. Tests 07–08 decompose the same residuals and propagate nine published mass uncertainties. Tests 09–10 compare geometric phase hypotheses and derive conditional bounds. Tests 11–15 distinguish geometry, current, spectral counts and mass predictions. Tests 16–19 map the complete set of contrasts and check transfer across elements and parity groups. These are checks of the same evaluation. Tests 20–23 investigate contact geometry, boundary response and species placement. Tests 24–25 check the resulting one-sector law against AME2020. Tests 26–28 examine charge correlations, the MeV conversion and equilibrium rearrangement. Optional re-extraction of the operators also requires SciPy. The [template](TEMPLATE.md) records how to document a new test.
