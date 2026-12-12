@@ -1,0 +1,29 @@
+{
+  "O16": {
+    "coefficient": "4/3",
+    "required_correction": 1.799416959532138,
+    "implied_MeV_per_unit": 1.3495627196491036
+  },
+  "Ge64": {
+    "coefficient": "-29/11",
+    "required_correction": -5.0151740822155375,
+    "implied_MeV_per_unit": 1.9023074104955489
+  },
+  "minimax_floor": 0.4894533140319668,
+  "mass_sd_upper": 0.0020109011450381675,
+  "scale_at_minimax": 1.7166527051730787,
+  "oxygen": {
+    "observed_sum": -0.29651008999999817,
+    "base_sum": 7.191208819340474,
+    "pair_error_floor": 3.743859454670236,
+    "sum_sd_bound": 7.06e-05,
+    "relative_corrections": {
+      "He-4": 2.3480422595482864,
+      "Be-8": -1.799416959532138,
+      "C-12": -0.4035997644101883,
+      "O-16": 0.0
+    }
+  },
+  "over_ceiling": 162,
+  "parity_over_3sd": 388
+}
