@@ -62,6 +62,7 @@ PROGRAMS = [
     ("test-50-orientation-cycle", "verify_cycle.py"),
     ("test-51-address-memory", "verify_memory.py"),
     ("test-52-midpoint-controls", "verify_midpoints.py"),
+    ("test-53-pi-100k", "verify_periods.py"),
 ]
 
 
@@ -96,6 +97,9 @@ def main(draw):
             src, dst = ROOT / folder, work / folder
             dst.mkdir()
             shutil.copyfile(src / script, dst / script)
+            if folder == "test-53-pi-100k":
+                for extra in ("mpfr_digits.py", "chudnovsky.cpp"):
+                    shutil.copyfile(src / extra, dst / extra)
             cmd = [sys.executable, script]
             if draw and list(src.glob("*.pdf")):
                 cmd.append("--plot")
