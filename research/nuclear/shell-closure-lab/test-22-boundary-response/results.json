@@ -1,0 +1,117 @@
+{
+  "face": {
+    "first_access": 0,
+    "gram": [
+      [
+        27,
+        8,
+        8,
+        8
+      ],
+      [
+        8,
+        27,
+        8,
+        8
+      ],
+      [
+        8,
+        8,
+        27,
+        8
+      ],
+      [
+        8,
+        8,
+        8,
+        27
+      ]
+    ],
+    "normalization_squared": 27,
+    "projected_ranks": {
+      "exterior": 1,
+      "full": 1,
+      "rewired_deletion": 1
+    },
+    "first": {
+      "exterior": {
+        "common": {
+          "order": null,
+          "change": "0"
+        },
+        "contrast": {
+          "order": 1,
+          "change": "8/27"
+        }
+      },
+      "rewired_deletion": {
+        "common": {
+          "order": null,
+          "change": "0"
+        },
+        "contrast": {
+          "order": 3,
+          "change": "8/3"
+        }
+      }
+    }
+  },
+  "tip": {
+    "first_access": 6,
+    "gram": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "normalization_squared": 1,
+    "projected_ranks": {
+      "exterior": 1,
+      "full": 1,
+      "rewired_deletion": 0
+    },
+    "first": {
+      "exterior": {
+        "common": {
+          "order": null,
+          "change": "0"
+        },
+        "contrast": {
+          "order": 13,
+          "change": "8"
+        }
+      },
+      "rewired_deletion": {
+        "common": {
+          "order": null,
+          "change": "0"
+        },
+        "contrast": {
+          "order": 11,
+          "change": "8"
+        }
+      }
+    }
+  },
+  "joint_full_rank": 1
+}

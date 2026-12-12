@@ -31,6 +31,7 @@ PROGRAMS = [
     ("test-19-parity-transfer", "verify_parity.py"),
     ("test-20-tetb-chamber", "verify_chamber.py"),
     ("test-21-junction-strength", "verify_weights.py"),
+    ("test-22-boundary-response", "verify_response.py"),
 ]
 
 
