@@ -8,3 +8,6 @@
 The theoretical models' atomic mass excesses are compared directly with the evaluated atomic masses. This benchmark converts the evaluated and theoretical masses into binding energies using the same AME2020 hydrogen-atom and neutron mass excesses. All matches use the integer pair $(Z,N)$.
 
 - `ame2020-tin-uncertainties.csv` keeps mass excesses and their reported uncertainties in keV for the nine nuclei with Z = 48, 50, 52 and N = 80, 82, 84. [The extractor](../test-07-particle-hole/extract_uncertainties.py) checks the original AME2020 digest above and reads the two fixed-width fields. This extract contains marginal uncertainties only.
+
+- `cell-operators.json` stores the upper triangles in geometric face order, the permutation from Stage VII, and SHA-256 hashes of the original programs. Run [extract_inputs.py](../test-11-three-faces/extract_inputs.py) in the full repository to refresh them. IX uses the Stage IX construction in research/isobar-contrast/verify_arm_resonance.py. VII uses the fixed operators in research/hadamard-null-cone-vortex-flywheel/closure-audit/stage_vii.py.
+- `ame2020-sigma.csv` contains the marginal mass-excess uncertainty in keV for each of the 2,550 rows above. Passing the original AME2020 file path to the extractor checks its digest and every mass before extracting columns 43–54. No covariance matrix is assumed available.
