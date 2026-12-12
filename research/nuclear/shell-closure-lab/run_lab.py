@@ -17,6 +17,7 @@ PROGRAMS = [
     ("test-05-zinc-reference", "verify_reference.py"),
     ("test-06-tin-asymmetry", "verify_tin.py"),
     ("test-07-particle-hole", "verify_direction.py"),
+    ("test-08-exchange-bound", "verify_exchange.py"),
 ]
 
 

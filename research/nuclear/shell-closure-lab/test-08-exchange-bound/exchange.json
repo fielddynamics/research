@@ -1,0 +1,42 @@
+{
+  "tin": {
+    "Z": 50,
+    "N": 82,
+    "isotope": "Sn-132",
+    "scale_A_MeV": 1.011234065389856,
+    "scale_B_MeV": 1.0180057220777345,
+    "required_A": 0.9944313162670918,
+    "required_B": 0.6259985257245899,
+    "absolute_difference": 0.3684327905425019,
+    "trace_bound": 0.06554581563561909,
+    "real_symmetric_bound": 0.054809198469895765,
+    "min_exchange_defect": 0.30288697490688277,
+    "min_two_corner_MAE_MeV": 0.15314481349436118,
+    "liquid_absolute_difference": 0.3677591945560462
+  },
+  "uncertainty": {
+    "sigma_independent": 0.06363478183418063,
+    "sigma_upper": 0.09261478999183358,
+    "mass_excess_weights_per_MeV": {
+      "48-84": -0.988890736799373,
+      "48-82": 0.988890736799373,
+      "50-84": 0.988890736799373,
+      "50-82": -0.00657798716274538,
+      "52-80": 0.9823127496366276,
+      "52-82": -0.9823127496366276,
+      "50-80": -0.9823127496366276
+    }
+  },
+  "phase": {
+    "output_overlap_ceiling": 0.8346312009211825,
+    "minimum_max_phase_degrees": 110.88487278169767,
+    "input_overlap_constant_phase": 0.997849560832023,
+    "input_overlap_90_degree_cap": 0.8776156301108567
+  },
+  "one_source_sensitivity": {
+    "Cd132_sigma_MeV": 0.060067999999999996,
+    "required_A_lower": 0.9350306274890271,
+    "phase_floor_lower_degrees": 68.90244054229512,
+    "required_A_upper": 1.0538320050451566
+  }
+}
