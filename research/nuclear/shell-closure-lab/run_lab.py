@@ -53,6 +53,9 @@ PROGRAMS = [
     ("test-41-tetrahedral-star", "verify_star.py"),
     ("test-42-neighbor-phases", "verify_phases.py"),
     ("test-43-polarization", "verify_tilt.py"),
+    ("test-44-oxygen-screening", "verify_screening.py"),
+    ("test-45-hexagram-return", "verify_return.py"),
+    ("test-46-quartet-modes", "verify_modes.py"),
 ]
 
 
