@@ -63,6 +63,7 @@ PROGRAMS = [
     ("test-51-address-memory", "verify_memory.py"),
     ("test-52-midpoint-controls", "verify_midpoints.py"),
     ("test-53-pi-100k", "verify_periods.py"),
+    ("test-54-bbp-core", "verify_core.py"),
 ]
 
 
