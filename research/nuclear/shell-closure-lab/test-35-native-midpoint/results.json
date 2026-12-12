@@ -1,0 +1,12 @@
+{
+  "reachable_dimension": 15,
+  "shape_ceiling": "4/5",
+  "links": 128,
+  "polar_fraction": "3/4",
+  "parity_fraction": "1/4",
+  "polar_resolvent": "x*(x**2 + x - 4)/(x**4 + 2*x**3 - 19*x**2 - 4*x + 32)",
+  "parity_resolvent": "1/(x - 3)",
+  "step_resolvent": "(x**4 - x**3 - 10*x**2 + 8*x + 8)/((x - 3)*(x**4 + 2*x**3 - 19*x**2 - 4*x + 32))",
+  "zero_frequency_step": "-1/12",
+  "sequences": 516
+}
