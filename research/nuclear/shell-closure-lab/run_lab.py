@@ -92,11 +92,13 @@ def main(draw):
             total += len(outputs)
             print(f"PASS  {folder}  ({len(outputs)} numerical files)")
         if draw:
-            shutil.copyfile(ROOT / "make_summary.py", work / "make_summary.py")
-            subprocess.run([sys.executable, "make_summary.py"], cwd=work, env=env, check=True)
-            if not (work / "shell-lab-11-15.pdf").read_bytes().startswith(b"%PDF-"):
-                raise ValueError("Invalid summary PDF")
-            print("PASS  Summary PDF regenerated.")
+            for script, pdf in [("make_summary.py", "shell-lab-11-15.pdf"),
+                                ("make_chamber_summary.py", "shell-lab-21-25.pdf")]:
+                shutil.copyfile(ROOT / script, work / script)
+                subprocess.run([sys.executable, script], cwd=work, env=env, check=True)
+                if not (work / pdf).read_bytes().startswith(b"%PDF-"):
+                    raise ValueError(f"Invalid summary PDF {pdf}")
+                print(f"PASS  {pdf} regenerated.")
         print(f"{total} numerical files matched byte for byte. {figures} figures regenerated.")
 
 

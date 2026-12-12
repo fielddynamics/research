@@ -6,7 +6,7 @@
 
 Use positive binding, with $\Delta_m=B(2m,2m)-m B(2,2)$ relative to separated alpha particles. The Test 02 baseline is the Paper XIII bulk term minus the charge valley plus the fixed equal-inventory contact. Each piece is differenced separately. No zinc shift or valence coefficient is added. The frozen uniform assignment probe subtracts $\gamma(\overline R_m-m\overline R_1)$, with $\overline R_1=0$. The deletion control has zero junction contribution. The scale $\gamma$ would have units of MeV per dimensionless response and is not supplied by the graph action. Tests 11 and 22 do not derive that conversion. A contact bonus already exists in Test 02, so adding another term also requires a distinct physical origin.
 
-Before computing the new comparisons we recorded the affine predictions through calcium-40 in commit 419a3de, including neon $33.31528-160\gamma/57$ and magnesium $42.98545-64\gamma/23$ MeV. These are functions of an unknown parameter, not blind point predictions. The verifier checks the archived hash.
+Before computing the new comparisons we recorded the affine predictions through calcium-40 in commit `99fcc51` (forecast SHA-256 prefix `419a3de`), including neon $33.31528-160\gamma/57$ and magnesium $42.98545-64\gamma/23$ MeV. These are functions of an unknown parameter, not blind point predictions. The verifier checks the archived hash.
 
 ## Observations
 

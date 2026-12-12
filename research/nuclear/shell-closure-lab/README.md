@@ -1,12 +1,20 @@
 # Nuclear Shell Closure Lab
 
-**Twenty completed tests · AME2020 · 2,548 nuclei across 110 elements**
+**Twenty-five completed tests · AME2020 · 2,548 nuclei across 110 elements**
 
 [Tetrahedral rotation](test-09-tetrahedral-phase/) · [Third-turn bound](test-10-third-turn-bound/) · [Tin-132 figure](test-09-tetrahedral-phase/tetrahedral-phase.pdf) · [Data sources](data/SOURCES.md) · [Verification task](TASK.md) · [Completed tasks 11–15](NEXT_TEST.md)
 
-**Next research** · [Five TetB chamber tasks, Tests 21–25](TETB_PLAN.md)
+**Tests 21–25** · [One-page report](shell-lab-21-25.pdf) · [Plan and findings](TETB_PLAN.md) · [Frozen analysis](test-25-chamber-transfer/PROTOCOL.md)
 
-## Latest result · Can the exterior see every contact?
+## Latest result · What does the interior predict?
+
+**Equal contact costs allow recursive packing at every count.** At six occupied cells the interior cost must be at least the exterior cost. At seven it must be at most that cost. A second choice of twelve links passes the same test, so this result alone cannot identify the chamber geometry.
+
+**The missing step is how the protons and neutrons arrange themselves.** For oxygen-16 the dimensionless response ranges from 0 to 12 among equally optimal arrangements. Averaging uniformly gives 32/15. Applied as a penalty to Test 02, this rule puts the four-alpha threshold below 5.899 MeV whenever Be-8 is unbound. AME2020 gives 14.437 MeV.
+
+At mass 62 the required six-mass corrections have opposite signs for two neutron-rich centers. Every uniformly averaged quadratic correction of the tested form gives a common sign or two zeros. The [derivation](test-23-species-packing/) and [counterexample](test-25-chamber-transfer/) constrain this model on the fixed baseline. No energy conversion or cross-sector rule was derived. The 472 eligible nuclei provide a retrospective check only.
+
+## Test 20 · Can the exterior see every contact?
 
 [Chamber study](test-20-tetb-chamber/) · [Diagram PDF](test-20-tetb-chamber/chamber.pdf) · [All 65 occupancies](test-20-tetb-chamber/packing.csv)
 
@@ -101,6 +109,11 @@ This discrepancy constrains a whole class of models. With the current shell widt
 | [18 · Missing masses](test-18-missing-masses/) | Can we reconstruct missing measurements? | The global method identifies 655 sites. Local comparisons cover 653. |
 | [19 · Parity transfer](test-19-parity-transfer/) | Does valence distance transfer beyond even-even nuclei? | The frozen rule beats the two controls in all three groups. Most recovery gains occur at low Z. |
 | [20 · TetB chamber](test-20-tetb-chamber/) | Can packing select a recursive order without a prescribed history? | The full graph admits an optimal prefix at every count. Twelve buried contacts distinguish it from the exterior control. |
+| [21 · Junction strength](test-21-junction-strength/) | What weights preserve every recursive prefix? | Only equal costs work at all 65 counts. |
+| [22 · Boundary response](test-22-boundary-response/) | Can surface drives see the buried links? | Differential face and tip reads first differ from deletion at moments 1 and 13. |
+| [23 · Species packing](test-23-species-packing/) | Does geometry fix the species response? | 2,062 of 2,145 inventories admit different values. Uniform averaging gives a quadratic term. |
+| [24 · Alpha thresholds](test-24-alpha-thresholds/) | Can the same penalty reproduce Be-8 and O-16? | Be-8 breakup forces an oxygen shortfall above 8.538 MeV. |
+| [25 · Transfer limits](test-25-chamber-transfer/) | Does the quadratic law explain the required corrections? | Two mass-62 contrasts contradict it even with a free coefficient at that mass. |
 
 ## Gap errors and binding errors measure different things
 
@@ -118,6 +131,6 @@ From the repository root run the following command with NumPy, SymPy and Matplot
 python research/nuclear/shell-closure-lab/run_lab.py --plot
 ~~~
 
-The [runner](run_lab.py) starts from the input tables in a temporary directory, runs the twenty tests in order and compares 66 numerical files byte for byte. It also checks the twenty-two regenerated figure formats, the [summary PDF](make_summary.py) format and local links. The original files stay intact. Omit **--plot** to skip rendering. The recorded environment used Python 3.12.14, NumPy 2.3.5, SymPy 1.14.0 and Matplotlib 3.10.8. Different numerical libraries can change last-digit rounding.
+The [runner](run_lab.py) starts from the input tables in a temporary directory, runs all 25 tests in order and compares 84 numerical files byte for byte. It also checks the formats of 30 regenerated figures and both summary PDFs ([11–15](make_summary.py), [21–25](make_chamber_summary.py)) and local links. The original files stay intact. Omit **--plot** to skip rendering. The recorded environment used Python 3.12.14, NumPy 2.3.5, SymPy 1.14.0 and Matplotlib 3.10.8. Different numerical libraries can change last-digit rounding.
 
-Each folder has a lab record, executable calculation and numerical evidence. Tests 01–03 include the underlying research notes and figures. Tests 04–06 verify selected findings from Test 03 through separate calculations on its mass and gap rows. Tests 07–08 decompose the same residuals and propagate nine published mass uncertainties. Tests 09–10 compare geometric phase hypotheses and derive conditional bounds. Tests 11–15 distinguish geometry, current, spectral counts and mass predictions. Tests 16–19 map the complete set of contrasts and check transfer across elements and parity groups. These are checks of the same evaluation. Test 20 is a geometric test independent of the mass data. Optional re-extraction of the operators also requires SciPy. The [template](TEMPLATE.md) records how to document a new test.
+Each folder has a lab record, executable calculation and numerical evidence. Tests 01–03 include the underlying research notes and figures. Tests 04–06 verify selected findings from Test 03 through separate calculations on its mass and gap rows. Tests 07–08 decompose the same residuals and propagate nine published mass uncertainties. Tests 09–10 compare geometric phase hypotheses and derive conditional bounds. Tests 11–15 distinguish geometry, current, spectral counts and mass predictions. Tests 16–19 map the complete set of contrasts and check transfer across elements and parity groups. These are checks of the same evaluation. Tests 20–23 investigate contact geometry, boundary response and species placement. Tests 24–25 check the resulting one-sector law against AME2020. Optional re-extraction of the operators also requires SciPy. The [template](TEMPLATE.md) records how to document a new test.
