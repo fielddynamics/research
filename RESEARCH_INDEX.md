@@ -36,6 +36,7 @@ This is MOND's "simple" interpolating function, but here it is not chosen: the e
 - [Flywheel, resonance and settlement studies](research/hadamard-null-cone-vortex-flywheel/closure-audit/)
 - [Isobar error floors for nuclear binding](proofs/isobar-error-floor/)
 - [Isobar contrast bounds and the Stage VII charge response](research/isobar-contrast/)
+- [A bound on shared proton–neutron projections and a fixed charge correction](research/isobar-contrast/isotope-benchmark/SHARED_GATE.md)
 - [Binding and neutron gaps across 2,548 nuclei with matched mass-model comparisons](research/isobar-contrast/isotope-benchmark/)
 - [Loop increments, the coupling polynomial and filtered resonance weights](research/isobar-contrast/DELTA_POLYNOMIAL.md)
 - [Recursive quartet networks and the 21 invariant loop modes](research/isobar-contrast/RECURSIVE_QUARTETS.md)

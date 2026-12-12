@@ -1,0 +1,969 @@
+{
+  "certificate": {
+    "prefixes": 81,
+    "gram_max_error": 8.526998962280071e-14,
+    "step_max_error": 5.46229728115577e-14
+  },
+  "full_mass_test": {
+    "all": {
+      "XIII": {
+        "count": 2548,
+        "MAE_MeV": 30.556594364223976,
+        "RMSE_MeV": 45.97479883504456,
+        "bias_MeV": 29.377646301398382,
+        "MAE_keV_per_nucleon": 263.6591471002319,
+        "MAPE_percent": 4.541292194250866,
+        "within_one_percent": 883,
+        "within_one_MeV": 153
+      },
+      "smooth": {
+        "count": 2548,
+        "MAE_MeV": 23.23810102627648,
+        "RMSE_MeV": 39.41656354469789,
+        "bias_MeV": 16.582976325318292,
+        "MAE_keV_per_nucleon": 162.21396732467,
+        "MAPE_percent": 2.709018083640403,
+        "within_one_percent": 1187,
+        "within_one_MeV": 142
+      },
+      "smooth_count": {
+        "count": 2548,
+        "MAE_MeV": 26.675075539891846,
+        "RMSE_MeV": 41.96140474087169,
+        "bias_MeV": 17.173667936195578,
+        "MAE_keV_per_nucleon": 201.32851033860348,
+        "MAPE_percent": 3.3394288562770664,
+        "within_one_percent": 927,
+        "within_one_MeV": 136
+      },
+      "liquid_drop": {
+        "count": 2548,
+        "MAE_MeV": 6.685483792718877,
+        "RMSE_MeV": 7.753139607050377,
+        "bias_MeV": 5.530840756699177,
+        "MAE_keV_per_nucleon": 85.05383210762506,
+        "MAPE_percent": 1.9677636578381392,
+        "within_one_percent": 2216,
+        "within_one_MeV": 143
+      },
+      "smooth_contact": {
+        "count": 2548,
+        "MAE_MeV": 23.219086033752458,
+        "RMSE_MeV": 39.413351628237415,
+        "bias_MeV": 16.602579993854377,
+        "MAE_keV_per_nucleon": 161.49771224469924,
+        "MAPE_percent": 2.699827349004799,
+        "within_one_percent": 1189,
+        "within_one_MeV": 144
+      },
+      "liquid_contact": {
+        "count": 2548,
+        "MAE_MeV": 6.696909320854809,
+        "RMSE_MeV": 7.758830439525108,
+        "bias_MeV": 5.550444425235263,
+        "MAE_keV_per_nucleon": 85.16360845854571,
+        "MAPE_percent": 1.9686286475111066,
+        "within_one_percent": 2208,
+        "within_one_MeV": 139
+      }
+    },
+    "common_208": {
+      "XIII": {
+        "count": 2081,
+        "MAE_MeV": 18.970561515014783,
+        "RMSE_MeV": 27.507868691071135,
+        "bias_MeV": 17.53617982856339,
+        "MAE_keV_per_nucleon": 163.3950565737286,
+        "MAPE_percent": 2.054830599329618,
+        "within_one_percent": 881,
+        "within_one_MeV": 151
+      },
+      "smooth": {
+        "count": 2081,
+        "MAE_MeV": 11.715218077047751,
+        "RMSE_MeV": 17.701562162553536,
+        "bias_MeV": 4.234776974882115,
+        "MAE_keV_per_nucleon": 94.42128490566625,
+        "MAPE_percent": 1.1735255290824036,
+        "within_one_percent": 1177,
+        "within_one_MeV": 129
+      },
+      "smooth_count": {
+        "count": 2081,
+        "MAE_MeV": 15.397152490406333,
+        "RMSE_MeV": 21.850588331339264,
+        "bias_MeV": 4.726700637849375,
+        "MAE_keV_per_nucleon": 129.98660595647416,
+        "MAPE_percent": 1.6166681341813753,
+        "within_one_percent": 923,
+        "within_one_MeV": 131
+      },
+      "liquid_drop": {
+        "count": 2081,
+        "MAE_MeV": 5.741569353415715,
+        "RMSE_MeV": 6.410212620410168,
+        "bias_MeV": 5.069622884032053,
+        "MAE_keV_per_nucleon": 55.64162940403481,
+        "MAPE_percent": 0.6797669358672289,
+        "within_one_percent": 1823,
+        "within_one_MeV": 118
+      },
+      "FRDM2012": {
+        "count": 2081,
+        "MAE_MeV": 0.43963993820758956,
+        "RMSE_MeV": 0.6357576445495347,
+        "bias_MeV": 0.02212108274387225,
+        "MAE_keV_per_nucleon": 6.694970228555865,
+        "MAPE_percent": 0.08202120048492519,
+        "within_one_percent": 2070,
+        "within_one_MeV": 1869
+      },
+      "HFB14": {
+        "count": 2081,
+        "MAE_MeV": 0.5861248738250826,
+        "RMSE_MeV": 0.7808115496734214,
+        "bias_MeV": 0.02389426871215855,
+        "MAE_keV_per_nucleon": 7.907677332579231,
+        "MAPE_percent": 0.09703515703412713,
+        "within_one_percent": 2064,
+        "within_one_MeV": 1715
+      },
+      "smooth_contact": {
+        "count": 2081,
+        "MAE_MeV": 11.694345943069543,
+        "RMSE_MeV": 17.693189687648257,
+        "bias_MeV": 4.2556491088603225,
+        "MAE_keV_per_nucleon": 93.93251610176922,
+        "MAPE_percent": 1.1676642523716074,
+        "within_one_percent": 1179,
+        "within_one_MeV": 130
+      },
+      "liquid_contact": {
+        "count": 2081,
+        "MAE_MeV": 5.756726257996166,
+        "RMSE_MeV": 6.419189603423093,
+        "bias_MeV": 5.090495018010261,
+        "MAE_keV_per_nucleon": 56.038964682221,
+        "MAPE_percent": 0.6845122663855426,
+        "within_one_percent": 1814,
+        "within_one_MeV": 114
+      }
+    },
+    "in_range": {
+      "XIII": {
+        "count": 2169,
+        "MAE_MeV": 19.15206469900226,
+        "RMSE_MeV": 27.571787103285878,
+        "bias_MeV": 17.767113263280905,
+        "MAE_keV_per_nucleon": 233.9281415645935,
+        "MAPE_percent": 4.152549838970733,
+        "within_one_percent": 883,
+        "within_one_MeV": 153
+      },
+      "smooth": {
+        "count": 2169,
+        "MAE_MeV": 11.590262515418962,
+        "RMSE_MeV": 17.51449471112064,
+        "bias_MeV": 3.7723525725272835,
+        "MAE_keV_per_nucleon": 121.62269500242382,
+        "MAPE_percent": 2.148120093392357,
+        "within_one_percent": 1187,
+        "within_one_MeV": 140
+      },
+      "smooth_count": {
+        "count": 2169,
+        "MAE_MeV": 15.253417073647263,
+        "RMSE_MeV": 21.654680911615674,
+        "bias_MeV": 4.09376552579075,
+        "MAE_keV_per_nucleon": 165.6809361223316,
+        "MAPE_percent": 2.8563522066760334,
+        "within_one_percent": 927,
+        "within_one_MeV": 135
+      },
+      "liquid_drop": {
+        "count": 2169,
+        "MAE_MeV": 5.861709225075888,
+        "RMSE_MeV": 6.779303469667471,
+        "bias_MeV": 4.523051672744583,
+        "MAE_keV_per_nucleon": 88.10536568504136,
+        "MAPE_percent": 1.9926043546481909,
+        "within_one_percent": 1840,
+        "within_one_MeV": 138
+      },
+      "smooth_contact": {
+        "count": 2169,
+        "MAE_MeV": 11.567924940061099,
+        "RMSE_MeV": 17.506001481282933,
+        "bias_MeV": 3.7953816861418277,
+        "MAE_keV_per_nucleon": 120.78128516205253,
+        "MAPE_percent": 2.1373234166512227,
+        "within_one_percent": 1189,
+        "within_one_MeV": 142
+      },
+      "liquid_contact": {
+        "count": 2169,
+        "MAE_MeV": 5.875131191738107,
+        "RMSE_MeV": 6.786947506710405,
+        "bias_MeV": 4.546080786359129,
+        "MAE_keV_per_nucleon": 88.23432379575864,
+        "MAPE_percent": 1.993620488205923,
+        "within_one_percent": 1832,
+        "within_one_MeV": 134
+      }
+    },
+    "paper_81": {
+      "XIII": {
+        "count": 81,
+        "MAE_MeV": 9.359912652647596,
+        "RMSE_MeV": 15.118770333155117,
+        "bias_MeV": 3.6422418051405394,
+        "MAE_keV_per_nucleon": 121.99749877334314,
+        "MAPE_percent": 1.6285138785149442,
+        "within_one_percent": 45,
+        "within_one_MeV": 5
+      },
+      "smooth": {
+        "count": 81,
+        "MAE_MeV": 9.88660498870123,
+        "RMSE_MeV": 15.278999578661338,
+        "bias_MeV": 2.8753360909906047,
+        "MAE_keV_per_nucleon": 127.86874207555157,
+        "MAPE_percent": 1.661833682336743,
+        "within_one_percent": 41,
+        "within_one_MeV": 4
+      },
+      "smooth_count": {
+        "count": 81,
+        "MAE_MeV": 9.613979553097465,
+        "RMSE_MeV": 14.701946503591484,
+        "bias_MeV": 2.0427482924130658,
+        "MAE_keV_per_nucleon": 119.00335799140257,
+        "MAPE_percent": 1.536839405574875,
+        "within_one_percent": 38,
+        "within_one_MeV": 5
+      },
+      "liquid_drop": {
+        "count": 81,
+        "MAE_MeV": 4.823566671795058,
+        "RMSE_MeV": 5.373254509346658,
+        "bias_MeV": 4.550587260814812,
+        "MAE_keV_per_nucleon": 79.44970420540317,
+        "MAPE_percent": 0.997652078010061,
+        "within_one_percent": 61,
+        "within_one_MeV": 5
+      },
+      "smooth_contact": {
+        "count": 81,
+        "MAE_MeV": 9.672111601991846,
+        "RMSE_MeV": 15.216441308862233,
+        "bias_MeV": 3.089829477699987,
+        "MAE_keV_per_nucleon": 112.33233493555274,
+        "MAPE_percent": 1.4577246813382516,
+        "within_one_percent": 42,
+        "within_one_MeV": 5
+      },
+      "liquid_contact": {
+        "count": 81,
+        "MAE_MeV": 4.9356831201999345,
+        "RMSE_MeV": 5.441953787854197,
+        "bias_MeV": 4.7650806475241945,
+        "MAE_keV_per_nucleon": 77.80186587215609,
+        "MAPE_percent": 0.9634654752235562,
+        "within_one_percent": 58,
+        "within_one_MeV": 4
+      }
+    },
+    "odd": {
+      "XIII": {
+        "count": 1885,
+        "MAE_MeV": 30.15365187190501,
+        "RMSE_MeV": 45.3442224292562,
+        "bias_MeV": 29.143009177106286,
+        "MAE_keV_per_nucleon": 265.4712850602583,
+        "MAPE_percent": 4.786353955378768,
+        "within_one_percent": 655,
+        "within_one_MeV": 122
+      },
+      "smooth": {
+        "count": 1885,
+        "MAE_MeV": 22.675714394728228,
+        "RMSE_MeV": 38.83568240798335,
+        "bias_MeV": 16.61369396286068,
+        "MAE_keV_per_nucleon": 156.092788649249,
+        "MAPE_percent": 2.7376139392199175,
+        "within_one_percent": 914,
+        "within_one_MeV": 132
+      },
+      "smooth_count": {
+        "count": 1885,
+        "MAE_MeV": 26.177383000084827,
+        "RMSE_MeV": 41.33634271783144,
+        "bias_MeV": 17.110826924928464,
+        "MAE_keV_per_nucleon": 195.72527093522942,
+        "MAPE_percent": 3.392319563702905,
+        "within_one_percent": 713,
+        "within_one_MeV": 106
+      },
+      "liquid_drop": {
+        "count": 1885,
+        "MAE_MeV": 6.689630099637455,
+        "RMSE_MeV": 7.745558715070126,
+        "bias_MeV": 5.535267043949391,
+        "MAE_keV_per_nucleon": 87.25534055120941,
+        "MAPE_percent": 2.2021219343606857,
+        "within_one_percent": 1636,
+        "within_one_MeV": 101
+      },
+      "smooth_contact": {
+        "count": 1885,
+        "MAE_MeV": 22.675714394728228,
+        "RMSE_MeV": 38.83568240798335,
+        "bias_MeV": 16.61369396286068,
+        "MAE_keV_per_nucleon": 156.092788649249,
+        "MAPE_percent": 2.7376139392199175,
+        "within_one_percent": 914,
+        "within_one_MeV": 132
+      },
+      "liquid_contact": {
+        "count": 1885,
+        "MAE_MeV": 6.689630099637455,
+        "RMSE_MeV": 7.745558715070126,
+        "bias_MeV": 5.535267043949391,
+        "MAE_keV_per_nucleon": 87.25534055120941,
+        "MAPE_percent": 2.2021219343606857,
+        "within_one_percent": 1636,
+        "within_one_MeV": 101
+      }
+    }
+  },
+  "binding_keV_per_nucleon": {
+    "all": {
+      "count": 663,
+      "MAE": {
+        "XIII": 258.50699015505904,
+        "independent": 232.95016539288645,
+        "shared": 212.14575754831858,
+        "count": 208.45900946790726,
+        "smooth": 179.61731846067093,
+        "smooth_count": 217.2592890344709,
+        "smooth_shared": 226.40288896263948,
+        "liquid_drop": 78.79464143466446,
+        "filtered_contact": 178.66386056970018,
+        "smooth_contact": 176.86465187882263,
+        "liquid_contact": 79.21652701860803
+      }
+    },
+    "range": {
+      "count": 561,
+      "MAE": {
+        "XIII": 229.04881440638349,
+        "independent": 203.3505034016527,
+        "shared": 214.40312853214974,
+        "count": 210.090431522105,
+        "smooth": 140.58505028122337,
+        "smooth_count": 183.19893134075696,
+        "smooth_shared": 236.0219498991002,
+        "liquid_drop": 84.0341314125504,
+        "filtered_contact": 139.4582364100761,
+        "smooth_contact": 137.33189886631175,
+        "liquid_contact": 84.53272346630193
+      }
+    }
+  },
+  "gap": {
+    "all": {
+      "count": 551,
+      "MAE": {
+        "XIII": 1.4573206658818656,
+        "independent": 4.5953957405509325,
+        "shared": 4.096678048158065,
+        "count": 1.3469597309778536,
+        "smooth": 0.8244055055722063,
+        "smooth_count": 0.7894583352776172,
+        "smooth_shared": 4.159435558814194,
+        "liquid_drop": 0.827967967756531,
+        "filtered_contact": 0.7734349034139476,
+        "smooth_contact": 0.7492776003361905,
+        "liquid_contact": 0.754891058446721
+      }
+    },
+    "range": {
+      "count": 471,
+      "MAE": {
+        "XIII": 1.583519182524482,
+        "independent": 4.6375538289669835,
+        "shared": 4.156364565707563,
+        "count": 1.4544132905242484,
+        "smooth": 0.8993569836543196,
+        "smooth_count": 0.8584080860125595,
+        "smooth_shared": 4.216874428221209,
+        "liquid_drop": 0.9081741488686457,
+        "filtered_contact": 0.8397289543778854,
+        "smooth_contact": 0.8114685000342673,
+        "liquid_contact": 0.8226850256633265
+      }
+    },
+    "touches_NeqZ": {
+      "count": 49,
+      "MAE": {
+        "XIII": 5.252379763604832,
+        "independent": 7.191344199471663,
+        "shared": 5.9863383750412815,
+        "count": 4.011382311929128,
+        "smooth": 3.207831541375809,
+        "smooth_count": 2.8379078726339246,
+        "smooth_shared": 5.65026409610993,
+        "liquid_drop": 3.1710765295259913,
+        "filtered_contact": 2.6346723211880447,
+        "smooth_contact": 2.3630259131095928,
+        "liquid_contact": 2.3493341411646576
+      }
+    },
+    "away_from_NeqZ": {
+      "count": 502,
+      "MAE": {
+        "XIII": 1.0868866105264368,
+        "independent": 4.342006349142336,
+        "shared": 3.912229131788987,
+        "count": 1.0868866105264345,
+        "smooth": 0.5917603347467548,
+        "smooth_count": 0.5895100736631569,
+        "smooth_shared": 4.013916438639909,
+        "liquid_drop": 0.5992581679025399,
+        "filtered_contact": 0.5917603347467548,
+        "smooth_contact": 0.5917603347467548,
+        "liquid_contact": 0.5992581679025399
+      }
+    },
+    "away_in_range": {
+      "count": 422,
+      "MAE": {
+        "XIII": 1.1575140439630194,
+        "independent": 4.341023667462885,
+        "shared": 3.943879455145117,
+        "count": 1.1575140439630183,
+        "smooth": 0.631311359653483,
+        "smooth_count": 0.6285609543906473,
+        "smooth_shared": 4.050438187163041,
+        "liquid_drop": 0.6454200809724137,
+        "filtered_contact": 0.631311359653483,
+        "smooth_contact": 0.631311359653483,
+        "liquid_contact": 0.6454200809724137
+      }
+    },
+    "magic": {
+      "count": 42,
+      "MAE": {
+        "XIII": 4.78911926495488,
+        "independent": 5.583616878974995,
+        "shared": 4.278795712058842,
+        "count": 4.478869902035951,
+        "smooth": 2.957372823458375,
+        "smooth_count": 2.6498999670353363,
+        "smooth_shared": 2.8748073011609203,
+        "liquid_drop": 2.922273326218361,
+        "filtered_contact": 2.646445521186269,
+        "smooth_contact": 2.6528176749307604,
+        "liquid_contact": 2.6096233106983187
+      }
+    },
+    "diagnostics": {
+      "paired_gap_tests": {
+        "all": {
+          "liquid_contact": {
+            "better": 373,
+            "worse": 178,
+            "min_leave_element_out": -0.008633399708500845,
+            "max_leave_element_out": 0.0002033096062214923,
+            "omit_Z_for_max": 54
+          },
+          "liquid_drop": {
+            "better": 388,
+            "worse": 163,
+            "min_leave_element_out": -0.08566869934889249,
+            "max_leave_element_out": -0.06353455815117122,
+            "omit_Z_for_max": 8
+          },
+          "smooth": {
+            "better": 32,
+            "worse": 17,
+            "min_leave_element_out": -0.07972038694406894,
+            "max_leave_element_out": -0.06001558462993517,
+            "omit_Z_for_max": 8
+          }
+        },
+        "common_208": {
+          "liquid_contact": {
+            "better": 335,
+            "worse": 121,
+            "min_leave_element_out": -0.019146365216786577,
+            "max_leave_element_out": -0.008609037876210243,
+            "omit_Z_for_max": 54
+          },
+          "liquid_drop": {
+            "better": 344,
+            "worse": 112,
+            "min_leave_element_out": -0.0796810533327117,
+            "max_leave_element_out": -0.05310025928804857,
+            "omit_Z_for_max": 14
+          },
+          "smooth": {
+            "better": 24,
+            "worse": 16,
+            "min_leave_element_out": -0.06393572485581762,
+            "max_leave_element_out": -0.04051651506567404,
+            "omit_Z_for_max": 20
+          }
+        }
+      },
+      "changed": 500
+    },
+    "common_208": {
+      "count": 456,
+      "MAE": {
+        "XIII": 1.3994926282963087,
+        "independent": 4.496069917964452,
+        "shared": 4.050231638840442,
+        "count": 1.2947154311701792,
+        "smooth": 0.7347800441350356,
+        "smooth_count": 0.6973975311333674,
+        "smooth_shared": 4.083917747754229,
+        "liquid_drop": 0.7474061387341062,
+        "filtered_contact": 0.6874783661352484,
+        "smooth_contact": 0.6760127976523904,
+        "liquid_contact": 0.6913025740313342,
+        "FRDM2012": 0.41874699657895,
+        "HFB14": 0.41151885486843043
+      }
+    }
+  },
+  "mixed": {
+    "all": {
+      "count": 526,
+      "MAE": {
+        "XIII": 0.5050885687560558,
+        "independent": 0.505088568756056,
+        "shared": 0.49467136531505795,
+        "count": 0.4761870121343308,
+        "smooth": 0.17958430465579875,
+        "smooth_count": 0.17234965787122855,
+        "smooth_shared": 0.19354876211780728,
+        "liquid_drop": 0.16476067699786612,
+        "filtered_contact": 0.1681582548356461,
+        "smooth_contact": 0.16035499324387084,
+        "liquid_contact": 0.14599774571080423
+      }
+    },
+    "range": {
+      "count": 451,
+      "MAE": {
+        "XIII": 0.5456442274172935,
+        "independent": 0.5456442274172937,
+        "shared": 0.5334946730714729,
+        "count": 0.511936425237632,
+        "smooth": 0.20088513592572654,
+        "smooth_count": 0.1925004606993643,
+        "smooth_shared": 0.21717184241134993,
+        "liquid_drop": 0.18366394894667695,
+        "filtered_contact": 0.1875589669558811,
+        "smooth_contact": 0.1784580454541654,
+        "liquid_contact": 0.16178079627041408
+      }
+    },
+    "touches_NeqZ": {
+      "count": 48,
+      "MAE": {
+        "XIII": 1.5586209540161982,
+        "independent": 1.5586209540162013,
+        "shared": 1.4444657663085925,
+        "count": 1.2419080627031285,
+        "smooth": 0.7754521855356066,
+        "smooth_count": 0.689479712651703,
+        "smooth_shared": 0.9284793652234441,
+        "liquid_drop": 0.7752012441013546,
+        "filtered_contact": 0.6502417229231006,
+        "smooth_contact": 0.5647309813132302,
+        "liquid_contact": 0.5695907887473016
+      }
+    },
+    "away_from_NeqZ": {
+      "count": 478,
+      "MAE": {
+        "XIII": 0.39929452170064406,
+        "independent": 0.39929452170064406,
+        "shared": 0.3992945217006445,
+        "count": 0.3992945217006439,
+        "smooth": 0.1197481994628473,
+        "smooth_count": 0.12042027998532318,
+        "smooth_shared": 0.11974819946284793,
+        "liquid_drop": 0.10346120582429402,
+        "filtered_contact": 0.1197481994628473,
+        "smooth_contact": 0.1197481994628473,
+        "liquid_contact": 0.10346120582429402
+      }
+    },
+    "away_in_range": {
+      "count": 403,
+      "MAE": {
+        "XIII": 0.4249919125866547,
+        "independent": 0.4249919125866546,
+        "shared": 0.4249919125866547,
+        "count": 0.4249919125866547,
+        "smooth": 0.1324503508605299,
+        "smooth_count": 0.1333069021541726,
+        "smooth_shared": 0.1324503508605298,
+        "liquid_drop": 0.11320789394066073,
+        "filtered_contact": 0.1324503508605299,
+        "smooth_contact": 0.1324503508605299,
+        "liquid_contact": 0.11320789394066073
+      }
+    },
+    "diagonal": {
+      "count": 14,
+      "MAE": {
+        "XIII": 2.9723837245939544,
+        "independent": 2.9723837245939513,
+        "shared": 2.580994509596454,
+        "count": 1.8865109543777072,
+        "smooth": 0.7843321571755941,
+        "smooth_count": 0.48406697968088197,
+        "smooth_shared": 1.308996773248174,
+        "liquid_drop": 0.806339889255181,
+        "filtered_contact": 0.46035553301848237,
+        "smooth_contact": 0.48209140661317795,
+        "liquid_contact": 0.4880575835279241
+      }
+    },
+    "off_diagonal": {
+      "count": 512,
+      "MAE": {
+        "XIII": 0.4376234668386133,
+        "independent": 0.43762346683861364,
+        "shared": 0.4376234668386136,
+        "count": 0.4376234668386134,
+        "smooth": 0.16304823056346057,
+        "smooth_count": 0.16382613735299584,
+        "smooth_shared": 0.1630482305634613,
+        "liquid_drop": 0.14721749541270515,
+        "filtered_contact": 0.16016848551033416,
+        "smooth_contact": 0.15155751319080385,
+        "liquid_contact": 0.13664454702049234
+      }
+    },
+    "unchanged_input": {
+      "count": 300,
+      "MAE": {
+        "XIII": 0.5381493487688134,
+        "independent": 0.5381493487688143,
+        "shared": 0.5381493487688137,
+        "count": 0.5164318933644878,
+        "smooth": 0.21034137986520687,
+        "smooth_count": 0.20600367662918753,
+        "smooth_shared": 0.21034137986520693,
+        "liquid_drop": 0.1951539990853116,
+        "filtered_contact": 0.20021033952141062,
+        "smooth_contact": 0.1855703839958085,
+        "liquid_contact": 0.1707506528115131
+      }
+    },
+    "unchanged_in_range": {
+      "count": 253,
+      "MAE": {
+        "XIII": 0.5893625881708572,
+        "independent": 0.5893625881708584,
+        "shared": 0.5893625881708575,
+        "count": 0.5636106647665182,
+        "smooth": 0.24009574597435518,
+        "smooth_count": 0.23501064770091987,
+        "smooth_shared": 0.240095745974355,
+        "liquid_drop": 0.2223552968916404,
+        "filtered_contact": 0.22808265465760072,
+        "smooth_contact": 0.2107230235995745,
+        "liquid_contact": 0.1934185226539347
+      }
+    },
+    "diagnostics": {
+      "all_floor_MeV": 0.30692928637004563,
+      "all_unchanged_over_100keV": 300,
+      "range_floor_MeV": 0.33061803726657846,
+      "range_unchanged_over_100keV": 253,
+      "changed": 8
+    },
+    "common_208": {
+      "count": 436,
+      "MAE": {
+        "XIII": 0.48250312057692507,
+        "independent": 0.48250312057692524,
+        "shared": 0.4778604007424416,
+        "count": 0.45510724793385493,
+        "smooth": 0.1509847781106738,
+        "smooth_count": 0.14112049651281067,
+        "smooth_shared": 0.15988981887176457,
+        "liquid_drop": 0.13221812644273917,
+        "filtered_contact": 0.1404655542744175,
+        "smooth_contact": 0.13419674405944518,
+        "liquid_contact": 0.11569067252722864,
+        "FRDM2012": 0.07108963984518014,
+        "HFB14": 0.07868753974197089
+      }
+    }
+  },
+  "change": {
+    "all": {
+      "count": 474,
+      "MAE": {
+        "XIII": 0.6814412098446014,
+        "independent": 0.6814412098446206,
+        "shared": 0.7187029800349308,
+        "count": 0.4701440374498499,
+        "smooth": 0.6791187661587468,
+        "smooth_count": 0.46788277682351564,
+        "smooth_shared": 0.7171494596977512,
+        "liquid_drop": 0.6026566570674795,
+        "filtered_contact": 0.5838625339142788,
+        "smooth_contact": 0.5157775485895094,
+        "liquid_contact": 0.4461887914329384
+      }
+    },
+    "range": {
+      "count": 408,
+      "MAE": {
+        "XIII": 0.75621226464494,
+        "independent": 0.7562122646449634,
+        "shared": 0.7995016741307492,
+        "count": 0.510734667303973,
+        "smooth": 0.7537542571941702,
+        "smooth_count": 0.5083481964747159,
+        "smooth_shared": 0.7979369746880057,
+        "liquid_drop": 0.6776083210721887,
+        "filtered_contact": 0.6430889285572148,
+        "smooth_contact": 0.5639901956063796,
+        "liquid_contact": 0.4958294771732365
+      }
+    },
+    "touches_NeqZ": {
+      "count": 48,
+      "MAE": {
+        "XIII": 4.249628360609978,
+        "independent": 4.249628360609996,
+        "shared": 4.617588341239289,
+        "count": 2.1630687832117474,
+        "smooth": 4.113879488845831,
+        "smooth_count": 2.027780150722165,
+        "smooth_shared": 4.489432587543404,
+        "liquid_drop": 4.042428157159322,
+        "filtered_contact": 3.173224195431711,
+        "smooth_contact": 2.500884965349612,
+        "liquid_contact": 2.4973079840182297
+      }
+    },
+    "away_from_NeqZ": {
+      "count": 426,
+      "MAE": {
+        "XIII": 0.27939195342033357,
+        "independent": 0.2793919534203529,
+        "shared": 0.2793919534203553,
+        "count": 0.2793919534203403,
+        "smooth": 0.2921034734616105,
+        "smooth_count": 0.29211969244056923,
+        "smooth_shared": 0.2921034734616214,
+        "liquid_drop": 0.21507676973318726,
+        "filtered_contact": 0.2921034734616105,
+        "smooth_contact": 0.2921034734616105,
+        "liquid_contact": 0.21507676973318726
+      }
+    },
+    "away_in_range": {
+      "count": 360,
+      "MAE": {
+        "XIII": 0.29042345184960144,
+        "independent": 0.2904234518496256,
+        "shared": 0.29042345184961077,
+        "count": 0.2904234518496031,
+        "smooth": 0.30573755964061533,
+        "smooth_count": 0.3057572692417227,
+        "smooth_shared": 0.3057375596406195,
+        "liquid_drop": 0.2289656762605708,
+        "filtered_contact": 0.30573755964061533,
+        "smooth_contact": 0.30573755964061533,
+        "liquid_contact": 0.2289656762605708
+      }
+    },
+    "outside_ridge": {
+      "count": 448,
+      "MAE": {
+        "XIII": 0.30811063837144576,
+        "independent": 0.30811063837146635,
+        "shared": 0.30811063837146774,
+        "count": 0.3081106383714574,
+        "smooth": 0.32810278600957804,
+        "smooth_count": 0.3281241027494808,
+        "smooth_shared": 0.3281027860095887,
+        "liquid_drop": 0.24777914617314237,
+        "filtered_contact": 0.3561443971642636,
+        "smooth_contact": 0.3781270556630099,
+        "liquid_contact": 0.30508825858095917
+      }
+    },
+    "unchanged_input": {
+      "count": 166,
+      "MAE": {
+        "XIII": 0.9438393253157797,
+        "independent": 0.9438393253157745,
+        "shared": 0.9438393253157825,
+        "count": 0.6864136982830653,
+        "smooth": 0.9090182454714917,
+        "smooth_count": 0.651580010846155,
+        "smooth_shared": 0.9090182454715372,
+        "liquid_drop": 0.8597418666743869,
+        "filtered_contact": 0.8054486557840094,
+        "smooth_contact": 0.6716646405864238,
+        "liquid_contact": 0.622243857128716
+      }
+    },
+    "unchanged_in_range": {
+      "count": 143,
+      "MAE": {
+        "XIII": 1.066825220736283,
+        "independent": 1.0668252207362674,
+        "shared": 1.0668252207362703,
+        "count": 0.7679954718731256,
+        "smooth": 1.026584750914621,
+        "smooth_count": 0.7277407227234813,
+        "smooth_shared": 1.0265847509146675,
+        "liquid_drop": 0.9710786754541277,
+        "filtered_contact": 0.9063571153333478,
+        "smooth_contact": 0.7510553913976892,
+        "liquid_contact": 0.6953816853521602
+      }
+    },
+    "diagnostics": {
+      "all_floor_MeV": 0.3305428860810537,
+      "all_unchanged_over_100keV": 97,
+      "range_floor_MeV": 0.37391178079727566,
+      "range_unchanged_over_100keV": 86,
+      "changed": 15
+    },
+    "common_208": {
+      "count": 396,
+      "MAE": {
+        "XIII": 0.553453659598578,
+        "independent": 0.553453659598602,
+        "shared": 0.5937473237795705,
+        "count": 0.36634781810886996,
+        "smooth": 0.554928673021446,
+        "smooth_count": 0.3678997049850563,
+        "smooth_shared": 0.5958156261231943,
+        "liquid_drop": 0.4765777050908675,
+        "filtered_contact": 0.4710029296250691,
+        "smooth_contact": 0.4608019422050734,
+        "liquid_contact": 0.39081335567405817,
+        "FRDM2012": 0.41240332676759156,
+        "HFB14": 0.4499906514646239
+      }
+    }
+  },
+  "isobar": {
+    "all": {
+      "count": 530,
+      "MAE": {
+        "XIII": 9.807816751192457,
+        "independent": 10.29083188127154,
+        "shared": 11.54685345697389,
+        "count": 11.188501885537638,
+        "smooth": 1.9521502778952804,
+        "smooth_count": 5.013798720522777,
+        "smooth_shared": 5.477634323302323,
+        "liquid_drop": 2.0492838375768314,
+        "filtered_contact": 1.924440608613165,
+        "smooth_contact": 1.9413641062464662,
+        "liquid_contact": 2.0387764273911744
+      }
+    },
+    "range": {
+      "count": 458,
+      "MAE": {
+        "XIII": 10.61463170615721,
+        "independent": 11.013457855439505,
+        "shared": 12.047175174209551,
+        "count": 11.702247269707113,
+        "smooth": 2.134032363528249,
+        "smooth_count": 5.183558853199889,
+        "smooth_shared": 5.664130109492589,
+        "liquid_drop": 2.2710439602896106,
+        "filtered_contact": 2.1019665890314783,
+        "smooth_contact": 2.1215505491748177,
+        "liquid_contact": 2.258884730162104
+      }
+    },
+    "touches_NeqZ": {
+      "count": 34,
+      "MAE": {
+        "XIII": 17.990559911470584,
+        "independent": 17.842079034248403,
+        "shared": 17.942292874216474,
+        "count": 17.713110192125576,
+        "smooth": 3.3601340374564046,
+        "smooth_count": 4.5437656538254965,
+        "smooth_shared": 5.820301439085075,
+        "liquid_drop": 3.1925747704819014,
+        "filtered_contact": 2.9281891927646084,
+        "smooth_contact": 3.19199665587195,
+        "liquid_contact": 3.0287827881760716
+      }
+    },
+    "away_from_NeqZ": {
+      "count": 496,
+      "MAE": {
+        "XIII": 9.246902905528229,
+        "independent": 9.77320606836587,
+        "shared": 11.108456400146778,
+        "count": 10.741250509682818,
+        "smooth": 1.855635262118913,
+        "smooth_count": 5.0460187291270255,
+        "smooth_shared": 5.454145045204312,
+        "liquid_drop": 1.9709130881438226,
+        "filtered_contact": 1.855635262118913,
+        "smooth_contact": 1.855635262118913,
+        "liquid_contact": 1.9709130881438226
+      }
+    },
+    "away_in_range": {
+      "count": 424,
+      "MAE": {
+        "XIII": 10.0231657651651,
+        "independent": 10.465879742044454,
+        "shared": 11.574453471850505,
+        "count": 11.220244110833935,
+        "smooth": 2.0357128896755197,
+        "smooth_count": 5.234863024847836,
+        "smooth_shared": 5.651606936836588,
+        "liquid_drop": 2.197147621736455,
+        "filtered_contact": 2.0357128896755197,
+        "smooth_contact": 2.0357128896755197,
+        "liquid_contact": 2.197147621736455
+      }
+    },
+    "diagnostics": {
+      "changed": 457
+    },
+    "common_208": {
+      "count": 443,
+      "MAE": {
+        "XIII": 10.102216368568854,
+        "independent": 10.53415622981721,
+        "shared": 11.75975078803509,
+        "count": 11.344315287476833,
+        "smooth": 1.8221519959487837,
+        "smooth_count": 4.861384044438932,
+        "smooth_shared": 5.299399143528924,
+        "liquid_drop": 1.9619699478667298,
+        "filtered_contact": 1.7833008500831373,
+        "smooth_contact": 1.7839384834554162,
+        "liquid_contact": 1.9234528432321716,
+        "FRDM2012": 0.48038274866817204,
+        "HFB14": 0.5236029762528214
+      }
+    }
+  }
+}

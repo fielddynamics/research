@@ -2,6 +2,8 @@
 
 [Two-page PDF](isotope-benchmark.pdf) · [Isotopes](isotopes.csv) · [Elements](elements.csv) · [Gaps](gaps.csv) · [Metrics](metrics.json) · [Python](verify_isotope_benchmark.py)
 
+[Follow-up · Shared gates, charge counts and a bound on mixed mass differences](SHARED_GATE.md)
+
 **Result.** The trial lowers Paper XIII's mean absolute binding error by 13.7% across the full sample. Subtracting the same mean energy from every nucleus does slightly better. The trial triples the mean absolute error of the two-neutron gap. The gap calculation below rules out repairing this particular penalty by changing its positive scale on this sample.
 
 ![Mean absolute errors for total binding per nucleon and two-neutron gaps](isotope-benchmark.png)
