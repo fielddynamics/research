@@ -445,6 +445,8 @@ Most research folders follow the same pattern: a **`*_synthesis.md`** that expla
 
 Programmes that carry the framework's structures into other domains: historical systems (the I Ching) and architecture (the Great Pyramid). They are kept with the research record and are not part of the claims above; each folder states its own results.
 
+- [Hexagram coordinates for the TetB chamber](research/exploratory/i-ching/tetb-coordinates/) · Five radial shells, the shared zone, two rank-17 projections and the octal π walk. [Illustrated HTML](research/exploratory/i-ching/tetb-coordinates/synthesis.html) · [3D atlas](research/exploratory/i-ching/tetb-coordinates/atlas.html)
+
 ### Other notes
 
 | Folder | Contents |

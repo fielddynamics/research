@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TetB · 64 hexagram coordinates</title>
+<style>
+*{box-sizing:border-box}body{max-width:1100px;margin:0 auto;padding:3vw;background:#f7f7f1;color:#122e3a;font:16px/1.5 system-ui,sans-serif}
+h1{font:normal clamp(27px,4vw,44px)/1.2 Georgia;margin:10px 0}h2,header{font:bold 12px/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase;color:#006c65}
+main{display:grid;grid-template-columns:1.65fr 1fr;gap:3vw;margin:20px 0}section{border-top:1px solid #aec1bc;padding:10px 0}
+canvas{width:100%;aspect-ratio:1.17;display:block;touch-action:none;cursor:grab}
+button,select{border:1px solid #b0c3be;border-radius:5px;color:inherit;background:#fff;font:inherit;font-size:14px;padding:6px;margin:3px 0;cursor:pointer}
+button:hover{background:#e2eae4}.accent{background:#066a65;color:white}.accent:hover{background:#124a49}
+#r{width:100%;accent-color:#006c65}.flex{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+label,small,footer{font-size:13px;color:#435f67}select{display:block}#word{font:bold 32px ui-monospace,monospace;letter-spacing:.1em}
+#coord{font:bold 18px monospace;margin:8px 0 14px}#where{font-size:14px;margin:10px 0}p{margin:8px 0}svg{width:56px;height:66px}
+#summary{background:#e7ede6;padding:12px;margin-top:12px;border-radius:5px}a{color:#126860}output{font-weight:600}#jump{color:#a84014}
+@media(max-width:750px){main{grid-template-columns:1fr}select{font-size:16px}}
+</style>
+<header>Field dynamics &nbsp; / &nbsp; Geometry study</header>
+<h1>One tetrahedron, 64 hexagrams</h1>
+<p>Pair the lower and upper lines from bottom to top. Each pair chooses one of four smaller tetrahedra. Selecting a cell moves the π counter to its first visit.</p>
+<main><section>
+<div class="flex"><label><input type="checkbox" id="shape" checked> Cells</label><label><input type="checkbox" id="inner" checked> 12 buried contacts</label><label><input type="checkbox" id="all"> Exterior contacts</label><button id="home">Reset view</button></div>
+<canvas width="1200" height="1026" id="view" aria-label="Rotatable tetrahedral cells"></canvas>
+<small>Drag to rotate. Click a center to select it. <b style="color:#0c695e">Green</b> marks the selected orbit. <b style="color:#bd4a08">Orange</b> joins cells across buried contacts. Lines connect centers for clarity.</small>
+</section><section>
+<h2>Choose a hexagram</h2>
+<div class="flex"><label>Lower · a<select id="lo"></select></label><label>Upper · b<select id="hi"></select></label></div>
+<div class="flex" style="margin:12px 0"><svg viewBox="0 0 60 66" id="glyph"></svg><div><small id="pair"></small><div id="word"></div></div></div>
+<div id="coord"></div>
+<div class="flex"><button id="turn" class="accent">Apply R ↻</button><button id="mate">Cross interior</button></div>
+<div id="where"></div>
+<div id="compare" style="background:#e7ede6;padding:10px;font-size:14px"></div>
+<button id="example">Inspect orbit 120</button> <button id="swap">Swap trigrams</button>
+<h2>Octal π address walk</h2>
+<div class="flex"><button id="prev" aria-label="Previous step">−</button><output id="step"></output><button id="next" aria-label="Next step">+</button><button id="jump">304 → 305</button></div>
+<input id="r" type="range" min="1" max="332" value="1" aria-label="Pi step">
+<small id="msg"></small>
+</section></main>
+<section><h2>How to read the chart</h2>
+<p>With yin = 0 and yang = 1, the bottom, middle and top lines have weights 4, 2 and 1. A pair 00, 01, 10 or 11 selects corner 0, 1, 2 or 3. Preserve leading zeros in addresses.</p>
+<p><b>8(x, y, z) = (7 − 2a, 7 − 2b, 7 − 2(a XOR b)).</b> Each point is a cell center. R sends (x, y, z) to (y, z, x). Earth over Earth stays fixed. The other cells form 21 triples.</p>
+<div id="summary">The 24 closest centers have 64r² = 35 and form 12 buried pairs. The octal walk starts at 3, then adds each fractional digit modulo 8. Consecutive trigrams form one address. Of 331 moves, 14 follow a contact and only one crosses a buried contact. The walk orders the addresses. It does not specify physical motion.</div></section>
+<footer>Coordinate convention proposed for the Test 20 chamber. These are normalized, dimensionless positions. &nbsp; <a href="https://github.com/fielddynamics/research/blob/main/research/exploratory/i-ching/HEXAGRAMS_AND_THE_CLOSURE_READ.md">Hexagram algebra</a> · <a href="https://github.com/fielddynamics/research/tree/main/research/3%20sweep%20understanding">π ledger</a></footer>
+<script>
+const D=DATA_HERE;
+const $=s=>document.getElementById(s), cv=$('view'),ctx=cv.getContext('2d'),rows=D.rows, by=Object.fromEntries(rows.map((r,i)=>[r.word,i]));
+let scale=344,cur=0,theta=.54,phi=.32,grab=null,points=[];
+for(let id of ['lo','hi']){
+ D.names.forEach((n,i)=>$(id).add(new Option(i+' · '+n,i)));
+ $(id).onchange=()=>select(8*Number($('lo').value)+Number($('hi').value));
+}
+function proj([x,y,z]){
+ const t=x*Math.sin(theta)+y*Math.cos(theta);
+ return [600+scale*(x*Math.cos(theta)-y*Math.sin(theta)),513-scale*(z*Math.cos(phi)-t*Math.sin(phi)),t*Math.cos(phi)+z*Math.sin(phi)];
+}
+function line(a,b,c,w){
+ ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke();
+}
+function draw(){
+ ctx.clearRect(0,0,1200,1026);
+ const chosen=rows[cur],orb=[cur,by[chosen.rotated],by[rows[by[chosen.rotated]].rotated]];
+ scale=1;
+ const extent=D.vertices.map(proj);
+ scale=Math.min(344, ...extent.map(([x,y])=>Math.min(504/Math.abs(x-600),470/Math.abs(y-513))));
+ points=rows.map(({x,y,z})=>proj([x,y,z]));
+ const outer=D.vertices.map(proj);
+ for(let i=0;i<4;i++)for(let j=0;j<i;j++)line(outer[i],outer[j],'#96aea76e',2);
+ if($('shape').checked)rows.forEach(({x,y,z},k)=>{
+   const p=D.vertices.map(v=>proj([x+v[0]/8,y+v[1]/8,z+v[2]/8]));
+   for(let i=0;i<4;i++)for(let j=0;j<i;j++)line(p[i],p[j],k===cur?'#006158':'#345e763f',k===cur?4:1.8);
+ });
+ for(let [a,b,h] of D.links)if(h?$('inner').checked:$('all').checked)line(points[by[a]],points[by[b]],h?'#d05a16':'#60787d7a',h?6:3);
+ points.forEach(([x,y,z],i)=>{
+   const orange=rows[i].inner_partner&&$('inner').checked;
+   ctx.beginPath();ctx.arc(x,y,orb.includes(i)?13:orange?8:6,0,Math.PI*2);ctx.fillStyle=orb.includes(i)?'#00655c':orange?'#bb4609':'#375970';ctx.fill();
+ });
+ const [x,y]=points[cur];ctx.beginPath();ctx.arc(x,y,20,0,Math.PI*2);ctx.lineWidth=5;ctx.strokeStyle='#09292d';ctx.stroke();
+ ctx.font='bold 28px monospace';ctx.lineWidth=7;ctx.strokeStyle='#f7f7f1';ctx.strokeText(chosen.word,x+24,y-10);ctx.fillStyle='#102e39';ctx.fillText(chosen.word,x+24,y-10);
+}
+function select(i,n=D.walk.indexOf(i)+1){
+ cur=i;const o=rows[i];$('lo').value=o.lower;$('hi').value=o.upper;
+ const bits=k=>k.toString(2).padStart(3,'0'),s=bits(o.lower)+bits(o.upper);
+ $('glyph').innerHTML=s.split('').map((b,j)=>'<path stroke="#112f3f" stroke-width="6" d="M1 '+(60-j*10)+(b==='1'?'h58':'h24m10 0h24')+'"/>').join('');
+ $('pair').textContent=bits(o.lower)+'  /  '+bits(o.upper)+'   →   cell';
+ $('word').textContent=o.word;$('coord').textContent='('+[o.x*8,o.y*8,o.z*8].join(', ')+') / 8';
+ $('mate').disabled=!o.inner_partner;$('mate').textContent=o.inner_partner?'Cross to '+o.inner_partner:'No buried contact';
+ $('where').textContent='64r² = '+o.r2_times_64+'  ·  First π visit '+o.pi_first+'  ·  '+o.pi_visits+' total';
+ const swap=rows[8*o.upper+o.lower],mate=rows[by[o.inner_partner]];
+ $('compare').textContent='Orbit '+o.orbit+' · '+(mate?'Inner shell. Exchange leads to orbit '+swap.orbit+', buried contact to '+mate.orbit+'.':'Shared zone. No buried partner.');
+ $('step').textContent='Step '+n+' / 332';$('r').value=n;
+ const prev=n>1?rows[D.walk[n-2]].word:'',e=D.links.find(([a,b])=>a===prev&&b===o.word||b===prev&&a===o.word);
+ $('msg').textContent='('+o.lower+' + '+D.digits[n]+') mod 8 = '+o.upper+'. '+(n===1?'First cell.':prev+' → '+o.word+' · '+(e?(e[2]?'buried contact':'exterior contact'):'no direct contact'));
+ $('prev').disabled=n===1;$('next').disabled=n===332;draw();
+}
+function go(n){select(D.walk[n-1],n)}
+$('prev').onclick=()=>go(Number($('r').value)-1);$('next').onclick=()=>go(Number($('r').value)+1);
+$('r').oninput=()=>go(Number($('r').value));$('jump').onclick=()=>go(305);
+$('example').onclick=()=>select(by['120']);$('swap').onclick=()=>select(8*rows[cur].upper+rows[cur].lower);
+$('turn').onclick=()=>select(by[rows[cur].rotated]);$('mate').onclick=()=>select(by[rows[cur].inner_partner]);
+$('home').onclick=()=>{theta=.54;phi=.32;draw()};
+for(let id of ['shape','all','inner'])$(id).onchange=draw;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);grab=[e.clientX,e.clientY,theta,phi]};
+cv.onpointermove=e=>{if(grab){theta=grab[2]+(e.clientX-grab[0])*.009;phi=grab[3]+(e.clientY-grab[1])*.009;draw()}};
+cv.onpointercancel=()=>grab=null;
+cv.onpointerup=e=>{
+ if(grab&&Math.hypot(e.clientX-grab[0],e.clientY-grab[1])<5){
+  const rect=cv.getBoundingClientRect(),x=(e.clientX-rect.left)*1200/rect.width,y=(e.clientY-rect.top)*1026/rect.height;
+  let min=42;let idx=cur;points.forEach(([a,b],j)=>{const d=Math.hypot(x-a,y-b);if(d<min){idx=j;min=d}});
+  select(idx);
+ }grab=null;
+};go(1);
+</script></html>
