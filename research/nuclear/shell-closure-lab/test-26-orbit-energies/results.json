@@ -1,0 +1,51 @@
+{
+  "C_MeV": 2.1717455404325,
+  "maxima": {
+    "B4": "0",
+    "J4": "0",
+    "B8": "4/3",
+    "J8": "4/3"
+  },
+  "mass62": {
+    "26": {
+      "required": 0.6708868430516759,
+      "slopes": {
+        "B_uniform": "-7562/7028847",
+        "J_uniform": "-7562/7028847",
+        "B_local": "-889/52155",
+        "J_local": "-6697/417240"
+      }
+    },
+    "28": {
+      "required": -0.36875699207450907,
+      "slopes": {
+        "B_uniform": "-7562/11714745",
+        "J_uniform": "-7562/11714745",
+        "B_local": "-809/55755",
+        "J_local": "-4901/446040"
+      }
+    }
+  },
+  "carbon": {
+    "ratios": {
+      "B_uniform": "21/11",
+      "J_uniform": "329/165",
+      "B_local": "2",
+      "J_local": "2"
+    },
+    "ceiling": 2.4973027357727275,
+    "required_ratio": 1.1465976210824045
+  },
+  "oxygen": {
+    "ratios": {
+      "B_uniform": "14/5",
+      "J_uniform": "224/75",
+      "B_local": "3",
+      "J_local": "3"
+    },
+    "ceiling": 5.898583276120004,
+    "required_ratio": 1.4459497960462833
+  },
+  "any_assignment_Be_min": 3.5080004980233332,
+  "necessary_scale_for_Be": 4.80274591395
+}
