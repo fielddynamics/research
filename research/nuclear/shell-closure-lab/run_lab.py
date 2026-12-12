@@ -43,6 +43,7 @@ PROGRAMS = [
     ("test-31-two-input-screen", "verify_screen.py"),
     ("test-32-alpha-steps", "verify_steps.py"),
     ("test-33-diagonal-parity", "verify_axis.py"),
+    ("test-34-four-gains", "verify_gains.py"),
 ]
 
 
