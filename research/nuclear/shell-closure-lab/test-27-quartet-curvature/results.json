@@ -1,0 +1,40 @@
+{
+  "first": {
+    "start": "He-4",
+    "end": "O-16",
+    "ame": -7.66309796,
+    "baseline": -1.1276041150858447,
+    "required": -6.535493844914155,
+    "sigma_ind": 0.00010500053571291911,
+    "sigma_upper": 0.00010545
+  },
+  "measured_oxygen": 14.43666565,
+  "conditional_oxygen": 20.972159494914145,
+  "threshold_error_floor": 0.9336419778448793,
+  "total_error_floor": 0.8169367306142694,
+  "checks_per_rule": 31104,
+  "fitted_scale_for_counterexample": 4.871626108971535,
+  "rearranged_counterexample": [
+    {
+      "m": 2,
+      "required": 1.3333333333333333,
+      "minimum": 0.0,
+      "maximum": 1.3333333333333333,
+      "high_fraction": 1.0
+    },
+    {
+      "m": 3,
+      "required": 1.5287968280938866,
+      "minimum": 0.0,
+      "maximum": 3.3333333333333335,
+      "high_fraction": 0.45863904842816594
+    },
+    {
+      "m": 4,
+      "required": 1.9279330613851136,
+      "minimum": 0.0,
+      "maximum": 6.0,
+      "high_fraction": 0.3213221768975189
+    }
+  ]
+}

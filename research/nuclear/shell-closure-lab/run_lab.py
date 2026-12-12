@@ -36,6 +36,7 @@ PROGRAMS = [
     ("test-24-alpha-thresholds", "verify_thresholds.py"),
     ("test-25-chamber-transfer", "verify_domain.py"),
     ("test-26-orbit-energies", "verify_energies.py"),
+    ("test-27-quartet-curvature", "verify_curvature.py"),
 ]
 
 
