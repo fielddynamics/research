@@ -38,6 +38,7 @@ PROGRAMS = [
     ("test-26-orbit-energies", "verify_energies.py"),
     ("test-27-quartet-curvature", "verify_curvature.py"),
     ("test-28-equilibrium-bound", "verify_equilibrium.py"),
+    ("test-29-recursive-packing", "verify_packing.py"),
 ]
 
 
