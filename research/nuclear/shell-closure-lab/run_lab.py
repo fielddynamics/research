@@ -44,6 +44,9 @@ PROGRAMS = [
     ("test-32-alpha-steps", "verify_steps.py"),
     ("test-33-diagonal-parity", "verify_axis.py"),
     ("test-34-four-gains", "verify_gains.py"),
+    ("test-35-native-midpoint", "verify_native.py"),
+    ("test-36-shell-turn", "verify_turn.py"),
+    ("test-37-odd-occupancy", "verify_odd.py"),
 ]
 
 
