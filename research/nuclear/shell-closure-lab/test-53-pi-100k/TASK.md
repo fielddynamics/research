@@ -1,0 +1,3 @@
+# Test 53 · Confirm 100,000 π periods
+
+Continue the Test 52 definition without changing the support, start vertex or reset. Generate 31 million fractional octal digits of π, enlarging only if needed. Require two independent digit calculations to agree, and compare all closure boundaries and midpoint counts using two implementations. Check the earlier 93 periods and compare the new 100,000 with the same number from the Test 52 seed. Record complete lengths, 16, 32 and 48 discoveries, last wait, active count and the 3,4,5 pattern using the same disjoint triples. Report recurrence excluding the original 93 as a control. Treat comparisons as descriptive.
