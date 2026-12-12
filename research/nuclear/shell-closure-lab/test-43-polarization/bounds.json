@@ -1,0 +1,31 @@
+{
+  "full": {
+    "core_rank": 7,
+    "positive": {
+      "rank": 7,
+      "dual": [
+        -3234,
+        -3166
+      ],
+      "perfect_step_bound": 0.024
+    },
+    "negative": {
+      "rank": 7,
+      "dual": [
+        -3914,
+        -4086
+      ],
+      "perfect_step_bound": 0.029
+    },
+    "core_upper_bound": "3/50",
+    "bound_for_score_at_least_09995": "3/100"
+  },
+  "filtered": {
+    "core_rank": 4,
+    "ranks": [
+      2,
+      4
+    ],
+    "score_ceiling": "1/2"
+  }
+}

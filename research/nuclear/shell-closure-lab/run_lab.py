@@ -50,6 +50,9 @@ PROGRAMS = [
     ("test-38-facing-ports", "verify_ports.py"),
     ("test-39-released-field", "verify_release.py"),
     ("test-40-resonant-step", "verify_resonance.py"),
+    ("test-41-tetrahedral-star", "verify_star.py"),
+    ("test-42-neighbor-phases", "verify_phases.py"),
+    ("test-43-polarization", "verify_tilt.py"),
 ]
 
 
