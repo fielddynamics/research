@@ -1,0 +1,209 @@
+{
+  "counts": {
+    "1": 462,
+    "2": 400
+  },
+  "both": 377,
+  "flank_summary": {
+    "all": {
+      "n": 152,
+      "scores": {
+        "Y": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.07455392719768383
+        },
+        "raw": {
+          "at_most_1keV": 0,
+          "below_pilot": 19,
+          "median": 0.07042624999992597
+        },
+        "liquid": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.0745485854763217
+        },
+        "with_contact": {
+          "at_most_1keV": 0,
+          "below_pilot": 120,
+          "median": 0.07499226779064116
+        },
+        "full_residual": {
+          "at_most_1keV": 0,
+          "below_pilot": 120,
+          "median": 0.07499226779064116
+        },
+        "aa_up": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.07461910301731223
+        },
+        "aa_down": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.07448875137816913
+        },
+        "ac_up": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.07456586690008749
+        },
+        "ac_down": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.07454198749539387
+        }
+      }
+    },
+    "nickel": {
+      "n": 1,
+      "scores": {
+        "Y": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.0006805741172968283
+        },
+        "raw": {
+          "at_most_1keV": 0,
+          "below_pilot": 0,
+          "median": 0.0257507500000429
+        },
+        "liquid": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.0006761328837683322
+        },
+        "with_contact": {
+          "at_most_1keV": 0,
+          "below_pilot": 0,
+          "median": 0.13505352215973687
+        },
+        "full_residual": {
+          "at_most_1keV": 0,
+          "below_pilot": 0,
+          "median": 0.13505352215974042
+        },
+        "aa_up": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.0009085152937373664
+        },
+        "aa_down": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.00045263294080655214
+        },
+        "ac_up": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.0007120605569923555
+        },
+        "ac_down": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.0006490876775870902
+        }
+      }
+    },
+    "magic": {
+      "n": 14,
+      "scores": {
+        "Y": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.09494781168599076
+        },
+        "raw": {
+          "at_most_1keV": 0,
+          "below_pilot": 2,
+          "median": 0.09099874999999713
+        },
+        "liquid": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.09494311332831273
+        },
+        "with_contact": {
+          "at_most_1keV": 0,
+          "below_pilot": 11,
+          "median": 0.103556059991746
+        },
+        "full_residual": {
+          "at_most_1keV": 0,
+          "below_pilot": 11,
+          "median": 0.103556059991746
+        },
+        "aa_up": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.09497992861162174
+        },
+        "aa_down": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.09491569476034556
+        },
+        "ac_up": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.09495518537718795
+        },
+        "ac_down": {
+          "at_most_1keV": 1,
+          "below_pilot": 0,
+          "median": 0.09494043799479357
+        }
+      }
+    },
+    "other": {
+      "n": 138,
+      "scores": {
+        "Y": {
+          "at_most_1keV": 0,
+          "below_pilot": 0,
+          "median": 0.07429951294798798
+        },
+        "raw": {
+          "at_most_1keV": 0,
+          "below_pilot": 17,
+          "median": 0.06950787499991407
+        },
+        "liquid": {
+          "at_most_1keV": 0,
+          "below_pilot": 0,
+          "median": 0.07429428701217944
+        },
+        "with_contact": {
+          "at_most_1keV": 0,
+          "below_pilot": 109,
+          "median": 0.07429951294798798
+        },
+        "full_residual": {
+          "at_most_1keV": 0,
+          "below_pilot": 109,
+          "median": 0.07429951294798798
+        },
+        "aa_up": {
+          "at_most_1keV": 0,
+          "below_pilot": 0,
+          "median": 0.07435681399684313
+        },
+        "aa_down": {
+          "at_most_1keV": 0,
+          "below_pilot": 0,
+          "median": 0.07424221189918967
+        },
+        "ac_up": {
+          "at_most_1keV": 0,
+          "below_pilot": 0,
+          "median": 0.07431039202862166
+        },
+        "ac_down": {
+          "at_most_1keV": 0,
+          "below_pilot": 0,
+          "median": 0.07428863386761009
+        }
+      }
+    }
+  }
+}
