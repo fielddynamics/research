@@ -1,0 +1,22 @@
+Standard code: 20 amino acids, 3 stop codons
+Rumer: third base irrelevant in 8 of 16 doublets -> 32/32 codons
+
+A1 Walsh coefficients of Rumer's split (bits R = purine, S = strong):
+     S2         -0.500
+     R2         +0.500
+     S1         -0.500
+     S1*R2*S2   -0.500
+   nonzero frequencies: 4; random 8-of-16 doublet splits: median 10, P(<= 4) = 0.0701
+
+A2 A<->C, G<->U on bases 1-2 (flip both chemical bits) always swaps Rumer's halves: True
+
+A3 Triforce pointing parity 40/24 vs Rumer 32/32: best agreement over 24 labellings 32/64 (chance 32)
+
+A4 omega on all three bases (21 orbits), best of 24 base labellings:
+   same amino acid on a whole orbit: 1/21; shuffled codes mean 0.14, P(>= obs) = 0.140
+   same Rumer half on a whole orbit: 9/21; random splits mean 9.47, P(>= obs) = 0.863
+
+A5 single-base changes (stops excluded) that keep the amino acid:
+   base 1: 8/174 = 0.046
+   base 2: 0/176 = 0.000
+   base 3: 126/176 = 0.716

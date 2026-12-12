@@ -1,0 +1,11 @@
+S1 bands: A.T 1.20-1.30 THz, G.C 2.41-2.46 THz
+   random 400 bp at 30% G.C: 29% of modes in the G.C band, median mode width 4.0 bp
+   random 400 bp at 50% G.C: 50% of modes in the G.C band, median mode width 3.0 bp
+   random 400 bp at 70% G.C: 66% of modes in the G.C band, median mode width 3.3 bp
+
+S2 third-base-irrelevant half minus the other half (null: 20,000 random 8-of-16 splits)
+   G.C pairs in the first two bases: +1.000, P(random >= obs) = 0.0054
+   stacking free energy of the first two bases: +0.576 kcal/mol, P(random >= obs) = 0.0046
+   mean chain frequency of the first two bases: +0.594 THz, P(random >= obs) = 0.0049
+
+S3 a codon and its reverse complement encode the same amino acid: 0/64 (the middle base is always complemented, and it is never synonymous)
