@@ -1,0 +1,9 @@
+# Test 30 · A shared Field Origin and neighboring masses
+
+**Retrospective analysis plan.** We have inspected the two local neighborhoods, including the unusually small charge-corrected Fe-64 versus Zn-64 difference. Freeze the following comparison before examining its wider distribution. All data are from the lab's existing AME2020 extraction.
+
+1. Around O-16 and Zn-64 compute one- and two-nucleon differences, the change in the proton increment after loading neutrons, the reverse path and the proton-for-neutron exchange at fixed mass. Use positive total binding. Tabulate marginal uncertainty bounds after combining any shared masses.
+2. For each eligible even-even center, calculate the central mixed difference X at steps 1 and 2. Remove the Test 02 charge valley alone to form Y. Compare with no subtraction, conventional liquid-drop Coulomb and asymmetry coefficients (Test 03), and the full Test 02 prediction. Show the effects of the separately assumed equal-inventory contact and ±1% parameter changes.
+3. At fixed A compare flanks (Z−2,N+2) and (Z+2,N−2). Use the larger of the two absolute Y differences as a descriptive discrepancy. Compare every available even-even triplet at both steps, the nickel chain and the conventional proton closures 8, 20, 28, 50, 82. Record repeats within 1 keV per proton-neutron pair on both differences. Do not assign a discovery probability to this selected example.
+4. Model a hypothetical total-load corner as a smooth cubic background plus a centered absolute-value term. Extract the implied slope change from the two mixed differences and compare oxygen, zinc and their same-A controls to the fixed Paper XIII bulk curve. Check whether independent proton-only and neutron-only corrections can explain the differences.
+5. Separate filling, energy and retention. Relate any result to the conditional Stage X mechanism. A stationary mass difference cannot demonstrate that a field crossed the Origin or remained bound.
