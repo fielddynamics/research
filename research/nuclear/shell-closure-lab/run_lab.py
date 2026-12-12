@@ -18,6 +18,7 @@ PROGRAMS = [
     ("test-06-tin-asymmetry", "verify_tin.py"),
     ("test-07-particle-hole", "verify_direction.py"),
     ("test-08-exchange-bound", "verify_exchange.py"),
+    ("test-09-tetrahedral-phase", "verify_tetrahedral_phase.py"),
 ]
 
 
