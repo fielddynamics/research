@@ -1,0 +1,81 @@
+"""Run the six experiments without overwriting the reference results."""
+import argparse
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parent
+PROGRAMS = [
+    ("test-01-independent-pairs", "verify_isotope_benchmark.py"),
+    ("test-02-shared-gates", "verify_shared_gate.py"),
+    ("test-03-shell-occupancy", "verify_shell_fill.py"),
+    ("test-04-shell-order", "verify_order.py"),
+    ("test-05-zinc-reference", "verify_reference.py"),
+    ("test-06-tin-asymmetry", "verify_tin.py"),
+]
+
+
+def check_links():
+    count = 0
+    for page in ROOT.rglob("*.md"):
+        for ref in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf-8")):
+            if "://" in ref or ref.startswith("#"):
+                continue
+            target = page.parent / ref.split("#")[0]
+            if not target.exists():
+                raise FileNotFoundError(f"{page.name} links to missing {ref}")
+            count += 1
+    return count
+
+
+def main(draw):
+    print(f"Checked {check_links()} local links.")
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp) / "research/nuclear/shell-closure-lab"
+        inputs = work.parents[1] / "isobar-contrast"
+        inputs.mkdir(parents=True)
+        for name in ["delta-polynomial.csv", "loading-gaps.csv"]:
+            shutil.copyfile(ROOT.parents[1] / "isobar-contrast" / name, inputs / name)
+        shutil.copytree(ROOT / "data", work / "data")
+        env = dict(os.environ, OPENBLAS_NUM_THREADS="1", MPLBACKEND="Agg",
+                   MPLCONFIGDIR=str(Path(tmp) / "mpl"), XDG_CACHE_HOME=tmp,
+                   PYTHONDONTWRITEBYTECODE="1")
+        total = 0
+        figures = 0
+        for folder, script in PROGRAMS:
+            src, dst = ROOT / folder, work / folder
+            dst.mkdir()
+            shutil.copyfile(src / script, dst / script)
+            cmd = [sys.executable, script]
+            if draw and list(src.glob("*.pdf")):
+                cmd.append("--plot")
+            result = subprocess.run(cmd, cwd=dst, env=env, stdout=subprocess.PIPE, text=True)
+            if result.returncode:
+                print(result.stdout)
+                result.check_returncode()
+            outputs = [p for p in src.iterdir() if p.suffix in {".csv", ".json"}]
+            if not outputs:
+                raise RuntimeError(f"No reference results for {folder}")
+            for ref in outputs:
+                if ref.read_bytes() != (dst / ref.name).read_bytes():
+                    raise ValueError(f"Numerical result differs from {ref.relative_to(ROOT)}")
+            if draw:
+                for ref in src.iterdir():
+                    if ref.suffix in {".pdf", ".png"}:
+                        header = b"%PDF-" if ref.suffix == ".pdf" else b"\x89PNG"
+                        if not (dst / ref.name).read_bytes().startswith(header):
+                            raise ValueError(f"Invalid figure {ref.name}")
+                        figures += 1
+            total += len(outputs)
+            print(f"PASS  {folder}  ({len(outputs)} numerical files)")
+        print(f"{total} numerical files matched byte for byte. {figures} figures regenerated.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plot", action="store_true", help="Also render and check figure formats.")
+    main(parser.parse_args().plot)

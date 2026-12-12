@@ -1,8 +1,6 @@
 # What the 21 invariant contrasts can store
 
-The [shared-gate analysis](isotope-benchmark/SHARED_GATE.md) identifies 300 mixed differences that the projected fields cannot change and tests a charge correction and a pair bonus.
-
-The [isotope benchmark](isotope-benchmark/) tests the pair response against 2,548 AME2020 bindings and shows why a positive penalty worsens the average error across 551 neutron gaps.
+The [Nuclear Shell Closure Lab](../nuclear/shell-closure-lab/) groups the isotope benchmark, shared-gate study and shell-fill controls in six numbered records. The [tin-132 analysis](../nuclear/shell-closure-lab/test-06-tin-asymmetry/) derives a two-sided error bound for monotone responses.
 
 The [delta polynomial](DELTA_POLYNOMIAL.md) counts new cycles at every addition and recovers the filtered resonance weights using only the local response and graph incidence.
 
