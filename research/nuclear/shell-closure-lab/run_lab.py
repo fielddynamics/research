@@ -22,6 +22,7 @@ PROGRAMS = [
     ("test-10-third-turn-bound", "verify_third_turn.py"),
     ("test-11-three-faces", "verify_faces.py"),
     ("test-12-dynamic-throat", "verify_throat.py"),
+    ("test-13-mixed-asymmetry", "verify_asymmetry.py"),
 ]
 
 

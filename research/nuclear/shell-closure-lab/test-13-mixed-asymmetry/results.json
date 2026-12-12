@@ -1,0 +1,108 @@
+{
+  "completion": {
+    "all_widths": 591,
+    "rank": 403,
+    "nuisance_rank": 260
+  },
+  "ranks": {
+    "rows": 663,
+    "stencils": 400,
+    "rank": 400,
+    "nuisance": 260,
+    "extra_null": 3,
+    "absent_centers": 0
+  },
+  "scores": {
+    "all": {
+      "count": 400,
+      "MAE": {
+        "zero": 0.4058980539,
+        "smooth": 0.4485947254,
+        "liquid_contact": 0.4058725778,
+        "liquid_drop": 0.4485803239,
+        "previous": 0.4058980539,
+        "constant": 0.3896302794,
+        "directional": 0.4041328719,
+        "gate_3": 0.4016119881,
+        "gate_average": 0.3999962554,
+        "tile": 0.4048959561,
+        "same": 0.3999088459,
+        "full_3": 0.4156403319,
+        "isolated_3": 0.3991503587
+      }
+    },
+    "matched": {
+      "count": 341,
+      "MAE": {
+        "zero": 0.3647185085,
+        "smooth": 0.3702873383,
+        "liquid_contact": 0.3647127049,
+        "liquid_drop": 0.3702837752,
+        "previous": 0.3647185085,
+        "FRDM2012": 0.3801446785,
+        "HFB14": 0.3979960776,
+        "constant": 0.3535488469,
+        "directional": 0.3648102482,
+        "gate_3": 0.3606876519,
+        "gate_average": 0.3587812946,
+        "tile": 0.3645527313,
+        "same": 0.3586704486,
+        "full_3": 0.3727855742,
+        "isolated_3": 0.357765791
+      }
+    },
+    "transfer": {
+      "count": 357,
+      "MAE": {
+        "zero": 0.2332288956,
+        "smooth": 0.2332288956,
+        "liquid_contact": 0.2332209385,
+        "liquid_drop": 0.2332209385,
+        "previous": 0.2332288956,
+        "constant": 0.2192510589,
+        "directional": 0.2296784161,
+        "gate_3": 0.2258326539,
+        "gate_average": 0.2254721396,
+        "tile": 0.2273685473,
+        "same": 0.2253263297,
+        "full_3": 0.2429638112,
+        "isolated_3": 0.226840763
+      }
+    },
+    "transfer_matched": {
+      "count": 303,
+      "MAE": {
+        "zero": 0.2246156992,
+        "smooth": 0.2246156992,
+        "liquid_contact": 0.2246116525,
+        "liquid_drop": 0.2246116525,
+        "previous": 0.2246156992,
+        "FRDM2012": 0.3084900091,
+        "HFB14": 0.3356703056,
+        "constant": 0.2134298692,
+        "directional": 0.2213018516,
+        "gate_3": 0.2184485517,
+        "gate_average": 0.2176337244,
+        "tile": 0.220780061,
+        "same": 0.2174771509,
+        "full_3": 0.2323684642,
+        "isolated_3": 0.2181070305
+      }
+    }
+  },
+  "beats_controls": {
+    "zero": false,
+    "smooth": false,
+    "liquid_contact": false,
+    "liquid_drop": false,
+    "previous": false,
+    "constant": false,
+    "directional": false,
+    "gate_3": false,
+    "gate_average": false,
+    "tile": false,
+    "same": false,
+    "full_3": false,
+    "isolated_3": false
+  }
+}
