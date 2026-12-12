@@ -2,6 +2,8 @@
 
 [Python verifier](verify_delta_polynomial.py) · [All 63 steps](delta-polynomial.csv) · [Results](delta-polynomial.json) · [Figure PDF](delta-polynomial.pdf) · [Underlying network](RECURSIVE_QUARTETS.md)
 
+The [isotope benchmark](isotope-benchmark/) tests a proposed conversion of the dimensionless weights to binding energies.
+
 After the first cell, the 64-address walk has 63 additions. Exactly **21 add no independent loop, 21 add one, and 21 add two**. Weighting the middle grade by $s$ gives
 
 $$\boxed{\mathcal D(s,z)=(17+4s)(1+z+z^2)}.$$

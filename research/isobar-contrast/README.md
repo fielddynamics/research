@@ -1,5 +1,7 @@
 # What the 21 invariant contrasts can store
 
+The [isotope benchmark](isotope-benchmark/) tests the pair response against 2,548 AME2020 bindings and shows why a positive penalty worsens the average error across 551 neutron gaps.
+
 The [delta polynomial](DELTA_POLYNOMIAL.md) counts new cycles at every addition and recovers the filtered resonance weights using only the local response and graph incidence.
 
 The [recursive quartet network](RECURSIVE_QUARTETS.md) derives the 21 invariant loop modes, tests which polarizations drive them and compares 128 spectra with shell positions.

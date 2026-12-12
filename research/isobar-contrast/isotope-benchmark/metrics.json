@@ -1,0 +1,1949 @@
+{
+  "units": {
+    "XI": 2.1717455404325,
+    "beta": 8.756,
+    "golden": 0.1180339887498949
+  },
+  "mass": {
+    "all": {
+      "XIII": {
+        "count": 2548,
+        "MAE_MeV": 30.556594364224008,
+        "RMSE_MeV": 45.9747988350446,
+        "bias_MeV": 29.37764630139843,
+        "MAE_keV_per_nucleon": 263.65914710023213,
+        "MAPE_percent": 4.541292194250871,
+        "within_one_percent": 883,
+        "within_one_MeV": 153
+      },
+      "resonance": {
+        "count": 2548,
+        "MAE_MeV": 27.68790195173525,
+        "RMSE_MeV": 42.57246280679125,
+        "bias_MeV": 23.52585013001843,
+        "MAE_keV_per_nucleon": 227.62978301005174,
+        "MAPE_percent": 3.789784057816287,
+        "within_one_percent": 879,
+        "within_one_MeV": 112
+      },
+      "loops": {
+        "count": 2548,
+        "MAE_MeV": 26.340135648344578,
+        "RMSE_MeV": 40.243325402911495,
+        "bias_MeV": 19.81574388956875,
+        "MAE_keV_per_nucleon": 230.6550055962836,
+        "MAPE_percent": 4.021417369001499,
+        "within_one_percent": 814,
+        "within_one_MeV": 108
+      },
+      "quartet_only": {
+        "count": 2548,
+        "MAE_MeV": 27.476845763600686,
+        "RMSE_MeV": 42.19115496404672,
+        "bias_MeV": 22.827037843394518,
+        "MAE_keV_per_nucleon": 227.0419863891479,
+        "MAPE_percent": 3.7799279546949935,
+        "within_one_percent": 866,
+        "within_one_MeV": 102
+      },
+      "golden_scale": {
+        "count": 2548,
+        "MAE_MeV": 30.11331779995103,
+        "RMSE_MeV": 45.54047200330404,
+        "bias_MeV": 28.686935457939086,
+        "MAE_keV_per_nucleon": 257.5734527212084,
+        "MAPE_percent": 4.429462206871344,
+        "within_one_percent": 913,
+        "within_one_MeV": 150
+      },
+      "anchor_control": {
+        "count": 2548,
+        "MAE_MeV": 31.441116920820555,
+        "RMSE_MeV": 46.73209828316661,
+        "bias_MeV": 30.412826978957536,
+        "MAE_keV_per_nucleon": 274.1421134548421,
+        "MAPE_percent": 4.805295367444991,
+        "within_one_percent": 833,
+        "within_one_MeV": 125
+      },
+      "fixed_offset": {
+        "count": 2548,
+        "MAE_MeV": 27.335356432448396,
+        "RMSE_MeV": 42.110875104817374,
+        "bias_MeV": 22.862409680100985,
+        "MAE_keV_per_nucleon": 223.3749256250544,
+        "MAPE_percent": 3.621853186273734,
+        "within_one_percent": 870,
+        "within_one_MeV": 105
+      },
+      "liquid_drop": {
+        "count": 2548,
+        "MAE_MeV": 6.685483792720037,
+        "RMSE_MeV": 7.753139607050822,
+        "bias_MeV": 5.53084075670026,
+        "MAE_keV_per_nucleon": 85.05383210762173,
+        "MAPE_percent": 1.967763657837128,
+        "within_one_percent": 2216,
+        "within_one_MeV": 143
+      }
+    },
+    "paper_81": {
+      "XIII": {
+        "count": 81,
+        "MAE_MeV": 9.359912652647592,
+        "RMSE_MeV": 15.118770333155137,
+        "bias_MeV": 3.642241805140572,
+        "MAE_keV_per_nucleon": 121.99749877334307,
+        "MAPE_percent": 1.6285138785149433,
+        "within_one_percent": 45,
+        "within_one_MeV": 5
+      },
+      "resonance": {
+        "count": 81,
+        "MAE_MeV": 11.970292645781878,
+        "RMSE_MeV": 15.041459467147323,
+        "bias_MeV": -2.461905298107673,
+        "MAE_keV_per_nucleon": 196.07951555515933,
+        "MAPE_percent": 2.468720323741716,
+        "within_one_percent": 20,
+        "within_one_MeV": 5
+      },
+      "loops": {
+        "count": 81,
+        "MAE_MeV": 12.757612009964435,
+        "RMSE_MeV": 15.379362198296551,
+        "bias_MeV": -5.178798723282797,
+        "MAE_keV_per_nucleon": 179.80019920380255,
+        "MAPE_percent": 2.2300404110609513,
+        "within_one_percent": 19,
+        "within_one_MeV": 7
+      },
+      "quartet_only": {
+        "count": 81,
+        "MAE_MeV": 12.29369797217217,
+        "RMSE_MeV": 15.106881285509267,
+        "bias_MeV": -3.1142998762049823,
+        "MAE_keV_per_nucleon": 202.25350235056388,
+        "MAPE_percent": 2.5399239446768562,
+        "within_one_percent": 18,
+        "within_one_MeV": 2
+      },
+      "golden_scale": {
+        "count": 81,
+        "MAE_MeV": 9.567311706826468,
+        "RMSE_MeV": 14.956234112705543,
+        "bias_MeV": 2.921744974628078,
+        "MAE_keV_per_nucleon": 125.75710682308922,
+        "MAPE_percent": 1.6568655464046216,
+        "within_one_percent": 43,
+        "within_one_MeV": 3
+      },
+      "anchor_control": {
+        "count": 81,
+        "MAE_MeV": 9.430278672268635,
+        "RMSE_MeV": 15.484372232511154,
+        "bias_MeV": 4.425071550831438,
+        "MAE_keV_per_nucleon": 114.7976294737519,
+        "MAPE_percent": 1.5054551110661627,
+        "within_one_percent": 52,
+        "within_one_MeV": 10
+      },
+      "fixed_offset": {
+        "count": 81,
+        "MAE_MeV": 12.15963960547881,
+        "RMSE_MeV": 14.952103204340299,
+        "bias_MeV": -2.872994816156888,
+        "MAE_keV_per_nucleon": 197.44473237556596,
+        "MAPE_percent": 2.475674736979457,
+        "within_one_percent": 17,
+        "within_one_MeV": 1
+      },
+      "liquid_drop": {
+        "count": 81,
+        "MAE_MeV": 4.823566671794469,
+        "RMSE_MeV": 5.373254509346913,
+        "bias_MeV": 4.550587260815631,
+        "MAE_keV_per_nucleon": 79.44970420527588,
+        "MAPE_percent": 0.9976520780083993,
+        "within_one_percent": 61,
+        "within_one_MeV": 5
+      }
+    },
+    "paper_common": {
+      "XIII": {
+        "count": 75,
+        "MAE_MeV": 9.743643015323538,
+        "RMSE_MeV": 15.650042731458639,
+        "bias_MeV": 3.7821646492850953,
+        "MAE_keV_per_nucleon": 81.90441183395856,
+        "MAPE_percent": 0.9924989405734502,
+        "within_one_percent": 45,
+        "within_one_MeV": 5
+      },
+      "resonance": {
+        "count": 75,
+        "MAE_MeV": 12.367099333674284,
+        "RMSE_MeV": 15.441816902358584,
+        "bias_MeV": -2.100877345681726,
+        "MAE_keV_per_nucleon": 142.48017829549354,
+        "MAPE_percent": 1.6978394246827395,
+        "within_one_percent": 19,
+        "within_one_MeV": 4
+      },
+      "loops": {
+        "count": 75,
+        "MAE_MeV": 13.535786449629489,
+        "RMSE_MeV": 15.940944583941906,
+        "bias_MeV": -5.498427960163126,
+        "MAE_keV_per_nucleon": 158.92985385872805,
+        "MAPE_percent": 1.8858831036683783,
+        "within_one_percent": 17,
+        "within_one_MeV": 5
+      },
+      "quartet_only": {
+        "count": 75,
+        "MAE_MeV": 12.716377086175799,
+        "RMSE_MeV": 15.510636906987807,
+        "bias_MeV": -2.80546349002682,
+        "MAE_keV_per_nucleon": 149.1480840345304,
+        "MAPE_percent": 1.774739335292691,
+        "within_one_percent": 17,
+        "within_one_MeV": 1
+      },
+      "golden_scale": {
+        "count": 75,
+        "MAE_MeV": 9.996685836554589,
+        "RMSE_MeV": 15.489000995179444,
+        "bias_MeV": 3.087765736636036,
+        "MAE_keV_per_nucleon": 88.40611984851338,
+        "MAPE_percent": 1.0680991043593187,
+        "within_one_percent": 43,
+        "within_one_MeV": 3
+      },
+      "anchor_control": {
+        "count": 75,
+        "MAE_MeV": 9.863743000636408,
+        "RMSE_MeV": 16.029434552704863,
+        "bias_MeV": 4.786099503257386,
+        "MAE_keV_per_nucleon": 85.52243182141375,
+        "MAPE_percent": 1.040630224519836,
+        "within_one_percent": 51,
+        "within_one_MeV": 9
+      },
+      "fixed_offset": {
+        "count": 75,
+        "MAE_MeV": 12.730855389778688,
+        "RMSE_MeV": 15.430124771575246,
+        "bias_MeV": -2.7330719720123615,
+        "MAE_keV_per_nucleon": 153.29343166858726,
+        "MAPE_percent": 1.830052614166872,
+        "within_one_percent": 17,
+        "within_one_MeV": 1
+      },
+      "liquid_drop": {
+        "count": 75,
+        "MAE_MeV": 5.060021363780154,
+        "RMSE_MeV": 5.548581432274747,
+        "bias_MeV": 4.9793279508671775,
+        "MAE_keV_per_nucleon": 62.7589437510883,
+        "MAPE_percent": 0.7453168669631121,
+        "within_one_percent": 61,
+        "within_one_MeV": 4
+      },
+      "FRDM2012": {
+        "count": 75,
+        "MAE_MeV": 0.5210927567999897,
+        "RMSE_MeV": 0.7054365919013512,
+        "bias_MeV": 0.025053731199986943,
+        "MAE_keV_per_nucleon": 10.000293345551086,
+        "MAPE_percent": 0.11853050384243115,
+        "within_one_percent": 75,
+        "within_one_MeV": 65
+      },
+      "HFB14": {
+        "count": 75,
+        "MAE_MeV": 0.6129599749333294,
+        "RMSE_MeV": 0.8118468997399629,
+        "bias_MeV": -0.4261462688000063,
+        "MAE_keV_per_nucleon": 11.0993832795927,
+        "MAPE_percent": 0.1325738894783311,
+        "within_one_percent": 74,
+        "within_one_MeV": 57
+      }
+    },
+    "range_4_208": {
+      "XIII": {
+        "count": 2169,
+        "MAE_MeV": 19.15206469900229,
+        "RMSE_MeV": 27.57178710328591,
+        "bias_MeV": 17.767113263280944,
+        "MAE_keV_per_nucleon": 233.92814156459366,
+        "MAPE_percent": 4.152549838970736,
+        "within_one_percent": 883,
+        "within_one_MeV": 153
+      },
+      "resonance": {
+        "count": 2169,
+        "MAE_MeV": 16.781708732618316,
+        "RMSE_MeV": 24.333434610179264,
+        "bias_MeV": 11.892401198393113,
+        "MAE_keV_per_nucleon": 197.43800004420484,
+        "MAPE_percent": 3.408804804138298,
+        "within_one_percent": 879,
+        "within_one_MeV": 112
+      },
+      "loops": {
+        "count": 2169,
+        "MAE_MeV": 15.919018147781559,
+        "RMSE_MeV": 22.390273368995555,
+        "bias_MeV": 8.254587441759975,
+        "MAE_keV_per_nucleon": 202.60559185331417,
+        "MAPE_percent": 3.6397797931207223,
+        "within_one_percent": 814,
+        "within_one_MeV": 108
+      },
+      "quartet_only": {
+        "count": 2169,
+        "MAE_MeV": 16.66009993451548,
+        "RMSE_MeV": 24.007596563735834,
+        "bias_MeV": 11.197808288279742,
+        "MAE_keV_per_nucleon": 197.29850625221198,
+        "MAPE_percent": 3.404458222636081,
+        "within_one_percent": 866,
+        "within_one_MeV": 102
+      },
+      "golden_scale": {
+        "count": 2169,
+        "MAE_MeV": 18.74931868465975,
+        "RMSE_MeV": 27.132111604367072,
+        "bias_MeV": 17.07369756550511,
+        "MAE_keV_per_nucleon": 227.46776987144543,
+        "MAPE_percent": 4.037595157468975,
+        "within_one_percent": 913,
+        "within_one_MeV": 150
+      },
+      "anchor_control": {
+        "count": 2169,
+        "MAE_MeV": 19.98734613025843,
+        "RMSE_MeV": 28.343462623838878,
+        "bias_MeV": 18.779378047332216,
+        "MAE_keV_per_nucleon": 243.17350431578734,
+        "MAPE_percent": 4.312175581743944,
+        "within_one_percent": 833,
+        "within_one_MeV": 125
+      },
+      "fixed_offset": {
+        "count": 2169,
+        "MAE_MeV": 16.506403301725868,
+        "RMSE_MeV": 23.898490712283156,
+        "bias_MeV": 11.251876641983499,
+        "MAE_keV_per_nucleon": 195.0283923375602,
+        "MAPE_percent": 3.3464074954154546,
+        "within_one_percent": 870,
+        "within_one_MeV": 103
+      },
+      "liquid_drop": {
+        "count": 2169,
+        "MAE_MeV": 5.861709225077022,
+        "RMSE_MeV": 6.779303469667496,
+        "bias_MeV": 4.523051672745518,
+        "MAE_keV_per_nucleon": 88.1053656850508,
+        "MAPE_percent": 1.9926043546481393,
+        "within_one_percent": 1840,
+        "within_one_MeV": 138
+      }
+    },
+    "common_208": {
+      "XIII": {
+        "count": 2081,
+        "MAE_MeV": 18.97056151501481,
+        "RMSE_MeV": 27.50786869107117,
+        "bias_MeV": 17.536179828563434,
+        "MAE_keV_per_nucleon": 163.39505657372882,
+        "MAPE_percent": 2.0548305993296214,
+        "within_one_percent": 881,
+        "within_one_MeV": 151
+      },
+      "resonance": {
+        "count": 2081,
+        "MAE_MeV": 16.732287463213154,
+        "RMSE_MeV": 24.35647384991209,
+        "bias_MeV": 11.725923004928104,
+        "MAE_keV_per_nucleon": 145.45753914410852,
+        "MAPE_percent": 1.8190515426252045,
+        "within_one_percent": 877,
+        "within_one_MeV": 106
+      },
+      "loops": {
+        "count": 2081,
+        "MAE_MeV": 15.732358976413144,
+        "RMSE_MeV": 22.223319794286414,
+        "bias_MeV": 7.7659339133644485,
+        "MAE_keV_per_nucleon": 141.20847558998446,
+        "MAPE_percent": 1.7586431220332406,
+        "within_one_percent": 810,
+        "within_one_MeV": 104
+      },
+      "quartet_only": {
+        "count": 2081,
+        "MAE_MeV": 16.607302253505683,
+        "RMSE_MeV": 24.01954929665873,
+        "bias_MeV": 11.003723696733921,
+        "MAE_keV_per_nucleon": 145.40111687798574,
+        "MAPE_percent": 1.8161135616223192,
+        "within_one_percent": 864,
+        "within_one_MeV": 96
+      },
+      "golden_scale": {
+        "count": 2081,
+        "MAE_MeV": 18.583980164985743,
+        "RMSE_MeV": 27.07890375258579,
+        "bias_MeV": 16.850372040008466,
+        "MAE_keV_per_nucleon": 159.57750353419402,
+        "MAPE_percent": 2.006841268578424,
+        "within_one_percent": 910,
+        "within_one_MeV": 147
+      },
+      "anchor_control": {
+        "count": 2081,
+        "MAE_MeV": 19.855081641602762,
+        "RMSE_MeV": 28.32279274813907,
+        "bias_MeV": 18.61289985386721,
+        "MAE_keV_per_nucleon": 173.7274716484051,
+        "MAPE_percent": 2.1835372956549888,
+        "within_one_percent": 831,
+        "within_one_MeV": 123
+      },
+      "fixed_offset": {
+        "count": 2081,
+        "MAE_MeV": 16.434291464113535,
+        "RMSE_MeV": 23.887788221668448,
+        "bias_MeV": 11.020943207265985,
+        "MAE_keV_per_nucleon": 142.57892046821948,
+        "MAPE_percent": 1.7805416664112117,
+        "within_one_percent": 867,
+        "within_one_MeV": 97
+      },
+      "liquid_drop": {
+        "count": 2081,
+        "MAE_MeV": 5.741569353417029,
+        "RMSE_MeV": 6.41021262041087,
+        "bias_MeV": 5.069622884032762,
+        "MAE_keV_per_nucleon": 55.64162940404876,
+        "MAPE_percent": 0.6797669358674016,
+        "within_one_percent": 1823,
+        "within_one_MeV": 118
+      },
+      "FRDM2012": {
+        "count": 2081,
+        "MAE_MeV": 0.43963993820759545,
+        "RMSE_MeV": 0.6357576445495363,
+        "bias_MeV": 0.022121082743875153,
+        "MAE_keV_per_nucleon": 6.694970228555907,
+        "MAPE_percent": 0.08202120048492569,
+        "within_one_percent": 2070,
+        "within_one_MeV": 1869
+      },
+      "HFB14": {
+        "count": 2081,
+        "MAE_MeV": 0.586124873825085,
+        "RMSE_MeV": 0.7808115496734245,
+        "bias_MeV": 0.02389426871215707,
+        "MAE_keV_per_nucleon": 7.90767733257926,
+        "MAPE_percent": 0.09703515703412748,
+        "within_one_percent": 2064,
+        "within_one_MeV": 1715
+      }
+    },
+    "common_all_masses": {
+      "XIII": {
+        "count": 2457,
+        "MAE_MeV": 30.83935668111851,
+        "RMSE_MeV": 46.49393964681565,
+        "bias_MeV": 29.624481512414683,
+        "MAE_keV_per_nucleon": 201.7335987958956,
+        "MAPE_percent": 2.575541647618257,
+        "within_one_percent": 881,
+        "within_one_MeV": 151
+      },
+      "resonance": {
+        "count": 2457,
+        "MAE_MeV": 28.064717895781907,
+        "RMSE_MeV": 43.119099114269645,
+        "bias_MeV": 23.82448816941187,
+        "MAE_keV_per_nucleon": 182.7160740891608,
+        "MAPE_percent": 2.3256127169371563,
+        "within_one_percent": 877,
+        "within_one_MeV": 106
+      },
+      "loops": {
+        "count": 2457,
+        "MAE_MeV": 26.57816078315632,
+        "RMSE_MeV": 40.68381417516146,
+        "bias_MeV": 19.830854899475277,
+        "MAE_keV_per_nucleon": 176.36680300612443,
+        "MAPE_percent": 2.238216061317693,
+        "within_one_percent": 810,
+        "within_one_MeV": 104
+      },
+      "quartet_only": {
+        "count": 2457,
+        "MAE_MeV": 27.84734064479165,
+        "RMSE_MeV": 42.72983557321682,
+        "bias_MeV": 23.101289779247473,
+        "MAE_keV_per_nucleon": 182.18186224909894,
+        "MAPE_percent": 2.316740289610437,
+        "within_one_percent": 864,
+        "within_one_MeV": 96
+      },
+      "golden_scale": {
+        "count": 2457,
+        "MAE_MeV": 30.4081955045152,
+        "RMSE_MeV": 46.06379554360669,
+        "bias_MeV": 28.939885163417223,
+        "MAE_keV_per_nucleon": 198.04877125517308,
+        "MAPE_percent": 2.5289671853851186,
+        "within_one_percent": 910,
+        "within_one_MeV": 147
+      },
+      "anchor_control": {
+        "count": 2457,
+        "MAE_MeV": 31.76355305265203,
+        "RMSE_MeV": 47.27414256721277,
+        "bias_MeV": 30.711465018350975,
+        "MAE_keV_per_nucleon": 211.2500718205171,
+        "MAPE_percent": 2.6945950993415573,
+        "within_one_percent": 831,
+        "within_one_MeV": 123
+      },
+      "fixed_offset": {
+        "count": 2457,
+        "MAE_MeV": 27.69417680910656,
+        "RMSE_MeV": 42.63934472338859,
+        "bias_MeV": 23.109244891117243,
+        "MAE_keV_per_nucleon": 179.76049741642132,
+        "MAPE_percent": 2.2862065339892523,
+        "within_one_percent": 867,
+        "within_one_MeV": 97
+      },
+      "liquid_drop": {
+        "count": 2457,
+        "MAE_MeV": 6.614089423269554,
+        "RMSE_MeV": 7.518244523367945,
+        "bias_MeV": 6.043924256290413,
+        "MAE_keV_per_nucleon": 54.646137630858156,
+        "MAPE_percent": 0.674851539447988,
+        "within_one_percent": 2199,
+        "within_one_MeV": 123
+      },
+      "FRDM2012": {
+        "count": 2457,
+        "MAE_MeV": 0.42294207505494735,
+        "RMSE_MeV": 0.6060069950429685,
+        "bias_MeV": 0.014278656161988507,
+        "MAE_keV_per_nucleon": 5.88816049813959,
+        "MAPE_percent": 0.07233686815844045,
+        "within_one_percent": 2446,
+        "within_one_MeV": 2242
+      },
+      "HFB14": {
+        "count": 2457,
+        "MAE_MeV": 0.5741110018030133,
+        "RMSE_MeV": 0.7593952431559897,
+        "bias_MeV": 0.022418664301994268,
+        "MAE_keV_per_nucleon": 7.03721743351469,
+        "MAPE_percent": 0.08664314675438371,
+        "within_one_percent": 2440,
+        "within_one_MeV": 2056
+      }
+    },
+    "above_208": {
+      "XIII": {
+        "count": 376,
+        "MAE_MeV": 96.528087374368,
+        "RMSE_MeV": 99.68843156161888,
+        "bias_MeV": 96.528087374368,
+        "MAE_keV_per_nucleon": 413.9211157223029,
+        "MAPE_percent": 5.4574557207263705,
+        "within_one_percent": 0,
+        "within_one_MeV": 0
+      },
+      "resonance": {
+        "count": 376,
+        "MAE_MeV": 90.7848980292276,
+        "RMSE_MeV": 94.16014301853349,
+        "bias_MeV": 90.7848980292276,
+        "MAE_keV_per_nucleon": 388.9262103143039,
+        "MAPE_percent": 5.129213258807294,
+        "within_one_percent": 0,
+        "within_one_MeV": 0
+      },
+      "loops": {
+        "count": 376,
+        "MAE_MeV": 86.60505854866845,
+        "RMSE_MeV": 89.9024822634571,
+        "bias_MeV": 86.60505854866845,
+        "MAE_keV_per_nucleon": 370.95318426406936,
+        "MAPE_percent": 4.892448206665952,
+        "within_one_percent": 0,
+        "within_one_MeV": 0
+      },
+      "quartet_only": {
+        "count": 376,
+        "MAE_MeV": 90.05617014549937,
+        "RMSE_MeV": 93.47710657214463,
+        "bias_MeV": 90.05617014549937,
+        "MAE_keV_per_nucleon": 385.74763649720177,
+        "MAPE_percent": 5.0874961963744605,
+        "within_one_percent": 0,
+        "within_one_MeV": 0
+      },
+      "golden_scale": {
+        "count": 376,
+        "MAE_MeV": 95.8501958278152,
+        "RMSE_MeV": 99.03139832721045,
+        "bias_MeV": 95.8501958278152,
+        "MAE_keV_per_nucleon": 410.97086733857054,
+        "MAPE_percent": 5.418711953668978,
+        "within_one_percent": 0,
+        "within_one_MeV": 0
+      },
+      "anchor_control": {
+        "count": 376,
+        "MAE_MeV": 97.67187487816672,
+        "RMSE_MeV": 100.81681390179754,
+        "bias_MeV": 97.67187487816672,
+        "MAE_keV_per_nucleon": 418.9216967092539,
+        "MAPE_percent": 5.523082571340889,
+        "within_one_percent": 0,
+        "within_one_MeV": 0
+      },
+      "fixed_offset": {
+        "count": 376,
+        "MAE_MeV": 90.01285075307062,
+        "RMSE_MeV": 93.39392397665125,
+        "bias_MeV": 90.01285075307062,
+        "MAE_keV_per_nucleon": 385.5447038770807,
+        "MAPE_percent": 5.084846399494311,
+        "within_one_percent": 0,
+        "within_one_MeV": 0
+      },
+      "liquid_drop": {
+        "count": 376,
+        "MAE_MeV": 11.443116724767178,
+        "RMSE_MeV": 11.913859841958017,
+        "bias_MeV": 11.436267755407892,
+        "MAE_keV_per_nucleon": 49.13651427976866,
+        "MAPE_percent": 0.647646911924585,
+        "within_one_percent": 376,
+        "within_one_MeV": 5
+      },
+      "FRDM2012": {
+        "count": 376,
+        "MAE_MeV": 0.3305265079787222,
+        "RMSE_MeV": 0.403458805635162,
+        "bias_MeV": -0.029125837765953275,
+        "MAE_keV_per_nucleon": 1.42281196357482,
+        "MAPE_percent": 0.01873820972382412,
+        "within_one_percent": 376,
+        "within_one_MeV": 373
+      },
+      "HFB14": {
+        "count": 376,
+        "MAE_MeV": 0.5076193324468133,
+        "RMSE_MeV": 0.627789935835267,
+        "bias_MeV": 0.014251821808513457,
+        "MAE_keV_per_nucleon": 2.2195923006599814,
+        "MAPE_percent": 0.029127791988035872,
+        "within_one_percent": 376,
+        "within_one_MeV": 341
+      }
+    },
+    "even_even": {
+      "XIII": {
+        "count": 663,
+        "MAE_MeV": 31.702215175719125,
+        "RMSE_MeV": 47.7221150391621,
+        "bias_MeV": 30.044751850856358,
+        "MAE_keV_per_nucleon": 258.50699015505904,
+        "MAPE_percent": 3.844547971436248,
+        "within_one_percent": 228,
+        "within_one_MeV": 31
+      },
+      "resonance": {
+        "count": 663,
+        "MAE_MeV": 29.10746794261866,
+        "RMSE_MeV": 44.397576464145224,
+        "bias_MeV": 24.17616265028367,
+        "MAE_keV_per_nucleon": 232.9501653928864,
+        "MAPE_percent": 3.3818644688509774,
+        "within_one_percent": 211,
+        "within_one_MeV": 24
+      },
+      "loops": {
+        "count": 663,
+        "MAE_MeV": 27.73007433412732,
+        "RMSE_MeV": 42.007972147113904,
+        "bias_MeV": 20.42748954812662,
+        "MAE_keV_per_nucleon": 231.80426681413817,
+        "MAPE_percent": 3.4385666172065585,
+        "within_one_percent": 199,
+        "within_one_MeV": 26
+      },
+      "quartet_only": {
+        "count": 663,
+        "MAE_MeV": 28.924132705547137,
+        "RMSE_MeV": 44.033382968411836,
+        "bias_MeV": 23.473829446470848,
+        "MAE_keV_per_nucleon": 232.75800302640414,
+        "MAPE_percent": 3.376836642917392,
+        "within_one_percent": 207,
+        "within_one_MeV": 22
+      },
+      "golden_scale": {
+        "count": 663,
+        "MAE_MeV": 31.303693760719668,
+        "RMSE_MeV": 47.29477205388271,
+        "bias_MeV": 29.352058859178204,
+        "MAE_keV_per_nucleon": 254.09050653856386,
+        "MAPE_percent": 3.7726956859284075,
+        "within_one_percent": 235,
+        "within_one_MeV": 28
+      },
+      "anchor_control": {
+        "count": 663,
+        "MAE_MeV": 32.570438734703174,
+        "RMSE_MeV": 48.4930571416654,
+        "bias_MeV": 31.06313949922279,
+        "MAE_keV_per_nucleon": 266.32142025647335,
+        "MAPE_percent": 3.9430116615877107,
+        "within_one_percent": 218,
+        "within_one_MeV": 23
+      },
+      "fixed_offset": {
+        "count": 663,
+        "MAE_MeV": 28.77988524589829,
+        "RMSE_MeV": 43.91299621945116,
+        "bias_MeV": 23.529515229558903,
+        "MAE_keV_per_nucleon": 231.21737794291144,
+        "MAPE_percent": 3.360954532590933,
+        "within_one_percent": 209,
+        "within_one_MeV": 21
+      },
+      "liquid_drop": {
+        "count": 663,
+        "MAE_MeV": 6.673695273048594,
+        "RMSE_MeV": 7.77465273919646,
+        "bias_MeV": 5.518256214517832,
+        "MAE_keV_per_nucleon": 78.79464143466446,
+        "MAPE_percent": 1.301450910861723,
+        "within_one_percent": 580,
+        "within_one_MeV": 42
+      }
+    },
+    "no_interpolation_64": {
+      "XIII": {
+        "count": 561,
+        "MAE_MeV": 19.472074911405308,
+        "RMSE_MeV": 28.055006983331435,
+        "bias_MeV": 17.513254618385673,
+        "MAE_keV_per_nucleon": 229.04881440638349,
+        "MAPE_percent": 3.5335689961497545,
+        "within_one_percent": 228,
+        "within_one_MeV": 31
+      },
+      "resonance": {
+        "count": 561,
+        "MAE_MeV": 17.448424856621322,
+        "RMSE_MeV": 24.977999749457442,
+        "bias_MeV": 11.62051860204361,
+        "MAE_keV_per_nucleon": 203.3505034016527,
+        "MAPE_percent": 3.046011418892048,
+        "within_one_percent": 211,
+        "within_one_MeV": 24
+      },
+      "loops": {
+        "count": 561,
+        "MAE_MeV": 16.597192604859696,
+        "RMSE_MeV": 23.01653870721197,
+        "bias_MeV": 7.966865130495232,
+        "MAE_keV_per_nucleon": 205.3070666305276,
+        "MAPE_percent": 3.156713201051152,
+        "within_one_percent": 199,
+        "within_one_MeV": 26
+      },
+      "quartet_only": {
+        "count": 561,
+        "MAE_MeV": 17.36186140164956,
+        "RMSE_MeV": 24.6784934316475,
+        "bias_MeV": 10.920593913650304,
+        "MAE_keV_per_nucleon": 203.68687198775783,
+        "MAPE_percent": 3.047474314168696,
+        "within_one_percent": 207,
+        "within_one_MeV": 22
+      },
+      "golden_scale": {
+        "count": 561,
+        "MAE_MeV": 19.124189092639302,
+        "RMSE_MeV": 27.62850549774852,
+        "bias_MeV": 16.817711481726658,
+        "MAE_keV_per_nucleon": 224.361101577047,
+        "MAPE_percent": 3.4556461959975144,
+        "within_one_percent": 235,
+        "within_one_MeV": 28
+      },
+      "anchor_control": {
+        "count": 561,
+        "MAE_MeV": 20.288849092914095,
+        "RMSE_MeV": 28.83385868682166,
+        "bias_MeV": 18.50749545098272,
+        "MAE_keV_per_nucleon": 237.3812332144234,
+        "MAPE_percent": 3.63805654255396,
+        "within_one_percent": 218,
+        "within_one_MeV": 23
+      },
+      "fixed_offset": {
+        "count": 561,
+        "MAE_MeV": 17.203000743671137,
+        "RMSE_MeV": 24.5219438334453,
+        "bias_MeV": 10.998017997088224,
+        "MAE_keV_per_nucleon": 201.9135699635893,
+        "MAPE_percent": 3.02933896857423,
+        "within_one_percent": 209,
+        "within_one_MeV": 21
+      },
+      "liquid_drop": {
+        "count": 561,
+        "MAE_MeV": 5.75441092665532,
+        "RMSE_MeV": 6.679718629535493,
+        "bias_MeV": 4.388892039300782,
+        "MAE_keV_per_nucleon": 84.0341314125504,
+        "MAPE_percent": 1.4181355487662015,
+        "within_one_percent": 478,
+        "within_one_MeV": 41
+      }
+    },
+    "odd_input": {
+      "XIII": {
+        "count": 1885,
+        "MAE_MeV": 30.153651871905044,
+        "RMSE_MeV": 45.344222429256234,
+        "bias_MeV": 29.14300917710633,
+        "MAE_keV_per_nucleon": 265.47128506025854,
+        "MAPE_percent": 4.786353955378772,
+        "within_one_percent": 655,
+        "within_one_MeV": 122
+      },
+      "resonance": {
+        "count": 1885,
+        "MAE_MeV": 27.18860632735557,
+        "RMSE_MeV": 41.91163733865544,
+        "bias_MeV": 23.297119519442376,
+        "MAE_keV_per_nucleon": 225.75847610298572,
+        "MAPE_percent": 3.933259223590292,
+        "within_one_percent": 668,
+        "within_one_MeV": 88
+      },
+      "loops": {
+        "count": 1885,
+        "MAE_MeV": 25.851260662310647,
+        "RMSE_MeV": 39.603969760918055,
+        "bias_MeV": 19.60057817517943,
+        "MAE_keV_per_nucleon": 230.25078268517606,
+        "MAPE_percent": 4.2264200472190305,
+        "within_one_percent": 615,
+        "within_one_MeV": 82
+      },
+      "quartet_only": {
+        "count": 1885,
+        "MAE_MeV": 26.96780001160573,
+        "RMSE_MeV": 41.52377446246959,
+        "bias_MeV": 22.599545624381467,
+        "MAE_keV_per_nucleon": 225.0315253650095,
+        "MAPE_percent": 3.92170489883746,
+        "within_one_percent": 659,
+        "within_one_MeV": 80
+      },
+      "golden_scale": {
+        "count": 1885,
+        "MAE_MeV": 29.694633841335843,
+        "RMSE_MeV": 44.90715410715481,
+        "bias_MeV": 28.452995503020496,
+        "MAE_keV_per_nucleon": 258.79848896475926,
+        "MAPE_percent": 4.660462845271962,
+        "within_one_percent": 678,
+        "within_one_MeV": 122
+      },
+      "anchor_control": {
+        "count": 1885,
+        "MAE_MeV": 31.043907179385965,
+        "RMSE_MeV": 46.09673784639791,
+        "bias_MeV": 30.18409636838148,
+        "MAE_keV_per_nucleon": 276.89284002806136,
+        "MAPE_percent": 5.108581360539621,
+        "within_one_percent": 615,
+        "within_one_MeV": 102
+      },
+      "fixed_offset": {
+        "count": 1885,
+        "MAE_MeV": 26.827280780821187,
+        "RMSE_MeV": 41.458408250370404,
+        "bias_MeV": 22.627772555808885,
+        "MAE_keV_per_nucleon": 220.6165458442909,
+        "MAPE_percent": 3.713617540327685,
+        "within_one_percent": 661,
+        "within_one_MeV": 84
+      },
+      "liquid_drop": {
+        "count": 1885,
+        "MAE_MeV": 6.689630099638956,
+        "RMSE_MeV": 7.745558715070876,
+        "bias_MeV": 5.535267043950633,
+        "MAE_keV_per_nucleon": 87.25534055121362,
+        "MAPE_percent": 2.202121934359512,
+        "within_one_percent": 1636,
+        "within_one_MeV": 101
+      }
+    },
+    "A_12_to_64": {
+      "XIII": {
+        "count": 433,
+        "MAE_MeV": 12.90212130620394,
+        "RMSE_MeV": 18.6630980826377,
+        "bias_MeV": 11.5381140288748,
+        "MAE_keV_per_nucleon": 453.803366548811,
+        "MAPE_percent": 7.139173596508805,
+        "within_one_percent": 137,
+        "within_one_MeV": 33
+      },
+      "resonance": {
+        "count": 433,
+        "MAE_MeV": 11.367007005181701,
+        "RMSE_MeV": 15.632766491463403,
+        "bias_MeV": 5.616289863104842,
+        "MAE_keV_per_nucleon": 387.82760382573116,
+        "MAPE_percent": 6.026326312289493,
+        "within_one_percent": 83,
+        "within_one_MeV": 27
+      },
+      "loops": {
+        "count": 433,
+        "MAE_MeV": 11.647493158469635,
+        "RMSE_MeV": 15.906064142427883,
+        "bias_MeV": 5.2009304484210706,
+        "MAE_keV_per_nucleon": 402.9130638317342,
+        "MAPE_percent": 6.300880626008815,
+        "within_one_percent": 78,
+        "within_one_MeV": 31
+      },
+      "quartet_only": {
+        "count": 433,
+        "MAE_MeV": 11.473526275011148,
+        "RMSE_MeV": 15.588130198859911,
+        "bias_MeV": 5.005322882423686,
+        "MAE_keV_per_nucleon": 389.8461601031289,
+        "MAPE_percent": 6.042943542571952,
+        "within_one_percent": 83,
+        "within_one_MeV": 22
+      },
+      "golden_scale": {
+        "count": 433,
+        "MAE_MeV": 12.560270059778958,
+        "RMSE_MeV": 18.214071203262595,
+        "bias_MeV": 10.839137501913452,
+        "MAE_keV_per_nucleon": 441.27875026930025,
+        "MAPE_percent": 6.949696950980372,
+        "within_one_percent": 131,
+        "within_one_MeV": 41
+      },
+      "anchor_control": {
+        "count": 433,
+        "MAE_MeV": 13.612395732873802,
+        "RMSE_MeV": 19.21385840539877,
+        "bias_MeV": 12.503266712043946,
+        "MAE_keV_per_nucleon": 475.8341861499618,
+        "MAPE_percent": 7.417922497322069,
+        "within_one_percent": 125,
+        "within_one_MeV": 44
+      },
+      "fixed_offset": {
+        "count": 433,
+        "MAE_MeV": 11.29697179732066,
+        "RMSE_MeV": 15.505239506385832,
+        "bias_MeV": 5.022877407577296,
+        "MAE_keV_per_nucleon": 385.36979374756476,
+        "MAPE_percent": 6.002454900233866,
+        "within_one_percent": 85,
+        "within_one_MeV": 18
+      },
+      "liquid_drop": {
+        "count": 433,
+        "MAE_MeV": 4.088069761408166,
+        "RMSE_MeV": 5.627503149574835,
+        "bias_MeV": 0.9034837483237196,
+        "MAE_keV_per_nucleon": 139.24596207393859,
+        "MAPE_percent": 2.2050139078154287,
+        "within_one_percent": 227,
+        "within_one_MeV": 49
+      }
+    },
+    "no_archive": {
+      "XIII": {
+        "count": 2467,
+        "MAE_MeV": 31.25255351243548,
+        "RMSE_MeV": 46.64307594066167,
+        "bias_MeV": 30.222627154335957,
+        "MAE_keV_per_nucleon": 268.31038079073807,
+        "MAPE_percent": 4.636928612400286,
+        "within_one_percent": 838,
+        "within_one_MeV": 148
+      },
+      "resonance": {
+        "count": 2467,
+        "MAE_MeV": 28.203964519137855,
+        "RMSE_MeV": 43.17978595287293,
+        "bias_MeV": 24.379116522267402,
+        "MAE_keV_per_nucleon": 228.66568558964076,
+        "MAPE_percent": 3.833159073000737,
+        "within_one_percent": 859,
+        "within_one_MeV": 107
+      },
+      "loops": {
+        "count": 2467,
+        "MAE_MeV": 26.786096092085476,
+        "RMSE_MeV": 40.803600918926065,
+        "bias_MeV": 20.636399727282967,
+        "MAE_keV_per_nucleon": 232.32474184184133,
+        "MAPE_percent": 4.080234366809844,
+        "within_one_percent": 795,
+        "within_one_MeV": 101
+      },
+      "quartet_only": {
+        "count": 2467,
+        "MAE_MeV": 27.975360141835672,
+        "RMSE_MeV": 42.790733973947916,
+        "bias_MeV": 23.67878018441096,
+        "MAE_keV_per_nucleon": 227.855876623086,
+        "MAPE_percent": 3.8206415034633237,
+        "within_one_percent": 848,
+        "within_one_MeV": 100
+      },
+      "golden_scale": {
+        "count": 2467,
+        "MAE_MeV": 30.78791305473136,
+        "RMSE_MeV": 46.20264546003857,
+        "bias_MeV": 29.532894286130485,
+        "MAE_keV_per_nucleon": 261.90143165016974,
+        "MAPE_percent": 4.520495984535634,
+        "within_one_percent": 870,
+        "within_one_MeV": 147
+      },
+      "anchor_control": {
+        "count": 2467,
+        "MAE_MeV": 32.16380759699919,
+        "RMSE_MeV": 47.41013802159445,
+        "bias_MeV": 31.26609337120651,
+        "MAE_keV_per_nucleon": 279.3739347772857,
+        "MAPE_percent": 4.913640345461482,
+        "within_one_percent": 781,
+        "within_one_MeV": 115
+      },
+      "fixed_offset": {
+        "count": 2467,
+        "MAE_MeV": 27.833626826848292,
+        "RMSE_MeV": 42.71076804486584,
+        "bias_MeV": 23.70739053303852,
+        "MAE_keV_per_nucleon": 224.226302055216,
+        "MAPE_percent": 3.659486122792922,
+        "within_one_percent": 853,
+        "within_one_MeV": 104
+      },
+      "liquid_drop": {
+        "count": 2467,
+        "MAE_MeV": 6.746616863978638,
+        "RMSE_MeV": 7.819006749378965,
+        "bias_MeV": 5.563025812706201,
+        "MAE_keV_per_nucleon": 85.23783468568823,
+        "MAPE_percent": 1.9996157202473945,
+        "within_one_percent": 2155,
+        "within_one_MeV": 138
+      }
+    }
+  },
+  "archived_XIII": {
+    "count": 81,
+    "MAE_MeV": 4.102882847260218,
+    "RMSE_MeV": 4.750508344746424,
+    "bias_MeV": -3.536290204760698,
+    "MAE_keV_per_nucleon": 94.22625777849635,
+    "MAPE_percent": 1.278967240500512,
+    "within_one_percent": 59,
+    "within_one_MeV": 7
+  },
+  "diagnostic_per_nucleon_keV": {
+    "all": {
+      "best_scale_MeV": 3.839669785220426,
+      "baseline": 263.6591471002322,
+      "best_mae": 220.60798080963954,
+      "best_nonnegative_mae": 220.60798080963954,
+      "fixed_mae": 227.62978301005168
+    },
+    "paper_81": {
+      "best_scale_MeV": -0.49742436540444385,
+      "baseline": 121.99749877334305,
+      "best_mae": 118.08269016278598,
+      "best_nonnegative_mae": 121.99749877334305,
+      "fixed_mae": 196.07951555515933
+    },
+    "paper_common": {
+      "best_scale_MeV": -0.7446660467824415,
+      "baseline": 81.90441183395856,
+      "best_mae": 71.88714308032976,
+      "best_nonnegative_mae": 81.90441183395856,
+      "fixed_mae": 142.48017829549352
+    },
+    "range_4_208": {
+      "best_scale_MeV": 3.3804695047715323,
+      "baseline": 233.9281415645937,
+      "best_mae": 192.96146557681453,
+      "best_nonnegative_mae": 192.96146557681453,
+      "fixed_mae": 197.43800004420487
+    },
+    "common_208": {
+      "best_scale_MeV": 2.745169730694753,
+      "baseline": 163.3950565737288,
+      "best_mae": 144.84495890687157,
+      "best_nonnegative_mae": 144.84495890687157,
+      "fixed_mae": 145.45753914410855
+    },
+    "common_all_masses": {
+      "best_scale_MeV": 3.1318138447692396,
+      "baseline": 201.73359879589563,
+      "best_mae": 180.8538245808167,
+      "best_nonnegative_mae": 180.8538245808167,
+      "fixed_mae": 182.71607408916083
+    },
+    "above_208": {
+      "best_scale_MeV": 30.0179463374659,
+      "baseline": 413.9211157223029,
+      "best_mae": 153.5436122860387,
+      "best_nonnegative_mae": 153.5436122860387,
+      "fixed_mae": 388.92621031430383
+    },
+    "even_even": {
+      "best_scale_MeV": 3.1546536833930943,
+      "baseline": 258.50699015505904,
+      "best_mae": 230.11441302218395,
+      "best_nonnegative_mae": 230.11441302218395,
+      "fixed_mae": 232.95016539288642
+    },
+    "no_interpolation_64": {
+      "best_scale_MeV": 2.81128193869758,
+      "baseline": 229.04881440638346,
+      "best_mae": 201.62780512455683,
+      "best_nonnegative_mae": 201.62780512455683,
+      "fixed_mae": 203.3505034016527
+    },
+    "odd_input": {
+      "best_scale_MeV": 4.1170545973523645,
+      "baseline": 265.47128506025854,
+      "best_mae": 216.39051709406246,
+      "best_nonnegative_mae": 216.39051709406246,
+      "fixed_mae": 225.7584761029857
+    },
+    "A_12_to_64": {
+      "best_scale_MeV": 3.3804695047715323,
+      "baseline": 453.803366548811,
+      "best_mae": 379.74537947041114,
+      "best_nonnegative_mae": 379.74537947041114,
+      "fixed_mae": 387.8276038257312
+    },
+    "no_archive": {
+      "best_scale_MeV": 4.228656801144665,
+      "baseline": 268.310380790738,
+      "best_mae": 217.60153457643216,
+      "best_nonnegative_mae": 217.60153457643216,
+      "fixed_mae": 228.6656855896408
+    }
+  },
+  "controls": {
+    "all": {
+      "mean_subtraction_MeV": 5.851796171379997,
+      "mean_offset_only": {
+        "count": 2548,
+        "MAE_MeV": 27.580213012300398,
+        "RMSE_MeV": 42.47471777484617,
+        "bias_MeV": 23.525850130018373,
+        "MAE_keV_per_nucleon": 226.06908507203394,
+        "MAPE_percent": 3.6973614789543467,
+        "within_one_percent": 887,
+        "within_one_MeV": 90
+      },
+      "centered": {
+        "XIII": {
+          "MAE_keV_per_nucleon": 135.99763433525015,
+          "RMSE_MeV": 12.027542609055647
+        },
+        "resonance": {
+          "MAE_keV_per_nucleon": 137.88503921951144,
+          "RMSE_MeV": 12.205249346189621
+        },
+        "loops": {
+          "MAE_keV_per_nucleon": 136.4420053854359,
+          "RMSE_MeV": 12.0329002310736
+        },
+        "quartet_only": {
+          "MAE_keV_per_nucleon": 138.51859249382395,
+          "RMSE_MeV": 12.281960060517527
+        },
+        "golden_scale": {
+          "MAE_keV_per_nucleon": 136.0429010420012,
+          "RMSE_MeV": 12.023964998148335
+        },
+        "anchor_control": {
+          "MAE_keV_per_nucleon": 137.88503921951147,
+          "RMSE_MeV": 12.205249346189621
+        },
+        "fixed_offset": {
+          "MAE_keV_per_nucleon": 135.99763433525013,
+          "RMSE_MeV": 12.027542609055647
+        },
+        "liquid_drop": {
+          "MAE_keV_per_nucleon": 50.468584894367616,
+          "RMSE_MeV": 3.396496037014954
+        }
+      }
+    },
+    "common_208": {
+      "mean_subtraction_MeV": 5.8102568236353305,
+      "mean_offset_only": {
+        "count": 2081,
+        "MAE_MeV": 16.604413435542373,
+        "RMSE_MeV": 24.221116969764182,
+        "bias_MeV": 11.72592300492806,
+        "MAE_keV_per_nucleon": 143.38210747389715,
+        "MAPE_percent": 1.792820861309163,
+        "within_one_percent": 883,
+        "within_one_MeV": 87
+      },
+      "centered": {
+        "XIII": {
+          "MAE_keV_per_nucleon": 109.30664007665067,
+          "RMSE_MeV": 12.432680052789797
+        },
+        "resonance": {
+          "MAE_keV_per_nucleon": 111.10446198899164,
+          "RMSE_MeV": 12.603073312143733
+        },
+        "loops": {
+          "MAE_keV_per_nucleon": 110.15271917958333,
+          "RMSE_MeV": 12.439438143580428
+        },
+        "quartet_only": {
+          "MAE_keV_per_nucleon": 111.76330377136927,
+          "RMSE_MeV": 12.673531695591901
+        },
+        "golden_scale": {
+          "MAE_keV_per_nucleon": 109.352121381629,
+          "RMSE_MeV": 12.42949404565358
+        },
+        "anchor_control": {
+          "MAE_keV_per_nucleon": 111.10446198899164,
+          "RMSE_MeV": 12.603073312143731
+        },
+        "fixed_offset": {
+          "MAE_keV_per_nucleon": 109.30664007665067,
+          "RMSE_MeV": 12.432680052789797
+        },
+        "liquid_drop": {
+          "MAE_keV_per_nucleon": 27.30831245627686,
+          "RMSE_MeV": 3.0460273477149578
+        },
+        "FRDM2012": {
+          "MAE_keV_per_nucleon": 5.729056901700469,
+          "RMSE_MeV": 0.5495036408223787
+        },
+        "HFB14": {
+          "MAE_keV_per_nucleon": 7.127500155448763,
+          "RMSE_MeV": 0.6998149437274624
+        }
+      }
+    },
+    "paper_81": {
+      "mean_subtraction_MeV": 6.10414710324824,
+      "mean_offset_only": {
+        "count": 81,
+        "MAE_MeV": 11.938755736501957,
+        "RMSE_MeV": 14.878584230914853,
+        "bias_MeV": -2.461905298107709,
+        "MAE_keV_per_nucleon": 190.52790564822152,
+        "MAPE_percent": 2.391101198494225,
+        "within_one_percent": 18,
+        "within_one_MeV": 2
+      },
+      "centered": {
+        "XIII": {
+          "MAE_keV_per_nucleon": 0.8533236713151812,
+          "RMSE_MeV": 0.23795621918463877
+        },
+        "resonance": {
+          "MAE_keV_per_nucleon": 0.538267370302713,
+          "RMSE_MeV": 0.13758914993125712
+        },
+        "loops": {
+          "MAE_keV_per_nucleon": 0.5797351678593454,
+          "RMSE_MeV": 0.14005931666990745
+        },
+        "quartet_only": {
+          "MAE_keV_per_nucleon": 0.779157015843426,
+          "RMSE_MeV": 0.2020846212066354
+        },
+        "golden_scale": {
+          "MAE_keV_per_nucleon": 0.7793232685117042,
+          "RMSE_MeV": 0.20780895084787837
+        },
+        "anchor_control": {
+          "MAE_keV_per_nucleon": 0.5382673703027273,
+          "RMSE_MeV": 0.13758914993126342
+        },
+        "fixed_offset": {
+          "MAE_keV_per_nucleon": 0.8533236713151812,
+          "RMSE_MeV": 0.23795621918463877
+        },
+        "liquid_drop": {
+          "MAE_keV_per_nucleon": 1.274528910508217,
+          "RMSE_MeV": 0.31572074212767326
+        }
+      }
+    },
+    "no_interpolation_64": {
+      "mean_subtraction_MeV": 5.8927360163420595,
+      "mean_offset_only": {
+        "count": 561,
+        "MAE_MeV": 17.345464300356923,
+        "RMSE_MeV": 24.807373542695135,
+        "bias_MeV": 11.62051860204363,
+        "MAE_keV_per_nucleon": 203.56756036703345,
+        "MAPE_percent": 3.0663083526953714,
+        "within_one_percent": 210,
+        "within_one_MeV": 15
+      },
+      "centered": {
+        "XIII": {
+          "MAE_keV_per_nucleon": 158.61766778442734,
+          "RMSE_MeV": 13.39565815928206
+        },
+        "resonance": {
+          "MAE_keV_per_nucleon": 161.42535672586519,
+          "RMSE_MeV": 13.596746616971886
+        },
+        "loops": {
+          "MAE_keV_per_nucleon": 159.4761210653497,
+          "RMSE_MeV": 13.362857600061947
+        },
+        "quartet_only": {
+          "MAE_keV_per_nucleon": 162.35373580783744,
+          "RMSE_MeV": 13.6845720961299
+        },
+        "golden_scale": {
+          "MAE_keV_per_nucleon": 158.70001302301307,
+          "RMSE_MeV": 13.388236005528755
+        },
+        "anchor_control": {
+          "MAE_keV_per_nucleon": 161.42535672586516,
+          "RMSE_MeV": 13.596746616971886
+        },
+        "fixed_offset": {
+          "MAE_keV_per_nucleon": 158.61766778442734,
+          "RMSE_MeV": 13.39565815928206
+        },
+        "liquid_drop": {
+          "MAE_keV_per_nucleon": 53.24896161521765,
+          "RMSE_MeV": 3.6196754405339115
+        }
+      }
+    },
+    "no_archive": {
+      "mean_subtraction_MeV": 5.843510632068553,
+      "mean_offset_only": {
+        "count": 2467,
+        "MAE_MeV": 28.101562521248674,
+        "RMSE_MeV": 43.08724478894677,
+        "bias_MeV": 24.379116522267445,
+        "MAE_keV_per_nucleon": 227.41579755170412,
+        "MAPE_percent": 3.7429978349456396,
+        "within_one_percent": 867,
+        "within_one_MeV": 85
+      },
+      "centered": {
+        "XIII": {
+          "MAE_keV_per_nucleon": 129.0294800398306,
+          "RMSE_MeV": 11.939485320720095
+        },
+        "resonance": {
+          "MAE_keV_per_nucleon": 130.5660155314643,
+          "RMSE_MeV": 12.112031142026021
+        },
+        "loops": {
+          "MAE_keV_per_nucleon": 129.4957827098461,
+          "RMSE_MeV": 11.940845948326457
+        },
+        "quartet_only": {
+          "MAE_keV_per_nucleon": 131.18860282644724,
+          "RMSE_MeV": 12.188614690367801
+        },
+        "golden_scale": {
+          "MAE_keV_per_nucleon": 129.05804845575975,
+          "RMSE_MeV": 11.935401079554477
+        },
+        "anchor_control": {
+          "MAE_keV_per_nucleon": 130.56601553146427,
+          "RMSE_MeV": 12.112031142026021
+        },
+        "fixed_offset": {
+          "MAE_keV_per_nucleon": 129.0294800398306,
+          "RMSE_MeV": 11.939485320720095
+        },
+        "liquid_drop": {
+          "MAE_keV_per_nucleon": 48.23233088565642,
+          "RMSE_MeV": 3.393403999149408
+        }
+      }
+    }
+  },
+  "deltas": {
+    "all": {
+      "elements": 110,
+      "better": 1887,
+      "worse": 621,
+      "tie": 40,
+      "mean_correction_MeV": -5.851796171379997
+    },
+    "paper_81": {
+      "elements": 81,
+      "better": 23,
+      "worse": 56,
+      "tie": 2,
+      "mean_correction_MeV": -6.10414710324824
+    },
+    "paper_common": {
+      "elements": 75,
+      "better": 21,
+      "worse": 52,
+      "tie": 2,
+      "mean_correction_MeV": -5.883041994966817
+    },
+    "range_4_208": {
+      "elements": 90,
+      "better": 1514,
+      "worse": 621,
+      "tie": 34,
+      "mean_correction_MeV": -5.8747120648878335
+    },
+    "common_208": {
+      "elements": 83,
+      "better": 1435,
+      "worse": 612,
+      "tie": 34,
+      "mean_correction_MeV": -5.8102568236353305
+    },
+    "common_all_masses": {
+      "elements": 103,
+      "better": 1805,
+      "worse": 612,
+      "tie": 40,
+      "mean_correction_MeV": -5.799993343002812
+    },
+    "above_208": {
+      "elements": 30,
+      "better": 370,
+      "worse": 0,
+      "tie": 6,
+      "mean_correction_MeV": -5.74318934514039
+    },
+    "even_even": {
+      "elements": 55,
+      "better": 453,
+      "worse": 170,
+      "tie": 40,
+      "mean_correction_MeV": -5.868589200572672
+    },
+    "no_interpolation_64": {
+      "elements": 45,
+      "better": 357,
+      "worse": 170,
+      "tie": 34,
+      "mean_correction_MeV": -5.8927360163420595
+    },
+    "odd_input": {
+      "elements": 110,
+      "better": 1434,
+      "worse": 451,
+      "tie": 0,
+      "mean_correction_MeV": -5.8458896576639505
+    },
+    "A_12_to_64": {
+      "elements": 30,
+      "better": 268,
+      "worse": 157,
+      "tie": 8,
+      "mean_correction_MeV": -5.9218241657699595
+    },
+    "no_archive": {
+      "elements": 110,
+      "better": 1864,
+      "worse": 565,
+      "tie": 38,
+      "mean_correction_MeV": -5.843510632068553
+    }
+  },
+  "elements_improved": 99,
+  "gap": {
+    "all": {
+      "XIII": {
+        "count": 551,
+        "MAE_MeV": 1.4573206658818656,
+        "RMSE_MeV": 2.557295856522653,
+        "bias_MeV": -1.4235601200083583
+      },
+      "resonance": {
+        "count": 551,
+        "MAE_MeV": 4.595395740550936,
+        "RMSE_MeV": 5.721245417982195,
+        "bias_MeV": -1.3900378362763968
+      },
+      "loops": {
+        "count": 551,
+        "MAE_MeV": 3.076958648301024,
+        "RMSE_MeV": 3.782340715293644,
+        "bias_MeV": -1.4196186580474999
+      },
+      "quartet_only": {
+        "count": 551,
+        "MAE_MeV": 5.198967535968778,
+        "RMSE_MeV": 6.73442580623737,
+        "bias_MeV": -1.3920284243214993
+      },
+      "golden_scale": {
+        "count": 551,
+        "MAE_MeV": 1.5507455095914335,
+        "RMSE_MeV": 2.6407936456265566,
+        "bias_MeV": -1.4196033511474684
+      },
+      "anchor_control": {
+        "count": 551,
+        "MAE_MeV": 4.595395740550952,
+        "RMSE_MeV": 5.721245417982214,
+        "bias_MeV": -1.3900378362763914
+      },
+      "fixed_offset": {
+        "count": 551,
+        "MAE_MeV": 1.4573206658818656,
+        "RMSE_MeV": 2.557295856522653,
+        "bias_MeV": -1.4235601200083579
+      },
+      "liquid_drop": {
+        "count": 551,
+        "MAE_MeV": 0.827967967756531,
+        "RMSE_MeV": 1.8030652365102613,
+        "bias_MeV": 0.26418864701850175
+      }
+    },
+    "range_4_208": {
+      "XIII": {
+        "count": 471,
+        "MAE_MeV": 1.583519182524482,
+        "RMSE_MeV": 2.7336037409846825,
+        "bias_MeV": -1.5508211162221175
+      },
+      "resonance": {
+        "count": 471,
+        "MAE_MeV": 4.637553828966982,
+        "RMSE_MeV": 5.761866684394566,
+        "bias_MeV": -1.5756644718513786
+      },
+      "loops": {
+        "count": 471,
+        "MAE_MeV": 3.1496732828631484,
+        "RMSE_MeV": 3.912621846078166,
+        "bias_MeV": -1.5830975892221757
+      },
+      "quartet_only": {
+        "count": 471,
+        "MAE_MeV": 5.240634004752777,
+        "RMSE_MeV": 6.759585362262888,
+        "bias_MeV": -1.5877085139364702
+      },
+      "golden_scale": {
+        "count": 471,
+        "MAE_MeV": 1.6644591650178668,
+        "RMSE_MeV": 2.8079686085535984,
+        "bias_MeV": -1.5537534765809708
+      },
+      "anchor_control": {
+        "count": 471,
+        "MAE_MeV": 4.6375538289669915,
+        "RMSE_MeV": 5.761866684394575,
+        "bias_MeV": -1.5756644718513746
+      },
+      "fixed_offset": {
+        "count": 471,
+        "MAE_MeV": 1.5835191825244819,
+        "RMSE_MeV": 2.733603740984683,
+        "bias_MeV": -1.5508211162221173
+      },
+      "liquid_drop": {
+        "count": 471,
+        "MAE_MeV": 0.9081741488686457,
+        "RMSE_MeV": 1.9214085338647882,
+        "bias_MeV": 0.33692162682107274
+      }
+    },
+    "common_all_masses": {
+      "XIII": {
+        "count": 536,
+        "MAE_MeV": 1.2972290866324512,
+        "RMSE_MeV": 2.014188489117016,
+        "bias_MeV": -1.2638856939899141
+      },
+      "resonance": {
+        "count": 536,
+        "MAE_MeV": 4.473849033940126,
+        "RMSE_MeV": 5.428003675127879,
+        "bias_MeV": -1.2144649270104655
+      },
+      "loops": {
+        "count": 536,
+        "MAE_MeV": 2.9531077429462265,
+        "RMSE_MeV": 3.435295572699611,
+        "bias_MeV": -1.2557821658539712
+      },
+      "quartet_only": {
+        "count": 536,
+        "MAE_MeV": 5.093065134459108,
+        "RMSE_MeV": 6.510202152229508,
+        "bias_MeV": -1.2152645251742626
+      },
+      "golden_scale": {
+        "count": 536,
+        "MAE_MeV": 1.3915026006443132,
+        "RMSE_MeV": 2.109880502509134,
+        "bias_MeV": -1.25805236373625
+      },
+      "anchor_control": {
+        "count": 536,
+        "MAE_MeV": 4.473849033940141,
+        "RMSE_MeV": 5.428003675127901,
+        "bias_MeV": -1.21446492701046
+      },
+      "fixed_offset": {
+        "count": 536,
+        "MAE_MeV": 1.297229086632451,
+        "RMSE_MeV": 2.014188489117017,
+        "bias_MeV": -1.263885693989914
+      },
+      "liquid_drop": {
+        "count": 536,
+        "MAE_MeV": 0.688950607051248,
+        "RMSE_MeV": 1.2037835130904557,
+        "bias_MeV": 0.1424179880717995
+      },
+      "FRDM2012": {
+        "count": 536,
+        "MAE_MeV": 0.38739940007462287,
+        "RMSE_MeV": 0.6035780491509485,
+        "bias_MeV": -0.018308582723878187
+      },
+      "HFB14": {
+        "count": 536,
+        "MAE_MeV": 0.4065198466791063,
+        "RMSE_MeV": 0.6449854239155426,
+        "bias_MeV": -0.0628048513805947
+      }
+    },
+    "common_208": {
+      "XIII": {
+        "count": 456,
+        "MAE_MeV": 1.3994926282963087,
+        "RMSE_MeV": 2.1412350521119654,
+        "bias_MeV": -1.3673198499881711
+      },
+      "resonance": {
+        "count": 456,
+        "MAE_MeV": 4.496069917964452,
+        "RMSE_MeV": 5.4195427030274566,
+        "bias_MeV": -1.3753954371300747
+      },
+      "loops": {
+        "count": 456,
+        "MAE_MeV": 3.006486077267229,
+        "RMSE_MeV": 3.520979231315261,
+        "bias_MeV": -1.395895449204388
+      },
+      "quartet_only": {
+        "count": 456,
+        "MAE_MeV": 5.117522842082988,
+        "RMSE_MeV": 6.497106504924093,
+        "bias_MeV": -1.3863702494656491
+      },
+      "golden_scale": {
+        "count": 456,
+        "MAE_MeV": 1.4810194843944897,
+        "RMSE_MeV": 2.2248518279560408,
+        "bias_MeV": -1.3682730437500268
+      },
+      "anchor_control": {
+        "count": 456,
+        "MAE_MeV": 4.496069917964462,
+        "RMSE_MeV": 5.419542703027466,
+        "bias_MeV": -1.3753954371300707
+      },
+      "fixed_offset": {
+        "count": 456,
+        "MAE_MeV": 1.3994926282963085,
+        "RMSE_MeV": 2.1412350521119654,
+        "bias_MeV": -1.367319849988171
+      },
+      "liquid_drop": {
+        "count": 456,
+        "MAE_MeV": 0.7474061387341062,
+        "RMSE_MeV": 1.2602494436353564,
+        "bias_MeV": 0.19618022660529683
+      },
+      "FRDM2012": {
+        "count": 456,
+        "MAE_MeV": 0.41874699657895237,
+        "RMSE_MeV": 0.6407780040211485,
+        "bias_MeV": -0.0225209612719284
+      },
+      "HFB14": {
+        "count": 456,
+        "MAE_MeV": 0.411518854868423,
+        "RMSE_MeV": 0.6489211496277925,
+        "bias_MeV": -0.07670955776315636
+      }
+    },
+    "magic": {
+      "XIII": {
+        "count": 42,
+        "MAE_MeV": 4.78911926495488,
+        "RMSE_MeV": 5.353199251490712,
+        "bias_MeV": -4.78911926495488
+      },
+      "resonance": {
+        "count": 42,
+        "MAE_MeV": 5.583616878974973,
+        "RMSE_MeV": 5.966380112273963,
+        "bias_MeV": -5.145704459425671
+      },
+      "loops": {
+        "count": 42,
+        "MAE_MeV": 5.801482242003155,
+        "RMSE_MeV": 6.235196745325063,
+        "bias_MeV": -5.7198673537116616
+      },
+      "quartet_only": {
+        "count": 42,
+        "MAE_MeV": 5.640697501729415,
+        "RMSE_MeV": 6.421248591538004,
+        "bias_MeV": -5.202785082180113
+      },
+      "golden_scale": {
+        "count": 42,
+        "MAE_MeV": 4.831208437787444,
+        "RMSE_MeV": 5.315724244412008,
+        "bias_MeV": -4.831208437787444
+      },
+      "anchor_control": {
+        "count": 42,
+        "MAE_MeV": 5.583616878975022,
+        "RMSE_MeV": 5.966380112274026,
+        "bias_MeV": -5.145704459425719
+      },
+      "fixed_offset": {
+        "count": 42,
+        "MAE_MeV": 4.78911926495488,
+        "RMSE_MeV": 5.353199251490712,
+        "bias_MeV": -4.78911926495488
+      },
+      "liquid_drop": {
+        "count": 42,
+        "MAE_MeV": 2.922273326218361,
+        "RMSE_MeV": 3.2501347292763794,
+        "bias_MeV": -2.156701929614955
+      }
+    },
+    "nonmagic": {
+      "XIII": {
+        "count": 509,
+        "MAE_MeV": 1.1823981881587486,
+        "RMSE_MeV": 2.171355647629366,
+        "bias_MeV": -1.145851899796661
+      },
+      "resonance": {
+        "count": 509,
+        "MAE_MeV": 4.513852935415751,
+        "RMSE_MeV": 5.700547421944781,
+        "bias_MeV": -1.0801400009674194
+      },
+      "loops": {
+        "count": 509,
+        "MAE_MeV": 2.852145306581005,
+        "RMSE_MeV": 3.5040810655158396,
+        "bias_MeV": -1.064784777462245
+      },
+      "quartet_only": {
+        "count": 509,
+        "MAE_MeV": 5.1625183050022825,
+        "RMSE_MeV": 6.759619544673071,
+        "bias_MeV": -1.0775848494097866
+      },
+      "golden_scale": {
+        "count": 509,
+        "MAE_MeV": 1.280058981135181,
+        "RMSE_MeV": 2.2842108025761396,
+        "bias_MeV": -1.1380956622695135
+      },
+      "anchor_control": {
+        "count": 509,
+        "MAE_MeV": 4.5138529354157635,
+        "RMSE_MeV": 5.700547421944797,
+        "bias_MeV": -1.0801400009674098
+      },
+      "fixed_offset": {
+        "count": 509,
+        "MAE_MeV": 1.1823981881587486,
+        "RMSE_MeV": 2.1713556476293663,
+        "bias_MeV": -1.1458518997966607
+      },
+      "liquid_drop": {
+        "count": 509,
+        "MAE_MeV": 0.6551569165671463,
+        "RMSE_MeV": 1.6271659878063487,
+        "bias_MeV": 0.463947790866449
+      }
+    }
+  },
+  "diagnostic_gap_MeV": {
+    "best_scale_MeV": -0.01175153257280969,
+    "baseline": 1.4573206658818656,
+    "best_mae": 1.4572891366948713,
+    "best_nonnegative_mae": 1.4573206658818656,
+    "fixed_mae": 4.595395740550936
+  },
+  "gap_bounds": {
+    "all": {
+      "right_derivative_at_zero": 0.0026829851169745795,
+      "any_separable_floor_MeV": 0.45867046004979134,
+      "nearest_baseline_residual_MeV": 0.020423320516329113
+    },
+    "range_4_208": {
+      "right_derivative_at_zero": 0.021956648021651468,
+      "any_separable_floor_MeV": 0.5097934614822098,
+      "nearest_baseline_residual_MeV": 0.020423320516329113
+    },
+    "common_all_masses": {
+      "right_derivative_at_zero": -0.004130565098609518,
+      "any_separable_floor_MeV": 0.35030636883736055,
+      "nearest_baseline_residual_MeV": 0.020423320516329113
+    },
+    "common_208": {
+      "right_derivative_at_zero": 0.01458174018835558,
+      "any_separable_floor_MeV": 0.38409980387612075,
+      "nearest_baseline_residual_MeV": 0.020423320516329113
+    },
+    "magic": {
+      "right_derivative_at_zero": 0.1641928982157817,
+      "any_separable_floor_MeV": 1.1296953058923322,
+      "nearest_baseline_residual_MeV": 1.1341432108425238
+    },
+    "nonmagic": {
+      "right_derivative_at_zero": -0.010643962525756069,
+      "any_separable_floor_MeV": 0.403301022868285,
+      "nearest_baseline_residual_MeV": 0.020423320516329113
+    }
+  },
+  "sample_cases": {
+    "O-16": {
+      "AME": 16.698968999999977,
+      "XIII": -0.1300367874666506,
+      "resonance": 8.556945374263364,
+      "loops": 4.213454293398371,
+      "quartet_only": 8.556945374263364,
+      "golden_scale": 0.8953223672815511,
+      "anchor_control": 8.556945374263393,
+      "fixed_offset": -0.1300367874666506,
+      "liquid_drop": 11.521525956726919
+    },
+    "Ca-40": {
+      "AME": 9.087007999999969,
+      "XIII": -0.02226912816058757,
+      "resonance": -0.5417287894463243,
+      "loops": -0.02226912816058757,
+      "quartet_only": -0.022269128160530727,
+      "golden_scale": -0.08358302397681427,
+      "anchor_control": -0.5417287894463243,
+      "fixed_offset": -0.02226912816058757,
+      "liquid_drop": 4.6402703778659316,
+      "FRDM2012": 7.289999999999964,
+      "HFB14": 8.67999999999995
+    },
+    "Ca-48": {
+      "AME": 5.720896000000039,
+      "XIII": -0.015587370108903542,
+      "resonance": -1.0553164663099892,
+      "loops": -2.187332910541386,
+      "quartet_only": -0.015587370108846699,
+      "golden_scale": -0.13831074255284648,
+      "anchor_control": -1.055316466310103,
+      "fixed_offset": -0.015587370108903542,
+      "liquid_drop": 2.66649274353432,
+      "FRDM2012": 4.029999999999973,
+      "HFB14": 5.689999999999998
+    },
+    "Zn-64": {
+      "AME": 1.9407190000000583,
+      "XIII": 1.8043265616540793,
+      "resonance": 1.804326561654193,
+      "loops": 1.804326561654193,
+      "quartet_only": 1.8043265616539657,
+      "golden_scale": 1.8043265616540793,
+      "anchor_control": 1.8043265616540793,
+      "fixed_offset": 1.8043265616540793,
+      "liquid_drop": 2.5661152544262222,
+      "FRDM2012": 1.4800000000002456,
+      "HFB14": 1.150000000000091
+    },
+    "Sn-132": {
+      "AME": 6.527131999999938,
+      "XIII": -0.0326850316907894,
+      "resonance": -0.4127862353686851,
+      "loops": -2.2044305721233286,
+      "quartet_only": -0.032685031691016775,
+      "golden_scale": -0.0775498928894649,
+      "anchor_control": -0.4127862353684577,
+      "fixed_offset": -0.0326850316907894,
+      "liquid_drop": 0.8215396490393232,
+      "FRDM2012": 5.079999999999927,
+      "HFB14": 6.089999999999918
+    },
+    "Pb-208": {
+      "AME": 4.983103000000028,
+      "XIII": 1.174333924648181,
+      "resonance": -4.2875740045908515,
+      "loops": 1.174333924648181,
+      "quartet_only": -7.5126482370817484,
+      "golden_scale": 0.5296431455751645,
+      "anchor_control": -4.287574004591306,
+      "fixed_offset": 1.174333924648181,
+      "liquid_drop": 0.5765488936021939,
+      "FRDM2012": 3.7400000000002365,
+      "HFB14": 5.110000000000355
+    }
+  },
+  "anchor": {
+    "evaluated_MeV_per_nucleon": 8.735905686875,
+    "XIII_MeV_per_nucleon": 8.756,
+    "corrected_MeV_per_nucleon": 8.648390986735327
+  }
+}
