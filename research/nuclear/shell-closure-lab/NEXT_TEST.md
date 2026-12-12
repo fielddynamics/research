@@ -1,22 +1,13 @@
-# Research task 02 · Can a shell response distinguish particles from holes?
+# Research task 03 · Does the shell itself supply the missing information?
 
-**Status** — Planned. Calculations have not started.
+**Status** — Planned. No coefficients have been estimated.
 
-**Starting evidence** — [Test 06](test-06-tin-asymmetry/) finds a difference of 0.85624 MeV between the two extra heights required at tin-132. The existing shared term predicts the opposite ordering. The two heights have already been examined and serve as a diagnostic.
+[Tests 07](test-07-particle-hole/) and [08](test-08-exchange-bound/) show why the two summed heights are insufficient. The next test should check whether an existing, independently specified shell label changes the predicted mixed differences beyond the information in filling fraction.
 
-## Hypothesis
+## Questions to settle before scoring
 
-A response that retains which boundary is nearer can distinguish the last hole below closure from the first particle above it. A phase-based explanation must supply a rule for that distinction and an energy scale before any numerical claim.
-
-## Implementation checklist
-
-- [ ] Specify a signed particle–hole variable and its behavior at the two shell boundaries. Show how the new coupling follows from the assumed dynamics, identifying any extra assumptions.
-- [ ] Freeze the Test 02 baseline and Test 03 shell endpoints. State any fitted parameters, selection criteria, exclusion rules and treatment of odd counts before scoring.
-- [ ] Reproduce the nine-mass tin calculation. Report both signed residuals and their mean absolute error against the 0.42812 MeV conditional bound. Explain which assumption of the bound changes.
-- [ ] Compare with the direction-blind response, its sign reversal and the conventional mass controls on identical coverage. Report adverse cases and performance away from equal counts.
-- [ ] Reserve an evaluation set independent of model selection where possible. Label all reused data exploratory. Quantify uncertainty from the shared masses before claiming significance.
-- [ ] File the code, row-level data, observations and verdict under a new numbered folder using the [template](TEMPLATE.md). Register it with [the runner](run_lab.py).
-
-## Decision rule
-
-Reproducing only the cadmium side is insufficient. A candidate must obtain the observed ordering and reduce the two-sided error. Evidence for a general improvement also requires performance beyond the tin comparison. Record a negative result if those tests fail.
+- [ ] Identify one mechanism in the repository that distinguishes the shell or species and derive the new response without using a tin residual to choose a coefficient. State explicitly which restriction of Test 08 is lifted.
+- [ ] Specify a matched control that removes that distinction while retaining the same energy scale. Include a charge-only comparison and the fixed three-quarter control from Test 07.
+- [ ] Freeze the observables, exclusions and failure criteria before calculating new results. Treat the four tin contributions as diagnostics and require performance beyond the tin region.
+- [ ] Check whether the new mechanism can account for negative required contributions at lead-208. Report the sign and magnitude even if the model fails.
+- [ ] Use independent evaluations where possible. Keep reused mass comparisons exploratory, document uncertainty and publish adverse cases with predictions in a numbered lab record.

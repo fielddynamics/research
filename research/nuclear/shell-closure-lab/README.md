@@ -1,10 +1,18 @@
 # Nuclear Shell Closure Lab
 
-**Six completed tests · AME2020 · 2,548 nuclei across 110 elements**
+**Eight completed tests · AME2020 · 2,548 nuclei across 110 elements**
 
-[Latest finding](test-06-tin-asymmetry/) · [Tin-132 figure](test-06-tin-asymmetry/tin-132.pdf) · [Data sources](data/SOURCES.md) · [Verification task](TASK.md) · [Next experiment](NEXT_TEST.md)
+[Latest finding](test-08-exchange-bound/) · [Directional trial](test-07-particle-hole/) · [Tin-132 figure](test-07-particle-hole/direction.pdf) · [Data sources](data/SOURCES.md) · [Verification task](TASK.md) · [Next experiment](NEXT_TEST.md)
 
-## What we learned
+## Latest result · Look inside the two totals
+
+The directional occupancy rule in [Test 07](test-07-particle-hole/) reproduces the difference between the two extra tin heights to 0.00244 MeV. On the tellurium side, errors of +0.321 and −0.360 MeV almost cancel. The rule also misses its transfer criterion outside the nine development masses. Across 415 gap changes, its error is 0.28819 MeV, compared with 0.28467 for a constant three-quarter weight. The tin agreement does not justify adopting the new rule.
+
+![Four contributions to the two tin totals](test-07-particle-hole/direction.png)
+
+[**Test 08**](test-08-exchange-bound/) explains a deeper limitation. Exchange the roles of protons and neutrons in one of the two opposite mass comparisons. The resulting occupation inputs are very close. For any bounded exchange-symmetric quadratic response with one fixed phase per side of closure, the normalized outputs can differ by at most **0.06555**. The central masses and frozen baseline require **0.36843**. The result limits this representation. It does not establish a physical phase angle.
+
+## Earlier result · Which side of closure matters?
 
 **Shell occupancy improves gap predictions. The same occupancy measure loses information about which side of a closure a nucleus occupies.** The distinction is visible at tin-132, where cadmium has one fewer proton pair and tellurium has one more.
 
@@ -24,6 +32,8 @@ This discrepancy constrains a whole class of models. With the current shell widt
 | [04 · Shell order](test-04-shell-order/) | How much does the order of shell widths matter? | The inherited sequence ranks first among 24 orders in each sample. Known magic numbers enter as inputs. |
 | [05 · Zinc reference](test-05-zinc-reference/) | Does improved spacing imply better absolute masses? | The unshifted shell term worsens binding error. Preserving the earlier zinc prediction changes the result. |
 | [06 · Tin asymmetry](test-06-tin-asymmetry/) | Can one increasing response explain both neighbors? | The model predicts the wrong ordering of the two sides. |
+| [07 · Directional occupation](test-07-particle-hole/) | Can a signed filling rule recover both sides? | It improves both tin totals but misses the transfer criterion. |
+| [08 · Exchange bound](test-08-exchange-bound/) | Can a symmetric readout recover the underlying contributions? | The required difference exceeds the conditional bound for fixed phases. |
 
 ## Gap errors and binding errors measure different things
 
@@ -41,6 +51,6 @@ From the repository root run the following command with NumPy and Matplotlib ins
 python research/nuclear/shell-closure-lab/run_lab.py --plot
 ~~~
 
-The [runner](run_lab.py) starts from the input tables in a temporary directory, runs the six tests in order and compares 17 numerical files byte for byte. It also checks the eight regenerated figure formats and local links. The original files stay intact. Omit **--plot** for a NumPy-only check. The recorded environment used Python 3.12.14, NumPy 2.3.5 and Matplotlib 3.10.8. Different numerical libraries can change last-digit rounding.
+The [runner](run_lab.py) starts from the input tables in a temporary directory, runs the eight tests in order and compares 22 numerical files byte for byte. It also checks the twelve regenerated figure formats and local links. The original files stay intact. Omit **--plot** for a NumPy-only check. The recorded environment used Python 3.12.14, NumPy 2.3.5 and Matplotlib 3.10.8. Different numerical libraries can change last-digit rounding.
 
-Each folder has a lab record, executable calculation and numerical evidence. Tests 01–03 include the underlying research notes and figures. Tests 04–06 verify selected findings from Test 03 through separate calculations on its mass and gap rows. Those are checks of the same data. The [template](TEMPLATE.md) records how to document a new test.
+Each folder has a lab record, executable calculation and numerical evidence. Tests 01–03 include the underlying research notes and figures. Tests 04–06 verify selected findings from Test 03 through separate calculations on its mass and gap rows. Tests 07–08 decompose the same residuals and propagate nine published mass uncertainties. These are checks of the same evaluation. The [template](TEMPLATE.md) records how to document a new test.
