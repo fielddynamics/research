@@ -6,3 +6,5 @@
 - `paper_xiii_benchmark.csv` records the 81 isotope choices in the Paper XIII embedded comparison with positive binding, together with their archived binding and evaluated mass excess. [Paper XIII sample](https://github.com/fielddynamics/research/blob/dd86965ec548b1dedd0447ddbd7bbbf64ac6157e/papers/13-nuclear-binding-bidirectional-sst/Supplementary/pipelines/nuclear_binding_pipeline.py#L261-L291)
 
 The theoretical models' atomic mass excesses are compared directly with the evaluated atomic masses. This benchmark converts the evaluated and theoretical masses into binding energies using the same AME2020 hydrogen-atom and neutron mass excesses. All matches use the integer pair $(Z,N)$.
+
+- `ame2020-tin-uncertainties.csv` keeps mass excesses and their reported uncertainties in keV for the nine nuclei with Z = 48, 50, 52 and N = 80, 82, 84. [The extractor](../test-07-particle-hole/extract_uncertainties.py) checks the original AME2020 digest above and reads the two fixed-width fields. This extract contains marginal uncertainties only.

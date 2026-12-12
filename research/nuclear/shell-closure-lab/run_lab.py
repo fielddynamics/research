@@ -1,4 +1,4 @@
-"""Run the six experiments without overwriting the reference results."""
+"""Run the experiments without overwriting the reference results."""
 import argparse
 import os
 from pathlib import Path
@@ -16,6 +16,7 @@ PROGRAMS = [
     ("test-04-shell-order", "verify_order.py"),
     ("test-05-zinc-reference", "verify_reference.py"),
     ("test-06-tin-asymmetry", "verify_tin.py"),
+    ("test-07-particle-hole", "verify_direction.py"),
 ]
 
 
