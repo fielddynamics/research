@@ -6,6 +6,8 @@
 
 **Tests 21–25** · [One-page report](shell-lab-21-25.pdf) · [Plan and findings](TETB_PLAN.md) · [Frozen analysis](test-25-chamber-transfer/PROTOCOL.md)
 
+**[Field closure and BBP synthesis](CLOSURE_AND_BBP.md)** · [Original plan for Tests 21–25](reports/original-plan-21-25.md) · [Combined report for Tests 30–33](reports/axis-and-mev-30-33.pdf)
+
 **Test 54** · [BBP at the octahedral core](test-54-bbp-core/) · [Endpoint and diagonal current diagram](test-54-bbp-core/bbp-core.pdf)
 
 **Test 53** · [100,000 actual π coverages](test-53-pi-100k/) · [Report](test-53-pi-100k/pi-100k.pdf) · [Every period](test-53-pi-100k/pi-periods.csv)
@@ -26,7 +28,7 @@
 
 **Test 33** · [The 1, 3, 3, 1 body diagonal](test-33-diagonal-parity/) · [Axis diagram](test-33-diagonal-parity/diagonal.pdf)
 
-## Latest results · What does one more neutron change?
+## Tests 30–32 · What does one more neutron change?
 
 [Tests 30–31 diagram](test-31-two-input-screen/origin-neighbors.pdf) · [Quartet diagram](test-32-alpha-steps/alpha-steps.pdf)
 

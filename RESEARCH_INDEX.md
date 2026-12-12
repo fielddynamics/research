@@ -37,6 +37,7 @@ This is MOND's "simple" interpolating function, but here it is not chosen: the e
 - [Isobar error floors for nuclear binding](proofs/isobar-error-floor/)
 - [Isobar contrast bounds and the Stage VII charge response](research/isobar-contrast/)
 - [Nuclear Shell Closure Lab · Fifty-four numbered tests of binding, shell gaps and particle–hole asymmetry](research/nuclear/shell-closure-lab/)
+- [Field closure and BBP synthesis · Oxygen thresholds, π coverage and octahedral currents](research/nuclear/shell-closure-lab/CLOSURE_AND_BBP.md)
 - [BBP near poles, six equal weights and body-diagonal current](research/nuclear/shell-closure-lab/test-54-bbp-core/) · [Diagram](research/nuclear/shell-closure-lab/test-54-bbp-core/bbp-core.pdf)
 - [100,000 verified octal π periods and matched random control](research/nuclear/shell-closure-lab/test-53-pi-100k/) · [Report](research/nuclear/shell-closure-lab/test-53-pi-100k/pi-100k.pdf)
 - [Closure resets · Three-branch balance and address memory](research/nuclear/shell-closure-lab/test-51-address-memory/) · [Diagram](research/nuclear/shell-closure-lab/test-51-address-memory/resets.pdf)
