@@ -1,0 +1,3 @@
+# Test 38 · Can a neighboring winding field supply the missing parity?
+
+Reconstruct the published full and central-mediated Flower bonds in the Test 35 indexing. Launch the existing eight-ring initial state with an empty receiver. Separate any parity already present from parity generated during propagation. Derive the leading orders in time for parity and the receiving Origin, including orientation and balanced incidence. Test direct two-cell and periodic 54-cell propagation with unchanged unit hopping and the published dimensionless 0 to 8 interval. Compare the four-layer gain shape from the Test 34 measurements with layer-averaged core intensities, explicitly as a conditional readout.
