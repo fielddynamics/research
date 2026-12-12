@@ -28,6 +28,7 @@ PROGRAMS = [
     ("test-16-interaction-map", "verify_map.py"),
     ("test-17-element-transfer", "verify_transfer.py"),
     ("test-18-missing-masses", "verify_recovery.py"),
+    ("test-19-parity-transfer", "verify_parity.py"),
 ]
 
 
