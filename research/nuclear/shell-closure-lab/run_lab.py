@@ -32,6 +32,7 @@ PROGRAMS = [
     ("test-20-tetb-chamber", "verify_chamber.py"),
     ("test-21-junction-strength", "verify_weights.py"),
     ("test-22-boundary-response", "verify_response.py"),
+    ("test-23-species-packing", "verify_species.py"),
 ]
 
 
