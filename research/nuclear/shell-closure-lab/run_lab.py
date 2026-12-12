@@ -33,6 +33,7 @@ PROGRAMS = [
     ("test-21-junction-strength", "verify_weights.py"),
     ("test-22-boundary-response", "verify_response.py"),
     ("test-23-species-packing", "verify_species.py"),
+    ("test-24-alpha-thresholds", "verify_thresholds.py"),
 ]
 
 

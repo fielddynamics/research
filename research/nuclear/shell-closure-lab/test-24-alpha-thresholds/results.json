@@ -1,0 +1,34 @@
+{
+  "oxygen_ceiling_if_beryllium_unbound": 5.8985832760327455,
+  "carbon_alpha": {
+    "observed": 7.16191804,
+    "sigma_ind": 3.3541019662496847e-07,
+    "sigma_max": 4.5e-07,
+    "baseline": 9.106360535138094,
+    "slope": -0.6787878787878787
+  },
+  "required_intervals": {
+    "interior": {
+      "sign_lower": 8.404805349450186,
+      "sign_upper": 10.121700980225343,
+      "be_oxygen_improvement_upper": 8.805158473306069,
+      "extension_improvement_upper": 8.768462252431053,
+      "joint_feasible": true
+    },
+    "rewired": {
+      "sign_lower": 9.274267971807102,
+      "sign_upper": 10.448207463458418,
+      "be_oxygen_improvement_upper": 8.805158473306069,
+      "extension_improvement_upper": 8.803638328646583,
+      "joint_feasible": false
+    }
+  },
+  "baseline_extension_MAE": 17.131773388838237,
+  "exact_scale_available": false,
+  "floor_on_largest_development_error": {
+    "interior": 2.3145355531492777,
+    "rewired": 2.6106579289842466,
+    "all_bonds": 4.225834261939878,
+    "outside_bonds": 6.4955014786287135
+  }
+}
