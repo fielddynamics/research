@@ -1,0 +1,8 @@
+# Test 19 · Frozen extension to odd inventories
+
+The valence rule was singled out after the even-even comparison in Tests 17–18. Freeze it before computing odd-inventory scores. Previous lab studies inspected some odd nuclei. These rows are disjoint from the 663 nuclei of Tests 16–18. This is a retrospective test on the same evaluation.
+
+- Use the three other parity lattices separately. Take all complete width-two Test 13 comparisons. Use every center with six measured members, regardless of center availability. Include equal inventories and show the subset of comparisons avoiding them.
+- Use Test 03 linear averaging over adjacent integer pair counts for each odd inventory. Apply harmonic sharing of the nearest-boundary pair distances. Use only the corresponding Test 17 coefficient learned from even-even training outside the center's element band. For mass recovery the coefficient is fixed by the target's band for every operand. Fit nothing to odd masses.
+- Compare with the same Test 02 baseline, zero sharing, fixed three-quarter parabolic sharing, and the same fixed coefficient on valence distance. Add a sensitivity check shifting every interior pair endpoint by one in either direction with fixed endpoints at 0 and 92. Never choose the shifts as a new fit.
+- To advance, require the frozen learned valence rule to beat both zero and constant parabolic sharing on pooled six-point MAE and pooled local missing-binding MAE and on both metrics within at least two of three parity groups. Report RMSE, signed errors, all counts and subgroup failures. Keep the previous model unchanged even if this passes.
