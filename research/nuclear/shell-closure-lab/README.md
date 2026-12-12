@@ -1,12 +1,20 @@
 # Nuclear Shell Closure Lab
 
-**Twenty-five completed tests · AME2020 · 2,548 nuclei across 110 elements**
+**Twenty-eight completed tests · AME2020 · 2,548 nuclei across 110 elements**
 
 [Tetrahedral rotation](test-09-tetrahedral-phase/) · [Third-turn bound](test-10-third-turn-bound/) · [Tin-132 figure](test-09-tetrahedral-phase/tetrahedral-phase.pdf) · [Data sources](data/SOURCES.md) · [Verification task](TASK.md) · [Completed tasks 11–15](NEXT_TEST.md)
 
 **Tests 21–25** · [One-page report](shell-lab-21-25.pdf) · [Plan and findings](TETB_PLAN.md) · [Frozen analysis](test-25-chamber-transfer/PROTOCOL.md)
 
-## Latest result · What does the interior predict?
+## Latest result · Can the chamber account for binding in MeV?
+
+[Tests 26–28 in one page](shell-lab-26-28.pdf) · [Threshold comparison](test-26-orbit-energies/penalties.pdf) · [Four-mass check](test-27-quartet-curvature/curvature.pdf) · [Equilibrium proof](test-28-equilibrium-bound/)
+
+**Local balance gives an exact count.** In the 64-cell sector at A = 4m and equal proton and neutron counts, each minimum mask has floor(4m/5) active quartets. The mean responses of the two rank-17 rules are 8/9 and 7/9 times this count. Using Paper XI’s scale per response unit as a trial conversion increases total binding MAE over the 472 eligible nuclei from 6.194 MeV to 16.068–18.620 MeV across the four variants.
+
+**The result depends on how configurations change.** Keeping states fixed under restriction to smaller subsets leaves a four-mass discrepancy of −6.535 MeV beyond Test 02, even with arbitrary pair correlations. Allowing equilibrium rearrangement under the two proposed penalties changes the constraint. A polynomial certificate shows that fitting Be-8 and C-12 would still leave the oxygen threshold at least 0.516 MeV too high in both equilibrium conventions. These are conditional limits on the proposed energy rules.
+
+## Tests 21–25 · What does the interior predict?
 
 **Equal contact costs allow recursive packing at every count.** At six occupied cells the interior cost must be at least the exterior cost. At seven it must be at most that cost. A second choice of twelve links passes the same test, so this result alone cannot identify the chamber geometry.
 
@@ -114,6 +122,9 @@ This discrepancy constrains a whole class of models. With the current shell widt
 | [23 · Species packing](test-23-species-packing/) | Does geometry fix the species response? | 2,062 of 2,145 inventories admit different values. Uniform averaging gives a quadratic term. |
 | [24 · Alpha thresholds](test-24-alpha-thresholds/) | Can the same penalty reproduce Be-8 and O-16? | Be-8 breakup forces an oxygen shortfall above 8.538 MeV. |
 | [25 · Transfer limits](test-25-chamber-transfer/) | Does the quadratic law explain the required corrections? | Two mass-62 contrasts contradict it even with a free coefficient at that mass. |
+| [26 · Orbit energies](test-26-orbit-energies/) | Can contact or exchange supply the missing energy? | Both locally balanced means follow the same count. The trial conversion worsens both pooled errors. |
+| [27 · Quartet curvature](test-27-quartet-curvature/) | Can fixed correlated states account for the oxygen residual? | Restricting a common quadratic state leaves a discrepancy of −6.535 MeV in a four-mass combination. |
+| [28 · Equilibrium bound](test-28-equilibrium-bound/) | Does rearrangement under both penalties evade the limitation? | A polynomial inequality excludes the three exact thresholds at any positive common temperature. |
 
 ## Gap errors and binding errors measure different things
 
@@ -131,6 +142,6 @@ From the repository root run the following command with NumPy, SymPy and Matplot
 python research/nuclear/shell-closure-lab/run_lab.py --plot
 ~~~
 
-The [runner](run_lab.py) starts from the input tables in a temporary directory, runs all 25 tests in order and compares 84 numerical files byte for byte. It also checks the formats of 30 regenerated figures and both summary PDFs ([11–15](make_summary.py), [21–25](make_chamber_summary.py)) and local links. The original files stay intact. Omit **--plot** to skip rendering. The recorded environment used Python 3.12.14, NumPy 2.3.5, SymPy 1.14.0 and Matplotlib 3.10.8. Different numerical libraries can change last-digit rounding.
+The [runner](run_lab.py) starts from the input tables in a temporary directory, runs all 28 tests in order and compares 97 numerical files byte for byte. It also checks the formats of 34 regenerated figures and three summary PDFs ([11–15](make_summary.py), [21–25](make_chamber_summary.py), [26–28](make_energy_summary.py)) and local links. The original files stay intact. Omit **--plot** to skip rendering. The recorded environment used Python 3.12.14, NumPy 2.3.5, SymPy 1.14.0 and Matplotlib 3.10.8. Different numerical libraries can change last-digit rounding.
 
-Each folder has a lab record, executable calculation and numerical evidence. Tests 01–03 include the underlying research notes and figures. Tests 04–06 verify selected findings from Test 03 through separate calculations on its mass and gap rows. Tests 07–08 decompose the same residuals and propagate nine published mass uncertainties. Tests 09–10 compare geometric phase hypotheses and derive conditional bounds. Tests 11–15 distinguish geometry, current, spectral counts and mass predictions. Tests 16–19 map the complete set of contrasts and check transfer across elements and parity groups. These are checks of the same evaluation. Tests 20–23 investigate contact geometry, boundary response and species placement. Tests 24–25 check the resulting one-sector law against AME2020. Optional re-extraction of the operators also requires SciPy. The [template](TEMPLATE.md) records how to document a new test.
+Each folder has a lab record, executable calculation and numerical evidence. Tests 01–03 include the underlying research notes and figures. Tests 04–06 verify selected findings from Test 03 through separate calculations on its mass and gap rows. Tests 07–08 decompose the same residuals and propagate nine published mass uncertainties. Tests 09–10 compare geometric phase hypotheses and derive conditional bounds. Tests 11–15 distinguish geometry, current, spectral counts and mass predictions. Tests 16–19 map the complete set of contrasts and check transfer across elements and parity groups. These are checks of the same evaluation. Tests 20–23 investigate contact geometry, boundary response and species placement. Tests 24–25 check the resulting one-sector law against AME2020. Tests 26–28 examine charge correlations, the MeV conversion and equilibrium rearrangement. Optional re-extraction of the operators also requires SciPy. The [template](TEMPLATE.md) records how to document a new test.

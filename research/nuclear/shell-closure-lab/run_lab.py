@@ -96,7 +96,8 @@ def main(draw):
             print(f"PASS  {folder}  ({len(outputs)} numerical files)")
         if draw:
             for script, pdf in [("make_summary.py", "shell-lab-11-15.pdf"),
-                                ("make_chamber_summary.py", "shell-lab-21-25.pdf")]:
+                                ("make_chamber_summary.py", "shell-lab-21-25.pdf"),
+                                ("make_energy_summary.py", "shell-lab-26-28.pdf")]:
                 shutil.copyfile(ROOT / script, work / script)
                 subprocess.run([sys.executable, script], cwd=work, env=env, check=True)
                 if not (work / pdf).read_bytes().startswith(b"%PDF-"):
