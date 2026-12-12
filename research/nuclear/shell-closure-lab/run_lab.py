@@ -42,6 +42,7 @@ PROGRAMS = [
     ("test-30-origin-neighbors", "verify_neighbors.py"),
     ("test-31-two-input-screen", "verify_screen.py"),
     ("test-32-alpha-steps", "verify_steps.py"),
+    ("test-33-diagonal-parity", "verify_axis.py"),
 ]
 
 
