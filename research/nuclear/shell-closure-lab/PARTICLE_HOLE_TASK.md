@@ -1,6 +1,6 @@
 # Research task 02 · Can a shell response distinguish particles from holes?
 
-**Status** — Completed in [Test 07](test-07-particle-hole/) and [Test 08](test-08-exchange-bound/). The local criteria passed and the transfer criterion failed. [Next task](NEXT_TEST.md).
+**Status** — Completed in [Test 07](test-07-particle-hole/) and [Test 08](test-08-exchange-bound/). The local criteria passed and the transfer criterion failed. [Distinguished-port follow-up](NEXT_TEST.md).
 
 **Starting evidence** — [Test 06](test-06-tin-asymmetry/) finds a difference of 0.85624 MeV between the two extra heights required at tin-132. The existing shared term predicts the opposite ordering. The two heights have already been examined and serve as a diagnostic.
 

@@ -21,4 +21,4 @@ Future tests should record their primary comparison, decision rule and proposed 
 
 ## Verification
 
-Run **python research/nuclear/shell-closure-lab/run_lab.py --plot** from the repository root. The [lab index](README.md) links the original six tests and the [particle–hole follow-up](PARTICLE_HOLE_TASK.md). The [next task](NEXT_TEST.md) is separate and remains open.
+Run **python research/nuclear/shell-closure-lab/run_lab.py --plot** from the repository root. The [lab index](README.md) links the original six tests and the [particle–hole follow-up](PARTICLE_HOLE_TASK.md). The [distinguished-port task](NEXT_TEST.md) is complete.
