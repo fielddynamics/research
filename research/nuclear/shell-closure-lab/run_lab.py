@@ -21,6 +21,7 @@ PROGRAMS = [
     ("test-09-tetrahedral-phase", "verify_tetrahedral_phase.py"),
     ("test-10-third-turn-bound", "verify_third_turn.py"),
     ("test-11-three-faces", "verify_faces.py"),
+    ("test-12-dynamic-throat", "verify_throat.py"),
 ]
 
 
