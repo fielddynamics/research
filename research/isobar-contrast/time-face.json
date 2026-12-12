@@ -1,0 +1,229 @@
+{
+  "chamber": {
+    "max_directional_error": 1.3572476476042539e-13,
+    "max_origin_error": 2.299671654751047e-13,
+    "fractions": {
+      "192": {
+        "aligned": 0.25,
+        "opposed": 0.25,
+        "rotating": 1.0
+      },
+      "208": {
+        "aligned": 0.057692307692307696,
+        "opposed": 0.5192307692307693,
+        "rotating": 0.9807692307692307
+      },
+      "256": {
+        "aligned": 0.0,
+        "opposed": 0.75,
+        "rotating": 0.9375
+      }
+    }
+  },
+  "paper_XIII": {
+    "first_third": 208,
+    "interpolated": 207.87349535999815,
+    "third_minus_second_keV_per_nucleon": {
+      "192": 61.85462956566413,
+      "207": 2.724723450302915,
+      "208": -0.3946101776498745
+    }
+  },
+  "measurements": {
+    "stable_labels_193_to_224": [
+      "193Ir",
+      "194Pt",
+      "195Pt",
+      "196Pt",
+      "198Pt",
+      "197Au",
+      "196Hg",
+      "198Hg",
+      "199Hg",
+      "200Hg",
+      "201Hg",
+      "202Hg",
+      "204Hg",
+      "203Tl",
+      "205Tl",
+      "206Pb",
+      "207Pb",
+      "208Pb"
+    ],
+    "at_192": [
+      {
+        "Z": 76,
+        "N": 116,
+        "symbol": "Os",
+        "A": 192,
+        "Q_MeV": [
+          0.360661,
+          -0.49126
+        ],
+        "jump_MeV": -0.851921,
+        "total_half_life_and_first_mode": [
+          "STABLE",
+          "6.0 Y B-"
+        ]
+      },
+      {
+        "Z": 78,
+        "N": 114,
+        "symbol": "Pt",
+        "A": 192,
+        "Q_MeV": [
+          2.42386,
+          1.522808
+        ],
+        "jump_MeV": -0.901052,
+        "total_half_life_and_first_mode": [
+          "STABLE",
+          "STABLE"
+        ]
+      },
+      {
+        "Z": 80,
+        "N": 112,
+        "symbol": "Hg",
+        "A": 192,
+        "Q_MeV": [
+          3.384573,
+          2.697636
+        ],
+        "jump_MeV": -0.686937,
+        "total_half_life_and_first_mode": [
+          "4.85 h EC",
+          "447 Y EC"
+        ]
+      },
+      {
+        "Z": 82,
+        "N": 110,
+        "symbol": "Pb",
+        "A": 192,
+        "Q_MeV": [
+          5.221589,
+          4.737843
+        ],
+        "jump_MeV": -0.483746,
+        "total_half_life_and_first_mode": [
+          "3.5 m EC+B+",
+          "10.7 m EC+B+"
+        ]
+      },
+      {
+        "Z": 84,
+        "N": 108,
+        "symbol": "Po",
+        "A": 192,
+        "Q_MeV": [
+          7.319625,
+          6.987074
+        ],
+        "jump_MeV": -0.332551,
+        "total_half_life_and_first_mode": [
+          "32.2 ms A",
+          "0.392 s A"
+        ]
+      }
+    ],
+    "at_N126": [
+      {
+        "Z": 82,
+        "N": 126,
+        "symbol": "Pb",
+        "A": 208,
+        "Q_MeV": [
+          0.516713,
+          3.792383
+        ],
+        "jump_MeV": 3.27567,
+        "total_half_life_and_first_mode": [
+          "STABLE",
+          "22.20 Y B-"
+        ],
+        "chain_steps": 17,
+        "peak_N": 126,
+        "same_A_controls": 4,
+        "margin_over_largest_control_MeV": 3.083832
+      },
+      {
+        "Z": 84,
+        "N": 126,
+        "symbol": "Po",
+        "A": 210,
+        "Q_MeV": [
+          5.40753,
+          8.954195
+        ],
+        "jump_MeV": 3.546665,
+        "total_half_life_and_first_mode": [
+          "138.376 d A",
+          "294.3 ns A"
+        ],
+        "chain_steps": 16,
+        "peak_N": 126,
+        "same_A_controls": 4,
+        "margin_over_largest_control_MeV": 3.320581
+      },
+      {
+        "Z": 86,
+        "N": 126,
+        "symbol": "Rn",
+        "A": 212,
+        "Q_MeV": [
+          6.385072,
+          9.20848
+        ],
+        "jump_MeV": 2.823408,
+        "total_half_life_and_first_mode": [
+          "23.9 m A",
+          "259 ns A"
+        ],
+        "chain_steps": 16,
+        "peak_N": 126,
+        "same_A_controls": 3,
+        "margin_over_largest_control_MeV": 2.58253
+      },
+      {
+        "Z": 88,
+        "N": 126,
+        "symbol": "Ra",
+        "A": 214,
+        "Q_MeV": [
+          7.272588,
+          9.525769
+        ],
+        "jump_MeV": 2.253181,
+        "total_half_life_and_first_mode": [
+          "2.438 s A",
+          "182 ns A"
+        ],
+        "chain_steps": 15,
+        "peak_N": 126,
+        "same_A_controls": 3,
+        "margin_over_largest_control_MeV": 2.007974
+      },
+      {
+        "Z": 90,
+        "N": 126,
+        "symbol": "Th",
+        "A": 216,
+        "Q_MeV": [
+          8.072384,
+          9.849091
+        ],
+        "jump_MeV": 1.776707,
+        "total_half_life_and_first_mode": [
+          "26.0 ms A",
+          "122 ns A"
+        ],
+        "chain_steps": 14,
+        "peak_N": 126,
+        "same_A_controls": 4,
+        "margin_over_largest_control_MeV": 1.532527
+      }
+    ],
+    "Po_210_to_212_half_life_ratio": 40624146788990.83
+  }
+}

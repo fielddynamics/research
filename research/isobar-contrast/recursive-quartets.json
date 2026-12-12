@@ -1,0 +1,260 @@
+{
+  "filtered_roots": {
+    "1": {
+      "pole": -5.511594293833959,
+      "polynomial": "-54*t**7 - 147*t**6 + 1368*t**5 + 1421*t**4 - 9052*t**3 - 636*t**2 + 12552*t - 3008",
+      "off_diag": -0.27972300155057944
+    },
+    "-1": {
+      "pole": -5.040470961375885,
+      "polynomial": "54*t**7 + 69*t**6 - 1440*t**5 - 307*t**4 + 9200*t**3 - 1716*t**2 - 12504*t + 3904",
+      "off_diag": 0.23139642076449546
+    }
+  },
+  "scan": {
+    "full": {
+      "peak": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        32,
+        36,
+        40,
+        42,
+        48,
+        52,
+        56,
+        60
+      ],
+      "peak_1e_7": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        32,
+        36,
+        40,
+        42,
+        48,
+        52,
+        56,
+        60
+      ],
+      "peak_1e_11": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        32,
+        36,
+        40,
+        42,
+        48,
+        52,
+        56,
+        60
+      ],
+      "time_mean_return": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        44,
+        48,
+        56,
+        60
+      ],
+      "matches": [
+        8
+      ],
+      "on_quartet_boundaries": 13
+    },
+    "filtered": {
+      "peak": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60
+      ],
+      "peak_1e_7": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60
+      ],
+      "peak_1e_11": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60
+      ],
+      "time_mean_return": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60
+      ],
+      "matches": [
+        8
+      ],
+      "on_quartet_boundaries": 15
+    }
+  },
+  "depths": {
+    "1": {
+      "1": {
+        "multiplicity": 2,
+        "invariant": 0,
+        "synchronized_weight": 0.9928609073067338
+      },
+      "-1": {
+        "multiplicity": 3,
+        "invariant": 1,
+        "synchronized_weight": 1.743134224889369e-30,
+        "one_hand_rank": 3,
+        "both_hands_rank": 3,
+        "invariant_one_hand": 1,
+        "invariant_both_hands": 1,
+        "alternating_sign_weight": 0.4967189250134088,
+        "best_walsh_weight": 0.4967189250134096,
+        "max_one_hand_weight": 0.4967189250134093
+      },
+      "full": {
+        "peak": 0.9867505927247346,
+        "distances_to_filtered_poles": [
+          0.06646243486721293,
+          0.05399238567095033
+        ]
+      },
+      "twisted": {
+        "peak": 0.9867505927247346,
+        "distances_to_filtered_poles": [
+          0.06646243486721293,
+          0.05399238567095033
+        ]
+      }
+    },
+    "2": {
+      "1": {
+        "multiplicity": 14,
+        "invariant": 4,
+        "synchronized_weight": 0.9928609073067338
+      },
+      "-1": {
+        "multiplicity": 15,
+        "invariant": 5,
+        "synchronized_weight": 1.5740206798112211e-30,
+        "one_hand_rank": 12,
+        "both_hands_rank": 15,
+        "invariant_one_hand": 4,
+        "invariant_both_hands": 5,
+        "alternating_sign_weight": 0.4967189250134088,
+        "best_walsh_weight": 0.5243144208474875,
+        "max_one_hand_weight": 0.5519099166815657
+      },
+      "full": {
+        "peak": 0.7747685184142701,
+        "distances_to_filtered_poles": [
+          0.07811664938094065,
+          0.02395029833012874
+        ]
+      },
+      "twisted": {
+        "peak": 0.6468469360179112,
+        "distances_to_filtered_poles": [
+          0.07805768559334236,
+          0.023721427250776195
+        ]
+      }
+    },
+    "3": {
+      "1": {
+        "multiplicity": 62,
+        "invariant": 20,
+        "synchronized_weight": 0.9928609073067338
+      },
+      "-1": {
+        "multiplicity": 63,
+        "invariant": 21,
+        "synchronized_weight": 1.6341219523100574e-30,
+        "one_hand_rank": 48,
+        "both_hands_rank": 63,
+        "invariant_one_hand": 16,
+        "invariant_both_hands": 21,
+        "alternating_sign_weight": 0.4967189250134088,
+        "best_walsh_weight": 0.5289136701531671,
+        "max_one_hand_weight": 0.5519099166815657
+      },
+      "full": {
+        "peak": 0.5430845406669269,
+        "distances_to_filtered_poles": [
+          0.08108945844686666,
+          0.0029869201572232384
+        ]
+      },
+      "twisted": {
+        "peak": 0.5692656372506368,
+        "distances_to_filtered_poles": [
+          0.08103796431175869,
+          0.0032240157641778566
+        ]
+      }
+    }
+  }
+}

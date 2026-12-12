@@ -1,5 +1,49 @@
 # What the 21 invariant contrasts can store
 
+The [recursive quartet network](RECURSIVE_QUARTETS.md) derives the 21 invariant loop modes, tests which polarizations drive them and compares 128 spectra with shell positions.
+
+The [packing and resonance test](PACKING_RESONANCE.md) compares seven shell closures with recursive tetrahedral counts and follows four circular inputs through all 144 internal coordinates.
+
+The [six-link calculation](TETRAHEDRAL_DRIVE.md) tests when four synchronized rotations cancel at the center and checks whether their pair interactions can also bind carbon.
+
+The [four-vortex impedance calculation](VORTEX_IMPEDANCE.md) derives the circular transfer, a phase reversal that swaps two local responses, and the maximum binding available through passive redistribution.
+
+The [local and shared settlement test](RETAINED_SETTLEMENT.md) derives a binding inequality for four cells with conserved inventories and tests it against the carbon and oxygen mass difference.
+
+The [receiver energy bound](RECEIVER_ENERGY.md) derives the interaction between four incoming cells, tests Gaussian overlaps at fixed size and compares the available binding with Be-8, C-12 and O-16.
+
+The [four incoming cells calculation](FOUR_READS.md) tests which inputs one receiver can distinguish and how changing geometry versus arrival order affects a four-alpha kinetic energy term.
+
+The [nuclear loading test](LOADING_SCALE.md) derives the pulse energy and tests conversions from the Paper XIII walk against seven shell counts and 551 AME2020 neutron gaps.
+
+The [subgate pulse and stability test](GATE_PULSES.md) derives when the three subgates pulse together, measures growth of disturbances in the other chamber and compares the onset laws in Stages VII and IX.
+
+The [nested gate calculation](NESTED_GATES.md) treats the entire fourth face as a gate. It derives its response to the three local subgates and finds the unique initial pattern on three faces that keeps the fourth faces empty in Stage IX.
+
+The [three-arm resonance test](ARM_RESONANCE.md) checks all eight minimum paths and all 384 one-tile extensions in a two-chamber refinement. It separates center excitation from confinement to a path.
+
+The [unfolded tetrahedron](UNFOLDED_FILL.md) gives a synchronized three-face filling rule and a conditional 16-tile minimum for connecting the three edges of a 64-tile fourth face to its center.
+
+The [three-face balance and decay test](TIME_FACE.md) separates directional loss from flow through the Origin. It compares the sector boundary at 192 with changes in alpha-decay energy across five isotope chains at neutron number 126.
+
+The [oxygen-16 configuration calculation](OXYGEN_CONFIGURATION.md) asks what four alpha clusters can form without assigning an arrival order. It proves a fixed-radius overlap maximum within a Gaussian model and checks the projected states numerically.
+
+The [chamber reduction and gate sequence calculation](CHAMBER_REDUCTION.md) splits the nonlinear dynamics into blocks of size three or smaller and compares every order of twelve weak pulses. It separates what follows from the fill counts from what depends on the earlier pulse phases.
+
+The [bottom-to-top calculation](AXIAL_READ.md) follows an incomplete lower face through the shared Origin and the two rings of intermediate face centers. It tests when a gate vacancy reverses the response to the order of loading.
+
+The [circulating face calculation](CIRCULATING_FACE.md) finds an exact three-side response in Stage VII. A pulse on one side initially increases one neighbor and decreases the other. Reversing circulation reverses the selection.
+
+The [three-side competition test](SIDE_COMPETITION.md) uses the Stage VII dynamics to distinguish the cost of loading a neighbor from the direction of flow after a pulse. It also tests a conditional static face correction on the 456 neutron gaps.
+
+The [three-sweep calculation](THREE_SWEEPS.md) scores each grade on 456 neutron gaps. It derives a four-child cancellation, a three-entry rotation pattern and a ceiling on the Sn–Te contrast for any fixed normalized positive quadratic response.
+
+The [odd-proton test](PAIR_RESPONSE.md) checks what happens halfway through each pair. Seven of eight steps after tin and lead exceed the limit for opposite pulses in one four-child block. The same calculation gives a sign test for the U-218 extrapolation.
+
+The [cross-element walk comparison](WALK_TRANSFER.md) tests whether adding proton pairs after Sn-132 and Pb-208 changes the neutron gap in the same way. It includes a calculation with both target elements withheld and an extrapolation to U-218.
+
+The [full Stage VII calculation](PARITY_RESPONSE.md) finds an exact frequency match and a family of minimum-energy states with different chamber imbalances. It measures the cost of moving central occupation at fixed imbalance and gives a half-period exchange test for any proposed conserved charge.
+
 The proposed isobar correction gives a concrete test for the charge-storage problem. In the four-carrier Stage VII reduction, a charge displacement changes the **central versus lateral tile population**. That direction survives the full projector and belongs to grade two. The grade-one truncation discards it. The projector supplies a measurable direction. The energy coefficient and its physical sign still need a microscopic derivation.
 
 The nuclear application also has an order-independent limitation. Under the proposed signed binary remainder rule, even an optimal choice of address sequence cannot reproduce the measured tin–tellurium contrast at the stated normalization. Both results use the same projector. [Proof 23, address geometry](../../proofs/recursive-triforce-closure/) · [Proof 26, Theorems 5–6](../../proofs/recursive-field-closure-response/PROOF_26.md) · [Proof 28, experimental sample](../../proofs/isobar-error-floor/)
@@ -60,6 +104,8 @@ $$
 adds curvature \(a^2/(1/k+6/C)\). Free redistribution can screen the entire cost. In this extended model, even arbitrarily large \(C\) requires \(k>212.111618\) for a sign change at finite \(C\). Measuring the energy cost of central-to-lateral transfer at fixed total occupation would test whether this mechanism survives further relaxation. Neither stiffness was fitted to helium.
 
 ## Nuclear test with the bulk envelope eliminated
+
+The [post-alpha benchmark](ALPHA_ISOBARS.md) tests all 12,262 same-mass pairs in the extended sample. It gives a sharp bound for the proposed excess walk and isolates the mass-132 signal using steps of two protons and two neutrons.
 
 For the numerical convention in *An Isobar Residual from the Ordinary-Sector Contrast of the Recursive Field Closure Read*, take the signed binary difference of the two remainder occupancies, each on the same 64-address ledger. With \(z=Z\bmod64,\ n=N\bmod64\), let \(b=u_z-v_n\). Use the attached coefficient
 

@@ -1,0 +1,971 @@
+{
+  "inventory": [
+    {
+      "n": 1,
+      "raw": 2,
+      "sierpinski": 2,
+      "masked_gate": 2,
+      "gated": 2,
+      "increment": 2
+    },
+    {
+      "n": 2,
+      "raw": 8,
+      "sierpinski": 8,
+      "masked_gate": 8,
+      "gated": 8,
+      "increment": 6
+    },
+    {
+      "n": 3,
+      "raw": 20,
+      "sierpinski": 14,
+      "masked_gate": 14,
+      "gated": 20,
+      "increment": 12
+    },
+    {
+      "n": 4,
+      "raw": 40,
+      "sierpinski": 32,
+      "masked_gate": 22,
+      "gated": 28,
+      "increment": 8
+    },
+    {
+      "n": 5,
+      "raw": 70,
+      "sierpinski": 38,
+      "masked_gate": 36,
+      "gated": 50,
+      "increment": 22
+    },
+    {
+      "n": 6,
+      "raw": 112,
+      "sierpinski": 56,
+      "masked_gate": 46,
+      "gated": 82,
+      "increment": 32
+    },
+    {
+      "n": 7,
+      "raw": 168,
+      "sierpinski": 74,
+      "masked_gate": 64,
+      "gated": 126,
+      "increment": 44
+    },
+    {
+      "n": 8,
+      "raw": 240,
+      "sierpinski": 128,
+      "masked_gate": 90,
+      "gated": 184,
+      "increment": 58
+    }
+  ],
+  "gaps": {
+    "local": {
+      "2": {
+        "eligible": 0,
+        "peaks": 0,
+        "median_prominence_MeV": null,
+        "peak_proton_counts": []
+      },
+      "4": {
+        "eligible": 0,
+        "peaks": 0,
+        "median_prominence_MeV": null,
+        "peak_proton_counts": []
+      },
+      "6": {
+        "eligible": 2,
+        "peaks": 1,
+        "median_prominence_MeV": 3.054784279999999,
+        "peak_proton_counts": [
+          6
+        ]
+      },
+      "8": {
+        "eligible": 3,
+        "peaks": 1,
+        "median_prominence_MeV": -1.3037104999999998,
+        "peak_proton_counts": [
+          8
+        ]
+      },
+      "10": {
+        "eligible": 3,
+        "peaks": 1,
+        "median_prominence_MeV": -3.95586394,
+        "peak_proton_counts": [
+          10
+        ]
+      },
+      "12": {
+        "eligible": 4,
+        "peaks": 1,
+        "median_prominence_MeV": -0.9738658675,
+        "peak_proton_counts": [
+          12
+        ]
+      },
+      "14": {
+        "eligible": 4,
+        "peaks": 1,
+        "median_prominence_MeV": 0.22188137750000003,
+        "peak_proton_counts": [
+          14
+        ]
+      },
+      "16": {
+        "eligible": 4,
+        "peaks": 3,
+        "median_prominence_MeV": 1.9371957500000003,
+        "peak_proton_counts": [
+          10,
+          12,
+          16
+        ]
+      },
+      "18": {
+        "eligible": 4,
+        "peaks": 2,
+        "median_prominence_MeV": -0.3798644725,
+        "peak_proton_counts": [
+          14,
+          18
+        ]
+      },
+      "20": {
+        "eligible": 5,
+        "peaks": 2,
+        "median_prominence_MeV": 1.2490545,
+        "peak_proton_counts": [
+          16,
+          20
+        ]
+      },
+      "22": {
+        "eligible": 5,
+        "peaks": 1,
+        "median_prominence_MeV": -1.8101845,
+        "peak_proton_counts": [
+          22
+        ]
+      },
+      "24": {
+        "eligible": 5,
+        "peaks": 2,
+        "median_prominence_MeV": 0.08475506,
+        "peak_proton_counts": [
+          20,
+          24
+        ]
+      },
+      "26": {
+        "eligible": 5,
+        "peaks": 1,
+        "median_prominence_MeV": -2.128274,
+        "peak_proton_counts": [
+          26
+        ]
+      },
+      "28": {
+        "eligible": 5,
+        "peaks": 4,
+        "median_prominence_MeV": 3.2903415000000003,
+        "peak_proton_counts": [
+          20,
+          22,
+          24,
+          28
+        ]
+      },
+      "30": {
+        "eligible": 5,
+        "peaks": 0,
+        "median_prominence_MeV": -1.9602905000000002,
+        "peak_proton_counts": []
+      },
+      "32": {
+        "eligible": 6,
+        "peaks": 2,
+        "median_prominence_MeV": -0.018038250000000144,
+        "peak_proton_counts": [
+          20,
+          22
+        ]
+      },
+      "34": {
+        "eligible": 5,
+        "peaks": 1,
+        "median_prominence_MeV": 0.2123480000000001,
+        "peak_proton_counts": [
+          24
+        ]
+      },
+      "36": {
+        "eligible": 5,
+        "peaks": 0,
+        "median_prominence_MeV": -0.019721999999999962,
+        "peak_proton_counts": []
+      },
+      "38": {
+        "eligible": 4,
+        "peaks": 0,
+        "median_prominence_MeV": 0.055243499999999945,
+        "peak_proton_counts": []
+      },
+      "40": {
+        "eligible": 5,
+        "peaks": 1,
+        "median_prominence_MeV": -0.1153955000000001,
+        "peak_proton_counts": [
+          28
+        ]
+      },
+      "42": {
+        "eligible": 5,
+        "peaks": 0,
+        "median_prominence_MeV": 0.014991499999999935,
+        "peak_proton_counts": []
+      },
+      "44": {
+        "eligible": 5,
+        "peaks": 1,
+        "median_prominence_MeV": -0.04338361499999993,
+        "peak_proton_counts": [
+          32
+        ]
+      },
+      "46": {
+        "eligible": 6,
+        "peaks": 1,
+        "median_prominence_MeV": -0.08463573250000002,
+        "peak_proton_counts": [
+          30
+        ]
+      },
+      "48": {
+        "eligible": 7,
+        "peaks": 0,
+        "median_prominence_MeV": -1.60453123,
+        "peak_proton_counts": []
+      },
+      "50": {
+        "eligible": 8,
+        "peaks": 8,
+        "median_prominence_MeV": 3.6207807499999998,
+        "peak_proton_counts": [
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46
+        ]
+      },
+      "52": {
+        "eligible": 7,
+        "peaks": 0,
+        "median_prominence_MeV": -1.820468,
+        "peak_proton_counts": []
+      },
+      "54": {
+        "eligible": 8,
+        "peaks": 2,
+        "median_prominence_MeV": -0.09144499999999994,
+        "peak_proton_counts": [
+          36,
+          48
+        ]
+      },
+      "56": {
+        "eligible": 9,
+        "peaks": 5,
+        "median_prominence_MeV": 0.10756300000000008,
+        "peak_proton_counts": [
+          38,
+          40,
+          42,
+          50,
+          52
+        ]
+      },
+      "58": {
+        "eligible": 9,
+        "peaks": 0,
+        "median_prominence_MeV": -0.06719949999999997,
+        "peak_proton_counts": []
+      },
+      "60": {
+        "eligible": 9,
+        "peaks": 2,
+        "median_prominence_MeV": -0.013705500000000093,
+        "peak_proton_counts": [
+          50,
+          54
+        ]
+      },
+      "62": {
+        "eligible": 7,
+        "peaks": 0,
+        "median_prominence_MeV": -0.03710949999999996,
+        "peak_proton_counts": []
+      },
+      "64": {
+        "eligible": 7,
+        "peaks": 4,
+        "median_prominence_MeV": 0.05576600000000004,
+        "peak_proton_counts": [
+          42,
+          44,
+          50,
+          54
+        ]
+      },
+      "66": {
+        "eligible": 6,
+        "peaks": 0,
+        "median_prominence_MeV": -0.003421750000000001,
+        "peak_proton_counts": []
+      },
+      "68": {
+        "eligible": 7,
+        "peaks": 2,
+        "median_prominence_MeV": -0.02763249999999995,
+        "peak_proton_counts": [
+          44,
+          46
+        ]
+      },
+      "70": {
+        "eligible": 6,
+        "peaks": 2,
+        "median_prominence_MeV": 0.030355250000000028,
+        "peak_proton_counts": [
+          48,
+          52
+        ]
+      },
+      "72": {
+        "eligible": 7,
+        "peaks": 1,
+        "median_prominence_MeV": -0.002928500000000056,
+        "peak_proton_counts": [
+          58
+        ]
+      },
+      "74": {
+        "eligible": 7,
+        "peaks": 0,
+        "median_prominence_MeV": -0.004184500000000035,
+        "peak_proton_counts": []
+      },
+      "76": {
+        "eligible": 7,
+        "peaks": 2,
+        "median_prominence_MeV": 0.0032954999999999512,
+        "peak_proton_counts": [
+          58,
+          60
+        ]
+      },
+      "78": {
+        "eligible": 8,
+        "peaks": 1,
+        "median_prominence_MeV": -0.03275409749999997,
+        "peak_proton_counts": [
+          50
+        ]
+      },
+      "80": {
+        "eligible": 9,
+        "peaks": 0,
+        "median_prominence_MeV": -1.7863085,
+        "peak_proton_counts": []
+      },
+      "82": {
+        "eligible": 9,
+        "peaks": 9,
+        "median_prominence_MeV": 3.495401,
+        "peak_proton_counts": [
+          52,
+          54,
+          56,
+          58,
+          60,
+          62,
+          64,
+          66,
+          68
+        ]
+      },
+      "84": {
+        "eligible": 9,
+        "peaks": 0,
+        "median_prominence_MeV": -1.675202,
+        "peak_proton_counts": []
+      },
+      "86": {
+        "eligible": 9,
+        "peaks": 3,
+        "median_prominence_MeV": 0.20633449999999998,
+        "peak_proton_counts": [
+          54,
+          58,
+          60
+        ]
+      },
+      "88": {
+        "eligible": 10,
+        "peaks": 4,
+        "median_prominence_MeV": -0.05183674999999996,
+        "peak_proton_counts": [
+          56,
+          68,
+          70,
+          72
+        ]
+      },
+      "90": {
+        "eligible": 9,
+        "peaks": 0,
+        "median_prominence_MeV": -0.13919,
+        "peak_proton_counts": []
+      },
+      "92": {
+        "eligible": 9,
+        "peaks": 4,
+        "median_prominence_MeV": 0.10473100000000002,
+        "peak_proton_counts": [
+          60,
+          72,
+          74,
+          76
+        ]
+      },
+      "94": {
+        "eligible": 10,
+        "peaks": 5,
+        "median_prominence_MeV": 0.06835500000000003,
+        "peak_proton_counts": [
+          62,
+          66,
+          68,
+          70,
+          78
+        ]
+      },
+      "96": {
+        "eligible": 11,
+        "peaks": 2,
+        "median_prominence_MeV": -0.03373300000000007,
+        "peak_proton_counts": [
+          60,
+          80
+        ]
+      },
+      "98": {
+        "eligible": 10,
+        "peaks": 4,
+        "median_prominence_MeV": 0.08426225000000001,
+        "peak_proton_counts": [
+          64,
+          66,
+          70,
+          72
+        ]
+      },
+      "100": {
+        "eligible": 8,
+        "peaks": 5,
+        "median_prominence_MeV": 0.036955499999999974,
+        "peak_proton_counts": [
+          68,
+          74,
+          76,
+          80,
+          82
+        ]
+      },
+      "102": {
+        "eligible": 7,
+        "peaks": 1,
+        "median_prominence_MeV": -0.03274249999999995,
+        "peak_proton_counts": [
+          78
+        ]
+      },
+      "104": {
+        "eligible": 7,
+        "peaks": 3,
+        "median_prominence_MeV": -0.046235499999999985,
+        "peak_proton_counts": [
+          70,
+          72,
+          80
+        ]
+      },
+      "106": {
+        "eligible": 7,
+        "peaks": 2,
+        "median_prominence_MeV": -0.08205499999999999,
+        "peak_proton_counts": [
+          78,
+          82
+        ]
+      },
+      "108": {
+        "eligible": 7,
+        "peaks": 4,
+        "median_prominence_MeV": 0.07135349999999996,
+        "peak_proton_counts": [
+          72,
+          74,
+          76,
+          84
+        ]
+      },
+      "110": {
+        "eligible": 7,
+        "peaks": 1,
+        "median_prominence_MeV": -0.03858399999999998,
+        "peak_proton_counts": [
+          80
+        ]
+      },
+      "112": {
+        "eligible": 7,
+        "peaks": 1,
+        "median_prominence_MeV": 0.012795999999999974,
+        "peak_proton_counts": [
+          82
+        ]
+      },
+      "114": {
+        "eligible": 6,
+        "peaks": 2,
+        "median_prominence_MeV": -0.022903999999999966,
+        "peak_proton_counts": [
+          80,
+          84
+        ]
+      },
+      "116": {
+        "eligible": 6,
+        "peaks": 2,
+        "median_prominence_MeV": 0.04180099999999998,
+        "peak_proton_counts": [
+          82,
+          86
+        ]
+      },
+      "118": {
+        "eligible": 6,
+        "peaks": 3,
+        "median_prominence_MeV": 0.009190749999999998,
+        "peak_proton_counts": [
+          78,
+          84,
+          88
+        ]
+      },
+      "120": {
+        "eligible": 6,
+        "peaks": 3,
+        "median_prominence_MeV": -0.0024707500000000077,
+        "peak_proton_counts": [
+          80,
+          82,
+          86
+        ]
+      },
+      "122": {
+        "eligible": 6,
+        "peaks": 0,
+        "median_prominence_MeV": -0.15881225,
+        "peak_proton_counts": []
+      },
+      "124": {
+        "eligible": 6,
+        "peaks": 0,
+        "median_prominence_MeV": -1.1079637500000001,
+        "peak_proton_counts": []
+      },
+      "126": {
+        "eligible": 5,
+        "peaks": 5,
+        "median_prominence_MeV": 2.8298395000000003,
+        "peak_proton_counts": [
+          82,
+          84,
+          86,
+          88,
+          90
+        ]
+      },
+      "128": {
+        "eligible": 5,
+        "peaks": 0,
+        "median_prominence_MeV": -1.6591465,
+        "peak_proton_counts": []
+      },
+      "130": {
+        "eligible": 4,
+        "peaks": 1,
+        "median_prominence_MeV": 0.008974750000000004,
+        "peak_proton_counts": [
+          84
+        ]
+      },
+      "132": {
+        "eligible": 4,
+        "peaks": 1,
+        "median_prominence_MeV": 0.01577574999999999,
+        "peak_proton_counts": [
+          86
+        ]
+      },
+      "134": {
+        "eligible": 5,
+        "peaks": 3,
+        "median_prominence_MeV": 0.013492000000000004,
+        "peak_proton_counts": [
+          84,
+          88,
+          90
+        ]
+      },
+      "136": {
+        "eligible": 4,
+        "peaks": 0,
+        "median_prominence_MeV": -0.03837649999999999,
+        "peak_proton_counts": []
+      },
+      "138": {
+        "eligible": 5,
+        "peaks": 3,
+        "median_prominence_MeV": 0.07696299999999995,
+        "peak_proton_counts": [
+          88,
+          90,
+          92
+        ]
+      },
+      "140": {
+        "eligible": 4,
+        "peaks": 0,
+        "median_prominence_MeV": -0.09349124999999998,
+        "peak_proton_counts": []
+      },
+      "142": {
+        "eligible": 5,
+        "peaks": 3,
+        "median_prominence_MeV": 0.078627,
+        "peak_proton_counts": [
+          90,
+          92,
+          94
+        ]
+      },
+      "144": {
+        "eligible": 3,
+        "peaks": 1,
+        "median_prominence_MeV": 0.030779,
+        "peak_proton_counts": [
+          96
+        ]
+      },
+      "146": {
+        "eligible": 3,
+        "peaks": 0,
+        "median_prominence_MeV": -0.09004049999999997,
+        "peak_proton_counts": []
+      },
+      "148": {
+        "eligible": 3,
+        "peaks": 0,
+        "median_prominence_MeV": -0.07276800000000005,
+        "peak_proton_counts": []
+      },
+      "150": {
+        "eligible": 3,
+        "peaks": 0,
+        "median_prominence_MeV": -0.05821349999999992,
+        "peak_proton_counts": []
+      },
+      "152": {
+        "eligible": 2,
+        "peaks": 2,
+        "median_prominence_MeV": 0.5633014999999999,
+        "peak_proton_counts": [
+          98,
+          100
+        ]
+      },
+      "154": {
+        "eligible": 0,
+        "peaks": 0,
+        "median_prominence_MeV": null,
+        "peak_proton_counts": []
+      }
+    },
+    "by_rule": {
+      "raw": {
+        "points": [
+          2,
+          8,
+          20,
+          40,
+          70,
+          112
+        ],
+        "peaks": 7,
+        "eligible": 26
+      },
+      "sierpinski": {
+        "points": [
+          2,
+          8,
+          14,
+          32,
+          38,
+          56,
+          74,
+          128
+        ],
+        "peaks": 9,
+        "eligible": 38
+      },
+      "masked_gate": {
+        "points": [
+          2,
+          8,
+          14,
+          22,
+          36,
+          46,
+          64,
+          90
+        ],
+        "peaks": 8,
+        "eligible": 39
+      },
+      "gated": {
+        "points": [
+          2,
+          8,
+          20,
+          28,
+          50,
+          82,
+          126
+        ],
+        "peaks": 29,
+        "eligible": 35
+      }
+    }
+  },
+  "polar_eigenvalue": -5.251844349270793,
+  "same_chamber": {
+    "full": [
+      {
+        "n": 2,
+        "spectral_weight": 0.49999048947750446,
+        "pole": -5.254580342757058,
+        "initial_mean": -5.355099842485303,
+        "effective_modes": 2.251546284454267,
+        "active_poles": 30,
+        "dominant_shift_MeV": 0.029481737388691236,
+        "mean_shift_MeV": 1.112631060772884,
+        "occupations": [
+          0.49999999999992173,
+          0.500000000000078
+        ],
+        "next_weight": 0.43707968293045635,
+        "lower_spectrum_weight": 0.44069133952863826
+      },
+      {
+        "n": 3,
+        "spectral_weight": 0.8006562033870523,
+        "pole": -5.529572709448053,
+        "initial_mean": -5.4583553356998324,
+        "effective_modes": 1.4941497345930088,
+        "active_poles": 34,
+        "dominant_shift_MeV": 4.488998943844811,
+        "mean_shift_MeV": 3.337893182318982,
+        "occupations": [
+          0.33333333333333265,
+          0.33333333333333304,
+          0.33333333333333265
+        ],
+        "next_weight": 0.16666077059701484,
+        "lower_spectrum_weight": 0.005259075678308819
+      },
+      {
+        "n": 4,
+        "spectral_weight": 0.9867505927247346,
+        "pole": -5.600828200740203,
+        "initial_mean": -5.561610828914354,
+        "effective_modes": 1.0268767133082144,
+        "active_poles": 11,
+        "dominant_shift_MeV": 7.5209610794528485,
+        "mean_shift_MeV": 6.675786364638012,
+        "occupations": [
+          0.24999999999999928,
+          0.24999999999999772,
+          0.2499999999999989,
+          0.2500000000000041
+        ],
+        "next_weight": 0.012224232276094475,
+        "lower_spectrum_weight": 1.0775091751527329e-31,
+        "grid_max": 0.9867505927247348,
+        "grid_median": 0.4325479250212726,
+        "grid_winners": 2,
+        "grid_next_distinct": 0.8325907293220902,
+        "circular_ceiling_by_minority": [
+          0.9867505927247346,
+          0.8634274230006859,
+          0.9206728603676633
+        ],
+        "survival_floor": 0.947704558071522,
+        "dominant_multiplicity": 2,
+        "unrestricted_transverse_ceiling": 0.986774197715071,
+        "max_scalar": 6.769668411001627e-16,
+        "max_summed_vector": 2.3630123628867865e-15
+      }
+    ],
+    "filtered": [
+      {
+        "n": 2,
+        "spectral_weight": 0.5555555555555532,
+        "pole": -5.251844349270789,
+        "initial_mean": -5.3300754600261495,
+        "effective_modes": 1.9895652410449944,
+        "active_poles": 13,
+        "dominant_shift_MeV": -4.7852897047015095e-14,
+        "mean_shift_MeV": 0.8429804655946527,
+        "occupations": [
+          0.4999999999999998,
+          0.5000000000000006
+        ],
+        "next_weight": 0.4404247252102652,
+        "lower_spectrum_weight": 0.4424904994142004
+      },
+      {
+        "n": 3,
+        "spectral_weight": 0.8047195097338127,
+        "pole": -5.462092261174764,
+        "initial_mean": -5.408306570781524,
+        "effective_modes": 1.4796551752768137,
+        "active_poles": 20,
+        "dominant_shift_MeV": 3.3982941240862785,
+        "mean_shift_MeV": 2.5289413967842598,
+        "occupations": [
+          0.33333333333333126,
+          0.33333333333333315,
+          0.3333333333333343
+        ],
+        "next_weight": 0.16666666666666624,
+        "lower_spectrum_weight": 0.0027680703922024676
+      },
+      {
+        "n": 4,
+        "spectral_weight": 0.9928609073067337,
+        "pole": -5.511594293833961,
+        "initial_mean": -5.486537681536891,
+        "effective_modes": 1.014397497647038,
+        "active_poles": 7,
+        "dominant_shift_MeV": 5.597878570094413,
+        "mean_shift_MeV": 5.0578827935685675,
+        "occupations": [
+          0.25000000000000067,
+          0.24999999999999978,
+          0.24999999999999983,
+          0.2499999999999995
+        ],
+        "next_weight": 0.005770449470853492,
+        "lower_spectrum_weight": 5.953091438861305e-32,
+        "grid_max": 0.9928609073067336,
+        "grid_median": 0.45361309333661587,
+        "grid_winners": 2,
+        "grid_next_distinct": 0.8382131859601285,
+        "circular_ceiling_by_minority": [
+          0.992860907306734,
+          0.8692581187734669,
+          0.9268901326155211
+        ],
+        "survival_floor": 0.971647495804867,
+        "dominant_multiplicity": 2,
+        "unrestricted_transverse_ceiling": 0.9934378500268206,
+        "max_scalar": 5.082493123244851e-15,
+        "max_summed_vector": 2.0954351602146823e-15
+      }
+    ]
+  },
+  "opposite_control": {
+    "full": {
+      "n": 4,
+      "spectral_weight": 0.4935694719754803,
+      "pole": -4.980166998761007,
+      "initial_mean": -4.942077869627218,
+      "effective_modes": 2.092571759509635,
+      "active_poles": 70,
+      "dominant_shift_MeV": -5.854926440721236,
+      "mean_shift_MeV": -6.675786364638356,
+      "occupations": [
+        0.2492740441614395,
+        0.250725955838562,
+        0.250725955838561,
+        0.24927404416144022
+      ],
+      "next_weight": 0.48392266942823436,
+      "lower_spectrum_weight": 0.011031376099994186,
+      "grid_max": 0.4935694719754803,
+      "grid_median": 0.27741070775165255,
+      "grid_winners": 2,
+      "grid_next_distinct": 0.49356947037291804,
+      "circular_ceiling_by_minority": [
+        0.49357026812958443,
+        0.49357026812958443,
+        0.49357026812958443
+      ],
+      "survival_floor": 0.0,
+      "dominant_multiplicity": 1
+    },
+    "filtered": {
+      "n": 4,
+      "spectral_weight": 0.4967189250134094,
+      "pole": -5.040470961375878,
+      "initial_mean": -5.01715101700468,
+      "effective_modes": 2.052567372675008,
+      "active_poles": 49,
+      "dominant_shift_MeV": -4.555313997757015,
+      "mean_shift_MeV": -5.057882793568931,
+      "occupations": [
+        0.2500000000000018,
+        0.24999999999999883,
+        0.250000000000001,
+        0.2499999999999995
+      ],
+      "next_weight": 0.49034335046972505,
+      "lower_spectrum_weight": 0.007090821691863244,
+      "grid_max": 0.4967189250134094,
+      "grid_median": 0.27924213018001887,
+      "grid_winners": 16,
+      "grid_next_distinct": 0.4085121582681367,
+      "circular_ceiling_by_minority": [
+        0.4967189250134093,
+        0.4967189250134093,
+        0.4967189250134093
+      ],
+      "survival_floor": 0.0,
+      "dominant_multiplicity": 1
+    }
+  }
+}

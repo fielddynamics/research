@@ -1,0 +1,124 @@
+{
+  "helium": 28.295662378,
+  "epsilon": 0.11803398874989485,
+  "one_input_MeV": 3.339849894795675,
+  "measured_MeV": [
+    -0.09184026,
+    7.27474761,
+    14.43666565
+  ],
+  "golden_baseline_MeV": [
+    6.67969978959135,
+    10.019549684387025,
+    13.3593995791827
+  ],
+  "residual_MeV": [
+    -6.77154004959135,
+    -2.7448020743870245,
+    1.0772660708173003
+  ],
+  "face_deficit_MeV": 0.11282957,
+  "face_deficit_percent": 0.7754878660319598,
+  "universal_pair_violation_MeV": 7.55026839,
+  "per_input_ceiling_from_faces": 0.056414785,
+  "per_input_ceiling_from_pair": -2.51675613,
+  "eigenvalue": -5.251844349270793,
+  "MeV_per_unit": 5.387757232738398,
+  "branches": {
+    "full_same": [
+      {
+        "cells": 2,
+        "maximum_MeV": 1.1126310607730336,
+        "upper_MeV": 1.1126310607730336,
+        "minority_count": 0,
+        "same_hand_J_MeV": 0.5563155303865168
+      },
+      {
+        "cells": 3,
+        "maximum_MeV": 3.337893182319097,
+        "upper_MeV": 3.337893182319097,
+        "minority_count": 0,
+        "same_hand_J_MeV": 0.5563155303865168
+      },
+      {
+        "cells": 4,
+        "maximum_MeV": 6.675786364638194,
+        "upper_MeV": 6.675786364638192,
+        "minority_count": 0,
+        "same_hand_J_MeV": 0.5563155303865169
+      }
+    ],
+    "full_opposite": [
+      {
+        "cells": 2,
+        "maximum_MeV": 1.1126310607730336,
+        "upper_MeV": 1.1126310607730336,
+        "minority_count": 0,
+        "same_hand_J_MeV": -0.5563155303865168
+      },
+      {
+        "cells": 3,
+        "maximum_MeV": 3.0832487965109148,
+        "upper_MeV": 3.0832487965109148,
+        "minority_count": 1,
+        "same_hand_J_MeV": -0.5563155303865168
+      },
+      {
+        "cells": 4,
+        "maximum_MeV": 5.981147616709363,
+        "upper_MeV": 5.9811476167093645,
+        "minority_count": 2,
+        "same_hand_J_MeV": -0.5563155303865168
+      }
+    ],
+    "filtered_same": [
+      {
+        "cells": 2,
+        "maximum_MeV": 0.8429804655947924,
+        "upper_MeV": 0.8429804655947923,
+        "minority_count": 1,
+        "same_hand_J_MeV": 0.42149023279739617
+      },
+      {
+        "cells": 3,
+        "maximum_MeV": 2.528941396784374,
+        "upper_MeV": 2.528941396784374,
+        "minority_count": 0,
+        "same_hand_J_MeV": 0.42149023279739617
+      },
+      {
+        "cells": 4,
+        "maximum_MeV": 5.057882793568748,
+        "upper_MeV": 5.057882793568748,
+        "minority_count": 0,
+        "same_hand_J_MeV": 0.4214902327973963
+      }
+    ],
+    "filtered_opposite": [
+      {
+        "cells": 2,
+        "maximum_MeV": 0.8429804655947922,
+        "upper_MeV": 0.8429804655947922,
+        "minority_count": 1,
+        "same_hand_J_MeV": -0.4214902327973961
+      },
+      {
+        "cells": 3,
+        "maximum_MeV": 2.3764275689582846,
+        "upper_MeV": 2.3764275689582846,
+        "minority_count": 1,
+        "same_hand_J_MeV": -0.4214902327973961
+      },
+      {
+        "cells": 4,
+        "maximum_MeV": 4.606130923586075,
+        "upper_MeV": 4.606130923586075,
+        "minority_count": 2,
+        "same_hand_J_MeV": -0.4214902327973961
+      }
+    ]
+  },
+  "handedness_cases": 112,
+  "phase_checks": 672,
+  "max_projection_error_MeV": 1.8962609260597674e-13
+}

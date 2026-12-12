@@ -1,0 +1,118 @@
+{
+  "passive_ceiling_MeV": {
+    "3": 6.991839758476267,
+    "4": 9.32245301130169
+  },
+  "native": {
+    "full": {
+      "tangent_moments_first_four_zero": true,
+      "fifth_moment": "-8/9",
+      "samples": 121,
+      "max_transfer_residual": 1.3505740173197082e-14
+    },
+    "filtered": {
+      "tangent_moments_first_four_zero": true,
+      "fifth_moment": "0",
+      "samples": 121,
+      "max_transfer_residual": 1.9761235321429067e-14
+    }
+  },
+  "epsilon": 0.11764705882352941,
+  "helium_scale": 99.80770483618915,
+  "handedness_patterns": 16,
+  "random_phase_tests": 192,
+  "by_minority_count": {
+    "0": {
+      "largest_eigenvalue": 1.3333333333333333,
+      "fraction_ceiling": 0.1568627450980392,
+      "compact_release_ceiling_MeV": -4.263657247333617
+    },
+    "1": {
+      "largest_eigenvalue": 2.333333333333333,
+      "fraction_ceiling": 0.2745098039215686,
+      "compact_release_ceiling_MeV": -2.0764470341826553
+    },
+    "2": {
+      "largest_eigenvalue": 2.488033871712585,
+      "fraction_ceiling": 0.2927098672603041,
+      "compact_release_ceiling_MeV": -1.7380477116600992
+    }
+  },
+  "zero_release_eigenvalue": 3.284954170656596,
+  "necessary_diverted_fraction": 0.3864651965478348,
+  "orthogonal_common_channel_minimum": 0.5270754972842364,
+  "arbitrary_fixed_diagonal_ceiling_MeV": 1.5439198159565155,
+  "measured_release_MeV": 14.43666565,
+  "phase_origin_rad": [
+    0.0,
+    3.141592653589793,
+    -0.5235987755982988,
+    2.6179938779914944
+  ],
+  "max_mirror_identity_error": 1.425020496742535e-08,
+  "phase_steps": 181,
+  "optimal": {
+    "shares": [
+      0.46158687754187155,
+      0.46158687754187155,
+      0.46158687754187155,
+      0.46158687754187155
+    ],
+    "local_quadratic_allocations": [
+      0.292709867260304,
+      0.292709867260304,
+      0.292709867260304,
+      0.292709867260304
+    ],
+    "fraction": 0.29270986726030407,
+    "release_MeV": -1.7380477116601214
+  },
+  "plus_quarter_turn": {
+    "shares": [
+      0.45105647940897253,
+      0.4584375903697408,
+      0.45897840458952566,
+      0.45480918007425636
+    ],
+    "local_quadratic_allocations": [
+      0.11800953892981905,
+      0.2530367130009536,
+      0.2628888752443489,
+      0.18679556941164518
+    ],
+    "fraction": 0.20599453206705903,
+    "release_MeV": -3.358390473928038
+  },
+  "minus_quarter_turn": {
+    "shares": [
+      0.45105647940897253,
+      0.4584375903697408,
+      0.45480918007425636,
+      0.45897840458952566
+    ],
+    "local_quadratic_allocations": [
+      0.11800953892981897,
+      0.2530367130009536,
+      0.18679556941164516,
+      0.26288887524434884
+    ],
+    "fraction": 0.205994532067059,
+    "release_MeV": -3.358390473928038
+  },
+  "one_reversed": {
+    "shares": [
+      0.4400722903530031,
+      0.45542017382000316,
+      0.4523241044854742,
+      0.4523241044854742
+    ],
+    "local_quadratic_allocations": [
+      -0.06256547506486348,
+      0.214676557169494,
+      0.15916747060304565,
+      0.15916747060304565
+    ],
+    "fraction": 0.1203794335326447,
+    "release_MeV": -4.965605075704446
+  }
+}

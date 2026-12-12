@@ -34,6 +34,8 @@ The [native resonance rotor candidate](RESONANT_ROTOR_CANDIDATE.md) obtains the 
 
 The [21-mode contrast test](../../isobar-contrast/) identifies the central versus lateral tile population as the surviving charge signal and calculates the stiffness required for a positive response.
 
+The [full Stage VII parity calculation](../../isobar-contrast/PARITY_RESPONSE.md) separates the conserved mode occupation from the oscillating chamber imbalance. It tests charge conservation by exchanging the chambers over half a beat.
+
 ## The actual sixteen tiles give a complete angular read
 
 Let \(n_i\) be the four cube vertices with coordinate product \(+1\). Then \(\sum_i n_i=0\), \(n_i\cdot n_i=3\), and \(n_i\cdot n_j=-1\) for \(i\ne j\). Label the face opposite \(n_j\) by \(j\). On that face the central tile is \((j,j)\), and the corner tile near \(n_i\) is \((i,j)\). Averaging the three vertices of each subdivided triangle gives the following unit directions:
