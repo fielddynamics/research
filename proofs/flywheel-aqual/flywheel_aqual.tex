@@ -1,5 +1,7 @@
 \documentclass[twocolumn]{iopjournal}
 \usepackage{amsmath,amssymb,amsfonts,amsthm,booktabs,microtype,fix-cm}
+\usepackage{balance,pgfplots}
+\pgfplotsset{compat=1.18}
 \providecommand{\ead}[1]{\email{#1}}
 \fancyhfoffset[L]{0mm}
 \setlength{\marginparwidth}{0pt}
@@ -44,7 +46,9 @@ vertices. We prove that its corner incidence map on odd midpoint
 data is exactly the normalized Hadamard frame. Two even modes
 are confined to the octahedral cavity. The odd space transmits
 three components, including the direction lost by a transverse
-circulation. For the existing nonlinear flywheel we characterize
+circulation. A signed chamber mean recovers that missing
+component for a single input. Opposite inputs cancel unless
+one first reverses the parity of one chamber. For the existing nonlinear flywheel we characterize
 the stationary states supporting positive overlap and prove a
 constrained minimum. We give necessary and sufficient conditions
 for a local work model to yield simple static AQUAL. Finally,
@@ -76,11 +80,11 @@ Then $T\T T=I_3$, $TT\T=P=I_4-J_4/4$ and
 $\im T=\V=\one^\perp\subset\R^4$.
 
 \section*{The three sweeps and four faces}
-Use $H=[\one\ S]/2$ and a seed supported on permutations of
-$(1,2,3)$ with their signs. The $w$ entry of $H^{\otimes3}$
+Use $H_4=[\one\ S]/2$ and a seed supported on permutations of
+$(1,2,3)$ with their signs. The $w$ entry of $H_4^{\otimes3}$
 on this seed is the alternating expansion
 \begin{equation}
- K_{ab}=\frac{\det(s_{w_1},s_{w_2},s_{w_3})}{8}
+ (K_8)_{ab}=\frac{\det(s_{w_1},s_{w_2},s_{w_3})}{8}
        =\frac12\sum_m\varepsilon_{w_1w_2w_3m},
 \end{equation}
 where $\varepsilon_{0123}=1$, $a,b$ are bit triples and
@@ -89,34 +93,37 @@ the minor $012$ and using $\sum_i s_i=0$.
 
 \begin{lemma}
 Four depth-three gasket masks cover all 64 addresses.
-The 24 singly covered entries are precisely the support of $K$.
+The 24 singly covered entries are precisely the support of $K_8$.
 \end{lemma}
 \begin{proof}
 Omitting digit $m$ gives $G_m=(J_2-E_m)^{\otimes3}$, where
-$E_m$ has one unit at the bit pair of $m$. Each mask has 27
+$E_m$ has one unit at the bit pair of $m$. Each mask has 27 nonzero
 entries. In order $m=3,0,1,2$ the conditions are disjoint
 one-bits, disjoint zero-bits, $b\subseteq a$ and $a\subseteq b$.
 The first and third are the odd coefficients $\binom{a+b}{a}$
-and $\binom{a}{b}$, by factoring $(1+x)^a$ over the binary
+and $\binom{a}{b}$, by factoring powers of $1+x$ over the binary
 field. Here triples also denote integers.
 A word with $d$ distinct letters lies on $4-d$ masks.
 For $d=1,2,3$ the counts are $4$, $\binom42(2^3-2)=36$
 and $4\cdot3!=24$. Only the last has a nonzero determinant.
 \end{proof}
 
-Order the six nonaxial triples as $e_1,e_2,e_3$ and their
-complements. The other two rows and columns vanish. Write
-$N=[\one]_\times$, with $[u]_\times p=u\times p$, and
-$D=\diag(-I_3,I_3)$. On these six sites,
+Use the chamber order $(S,-S)=(T_+,T_-)$ throughout.
+Bit $b$ represents sign $(-1)^b$. Reorder both indices of
+$K_8$ and every mask by $(0,3,5,6,7,4,2,1)$. Put
+$D=\sigma_z\otimes I_4$, where $\sigma_z=\diag(1,-1)$.
+Delete the two axial positions (labels 0 and 7) to obtain
+$K$ and $D_6=\diag(I_3,-I_3)$. The deleted rows
+and columns of $K_8$ vanish. With $N=[\one_3]_\times$,
+$[u]_\times p=u\times p$, we have
 \begin{equation}
- K=\tfrac12 J_2\otimes N,\qquad \Kd=DKD .
+ K=\tfrac12 J_2\otimes N,\qquad \Kd=D_6KD_6 .
 \end{equation}
-Indeed, for distinct $i,j$ the block entries are $N_{ij}/2$.
-The masks $3,2,1,0$ select the upper left, upper right,
-lower left and lower right signed blocks respectively.
-The labels correspond to a chosen bijection of words.
-Interchanging spatial axes and refinement levels need not
-preserve the graph.
+Indeed each block equals $N/2$. The masks $0,1,2,3$
+respectively select the upper left, upper right, lower left
+and lower right signed blocks. This fixes a bijection of
+labels. Interchanging spatial axes and refinement levels
+need not preserve the graph.
 
 \section*{Trapping and transmission}
 Take the six midpoint labels $01,02,03,23,13,12$ in this order.
@@ -168,6 +175,45 @@ quarter turn leaves only the choice of $\pm Tn$ for the axial
 unit vector. The positive sign preserves orientation relative
 to $T$.
 \end{proof}
+
+\section*{Signed axial reconstruction}
+Let $q_n=Tn$, $Q=q_n q_n\T$ and $A=T[n]_\times T\T$.
+Then $A^2=Q-P$. On eight sites write
+\[
+ \mathcal P=I_2\otimes P,\qquad
+ \mathcal H_\perp=I_2\otimes(P-Q).
+\]
+The four transverse contrasts are invariant under every
+$G_m$. The six chamber contrasts can acquire nonzero means.
+Their compressed operators are $\mathcal P G_m\mathcal P$.
+For $\Sigma=\sum_m G_m$, direct summation gives
+\begin{equation}
+ \mathcal P\Sigma\mathcal P=J_2\otimes(P-3Q/4).
+\end{equation}
+
+\begin{corollary}[Complementary measurements]
+For $E_+x=(Tx,0)$ define the discarded part
+$\mathcal M=(I_8-\mathcal P)\Sigma E_+$. Then
+\begin{equation}
+ \boxed{\|ATx\|^2+\tfrac8{27}\|\mathcal Mx\|^2=\|x\|^2.}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Let $c=\one_8/\sqrt8$. The two chamber averages of
+$\Sigma E_+x$ are each $3\one_3\T x/8$ by summing the
+four masks. Thus $\mathcal M=\sqrt{27/8}\,cn\T$. The other
+measurement is $ATx=T(n\times x)$. Taking norms gives
+the result. The signed amplitude also gives
+\[
+ B=AT+\sqrt{8/27}\,q_n c\T\mathcal M ,
+\]
+precisely the completed frame of Corollary~1.
+\end{proof}
+For normalized paired inputs $(Tx,\pm Tx)/\sqrt2$ the
+squared axial gains are $27/4$ and zero, respectively.
+Parity $D$ sends the opposite pair to the equal pair.
+Supplement~A proves the full compression identities
+and distinguishes this operation from native dynamics.
 
 \section*{What passes between levels}
 For a cell with corner amplitudes $u$, midpoint amplitudes $v$
@@ -237,18 +283,27 @@ The ring offset $u q_i$ cancels in the cyclic sum. The three
 oriented cross products of the other rows sum to $4s_i$.
 Central and ring bond weights are $-g$ and $-1$ respectively.
 
-For $C=n$ the two axial rows vanish. In the six-site order
-above the skew current, formed with off-diagonal blocks $J$
-and $-J\T$, is $-gN_c T_1$, where
+For $C=n$ the current on all eight central sites has
+off-diagonal blocks $J,-J\T$ and zero diagonal blocks.
+It equals $-gN_c T_1$ with
+\[
+ T_1=\tfrac12\sigma_x\otimes A,
+\]
+where $\sigma_x$ exchanges chamber labels. Since
+$4T_1^2=-\mathcal H_\perp$, exponentiation gives
 \begin{equation}
- T_1=(K-\Kd)/(2\sqrt3),\qquad [L,T_1]=0.
+ e^{\pi T_1}=I_8-\mathcal H_\perp+\sigma_x\otimes A .
 \end{equation}
-This is a matrix identification after relabeling. In particular
-the measured generator preserves the trapped and visible
-subspaces separately. It cannot convert one to the other.
-Multiplication by $D$ can exchange the two transverse spaces,
-but an actual interaction implementing it would need separate
-justification.
+Only the transverse components exchange chambers and
+rotate through a quarter turn. Means and axial contrasts
+stay fixed. On the six midpoint labels,
+\[
+ T_{1,6}=(K-\Kd)/(2\sqrt3),\quad [L,T_{1,6}]=0 .
+\]
+Thus this generator preserves the trapped and visible
+subspaces separately. The algebra permits a parity
+operation exchanging their transverse parts. The current
+alone does not implement it.
 
 More generally let $a=C/|C|$ when the currents are nonzero.
 The measured $-2J/(gN_c|C|)$ and $jj\T/(j\T j)$ sum to
@@ -380,6 +435,36 @@ interaction $F$ whereas elimination subtracts $L_0$.
 The continuum coupling and field identification are hypotheses.
 Any isometric $B$ cancels from the final density.
 
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{semilogxaxis}[
+ width=.94\textwidth,height=56mm,
+ xlabel={Parent amplitude $t$},ylabel={Energy difference divided by $t$},
+ xmin=.75,xmax=1400000,ymin=-.012,ymax=.17,
+ xtick={1,10,100,1000,10000,100000,1000000},
+ ytick={0,.05,.10,.15},scaled y ticks=false,
+ yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+ tick label style={font=\small},axis lines=left,grid=major,
+ grid style={gray!18},legend style={font=\small,draw=none,
+     at={(.97,.45)},anchor=east},legend cell align=left]
+\addplot[draw=orange!80!black,thick,dashed] coordinates
+ {(1,.1498299142610593) (1000000,.1498299142610593)};
+\addlegendentry{Limit $(\sqrt6-2)/3$}
+\addplot[teal!90!black,thick,mark=*,mark size=2pt]
+ table[x=amplitude,y=gap_over_amplitude,col sep=comma] {refinement.csv};
+\addlegendentry{Independent child costs}
+\addplot[black,thick] coordinates {(1,0) (1000000,0)};
+\addlegendentry{One collective cost}
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{Body-diagonal minus axial energy for one subdivision.
+The points use independent minimizations for each direction.
+Connecting segments guide the eye. Under one collective cost
+the directional difference vanishes at every amplitude by
+Corollary~3.}
+\end{figure*}
+
 \section*{A test under tetrahedral refinement}
 An exact linear identification invites a stronger test.
 Suppose each of four child tetrahedra has the same energy
@@ -427,6 +512,7 @@ they are $3,1/3,1/3,1/3$. The respective coefficients are
 $2\sqrt6/3$ and $(2+\sqrt6)/3$. Subtraction proves the limit.
 \end{proof}
 
+\balance
 \begin{corollary}[One collective cost]
 At depth $d$ let $x_\alpha=T\T y_\alpha$ be the contrast
 of a finest cell and take
@@ -444,12 +530,33 @@ the result by induction for the sum of squares. The function
 $E$ is increasing on the nonnegative half-line. Its minimum
 therefore occurs at the same data, with $s_d=t$.
 \end{proof}
+At depth three the squared normalization $(3/2)^3=27/8$
+agrees numerically with the single-chamber gain in
+Corollary~2. The former follows from quadratic elimination.
+The latter changes with the relative chamber signs.
 Here one cost acts on the pooled norm. This extra assumption
 works for any increasing radial cost and leaves the choice of
 interpolation open.
 
+\section*{What the measurements decide}
+The completed frame specifies a direction for every
+nonzero probe. It does not prescribe how a cell creates
+the probe. The native ring means are $(j,-j)$. Their
+common signal after $\Sigma$ is zero, whereas applying $D$
+before $\Sigma$ makes it nonzero for $C=n$. A physical
+model of this operation must distinguish signed ring currents
+from the complex amplitudes on the central faces.
+
+The original Hamiltonian couples the scalar site to the
+sum of central amplitudes. That sum vanishes in the
+balanced collective sector. A nonzero mean in a separate
+measurement therefore cannot by itself establish feedback
+through the scalar site. Supplement~A derives the relevant
+maps, the single-cell boundary spectrum, the angular
+convexity bound and the zero-gain limits.
+
 \section*{Verification and scope}
-The standalone verifier gives 58 exact checks. The optional
+The standalone verifier gives 64 exact checks. The optional
 repository run adds the original tensor and three Study 06
 suites, including 408 nonlinear stationary states. A separate
 numerical solver enforces the six nonlinear midpoint balances.

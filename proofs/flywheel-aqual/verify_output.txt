@@ -4,6 +4,12 @@ PASS Four 27-entry masks
 PASS Lucas identities for all 64 pairs
 PASS Mask multiplicities 4,36,24
 PASS Exactly singly covered entries survive
+PASS Chamber parity in full (S,-S) order
+PASS Bare masks preserve transverse but leak from full contrasts
+PASS Compressed sum on six contrasts
+PASS Single-chamber signed mean
+PASS Complementary axial and transverse norms
+PASS Quarter-turn exchange fixes axial and mean components
 PASS Axial rows vanish and six-point K is even
 PASS Signed masks select single chamber blocks
 PASS Nilpotent steps and return products
@@ -26,7 +32,7 @@ PASS Axial projector from odd complement
 PASS Completed frame through incidence
 PASS Parity converts an invisible transverse pair to a visible pair
 PASS Spectral Schur identity with half weight per corner
-PASS Only the midpoint resolvent loses the pole at eight
+PASS Corner resolvent has a removable singularity at eight
 PASS Proposed parity coupling gives a two-level splitting
 PASS Dirichlet depth 1 on 6 sites, multiplicities 6/8 = [3, 2]
 PASS Dirichlet depth 2 on 30 sites, multiplicities 6/8 = [6, 14]
@@ -56,4 +62,4 @@ PASS Transverse null and rank-one completion
 PASS Polar trace difference
 PASS Inverse marginal cost and conjugate
 PASS Flux and longitudinal susceptibility
-58/58 checks passed.
+64/64 checks passed.

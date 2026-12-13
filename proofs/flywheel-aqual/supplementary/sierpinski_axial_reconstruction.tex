@@ -1,0 +1,488 @@
+\documentclass[twocolumn]{iopjournal}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,booktabs,microtype,fix-cm}
+\usepackage{tikz,balance}
+\providecommand{\ead}[1]{\email{#1}}
+\fancyhfoffset[L]{0mm}
+\setlength{\marginparwidth}{0pt}
+\setlength{\marginparsep}{0pt}
+\renewcommand{\articletype}[1]{%
+  {\vspace*{-8mm}\noindent \Large \sf Preprint}\par
+  \vspace*{6mm}\noindent{\scriptsize \sf{\bfseries \MakeUppercase{#1}}}}
+\fancyhead[L]{}
+\fancyhead[R]{}
+\hypersetup{pdftitle={Sierpinski Compression, Chamber Parity and Axial Reconstruction},
+pdfauthor={Stephen Nelson},pdfsubject={Gravity Field Dynamics -- Flywheel and static AQUAL, Supplement A}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm I}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Lw}{L_W}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\Kd}{\widetilde K}
+\renewcommand{\theequation}{A\arabic{equation}}
+\renewcommand{\thelemma}{A\arabic{lemma}}
+\renewcommand{\thetheorem}{A\arabic{theorem}}
+\renewcommand{\theproposition}{A\arabic{proposition}}
+\begin{document}
+\articletype{Supplement A / Proof}
+
+\title{Sierpi\'nski Compression, Chamber Parity and Axial Reconstruction}
+
+\author{Stephen Nelson}
+
+\affil{Field Dynamics Research}
+
+\ead{stephen@fielddynamics.org}
+
+\begin{abstract}
+This supplement to \emph{The Hadamard Flywheel and Static
+AQUAL} derives the signed axial measurement in Corollary~2.
+Each of four gasket masks preserves transverse contrasts.
+No nonzero linear combination preserves all six chamber
+contrasts. For one chamber the mean discarded by projection
+carries exactly the missing axial amplitude. For opposite
+inputs the two means cancel. We calculate the effect of a
+parity reversal and distinguish the proposed measurement
+from the current of the original graph. We also prove the
+boundary spectral formulas, the global sextic convexity
+interval and the weak-field orders of the native currents.
+\end{abstract}
+\par\vspace{6pt}
+\keywords{Sierpi\'nski tetrahedron, Hadamard frame, chamber
+parity, spectral decimation, axial reconstruction}
+
+\section*{A.1 \quad Labels and subspaces}
+Use the chamber order $(S,-S)=(T_+,T_-)$ throughout,
+with unit signs
+\[
+ S=\mat{1&1&1\\1&-1&-1\\-1&1&-1\\-1&-1&1},
+ \qquad T=S/2.
+\]
+Write $s_i\T$ for row $i$, numbering from zero. With
+$J_k=\one_k\one_k\T$ define
+\begin{align*}
+ n&=\one_3/\sqrt3,\qquad q_n=Tn,\quad Q=q_nq_n\T,\\
+ P&=TT\T=I_4-J_4/4,\qquad H=P-Q,\\
+ A&=T[n]_\times T\T,\qquad [n]_\times x=n\times x .
+\end{align*}
+Since $T\T T=I_3$, $A^2=-H$ and $AH=HA=A$.
+Let $\sigma_x$ exchange two entries and let
+$\sigma_z=\diag(1,-1)$. Define eight-site operators
+\[
+ D=\sigma_z\otimes I_4,\quad
+ \mathcal P=I_2\otimes P,\quad \mathcal H_\perp=I_2\otimes H .
+\]
+The following split is orthogonal.
+\begin{center}\small
+\begin{tabular}{lcr}
+\toprule
+Coordinates & Projector & Rank\\\midrule
+Chamber means & $I_8-\mathcal P$ & 2\\
+Axial contrasts & $I_2\otimes Q$ & 2\\
+Transverse contrasts & $\mathcal H_\perp$ & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Deleting the two axial \emph{vertices} differs from removing
+the two axial \emph{contrasts}. Each axial contrast has
+coordinates proportional to $(3,-1,-1,-1)$ in its chamber.
+
+\section*{A.2 \quad Four gasket masks}
+For two bit triples $a,b$ let $w_i=2a_i+b_i$. In ordinary
+binary order form $(J_2-E_m)^{\otimes3}$, with $E_m$ a single
+unit entry at the bit pair of digit $m$. Permute rows and
+columns by $(0,3,5,6,7,4,2,1)$ to obtain $G_m$.
+An entry is one exactly when its word omits $m$. A word
+using $d$ digits occurs $4-d$ times. Of the 64 words,
+4 are constant, 36 use two digits and 24 use three.
+The last group forms the support of
+\begin{equation}
+ (K_8)_{ab}=\tfrac18\det(s_{w_1},s_{w_2},s_{w_3}).
+\end{equation}
+The normalized Hadamard matrix $[\one_4\ S]/2$ applied to
+all three indices of the alternating seed on $(1,2,3)$
+gives this determinant. Its sign changes at each transposition.
+
+\begin{lemma}[Transverse restriction]
+Each $G_m$ preserves $\im\mathcal H_\perp$ and its orthogonal
+complement. Write $G_m\mathcal H_\perp=g_m\otimes H$.
+The matrices on the chamber index are
+\begin{align*}
+ g_0&=\mat{-1&1\\1&0},&g_1&=\mat{1&-1\\0&1},\\
+ g_2&=\mat{1&0\\-1&1},&g_3&=\mat{0&1\\1&-1}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+A transverse vector in each chamber is $(0,c)$ with
+$\one_3\T c=0$. The condition of omitting a digit is invariant
+under simultaneous permutations of the three bits. Thus
+each nonaxial three-by-three block has a common diagonal and
+a common off-diagonal. Their difference multiplies $c$.
+The axial row contributes zero. Evaluating one diagonal and
+one off-diagonal per block gives the four matrices above.
+Transposition exchanges $G_1,G_2$ and fixes $G_0,G_3$,
+so the orthogonal complement is invariant too.
+\end{proof}
+
+The two symmetric restrictions have polynomial
+$x^2+x-1$. Their squares are $g_0^2=g_1g_2$ and
+$g_3^2=g_2g_1$. The integral shears have determinant one.
+These are properties of the transverse restrictions.
+
+\section*{A.3 \quad Leakage and compression}
+Let $U_0=I_2\otimes(\one_4/2)$ and $U_q=I_2\otimes q_n$.
+They embed the two means and two axial components
+isometrically. Define $\Sigma=\sum_m G_m$.
+\begin{theorem}[No invariant bare combination]
+If $\sum_m b_mG_m$ preserves $\im\mathcal P$,
+all four coefficients vanish.
+\end{theorem}
+\begin{proof}
+Only axial input can reach the means by the lemma.
+Flatten each $U_0\T G_m U_q$ by rows and stack these
+four columns in digit order. The matrix is
+\begin{equation}
+ \mathcal L=\frac{\sqrt3}{4}
+ \mat{-2&3&-1&3\\3&-2&3&-1\\-1&3&-2&3\\3&-1&3&-2}.
+\end{equation}
+For example, omitting $00$ on two positive-chamber labels
+leaves only distinct nonaxial labels. Their six entries
+contribute $6(-1)/(4\sqrt3)=-\sqrt3/2$ in the first
+position. The remaining entries follow by the same count.
+Invariance requires $\mathcal L b=0$, and
+$\det\mathcal L=-243/256$.
+\end{proof}
+
+For clarity, compressing each mask gives
+\[
+ \mathcal P G_m\mathcal P=g_m\otimes H+h_m\otimes Q ,
+ \qquad h_m=U_q\T G_m U_q.
+\]
+Weighting axial entries by $3$ and nonaxial entries by
+$-1$ in each index and dividing by 12 yields
+\begin{align*}
+ 4h_0&=\mat{2&1\\1&-3},&4h_1&=\mat{1&2\\-3&1},\\
+ 4h_2&=\mat{1&-3\\2&1},&4h_3&=\mat{-3&1\\1&2}.
+\end{align*}
+Writing $[G]_c=\mathcal P G\mathcal P$, this proves
+\begin{align}
+ [\Sigma]_c&=J_2\otimes(P-3Q/4),\\
+ [G_3-G_0]_c&=\sigma_z\otimes(P-9Q/4),\\
+ [G_2-G_1]_c&=\sigma_z\sigma_x\otimes(P-9Q/4).
+\end{align}
+Compression acts on the six-dimensional contrast space.
+Repeated compressed operations discard the means at each
+step. Uncompressed iterations can return them to the contrasts.
+
+\section*{A.4 \quad The signed axial signal}
+Let $c=\one_8/\sqrt8$ and inject $E_+x=(Tx,0)$.
+\begin{theorem}[Complementary measurements]
+The discarded mean $\mathcal M=(I_8-\mathcal P)\Sigma E_+$
+has rank one. Its signed amplitude supplies the missing
+direction of $AT$.
+\begin{align}
+ \mathcal M&=\sqrt{27/8}\,c n\T,\\
+ (AT)\T AT+\tfrac8{27}\mathcal M\T\mathcal M&=I_3 .
+\end{align}
+\end{theorem}
+\begin{proof}
+Summing the columns of $\mathcal L$ gives
+$U_0\T\Sigma U_q=(3\sqrt3/4)J_2$ after reshaping.
+The input has axial coefficients $(n\T x,0)$.
+Returning the two equal outputs through $U_0$ gives
+$\mathcal M=3\one_8\one_3\T/8$.
+Since $AT=T[n]_\times$, its Gram matrix is $I_3-nn\T$.
+The two terms add to the stated identity.
+\end{proof}
+
+Sending the common mean to $q_n$ gives
+\begin{align}
+ B&=AT+\sqrt{8/27}\,q_n c\T\mathcal M\nonumber\\
+  &=T([n]_\times+nn\T).
+\end{align}
+The sign matters. Intensity alone cannot distinguish $n$
+from $-n$. For arbitrary input $(\alpha Tx,\beta Tx)$ the
+discarded part is $(\alpha+\beta)\mathcal Mx$.
+\begin{center}\small
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lcc}
+\toprule
+Preparation & $(\alpha,\beta)$ & Axial gain squared\\
+\midrule
+One chamber & $(1,0)$ & $27/8$\\
+Equal & $(1,1)/\sqrt2$ & $27/4$\\
+Opposite & $(1,-1)/\sqrt2$ & $0$\\
+Reoriented & $(1,1)/\sqrt2$ & $27/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the parent proof the factor $(3/2)^3$ arises by inverting
+the quadratic reduction at three levels. Here $27/8$ is the
+squared gain for one input. The other rows demonstrate
+why a shared cost cannot be inferred from this equality.
+
+\section*{A.5 \quad Chamber parity and rotation}
+Put $\Pi_\pm=(I_2\pm\sigma_x)/2$. Under the ordering of
+section A.1 the signed blocks in equation (A1) give
+\[
+ K_8=\sqrt3\,\Pi_+\otimes A,\quad
+ \widetilde K_8=DK_8D=\sqrt3\,\Pi_-\otimes A .
+\]
+Indeed $A$ has a zero axial row and column and lower block
+$[\one_3]_\times/\sqrt3$. Each block of $K_8$ equals
+$\sqrt3 A/2$. The signed support selected by $G_m$ occupies
+block $(\lfloor m/2\rfloor,m\bmod 2)$.
+Both squared matrices have trace $-6$ and total entry sum
+zero. On the transverse space $G_3-G_0$ acts as $D$.
+Consequently $(G_3-G_0)K_8=DK_8$ and
+$(G_3-G_0)K_8(G_3-G_0)=\widetilde K_8$.
+
+Define full eight-site generators
+\begin{align*}
+ Z&=I_2\otimes A,&T_1&=\tfrac12\sigma_x\otimes A,\\
+ T_2&=\tfrac12\sigma_z\otimes A,&
+ T_3&=\tfrac12\sigma_z\sigma_x\otimes H .
+\end{align*}
+Using $A^2=-H$ and $AH=A$ gives $[Z,T_i]=0$ and
+$[T_1,T_2]=T_3$ cyclically. In particular
+$3DT_3=(\widetilde K_8^2-K_8^2)/2$. Since
+$T_1^2=-\mathcal H_\perp/4$ and $T_1^3=-T_1/4$,
+\begin{align*}
+ e^{2\theta T_1}
+ ={}& I_8+(\cos\theta-1)\mathcal H_\perp\\
+ &+ \sin\theta\,\sigma_x\otimes A .
+\end{align*}
+At $\theta=\pi/2$ only transverse components transfer
+between chambers. Each also turns through a quarter circle.
+The chamber means and both axial contrasts are fixed.
+
+\section*{A.6 \quad The octahedral boundary spectrum}
+Keep the six nonaxial labels of section A.1 in order.
+Identify them with the midpoints $01,02,03,23,13,12$ of
+the parent tetrahedron. Let $R$ be their unsigned corner
+incidence matrix and $L=8I_6-R\T R$. With $P_0=J_4/4$,
+\[
+ RR\T=6P_0+2P .
+\]
+This follows by counting three incident edges at each vertex
+and one common edge for distinct vertices.
+
+\begin{proposition}[Observable poles]
+The midpoint block has spectrum $2,6,8$ with respective
+multiplicities $1,3,2$. Where the inverse exists,
+\begin{equation}
+ R(L-\lambda I)^{-1}R\T=
+ \frac{6P_0}{2-\lambda}+\frac{2P}{6-\lambda}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Apply $8I-R\T R$ to $R\T P_0$ and $R\T P$.
+Their columns span the first two eigenspaces. The last is
+$\ker R$ and hence invisible to the corner map.
+This gives the formula by spectral resolution.
+\end{proof}
+
+For two cells meeting at an interior vertex, assign each
+half the spectral weight at that vertex. Subtracting the
+last display from $(3-\lambda/2)I_4$ yields
+\[
+ \frac{8-\lambda}{(2-\lambda)(6-\lambda)}
+ \left(4P-\tfrac12\lambda(6-\lambda)I_4\right).
+\]
+Assembly yields the parent spectral parameter
+$\lambda(6-\lambda)$ off the exceptional set $\{2,6,8\}$.
+The vanishing prefactor at eight precludes division there.
+Nonzero corner sums at six demonstrate a local coupling.
+Propagation between cells also depends on how the corners
+are joined.
+
+For a single cell with free degree-three corners replace
+$3-\lambda/2$ by $3-\lambda$. The constant and contrast
+factors of the resulting Schur matrix are
+\[
+ \frac{\lambda(\lambda-5)}{2-\lambda},\qquad
+ \frac{\lambda^2-9\lambda+16}{6-\lambda}.
+\]
+Multiplying by $\det(L-\lambda I)$ gives, as a polynomial
+identity, the full determinant
+\[
+ \lambda(\lambda-5)(\lambda-8)^2
+ (\lambda^2-9\lambda+16)^3 .
+\]
+This accounts for all ten coordinates including values
+at which the elimination step was singular.
+
+\section*{A.7 \quad Global sextic convexity}
+For a planar radius $\rho$ consider the homogeneous
+angular proposal from Lattice Study 04,
+\[
+ V=\rho^6 f(\theta),\quad f=1+\tfrac{\lambda}{2}s,
+ \quad s=\sin^2(3\theta).
+\]
+Here $\lambda$ is an angular coefficient independent of
+the graph eigenvalue.
+
+\begin{theorem}[Sharp interval]
+Both $V$ and its nonnegative sixth root are globally convex
+exactly for $-2/3\le\lambda\le1$.
+\end{theorem}
+\begin{proof}
+In an orthonormal polar frame the Hessian of $V$ is
+\[
+ \rho^4\mat{30 f&5 f'\\5 f'&6 f+f''}.
+\]
+At $s=0,1$ the tangential entries divided by $\rho^4$
+are $6+9\lambda$ and $6(1-\lambda)$. They force the
+claimed interval. Conversely within it $f>0$ and the
+determinant equals $180\rho^8 B$ with
+\begin{align*}
+ B&=f^2+ff''/6-5(f')^2/36\\
+  &=(1-s)(1+3\lambda/2)\\
+  &\quad+s(1+\lambda/2)(1-\lambda).
+\end{align*}
+The second equality uses $(f')^2=9\lambda^2s(1-s)$
+and $f''=9\lambda(1-2s)$. Thus $B\ge0$ at every
+angle and the radial entry is positive off the origin.
+At the origin the polynomial Hessian vanishes.
+
+The sublevel set $V\le1$ is convex and contains the
+origin in its interior. Homogeneity makes $V^{1/6}$ its
+convex gauge. Conversely the sixth power of a nonnegative
+convex function is convex. This also handles the origin
+and both endpoints for the root.
+\end{proof}
+At the proposed coefficient $74/27$, $B(1)=-3008/729$.
+Matching the midpoint and vertex radii therefore does
+not give a convex homogeneous law.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+ labelnode/.style={font=\sffamily\small,text=black!80,align=center},
+ state/.style={rectangle,rounded corners=1mm,fill=blue!5,draw=blue!25!black,
+ minimum width=28mm,minimum height=9mm,align=center},
+ arrow/.style={->,thick,black!75}]
+\node[labelnode] at (0,2.25) {Opposite pair};
+\node[labelnode] at (5,2.25) {Input to the masks};
+\node[labelnode] at (10.4,2.25) {Signed common mean};
+\node[state] (a) at (0,.65) {$(Tx,-Tx)/\sqrt2$};
+\node[state] (b) at (5,1.5) {$(Tx,-Tx)/\sqrt2$};
+\node[state] (d) at (5,-.2) {$(Tx,Tx)/\sqrt2$};
+\node[state,fill=gray!9,draw=black!45] (c) at (10.4,1.5) {$0$};
+\node[state,fill=teal!8,draw=teal!80!black] (e) at (10.4,-.2)
+ {$\sqrt{27/4}\ n\T x$};
+\draw[arrow] (a.north east) -- node[above,labelnode] {unchanged} (b.west);
+\draw[arrow] (a.south east) -- node[below,labelnode] {apply $D$} (d.west);
+\draw[arrow] (b.east) -- node[above] {$c\T\Sigma$} (c.west);
+\draw[arrow] (d.east) -- node[above] {$c\T\Sigma$} (e.west);
+\end{tikzpicture}
+\caption{Two measurements of the same normalized pair.
+The lower path inserts a chamber sign reversal before the
+summed gasket masks. This diagram specifies an algebraic
+test. The graph has yet to supply the proposed operation.}
+\end{figure*}
+
+\section*{A.8 \quad The zero-gain endpoint}
+Use the collective pencil $M(g)=M_0+gM_1$ of the parent
+proof and its metric $G$. For clarity,
+{\setlength{\arraycolsep}{3pt}
+\begin{align*}
+ M_0&=\mat{-2&1&-2\\0&1&0\\-6&2&-99/10},\\
+ M_1&=\tfrac12\mat{0&-1&0\\-1&0&-2\\2&-6&2},\\
+ G&=\mat{3&-1&0\\-1&3&0\\0&0&1}.
+\end{align*}}
+For a real eigenvector $d=(u,v,w)\T$ of eigenvalue $\ell$
+write
+\[
+ h=\frac{d\T GM_1d}{2d\T Gd},\qquad
+ f_c=\frac{w^2}{d\T Gd}.
+\]
+The scaled characteristic polynomial at zero gain is
+\[
+ 40\det(\ell I-M_0)=4(\ell-1)(10\ell^2+119\ell+78).
+\]
+For the two quadratic roots
+$\ell_\pm=(-119\pm\sqrt{11041})/20$, the second row
+forces $v=0$ and the first gives $u/w=-2/(\ell+2)$.
+For $\ell=1$ take $d=(1,3,0)\T$. Substitution gives
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Branch & $\ell(0)$ & $h(0)$ & $f_c(0)$\\
+\midrule
+Lower & $-11.203808$ & $0.638637$ & $0.875918$\\
+Middle & $-0.696192$ & $-0.055304$ & $0.124082$\\
+Upper & $1$ & $-1/12$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are fractions of unit-norm modes. On the positive
+lower family the physical model's total intensity tends to
+zero as the gain vanishes. At $g=1$ the upper witness
+$d=(5,15,-4)\T$ has metric norm squared 616,
+$d\T GM_1d=236$, $f_c=2/77$ and $h=59/308$.
+
+\begin{proposition}[A limit on direct calibration]
+On the positive lower branch with unit circular polarization,
+the core current coefficient has the same leading weak-field
+power as the simple AQUAL flux. A constant multiplier cannot
+make the two agree everywhere.
+\end{proposition}
+\begin{proof}
+Set $\chi=59/308$, $r=U/\chi$, $g=2r/(1+r)$ and take
+$d$ of unit $G$-norm. Stationarity gives total intensity
+$\mathcal N=\chi r/h$ and $N_c=\mathcal N f_c$.
+The current for the diagonal axis is $-gN_c A/2$.
+Its coefficient relative to the target satisfies
+\begin{equation}
+ \frac{gN_c}{r^2/(1+r)}=\frac{2\chi f_c}{h}.
+\end{equation}
+At $r\to0^+$ the lower zero-gain root gives a value in
+$(0.52546092,0.52546093)$. At $r=1$ the root
+$-11/2-\sqrt{22}$ gives a value in
+$(0.91426938,0.91426939)$. The verifier compares the
+algebraic numbers to these rational bounds. The finite,
+positive first limit gives the power law. Disjoint intervals
+exclude a common calibration.
+\end{proof}
+
+\balance
+The second row gives $v=g(u/2+w)/(1-\ell)$. For the lower
+branch the coefficient of $g$ is nonzero at the endpoint.
+Thus the outer ring means scale as $\mathcal N v^2=O(r^3)$,
+whereas the core coefficient is of order $r^2$.
+
+\section*{A.9 \quad What the graph still has to supply}
+For the 33-site flywheel the row coupling the eight core
+amplitudes to the extra scalar site $O$ is $-\sqrt8\,c\T$.
+In the collective input each chamber amplitude sums to
+zero. Even after $\Sigma$, a circular polarization $z$
+about $n$ gives zero mean since $n\T z=0$.
+The measured ring means $(j,-j)$ are different data.
+They cancel under $\Sigma$. The parity-adjusted data
+$D(j,-j)=(j,j)$ can supply the signed axial component.
+
+An implementation would have to act on those signed
+currents and couple their mean back to the field. No such
+feedback is assumed in the original Hamiltonian. Even a
+successful implementation would still require the vacancy
+cost and spatial work law of Theorem~3 of the parent proof.
+
+\section*{Verification and sources}
+The companion Python program performs 45 standalone
+checks with SymPy. Its optional repository comparison uses the
+original signed tensor and Stage VII graph. Conventions
+follow \emph{The Hadamard Flywheel and Static AQUAL},
+Lattice Studies 04 and 06, and \emph{Generation and
+sustained circulation of the eight-vortex Triforce flywheel}.
+The parent README links the source files and the independent
+nonlinear midpoint experiment.
+\end{document}

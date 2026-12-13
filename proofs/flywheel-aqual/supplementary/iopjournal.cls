@@ -1,0 +1,1 @@
+../iopjournal.cls

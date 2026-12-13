@@ -1,0 +1,48 @@
+PASS Hadamard frame and normalized axial projector
+PASS Signed tensor in chamber order
+PASS Squared operators have trace -6 but sum of all entries zero
+PASS Canonical generators
+PASS Cyclic brackets
+PASS Chamber commutator
+PASS Generator minimal polynomial
+PASS Actual matrix exponential
+PASS Transverse transfer, complement fixed
+PASS The transfer also rotates and squares to minus identity transversely
+PASS Mask multiplicities and signed support
+PASS Six signed entries per mask
+PASS One signed block per omitted digit in (S,-S) order
+PASS Transverse subspace invariant for all masks
+PASS Four transverse restrictions
+PASS All axial-to-mean matrix elements
+PASS No nonzero linear combination of bare masks preserves all six contrasts
+PASS Compressed sum
+PASS Compressed parity and triangular differences
+PASS Uncompressed parity combination acts exactly on the trapped pair
+PASS Leakage into the means
+PASS Single-chamber signed axial amplitude
+PASS Complementary intensity identity
+PASS Exact recovery of Corollary 1
+PASS Balanced and opposite preparations have different factors
+PASS Parity reorientation restores the axial signal on opposite rings
+PASS Body-diagonal circular amplitudes remain mean-free even through the sum
+PASS Transverse and parity-aligned axial read recovers the same frame
+PASS Arbitrary signed pair law
+PASS Axial and transverse inputs separate
+PASS Angular derivatives used in the polar Hessian
+PASS Sextic kernel affine in sin^2(3 theta)
+PASS Hessian determinant and hexagonal limit
+PASS Sixth root curvature has the same numerator
+PASS Midpoint spectrum
+PASS Corner resolvent
+PASS Glued Schur complement
+PASS Only the corner resolvent loses the pole at eight
+PASS Isolated degree-three corners
+PASS Zero-gain pencil
+PASS Upper witness, occupation and overlap
+PASS Zero-gain slopes and directions
+PASS First-order lower v coefficient is nonzero
+PASS Weak-field and unit-overlap ratio bounds
+PASS Core current to flux ratio is not constant
+Lower core fraction at zero gain 0.875917800264
+Lower current ratio at zero gain (limit) and g=1 0.525460922360 0.914269382981
+45/45 checks passed.

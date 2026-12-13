@@ -19,6 +19,9 @@ T = S / 2
 P = I(4) - J(4)/4
 N = s.Matrix([[0,-1,1], [1,0,-1], [-1,1,0]])
 n = J(3,1) / s.sqrt(3)
+# Chamber signs (S, -S). Deleting rows 0 and 4 leaves + axes then - axes.
+ORDER = [0,3,5,6,7,4,2,1]
+OUTER = [1,2,3,5,6,7]
 COUNT = 0
 
 
@@ -39,10 +42,9 @@ def gasket():
         8*t == S.extract(w,range(3)).det() for t,w in zip(tensor, words)))
     check("Orientation including zero entries", all(
         2*t == sum(s.LeviCivita(*w,m) for m in range(4)) for t,w in zip(tensor,words)))
-    order = [4,2,1,3,5,6,0,7]
     def index(a,b):
         return sum(4**i * (2*((a>>i)&1) + ((b>>i)&1)) for i in range(3))
-    K8 = s.Matrix(8,8,lambda i,j: tensor[index(order[i],order[j])])
+    K8 = s.Matrix(8,8,lambda i,j: tensor[index(ORDER[i],ORDER[j])])
     masks = []
     for m in range(4):
         M = J(2)
@@ -57,19 +59,39 @@ def gasket():
     check("Mask multiplicities 4,36,24", Counter(mult)=={3:4,2:36,1:24})
     check("Exactly singly covered entries survive", all(
         (mult[a,b]==1)==(tensor[index(a,b)]!=0) for a,b in product(range(8),repeat=2)))
-    K = K8[:6,:6]
-    check("Axial rows vanish and six-point K is even", K8==s.diag(kron(J(2),N)/2,s.zeros(2)))
-    G = [A.extract(order[:6],order[:6]) for A in masks]
+    K = K8.extract(OUTER,OUTER)
+    blocks = [A.extract(ORDER,ORDER) for A in masks]
+    axis = T*n
+    projector = kron(I(2),P)
+    transverse = kron(I(2),P-axis*axis.T)
+    A = T*N*T.T/s.sqrt(3)
+    check("Chamber parity in full (S,-S) order", K8==kron(J(2),s.diag(0,N))/2)
+    check("Bare masks preserve transverse but leak from full contrasts", all(
+        g*transverse==transverse*g and (I(8)-projector)*g*projector!=s.zeros(8) for g in blocks))
+    total = sum(blocks,s.zeros(8))
+    check("Compressed sum on six contrasts",
+          projector*total*projector==kron(J(2),P-3*axis*axis.T/4))
+    lost = (I(8)-projector)*total*T.col_join(s.zeros(4,3))
+    check("Single-chamber signed mean", lost==s.Rational(3,8)*J(8,3))
+    check("Complementary axial and transverse norms",
+          (A*T).T*A*T+s.Rational(8,27)*lost.T*lost==I(3))
+    transfer = kron(s.Matrix([[0,1],[1,0]]),A)
+    rotor = I(8)-transverse+transfer
+    check("Quarter-turn exchange fixes axial and mean components",
+          rotor.T*rotor==I(8) and rotor*(I(8)-transverse)==I(8)-transverse and
+          rotor**2==I(8)-2*transverse)
+    check("Axial rows vanish and six-point K is even", K==kron(J(2),N)/2 and K8.rank()==K.rank() and K8.extract([0,4],range(8))==s.zeros(2,8))
+    G = [A.extract(OUTER,OUTER) for A in blocks]
     parts = [K.multiply_elementwise(A) for A in G]
     check("Signed masks select single chamber blocks", all(
-        A == kron(I(2)[:,1-m//2]*I(2)[1-m%2,:],N)/2 for m,A in enumerate(parts)))
+        A == kron(I(2)[:,m//2]*I(2)[m%2,:],N)/2 for m,A in enumerate(parts)))
     a,b,c,d = parts
     check("Nilpotent steps and return products",
           b*b==c*c==s.zeros(6) and b*c==a*a and c*b==d*d)
     U = I(3)-J(3)/3
     Q = kron(I(2),U)
     g0,g1,g2,g3 = [s.Matrix(m) for m in (
-        [[0,1],[1,-1]],[[1,0],[-1,1]],[[1,-1],[0,1]],[[-1,1],[1,0]])]
+        [[-1,1],[1,0]],[[1,-1],[0,1]],[[1,0],[-1,1]],[[0,1],[1,-1]])]
     check("Four unsigned restrictions on transverse contrasts",
           all(A*Q==kron(g,U) for A,g in zip(G,(g0,g1,g2,g3))))
     F = s.Matrix([[0,1],[1,0]])
@@ -77,7 +99,7 @@ def gasket():
           all(g.trace()==g.det()==-1 for g in (g0,g3)) and
           all(g.det()==1 and (g-I(2))**2==s.zeros(2) for g in (g1,g2)))
     check("Golden squares are shear products", g0**2==g1*g2 and g3**2==g2*g1)
-    D = kron(s.diag(-1,1),I(3))
+    D = kron(s.diag(1,-1),I(3))
     Kd = D*K*D
     check("Unsigned masks give parity, exchange and chiral generator",
           kron(g3-g0,U)==D*Q and (g0+g3+I(2))/2==F and
@@ -124,7 +146,7 @@ def cavity(K,Kd,D,Q):
     expected = (8-z)/((2-z)*(6-z))*(4*P-z*(6-z)*I(4)/2)
     check("Spectral Schur identity with half weight per corner",
           (schur-expected).applyfunc(s.cancel)==s.zeros(4))
-    check("Only the midpoint resolvent loses the pole at eight",
+    check("Corner resolvent has a removable singularity at eight",
           (R*(L-z*I(6)).inv()*R.T).applyfunc(s.cancel).subs(z,8)==-I(4))
     # Both local sectors mix under an explicit odd term, absent at zero strength.
     u = s.Symbol("u")
@@ -239,7 +261,7 @@ def flywheel():
 def lab(K8):
     sys.path.insert(0,str(LAB))
     import ring
-    idx = [ring.cube.index(tuple(map(int,format(i,"03b")))) for i in [4,2,1,3,5,6,0,7]]
+    idx = [ring.cube.index(tuple(map(int,format(i,"03b")))) for i in ORDER]
     check("Compare to original 64-pair signed tensor", ring.K.extract(idx,idx)==K8)
     for filename in ("verify_currents.py","verify_branch.py","verify_response.py"):
         result = subprocess.run([sys.executable,"-B",filename],cwd=LAB/"06-flywheel-aqual",
