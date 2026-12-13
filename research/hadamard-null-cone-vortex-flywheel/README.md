@@ -10,6 +10,8 @@ The Standard Field Model (SFM) is the proposed internal research reference archi
 
 ## Start here
 
+**TetA–TetB exchange.** The [15-site derivation and tests](closure-audit/core-exchange/README.md) show that matched energies and couplings give periodic exchange through the octahedral core. The [illustrated summary](closure-audit/core-exchange/exchange.pdf) distinguishes this exact result from the proposed four-port response. Permanent capture remains open.
+
 **December closure audit:** [Flywheel closure and resonance studies](closure-audit/) collects the current-based frame reconstruction, time-face carrier matching, Flower surface and return-layer calculations, and directional registration experiments. The reports give the tested model assumptions and reproduction commands.
 
 **Current dynamical research:** [Vortex-induced recursive refinement](../vortex-induced-triforce-refinement/) integrates the [eight-ring/core flywheel](../vortex-induced-triforce-refinement/core-flywheel/) and the [refined octahedral current decomposition](../vortex-induced-triforce-refinement/core-hodge/). The core has five visible and twelve invisible circulation directions at the secondary resolution; aggregation must follow circulation separation. The original Stage VII and IX models remain distinct; the physical fine action and torsion map are open.
