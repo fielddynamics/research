@@ -1,0 +1,12 @@
+PASS  83 Walsh decompositions on elements.csv
+PASS  83 Walsh decompositions on refined.csv
+PASS  284 fixed occupancy spin signs, both baselines, fine = False
+PASS  284 fixed occupancy spin signs, both baselines, fine = True
+PASS  240 mixed functional derivatives
+PASS  scalar rescaling, required equal nonzero endpoint shift 0.024179158918144386
+absolute minimax lower bound (Ha) 0.008059719639381463
+PASS  28 radial partitions
+same-spin trial 0.0 shift at 1e-9 0.024179158893827584 energies at 50, 1000 [-0.00448872 -0.00028444]
+same-spin trial 0.5 shift at 1e-9 0.024179158894537166 energies at 50, 1000 [-0.00389751 -0.00020938]
+same-spin trial 1.0 shift at 1e-9 0.024179158898650552 energies at 50, 1000 [-1.67552277e-03  7.06117069e-05]
+FAILURE OF TRIAL  fully polarized dilute ratio -0.16654655662912754

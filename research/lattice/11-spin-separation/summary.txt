@@ -1,0 +1,56 @@
+refinement False
+PP MAE, bias, config 0.321775 0.085968 66
+FP MAE, bias, config 0.306677 -0.062979 66
+PF MAE, bias, config 0.384717 0.077454 66
+FF MAE, bias, config 0.376243 -0.071901 66
+1 83 equal choices 80
+delta_eV -0.1578686 0.1842911
+base_eV -0.149151 0.0147721
+spin_eV -0.0087176 0.182799
+interaction_eV -0.0004078 0.0017466
+57 70 equal choices 14
+delta_eV -0.2804743 0.0033721
+base_eV -0.1336032 0.0021571
+spin_eV -0.1468711 0.0037611
+interaction_eV -3.16e-05 3.39e-05
+1 56 equal choices 54
+delta_eV -0.141006 0.1952548
+base_eV -0.1521139 0.0154828
+spin_eV 0.0111078 0.1901128
+interaction_eV -0.0004125 0.0017602
+71 83 equal choices 12
+delta_eV -0.0984707 0.1779326
+base_eV -0.1531318 0.0064493
+spin_eV 0.0546612 0.1771238
+interaction_eV -0.0007928 0.002414
+La-Yb share of excess absolute error 0.8685657305263769
+refinement True
+PP MAE, bias, config 0.321902 0.085594 66
+FP MAE, bias, config 0.306965 -0.063343 66
+PF MAE, bias, config 0.384915 0.077217 66
+FF MAE, bias, config 0.376409 -0.072127 66
+1 83 equal choices 80
+delta_eV -0.1577208 0.1841459
+base_eV -0.1491405 0.0147746
+spin_eV -0.0085803 0.1826492
+interaction_eV -0.0004077 0.0017439
+57 70 equal choices 14
+delta_eV -0.28045 0.0033799
+base_eV -0.1335924 0.0021638
+spin_eV -0.1468576 0.003745
+interaction_eV -3.18e-05 3.37e-05
+1 56 equal choices 54
+delta_eV -0.1408867 0.1951742
+base_eV -0.1521073 0.015487
+spin_eV 0.0112206 0.1900248
+interaction_eV -0.000411 0.0017565
+71 83 equal choices 12
+delta_eV -0.0980669 0.1771856
+base_eV -0.1531042 0.0064408
+spin_eV 0.0550373 0.1763645
+interaction_eV -0.000798 0.0024127
+La-Yb share of excess absolute error 0.8678618390452302
+PP switches 0 max drift 0.003277663716023227
+FP switches 0 max drift 0.0033142016072087443
+PF switches 0 max drift 0.002743062608431046
+FF switches 0 max drift 0.0026884701905309782

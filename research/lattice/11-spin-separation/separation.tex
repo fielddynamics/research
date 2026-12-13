@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor,geometry,fancyhdr,microtype}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=23mm,headheight=15pt}
+\definecolor{navy}{HTML}{143451}\definecolor{sea}{HTML}{006D72}
+\definecolor{pale}{HTML}{EBF5F4}\definecolor{ink}{HTML}{1E3343}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={The missing spin information},pdfauthor={Field Dynamics Research | Lattice Study 11}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{navy}FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\small\sffamily\color{sea}LATTICE \enspace / \enspace 11}
+\fancyfoot[L]{\small\sffamily\color{navy}Mathematical research note \enspace / \enspace 13 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\setlength\parindent{0pt}\setlength\parskip{4.5pt}
+\newcommand{\titleline}[2]{{\sffamily\bfseries\color{sea}\small #1\par}\vspace{2pt}{\sffamily\bfseries\color{navy}\LARGE #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{sea}#1\par}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt}{#1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\prf}{\textbf{Proof.} }
+\newcommand{\qed}{\hfill$\square$}
+\begin{document}\color{ink}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\half}{\tfrac12}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\titleline{01 \enspace / \enspace A LIMIT ON THE SCALAR MODEL}{The missing spin information}
+{\large\itshape What information is lost by combining both spin responses before applying the correlation kernel?}
+
+The Lattice 10 forward Gaussian cost restored the correct leading high-density logarithm. Its error in the next coefficient has opposite signs for the two spin endpoints. Here we show why changing the scalar function alone cannot fix both.
+
+\sub{Theorem \enspace / \enspace Two endpoint obstruction}
+Use the three-dimensional zero-temperature Lindhard function, the Coulomb interaction and the gas measure of Lattice 10. Write $r=r_s$, $k=(9\pi/4)^{1/3}/r$, $x=q/(2k)$, $y=\omega/(qk)$ and $u=-4\pi(\chi_\uparrow+\chi_\downarrow)/q^2$. For any universal scalar kernel $J$ with a convergent integral define
+\[
+ E_J(r,\zeta)=-\frac{12k^2}{\pi}\int_0^\infty\!\!\int_0^\infty x^3 J(u)\,dx\,dy .
+\]
+Assume $J$ has no other arguments, including explicit spin or density factors. Then
+\[
+ E_J(r,1)=\tfrac12 E_J(r/2^{4/3},0).
+\]
+Consequently, if $E_J-E_{\rm RPA}$ has a finite high-density limit $d$ at zero polarization, the corresponding limit at full polarization must be $d/2$.
+
+\prf Let $a=2^{1/3}$. For full polarization, the only occupied Fermi sphere has radius $ak$. Substitute $x=aX$, $y=aY$. The response becomes $F(X,Y)/(2a\pi k X^2)$, exactly the unpolarized response at $k'=2ak$. The measure contributes $a^5$ and the prefactor ratio is $k^2/k'^2$. Their product is $a^3/4=1/2$. Apply the result to the difference of the two kernels.\qed
+
+\boxnote{\textbf{Consequence.} The second-order exchange contribution is the same at both endpoints. Its value in Hartree is $C=\log(2)/6-3\zeta_{\rm R}(3)/(4\pi^2)=0.02417916$. Each spin species contributes in proportion to its population, since the second-order exchange energy per particle is scale independent. No single $d$ can satisfy $d=C$ and $d/2=C$.}
+
+Indeed $\max(|d-C|,|d/2-C|)\ge C/3=0.00805972$ Ha per electron. Balancing the two errors gives $d=4C/3$. This is a bound for endpoint errors in the gas constant. It gives no lower bound on atomic ionization errors.
+
+\sub{Why the Hadamard basis matters}
+The normalized two-point Hadamard transform takes the two spin densities to charge and spin difference. The direct Coulomb matrix with all entries $v_q$ becomes $\mathrm{diag}(2v_q,0)$. A scalar ring trace has just one nonzero screening eigenvalue. A separate same-spin exchange contribution can carry information that this trace discards. The theorem leaves open density-dependent kernels, explicit spin inputs and nonlocal exchange.
+
+\newpage
+\titleline{02 \enspace / \enspace A FOUR-CORNER TEST}{Separating density and spin in 83 atoms}
+Write the local correlation energy per electron as $B(n)+S(n,\zeta)$, with $B(n)=\epsilon(n,0)$ and $S(n,\zeta)=\epsilon(n,\zeta)-B(n)$. Select $B$ and $S$ independently from forward KL (F) and Perdew--Zunger (P). Reoptimize each neutral and positive ion using the same occupation lists. The four corners give a two-bit Walsh transform of each first ionization energy $I_{BS}$.
+\[
+ \Delta_S=\tfrac12[(I_{PF}-I_{PP})+(I_{FF}-I_{FP})],\qquad
+ \Delta_B=I_{FF}-I_{PP}-\Delta_S.
+\]
+\includegraphics[width=\linewidth]{spin.pdf}
+
+{\small Top, each dot is an allowed single-subshell removal with the same occupations in every model. Each orbital is reoptimized. Dots can overlap. Bottom, element-wise minima compared to NIST.}
+
+\sub{A robust sign, a modest predictive gain}
+All 284 allowed pairs obey $\Delta U\,\Delta_S<0$, where $U$ counts unpaired electrons under the maximum-spin occupancy rule. The sign survives either density baseline and both grids. These are correlated model comparisons. Only one ground-state first ionization per element is scored against experiment.
+
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Baseline & Spin increment & MAE (eV) & Median $|e|$ & Adjacent MAE\\
+\midrule
+P & P & 0.3218 & 0.2191 & 0.2745\\
+F & P & \textbf{0.3067} & 0.2328 & 0.2742\\
+P & F & 0.3847 & 0.3049 & 0.3501\\
+F & F & 0.3762 & 0.3131 & 0.3519\\
+\bottomrule
+\end{tabular}
+\end{center}
+Adjacent MAE is the mean of $|e_{Z+1}-e_Z|$ for 82 pairs. It removes a constant offset. The best combination improves 46 of 83 absolute errors over PZ81 but barely changes this difference score. It uses published PZ81 spin information and was selected after comparison.
+
+\newpage
+\titleline{03 \enspace / \enspace LOCALIZATION AND FAILURE TEST}{Why the lanthanides move together}
+For La through Yb, all four models choose the same occupations and remove a $6s$ electron from $6s^2$. The signed change from PZ81 to forward KL is $-0.28047$ eV on average with a population standard deviation of 0.00337 eV. These fourteen atoms account for 86.9\% of the net excess absolute error across all 83. The two mean contributions are
+\[
+ \Delta_B=-0.13360\ \mathrm{eV},\qquad \Delta_S=-0.14687\ \mathrm{eV}.
+\]
+In this group ionization leaves one more unpaired electron. Both terms act in the same direction. For Ru the spin contrast is $+0.17415$ eV and the baseline contrast is $-0.15009$ eV. Their near cancellation explains the small change between the two original models. The mixed FP model gives 7.37047 eV against 7.36050 eV for Ru. It shares PZ81's spin increment.
+
+\sub{Locating the change in real space}
+Hold each PZ81 density fixed. Subtract local PZ81 correlation from local forward KL correlation, integrate in radial bins and subtract the neutral change from the cation change. Repeat on the forward KL densities to check the effect of relaxation.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Radius (bohr) & P densities (eV) & F densities (eV) & P neutral $6s$ weight\\
+\midrule
+0--2 & $-0.00371$ & $-0.00269$ & 4.0\%\\
+2--3 & $-0.02688$ & $-0.02699$ & 11.6\%\\
+3--6 & $-0.21972$ & $-0.22064$ & 68.0\%\\
+Above 6 & $-0.02982$ & $-0.03048$ & 16.4\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+About 78\% of the signed shift lies between 3 and 6 bohr. This result localizes the difference between two local models. It cannot determine the experimental radial distribution of a missing interaction.
+
+\sub{A proposed repair that fails}
+Let $D(r)=E_{\rm FKL}(r,1)-E_{\rm RPA}(r,1)$ and $s_\pm=(1\pm\zeta)/2$. Since $D(0^+)=c_0/2$ with $c_0=(1-\log 2)/\pi^2$, a natural same-spin contribution is
+\[
+ E_{\rm trial}=E_{\rm RPA}(r,\zeta)+g\sum_{s>0}s\,D(rs^{-1/3}),\qquad
+ g=2C/c_0=1.55540.
+\]
+It supplies exactly $C$ at high density for all fixed polarizations. But at full polarization the dilute limit gives $E_{\rm trial}/E_{\rm RPA}\to1-3g/4=-0.16655$. The resulting positive correlation energy fails the variational sign test. Direct quadrature confirms the sign at $r_s=1000$.
+
+\boxnote{\textbf{Next physical question.} Can an explicit same-spin exchange calculation supply the high-density constant while retaining nonpositive correlation at low density? The sign test should precede another element benchmark.}
+\end{document}

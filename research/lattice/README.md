@@ -123,3 +123,7 @@ The rotation commutators complete the octahedral incidence block into the five o
 **Study 10** · [From one pole to the Lindhard continuum](10-lindhard-kl/README.md) · [PDF](10-lindhard-kl/continuum.pdf) · [Integral evaluator](10-lindhard-kl/lindhard.py) · [83 elements](10-lindhard-kl/elements.csv)
 
 The forward Gaussian cost equals the derivative of $r_s\epsilon_{\rm RPA}$ with respect to $r_s$ at fixed spin polarization. The local continuum model corrects the single-pole ruthenium configuration reversal and lowers mean first-ionization error from 0.468 to 0.376 eV. The PZ81 control gives 0.322 eV.
+
+**Study 11** · [The missing spin information](11-spin-separation/README.md) · [PDF](11-spin-separation/separation.pdf) · [Four-corner benchmark](11-spin-separation/elements.csv) · [284 removals](11-spin-separation/pairs.csv)
+
+A scalar kernel of the summed gas response cannot supply the exact high-density exchange constant at both spin endpoints. A two-bit Hadamard contrast separates baseline and spin effects. Their signs reinforce each other for La through Yb, with most of the calculated shift arising between three and six bohr.

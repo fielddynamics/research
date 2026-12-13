@@ -1,0 +1,47 @@
+fine False
+spin_with_PZbase_eV negative 284 / 284 range -0.38121398525319705 -0.010315267008577322
+spin_with_Fbase_eV negative 284 / 284 range -0.3803531900817587 -0.010315417529632498
+spin_mean_eV negative 284 / 284 range -0.3807835876674779 -0.01031534226910491
+PP MAE H-Xe and Cs-Bi, median abs, adjacent-difference MAE 0.2783333 0.402666 0.2190898 0.2745474
+FP MAE H-Xe and Cs-Bi, median abs, adjacent-difference MAE 0.1986203 0.5078868 0.2327782 0.2742052
+PF MAE H-Xe and Cs-Bi, median abs, adjacent-difference MAE 0.341934 0.464383 0.304888 0.3501144
+FF MAE H-Xe and Cs-Bi, median abs, adjacent-difference MAE 0.2798262 0.5557768 0.3130823 0.3518587
+occupancy switch Fe
+occupancy switch Tc
+occupancy switch Re
+delta u -1 count 37 opposite signs 37 mean 0.17641830973621003
+PP bias, MAE 0.093422 0.318672
+FP bias, MAE -0.0541 0.291707
+PF bias, MAE 0.269918 0.419731
+FF bias, MAE 0.12224 0.338105
+FKL-PZ81 mean, std 0.028818310820553673 0.06666171281409182
+delta u 1 count 43 opposite signs 43 mean -0.15529212346871302
+PP bias, MAE 0.080142 0.331201
+FP bias, MAE -0.07011 0.328312
+PF bias, MAE -0.075149 0.362293
+FF bias, MAE -0.225402 0.412607
+FKL-PZ81 mean, std -0.30554433360865096 0.08325352162807695
+fine True
+spin_with_PZbase_eV negative 284 / 284 range -0.3811172409504904 -0.010313625037190022
+spin_with_Fbase_eV negative 284 / 284 range -0.380256834332255 -0.010313981813174777
+spin_mean_eV negative 284 / 284 range -0.3806870376413727 -0.0103138034251824
+PP MAE H-Xe and Cs-Bi, median abs, adjacent-difference MAE 0.2781813 0.4033127 0.2198663 0.2747724
+FP MAE H-Xe and Cs-Bi, median abs, adjacent-difference MAE 0.1986953 0.5085699 0.2332811 0.2744106
+PF MAE H-Xe and Cs-Bi, median abs, adjacent-difference MAE 0.3419093 0.464995 0.305538 0.3502035
+FF MAE H-Xe and Cs-Bi, median abs, adjacent-difference MAE 0.2797571 0.5563819 0.3135428 0.3519504
+occupancy switch Fe
+occupancy switch Tc
+occupancy switch Re
+delta u -1 count 37 opposite signs 37 mean 0.17641430371274755
+PP bias, MAE 0.092904 0.318597
+FP bias, MAE -0.054606 0.291721
+PF bias, MAE 0.269396 0.419696
+FF bias, MAE 0.12173 0.338058
+FKL-PZ81 mean, std 0.0288258992432774 0.06666190752053516
+delta u 1 count 43 opposite signs 43 mean -0.1552866644027973
+PP bias, MAE 0.080027 0.331571
+FP bias, MAE -0.070213 0.328759
+PF bias, MAE -0.075259 0.362706
+FF bias, MAE -0.2255 0.41297
+FKL-PZ81 mean, std -0.30552705382467854 0.0832633630330429
+max paired drift 9.655002610520214e-05
