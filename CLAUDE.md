@@ -1,6 +1,17 @@
 # CLAUDE.md — Gravity Field Dynamics (GFD) research repository
 
-Standing instructions for any Claude session working in this repository. They cover two things: **how to represent the framework correctly** and **how to write about it**. Read this file in full before summarising, reviewing, editing or writing anything about GFD.
+Standing instructions for any Claude session working in this repository. The goal is that a session starts already up to speed on the framework, not reading GFD through MOND or through one paper.
+
+The framework itself is loaded below from its two digests, so there is one copy of each definition and nothing here can drift from it:
+
+- **`llms.txt`**: what GFD is, the equations, the naming rules, the glossary and the usage rules.
+- **`GFD_COLES_NOTES.md`**: the synthesis (§0–13: foundations, action, constitutive law, galactic results, cosmology, constants, open problems, where to verify) and a digest of every paper and proof, with status tags.
+
+@llms.txt
+
+@GFD_COLES_NOTES.md
+
+The rest of this file adds what those two do not: which source governs, how to frame GFD against MOND, grading discipline, the limits of Proof 26, known errors in the papers, and house writing style.
 
 ---
 
@@ -8,9 +19,9 @@ Standing instructions for any Claude session working in this repository. They co
 
 When sources disagree, the higher one governs:
 
-1. **`llms.txt`**: the naming rules, glossary, core equations and usage rules. Read lines 1–320 and 585–630 before your first statement about the framework.
+1. **`llms.txt`** (loaded above): the naming rules, glossary, core equations and usage rules.
 2. **The formal proofs (`proofs/`)**: each package's `README.md` (its "What it does not do" section), `LEAN_AUDIT.md` (authoritative on Lean status) and `.tex`. The index is `proofs/README.md`.
-3. **`GFD_COLES_NOTES.md`**: the condensed digest of every paper, with status tags. §12 lists open problems and known errata.
+3. **`GFD_COLES_NOTES.md`** (loaded above): the condensed digest of every paper, with status tags. §12 lists open problems and known errata.
 4. **The Tetrad Letters 1–3, the constitutive-law letter, and the SPARC and decoding letters** (`papers/letter-*`). Letters 1–3 are under review at *Classical and Quantum Gravity*. For Letter 2, `v2/` is current.
 5. **Papers VIII–XIII and the technical manuscripts** (A/B/C, GRAM, AQUAL functional, null cone, Tully–Fisher evolution).
 6. **Papers I–VII**: historical. See §7.
@@ -143,31 +154,19 @@ Do not conflate them. The older 17-positive/4-negative grading is disproved as p
 
 ---
 
-## 6. Naming rules (from `llms.txt`; the most common errors)
+## 6. Naming: follow `llms.txt`
 
-**Core terms:**
+The Naming section, glossary and usage rules in `llms.txt` (loaded above) govern every term: SST, the spherical field equation, μ_b, the one-directional law, the capacity function, s vs σ, the deep field (not TetB), local systems (TetA only, never a local TetB fraction), scale invariance, and the notation g_t, g_s, x, w. Drive is M_dec > M_phot; the decoding letter and GFD Essentials use the reverse sign for ΔM, so follow `llms.txt`.
 
-- **SST** names the full four-term covariant action only. The quadratic g_s = g_t²/(a₀ + g_t) is its **spherical field equation**. Never call it "the SST", "the transition relation" or "the scalar-tensor transition". (Some `.tex` files carry `\label{eq:sst}` on the quadratic; don't echo it in prose.)
-- **μ_b** is the **bound law** x(1 − μ)² = μ, for nuclei. Never write μ_SST.
-- **One-directional law:** x(1 − μ) = μ, a galaxy's exterior field. A galaxy is never "unbound".
-- **Capacity function:** f(x) = (21x + 13)/(x + 1). It is not the field equation.
-- **s vs σ.** s ∈ {+1, 0, −1} is the discrete state label (TetA, Field Origin, TetB). σ(x) = (x − 1)/(x + 1) = 2μ − 1 is continuous. σ = 0 is the ring x = 1, not the Field Origin. σ → −1 is the deep field, not TetB.
-- **The deep field is NOT TetB.** Deep field means the regime x ≪ 1 in a galaxy's exterior, where TetB's *share* approaches 1. TetB is the throat interior, reached only through the Field Origin. It is not reverse time.
-- **Local systems.** The force between bodies is TetA. Each body's GM may include enclosed TetB. Never apply μ to a star's own field. Never quote a local TetB fraction ("one part in 10⁸", "one part in a million").
-- **Scale invariance** in GFD means compositional scale universality: the same settle–register–compose principle at every level. It is not geometric self-similarity, and not Weyl/conformal invariance.
-- **Symbols:** K = 4 (faces), D = 3 (spatial dimensions), uppercase. Early papers use lowercase k, d, and some reuse K or D for other quantities.
-- **Notation:** g_t is the total (observed) acceleration, g_s the source (baryonic) acceleration, x = g_t/a₀, and w = g_t(g_t − g_s)/g_s is TetB's measured strength. Drive is M_dec > M_phot (w > a₀); brake is M_dec < M_phot. The decoding letter and GFD Essentials use the reverse sign for ΔM; follow `llms.txt`.
-
-**Geometry and frames:**
+Conventions the sources do not settle in one place:
 
 - **TetA/TetB convention.** Always state it: "TetA (outward normals (+++), ...)" or "TetA (vertices (+++), ...)". Letters 1–2 use outward normals; Paper IX, GRAM and Paper C use vertices. The pair is the same; the label is flipped. Proofs 24–25 use ± for the two solids to avoid this.
 - **Three spatial legs, not four.** A tetrad has one time leg and three spatial legs. The four tetrahedral directions vᵢ are derived from them; they are not legs.
-- **Keep the frame operations distinct:**
-  - P (spatial parity) ≠ τ (index exchange) ≠ odd permutations of legs (sgn) ≠ total inversion PT.
-  - The G-null-rotation proof uses PT for TetB on the vector block; `llms.txt` and the scheme proof use P. This is flagged **open**: do not resolve it either way.
+- **Frame operations stay distinct:** P (spatial parity) ≠ τ (index exchange) ≠ odd permutations of legs (sgn) ≠ total inversion PT. The G-null-rotation proof uses PT for TetB on the vector block; `llms.txt` and the scheme proof use P. This is **open**: do not resolve it either way.
 - **Closure has three meanings:** frame closure Σvᵢ = 0; field closure (both roots active); the node's closure rule.
-- **GR wording.** GR keeps one root by restricting to SO⁺(1,3). Write "keeping one root needs a condition the equations do not supply, so GR solves a smaller equation. GR is exact for TetA, not wrong." Never call it inconsistent. Do not confuse the metric-signature convention (−+++ vs +−−−) with the choice of Lorentz component.
+- **GR wording.** "Keeping one root needs a condition the equations do not supply, so GR solves a smaller equation. GR is exact for TetA, not wrong." Never call it inconsistent, and do not confuse the signature convention (−+++ vs +−−−) with the choice of Lorentz component.
 - **Chamber coupling** is interaction connectivity through the Field Origin, not a spatial passage. TetB shares no vertex, edge or face with TetA.
+- **Symbols:** K = 4, D = 3, uppercase. Early papers use lowercase k, d, and some reuse K or D for other quantities. Some `.tex` files carry `\label{eq:sst}` on the quadratic; don't echo it in prose.
 
 ---
 
@@ -259,23 +258,14 @@ Label it as the framework's reading. The vortex equations and the decode identit
 
 ## 10. Open problems: state them as openly as the results
 
-- **Geometry to dynamics:** the local rate law of the Read–Settle–Register bridge; which physical lattice and depth are selected.
-- **Net-field rule:**
-  - a marker of a drained field that does not use its rotation curve;
-  - why r_J is selected;
-  - time-dependent ownership;
-  - relativistic composition of drained fields.
-- **SST:**
-  - metric equations beyond weak-field and quasi-static order;
-  - the fourth (electromagnetic) term, which implies α varying with Φ, |k_α| = 2, against laboratory bounds of 10⁻⁶–10⁻⁷;
-  - strong fields; cosmological perturbations.
-- **Cosmology:**
-  - no full CMB spectrum;
-  - the ±6.2% H₀ band does not discriminate Planck from SH0ES;
-  - clusters and the Bullet Cluster are qualitative only.
-- **Constants:** the combination rule for G is proposed; Proof 26's P3, |t|² = α and the source action are premises.
-- **Bimetric:** no action supplying Ω = x from the two chambers. The Hassan–Rosen lock fails to give μ.
-- **Peer review:** the papers are preprints; Letters 1–3 are under review.
+The full list is Coles Notes §12 (loaded above). Never drop one when summarising. The ones most often omitted:
+
+- the local rate law of the Read–Settle–Register bridge;
+- a marker of a drained field that does not use its rotation curve, and why r_J is selected;
+- the SST's fourth (electromagnetic) term, which implies α varying with Φ (|k_α| = 2) against laboratory bounds of 10⁻⁶–10⁻⁷;
+- no full CMB spectrum; the ±6.2% H₀ band does not discriminate Planck from SH0ES; clusters are qualitative only;
+- no bimetric action supplying Ω = x; the Hassan–Rosen lock fails to give μ;
+- the papers are preprints; Letters 1–3 are under review.
 
 ---
 
