@@ -1,0 +1,124 @@
+
+1. The coupling polynomial is three cyclotomic polynomials
+----------------------------------------------------------
+  [ok  ] f(K, +1) = Phi_3(K)   [TetA]   -> 21 at K = 4
+  [ok  ] f(K, +0) = Phi_4(K)   [Field Origin]   -> 17 at K = 4
+  [ok  ] f(K, -1) = Phi_6(K)   [TetB]   -> 13 at K = 4
+  [ok  ] f(4,+1) = 21
+  [ok  ] f(4, 0) = 17
+  [ok  ] f(4,-1) = 13
+  [ok  ] range f(4,+1) - f(4,-1) = 2^D = 8
+  [ok  ] mean (f(4,+1) + f(4,-1))/2 = f(4,0)
+
+2. The squaring rule
+--------------------
+  [ok  ] Phi_1(x^2) = Phi_1(x) * Phi_2(x)  (n odd)
+  [ok  ] Phi_2(x^2) = Phi_4(x)  (n even)
+  [ok  ] Phi_3(x^2) = Phi_3(x) * Phi_6(x)  (n odd)
+  [ok  ] Phi_4(x^2) = Phi_8(x)  (n even)
+  ... the rule is checked for every n from 1 to 40 (40 checks)
+  [ok  ] level 0 splits: Phi_3(K^2) = Phi_3(K) * Phi_6(K)
+  [ok  ] so the two chamber values multiply to the next level: 21 * 13 = Phi_3(16) = 273
+
+3. The tower as a product, and its closed form
+----------------------------------------------
+  [ok  ] Phi_3(K^(2^0)) = prod_(m=0..0) Phi_(3*2^m)(K)
+  [ok  ] Phi_3(K^(2^1)) = prod_(m=0..1) Phi_(3*2^m)(K)
+  [ok  ] Phi_3(K^(2^2)) = prod_(m=0..2) Phi_(3*2^m)(K)
+  [ok  ] Phi_3(K^(2^3)) = prod_(m=0..3) Phi_(3*2^m)(K)
+  [ok  ] Phi_3(K^(2^4)) = prod_(m=0..4) Phi_(3*2^m)(K)
+  [ok  ] Phi_3(K^(2^5)) = prod_(m=0..5) Phi_(3*2^m)(K)
+  [ok  ] Phi_(3*2^k)(K) = K^(2^k) - K^(2^(k-1)) + 1 for k = 1..7, as polynomials in K
+  [ok  ] Phi_(3*2^1)(4) = 2^(2^2) - 2^(2^1) + 1
+  [ok  ] Phi_(3*2^2)(4) = 2^(2^3) - 2^(2^2) + 1
+  [ok  ] Phi_(3*2^3)(4) = 2^(2^4) - 2^(2^3) + 1
+  [ok  ] Phi_(3*2^4)(4) = 2^(2^5) - 2^(2^4) + 1
+  [ok  ] Phi_(3*2^5)(4) = 2^(2^6) - 2^(2^5) + 1
+  [ok  ] Phi_(3*2^6)(4) = 2^(2^7) - 2^(2^6) + 1
+
+4. The levels, their factorisations and their new primes
+--------------------------------------------------------
+  level 0:  Phi_3(4) = 21
+            = 3 * 7
+            new primes: [3, 7]
+  [ok  ] level 0 contributes at least one new prime
+  level 1:  Phi_6(4) = 13
+            = 13
+            new primes: [13]
+  [ok  ] level 1 contributes at least one new prime
+  level 2:  Phi_12(4) = 241
+            = 241
+            new primes: [241]
+  [ok  ] level 2 contributes at least one new prime
+  level 3:  Phi_24(4) = 65281
+            = 97 * 673
+            new primes: [97, 673]
+  [ok  ] level 3 contributes at least one new prime
+  level 4:  Phi_48(4) = 4294901761
+            = 193 * 22253377
+            new primes: [193, 22253377]
+  [ok  ] level 4 contributes at least one new prime
+  level 5:  Phi_96(4) = 18446744069414584321
+            = 18446744069414584321
+            new primes: [18446744069414584321]
+  [ok  ] level 5 contributes at least one new prime
+  [ok  ] the sequence of new primes begins 3, 7, 13, 241, 97, 673, 193   -> [3, 7, 13, 241, 97, 673, 193]
+  [ok  ] level 0 is 21 = 3 * 7, the D(K+D) pair
+
+5. Primitive prime divisors at base 4 (no exceptional level)
+------------------------------------------------------------
+  [ok  ] the exception (a,b,n) = (2,1,6) does not apply at a = 4
+  [ok  ] the exception at n = 2 needs a + b a power of two; 4 + 1 = 5 is not
+  [ok  ] every Phi_n(4) for n = 2..1000 has a primitive prime divisor   -> levels without one: []
+  so every level of the tower contributes a prime seen at no earlier level
+  [ok  ] level 5 is Phi_96(4) = 2^64 - 2^32 + 1
+  [ok  ] 2^64 - 2^32 + 1 is prime (the Goldilocks prime)   -> 18446744069414584321
+
+6. The address map p -> ord_p(4), and the two slices
+----------------------------------------------------
+  [ok  ] every odd prime p < 2000 divides Phi_(ord_p(4))(4)   -> failures: []
+  [ok  ] for p < 400 and n <= 60, p | Phi_n(4) with n != ord_p(4) only when p | n   -> unexplained: []
+  such non-primitive divisions do occur: [(3, 3), (3, 9), (3, 27), (5, 10), (5, 50), (7, 21)] ...
+  [ok  ] so each odd prime has exactly one primitive address, not exactly one divisor
+  odd primes below 100:           24
+  on the 3-sweep slice n = 3*2^k: [7, 13, 97]
+  on the Fermat slice n = 2^k:    [3, 5, 17]
+  on neither slice:               [11, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89]
+  [ok  ] 3-sweep slice below 100 is {7, 13, 97}
+  [ok  ] Fermat slice below 100 is {3, 5, 17}
+  [ok  ] 18 of the 24 odd primes below 100 lie on neither slice
+  [ok  ] Fermat column: Phi_(2^1)(4) = F_1 = 2^(2^1) + 1
+  [ok  ] Fermat column: Phi_(2^2)(4) = F_2 = 2^(2^2) + 1
+  [ok  ] Fermat column: Phi_(2^3)(4) = F_3 = 2^(2^3) + 1
+  [ok  ] Fermat column: Phi_(2^4)(4) = F_4 = 2^(2^4) + 1
+  [ok  ] Fermat column: Phi_(2^5)(4) = F_5 = 2^(2^5) + 1
+  odd primes below 20000: 2261; 3-sweep slice 8; Fermat slice 5; neither 2248
+  [ok  ] the two slices together hold under 1% of the odd primes below 20000   -> 0.57%
+
+7. K = 4 as the unique base whose level-0 value carries D(K + D)
+----------------------------------------------------------------
+  [ok  ] Phi_3(K) - D(K+D) with D = K-1 equals -K(K-4)   -> -K*(K - 4)
+  [ok  ] its only positive root is K = 4
+  [ok  ] Phi_3(K) - D(K+D) with D = 3 equals (K-4)(K+2)   -> (K - 4)*(K + 2)
+  [ok  ] its only positive root is K = 4
+  [ok  ] at K = 4: Phi_3(4) = 21 = D(K+D) = 3 * 7
+  [ok  ] sibling identity already in llms.txt: K(K+D) = 28
+  [ok  ] ratio K(K+D) / D(K+D) = K/D
+  [ok  ] 13 = KD + 1 (llms.txt)
+  [ok  ] 17 = K^2 + 1 (llms.txt)
+
+8. The base-2 re-indexing: what the tower above level 0 does not add
+--------------------------------------------------------------------
+  [ok  ] Phi_(3*2^1)(4) = Phi_(3*2^2)(2)   -> 13
+  [ok  ] Phi_(3*2^2)(4) = Phi_(3*2^3)(2)   -> 241
+  [ok  ] Phi_(3*2^3)(4) = Phi_(3*2^4)(2)   -> 65281
+  [ok  ] Phi_(3*2^4)(4) = Phi_(3*2^5)(2)   -> 4294901761
+  [ok  ] Phi_(3*2^5)(4) = Phi_(3*2^6)(2)   -> 18446744069414584321
+  [ok  ] Phi_(3*2^6)(4) = Phi_(3*2^7)(2)   -> 340282366920938463444927863358058659841
+  [ok  ] level 0 is the exception: Phi_3(4) = Phi_3(2) * Phi_6(2) = 7 * 3
+  [ok  ] and those two factors are K+D = 7 and D = 3 at K = 4
+
+Summary
+-------
+  112 of 112 checks passed
+  all checks passed
