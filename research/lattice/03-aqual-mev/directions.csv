@@ -1,0 +1,11 @@
+model,Ne_Ca,Mg_Ar,Si_S,Ti_Ni,Cr_Fe,weighted,oxygen,slope_to_cancel_MeV
+bilinear_S,1/32,-1/24,0,-1/96,-1/32,0,1/24,impossible
+occupied_S,1/48,0,-1/96,1/48,-1/96,-1/32,-1/24,-150.9866784754708
+bilinear_T,-1/24,0,0,-1/24,1/24,0,0,impossible
+occupied_T,0,0,1/24,0,-1/24,1/8,0,37.7466696188677
+bilinear_Y,0,0,0,0,0,0,1/96,impossible
+occupied_Y,1/96,1/96,-1/96,1/96,-1/96,-1/16,-1/96,-75.4933392377354
+bilinear_hidden,-1/96,-1/24,0,-5/96,1/96,0,1/24,impossible
+occupied_hidden,1/48,0,1/32,1/48,-5/96,3/32,-1/24,50.32889282515693
+bilinear_tetra,-1/24,0,0,-1/24,1/24,0,1/96,impossible
+occupied_tetra,1/96,1/96,1/32,1/96,-5/96,1/16,-1/96,75.4933392377354

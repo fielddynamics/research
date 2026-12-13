@@ -1,0 +1,8 @@
+# Study 03 · Test design
+
+The algebra and five-pair directions have been inspected. This is retrospective exploratory research on known data. The following comparisons were chosen before running the new mass forecasts.
+
+1. Project the two hidden modes of Study 02 onto proper tetrahedral invariants in the three contrast coordinates. Check scalar contraction, operator normalization and loss under displacement measurement. Compare against the exact spherical harmonics in Proof 29 and the repository AQUAL boundary solver on both branches.
+2. Use unit projectors on each hidden mode S, T and on the tetrahedral scalar Y. Compare Test 92 bilinear and Test 93 occupied-background differences. Check their contributions to the two-shell obstruction, including the observed Si–S separation and oxygen. Distinguish a new direction from fitting a scale.
+3. Primary mass comparison — add a single fitted coefficient on the occupied-background kernel for Y and T together with equal unit-projector weights, the projector onto both tetrahedral invariants. Compare against shell sharing on 1,732 step-two cases. Report the 1,410 through A = 192, the 1,957 full cases and the separate 46-case AME transfer. Require improvement on both the primary and transfer samples before recommending further use.
+4. Controls — separate S, T, Y and the original hidden plane S+T with the two kernels. Include the bilinear Y+T version and two independent occupied slopes for Y and T. Use the original address order, parity averaging, training masks and fitting rules. Report every variant. No geometric coefficient is assumed to have MeV units.

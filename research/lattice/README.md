@@ -91,3 +91,7 @@ The Python packet includes all 36 approximate landmarks, the 64 ordered pairs, t
 **Follow-up** · [Hadamard cube recovery](02-cube-recovery/README.md) · [Four-page PDF](02-cube-recovery/recovery.pdf) · [27 exact tests](02-cube-recovery/test_recovery.py)
 
 The follow-up identifies two independent signals lost even with all 3D displacements and gives an explicit decoder for the 21 contrasts and mean.
+
+**Study 03** · [AQUAL angular response and the MeV benchmark](03-aqual-mev/README.md) · [PDF](03-aqual-mev/bridge.pdf) · [Results](03-aqual-mev/scores.csv)
+
+The 26 nonzero cube directions give an exact weighted representation through the f shell. At a zero of the fixed-radius d difference the remaining f gaps have ratio 3 to 2 in the quadratic model. The proposed binding term slightly increases the mean error on both mass benchmarks.
