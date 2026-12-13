@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=22mm,right=22mm,top=25mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz,fancyhdr,microtype}
+\definecolor{ink}{HTML}{162F44}
+\definecolor{teal}{HTML}{006F69}
+\definecolor{rust}{HTML}{AC4229}
+\definecolor{light}{HTML}{E8EFF2}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{teal} FIELD DYNAMICS \quad / \quad SHELL CLOSURE LAB}
+\rhead{\sffamily\small TESTS 75--77}
+\lfoot{\small\sffamily\color{teal}ALGEBRAIC RESEARCH NOTE \quad / \quad 30 PYTHON TESTS}
+\rfoot{\small\sffamily\thepage\quad / \quad 2}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries\sffamily\color{teal}#1}\par}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{22}{25}\selectfont #1\par}\medskip}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\begin{document}
+\color{ink}
+\titleline{What survives a full exchange cycle?}
+\textbf{The prepared TetA and TetB paths give zero real interference at every instant.} Starting with an empty core restores an interference term, but it orders the two types of quartet placement in the opposite direction from the stored power. All thirty Python checks passed, including checks of these negative results.
+
+\topic{Test 75 \quad Start with the matched core}
+Use the 15-site exchange graph of Test 64. For one polarization remove the common carrier and write $\theta=2gt$ in units with $\hbar=1$. Normalize the initial amplitude in TetA to one. Let $\kappa$ denote the core preparation relative to the initial odd corner mode. For the antipodal TetB convention the two complex envelope amplitudes are
+\[
+ d=\cos\theta-i\kappa\sin\theta,\qquad A=(1+d)/2,\qquad B=(1-d)/2 .
+\]
+For prepared winding $\kappa=1$, the overlap $\overline A B=i\sin\theta/2$ is imaginary. For an empty core $\kappa=0$, the real cross term is $\sin^2\theta/2$. In both cases $A+B=1$.
+\begin{center}
+\begin{tikzpicture}[x=1.75cm,y=3.8cm,font=\small\sffamily]
+\foreach \y/\label in {0/0,0.25/0.25,0.50/0.50}{
+\draw[ink!18] (0,\y)--(6.283,\y);
+\node[left] at (0,\y){\label};}
+\foreach \x/\label in {0/0,1.571/{\pi/2},3.142/{\pi},4.712/{3\pi/2},6.283/{2\pi}}{
+\draw[ink!14] (\x,0)--(\x,.50);
+\node[below] at (\x,-.02){$\label$};}
+\draw[rust,very thick,domain=0:6.283,samples=128] plot (\x,{0.5*sin(deg(\x))^2});
+\draw[rust,dashed] (0,.25)--(6.283,.25);
+\draw[teal,very thick] (0,0)--(6.283,0);
+\node[above right] at (0,.55){Real cross term $2\mathrm{Re}(\overline{A}B)$};
+\node[rust,anchor=west] at (6.36,.47){Empty core};
+\node[rust,anchor=west] at (6.36,.25){Cycle mean};
+\node[teal,anchor=west] at (6.36,0){Prepared};
+\node at (3.142,-.25){Exchange angle $\theta$};
+\end{tikzpicture}
+\end{center}
+In general the mean cross term is $(1-|\kappa|^2)/4$. The squared input norm is $1+|\kappa|^2/2$, so different preparations carry different initial budgets. A balanced combiner uses $(A\pm B)/\sqrt2$ and preserves incident power across its two outputs. The graph alone supplies no MeV conversion.
+
+\topic{Test 76 \quad Let the two paths read different digits}
+The first digit selects a parent, and the second records which quartet was omitted. Read both as centered triangles. For two nonzero labels the corresponding vectors have dot product $-2$ if the labels coincide and $+1$ otherwise. The raw in-phase scores are dimensionless.
+\begin{center}
+\renewcommand\arraystretch{1.25}
+\begin{tabular}{lccc}
+\toprule
+Labels & Prepared score & Empty-core score & Stored power\\
+\midrule
+Equal & $10/3$ & $2$ & $58/15$\\
+Different & $10/3$ & $11/4$ & $47/15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The empty-core score falls by $3/4$ on alignment. The stored power rises by $11/15$. One positive conversion factor cannot reconcile these orderings. A sign reversal changes the order but still fails the required common ratio.
+
+\newpage
+\titleline{What the two separate totals miss}
+\textbf{Test 77.} In a 64-address register, a raw carbon load fills three of four quartets within one parent. There are sixteen choices of parent and omitted quartet. They are alternative encodings of the same inventory. The test asks whether a single passive response can reach the comparison on every placement.
+
+\topic{A ceiling independent of the phase rule}
+Let $E_p$ and $E_q$ average all addresses with the same first and second digit respectively, and let $E_0$ keep the overall mean. The projection onto all information accessible by a linear read of their separate totals is $A=E_p+E_q-E_0$. For each carbon load $y$,
+\[
+ \norm{Ay}^2=9+3-\frac94=\frac{39}{4},\qquad
+ \norm{y-Ay}^2=\frac94.
+\]
+For every jointly passive linear read $C=CA$ we have $\norm{Cy}^2\le\norm{Ay}^2$. This includes time-dependent mixing when the total measured quantity is the cycle-averaged power and the full response is contractive. The largest stored denominator $\norm{Ky}^2$ is $54/5$. Projection onto the separate totals attains the sharp ceiling below.
+\[
+ \max_C\min_y \frac{\norm{Cy}^2}{\norm{Ky}^2}
+ = \frac{65}{72}.
+\]
+With the inherited Test 49 conversion of $Q_3/64=113.6679314$ keV per unit ratio, the ceiling is \textbf{102.616883 keV}. The mass comparison $2Q_3-Q_4$ is \textbf{112.829570 keV}. Here $Q_3$ and $Q_4$ are the carbon and oxygen binding gains relative to free helium units.
+
+\topic{Three separate coordinates and three joint coordinates}
+After threefold rotation averaging, the six independent directions on the quartet inputs split into the mean, two individual digit contrasts, their product, relative alignment and signed orientation. The first three use the separate totals. The last three require the joint pattern. The stored read preserves all six independent directions.
+
+For any input $x$ constant inside each quartet, direct matrix multiplication gives
+\[
+ \boxed{\norm{Kx}^2=\norm{Tx}^2-\frac{|f^Tx|^2}{30}-\frac{|z^Tx|^2}{48}} .
+\]
+Here $T$ averages the three rotations, $f$ is the existing common-line vector and $z$ records the orientation of two different nonzero digits. Its sign changes when the trigrams are exchanged. For equal versus different nonzero labels, the difference in stored power is
+\[
+ \frac{58}{15}-\frac{47}{15}
+ = \underbrace{\frac25}_{\text{common-line loss difference}}
+ + \underbrace{\frac13}_{\text{orientation loss difference}} .
+\]
+This identity explains the internal normalization. A physical derivation of the observed energy difference still requires independent dynamics and calibration.
+
+\medskip
+{\small\sffamily\color{teal}Replication}\par
+{\small Run \texttt{python -B run\_interference\_30.py} in the archive. The full derivations and reference tables are in Tests 75--77. Mass convention from M. Wang et al., AME2020, Chinese Physics C 45 (2021) 030003, DOI 10.1088/1674-1137/abddaf.}
+\end{document}

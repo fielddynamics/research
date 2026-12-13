@@ -86,6 +86,7 @@ PROGRAMS = [
     ("test-74-turn-power", "test_turn.py"),
     ("test-75-cycle-coherence", "test_cycle.py"),
     ("test-76-quartet-phase", "test_phase.py"),
+    ("test-77-joint-read", "test_joint.py"),
 ]
 
 
