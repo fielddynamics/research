@@ -73,7 +73,7 @@ This is MOND's "simple" interpolating function, but here it is not chosen: the e
 - [Exact Stage VII frequency matching and the half-period charge test](research/isobar-contrast/PARITY_RESPONSE.md)
 - [Proof and research dependency graph](proofs/DAG.md)
 - [Bridges from the proofs to known physics](research/bridges/)
-- [Closure chemistry · An exploratory plan and six check suites on occupation laws, the four-point read as hybridisation, electron screening as a race of two clocks, the bond, the six-ring, the signed read and the flywheel read as a p shell](research/closure-chemistry/)
+- [Closure chemistry · An exploratory plan and seven check suites on occupation laws, the four-point read as hybridisation, electron screening as a race of two clocks, the bond, the six-ring, the signed read, the flywheel read as a p shell, and a forward test of the electron-configuration rule](research/closure-chemistry/)
 
 ## What is GFD?
 

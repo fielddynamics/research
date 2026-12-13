@@ -6,7 +6,7 @@
 
 **Status: exploratory [E].** This folder asks what a chemistry model built from three existing pieces of GFD would have to contain, and tests the algebra of each candidate link. The pieces are the Hadamard read ([Proof 26](../../proofs/recursive-field-closure-response/), [Proof 31](../../proofs/hadamard-vortex-return/)), the shell reflection obstruction ([Proof 32](../../proofs/shell-reflection-obstruction/)) and the AQUAL energy with its bound branch ([AQUAL consolidation](../aqual/)). The identities below are exact and checked by script. The physical readings are the framework's and are labelled as readings. No energy in electronvolts is derived here, and no Lean formalisation is included.
 
-[Brainstorm and task list](PLAN.md) · Algebra: [sections A–H](explore_closure_chemistry.py) ([75 checks](verify_output.txt)), [sections I–N](explore_race_bond_ring.py) ([51 checks](race_bond_ring_output.txt)), [sections O–R](explore_signed_read.py) ([36 checks](signed_read_output.txt)), [sections S–V](explore_flywheel_bridge.py) ([24 checks](flywheel_bridge_output.txt)) · Data: [depth scan](compare_with_data.py) ([12 checks](compare_output.txt)), [rules with no fitted number](compare_races.py) ([7 checks](compare_races_output.txt))
+[Brainstorm and task list](PLAN.md) · Algebra: [sections A–H](explore_closure_chemistry.py) ([75 checks](verify_output.txt)), [sections I–N](explore_race_bond_ring.py) ([51 checks](race_bond_ring_output.txt)), [sections O–R](explore_signed_read.py) ([36 checks](signed_read_output.txt)), [sections S–V](explore_flywheel_bridge.py) ([24 checks](flywheel_bridge_output.txt)) · Data: [depth scan](compare_with_data.py) ([12 checks](compare_output.txt)), [rules with no fitted number](compare_races.py) ([7 checks](compare_races_output.txt)), [resonance rule forward](forward_resonance_test.py) ([6 checks](forward_resonance_output.txt))
 
 ---
 
@@ -322,6 +322,18 @@ The [Hadamard flywheel](../hadamard-null-cone-vortex-flywheel/SUSTAINED_TRIFORCE
 
 *Reading [E].* The register carries the standard spin–orbit pattern and supplies the model's first operator involving spin. It gives no value of $\xi$: that needs the radial average of $(1/r)\,dV/dr$, and the register has no radial coordinate. The radius belongs to the race and clock layers (Sections G and I).
 
+### W. The electron-configuration resonance rule, tested forward [O, post hoc]
+
+The repository's [electron-configuration script](../matter/research/gfd_electron_config.py) fills shells in Madelung order, which matches 70 of 83 elements. It then applies a three-tier resonance rule to the 13 known exceptions, with each observed configuration supplied, and reaches 80 of 83. [`forward_resonance_test.py`](forward_resonance_test.py) applies the same rule, imported unchanged, to every transition metal of the 3d, 4d and 5d rows, so that it can also be wrong where Madelung is right. On a tie of tiers the Madelung filling is kept, as the script does for ruthenium. Observed configurations are NIST's.
+
+| Rule | Correct of 29 | Errors |
+|---|---|---|
+| Madelung alone | 19 | the ten exceptions |
+| Resonance rule, one electron promoted | 21 | moves V, Co, Ta, W and Ir, which follow Madelung; misses Ru, Pd and Pt |
+| Resonance rule, one or two electrons promoted | 15 | fixes Pd, but moves Ti, Fe, Ni, Zr, Hf, Os and others |
+
+The rule fixes Cr, Cu, Nb, Mo, Rh, Ag and Au. Applied forward it also moves five elements that need no correction. The script's 80 of 83 counts only the exceptions. Its companion note's "100% accuracy" refers to period and block, which the Madelung order already gives. This is a check of one rule, not of the walk or of the nuclear programme (Papers XI and XIII, Proofs 28 and 32, Test 86).
+
 ---
 
 ## Premises
@@ -363,9 +375,10 @@ python3 -B explore_signed_read.py           # 36 checks, sections O-R
 python3 -B explore_flywheel_bridge.py       # 24 checks, sections S-V
 python3 -B compare_with_data.py             # 12 checks, section E (depth scan)
 python3 -B compare_races.py                 #  7 checks, section E (rules with no fitted number; about 40 s)
+python3 -B forward_resonance_test.py        #  6 checks, section W
 ```
 
-The two comparison scripts import the harness and data of [`research/atomic-properties/`](../atomic-properties/). The six check counts are separate suites and are not to be added to the proof totals.
+The two comparison scripts import the harness and data of [`research/atomic-properties/`](../atomic-properties/); the forward test imports [`research/matter/research/gfd_electron_config.py`](../matter/research/gfd_electron_config.py). The seven check counts are separate suites and are not to be added to the proof totals.
 
 ## Sources
 

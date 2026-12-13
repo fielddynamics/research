@@ -93,8 +93,9 @@ Each idea is marked **tested** (in this folder), **open**, or **parked**.
 | T24 | Polar and axial frames | Cut frame $T_2$, cycle frame $T_1$; equivariant map only without improper symmetry (optical-rotation condition) | T1–T3 |
 | T25 | Transfer to the antipode on cube edges | Perfect at $\epsilon=0$; exact amplitude and bound with a chamber split | U1–U3 |
 | T26 | Spin–orbit on the corner register (was S1) | $p$: $+\tfrac12,-1$; $t_2$ inverted; $s$, $f$ zero; no value of $\xi$ | V1–V4 |
+| T27 | The resonance rule for electron configurations, applied forward | 21 of 29 transition metals against Madelung's 19; five wrong moves (V, Co, Ta, W, Ir) | W1–W6 |
 
-Check labels E13–E19 are in [`compare_races.py`](compare_races.py); I–N are in [`explore_race_bond_ring.py`](explore_race_bond_ring.py); O–R are in [`explore_signed_read.py`](explore_signed_read.py); S–V are in [`explore_flywheel_bridge.py`](explore_flywheel_bridge.py).
+Check labels E13–E19 are in [`compare_races.py`](compare_races.py); I–N are in [`explore_race_bond_ring.py`](explore_race_bond_ring.py); O–R are in [`explore_signed_read.py`](explore_signed_read.py); S–V are in [`explore_flywheel_bridge.py`](explore_flywheel_bridge.py); W is in [`forward_resonance_test.py`](forward_resonance_test.py).
 
 ### Next, in order of value
 
@@ -132,6 +133,16 @@ Tasks N2, N4 and N5 of the first list are settled (see T13, T15, T17 above and t
 
 **F3. What chooses $m_l$.**
 - In Section S the flywheel's chirality is the choice of $m_l$. Stage VII takes it as an input. Find whether any conservative term in the published models breaks time reversal, or whether an external field must; a clean "external only" closes the question.
+
+**F4. Is the walk's gate the refinement's cavity? (pre-registered)**
+- The 64-step walk of [`research/matter/`](../matter/) visits three corners and then the gate at each of its three levels, so its gate depths 0, 1, 2, 3 occur 27, 27, 9 and 1 times. The Hadamard flywheel and static AQUAL preprint (December 2026, not in this repository) traps two $e_g$-type modes in the central octahedral cavity of each refinement, and counts them by depth in its Proposition 1.
+- Test: build both on the same recursive tetrahedron, and check whether the gate addresses are the cavity sites and the gate-depth counts follow from the cavity-mode counts. Stated before computing: a match needs a map between addresses and sites, not equal numbers. These gradings are distinct from Proof 26's 1, 4, 16 and must not be identified with them.
+
+**F5. A candidate form for Proof 28's isotope term.**
+- [Proof 28](../../proofs/isobar-error-floor/) needs binding to depend on $Z$ and $N$ separately; a curve in $A$ alone has a 9.640 MeV error floor on AME2020. Section U's exact bound on transfer between two chambers at different energies has the right shape for such a term. Nothing yet ties the chambers to protons and neutrons. Test against the Sn-132/Te-132 contrast of 6.037450 MeV before any wider fit.
+
+**F6. A forward-tested resonance rule.**
+- Section W shows the three-tier rule moves five elements that follow Madelung. Find whether any variant of the tiers fixes the exceptions without moving those five, and state it before testing it on the 4f and 5f rows.
 
 **S2. Ring currents against measured anisotropy.**
 - With $K-\tilde K$ as the current operator, compute the London ring-current susceptibility of the six-ring and compare its ratio to cyclobutadiene's and to the measured diamagnetic anisotropy of benzene. State the Hückel prediction first; the framework adds nothing to it unless a share law enters.
