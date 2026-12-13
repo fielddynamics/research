@@ -83,6 +83,7 @@ PROGRAMS = [
     ("test-71-common-response", "test_common.py"),
     ("test-72-third-channel", "test_sweeps.py"),
     ("test-73-stored-rank", "test_rank.py"),
+    ("test-74-turn-power", "test_turn.py"),
 ]
 
 

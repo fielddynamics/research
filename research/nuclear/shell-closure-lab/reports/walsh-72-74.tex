@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=22mm,right=22mm,top=25mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz,fancyhdr,microtype}
+\definecolor{ink}{HTML}{162F44}
+\definecolor{teal}{HTML}{006F69}
+\definecolor{rust}{HTML}{AC4229}
+\definecolor{light}{HTML}{E8EFF2}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{teal} FIELD DYNAMICS \quad / \quad SHELL CLOSURE LAB}
+\rhead{\sffamily\small TESTS 72--74}
+\lfoot{\small\sffamily\color{teal}ALGEBRAIC RESEARCH NOTE \quad / \quad 30 PYTHON TESTS}
+\rfoot{\small\sffamily\thepage\quad / \quad 2}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries\sffamily\color{teal}#1}\par}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{22}{25}\selectfont #1\par}\medskip}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\begin{document}
+\color{ink}
+\titleline{Where the 120-degree signal goes}
+The 64-address Walsh model contains a threefold pattern that disappears when the three signed readings are averaged. An explicit read using a single probe at three orientations preserves it. \textbf{The geometry can be derived without using nuclear masses.} Its conversion to a binding energy remains open.
+
+\topic{A fixed axis and three side directions}
+Use four disjoint groups of 16 addresses. The rotation $R$ fixes parent zero and cycles the other three. Represent a carbon placement by filling three quartets of one parent. Each possible omitted quartet gives the same parent total.
+\begin{center}
+\begin{tikzpicture}[font=\small\sffamily,>=stealth]
+\coordinate (A) at (0,1.9);
+\coordinate (B) at (-1.645,-.95);
+\coordinate (C) at (1.645,-.95);
+\fill[light] (A)--(B)--(C)--cycle;
+\draw[teal!55] (A)--(B)--(C)--cycle;
+\foreach \p in {A,B,C}{\draw[->,teal,very thick] (0,0)--(\p);}
+\draw[ink,thin] (0,.65) arc (90:210:.65);
+\node at (-1.46,.54) {$120^\circ$};
+\fill[ink] (0,0) circle(2pt);
+\node[above] at (A) {Parent 1};
+\node[below] at (B) {Parent 2};
+\node[below] at (C) {Parent 3};
+\node[below,align=center] at (0,-1.62) {Centered parent plane};
+\begin{scope}[xshift=4.5cm]
+\node[anchor=west,text=teal] at (0,2.08) {\bfseries Three readings per placement};
+\foreach \k/\i/\j/\l/\t in {1.35/2/-1/-1/1,.3/-1/2/-1/2,-.75/-1/-1/2/3}{
+\node[anchor=west] at (0,\k){Parent \t};
+\foreach \x/\z in {2.4/\i,3.85/\j,5.3/\l}{
+\fill[light] (\x-.53,\k-.38) rectangle (\x+.53,\k+.38);
+\node at (\x,\k) {$\z$};}}
+\node[anchor=west] at (0,-1.89){Signed mean 0 \quad Mean square 2};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Let $e_i$ be the unit indicator of parent $i$ and $\bar e=(e_1+e_2+e_3)/3$. The three rows of the read are $e_0^T/\sqrt3+(e_i-\bar e)^T$, for $i=1,2,3$. They are orthonormal and related by $R$. Parent zero gives $(\sqrt3,\sqrt3,\sqrt3)$, perpendicular to the plane. Each side vector above has squared norm 6 and dot product $-3$ with the other two. The three side patterns are cyclic shifts of $2\cos(2\pi k/3)$ for $k=0,1,2$.
+
+\topic{Why the measurement order matters}
+For readings $s_k$ with mean $\bar s$, the exact identity is
+\[
+  \frac13\sum_{k=0}^2 s_k^2
+  =\bar s^2+\frac13\sum_{k=0}^2(s_k-\bar s)^2.
+\]
+The side information lies entirely in the variance term. Averaging the amplitudes first removes it. Squaring first retains it. A joint three-output read uses the sum of squares. A time average uses one third of that sum. The labels supply no physical clock.
+
+\topic{What the original probes see}
+The three grade filters generate a third probe. Across the sixteen carbon placements, all three probes respond to only one independent combination. Ten placements and all four completed controls produce zero. The three commuting Walsh sweeps give the same result in any order. The cyclic probe above uses a different operation, the rotation of labels.
+
+\newpage
+\titleline{How many outputs can reach the target?}
+The comparison uses the difference between twice the carbon gain above three helium units and the oxygen gain above four. The lab fixes one unit of normalized power to $Q_3/64$, where $Q_3$ is the measured carbon gain. With the AME2020 atomic convention,
+\[
+  Q_3/64=113.6679314\ \mathrm{keV},\qquad 2Q_3-Q_4=112.829570\ \mathrm{keV}.
+\]
+\topic{One response across sixteen placements}
+Take one passive real linear map $A$ at each stage. The load $y$ fills three of four quartets and $K$ is the existing stored-contrast projector. Use the fixed denominator $\|Ky\|^2$ at every stage. Each stage may use its own map but all placements within it share that map. The required ratio is $t=0.9926244685\ldots$.
+\begin{center}
+\renewcommand\arraystretch{1.32}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Input supplied to $A$ & Inventory rank & Minimum outputs & One fewer, ceiling\\
+\midrule
+Raw $y$ & 16 & \textbf{3} & 107.789920 keV\\
+Rotation average $Ty$ & 6 & \textbf{4} & 109.679583 keV\\
+Stored contrast $Ky$ & 6 & \textbf{6} & 110.456973 keV\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small The final column bounds the smallest response among the sixteen placements. The first bound is sharp. The others suffice to exclude the comparison. Completed controls are allowed to respond.}
+
+\topic{Why averaging costs an output}
+The average $T=(I+R+R^2)/3$ merges the sixteen loads into six distinct vectors. Their Gram matrix separates into blocks of two and four. For three outputs let $a,b$ be the squared Frobenius norms allocated to the two orthogonal blocks. Passivity gives $a+b\le3$. The first vector and the second block's spectrum give, for a common minimum ratio $\rho$,
+\[
+ (54/5)\rho\le12a,\qquad 14\rho\le32/3+4b/3.
+\]
+Hence $\rho\le55/57<t$. The verifier constructs a four-row contraction that reaches ratio one on all placements. After storage the six positive covariance eigenvalues sum to $354/5$. Any five outputs lose at least the smallest eigenvalue, 2, so $\rho\le172/177<t$. Six isometric coordinates retain the full stored norm.
+
+\topic{What remains unexplained}
+All three constructions can give ratio one by design. Multiplying every amplitude by $\sqrt t$ uses the measured discrepancy explicitly. The geometry-only read on page one cannot distinguish which quartet is missing inside a parent, but the denominator changes with that omission. A predictive model must derive that dependence independently.
+
+For stored inputs, matching all carbon placements requires the same map to retain at least \textbf{99.0465\%} of each completed parent's stored power. This is a conditional prediction of the model, not a measurement of nuclear populations.
+
+\medskip
+{\small\sffamily\color{teal}Replication}\par
+{\small Shell Closure Lab, Tests 72--74. The companion archive includes 30 Python tests, derivations and output tables. Mass convention from M. Wang et al., Chinese Physics C 45 (2021) 030003, DOI 10.1088/1674-1137/abddaf.}
+\end{document}

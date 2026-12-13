@@ -1,0 +1,3 @@
+# Test 74 · At what point is power measured?
+
+A follow-up to Tests 72 and 73. Compare the mean of squared response amplitudes over the three rotations to the squared mean amplitude. Keep the same cyclic rotation and all sixteen raw carbon and four completed placements. Check a geometry-only three-row read built from the fixed parent axis and the centered plane of the other three parents. Determine whether a cyclic read of one scalar probe could reproduce the previous three-channel geometry, with explicit accounting for total power and energy normalization. Separate the geometry-only rule from a read designed from the fixed denominators. Use no oxygen target in designing either read.
