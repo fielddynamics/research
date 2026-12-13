@@ -1,0 +1,14 @@
+GP-10: Antechamber spectral selection and the coupled junction
+==============================================================================
+[PASS] 01_isometry_group_no_z3: element orders = [1, 2, 2, 2] (no order 3, 7, or 21)
+[PASS] 02_stepped_section_analytic_bounds: quad_err=3.55e-15, f_e1<=48.7302 Hz, 103.8764 Hz<=f_o1<=141.9509 Hz
+[PASS] 03_stepped_section_fv_eigenmodes: f_e1_num=41.45 Hz, f_e2_num=90.41 Hz, f_o1_num=109.91 Hz, parity_err=1.58e-14
+[PASS] 04_three_groove_passivity_and_bound: 390 cascades, det_err=6.66e-16, unit_err=1.11e-15, rec_err=7.85e-16, max(R/bound)=0.998498
+[PASS] 05_z3_projector_and_gp4_sidelobes: F3(pi/2)=0.3333, frac(|S21|<1e-3)=0.0009, rank(I-P0)=2, F14(7)=-0.5000, F14(14)=-0.5000
+[PASS] 06_low_passage_single_mode_bottleneck: f_cut_max=138.93 Hz, f_p1=157.02 Hz, f_p2=160.76 Hz, att(50Hz)=7.89e-04, att(81.8Hz)=1.55e-03
+[PASS] 07_coupled_3subdomain_dtn_schur: sym_err=5.33e-15, sec_sv_rel=2.21e-08 (off-spectrum 6.45e-01), max_eig(dS/dlam)=-0.5002, CS_ratio=0.9620
+[PASS] 08_kc_doorway_overlap_quadrature: max_quad_err=5.55e-17, all_parities_coupled=True
+[PASS] 09_kc_bright_dark_degeneracy_splitting: degen_err=0.0e+00, dark_err=1.70e-17, bright_err=1.08e-19, |g_22k/g_41k|=1.5859 (k-spread=2.22e-16)
+[PASS] 10_global_3chamber_cascade_passivity: unit_err=1.58e-14, rec_err=1.12e-14, max(|S12|-|S21|)=9.44e-15, lossy ||S||=1.000000, max absorbed=0.0952 (no acoustic diode)
+==============================================================================
+GP-10: 10/10 checks passed

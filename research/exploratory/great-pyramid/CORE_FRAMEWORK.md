@@ -13,7 +13,7 @@ The Great Pyramid folder holds a large exploratory programme: about 120 notes, 1
 | Layer | Content | Tag |
 |---|---|---|
 | **0. Inherited** | Results proved elsewhere in the repository and used here unchanged | [T], [T+L], [D] as tagged at source |
-| **1. Core theorems** | GP-1 to GP-9: geometry, flux, integers, phases, transfer, boundary response, chamber spectrum, reciprocal coupling, gallery spectrum | [T] |
+| **1. Core theorems** | GP-1 to GP-10: geometry, flux, integers, phases, transfer, boundary response, chamber spectrum, reciprocal coupling, gallery spectrum, antechamber junction | [T] |
 | **2. Observations** | Survey-based comparisons with the monument | [O] |
 | **3. Hypotheses** | Sector readings, resonator, address, portal | [E] |
 
@@ -108,6 +108,11 @@ Together, GP-1 and GP-2 make the balance plane a **theorem of geometry with a co
 - In rigid-wall acoustics the gallery's symmetric cross-section splits every mode into even and odd sectors. Analytically, every frequency between 25.64 and 81.81 Hz carries at least two propagating even modes and no odd mode; the King's Chamber height and width fundamentals fall in that band.
 - The 27 slot pairs obey an exact finite-array law with a two-cell alternation, but at the Bragg frequency the gallery is already multimode. As empty compliances they reflect at most 0.0123% of the power at 20 Hz, wherever they sit. The network is reciprocal and passive. A smooth equal-area roof gives nearly the same low-order cutoffs, so the seven steps are not shown to be special, and reflection parity is Z₂, not Z₇.
 
+**GP-10 · Antechamber spectral selection and the coupled junction** ([proof](proofs/gp10-antechamber-coupled-junction/)).
+
+- The Antechamber's isometries all have order 2 (C₂ × C₂ at most, C₂ once the granite leaf is included), so its geometry cannot force a Z₃ character action. Its stepped wainscot section has an analytic band, 48.74–103.87 Hz, with at least two propagating even modes and no odd one. Three passive grooves give a scalar transmission with isolated zeros, not a projector onto Z₃ sectors.
+- Both low passages carry only the plane wave below 138.9 Hz. The coupled gallery–antechamber–chamber problem reduces exactly to the King's Chamber with a Schur-complement load; the off-axis doorway couples every parity class and splits each floor-ratio doublet into a bright and a dark state. The chain is passive and reciprocal, so no geometry makes an acoustic diode. Passage, groove and doorway dimensions are illustrative until Petrie §§47–52 are transcribed.
+
 ### Dependency structure
 
 ```
@@ -164,6 +169,7 @@ These follow from Layer 1 and the repository's own naming rules. The notes thems
 4. **01.7 §7** says the field must be uniform to 0.1%. In fact the residual does not constrain the field at all: the survey uncertainty (±2.05 in) is larger than the residual, and the gravitational budget is < 0.163 in (GP-2 T5–T7). Once the survey reaches sub-inch precision, a residual $\delta$ attributed to the field says two things. For an affine driven field it fixes $b = 4\delta/((\sqrt2-1)h)$ (GP-2 T4). For an arbitrary field, Theorem 5 gives the minimum non-uniformity needed to produce it, $\varepsilon \ge 2\sqrt2\,|\delta|/h$.
 5. **README §6** reads $\mathbb Z_3\times\mathbb Z_7\cong\mathbb Z_{21}$ as a phase architecture. The group identity is exact, but the registration conditions do not factor (GP-4 T4).
 6. **`field_origin_geometry/` tests** import a package `gravity_field_model` that is not in the repository, so they cannot be collected. This is pre-existing. The 1,210 tests in `pyramid_portal_research/python/tests` pass once `scipy` is installed.
+7. **04.6** gives the Antechamber as ~2.85 m E–W by ~1.04 m N–S. Petrie (§48, §154) has the length N–S, 116.3 in = 2.954 m, and the breadth E–W, 65.0 in = 1.651 m above the wainscots and 41.2–41.45 in ≈ 1.05 m between them (GP-10). Its reading of the three grooves as Z₃ projectors is not supported by the geometry, which has no order-3 isometry, and three passive grooves cannot act as a character projector (GP-10 T1, T2).
 
 ---
 

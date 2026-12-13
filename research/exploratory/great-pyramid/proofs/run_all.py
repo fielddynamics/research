@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the nine Great Pyramid core-framework verifiers and summarise.
+"""Run the ten Great Pyramid core-framework verifiers and summarise.
 
     python run_all.py            # from this folder
 
@@ -23,6 +23,7 @@ PROOFS = [
     ("GP-7", "gp7-chamber-spectral-selection", "verify_gp7_chamber_spectrum.py"),
     ("GP-8", "gp8-reciprocal-resonator-matching", "verify_gp8_reciprocal_matching.py"),
     ("GP-9", "gp9-grand-gallery-spectral-selection", "verify_gp9_grand_gallery.py"),
+    ("GP-10", "gp10-antechamber-coupled-junction", "verify_gp10_antechamber_junction.py"),
 ]
 
 total_pass = total = 0
@@ -37,7 +38,7 @@ for key, folder, script in PROOFS:
     status = "ok" if proc.returncode == 0 and p == n and n > 0 else "FAILED"
     if status != "ok":
         failed.append(key)
-    print(f"{key}  {folder:38s} {p:3d}/{n:3d}  {status}")
+    print(f"{key:5s}  {folder:38s} {p:3d}/{n:3d}  {status}")
 
 print(f"\nTotal: {total_pass}/{total} checks passed")
 sys.exit(1 if failed else 0)
