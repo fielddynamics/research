@@ -19,5 +19,6 @@ The studies follow one question across the inherited Stage VII and Stage IX mode
 | [Octahedral core and four directional reads](core-port-selection/) | A coordinate-axis vortex selects a balanced quartet of positive current sums. A driven phase change reverses the signs while the linear probe response stays unchanged. |
 | [Fixed-graph TetA and TetB exchange](core-exchange/) | The matched graph inverts a nine-dimensional subspace. A separate quadratic read rotates four transmitting modes between inverse quartets. |
 | [Inventory and resonance](inventory-read/) | An open Stage VII response determines the other chamber up to sign from full local data. Four inner rows miss all eight frequency-1 patterns under resonant filtering. |
+| [Graded inventory and three sweeps](graded-inventory/) | Seven trigram labels and three phase labels index all 21 contrasts. Three shifted origin reads recover the contrasts when the input is retained. |
 
 The reports use NumPy, SciPy, SymPy, and, where indicated, Matplotlib. The [spherical AQUAL boundary study](../../aqual/spherical-boundary-response/) gives a separate continuum benchmark for the constitutive response.
