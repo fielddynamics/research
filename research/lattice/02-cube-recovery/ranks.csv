@@ -1,0 +1,19 @@
+measurement,rows,raw,invariant,contrast,even,odd,observable
+ordinary,19,19,16,15,10,6,1
+all four diagonals,76,27,20,19,14,6,1
+full 3D displacements,27,27,20,19,14,6,1
+full 3D plus two differences,29,29,22,21,15,7,1
+ordinary plus source parity,38,32,22,21,15,7,3
+ordinary plus transformed,38,38,22,21,15,7,4
+ordinary three phases,57,52,16,15,10,6,16
+split once,22,22,22,21,15,7,0
+split twice,44,44,22,21,15,7,2
+split three phases,66,64,22,21,15,7,22
+parity once,22,22,22,21,15,7,0
+parity twice,44,44,22,21,15,7,2
+parity three phases,66,64,22,21,15,7,22
+walsh once,22,22,22,21,15,7,0
+walsh twice,44,44,22,21,15,7,2
+walsh three phases,66,64,22,21,15,7,22
+64 selected,64,64,22,21,15,7,22
+64 with pinned origin,64,64,22,21,15,7,22

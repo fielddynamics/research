@@ -86,4 +86,8 @@ In particular the bare reshaped operator annihilates a grade-one flywheel record
 
 ### Reproduction and scope
 
-The Python packet includes all 36 approximate landmarks, the 64 ordered pairs, the 19 displacement bins and the exact algebra. It draws the comparison from coordinates only. Run the scripts listed in RUN.md. The reference models are the [GFD Geometric Algebra Atlas](https://github.com/fielddynamics/research/tree/48677e3/research/gfd-geometric-algebra) Chapters 05, 07 and 10 and the local Round 05 alternating tensor. The photographs motivate the comparison. They do not determine a three-dimensional source, a microscopic mechanism or a signed current.
+The Python packet includes all 36 approximate landmarks, the 64 ordered pairs, the 19 displacement bins and the exact algebra. It draws the comparison from coordinates only. Run the scripts listed in RUN.md. The reference models are the [GFD Geometric Algebra Atlas](https://github.com/fielddynamics/research/tree/82cbad6/research/gfd-geometric-algebra) Chapters 05, 07 and 10 and the local Round 05 alternating tensor. The photographs motivate the comparison. They do not determine a three-dimensional source, a microscopic mechanism or a signed current.
+
+**Follow-up** · [Hadamard cube recovery](02-cube-recovery/README.md) · [Four-page PDF](02-cube-recovery/recovery.pdf) · [27 exact tests](02-cube-recovery/test_recovery.py)
+
+The follow-up identifies two independent signals lost even with all 3D displacements and gives an explicit decoder for the 21 contrasts and mean.

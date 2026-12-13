@@ -1,0 +1,32 @@
+test_binary_ambiguity (__main__.Decoder.test_binary_ambiguity) ... ok
+test_exact_roundtrip (__main__.Decoder.test_exact_roundtrip) ... ok
+test_integral_variant (__main__.Decoder.test_integral_variant) ... ok
+test_layout (__main__.Decoder.test_layout) ... ok
+test_noise_bound (__main__.Decoder.test_noise_bound) ... ok
+test_one_pass (__main__.Decoder.test_one_pass) ... ok
+test_raw_mixing (__main__.Decoder.test_raw_mixing) ... ok
+test_three_phase (__main__.Decoder.test_three_phase) ... ok
+test_alternating_pair (__main__.HiddenModes.test_alternating_pair) ... ok
+test_flywheel (__main__.HiddenModes.test_flywheel) ... ok
+test_generating_function (__main__.HiddenModes.test_generating_function) ... ok
+test_hidden_plane (__main__.HiddenModes.test_hidden_plane) ... ok
+test_support_blocks (__main__.HiddenModes.test_support_blocks) ... ok
+test_two_site_inverse (__main__.HiddenModes.test_two_site_inverse) ... ok
+test_fano (__main__.Labels.test_fano) ... ok
+test_mirror_classes (__main__.Labels.test_mirror_classes) ... ok
+test_orbit_averaging (__main__.Labels.test_orbit_averaging) ... ok
+test_pair_action (__main__.Labels.test_pair_action) ... ok
+test_prefix_dimensions (__main__.Labels.test_prefix_dimensions) ... ok
+test_walsh_commutes (__main__.Labels.test_walsh_commutes) ... ok
+test_all_displacements (__main__.SignedRead.test_all_displacements) ... ok
+test_contrast_alone_ambiguous (__main__.SignedRead.test_contrast_alone_ambiguous) ... ok
+test_extra_information (__main__.SignedRead.test_extra_information) ... ok
+test_hidden_tensor (__main__.SignedRead.test_hidden_tensor) ... ok
+test_source_masks (__main__.SignedRead.test_source_masks) ... ok
+test_unweighted (__main__.SignedRead.test_unweighted) ... ok
+test_walsh_character_controls (__main__.SignedRead.test_walsh_character_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.202s
+
+OK
