@@ -9,7 +9,7 @@
 
 $$\mu(x)=\frac{x}{1+x},\qquad x=\frac{|\nabla\Phi|}{a_0}.$$
 
-It has the same form as MOND's "simple" function. The difference is that MOND chose that function to fit the data. **GFD derives it**: under endpoint, exchange and degree-one premises it is the only possible law, and every alternative breaks a named premise. Its energy is unique and strictly convex. It is the only member of its family that is stable at every acceleration. A net-field rule says where it acts.
+**GFD derives it.** Under endpoint, exchange and degree-one premises it is the only possible law, and every alternative breaks a named premise. It is a partition of the field between the two chambers, not a correction factor to Newton. Its energy is unique and strictly convex. It is the only member of its family that is stable at every acceleration. A net-field rule says where it acts. MOND, working empirically, had picked the same function as one candidate among many, its "simple" form; GFD supplies the reason for it and the rule for where it applies.
 
 ## What the law says
 
@@ -198,7 +198,7 @@ $$
 M = \frac{rv^4}{G(a_0r + v^2)}
 $$
 
-Given observed velocities v at radius r, this extracts the baryonic mass directly, without assuming any mass model and without invoking dark matter. It is a closed form expression because $\mu = x/(x + 1)$ has an algebraic inverse: $x = \mu/(1 - \mu)$. No other proposed interpolation function gives an exact decode. The standard form $\mu = x/\sqrt{1 + x^2}$ requires a square root in its inverse. The RAR form $\mu = 1 - e^{-\sqrt{x}}$ requires a logarithm. Only the topological form is algebraic, because only the topological form comes from normalizing a polynomial.
+Given observed velocities v at radius r, this extracts the baryonic mass directly, without assuming any mass model and without invoking dark matter. It is a closed form expression because $\mu = x/(x + 1)$ has an algebraic inverse: $x = \mu/(1 - \mu)$. Among the commonly used interpolation functions it gives the simplest exact decode, a rational one. The standard form $\mu = x/\sqrt{1 + x^2}$ also inverts algebraically, but not rationally, and the RAR form $\mu = 1 - e^{-\sqrt{x}}$ has no closed-form algebraic inverse. The rational inverse reflects the fact that the topological form comes from normalizing a polynomial.
 ### Why This Particular Function
 
 In 1983, Mordehai Milgrom noticed that galactic rotation curves all deviate from Newtonian predictions at the same characteristic acceleration, regardless of the galaxy size, mass, or type. He proposed modifying Newton second law below this scale, introducing an interpolation function mu(x) that must approach 1 for strong fields and x for weak fields. He did not specify its exact form. For forty years, the MOND community debated which function to use. (Milgrom, 1983)

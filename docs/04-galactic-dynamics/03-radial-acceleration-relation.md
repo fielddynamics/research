@@ -20,7 +20,7 @@ At each radius, $g_{\rm obs}=v_{\rm obs}^2/r$, and $g_{\rm bar}$ is the Newtonia
 
 $$u=\frac{w^2}{1+w},\qquad w=\frac{u+\sqrt{u^2+4u}}{2}.$$
 
-The logarithmic slope runs from $\tfrac12$ (deep field, $u\ll1$) to 1 (Newtonian, $u\gg1$). The algebraic curve is the same as simple-function MOND with the same $a_0$. The difference is that GFD derives the function, from exchange symmetry and degree one, where MOND chose it.
+The logarithmic slope runs from $\tfrac12$ (deep field, $u\ll1$) to 1 (Newtonian, $u\gg1$). GFD derives this curve, from exchange symmetry and degree one, and takes its field equation from the covariant action. MOND's empirically chosen "simple" function, with the same $a_0$, happens to give the same algebraic curve, so the RAR curve by itself cannot separate the two theories. The slope test below and the net-field predictions can.
 
 ## Two tests on SPARC
 
@@ -39,7 +39,7 @@ Both sides are measured, so the test needs no value of $a_0$. On 163 SPARC galax
 - Compare residuals by radius, by galaxy and by acceleration regime.
 - The spherical relation applied to disk components is the approximation used; a full 3D solve is a refinement.
 
-The RAR alone does not separate GFD from simple MOND. The separating tests are where $\mu$ acts (solar system, globular clusters, wide binaries) and the drive/brake map across morphologies.
+The RAR curve fixes the law's shape, which GFD shares with MOND's simple function. What separates GFD from MOND is where $\mu$ acts (solar system, globular clusters, wide binaries), the drive/brake map across morphologies, and Tully–Fisher evolution with redshift.
 
 ## What the proofs establish
 

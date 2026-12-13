@@ -53,9 +53,9 @@ $$\frac{M_{\rm dec}}{M_{\rm phot}}=\frac{g+w}{g+a_0},$$
 
 where $w$ is TetB's measured strength. Equal masses mean TetB pulls with exactly $a_0$, a quiet interior. A larger decoded mass means drive, and a smaller one means brake. The Milky Way and NGC 3198 come out close to quiet, M33 shows drive, and CamB brakes by 0.77 dex at 1.79 kpc. The same denominator explains why drive and brake are invisible in strong fields: there they shift the decode by only parts in ten million.
 
-## A fair test
+## How GFD differs from MOND
 
-On rotation curves alone, GFD and simple-function MOND share the same algebraic relation. The difference is that MOND chose the function to fit the data, while GFD derives it from the tetrad and then says where it acts. The separating tests follow from that:
+GFD is not MOND. It derives its law from the tetrad's two roots and takes its field equation from a covariant action. MOND chose its interpolating function to fit the data. The theories differ in what the law is: a partition of the field between TetA and TetB, with TetB's pull capped at $a_0$. They differ in where it acts: drained fields only, by the net-field rule. And they differ in what they predict outside a single rotation curve. On rotation curves themselves, GFD's derived law gives the same algebraic curve as MOND's empirically chosen "simple" function, so the radial acceleration relation alone cannot tell them apart. These tests can:
 
 - **Stacked residuals.** If the law were wrong, every galaxy would show the same apparent drive or brake at the same acceleration. Genuine drive and brake vary from galaxy to galaxy. So stack many galaxies and check that the mean TetB strength is flat at $a_0$. The simple law stays within ±0.05 dex across the binned SPARC data. The standard MOND function and the bound law leave distinct residual shapes.
 - **Drainless systems.** The solar system, globular clusters and bound wide binaries should be Newtonian with the bare $G$. Wide binaries should be Newtonian to within $(s/r_J)^3$, with a speed edge set before any velocity is inspected.

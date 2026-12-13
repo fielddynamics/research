@@ -5,7 +5,7 @@
 
 ![Decoded Velocity to Effective Mass — explanatory diagram](../diagrams/04-galactic-dynamics/02-decoded-velocity-to-effective-mass.svg)
 
-**In one paragraph.** Dark-matter halos and MOND both need a mass model before a rotation curve yields a mass. GFD does not. Its field equation inverts algebraically, so the observed velocities give the enclosed mass at every radius directly, with no model, no iteration and no optimisation. The decoder is an exact consequence of the field equation. Its scientific content is the comparison with photometry. That comparison measures TetB's strength in the galaxy's interior, so it reads drive, quiet or brake.
+**In one paragraph.** A dark-matter halo needs a mass model before a rotation curve yields a mass. GFD does not. Its field equation inverts algebraically, so the observed velocities give the enclosed mass at every radius directly, with no model, no iteration and no optimisation. The decoder is an exact consequence of the field equation. Its scientific content is the comparison with photometry. That comparison measures TetB's strength in the galaxy's interior, so it reads drive, quiet or brake.
 
 ## The decoder
 

@@ -345,7 +345,7 @@ The torsion-free condition keeps the $s = +1$ projection and discards the $s = -
 
 $$g_{\rm obs} = \tfrac12\left[g_{\rm bar} + \sqrt{g_{\rm bar}^2 + 4a_0g_{\rm bar}}\right],\qquad v_{\rm bar}^2 = v_{\rm gas}|v_{\rm gas}| + \Upsilon_d v_d^2 + \Upsilon_b v_b^2.$$
 
-SPARC, $Q \le 2$: 164 galaxies, 3284 points, $\Upsilon_d = 0.5$, $\Upsilon_b = 0.7$, $a_0 = 1.2\times10^{-10}$ m/s². GFD: mean $-0.027$ dex, $\sigma = 0.181$ dex. McGaugh, Lelli & Schombert (2016) one-parameter fit: mean $-0.022$, $\sigma = 0.182$. $\Delta\sigma = 0.0003$ dex. **Caveat:** this is MOND's simple $\mu$; the RAR alone cannot distinguish GFD from that variant. Script: `papers/letter-radial-acceleration-relation-sparc/sparc_rar.py`.
+SPARC, $Q \le 2$: 164 galaxies, 3284 points, $\Upsilon_d = 0.5$, $\Upsilon_b = 0.7$, $a_0 = 1.2\times10^{-10}$ m/s². GFD: mean $-0.027$ dex, $\sigma = 0.181$ dex. McGaugh, Lelli & Schombert (2016) one-parameter fit: mean $-0.022$, $\sigma = 0.182$. $\Delta\sigma = 0.0003$ dex. **Caveat:** GFD derives this curve from the tetrad and the action; MOND's empirically chosen simple $\mu$ gives the same one, so the RAR alone cannot distinguish GFD from that variant. The separating tests are the net-field rule, Tully–Fisher evolution and drive/brake (§4.8, §12). Script: `papers/letter-radial-acceleration-relation-sparc/sparc_rar.py`.
 
 ### 6.2 Decoding mass [O] (DEC)
 

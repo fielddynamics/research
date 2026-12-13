@@ -28,7 +28,7 @@ The AQUAL identity $\mu(\sqrt y)=F'(y)$ integrates exactly:
 
 $$F(y)=\int_0^y\mu(\sqrt t)\,dt=y-2\sqrt y+2\ln(1+\sqrt y).$$
 
-Near zero $F=\tfrac23y^{3/2}+O(y^2)$, the deep-MOND term, which gives $v^4=GMa_0$. At large $y$, $F\to y$, the Newtonian limit. The [AQUAL proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/aqual-energy-functional/) shows three things. This $F$ is the unique normalized energy for the law. As a function of the field gradient it is $C^2$ and strictly convex. The field equation is therefore elliptic away from $\nabla\Phi=0$, with unique solutions for given boundary values. The flux Jacobian has transverse eigenvalue $\mu$ and longitudinal eigenvalue $\mu+x\mu'$, both positive for $x>0$.
+Near zero $F=\tfrac23y^{3/2}+O(y^2)$, the deep-field term, which gives $v^4=GMa_0$. At large $y$, $F\to y$, the Newtonian limit. The [AQUAL proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/aqual-energy-functional/) shows three things. This $F$ is the unique normalized energy for the law. As a function of the field gradient it is $C^2$ and strictly convex. The field equation is therefore elliptic away from $\nabla\Phi=0$, with unique solutions for given boundary values. The flux Jacobian has transverse eigenvalue $\mu$ and longitudinal eigenvalue $\mu+x\mu'$, both positive for $x>0$.
 
 The [collective-settlement proof](https://github.com/fielddynamics/research/tree/e6b09c656085b71f6f4e695956d36450f2e2c18e/proofs/collective-tetrad-settlement/) reaches the same $F$ from the four faces. Eliminating the internal response $p$ from $E=\lVert x\rVert^2/2-x\cdot p-\lVert p\rVert-\ln(1-\lVert p\rVert)$ gives the normalized AQUAL energy.
 

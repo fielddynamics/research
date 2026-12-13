@@ -49,7 +49,7 @@ The formula is exact in spherical symmetry; applying the algebraic relation to d
 
 ![Stacked SPARC residuals for the GFD, standard MOND and bound laws](diagrams/gfd-readme-sparc-residuals.svg)
 
-The stacked median residuals of the simple law remain within ±0.05 dex over the displayed bins. The standard MOND function and the bound law exhibit different residual shapes. Because $a_0$ is empirical in this comparison, the shape of the residuals, not their overall normalization, is the relevant comparison. GFD and simple-function MOND share the same algebraic RAR on SPARC. **The difference is that MOND chose this function to fit the data; GFD derives it from the tetrad**, and then says where it acts (drained fields only), which is where the two part ways: Cassini, globular clusters and wide binaries.
+The stacked median residuals of the simple law remain within ±0.05 dex over the displayed bins. The standard MOND function and the bound law exhibit different residual shapes. Because $a_0$ is empirical in this comparison, the shape of the residuals, not their overall normalization, is the relevant comparison. **GFD is not MOND: MOND chose its function to fit the data; GFD derives it from the tetrad**, takes its field equation from a covariant action, and says where it acts (drained fields only), which is where the two part ways: Cassini, globular clusters and wide binaries. On SPARC, GFD's derived law gives the same algebraic RAR as MOND's "simple" function, so this figure alone does not separate them.
 
 [Read the SPARC letter](papers/letter-radial-acceleration-relation-sparc/) · [Reproduce the figure](#verification) · [Full results and references](RESEARCH_INDEX.md#results-on-sparc)
 
