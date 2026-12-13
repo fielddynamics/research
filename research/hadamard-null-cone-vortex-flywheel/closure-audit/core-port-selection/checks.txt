@@ -1,0 +1,17 @@
+495 quartets, 81 one per A label, 9 balanced among these, 6 spanning (3 inverse pairs)
+Verified 15 eigen-equations, 12 BBP differences, both corner reads and direct bond currents
+Six axis windings exhaust all spanning balanced quartets, paired by transposition
+Polarization grid: 125 tests, positive counts [0, 3, 4, 5, 6]
+All exact checks passed.
+Exact full winding flux: -2-2h to 2-2h (unnormalized), core contribution -2h
+Full 15-site endpoint error 6.680800038662262e-16 external work -4.000000000000001
+Control: duration factor, target fidelity, minimum reversed signed read on old positive quartet
+0.00 0.000000000 -0.125000000
+0.80 0.818135621 +0.173518430
+0.90 0.951655382 +0.166204031
+1.00 1.000000000 +0.125000000
+1.10 0.951655382 +0.059623660
+1.20 0.818135621 -0.014450619
+2.00 0.000000000 -0.125000000
+Amplitude probe: maximum deviation from common response 1.1429198351944647e-11
+All pulse checks passed.
