@@ -15,5 +15,6 @@ The studies follow one question across the inherited Stage VII and Stage IX mode
 | [Directional registration and handedness](research-loop/REPORT.md) | Intensity data lose handedness in the unprepared state. A native scalar reference restores a phase-sensitive beat, and a candidate mismatch term changes the relative spatial Gram matrix. |
 | [Hidden modes and TetB loading](sector-conversion/) | A scalar gain conserves the hidden population. Four registered gains allow conversion, while a polar-only drive on an empty host forces equal chamber populations. |
 | [Compression and radial reversal](compression-reversal/) | In a reduced exchange model a pulse can reverse the radial response and leave it positive at fixed total charge. Interval bounds certify four examples. |
+| [Mobile compensation and hydrogen modes](mobile-shells/) | Solving the diamond graph for one mobile excitation gives conditional hydrogen modes. Three relative phases select a circular p combination under a proposed source coupling. |
 
 The reports use NumPy, SciPy, SymPy, and, where indicated, Matplotlib. The [spherical AQUAL boundary study](../../aqual/spherical-boundary-response/) gives a separate continuum benchmark for the constitutive response.
