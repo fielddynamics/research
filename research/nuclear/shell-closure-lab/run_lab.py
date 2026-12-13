@@ -89,6 +89,7 @@ PROGRAMS = [
     ("test-77-joint-read", "test_joint.py"),
     ("test-78-relative-turn", "test_relative.py"),
     ("test-79-phase-spectrum", "test_spectrum.py"),
+    ("test-80-uniform-shift", "test_uniform.py"),
 ]
 
 
