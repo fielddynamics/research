@@ -1,0 +1,94 @@
+======================================================================================
+  SCREENING BY THE DEPTH TOWER   (exploratory, not pre-registered)
+======================================================================================
+  rule                                           Z=1-20  Z=21-36    rank   radius
+                                                  err %    err %    corr  log-RMS
+  Slater's rules (1930)                             7.1     27.0   0.879    0.264
+  one-directional law, d = infinity (prereg 1)     10.5      9.4   0.984    0.187
+  bound law, d = 1 (prereg 2)                      37.9    100.0   0.898    0.265
+  depth 2                                          15.9     46.4   0.929    0.201
+  depth 3                                           9.2     24.9   0.952    0.175
+  depth 4                                           6.8     13.7   0.965    0.167
+  depth 5                                           6.3      7.7   0.975    0.166
+  depth 6                                           6.8      5.5   0.984    0.167
+  depth 7                                           7.4      4.9   0.988    0.169
+  depth 8                                           8.1      5.4   0.989    0.172
+  depth 9                                           8.6      5.9   0.988    0.174
+  depth 10                                          9.0      6.5   0.986    0.176
+  depth 11                                          9.2      7.0   0.986    0.177
+  depth 12                                          9.5      7.4   0.987    0.179
+  hybrid: bound within a group, one-dir. between      6.4     13.1   0.941    0.261
+  hybrid: bound within a group, depth 6 between      4.4      8.4   0.979    0.223
+
+  Regression against the archived pre-registered results
+  [PASS] E1  one-directional rule reproduces 10.5% (Z = 1-20) and 9.4% (Z = 21-36)
+  [PASS] E2  bound rule reproduces 37.9% and 100.0%
+  [PASS] E3  depth 1 of the tower is the bound law; depth 60 is the one-directional law to 1e-6
+
+  Findings (post hoc)
+  [PASS] E4  a band of finite depths beats the one-directional rule on both element sets   depths [5, 6, 7, 8, 9, 10, 11, 12]
+  [PASS] E5  some finite depth beats Slater's rules on both sets   depths [4, 5, 6]
+       depth chosen on Z = 1-20 alone: d = 5; its error on Z = 21-36 is 7.7% (one-directional 9.4%, Slater 27.0%)
+       depth chosen on Z = 21-36 alone: d = 7; its error on Z = 1-20 is 7.4% (one-directional 10.5%, Slater 7.1%)
+  [PASS] E6  the depth chosen on one set still beats the one-directional rule on the other
+  [PASS] E7  the parameter-free hybrid beats both pre-registered rules and Slater on Z = 1-20   6.4%
+  [PASS] E8  ... but not on Z = 21-36, where the one-directional rule stays ahead (a negative result)   hybrid 13.1% vs 9.4%
+  [PASS] E9  two 1s electrons: the tower gives s >= 1/phi^2 = 0.382 at every depth; the variational value is 5/16 = 0.3125, so no depth reaches it   Z_eff(He): bound law 1.618, variational 1.6875, Clementi 1.688
+
+  Element by element: hybrid rule and depth 6
+        Z  Clementi   hybrid   err%  depth 6   err%
+  H     1     1.000    1.000   +0.0    1.000   +0.0
+  He    2     1.688    1.618   -4.1    1.502  -11.0
+  Li    3     1.279    1.216   -4.9    1.271   -0.6
+  Be    4     1.912    1.860   -2.7    1.778   -7.0
+  B     5     2.421    2.493   +3.0    2.282   -5.7
+  C     6     3.136    3.120   -0.5    2.786  -11.2
+  N     7     3.834    3.745   -2.3    3.289  -14.2
+  O     8     4.453    4.367   -1.9    3.792  -14.9
+  F     9     5.100    4.989   -2.2    4.294  -15.8
+  Ne   10     5.758    5.610   -2.6    4.797  -16.7
+  Na   11     2.507    2.015  -19.6    2.557   +2.0
+  Mg   12     3.308    2.859  -13.6    3.145   -4.9
+  Al   13     4.066    3.629  -10.8    3.704   -8.9
+  Si   14     4.285    4.357   +1.7    4.249   -0.8
+  P    15     4.886    5.060   +3.6    4.783   -2.1
+  S    16     5.482    5.747   +4.8    5.311   -3.1
+  Cl   17     6.116    6.421   +5.0    5.834   -4.6
+  Ar   18     6.764    7.086   +4.8    6.354   -6.1
+  K    19     3.495    2.689  -23.1    3.604   +3.1
+  Ca   20     4.398    3.651  -17.0    4.231   -3.8
+  Sc   21     4.632    3.862  -16.6    4.453   -3.9
+  Ti   22     4.817    4.054  -15.8    4.673   -3.0
+  V    23     4.981    4.231  -15.1    4.892   -1.8
+  Cr   24     5.133    3.487  -32.1    4.667   -9.1
+  Mn   25     5.283    4.550  -13.9    5.325   +0.8
+  Fe   26     5.434    4.696  -13.6    5.539   +1.9
+  Co   27     5.576    4.835  -13.3    5.753   +3.2
+  Ni   28     5.711    4.967  -13.0    5.965   +4.5
+  Cu   29     5.858    4.038  -31.1    5.703   -2.6
+  Zn   30     5.965    5.214  -12.6    6.388   +7.1
+  Ga   31     6.222    6.226   +0.1    7.033  +13.0
+  Ge   32     6.780    7.146   +5.4    7.651  +12.8
+  As   33     7.449    8.008   +7.5    8.250  +10.8
+  Se   34     8.287    8.828   +6.5    8.835   +6.6
+  Br   35     9.028    9.619   +6.5    9.408   +4.2
+  Kr   36     9.769   10.386   +6.3    9.973   +2.1
+
+======================================================================================
+  PART 2: FILL DESCRIPTORS   (s+p shell of capacity 8, k = 1..7; periods 2 and 3)
+======================================================================================
+             quantity                share diff.   rapidity     odds     load
+  period 2   Pauling electroneg.           0.998      0.995    0.723    0.001
+  period 2   Mulliken (I+A)/2              0.927      0.940    0.846    0.018
+  period 2   hardness (I-A)/2              0.788      0.786    0.464    0.032
+  period 3   Pauling electroneg.           0.986      0.993    0.827    0.007
+  period 3   Mulliken (I+A)/2              0.901      0.906    0.883    0.055
+  period 3   hardness (I-A)/2              0.638      0.638    0.416    0.006
+  (entries are R^2 of a straight-line fit; two fitted constants each)
+  [PASS] E10 Pauling electronegativity is linear in the share difference sigma = 2 mu - 1 (R^2 > 0.98)
+  [PASS] E11 the bare odds k/(8-k), the slope of the one-directional work potential, do not track it
+  [PASS] E12 hardness does not follow the load kappa_2 (negative result: R^2 < 0.2)
+
+======================================================================================
+  12/12 checks passed   (E4-E12 are post hoc comparisons, not evidence for a depth or a law)
+======================================================================================
