@@ -78,3 +78,10 @@ OPENBLAS_NUM_THREADS=1 python -B verify.py
 [gate.py](gate.py) rebuilds the test and [integration.py](integration.py) adds the sensitivity checks and boundary sums. [verify.py](verify.py) checks the algebra, held-out split, perturbations and target identities. Required inputs are the [AME2020 extract](../data/SOURCES.md) and Test 85's local_forecasts.csv for verification. The source data and those files accompany the portable package.
 
 In forecasts.csv the three named inputs enter as plus_1 + plus_2 - minus. The D columns hold observed contrasts and components. Model columns from zero onward are **total predicted bindings** in MeV. In scores.csv bias is predicted minus observed. The basic and physics prefixes denote the two baselines. The fixed model uses the earlier $3(17m_ec^2/4)/4$ shell coefficient. Contact is a separate control using the Test 03 liquid drop and its even $N=Z$ bonus. Read [integration_scores.csv](integration_scores.csv) for every available grid and [matched_blocks.csv](matched_blocks.csv) for identical targets.
+
+
+## 6. Binding-energy curve
+
+[Proof 32 with the curve](../../../../proofs/shell-reflection-obstruction/#how-close-is-the-binding-energy-curve) · [PDF comparison](../../../../proofs/shell-reflection-obstruction/figures/binding-curve.pdf) · [Offline HTML](../../../../proofs/shell-reflection-obstruction/figures/binding-curve.html) · [Isotope errors](../../../../proofs/shell-reflection-obstruction/figures/isotope-errors.csv)
+
+Run `python3 binding_curve.py` here with Python 3.10+, NumPy, pandas and Matplotlib. An optional directory argument redirects the outputs. The script reads the archived forecasts and scores, the AME2020 extract, Test 85's local forecasts and [the HTML template](curve_template.html). It checks the measured values, the three-neighbor contribution and the reported errors without refitting. The PNG and PDF show standard step-two squares. The interactive view can also include the unit and tilted neighborhoods. The CSV records all 1,957 cases and labels those shapes as `h2`, `h1` and `tilted`.
