@@ -79,6 +79,7 @@ PROGRAMS = [
     ("test-67-quadratic-mixing", "test_quadratic.py"),
     ("test-68-four-mask-orbit", "test_four.py"),
     ("test-69-flat-mask-orbit", "test_rotating.py"),
+    ("test-70-two-layer-bounds", "test_layers.py"),
 ]
 
 
