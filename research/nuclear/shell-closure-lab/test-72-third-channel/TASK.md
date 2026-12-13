@@ -1,0 +1,3 @@
+# Test 72 · Is the third channel already present?
+
+Use the exact rotation, exchange and three grade projectors of Tests 45 and 48. Close the two original probes under the grades and test their joint power on all 16 carbon and four completed loads, both raw and stored. Do not select a mixing angle or assign a different phase per placement. Check whether the rotation of the three nonzero parent labels creates a 120-degree plane before or after averaging. Distinguish the parent-label action from permuting sweep order. Test whether retaining the two original probe rows while appending one arbitrary real passive output could attain the Test 71 uniform target. Use the original denominator and report limits of the inference.
