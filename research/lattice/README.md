@@ -95,3 +95,7 @@ The follow-up identifies two independent signals lost even with all 3D displacem
 **Study 03** · [AQUAL angular response and the MeV benchmark](03-aqual-mev/README.md) · [PDF](03-aqual-mev/bridge.pdf) · [Results](03-aqual-mev/scores.csv)
 
 The 26 nonzero cube directions give an exact weighted representation through the f shell. At a zero of the fixed-radius d difference the remaining f gaps have ratio 3 to 2 in the quadratic model. The proposed binding term slightly increases the mean error on both mass benchmarks.
+
+**Study 04** · [Chamber rotations and the sixfold AQUAL response](04-shell-algebra/README.md) · [PDF](04-shell-algebra/shells.pdf) · [Tests](04-shell-algebra/tests.txt)
+
+Source parity turns the chamber commutator into the quadratic inner-to-outer signal. The study checks how this algebra changes on the 19-site simplicial mesh, proves a convexity bound for the sextic contour and isolates the degree-six AQUAL potential at fixed radius.
