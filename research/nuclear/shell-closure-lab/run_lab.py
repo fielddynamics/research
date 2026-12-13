@@ -78,6 +78,7 @@ PROGRAMS = [
     ("test-66-walsh-energy", "verify_energy.py"),
     ("test-67-quadratic-mixing", "test_quadratic.py"),
     ("test-68-four-mask-orbit", "test_four.py"),
+    ("test-69-flat-mask-orbit", "test_rotating.py"),
 ]
 
 
