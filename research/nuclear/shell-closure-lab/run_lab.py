@@ -73,6 +73,7 @@ PROGRAMS = [
     ("test-61-phase-drift", "verify_drift.py"),
     ("test-62-intensity-lock", "verify_lock.py"),
     ("test-63-walsh-binding", "verify_binding.py"),
+    ("test-64-core-energy", "verify_energy.py"),
 ]
 
 
@@ -115,6 +116,8 @@ def main(draw):
             src, dst = ROOT / folder, work / folder
             dst.mkdir()
             shutil.copyfile(src / script, dst / script)
+            if folder == "test-64-core-energy":
+                shutil.copyfile(src / "walsh_exchange.py", dst / "walsh_exchange.py")
             if folder == "test-53-pi-100k":
                 for extra in ("mpfr_digits.py", "chudnovsky.cpp"):
                     shutil.copyfile(src / extra, dst / extra)

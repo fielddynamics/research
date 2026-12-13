@@ -1,0 +1,73 @@
+{
+  "oxygen": {
+    "Q_MeV": [
+      0.0,
+      0.0,
+      -0.09184026,
+      7.27474761,
+      14.43666565
+    ],
+    "exact_error_MeV": "3720030039/1700000000",
+    "error_MeV": 2.188252964117647,
+    "opposite_sign_lower_bound_MeV": 2.88733313,
+    "witness_MeV": [
+      0.0,
+      -2.188252964117647,
+      2.0964127041176472,
+      5.086494645882353,
+      14.54949522
+    ]
+  },
+  "two_phases": {
+    "Ge64": {
+      "mean_over_half_difference": -0.07220609201009809,
+      "abs_interval": [
+        0.057738900135185,
+        0.08680826230345699
+      ],
+      "max_abs_eta": 0.24785114050804408,
+      "max_abs_cosine": 0.26574750276437564
+    },
+    "Ne20": {
+      "mean_over_half_difference": -7.2781855287180335,
+      "abs_interval": [
+        7.2774520245562675,
+        7.278919148580181
+      ],
+      "max_abs_eta": 0.12079941872900507,
+      "max_abs_cosine": 1.0
+    },
+    "O16": {
+      "mean_over_half_difference": 0.029665904942859672,
+      "abs_interval": [
+        0.02966419798744499,
+        0.029667612040259445
+      ],
+      "max_abs_eta": 0.25752889743119795,
+      "max_abs_cosine": 0.2651687252224313
+    },
+    "Zn64": {
+      "mean_over_half_difference": 1.667031898122785,
+      "abs_interval": [
+        1.6388314327791225,
+        1.6957316823851707
+      ],
+      "max_abs_eta": 0.07644116674889156,
+      "max_abs_cosine": 0.20387103004901658
+    }
+  },
+  "raw": {
+    "count": 516,
+    "outside": 446,
+    "even_rejected": 416,
+    "odd_rejected": 435,
+    "either_rejected": 501
+  },
+  "minus02": {
+    "count": 516,
+    "outside": 416,
+    "even_rejected": 362,
+    "odd_rejected": 441,
+    "either_rejected": 494
+  }
+}

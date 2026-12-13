@@ -8,7 +8,7 @@ Does the inversion of a three-bit corner pattern when the fourth bit changes pre
 
 ## Method
 
-Use the [Test 34](../test-34-four-gains/) sequences. Each step adds two protons and two neutrons. Call the five binding values $B_0,\ldots,B_4$ in the [AME2020 atomic convention](../data/SOURCES.md). Write a four-bit record $F(s)=B_k$, where $s_i=\pm1$ and $k$ counts occupied slots, i.e. positive signs. This is a symmetric lift of five masses, not sixteen measured configurations. The mass differences impose no real assembly history. The same order-averaged coefficients result if $B_k$ is the uniform subset mean at each $k$.
+Use the [Test 34](../test-34-four-gains/) sequences. Each step adds two protons and two neutrons. Call the five binding values $B_0,\ldots,B_4$ in the [AME2020 atomic convention](../data/SOURCES.md). Write a four-bit record $F(s)=B_k$, where $s_i=\pm1$ and $k$ counts occupied slots, i.e. positive signs. This symmetric lift represents sixteen configurations using five masses. The mass differences impose no real assembly history. The same order-averaged coefficients result if $B_k$ is the uniform subset mean at each $k$.
 
 Use the Walsh transform $H_2^{\otimes4}=H_4\otimes H_4$. With normalization $1/16$, the coefficient for subset $S$ is $\widehat F_S=\sum_s F(s)\prod_{i\in S}s_i/16$. Write $w_j$ for the mean coefficient at order $j$. Direct transformation gives
 
@@ -25,7 +25,7 @@ P_0=-B_0+3B_1-3B_2+B_3=8(w_3-w_4),\qquad
 P_1=-B_1+3B_2-3B_3+B_4=8(w_3+w_4).
 $$
 
-With heterogeneous subsets, these identities hold after averaging over which slot is fixed. The latter sum is the [Test 27 contrast](../test-27-quartet-curvature/). The [Test 35](../test-35-native-midpoint/) parity coefficient on the four gains is $2w_4$. The new comparison separates the component that stays the same between the two cubes from the one that reverses. Parseval's sum of squares is in MeV squared. It is not a second binding estimate.
+With heterogeneous subsets, these identities hold after averaging over which slot is fixed. The latter sum is the [Test 27 contrast](../test-27-quartet-curvature/). The [Test 35](../test-35-native-midpoint/) parity coefficient on the four gains is $2w_4$. The new comparison separates the component that stays the same between the two cubes from the one that reverses. Parseval's sum of squares is in MeV squared. Its units differ from those of a binding estimate.
 
 **Forecast.** Inverting all three signs reverses their product. Any background quadratic or lower in the slot count contributes zero to each third difference. Thus an inverted profile plus that background requires $w_3=0$ and predicts
 
@@ -44,7 +44,7 @@ This uses the first, second and fourth masses. The middle mass cancels exactly. 
 | Ge-64 | Ni-56 | −5.373505 | +5.182945 | −0.190560 |
 | Zn-64 | Fe-56 | +0.417326 | −1.013730 | −0.596404 |
 
-For empty, He-4, Be-8, C-12, O-16 use $B_0=0$ and $Q_j=B_j-jB_\alpha$. The prediction becomes $Q_4=2Q_3=14.54949522$ MeV versus $14.43666565$ MeV observed, an overestimate of 0.78155% of the four-alpha gain. The result **uses measured carbon and helium**. It reproduces the [Test 44](../test-44-oxygen-screening/) residual of 112.82957 keV with a new interpretation as $-16w_3$. This is the same data identity, not independent confirmation. Be-8 drops out, so the forecast cannot explain its instability.
+For empty, He-4, Be-8, C-12, O-16 use $B_0=0$ and $Q_j=B_j-jB_\alpha$. The prediction becomes $Q_4=2Q_3=14.54949522$ MeV versus $14.43666565$ MeV observed, an overestimate of 0.78155% of the four-alpha gain. The result **uses measured carbon and helium**. It reproduces the [Test 44](../test-44-oxygen-screening/) residual of 112.82957 keV with a new interpretation as $-16w_3$. Both tests use the same data identity. Be-8 drops out, so the forecast cannot explain its instability.
 
 For oxygen, the conservative marginal standard-deviation upper bound on the residual is 0.0000006 MeV. We sum absolute mass weights times individual mass standard deviations after cancelling proton and neutron reference terms. This handles unknown correlations conservatively but omits model uncertainty. In 435 of 516 windows the absolute residual exceeds three times that upper bound.
 
@@ -60,7 +60,7 @@ Errors are in MeV for the final total binding or equivalently the final alpha se
 
 ## Findings and summary
 
-Opposite signs occur in 74/87 windows with a conventional magic proton or neutron count at the midpoint, versus 233/429 elsewhere. A localized midpoint shift alone adds $+3\delta$ and $-3\delta$ to the two parity sums. It can produce this sign pattern without a temporal resonance, and it leaves the forecast error unchanged. The reversal identifies a feature of the binding curve. It fails as a universal mass predictor.
+Opposite signs occur in 74/87 windows with a conventional magic proton or neutron count at the midpoint, versus 233/429 elsewhere. A localized midpoint shift alone adds $-3\delta$ and $+3\delta$ to the two parity sums. It can produce this sign pattern without a temporal resonance, and it leaves the forecast error unchanged. The reversal identifies a feature of the binding curve. It fails as a universal mass predictor.
 
 ## Reproduction
 
