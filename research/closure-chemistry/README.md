@@ -6,7 +6,7 @@
 
 **Status: exploratory [E].** This folder asks what a chemistry model built from three existing pieces of GFD would have to contain, and tests the algebra of each candidate link. The pieces are the Hadamard read ([Proof 26](../../proofs/recursive-field-closure-response/), [Proof 31](../../proofs/hadamard-vortex-return/)), the shell reflection obstruction ([Proof 32](../../proofs/shell-reflection-obstruction/)) and the AQUAL energy with its bound branch ([AQUAL consolidation](../aqual/)). The identities below are exact and checked by script. The physical readings are the framework's and are labelled as readings. No energy in electronvolts is derived here, and no Lean formalisation is included.
 
-[Brainstorm and task list](PLAN.md) · Algebra: [sections A–H](explore_closure_chemistry.py) ([75 checks](verify_output.txt)), [sections I–N](explore_race_bond_ring.py) ([51 checks](race_bond_ring_output.txt)) · Data: [depth scan](compare_with_data.py) ([12 checks](compare_output.txt)), [rules with no fitted number](compare_races.py) ([7 checks](compare_races_output.txt))
+[Brainstorm and task list](PLAN.md) · Algebra: [sections A–H](explore_closure_chemistry.py) ([75 checks](verify_output.txt)), [sections I–N](explore_race_bond_ring.py) ([51 checks](race_bond_ring_output.txt)), [sections O–R](explore_signed_read.py) ([36 checks](signed_read_output.txt)) · Data: [depth scan](compare_with_data.py) ([12 checks](compare_output.txt)), [rules with no fitted number](compare_races.py) ([7 checks](compare_races_output.txt))
 
 ---
 
@@ -16,11 +16,11 @@ The nuclear lab predicts binding energies in MeV. A chemistry model needs more t
 
 | Layer | What chemistry needs | Candidate GFD structure | Tested in |
 |---|---|---|---|
-| READ | orbitals and their labels | the four-point Hadamard read; harmonic polynomials on the frame space $V=\mathbb R^4$; the eight Walsh rows as cubic hybrids | C, D, N |
+| READ | orbitals and their labels | the four-point Hadamard read; harmonic polynomials on the frame space $V=\mathbb R^4$; the eight Walsh rows as cubic hybrids; angular momentum about the trigonal axis | C, D, N, R |
 | SETTLE | fill, screening, shell energy | the constitutive law as an occupation law; the two towers; the pair energy as a race of two clocks | A, B, E, I, J |
 | CLOCK | level spacing and return time | closure-cycle time $dt = r\,ds$; the $s$–$p$ splitting, Harrison's metallic energy, as the read clock | D, G, L |
 | REGISTER | what a closed shell shows | a completed block is a pointer: inventory kept, contrast gone; a filled ring pair carries no current | B, F, N |
-| BOND | how two closures share | the two-level bond in share variables; the sp³ cell split by the read | L, N |
+| BOND | how two closures share | the two-level bond in share variables; the sp³ cell split by the read; each Walsh pair as a bond when the chambers differ | L, N, R |
 
 **Premise carried throughout.** An atom is treated as a drainless bound system ([`llms.txt`](../../llms.txt), Rule 16): the field between nucleus and electron is Coulomb's, unmodified. Section H shows why. The constitutive law therefore enters only as an occupation and screening law, never as a change to the nucleus's own field.
 
@@ -222,6 +222,73 @@ What this note adds:
 - *Sign of the evolution:* on the 19-site disc (19 vertices, 42 edges, 24 triangles) $D=d+\delta$ is symmetric with one zero mode. $d\Psi/dt=D\Psi$ therefore grows without bound. A wave needs $i\,d\Psi/dt=D\Psi$. Nothing yet ties $K$, which lives on the cube's corners, to this complex.
 - *Not supported:* that the two photographed arrangements are dual eigenmodes of one tensor. The lattice has no site at radius 2 between the six rays, so it gives arrangement B only. The study itself states that the photographs do not determine a source, a mechanism or a signed current.
 
+### O. The follow-on note's operator claims, tested [T, script]
+
+Source: a second note of 13 December 2026 on the operator $K_{ab}$ of Section N, supplied by the author and not in this repository. Its displayed equations did not survive transmission, so each claim was rebuilt from the definitions and tested.
+
+Notation. $X$ holds the three vector Walsh columns $x,y,z$ on the eight corners. $D$ is chamber parity, multiplication by $xyz$. $Y=DX$ holds the bivector columns $yz,zx,xy$. $N v=(1,1,1)\times v$. $\tilde K=DKD$ is the note's Hodge dual, and $\mathcal I$ is the antipode.
+
+**Confirmed.**
+- $K=\tfrac18YNY^T$ acts on the bivector triple and $\tilde K=\tfrac18XNX^T$ on the vector triple. Multiplying by $D$ sends Walsh grade $k$ to grade $3-k$.
+- $K$ is even and $\tilde K$ odd under the antipode, and $K\tilde K=0$. In chamber order $K=\Pi_+\otimes N$ and $\tilde K=\Pi_-\otimes N$.
+- $K+\tilde K$ joins corners of one chamber, at projected radius $\sqrt3$ only. $K-\tilde K$ joins the two chambers, at radius 1 only. On the six-ring, $K-\tilde K=-(C-C^{-1})$ and $K+\tilde K=C^2-C^{-2}$.
+- The four generators $Z,T_1,T_2,T_3$ close as $\mathfrak u(2)$, with $Z$ central.
+- The linear and quadratic sums by displacement are as the note's table states.
+- Both flows close in Rodrigues form and commute.
+
+**Corrected.**
+- *$T_3$ is not confined to radius 2.* One third of its squared weight lies on radius 1. The generators do not map one to one onto the three shells.
+- *$\tfrac12(K^2+\tilde K^2)$ is not a radial Laplacian on the 19 sites.* $(K\pm\tilde K)^2=K^2+\tilde K^2$ is the six-ring's second difference at double step. The table is the displacement profile of an angular operator on six corners.
+- *The flow of $K-\tilde K$ does not swap the chambers' corners.* At a quarter turn it fixes the four turn-invariant functions and acts as a swap times a quarter turn on the rest. It is never a permutation of corners.
+- *The angle of the three-turn.* $\exp[\tfrac{2\pi}{3\sqrt3}(K+\tilde K)]$ is the three-turn of the cube, so $K+\tilde K=\tfrac{3\sqrt3}{2\pi}\log(\text{three-turn})$. The note's $2\pi/3$ is this angle in the $Z$ normalisation.
+
+**Scope.** The $\mathfrak u(2)$ is the algebra that any pair of planes carries: the chamber pair times the transverse plane read as a complex line. It needs $D$ and $\mathcal I$ as well as $K$. Section Q shows that $K$ alone defines no complex structure.
+
+### P. The note's invariants, and its question about the constitutive law [T, script]
+
+**Confirmed, and standard.**
+- The $L^p$ norm of the circulation $N\mathbf r$, pinned at 2 on the main rays, has $r_{\rm mid}(p)=2\sqrt3/(1+2^{p-1})^{1/p}$: a circle at $p=2$ and $p=4$, $1.934$ at $p=6$, and $\sqrt3$ as $p\to\infty$.
+- On $x+y+z=0$: $\sum x^4=\tfrac12(\sum x^2)^2$, and $(x-y)^2(y-z)^2(z-x)^2+27(xyz)^2=\tfrac12r^6$.
+- These are Newton's identities and the discriminant of the depressed cubic. The Molien series of the hexagon's symmetry group is $1/[(1-t^2)(1-t^6)]$, so no sixfold anisotropy exists below degree six.
+
+**Added.** The family is not monotone. $p=1$ also gives the flat hexagon, and $p=3$ pushes the intermediate rays outward to $2.0258$.
+
+**Corrected.** The curve $r^6+\tfrac{74}{27}\tilde I_3^{\,2}=64$ meets the hexagon at its twelve marked points and nowhere else. Between them it bulges outside the straight side by up to 3.48%, at 7.74° from a main ray. It is not the flat hexagon.
+
+**The question asked: does the constitutive law give this deformation?** No.
+- The SST's $F$ depends on $|\nabla\Phi|$ alone. The action is isotropic, and it has no term of any degree that could carry a lattice anisotropy. Calling the sextic a "GFD potential" has no support in the action.
+- A further test, which the SST does not license: apply $F$ to each of the three circulation channels separately. The intermediate rays then move outward, by 1.29% in the deep field, by at most 1.70%, and by nothing in a strong field. They never move inward. The flat hexagon needs $-13.4\%$.
+
+**What the selection rule is in chemistry [standard].** In crystal-field theory a sixfold in-plane term acts only on shells with $l\ge3$, and the cubic quartic term only on $l\ge2$. The cubic invariant $xyz$ joins $p$ to $d$ and has no matrix elements within $p$ or within $d$. [Proof 29](../../proofs/aqual-angular-geometry/) already identifies $xyz$ as the first invariant of one tetrahedron.
+
+### Q. What the tensor is on the 64-address register [T, script]
+
+- **A closed form.** $T_{ijk}=\tfrac12\sum_l\varepsilon_{ijkl}$. It is nonzero exactly on the 24 addresses whose three labels are distinct.
+- **The sign vector.** Under $S_4$ acting on all three labels at once (Proof 23's action), the sign representation occurs exactly once on the 64 addresses. $T$ spans it. It is the one function on the register that changes sign under every transposition of labels.
+- **A witness for Proof 23's obstruction.** $T$'s support has pointing parity $+1$, so the sign vector lies in Proof 23's pointing-positive 40. On the connection side the sign representation lies in the torsion 24 and not in the Christoffel 40. The multiplicities are $(1,0)$ against $(0,1)$. No $S_4$-equivariant graded map can exist, which is Proof 23's Theorem 5, here with an explicit vector.
+- **As a connection slot.** Read directly as $(i;jk)$, $T$ is totally antisymmetric: the vector $\sum_d\varepsilon_{abcd}$ that spans the sign part of torsion in the [torsion proof](../../proofs/torsion-regular-representation/), Theorem 2. This direct labelling is not Proof 23's dictionary.
+- **In Proof 26's read.** $T$ is invariant under Proof 26's label rotation and sums to zero over every digit. It therefore lies wholly in the top invariant grade, of dimension 16. Its three-sweep Walsh read is the Levi-Civita symbol on the three non-constant frequencies: six coefficients $\pm1$.
+- **On corner pairs.** Proof 26's rotation acts on a pair of cube corners as $(a,b)\mapsto(a\oplus b,\,a)$, and $K_{ab}=K_{a\oplus b,\,a}$. So $K$ is a function on the 21 orbits, the points of $PG(2,4)$. It is nonzero on eight of them: the four lines of the Fano plane that miss the axis point $111$, each in both orientations.
+- **Field arithmetic.** In a normal basis of $\mathbb F_8$ the cube's three-turn is the Frobenius map and chamber parity is the field trace. The two chamber triangles are the roots of $x^3+x^2+1$ and $x^3+x+1$. The pair register is $\mathbb F_8^{\,2}$ and the digit register $\mathbb F_4^{\,3}$: the same six bits read by rows or by columns.
+- **Type.** As a 3-form on the six ring corners $K$ has positive Hitchin invariant. Its stabiliser is $SL(3,\mathbb R)\times SL(3,\mathbb R)$ and its product structure is the antipode. It is the split type, not the complex type.
+
+*Cautions.* Three different sets of 24 appear: $T$'s 24 addresses with distinct labels, Proof 23's 24 pointing-negative addresses, and torsion's 24 slots. The third bullet is the statement that the sign vector lies in the first and the third and not in the second. The 21 here are orbit points; $T$ is one vector in the 21-dimensional space of invariant contrasts. The study's assignment of one digit to each Cartesian axis remains an added step.
+
+### R. What the operators are in chemistry [T, script; E readings]
+
+- **Angular momentum.** On functions of the cube's corners, orbital angular momentum about the body diagonal is $\mathbf L\cdot(1,1,1)=-i\,(K-\tilde K)$. The corners hold eight functions of $s$, $p$, $d\,(yz,zx,xy)$ and $f\,(xyz)$ type. The $e_g$ pair of $d$ functions vanishes on the corners identically.
+- **The T–P equivalence.** Projected on the $d$ triple, $\mathbf L$ is minus its value on the $p$ triple under $x\leftrightarrow yz$. This is the standard equivalence of crystal-field theory (Griffith; Abragam and Bleaney). In the full $d$ shell the state that turns like $m=+1$ has $\langle L\rangle=-1$ and $\langle L^2\rangle=3$: two thirds $m=-2$ and one third $m=+1$. The sign is the conjugation by $D$ that takes $K$ to $\tilde K$.
+- **Two generators.** $K-\tilde K=iL$ is the nearest-neighbour circulation of the six-ring, the ring-current operator of Hückel theory. $K+\tilde K$ is proportional to the logarithm of the three-turn, a second-neighbour circulation. Ring harmonics $m=1$ and $m=2$ carry the same current: $m=2$ turns like $m=-1$ and circulates like $m=+1$. This answers task R4: the study's $K$ is half the sum of the two generators, and its dual half their difference.
+- **The pairing theorem.** For the cube's nearest-neighbour coupling $A$, $DAD=-A$. Walsh grade $k$ has energy $3-2k$, and $D$ pairs grade $k$ with $3-k$. This is the pairing theorem for alternant systems (Coulson and Rushbrooke 1940), with the two chambers as the starred and unstarred atoms. $D$ anticommutes with $K-\tilde K$ and commutes with $K+\tilde K$.
+- **Hopping squared is the Gram matrix.** Writing $A$ in chamber blocks with off-diagonal block $B$: $BB^T=9I-2G$, with $G=4I-J$ the common Gram matrix of Proofs 24 and 25.
+- **$p$–$d$ mixing is a chamber share.** The state $\cos t\,|x\rangle+\sin t\,|yz\rangle$ has share $(1+\sin2t)/2$ on one chamber. $D\mathcal I$ generates the mixing, and at a quarter turn the state lives on one chamber. This is the $sp^3=sd^3$ coincidence of Section N.
+- **Each Walsh pair is a bond.** Split the chambers by $\pm\epsilon$. The pair $(k,3-k)$ becomes a two-level bond with levels $\pm\sqrt{\lambda^2+\epsilon^2}$, $\lambda=3-2k$, and share $\tfrac12(1+\epsilon/\sqrt{\lambda^2+\epsilon^2})$. This is Section L's bond with $V_2=\lambda$ and $V_3=\epsilon$, and it is the mixing of $1\leftrightarrow xyz$ and $x\leftrightarrow yz$ in the [Walsh proof](../../proofs/walsh-eigenmodes-of-the-cube/) when the chambers differ.
+- **A third closure without contrast.** At $\epsilon=0$ and half filling every corner holds exactly $\tfrac12$. With the filled shell (Section F) and the filled ring pair (Section N) this is a third case of a closed system that shows a count and no contrast.
+
+*Reading [E].* The READ layer gains an angular-momentum operator, and it is a current between the two chambers along cube edges. A site without inversion symmetry is one whose chambers differ, and its $p$–$d$ mixing is a share of the same form as the bond's. The identification of TetA and TetB with the two sublattices of a bipartite graph is formal: the cube's corners are the frame's legs and their parity images. It does not make an alternant molecule a dual tetrad.
+
+*On the note's closing question.* A graded first-order structure of the kind sought on the 19-site complex is already present on the cube: $A$ is odd under $D$, and $A^2$ within a chamber is $9I-2G$. No map from $K$ to the 19-site complex was found, and none is needed for these results.
+
 ---
 
 ## Premises
@@ -232,7 +299,7 @@ What this note adds:
 - **Standard quantum mechanics** supplies the hybrid-basis Hamiltonian in D and the radial equation in G. GFD has not derived either.
 - **Proof 23's dictionary** from addresses to connection slots is $A_4$-equivariant only. The $SO(4)$ statements in C and K concern the tensor spaces, not the Triforce addresses.
 - **Slater orbitals and direct terms.** Section I uses Slater and hydrogenic orbitals and the direct Coulomb term only. Exchange and orthogonality between shells are left out.
-- **The added assignment.** Section N uses the study's assignment of one ordered bit pair per Cartesian axis. As the study says, this is added: the repository's face, child and grandchild labels have a different geometric meaning.
+- **The added assignment.** Sections N to R use the study's assignment of one ordered bit pair per Cartesian axis. As the study says, this is added: the repository's face, child and grandchild labels have a different geometric meaning.
 
 ## What this does not establish
 
@@ -240,9 +307,12 @@ What this note adds:
 - No depth is selected. Section I suggests that no depth should be: the exact direct term is a race, not a member of either tower.
 - The race form is standard quantum mechanics rewritten. That the one-tick race is the constitutive law is an identity of form; it does not derive Coulomb screening from GFD.
 - No bond energy, bond length or bond angle is computed. Section L restates a model whose energies are inputs.
-- Nothing about photographs. Section N concerns the exact construction only.
+- Nothing about photographs. Sections N to Q concern the exact construction only. The two outer shapes are the $L^2$ and $L^\infty$ balls of one vector; that describes a circle and a hexagon and explains neither.
+- No anisotropic term in the action. The SST is isotropic (P6), so the sextic invariant of Section P is not a GFD potential.
+- No new chemical prediction from Sections O to R. The T–P equivalence, the ring current, the pairing theorem and the crystal-field selection rules are standard. What is recorded is that one operator of the study, with its dual, expresses them on the cube's corners.
+- No physical torsion. Section Q's identification of $T$ with a torsion component is an identity of index patterns under a direct labelling.
 - The read clock $t=\pi\hbar/|\varepsilon_s-\varepsilon_p|$ takes the splitting as an input.
-- The identities in C, D, F and G are results of Fock, Coulson, Grover, Hurwitz, Unsöld, Sundman, and Kustaanheimo and Stiefel. Those in I, L and N rest on Slater, Layzer, Harrison, Patterson, Hückel and Kimball. No novelty is claimed for them. The algebra particular to this note is in A, B, J and K, and in the Catalan and race forms of I.
+- The identities in C, D, F and G are results of Fock, Coulson, Grover, Hurwitz, Unsöld, Sundman, and Kustaanheimo and Stiefel. Those in I, L and N rest on Slater, Layzer, Harrison, Patterson, Hückel and Kimball, and those in P and R on Molien, Hitchin, Griffith, Abragam and Bleaney, and Coulson and Rushbrooke. No novelty is claimed for them. The algebra particular to this note is in A, B, J, K and Q, and in the Catalan and race forms of I.
 - Nothing here bears on $G$, $a_0$, or the galactic tests.
 - The coincidence that the invariant grades 1, 4, 16 equal $n^2$ at $n=1,2,4$ is a count. Section K shows the grades are $1$, $V$, $V\otimes V$, which is not the Coulomb shell.
 
@@ -253,12 +323,13 @@ From this folder, with Python 3.10 or later, NumPy, SciPy and SymPy:
 ```sh
 python3 -B explore_closure_chemistry.py     # 75 checks, sections A-D and F-H
 python3 -B explore_race_bond_ring.py        # 51 checks, sections I-N
+python3 -B explore_signed_read.py           # 36 checks, sections O-R
 python3 -B compare_with_data.py             # 12 checks, section E (depth scan)
 python3 -B compare_races.py                 #  7 checks, section E (rules with no fitted number; about 40 s)
 ```
 
-The two comparison scripts import the harness and data of [`research/atomic-properties/`](../atomic-properties/). The four check counts are separate suites and are not to be added to the proof totals.
+The two comparison scripts import the harness and data of [`research/atomic-properties/`](../atomic-properties/). The five check counts are separate suites and are not to be added to the proof totals.
 
 ## Sources
 
-Fock (1935) on the hydrogen atom's $SO(4)$; Madelung (1936) and Janet (1929) on $n+l$ filling; Unsöld (1927); Slater (1930); Coulson (*Valence*, 1952) on hybrid directions; Clementi and Raimondi (1963) for effective charges; Kustaanheimo and Stiefel (1965); Sundman (1912); Grover (1996); Hurwitz (1919) on integral quaternions; Bekenstein and Milgrom (1984) for AQUAL; Famaey and Binney (2005) for the simple function; Clementi, Raimondi and Reinhardt (1967); Layzer (1959) for the screened hydrogenic model; Harrison (1980) for the bond-orbital model; Patterson (1934); Hückel (1931); Kimball (1940) on directed valence. Repository sources are linked in the text.
+Fock (1935) on the hydrogen atom's $SO(4)$; Madelung (1936) and Janet (1929) on $n+l$ filling; Unsöld (1927); Slater (1930); Coulson (*Valence*, 1952) on hybrid directions; Clementi and Raimondi (1963) for effective charges; Kustaanheimo and Stiefel (1965); Sundman (1912); Grover (1996); Hurwitz (1919) on integral quaternions; Bekenstein and Milgrom (1984) for AQUAL; Famaey and Binney (2005) for the simple function; Clementi, Raimondi and Reinhardt (1967); Layzer (1959) for the screened hydrogenic model; Harrison (1980) for the bond-orbital model; Patterson (1934); Hückel (1931); Kimball (1940) on directed valence; Coulson and Rushbrooke (1940) for the pairing theorem; Griffith (1961) and Abragam and Bleaney (1970) for the T–P equivalence; Hitchin (2000) for 3-forms in six dimensions. Repository sources are linked in the text.

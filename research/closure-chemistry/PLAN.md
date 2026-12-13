@@ -86,8 +86,11 @@ Each idea is marked **tested** (in this folder), **open**, or **parked**.
 | T17 | Proof 32's direction test (was N5) | Third-cumulant term passes the test; interpolation only | M1–M4 |
 | T18 | The sixfold study's exact part, rebuilt | Agrees; pair map is a Patterson function; $K$ reads ring harmonics $\pm2$ and the bivector triple | N1–N18 |
 | T19 | Screening rules with no fitted number | Helium exact; unnoded outer orbitals within 1.4%; nodeless race and second tower fail | E13–E19 |
+| T20 | The follow-on note's claims, one by one | Operator algebra confirmed; three statements corrected; the sextic is not a GFD potential | O1–O11, P1–P8 |
+| T21 | What the tensor is on the register | The unique sign vector of $S_4$; witness of Proof 23's obstruction; in Proof 26's top invariant grade | Q1–Q10 |
+| T22 | What $K$ and its dual are in chemistry (was R4) | $K-\tilde K=iL$, the ring current; T–P equivalence; pairing theorem; Walsh pairs as bonds | R1–R7 |
 
-Check labels E13–E19 are in [`compare_races.py`](compare_races.py); I–N are in [`explore_race_bond_ring.py`](explore_race_bond_ring.py).
+Check labels E13–E19 are in [`compare_races.py`](compare_races.py); I–N are in [`explore_race_bond_ring.py`](explore_race_bond_ring.py); O–R are in [`explore_signed_read.py`](explore_signed_read.py).
 
 ### Next, in order of value
 
@@ -105,12 +108,25 @@ Tasks N2, N4 and N5 of the first list are settled (see T13, T15, T17 above and t
 - The one-directional rule uses the ratio of radii and holds 10.5% and 9.4%. The same law in exponents gives 16.9% and 44.9%. Neither is derived.
 - Candidate: for orbitals with nodes the outermost lobe races the inner shell, so its tick count is set by the lobe, not by $n$. Test on the hydrogenic mixtures of I12 before looking at data.
 
-**R4. The signed read as a physical ring operator.**
+**R4. The signed read as a physical ring operator.** *Settled (T22): $K-\tilde K$ is the ring-current operator and equals $iL$ about the trigonal axis; $K$ is half the sum of it and the generator of the three-turn.*
 - $K$ is first-neighbour minus second-neighbour circulation on the six-ring and reads harmonics $\pm2$. Find whether any standard observable has that form: the ring-current operator of London's model reads $\pm1$, so $K$ is not it.
 - A clean "none" closes the reading.
 
-**R5. Tie $K$ to the 19-site complex, or drop the wave proposal.**
+**R5. Tie $K$ to the 19-site complex, or drop the wave proposal.** *No link found (T20, check O9). The graded first-order structure exists on the cube itself (R4, R5 of Section R). Recommended: drop the 19-site proposal.*
 - The summary sheet proposes $D=d+\delta$ on the 19 sites as an evolution operator. $K$ lives on cube corners. A link needs a map from corner pairs to the complex under which $K$ is a piece of $D$. If none exists, the two are separate objects.
+
+**S1. Spin–orbit coupling on the corner register.**
+- Section R gives $\mathbf L\cdot(1,1,1)$ on the $p$ and $d$ triples. Add spin, form $\zeta\,\mathbf L\cdot\mathbf S$ with the T–P sign, and check the known splitting of a $t_{2g}$ shell into $j_{\rm eff}=\tfrac12$ and $\tfrac32$ against the splitting of $p$ into $j=\tfrac12,\tfrac32$ with the order reversed.
+- This is a check that the register carries the standard result, and it supplies the first operator in the model that involves spin.
+
+**S2. Ring currents against measured anisotropy.**
+- With $K-\tilde K$ as the current operator, compute the London ring-current susceptibility of the six-ring and compare its ratio to cyclobutadiene's and to the measured diamagnetic anisotropy of benzene. State the Hückel prediction first; the framework adds nothing to it unless a share law enters.
+
+**S3. Does a share law set the $p$–$d$ mixing?**
+- Section R writes the mixing as a share with $V_2=\lambda$ and $V_3=\epsilon$. Test on tetrahedral against octahedral complexes of one ion: intensities of $d$–$d$ bands scale with the mixing. Fix the comparison set before computing.
+
+**S4. Formalise Section Q.**
+- "The sign representation occurs once on the 64 addresses and lies in the pointing-positive 40" is a short finite statement that would strengthen Proof 23's Theorem 5 with an explicit witness. It is a candidate for Lean alongside N10.
 
 **R6. Cubic hybrids against measured geometry.**
 - N12 gives eight hybrids pointing at cube corners, of $s$, $p$, $d$, $f$ type. Kimball (1940) lists $sp^3d^3f$ for cubic eightfold coordination. Compare with known eight-coordinate compounds. This is a literature check, not a prediction.
