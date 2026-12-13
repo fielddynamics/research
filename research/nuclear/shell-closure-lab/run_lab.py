@@ -77,6 +77,7 @@ PROGRAMS = [
     ("test-65-walsh-keys", "verify_keys.py"),
     ("test-66-walsh-energy", "verify_energy.py"),
     ("test-67-quadratic-mixing", "test_quadratic.py"),
+    ("test-68-four-mask-orbit", "test_four.py"),
 ]
 
 
