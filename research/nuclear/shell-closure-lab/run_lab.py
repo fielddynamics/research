@@ -84,6 +84,7 @@ PROGRAMS = [
     ("test-72-third-channel", "test_sweeps.py"),
     ("test-73-stored-rank", "test_rank.py"),
     ("test-74-turn-power", "test_turn.py"),
+    ("test-75-cycle-coherence", "test_cycle.py"),
 ]
 
 
