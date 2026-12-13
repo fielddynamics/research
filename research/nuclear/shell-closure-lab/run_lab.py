@@ -72,6 +72,7 @@ PROGRAMS = [
     ("test-60-return-window", "verify_window.py"),
     ("test-61-phase-drift", "verify_drift.py"),
     ("test-62-intensity-lock", "verify_lock.py"),
+    ("test-63-walsh-binding", "verify_binding.py"),
 ]
 
 
