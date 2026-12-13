@@ -1,12 +1,18 @@
 # Nuclear Shell Closure Lab
 
-**Eighty completed tests · AME2020 · 2,548 nuclei across 110 elements**
+**Eighty-three completed tests · AME2020 · 2,548 nuclei across 110 elements**
 
 [Tetrahedral rotation](test-09-tetrahedral-phase/) · [Third-turn bound](test-10-third-turn-bound/) · [Tin-132 figure](test-09-tetrahedral-phase/tetrahedral-phase.pdf) · [Data sources](data/SOURCES.md) · [Verification task](TASK.md) · [Completed tasks 11–15](NEXT_TEST.md)
 
 **Tests 21–25** · [One-page report](shell-lab-21-25.pdf) · [Plan and findings](TETB_PLAN.md) · [Frozen analysis](test-25-chamber-transfer/PROTOCOL.md)
 
 **[Field closure and BBP synthesis](CLOSURE_AND_BBP.md)** · [Original plan for Tests 21–25](reports/original-plan-21-25.md) · [Combined report for Tests 30–33](reports/axis-and-mev-30-33.pdf)
+
+**[Test 83 · Unified response and phase](test-83-unified-response/)** · The radial response and a timed vortex tree select the same four channels. A real determinant inequality excludes the oxygen residual for the stated model.
+
+**[Test 82 · Four-channel phase reversal](test-82-native-grade-echo/)** · The existing Stage VII equations realize the relative sign on prepared states. The measured mass comparisons reject the tested inventory rule as a replacement for earlier sharing.
+
+**[Test 81 · Vortex response and the graded null rotation](test-81-graded-pair-response/)** · A two-register measurement isolates the four-channel reversal. The joint phase increases response rank. The tested mass rules increase error.
 
 **[Test 80 · Uniform oxygen correction](test-80-uniform-shift/)** · [Two-page report](reports/walsh-78-80.pdf) · [Run all 30 checks](run_relative_phase_30.py) · A common response across all placements forces both relative-turn amplitudes to vanish under the stored-power rule.
 

@@ -21,5 +21,8 @@ The studies follow one question across the inherited Stage VII and Stage IX mode
 | [Inventory and resonance](inventory-read/) | An open Stage VII response determines the other chamber up to sign from full local data. Four inner rows miss all eight frequency-1 patterns under resonant filtering. |
 | [Graded inventory and three sweeps](graded-inventory/) | Seven trigram labels and three phase labels index all 21 contrasts. Three shifted origin reads recover the contrasts when the input is retained. |
 | [One-preparation inventory read](autonomous-read/) | Reflection prevents a universal three-cycle. The initial rate of change reveals the four missing contrasts under a calibrated probe. |
+| [Vortex response and graded null rotation](../../nuclear/shell-closure-lab/test-81-graded-pair-response/) | A two-register core measurement isolates the middle grade. An added interaction realizes its sign reversal. |
+| [Stage VII phase reversal](../../nuclear/shell-closure-lab/test-82-native-grade-echo/) | A prepared two-frequency reference yields the four-channel sign using the existing dynamics. The energy scale remains conditional. |
+| [Field curvature and tree timing](../../nuclear/shell-closure-lab/test-83-unified-response/) | Weighted radial response and relative phase identify the same middle band. The energy remains independent of delay. |
 
 The reports use NumPy, SciPy, SymPy, and, where indicated, Matplotlib. The [spherical AQUAL boundary study](../../aqual/spherical-boundary-response/) gives a separate continuum benchmark for the constitutive response.

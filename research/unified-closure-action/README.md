@@ -1,5 +1,7 @@
 # Unified closure action: illustrated research
 
+[Follow-up · Field curvature and vortex timing](../nuclear/shell-closure-lab/test-83-unified-response/) derives a middle-grade projector from the nested radial response and tests the limits of a four-slot determinant.
+
 This folder collects three stages of research on geometric π addressing, closure settlement and the gravitational read. The current [recursive Triforce geometry](../recursive-triforce-geometry/) supplies the primary candidate geometric hierarchy; the stage Markdown documents are corrected in place to distinguish it from the ordered-pair and Pauli representations. Historical numerical outputs, figures and generated HTML snapshots are retained; the corrected Markdown takes precedence.
 
 | Stage | What it adds | Main document | Verifier |
