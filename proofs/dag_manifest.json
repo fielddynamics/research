@@ -5,13 +5,13 @@
   "orcid": "0009-0008-6190-3269",
   "repository": "https://github.com/fielddynamics/research",
   "expected_totals": {
-    "proof_packages": 31,
-    "primary_checks": 2296,
+    "proof_packages": 32,
+    "primary_checks": 2336,
     "appendix_checks": 568,
     "lean_formalisations": 18,
     "algebraic_bridges": 8,
-    "nodes": 64,
-    "edges": 125,
+    "nodes": 65,
+    "edges": 127,
     "research_results": 8
   },
   "status_hierarchy": {
@@ -895,6 +895,28 @@
         "proofs/hadamard-vortex-return/GFD-Proof-31.pdf",
         "proofs/hadamard-vortex-return/verify_return.py",
         "proofs/hadamard-vortex-return/verification.txt"
+      ]
+    },
+    {
+      "id": "P32_shell_reflection_obstruction",
+      "tier": 5,
+      "kind": "proof",
+      "folder": "shell-reflection-obstruction",
+      "title": "A shell-reflection obstruction for nuclear binding forecasts",
+      "status": "T",
+      "checks": 40,
+      "lean": false,
+      "depends_on": [
+        "P26_closure_response",
+        "P28_isobar_error_floors"
+      ],
+      "artifacts": [
+        "proofs/shell-reflection-obstruction/shell_reflection_obstruction.tex",
+        "proofs/shell-reflection-obstruction/shell_reflection_obstruction.pdf",
+        "proofs/shell-reflection-obstruction/verify_shell_reflection_obstruction.py",
+        "proofs/shell-reflection-obstruction/iopjournal.cls",
+        "proofs/shell-reflection-obstruction/masses.csv",
+        "proofs/shell-reflection-obstruction/verify_output.txt"
       ]
     },
     {

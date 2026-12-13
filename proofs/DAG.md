@@ -1,6 +1,6 @@
 # GFD proof and research dependencies
 
-The [machine-readable manifest](dag_manifest.json) records 64 nodes and 125 dependencies across seven tiers. It includes 31 proof packages, eight earlier algebraic bridges, and eight research results added in December 2026. The proof totals of 2,296 primary and 568 appendix checks are catalog metadata.
+The [machine-readable manifest](dag_manifest.json) records 65 nodes and 127 dependencies across seven tiers. It includes 32 proof packages, eight earlier algebraic bridges, and eight research results added in December 2026. The proof totals of 2,336 primary and 568 appendix checks are catalog metadata.
 
 | Research result | Evidence |
 | --- | --- |
@@ -39,6 +39,8 @@ flowchart TD
     P23 --> P31
     P26 --> P31
     B1 --> P31
+    P26 --> P32["Proof 32 · Shell reflection and forecast limits"]
+    P28 --> P32
 ~~~
 
 From the repository root, run:

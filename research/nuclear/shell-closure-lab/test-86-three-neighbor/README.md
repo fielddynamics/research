@@ -41,6 +41,8 @@ Fit residuals on $D_hH$ alone, $D_hG$ alone, or both jointly with no intercept. 
 
 ### An exact limitation on neon and calcium
 
+[Proof 32](../../../../proofs/shell-reflection-obstruction/) extends this argument to three reflected pairs, all three prefix grades and a freely retuned common symmetry coefficient. It also tests a signed shell correction.
+
 For both Ne-20 and Ca-40 the tuple $(D_2[-|d|],D_2H,D_2G)$ equals $(4,5/12,1/48)$. But after subtracting the symmetry term the two observed residuals are 5.962624 and 3.401456 MeV. Any common function of just those three numbers must miss at least one by **1.280584 MeV**. This bound assumes the same function, whereas the held-out forecasts use different training folds. A new model has to distinguish entering a shell from finishing one.
 
 | Absolute error in MeV | Test 85 | Basic null | Shell | Both |

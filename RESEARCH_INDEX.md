@@ -171,6 +171,7 @@ Each claim is graded by what supports it. **Theorem**: proved, with a script tha
 | Spherical AQUAL and central-field orbitals share the angular eigenspaces. Pure dipole boundary data generate a second-order quadrupole in the drained law. | Theorem | [Proof 29](proofs/aqual-angular-geometry/) |
 | Equal-weight orbital refinement assigns one quarter of the balanced-mode norm to nonincident torsion slots. The Euclidean trace and axial cancellations hold across the proper-rotation-equivariant parent-local family. | Theorem | [Proof 30](proofs/orbital-connection-refinement/) |
 | An explicit 15-site Hamiltonian realizes a signed Hadamard read in each chamber. With recursive wiring it reverses the four invariant middle channels. | Theorem | [Proof 31](proofs/hadamard-vortex-return/) |
+| Shell reflection limits a common binding forecast even with all three invariant prefix grades. The six-target AME2020 application gives a sharp error bound. | Conditional theorem | [Proof 32](proofs/shell-reflection-obstruction/) |
 
 **The argument in four lines** (the machine-readable chain is in [`llms.txt`](llms.txt); a condensed digest of every paper with its algebra is in [`GFD_COLES_NOTES.md`](GFD_COLES_NOTES.md)):
 
@@ -248,7 +249,7 @@ pip install numpy scipy sympy mpmath matplotlib
 | Script | Checks |
 |---|---|
 | [`papers/letter-radial-acceleration-relation-sparc/sparc_rar.py`](papers/letter-radial-acceleration-relation-sparc/sparc_rar.py) `--from-csv supplementary/sparc_rar.csv` | SPARC radial acceleration relation: figure, mean and scatter |
-| [Proof package verifiers](proofs/README.md) | Thirty-one proofs with 2,296 primary checks and 568 optional appendix checks. Eighteen also have Lean 4 formalisations. |
+| [Proof package verifiers](proofs/README.md) | Thirty-two proofs with 2,336 primary checks and 568 optional appendix checks. Eighteen also have Lean 4 formalisations. |
 | [`papers/letter-1-tetrad-frame-geometry/Supplementary/run_all_validations.py`](papers/letter-1-tetrad-frame-geometry/Supplementary/run_all_validations.py) | Letter 1: tetrad frame geometry (29 claims) |
 | [`papers/letter-2-other-half-of-gravity-torsion/v2/Supplementary/run_all_validations.py`](papers/letter-2-other-half-of-gravity-torsion/v2/Supplementary/run_all_validations.py) | Letters 1–2: geometry, torsion = TetB (52 claims) |
 | [`papers/letter-3-field-closure-of-tetrad-frame/Supplementary/run_all_validations.py`](papers/letter-3-field-closure-of-tetrad-frame/Supplementary/run_all_validations.py) | Letter 3: 40/24 split, polynomial identity, partition (52 claims) |

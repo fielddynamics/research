@@ -1,0 +1,44 @@
+PASS 19 unique input records
+PASS target inventory
+PASS affine reference cancels
+PASS separable terms cancel
+PASS Wigner term constant
+PASS symmetry coefficient
+PASS load reflection
+PASS only reflected loads coincide
+PASS six-pair loads
+PASS every load-table basis function reflects
+PASS one-axis reversal negates a contrast
+PASS full even range from three independent diagonal values
+PASS harmonic load separates all three pairs
+PASS simultaneous three-cycle
+PASS prefix traces
+PASS invariant ranks
+PASS shared prefix diagonal
+PASS three common grade entries
+PASS grade 1 prefix cancellation
+PASS grade 2 prefix cancellation
+PASS grade 3 prefix cancellation
+PASS AME2020 six mixed differences
+PASS paired slopes
+PASS paired intercepts
+PASS fixed bound controlled by Ne20 and Ca40
+PASS fixed mass uncertainty budget
+PASS inner pair satisfies minimax inequality
+PASS sharp retuned bound
+PASS independent envelope enumeration
+PASS fixed sharpness
+PASS retuned sharpness
+Fixed a floor, optimal a, optimal floor (MeV): 1.280583891813 40.240340317048 0.701912051702
+PASS signed harmonic values
+PASS signed contrast is odd
+PASS additive signs cancel
+PASS product of signs is even
+PASS nondegenerate dual vector
+PASS signed minimax feasibility
+PASS signed bound attained
+PASS signed term helps but cannot reach 0.2
+Signed model optimum a, b, floor (MeV): 43.473179654610 5.898646181982 0.558490912584
+Certificate shifts under one-sigma boxes (MeV): 0.000400740000 0.000221585877 0.000189642598
+PASS perturbation budgets below 1 keV
+40/40 checks passed

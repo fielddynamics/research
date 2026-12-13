@@ -1,0 +1,416 @@
+\documentclass[twocolumn]{iopjournal}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{booktabs,tikz}
+\providecommand{\ead}[1]{\email{#1}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\unit}{\,\mathrm{MeV}}
+\DeclareMathOperator{\sgn}{sgn}
+
+\fancyhfoffset[L]{0mm}
+\setlength{\marginparwidth}{0pt}
+\setlength{\marginparsep}{0pt}
+
+% ==========================================
+% ZENODO PREPRINT HEADERS (ACTIVE)
+% ==========================================
+\renewcommand{\articletype}[1]{%
+  {\vspace*{-8mm}\noindent \Large \sf Preprint}\par
+  \vspace*{6mm}\noindent{\scriptsize \sf{\bfseries \MakeUppercase{#1}}}}
+
+\fancyhead[L]{}
+\fancyhead[R]{}
+
+\hypersetup{pdftitle={A Shell-Reflection Obstruction for Nuclear Binding Forecasts}, pdfauthor={Stephen Nelson}, pdfsubject={Gravity Field Dynamics (GFD) - Proof 32}, pdfkeywords={nuclear binding, shell reflection, mixed differences, Walsh contrasts, AME2020, proof}}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\begin{document}
+
+\articletype{Proof}
+
+\title{A Shell-Reflection Obstruction for Nuclear Binding Forecasts}
+
+\author{Stephen Nelson}
+
+\affil{Field Dynamics Research}
+
+\ead{stephen@fielddynamics.org}
+
+\begin{abstract}
+A binding forecast from three neighbouring nuclei requires one
+proton--neutron mixed difference. We ask what the shell load and
+the three invariant grades of the 64-address closure read can tell
+us about that difference. We prove that reflecting both steps in a
+shell leaves every mixed difference of a function of the two loads
+unchanged. For the six equal-proton-and-neutron steps from oxygen-16
+to calcium-40, the three prefix contrasts of ranks 1, 4 and 16 are
+constant. A common function of these inputs therefore assigns
+equal corrections to three pairs of nuclei. We derive the sharp
+maximum-error bound for such a rule with an additive symmetry
+term. On the six AME2020 targets, the least possible maximum
+absolute error is $0.701912\unit$ even with a free symmetry
+coefficient. One proposed signed load separates the pairs. Adding
+it with a free linear coefficient lowers the bound to
+$0.558491\unit$. These bounds concern the specified read and a
+single rule shared by the six targets.
+\end{abstract}
+\par\vspace{6pt}
+
+\keywords{nuclear binding, shell occupancy, mixed differences,
+Walsh contrasts, minimax error, AME2020, proof}
+
+\section*{Setting}
+The shell between 8 and 20 protons holds six proton pairs.
+The same count applies to neutrons. The first step along the
+diagonal adds one pair of each species to oxygen-16, giving
+neon-20. The last step takes argon-36 to calcium-40. We compare
+these steps using the three-neighbour forecast of Test~86~\cite{lab}.
+
+Write $B(Z,N)$ for positive binding in the atomic mass convention.
+For $0\le i,j\le6$ let
+\begin{equation}
+ F(i,j)=B(8+2i,8+2j).
+\end{equation}
+For any surface on this grid, set
+\begin{equation}
+\begin{split}
+ \D F(i,j)={}&F(i,j)-F(i-1,j)\\
+             &-F(i,j-1)+F(i-1,j-1).
+\end{split}
+\label{eq:mixed}
+\end{equation}
+Our targets are $y_i=\D F(i,i)$ for $1\le i\le6$.
+A prediction $\widehat y_i$ determines the fourth binding
+from the other three by rearranging (\ref{eq:mixed}). Thus
+$\widehat F(i,i)-F(i,i)=\widehat y_i-y_i$ when those three
+values are given. Any term $f(i)+g(j)$ cancels.
+
+\section{Reflection of a shell step}
+For a shell holding $L$ pairs, define the load at a vertex
+and the reflection of a step by
+\begin{equation}
+ U(k)=k(L-k)/L,\qquad R(i)=L+1-i.
+\end{equation}
+The vertices run from $0$ to $L$, the steps from $1$ to $L$.
+Reflection here reverses position in the shell. It leaves the
+identity of each species unchanged.
+
+\begin{theorem}[Shell reflection]\label{thm:reflect}
+For any real-valued function $\Phi$ of the two loads let
+$T(i,j)=\Phi(U(i),U(j))$. Then
+\begin{align}
+ \D T(R(i),j)&=-\D T(i,j),\\
+ \D T(R(i),R(j))&=\D T(i,j).
+\end{align}
+\end{theorem}
+\begin{proof}
+Since $U(L-k)=U(k)$, the ordered endpoint loads of step $R(i)$
+are $U(i),U(i-1)$. Reversing the first difference thus changes
+its sign. Reversing the second changes the sign once more.
+No exchange symmetry of $\Phi$ is needed.
+\end{proof}
+
+\begin{figure}[b]
+\centering
+\begin{tikzpicture}[x=1.22cm,y=0.78cm,font=\footnotesize]
+\foreach \i/\j/\h in {0/5/1.32,1/4/0.87,2/3/0.42}{
+ \draw[rounded corners=3pt] (\i,0)--(\i,\h)--(\j,\h)--(\j,0);
+ \fill (\i,0) circle (1.3pt) (\j,0) circle (1.3pt);}
+\foreach \i/\a/\el/\u/\v in {0/20/Ne/5/12,1/24/Mg/3/52,2/28/Si/1/204,3/32/S/1/204,4/36/Ar/3/52,5/40/Ca/5/12}{
+ \node at (\i,-0.36) {\({}^{\a}\mathrm{\el}\)};
+ \node at (\i,-0.94) {$\u/\v$};}
+\end{tikzpicture}
+\caption{Reflected steps in the six-pair shell. Each fraction is
+the mixed difference $h_i$ of the shared load. The arcs connect
+steps with equal values.}
+\label{fig:pairs}
+\end{figure}
+
+Take $L=6$ henceforth and define $H(u,v)=uv/(u+v)$ for
+nonnegative loads with $u+v>0$, with $H(0,0)=0$. Write
+$T_H(i,j)=H(U(i),U(j))$ and $h_i=\D T_H(i,i)$.
+The seven loads in order are
+\[
+ 0,\quad 5/6,\quad 4/3,\quad 3/2,\quad 4/3,\quad 5/6,\quad 0.
+\]
+Substitution gives the three values in figure~\ref{fig:pairs}.
+At entry only the upper diagonal corner contributes
+$H(5/6,5/6)=5/12$. At closure only the lower diagonal corner
+contributes, with the same plus sign in (\ref{eq:mixed}).
+
+For a diagonal step with endpoint loads $u$ and $v$, the
+shared-load difference simplifies to
+\[
+ \tfrac12(u+v)-\frac{2uv}{u+v}
+ =\frac{(u-v)^2}{2(u+v)}
+\]
+when $u+v>0$. Squaring the load change removes its sign.
+Theorem~\ref{thm:reflect} shows why changing the function
+of the loads cannot restore that sign.
+
+\clearpage
+\section{The three invariant grades}
+Use the equal-weight projectors of Proof~26~\cite{closure}
+and the address convention of Test~86. Write the integers
+$0,\ldots,63$ in three base-four digits. The permutation $C$
+applies the cycle $(1\,2\,3)$ to every digit simultaneously,
+fixing 0. Let $P_j$ average over all addresses sharing the
+first $j$ digits. Put
+\begin{equation}
+ Q=(I+C+C^2)/3,\quad K_j=Q(P_j-P_{j-1})
+\end{equation}
+for $1\le j\le3$. Let $x_p$ be the indicator of the first
+$p$ addresses, starting at address 0. The bilinear read for
+pair counts $4+i,4+k$ is
+\begin{equation}
+ G_j(i,k)=x_{4+i}^{T}K_jx_{4+k}.
+\end{equation}
+
+\begin{lemma}[Prefix contrasts]\label{lem:prefix}
+The ranks of $K_1,K_2,K_3$ are $1,4,16$. At every one of
+the six steps,
+\begin{equation}
+ (\D G_j(i,i))_{j=1}^3
+ =\left(\frac3{64},\frac1{48},\frac14\right).
+\label{eq:grades}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The turn preserves each prefix partition, so $Q$ commutes
+with every $P_j$. The $P_j$ are nested orthogonal projections,
+hence the $K_j$ are mutually orthogonal projections.
+For a fixed address $m$, all three turns preserve an all-zero
+prefix. Only the identity preserves any other prefix. Therefore
+\begin{equation}
+ (QP_j)_{mm}=4^{j-3}
+ \begin{cases}
+ 1 & \text{all prefix digits zero},\\
+ 1/3 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+There are $4^{3-j}$ addresses of the first kind. Summing gives
+traces $1,2,6,22$ for $j=0,1,2,3$. Successive differences
+give the ranks.
+
+Since $x_p-x_{p-1}=e_{p-1}$, bilinearity yields
+$\D G_j(i,i)=(K_j)_{3+i,3+i}$. The six addresses are
+$010,011,012,013,020,021$ in base four. All start with zero
+followed by a nonzero digit. The four diagonal entries of
+$QP_j$ at each address are $1/64,1/16,1/12,1/3$.
+Subtracting neighbours proves (\ref{eq:grades}).
+\end{proof}
+
+\section{Sharp error for a common forecast}
+Let $z_i=8+2i$. On the diagonal the Wigner term $-W|N-Z|$
+and the symmetry term $-a(N-Z)^2/(N+Z)$ have mixed
+differences $4W$ and $a g_i$, respectively, where
+$g_i=4/(z_i-1)$. Only the two side values contribute.
+
+We allow one additive term $a g_i$ and a common function
+of $h_i$, the constant Wigner difference, the three entries
+of (\ref{eq:grades}) and any additional mixed differences of
+the form in theorem~\ref{thm:reflect}. The function receives
+these quantities \emph{after} differencing. It has no separate
+access to $i$, $z_i$ or $g_i$.
+
+\begin{theorem}[Attainable error]\label{thm:bound}
+The forecasts in this class are exactly
+\begin{equation}
+ \widehat y_i=a g_i+c_i,\qquad c_i=c_{7-i}.
+\label{eq:class}
+\end{equation}
+For $1\le i\le3$ set $d_i=y_i-y_{7-i}$ and
+$r_i=g_i-g_{7-i}$. At a fixed $a$ the smallest possible
+maximum absolute error equals
+\begin{equation}
+ E(a)=\tfrac12\max_{1\le i\le3}|d_i-a r_i|.
+\label{eq:floor}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:reflect} and lemma~\ref{lem:prefix} make the
+input tuple identical within each pair. Conversely $h_i$ takes
+three distinct values, one per pair. A quadratic polynomial
+interpolating the three desired corrections at these values
+realizes every $c$ in (\ref{eq:class}).
+
+The two errors in pair $i$ differ by $d_i-a r_i$. One
+magnitude must reach at least half the absolute difference.
+Taking the mean of the two residuals $y-a g$ in each pair
+as its common correction makes the errors equal and opposite.
+This attains all three bounds simultaneously, as in the
+group midpoint argument of Proof~28~\cite{isobar}.
+\end{proof}
+
+\section{A signed load}
+Take $\sigma_i=2i/6-1$ as a trial signed occupancy in the
+coupling polynomial $17+4\sigma_i$. The mixed difference
+of $\sigma_i+\sigma_j$ vanishes and that of $\sigma_i\sigma_j$
+is the constant $1/9$. To retain direction, consider
+\begin{equation}
+ \Psi(i,j)=\tfrac12(\sigma_i+\sigma_j)T_H(i,j).
+\end{equation}
+Both vertex signs reverse under simultaneous reflection, while
+$T_H$ stays fixed. The two sign changes from differencing
+cancel. Thus $s_i=\D\Psi(i,i)$ satisfies $s_{7-i}=-s_i$.
+Direct substitution gives
+\begin{equation}
+ (s_1,s_2,s_3)=
+ \left(-\frac5{18},\frac1{78},\frac2{153}\right).
+\end{equation}
+
+\begin{theorem}[One signed correction]\label{thm:signed}
+Add $b s_i$ to (\ref{eq:class}), with $a,b$ free.
+Put $t_i=s_i-s_{7-i}$ for $1\le i\le3$ and
+$w=r\times t$. The minimum maximum absolute error is
+\begin{equation}
+ \min_{a,b}\tfrac12\|d-ar-bt\|_\infty
+ =\frac{|w\cdot d|}{2\|w\|_1}.
+\label{eq:signed}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Pair centring as in theorem~\ref{thm:bound} gives the left
+side. The entries of $r$ are positive and $t$ has both signs,
+so $w\ne0$. Taking the dot product with $w$ eliminates both
+fitted terms. The inequality $|w\cdot v|\le\|w\|_1\|v\|_\infty$
+gives the lower bound. For equality take
+\[
+ e=\frac{w\cdot d}{\|w\|_1}\sgn(w)
+\]
+with componentwise signs. Then $w\cdot(d-e)=0$, hence
+$d-e$ belongs to the span of $r,t$. Choosing $a,b$ to give
+$ar+bt=d-e$ attains the bound.
+\end{proof}
+
+\clearpage
+\section{Application to AME2020}
+For mass excess $\Delta$ in MeV the atomic convention gives
+$B=Z\Delta_{\rm H}+N\Delta_n-\Delta$. The reference terms
+cancel in (\ref{eq:mixed}), leaving $y_i=-\D\Delta(i,i)$ in
+shell coordinates. Six cells share five diagonal vertices,
+so $24-5=19$ distinct AME2020 entries~\cite{ame} suffice.
+
+\begin{table}[ht]
+\centering
+\caption{Evaluated mixed differences and their pair contrasts
+in MeV. The order in each row fixes the sign of $d_i$.}
+\label{tab:pairs}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Pair & $y_i$ & $y_{7-i}$ & $d_i$\\
+\midrule
+\(^{20}\mathrm{Ne},{}^{40}\mathrm{Ca}\) & 16.31373500 & 8.30461400 & 8.00912100\\
+\(^{24}\mathrm{Mg},{}^{36}\mathrm{Ar}\) & 12.55080817 & 7.93709714 & 4.61371103\\
+\(^{28}\mathrm{Si},{}^{32}\mathrm{S}\) & 12.07082811 & 9.01611825 & 3.05470986\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}[Six-target error floors]
+For table~\ref{tab:pairs}, the least possible maximum
+absolute errors, rounded to six decimal places, are
+$1.280584\unit$ at $a=23.29\unit$, $0.701912\unit$
+with $a$ free, and $0.558491\unit$ with both $a$ and the
+signed coefficient $b$ free.
+\end{corollary}
+\begin{proof}
+We have $r=(40/171,24/187,8/195)$. At $a=23.29\unit$
+the neon--calcium pair controls (\ref{eq:floor}).
+For $q=d-ar$, the identity
+$r_1 q_3-r_3 q_1=r_1 d_3-r_3 d_1$ gives
+\begin{equation}
+\begin{split}
+ E(a)&\ge\frac{|r_1 d_3-r_3 d_1|}{2(r_1+r_3)}\\
+     &=\frac{214504323}{305600000}\unit .
+\end{split}
+\label{eq:free}
+\end{equation}
+At $a_*=(d_1+d_3)/(r_1+r_3)\simeq40.24034\unit$
+we have $q_1=-q_3$ and $|q_2|<0.56\unit<|q_1|$.
+Thus (\ref{eq:free}) is sharp. For the signed case,
+substitute the three contrasts into (\ref{eq:signed}).
+The attaining coefficients are approximately
+$a=43.47318\unit$ and $b=5.89865\unit$.
+\end{proof}
+
+\begin{remark}[Sensitivity to the input values]
+Let $\epsilon_i$ sum the eight quoted standard uncertainties
+in pair $i$, counting shared entries with multiplicity.
+If each input changes by at most its quoted uncertainty, then
+$|\delta d_i|\le\epsilon_i$. By the triangle inequality the
+three lower-bound expressions change by at most
+\[
+ \frac{\epsilon_1}{2},\quad
+ \frac{r_1\epsilon_3+r_3\epsilon_1}{2(r_1+r_3)},\quad
+ \frac{\sum_i|w_i|\epsilon_i}{2\|w\|_1}.
+\]
+Rounding up gives $0.401$, $0.222$ and $0.190$ keV,
+respectively. These deterministic bounds require no assumption
+of statistical independence.
+\end{remark}
+
+\newpage
+\section{Scope of the result}
+The symmetry coefficient enters linearly and the correction
+uses one rule across all six targets. Test~86 fits different
+coefficients in different validation folds. The bounds apply
+to a single shared fit. They give no estimate of mean error
+over the nuclear chart. Changing the address order, supplying
+explicit mass dependence, adding a Coulomb term or normalising
+prefix powers before differencing can change the input class.
+
+For a proposed further linear term, form its three pair
+differences $v$ in the order of table~\ref{tab:pairs}. If
+$w\cdot v=0$, equation~(\ref{eq:signed}) still applies. The
+direction for this test is
+\[
+ \frac w{\|w\|_1}\simeq(0.021228,-0.266404,0.712368).
+\]
+If $w\cdot v\ne0$, the three vectors $r,t,v$ span the
+pair space. Free coefficients can then interpolate the three
+contrasts exactly. Establishing a physical prediction would
+require fixing those coefficients independently and testing
+on other nuclei.
+
+In particular, a further linear term must have a nonzero
+projection on $w$ to bring all six errors below $0.2\unit$.
+A nonlinear function of signed inputs would define another
+model class.
+
+\section*{Verification}
+The accompanying Python script runs 40 checks using rational
+arithmetic. It enumerates the basis of load functions, evaluates
+the prefix projectors and independently checks the free-$a$
+optimum at intersections of the error lines. The package
+includes all 19 mass excesses and uncertainties.
+The optional comparison with the laboratory archive checks
+these records and the six observed differences against the
+inputs and results of Test~86.
+
+\begin{thebibliography}{9}
+\bibitem{lab}
+Field Dynamics Research, \textit{Three neighbors and the
+proton--neutron interaction}, Shell Closure Lab, Test 86 (2026).
+\bibitem{closure}
+S.~Nelson, \textit{Gravity as the Response of Recursive Field
+Closure}, Field Dynamics Research, Proof 26 (2026).
+\bibitem{isobar}
+Field Dynamics Research, \textit{Isobar Error Floors for
+Mass-Only Nuclear Binding}, Proof 28 (2026).
+\bibitem{ame}
+M.~Wang et al., The AME 2020 atomic mass evaluation (II),
+\textit{Chin. Phys. C} \textbf{45}, 030003 (2021),
+\href{https://doi.org/10.1088/1674-1137/abddaf}{doi:10.1088/1674-1137/abddaf}.
+\end{thebibliography}
+\end{document}
