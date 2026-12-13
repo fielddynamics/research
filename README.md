@@ -36,6 +36,8 @@ This joins three research directions: the geometry of the tetrad, a constitutive
 
 The figure compares the GFD spherical, static weak-field relation with the radial acceleration relation of McGaugh, Lelli & Schombert (2016). The dataset includes SPARC galaxies with quality flag Q ≤ 2. The baryonic inputs use the standard fixed stellar mass-to-light ratios of 0.5 for disks and 0.7 for bulges at 3.6 μm, and the shared empirical acceleration scale $a_0 \approx 1.2\times10^{-10}\ \mathrm{m\,s^{-2}}$.
 
+The figure compares GFD's derived field equation with McGaugh et al.'s empirical fit, a different equation, and GFD matches its scatter (0.181 vs 0.182 dex) with no fitted function and nothing fitted per galaxy. Among MOND's interpolating functions, GFD's law coincides with the "simple" form, which MOND chose empirically and GFD derives.
+
 | Relation | Mean residual | Scatter |
 |---|---:|---:|
 | GFD | −0.027 dex | 0.181 dex |
@@ -49,7 +51,7 @@ The formula is exact in spherical symmetry; applying the algebraic relation to d
 
 ![Stacked SPARC residuals for the GFD, standard MOND and bound laws](diagrams/gfd-readme-sparc-residuals.svg)
 
-The stacked median residuals of the simple law remain within ±0.05 dex over the displayed bins. The standard MOND function and the bound law exhibit different residual shapes. Because $a_0$ is empirical in this comparison, the shape of the residuals, not their overall normalization, is the relevant comparison. GFD and simple-function MOND share the same algebraic RAR on SPARC. **The difference is that MOND chose this function to fit the data; GFD derives it from the tetrad**, and then says where it acts (drained fields only), which is where the two part ways: Cassini, globular clusters and wide binaries.
+The stacked median residuals of the simple law remain within ±0.05 dex over the displayed bins. The standard MOND function and the bound law exhibit different residual shapes. Because $a_0$ is empirical in this comparison, the shape of the residuals, not their overall normalization, is the relevant comparison. **GFD is not MOND: MOND chose its function to fit the data; GFD derives it from the tetrad**, takes its field equation from a covariant action, and says where it acts (drained fields only), which is where the two part ways: Cassini, globular clusters and wide binaries. Because GFD's law coincides with MOND's "simple" function on rotation curves, the RAR alone does not separate GFD from that function.
 
 [Read the SPARC letter](papers/letter-radial-acceleration-relation-sparc/) · [Reproduce the figure](#verification) · [Full results and references](RESEARCH_INDEX.md#results-on-sparc)
 

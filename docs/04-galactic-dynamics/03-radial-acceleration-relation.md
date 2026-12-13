@@ -12,7 +12,9 @@
 | **GFD** | 164 | 3,284 | −0.027 dex | **0.181 dex** |
 | McGaugh et al. empirical fit | 164 | 3,284 | −0.022 dex | 0.182 dex |
 
-A second test, which needs no value of $a_0$ at all, checks the law's *shape*. GFD's predicted slope misses the measured one by 0.053, against 0.102 for the standard MOND law, and GFD wins in every one of 200 resamplings.
+The table compares GFD's derived field equation with McGaugh et al.'s empirical fit, a different equation, and GFD matches its scatter (0.181 vs 0.182 dex) with no fitted function and nothing fitted per galaxy. Among MOND's interpolating functions, GFD's law coincides with the "simple" form, which MOND chose empirically and GFD derives.
+
+A second test, which needs no value of $a_0$ at all, checks the law's *shape*. GFD's predicted slope misses the measured one by 0.053, against 0.102 for the standard MOND law, and GFD wins in every one of 200 resamplings. The test compares laws, so MOND's simple function, which shares GFD's curve, would score the same as GFD.
 
 ## The relation
 
@@ -20,7 +22,7 @@ At each radius, $g_{\rm obs}=v_{\rm obs}^2/r$, and $g_{\rm bar}$ is the Newtonia
 
 $$u=\frac{w^2}{1+w},\qquad w=\frac{u+\sqrt{u^2+4u}}{2}.$$
 
-The logarithmic slope runs from $\tfrac12$ (deep field, $u\ll1$) to 1 (Newtonian, $u\gg1$). The algebraic curve is the same as simple-function MOND with the same $a_0$. The difference is that GFD derives the function, from exchange symmetry and degree one, where MOND chose it.
+The logarithmic slope runs from $\tfrac12$ (deep field, $u\ll1$) to 1 (Newtonian, $u\gg1$). GFD derives this curve, from exchange symmetry and degree one, and takes its field equation from the covariant action. MOND's empirically chosen "simple" function, with the same $a_0$, happens to give the same algebraic curve, so the RAR curve by itself cannot separate the two theories. The slope test below confirms GFD's law over MOND's standard function. What separates GFD from simple-function MOND are the net-field predictions, drive and brake, and Tully–Fisher evolution.
 
 ## Two tests on SPARC
 
@@ -39,7 +41,7 @@ Both sides are measured, so the test needs no value of $a_0$. On 163 SPARC galax
 - Compare residuals by radius, by galaxy and by acceleration regime.
 - The spherical relation applied to disk components is the approximation used; a full 3D solve is a refinement.
 
-The RAR alone does not separate GFD from simple MOND. The separating tests are where $\mu$ acts (solar system, globular clusters, wide binaries) and the drive/brake map across morphologies.
+The RAR curve fixes the law's shape, which GFD shares with MOND's simple function. What separates GFD from MOND is where $\mu$ acts (solar system, globular clusters, wide binaries), the drive/brake map across morphologies, and Tully–Fisher evolution with redshift.
 
 ## What the proofs establish
 

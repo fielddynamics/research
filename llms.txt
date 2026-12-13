@@ -32,8 +32,9 @@ Formal proofs: 30 proofs, 2,247 scripted checks (plus 568 optional appendix chec
 Strongest results:
   - [T+L] mu(x) = x/(x+1) selected premise by premise (exchange symmetry, screening, accelerations as strengths).
   - [O] SPARC (164 galaxies, 3284 points, no per-galaxy fit): scatter 0.181 dex, median residual within
-    +-0.05 dex over 3.5 decades; standard MOND shows a +0.09 dex hump near a_0. Caveat: on the RAR alone this
-    is the same curve as MOND's simple function; it separates GFD from the standard function and the bound law.
+    +-0.05 dex over 3.5 decades; standard MOND shows a +0.09 dex hump near a_0. GFD derives this curve; MOND's
+    empirically chosen simple function gives the same one, so the RAR alone does not separate GFD from it. The
+    RAR does separate GFD from the standard function and the bound law.
   - [T+L] Where the law acts: only on a field with a drain; drainless systems are Newton/GR with the bare G.
     Derived from the action given ownership (mountain scale), with a solar-system prediction: no anomalous Cassini quadrupole
     (residuals < ~1e-30 s^-2 against the 2026 bound (1.6 +- 1.8)e-27).
@@ -485,8 +486,8 @@ a_0^2 / (8 pi G)   kinetic sector,       8 = 2^D
 SPARC radial acceleration relation (164 galaxies, 3284 points, Upsilon_d = 0.5, Upsilon_b = 0.7, a_0 fixed,
 no per-galaxy fit): GFD mean -0.027 dex, scatter 0.181 dex; McGaugh, Lelli and Schombert's fit 0.182 dex.
 Binned by g_bar, the median residual stays within +-0.05 dex over 3.5 decades; standard MOND shows a
-+0.09 dex hump near a_0; the bound law drifts to -0.10 dex. Caveat: on the RAR alone GFD and MOND's simple
-function are the same curve. Milky Way: 225 km/s predicted vs 229 km/s observed. M33 and the Milky Way decode
++0.09 dex hump near a_0; the bound law drifts to -0.10 dex. GFD derives this curve; MOND's empirically
+chosen simple function gives the same one, so the RAR alone does not separate them. Milky Way: 225 km/s predicted vs 229 km/s observed. M33 and the Milky Way decode
 to their photometric mass to within order unity, with no halo.
 
 ## Bimetric locking
