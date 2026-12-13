@@ -1,0 +1,17 @@
+PASS  24 independent Lindhard integrals and 130 kernel pairs
+PASS  quadrature refinement and d(rs*RPA)/drs, max error 2.036903701263526e-10
+PASS  exact polarized rescaling of both gas energies
+log coefficient 0.0310906908696549 second-order exchange 0.024179158918144386
+FKL shift / exchange 1.2858466655067973 constant error improvement 3.4983790985528227
+zeta 0.0 constants RPA, FKL, RPA + exchange -0.07109947494809155 -0.04000878413909281 -0.04692031602994716
+rs=1e16 scaled RPA, FKL -0.4014935050640578 -0.10038483017574219 ratio 0.2500285282565802
+zeta 1.0 constants RPA, FKL, RPA + exchange -0.04991668726740778 -0.03437134184511337 -0.02573752834926339
+rs=1e16 scaled RPA, FKL -0.4014815966449941 -0.10038483011040672 ratio 0.25003594423574776
+PASS  density limits, dilute coefficient 0.40153932114821006
+zeta 0.0 max relative error vs PZ81 over [0.1,10] 0.16925141929810705
+zeta 1.0 max relative error vs PZ81 over [0.1,10] 0.2830780841422995
+gas.npz RPA max energy, log-rs, spin derivative errors 5.3857940607304755e-09 9.298501957993865e-09 6.722958534322032e-07
+gas.npz FKL max energy, log-rs, spin derivative errors 3.7840981736980694e-09 4.5936074596908405e-08 4.540914299577814e-07
+refined.npz RPA max energy, log-rs, spin derivative errors 3.9303500731779906e-09 3.040452890845646e-08 4.4126639520136735e-07
+refined.npz FKL max energy, log-rs, spin derivative errors 4.839789013999507e-09 1.522052228003501e-08 5.384985038991985e-07
+PASS  432 spin-potential derivatives and spin exchange symmetry

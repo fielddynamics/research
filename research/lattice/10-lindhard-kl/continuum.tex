@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor,geometry,fancyhdr,microtype}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=23mm,headheight=15pt}
+\definecolor{navy}{HTML}{143451}\definecolor{sea}{HTML}{006D72}
+\definecolor{pale}{HTML}{EBF5F4}\definecolor{ink}{HTML}{1E3343}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={From one pole to the Lindhard continuum},pdfauthor={Field Dynamics Research | Lattice Study 10}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{navy}FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\small\sffamily\color{sea}LATTICE \enspace / \enspace 10}
+\fancyfoot[L]{\small\sffamily\color{navy}Mathematical research note \enspace / \enspace 13 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\setlength\parindent{0pt}\setlength\parskip{4.5pt}
+\newcommand{\titleline}[2]{{\sffamily\bfseries\color{sea}\small #1\par}\vspace{2pt}{\sffamily\bfseries\color{navy}\LARGE #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{sea}#1\par}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt}{#1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\prf}{\textbf{Proof.} }
+\newcommand{\qed}{\hfill$\square$}
+\begin{document}\color{ink}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\half}{\tfrac12}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\titleline{01 \enspace / \enspace TEST OF THE LATTICE 09 PROPOSAL}{From one pole to the Lindhard continuum}
+{\large\itshape Can a change in the fluctuation spectrum explain the ruthenium reversal and improve atomic energies without any element-specific coefficients?}
+
+\boxnote{\textbf{Result.} The continuum model recovers the observed ruthenium occupancy and reduces the mean absolute first-ionization error by 19.5\% over the Lattice 09 single pole. The standard Perdew--Zunger model still gives the best average over all 83 elements. The same ruthenium ordering also follows from a simpler change to the spin dependence.}
+
+\includegraphics[width=\linewidth]{comparison.pdf}
+
+{\small Above, computed minus \href{https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html}{NIST} first ionization energies. Below, the running sum of $|e_{\rm FKL}|-|e_{\rm PZ81}|$. Opposite advantages at different elements can cancel. Shading marks Cs through Bi.}
+
+\sub{Where the difference arises}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Mean absolute error (eV) & H--Ar & K--Xe & Cs--Bi & H--Bi\\
+\midrule
+Single pole & 0.4971 & 0.2892 & 0.6708 & 0.4676\\
+Forward KL continuum & 0.2836 & 0.2779 & 0.5558 & 0.3762\\
+Perdew--Zunger (PZ81) & 0.2924 & 0.2713 & 0.4027 & 0.3218\\
+\bottomrule
+\end{tabular}
+\end{center}
+Across H--Xe the two lower rows average 0.2798 and 0.2783 eV. The last 29 elements account for 98.2\% of the net excess absolute error over PZ81. We examined these ranges after scoring. The comparison uses a shared nonrelativistic solver and does not determine the cause of the heavier-element errors.
+
+\newpage
+\titleline{02 \enspace / \enspace ALGEBRA}{Two Gaussian costs and one density derivative}
+For the three-dimensional uniform electron gas in atomic units let $n=3/(4\pi r_s^3)$, $k=(9\pi/4)^{1/3}/r_s$, $\zeta=(n_\uparrow-n_\downarrow)/n$ and $a_\pm=(1\pm\zeta)^{1/3}$. With $x=q/(2k)$ and $y=\omega/(qk)$, the Lindhard response on the imaginary frequency axis is
+\[
+ u=-\frac{4\pi}{q^2}\chi_0
+ =\frac{\sum_{\pm}a_\pm F(x/a_\pm,y/a_\pm)}{2\pi kx^2},\qquad
+ F(X,Y)=\int_0^1\frac{t}{4X}\log\frac{(X+t)^2+Y^2}{(X-t)^2+Y^2}\,dt.
+\]
+Zero-density spin branches are omitted. The code evaluates the antiderivative and separately tests it against this integral. Put $m=u/(1+u)$ and define
+\[
+ L(u)=u-\log(1+u),\qquad W(u)=2K(m)=\log(1+u)-m.
+\]
+In the Lattice 09 convention the reverse kernel $L$ gives the direct random-phase approximation (RPA). The forward kernel $W$ gives the proposed local gas input (FKL). Both use the same normalization,
+\[
+ \epsilon_J=-\frac{1}{2n}\int\frac{d^3q}{(2\pi)^3}\int_0^\infty\frac{d\omega}{\pi}J(u)
+ =-\frac{12k^2}{\pi}\int_0^\infty\!\!\int_0^\infty x^3 J(u)\,dx\,dy.
+\]
+\boxnote{\textbf{Scaling identity.} At fixed $\zeta$, for every $r_s>0$,
+\[
+ \epsilon_{\rm FKL}=\frac{\partial}{\partial r_s}
+             \left(r_s\epsilon_{\rm RPA}\right),\qquad
+ \epsilon_{\rm RPA}<\epsilon_{\rm FKL}<0.
+\]}
+\prf At fixed $x,y,\zeta$, $u$ is proportional to $r_s$ while the prefactor scales as $r_s^{-2}$. Differentiate $r_s\epsilon_L$ and use $uL'(u)-L(u)=W(u)$. Since $(L-W)'=u^2/(1+u)^2$ and $L(0)=W(0)=0$, $0<W<L$ for $u>0$. The derivative is dominated locally by a constant times the integrable RPA kernel at the largest radius of a compact positive interval.\qed
+
+Thus the kernel difference is precisely the static asymmetry $V_0=m+u-2\log(1+u)$ of the closure action. The gas scaling identity identifies FKL with the negative of the RPA kinetic correlation energy under the uniform-gas virial decomposition. Using that quantity as a total atomic correlation energy remains a physical hypothesis.
+
+\sub{An independent spin check}
+For full polarization change both integration coordinates by the factor $2^{1/3}$. The single remaining spin gives
+$\epsilon_J(r_s,1)=\tfrac12\epsilon_J(r_s/2^{4/3},0)$
+for either kernel. In particular the logarithmic slope halves. The numerical calculation verifies the relation directly.
+
+\newpage
+\titleline{03 \enspace / \enspace ASYMPTOTIC TESTS}{Which density limits survive?}
+\sub{High density}
+Use the differentiable high-density expansion of the ring energy,
+$\epsilon_{\rm RPA}=c_0\log r_s+c_1^{\rm RPA}+O(r_s\log r_s)$.
+The density derivative on page 2 preserves the logarithm and shifts the constant by exactly $c_0$. At zero spin polarization $c_0=(1-\log 2)/\pi^2$. In the conventional high-density expansion the additional second-order exchange constant is
+\[
+ c_{\rm 2x}=\frac{\log 2}{6}-\frac{3\zeta_{\rm R}(3)}{4\pi^2}=0.02417916\ \mathrm{Ha}.
+\]
+Here $\zeta_{\rm R}$ denotes the Riemann zeta function. Numerical ring constants below use direct quadrature at $r_s=10^{-9}$ with the known logarithm removed.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Spin polarization & $c_0$ & Ring $c_1$ & Forward $c_1$ & Ring $+c_{\rm 2x}$\\
+\midrule
+Unpolarized & 0.031091 & $-0.071099$ & $-0.040009$ & $-0.046920$\\
+Fully polarized & 0.015545 & $-0.049917$ & $-0.034371$ & $-0.025738$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\boxnote{\textbf{The factor 3.50 applies to the unpolarized constant alone.} The error falls from 0.02418 to 0.00691 Ha per electron. The forward shift is 128.6\% of second-order exchange. It overshoots by 28.6\%. No exchange diagram has been derived by changing the kernel.}
+
+\sub{Low density}
+In the dominant large-$q/k$ limit, $u\sim\omega_p^2/(\omega^2+q^4/4)$, where $\omega_p^2=4\pi n$. Write $t=q^2/(2\omega_p)$ and $w=\sqrt{1+t^2}-t$. Integrating the two kernels over frequency in units of $\pi\omega_p$ gives $1/(2t)-w$ and $w^2/(2\sqrt{1+t^2})$. Substituting $w$ into the remaining integrals with measure $\sqrt t\,dt$ gives
+\[
+ I_L=\frac{B(3/4,1/2)+B(7/4,1/2)}{4\sqrt2},\qquad
+ I_W=\frac{B(3/4,3/2)}{4\sqrt2}.
+\]
+Thus $I_W/I_L=1/4$, in agreement with the scaling identity applied to the leading ring power. With $C=2\,3^{1/4}B(3/4,1/2)/(5\pi)=0.4015393$, the predicted energies are
+\[
+ \epsilon_{\rm RPA}\sim-Cr_s^{-3/4},\qquad
+ \epsilon_{\rm FKL}\sim-\tfrac14 Cr_s^{-3/4}.
+\]
+The physical dilute gas has leading correlation of order $r_s^{-1}$. Both kernels miss this exponent. At $r_s=10^{16}$ the direct unpolarized ratio is 0.250029. On a separate grid of 201 radii from 0.1 to 10 the maximum relative FKL differences from PZ81 are 16.9\% and 28.3\% at spin polarizations zero and one. PZ81 approximates gas data using published parameters.
+
+\newpage
+\titleline{04 \enspace / \enspace ATOMIC CONTROLS}{What fixed ruthenium?}
+Define $\Delta=E(4d^8)-E(4d^7 5s^1)$ for neutral Ru. Positive values favor the observed configuration. The control $h=1$ keeps the single-pole dispersion but removes its explicit spin weight $4n_\uparrow n_\downarrow/n^2$. All calculations use the same spin Dirac exchange.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & Ru $\Delta$ (eV) & Ru $I_1$ error (eV) & Correct / 41 & Exceptions / 13\\
+\midrule
+Exchange & $+1.055$ & $-0.491$ & 24 & 8\\
+Single pole & $-0.309$ & $-0.109$ & 25 & 7\\
+Single pole, $h=1$ & $+0.799$ & $+0.056$ & 24 & 8\\
+RPA gas & $+0.341$ & $+0.616$ & 24 & 8\\
+Forward KL gas & $+0.595$ & $+0.184$ & 24 & 8\\
+PZ81 & $+0.292$ & $+0.160$ & 24 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+\boxnote{\textbf{The original spin factor is sufficient to explain the reversal within this comparison.} Removing it fixes Ru without the continuum. Across the full sample, that change alone worsens the mean ionization error from 0.468 to 0.499 eV.}
+
+\sub{What generalizes}
+FKL improves 59 of 83 ionization errors against the single pole and 29 against PZ81. It corrects the Fe and Ru configurations while losing Ti, Zr and Hf. The 42 further atoms with only one candidate are automatic matches. Ce and Pt remain wrong, with energy penalties of 3.139 and 1.802 eV for their reference configurations. A penalty compares candidate occupancies within this model and differs from a measured excitation.
+
+The five closed-shell polarizability errors average 12.50\% for FKL, 12.28\% for the original pole, 12.03\% for PZ81 and 11.38\% for RPA gas. We make no claim for negative ions. In hydrogen the correct correlation energy vanishes. A local gas correction can partly offset exchange self-interaction there without describing a physical pair.
+
+\sub{Numerical design}
+The local approximation uses the uniform-gas energy at each spin density. No atomic data enter the Chebyshev interpolation. The Lattice 09 radial solver and candidate lists are unchanged. Increasing 800 to 1,400 radial nodes and rebuilding the table with finer quadrature changed no neutral or ion selections. The largest FKL ionization shift was 0.00269 eV. These results apply to local gas inputs. Full orbital-dependent atomic RPA requires a different calculation.
+
+\sub{Next discriminating test}
+Compare the same models with and without scalar relativity for Cs--Bi, keeping the candidate lists fixed. Report both changes in error and changes in occupancy. A paired calculation can distinguish missing relativistic physics from density-functional error.
+
+{\small\color{sea}Accompanying files include the integral evaluator, coefficient tables, NIST references from Lattice 09, all candidate energies, validation checks and reproduction commands.}
+\end{document}

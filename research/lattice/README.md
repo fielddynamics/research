@@ -119,3 +119,7 @@ The symplectic Walsh partner of the central current couples the trapped and visi
 **Study 09** · [From the Hadamard cube to atomic orbitals](09-orbitals-radial-scf/README.md) · [PDF](09-orbitals-radial-scf/orbitals.pdf) · [83 elements](09-orbitals-radial-scf/elements.csv) · [Exact checks](09-orbitals-radial-scf/angular.txt)
 
 The rotation commutators complete the octahedral incidence block into the five orbital angular momentum states of the d shell. A 38-direction integration rule recovers the exact quartic splitting. On first ionization energies from hydrogen through bismuth, an experimental correlation model improves on exchange alone but trails standard Perdew–Zunger correlation.
+
+**Study 10** · [From one pole to the Lindhard continuum](10-lindhard-kl/README.md) · [PDF](10-lindhard-kl/continuum.pdf) · [Integral evaluator](10-lindhard-kl/lindhard.py) · [83 elements](10-lindhard-kl/elements.csv)
+
+The forward Gaussian cost equals the derivative of $r_s\epsilon_{\rm RPA}$ with respect to $r_s$ at fixed spin polarization. The local continuum model corrects the single-pole ruthenium configuration reversal and lowers mean first-ionization error from 0.468 to 0.376 eV. The PZ81 control gives 0.322 eV.

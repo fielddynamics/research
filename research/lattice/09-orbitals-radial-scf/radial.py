@@ -80,6 +80,10 @@ def xc(density, model):
     n = np.maximum(d.sum(axis=0),1e-32)
     v = -np.cbrt(6/np.pi*d)
     energy = .75*(d*v).sum(axis=0)
+    # A study may supply (energy per electron, spin potentials) for correlation.
+    if callable(model):
+        ec, vc = model(d)
+        return energy+n*ec, v+vc
     if model == 'X':
         return energy,v
     if model == 'PZ81':
