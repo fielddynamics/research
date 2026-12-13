@@ -1,0 +1,481 @@
+\documentclass[twocolumn]{iopjournal}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,booktabs,microtype,fix-cm}
+\providecommand{\ead}[1]{\email{#1}}
+\fancyhfoffset[L]{0mm}
+\setlength{\marginparwidth}{0pt}
+\setlength{\marginparsep}{0pt}
+\renewcommand{\articletype}[1]{%
+  {\vspace*{-8mm}\noindent \Large \sf Preprint}\par
+  \vspace*{6mm}\noindent{\scriptsize \sf{\bfseries \MakeUppercase{#1}}}}
+\fancyhead[L]{}
+\fancyhead[R]{}
+\hypersetup{pdftitle={The Hadamard Flywheel and Static AQUAL},
+pdfauthor={Stephen Nelson},pdfsubject={Gravity Field Dynamics -- Conditional proof draft}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm I}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Lw}{L_W}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\Kd}{\widetilde K}
+\begin{document}
+\articletype{Proof}
+
+\title{The Hadamard Flywheel and Static AQUAL}
+
+\author{Stephen Nelson}
+
+\affil{Field Dynamics Research}
+
+\ead{stephen@fielddynamics.org}
+
+\begin{abstract}
+A tetrahedron divided into four half-scale copies has six new
+vertices. We prove that its corner incidence map on odd midpoint
+data is exactly the normalized Hadamard frame. Two even modes
+are confined to the octahedral cavity. The odd space transmits
+three components, including the direction lost by a transverse
+circulation. For the existing nonlinear flywheel we characterize
+the stationary states supporting positive overlap and prove a
+constrained minimum. We give necessary and sufficient conditions
+for a local work model to yield simple static AQUAL. Finally,
+eliminating the midpoints of four identical nonlinear cells
+produces a directional energy difference. Linear recovery of the
+frame therefore leaves a separate nonlinear coarse-graining
+problem.
+\end{abstract}
+\par\vspace{6pt}
+\keywords{Hadamard transform, tetrahedron, spectral decimation,
+circulation, AQUAL, proof}
+
+\section*{Setting}
+We compare three mathematical objects. The first is an alternating
+tensor from three Hadamard sweeps \cite{lat}. The second is a
+tetrahedral graph with a six-site interior. The third is the
+33-site Stage VII flywheel with its nonlinear vertex \cite{fly}.
+Only explicitly displayed maps identify their coordinates.
+The static field model uses the work law of Proof 27
+\cite{cost} and the AQUAL variational principle \cite{bm}.
+
+Let $J_k$ be the $k$ by $k$ all-ones matrix and put
+\[
+ S=\mat{1&1&1\\1&-1&-1\\-1&1&-1\\-1&-1&1},
+ \qquad T=S/2 .
+\]
+The rows of $S$ are $s_i\T$, $0\le i\le3$.
+Then $T\T T=I_3$, $TT\T=P=I_4-J_4/4$ and
+$\im T=\V=\one^\perp\subset\R^4$.
+
+\section*{The three sweeps and four faces}
+Use $H=[\one\ S]/2$ and a seed supported on permutations of
+$(1,2,3)$ with their signs. The $w$ entry of $H^{\otimes3}$
+on this seed is the alternating expansion
+\begin{equation}
+ K_{ab}=\frac{\det(s_{w_1},s_{w_2},s_{w_3})}{8}
+       =\frac12\sum_m\varepsilon_{w_1w_2w_3m},
+\end{equation}
+where $\varepsilon_{0123}=1$, $a,b$ are bit triples and
+$w_i=2a_i+b_i$. The determinant equality follows by computing
+the minor $012$ and using $\sum_i s_i=0$.
+
+\begin{lemma}
+Four depth-three gasket masks cover all 64 addresses.
+The 24 singly covered entries are precisely the support of $K$.
+\end{lemma}
+\begin{proof}
+Omitting digit $m$ gives $G_m=(J_2-E_m)^{\otimes3}$, where
+$E_m$ has one unit at the bit pair of $m$. Each mask has 27
+entries. In order $m=3,0,1,2$ the conditions are disjoint
+one-bits, disjoint zero-bits, $b\subseteq a$ and $a\subseteq b$.
+The first and third are the odd coefficients $\binom{a+b}{a}$
+and $\binom{a}{b}$, by factoring $(1+x)^a$ over the binary
+field. Here triples also denote integers.
+A word with $d$ distinct letters lies on $4-d$ masks.
+For $d=1,2,3$ the counts are $4$, $\binom42(2^3-2)=36$
+and $4\cdot3!=24$. Only the last has a nonzero determinant.
+\end{proof}
+
+Order the six nonaxial triples as $e_1,e_2,e_3$ and their
+complements. The other two rows and columns vanish. Write
+$N=[\one]_\times$, with $[u]_\times p=u\times p$, and
+$D=\diag(-I_3,I_3)$. On these six sites,
+\begin{equation}
+ K=\tfrac12 J_2\otimes N,\qquad \Kd=DKD .
+\end{equation}
+Indeed, for distinct $i,j$ the block entries are $N_{ij}/2$.
+The masks $3,2,1,0$ select the upper left, upper right,
+lower left and lower right signed blocks respectively.
+The labels correspond to a chosen bijection of words.
+Interchanging spatial axes and refinement levels need not
+preserve the graph.
+
+\section*{Trapping and transmission}
+Take the six midpoint labels $01,02,03,23,13,12$ in this order.
+Their geometric positions $(s_i+s_j)/2$ are the three positive
+coordinate axes and their opposites. Define $R_{i,e}=1$ when
+corner $i$ belongs to edge $e$ and zero otherwise.
+Each midpoint has four adjacent midpoints and two adjacent
+corners. Its interior Laplacian block is
+\begin{equation}
+ L=8I_6-R\T R,\qquad RR\T=2I_4+J_4 .
+\end{equation}
+This uses the full graph degree six.
+
+\begin{theorem}[Cavity and frame]
+Put $W=(I_3,-I_3)\T/\sqrt2$. The subspace of midpoint
+fields with zero corner sums is $\im K=\ker R$, of dimension
+two and eigenvalue eight. The eigenvalue-six space is
+$\im W$. Its normalized corner map is
+\begin{equation}
+ \boxed{RW/\sqrt2=T.}
+\end{equation}
+The subspace $\im\Kd$ has codimension one in $\im W$.
+\end{theorem}
+\begin{proof}
+$R$ has rank four. It annihilates every $(c,c)$ with
+$\one\T c=0$. These form $\im K$. Direct summation gives
+$R\T S=2\sqrt2 W$ and $RW=S/\sqrt2$. Hence $LW=6W$.
+The remaining constant vector has eigenvalue two. Finally
+$\Kd W=WN$ and the missing coordinate is $Wn$ with
+$n=\one/\sqrt3$.
+\end{proof}
+
+For example $R(c,-c)=(0,2c_1,2c_2,2c_3)\T$ for zero-sum
+$c$. The eigenvalue eight belongs to fields in the image of
+$K$. The skew matrix itself satisfies $K^3=-3K$.
+A nonzero corner sum establishes coupling to a boundary,
+without implying wave propagation across a network.
+
+\begin{corollary}[Completed circulation]
+Let $Q_a=Wnn\T W\T=WW\T+\Kd^2/3$. Then
+\begin{align}
+ B&=\frac{R}{\sqrt2}(\Kd/\sqrt3+Q_a)W \nonumber\\
+  &=T([n]_\times+nn\T),\qquad B\T B=I_3 .
+\end{align}
+\end{corollary}
+\begin{proof}
+Apply the theorem and $[n]_\times^2=nn\T-I_3$. The transverse
+quarter turn leaves only the choice of $\pm Tn$ for the axial
+unit vector. The positive sign preserves orientation relative
+to $T$.
+\end{proof}
+
+\section*{What passes between levels}
+For a cell with corner amplitudes $u$, midpoint amplitudes $v$
+and spectral parameter $\lambda$, eliminate $v$ using
+$(L-\lambda I)v=R\T u$. On the constant and contrast spaces
+the operator $R(L-\lambda I)^{-1}R\T$ has respective eigenvalues
+$6/(2-\lambda)$ and $2/(6-\lambda)$. Each old interior vertex
+belongs to two cells. Assign half its spectral weight to each.
+For $\lambda\notin\{2,6,8\}$ this yields
+\begin{align}
+ &(3-\lambda/2)I_4-R(L-\lambda I)^{-1}R\T\nonumber\\
+ &\quad=\frac{8-\lambda}{(2-\lambda)(6-\lambda)}
+ \left(4P-\frac{\lambda(6-\lambda)}{2}I_4\right).
+\end{align}
+After assembly with fixed outer boundary the coarse eigenvalue
+is $\lambda(6-\lambda)$. The pole at eight disappears in the
+sandwiched resolvent. The prefactor still vanishes there, so
+division by it loses solutions.
+
+\begin{proposition}[Exceptional multiplicities]
+On depth $d\ge1$ with the four outer corners fixed at zero, the
+multiplicities at six and eight are $4^{d-1}+2$ and $4^d-2$.
+Only $2\cdot4^{d-1}$ independent eight-modes are supported
+individually on newly inserted cavities.
+\end{proposition}
+\begin{proof}
+There are $m=4^{d-1}$ parent cells and $2m-2$ old interior
+vertices, by counting corner incidences. At eight the midpoint
+equation is solvable for any old data because $R\T u$ is
+orthogonal to $\ker R$. The corner equations then vanish by
+the limiting Schur formula. Two free local amplitudes per cell
+give $(2m-2)+2m$ modes. At six solvability requires $u$ constant
+on every cell by the frame identity, hence zero by connectivity.
+Each cell offers three odd modes. The $2m-2$ old corner equations
+are independent since a vector in the transpose kernel, extended
+by zero at the boundary, must again be constant on every cell.
+Subtracting gives $3m-(2m-2)$.
+\end{proof}
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Depth & Interior & Six & Eight & Local eight\\
+\midrule
+1&6&3&2&2\\
+2&30&6&14&8\\
+3&126&18&62&32\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{The flywheel current}
+In the balanced sector write $q=Sz$ for complex unit
+polarization $z$ and let $C=-i\bar z\times z$. Both chambers
+have identical outer amplitudes $(u q_i+v q_j)/\sqrt8$ for
+$i\ne j$, central amplitudes $wq_i/\sqrt8$ and zero scalar
+centre. Let $N_c=|w|^2$. The gain $g$ multiplies the
+cross-chamber bonds. For the current convention
+$2H_{ab}\operatorname{Im}(\psi_a\bar\psi_b)$ the central
+cross-block and positive ring means are
+\begin{equation}
+ J=-\tfrac{gN_c}{2}T[C]_\times T\T,\qquad
+ j=\tfrac{|v|^2}{6}SC .
+\end{equation}
+Indeed $2\operatorname{Im}(\bar q_iq_j)=(s_i\times s_j)\cdot C$.
+The ring offset $u q_i$ cancels in the cyclic sum. The three
+oriented cross products of the other rows sum to $4s_i$.
+Central and ring bond weights are $-g$ and $-1$ respectively.
+
+For $C=n$ the two axial rows vanish. In the six-site order
+above the skew current, formed with off-diagonal blocks $J$
+and $-J\T$, is $-gN_c T_1$, where
+\begin{equation}
+ T_1=(K-\Kd)/(2\sqrt3),\qquad [L,T_1]=0.
+\end{equation}
+This is a matrix identification after relabeling. In particular
+the measured generator preserves the trapped and visible
+subspaces separately. It cannot convert one to the other.
+Multiplication by $D$ can exchange the two transverse spaces,
+but an actual interaction implementing it would need separate
+justification.
+
+More generally let $a=C/|C|$ when the currents are nonzero.
+The measured $-2J/(gN_c|C|)$ and $jj\T/(j\T j)$ sum to
+$T([a]_\times+aa\T)T\T$. Acting on $T$ recovers the completed
+frame with axis $a$. The cubic $Y(p)=p_1p_2p_3$ distinguishes
+this completion from the transverse read. At $a=n$ the two
+agree for $p\perp n$ but at $p=n$ they give $1/(3\sqrt3)$
+and zero respectively \cite{lat}.
+
+\section*{Self-consistent stationary states}
+Use the published vertex at parameter $t=1$. Set
+$\chi=59/308$, $U=\psi^\dagger V\psi/2$ and
+$F(U)=4\chi L_0(|U|/\chi)$ with $L_0(r)=r-\log(1+r)$.
+The energy and generator are
+\begin{align}
+ \HH&=\psi^\dagger H_0\psi+F(U),\nonumber\\
+ H(g)&=H_0+gV,\quad g=F'(U)/2 .
+\end{align}
+For $U>0$, $r=U/\chi$ and $g=2r/(1+r)$. This functional
+form is an input. The amplitude convention above reduces
+$H(g)$ on $d=(u,v,w)\T$ to
+{\setlength{\arraycolsep}{3pt}
+\begin{align*}
+ M(g)&=\mat{-2&1&-2\\0&1&0\\-6&2&-99/10}
+ +\frac g2\mat{0&-1&0\\-1&0&-2\\2&-6&2},\\
+ G&=\mat{3&-1&0\\-1&3&0\\0&0&1}.
+\end{align*}}
+Here $G$ gives squared norm $d^\dagger Gd$ and $GM$ is
+symmetric. The three spatial columns have identical reductions.
+
+\begin{theorem}[Positive overlap]
+The lowest collective eigenbranch supports every $r>0$.
+The middle branch supports none and the upper branch requires
+$r>0.193404574259\ldots$. At fixed intensity the lower family
+minimizes $\HH$ in the balanced collective sector.
+\end{theorem}
+\begin{proof}
+For an ordered eigenvalue $\ell(g)$ and unit $G$-norm
+eigenvector $d$, differentiation gives overlap per intensity
+$h=d^\dagger GM'd/2=\ell'/2$. Thus the required squared norm
+is $\mathcal N=\chi r/h$ and must be positive.
+
+Let $p=40\det(\ell I-M)$. The verifier uses rational Sturm
+counts. On $[0,2]$ the discriminant in $\ell$ has no zeros.
+The resultant of $p$ and $p_g$ in $\ell$ has just one, in
+$(0.324122394753,0.324122394754)$. At gains $0,1,2$, the
+ordered signs of $-p_g/(2p_\ell)$ are respectively
+$(+,-,-)$, $(+,-,+)$ and $(+,-,+)$. Continuity gives the
+claimed ranges using $r=g/(2-g)$. The determinants of the
+three rows $e,eM,eM^2$ for the second and third coordinate
+rows $e$ are $g^2(10g-31)/20$ and $4g(g^2-2g+8)$.
+They exclude vanishing $v$ or $w$ for $0<g<2$.
+
+The lowest eigenvalue is concave as an infimum of affine
+Rayleigh quotients. Its positive $h$ is nonincreasing.
+Consequently $\mathcal N$ increases from zero to infinity.
+For the lower state at this norm write $U_*$ for its
+overlap. Any collective state $\varphi$ of the same norm
+has energy excess
+\begin{align*}
+ &\varphi^\dagger(H(g)-\ell I)\varphi\\
+ &\quad+ F(U_\varphi)-F(U_*)-2g(U_\varphi-U_*) .
+\end{align*}
+Both lines are nonnegative by spectral ordering and convexity.
+Equality holds on the lower triplet.
+\end{proof}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.78\textwidth]{figures/branches.png}
+\caption{Stationary states of the constitutive vertex. At unit
+overlap ratio the lower and upper branches put $86.77\%$ and
+$2.60\%$ of the intensity on central sites. The middle branch
+cannot sustain positive overlap. The dashed line is the upper
+branch threshold.}
+\end{figure*}
+
+For circular polarization $z=(e+i a\times e)/\sqrt2$ with
+orthogonal unit $a,e$, one has $C=a$. If one assigns
+$x=r S\T j/|S\T j|$, the measured $(g/2)x$ realizes the
+simple flux at every nonzero $x$. A real polarization minimizes
+the same energy with zero circulation. A closed evolution
+also conserves intensity. Neither alignment nor motion through
+the family follows from minimization alone.
+
+\section*{The static field criterion}
+Prescribe a linear map $B:\R^3\to\V$ independent of the
+trial field. Let $W_0$ be a radial cost of class $C^2$ on
+$[0,1)$ with $W_0(0)=W_0'(0)=0$, $W_0''>0$ and
+$W_0'(1^-)=\infty$. Adopt the local work principle \cite{cost}
+\begin{align}
+ E_B(x)&=\tfrac12 |x|^2+
+ \min_{\substack{q\in\V\\ |q|<1}}
+ \{W_0(|q|)-q\cdot Bx\}.
+\end{align}
+
+\begin{theorem}[Necessary and sufficient conditions]
+For every $x$ the flux is $\partial_x E_B=\mu(|x|)x$, with
+$\mu(r)=r/(1+r)$, exactly when
+\[
+ B\T B=I_3,\qquad W_0(b)=-b-\log(1-b).
+\]
+\end{theorem}
+\begin{proof}
+The maximizing direction in the conjugate is parallel to
+$Bx$. Set $\Lw(s)=\sup_{0\le b<1}(sb-W_0(b))$. Its slope
+$(W_0')^{-1}(s)$ tends to unity. Along $x=tp$ for unit $p$,
+the prescribed flux requires
+\[
+ |Bp|\Lw'(t|Bp|)=t/(1+t).
+\]
+No direction can be lost. Taking $t\to\infty$ gives $|Bp|=1$.
+Polarization yields the Gram identity. Inverting the required
+slope and integrating gives $W_0$. Conversely the optimum is
+$q_*=Bx/(1+|x|)$ and $\Lw=L_0$. Consequently
+\begin{equation}
+ E_B(x)=E(|x|),\quad E(r)=r^2/2-r+\log(1+r),
+\end{equation}
+whose gradient is the claimed flux.
+\end{proof}
+With $x=\nabla\Phi/a_0$, varying the spatial integral of
+$a_0^2 E(|x|)/(4\pi G_{\rm N})+\rho\Phi$ against compactly
+supported variations gives
+\[
+ \nabla\cdot[\mu(|x|)\nabla\Phi]=4\pi G_{\rm N}\rho .
+\]
+The work sign matters. The vertex contains a positive
+interaction $F$ whereas elimination subtracts $L_0$.
+The continuum coupling and field identification are hypotheses.
+Any isometric $B$ cancels from the final density.
+
+\section*{A test under tetrahedral refinement}
+An exact linear identification invites a stronger test.
+Suppose each of four child tetrahedra has the same energy
+$E(|T\T y_i|)$ for its four vertex values $y_i$. Give the
+parent outer values $tTp$ for $t\ge0$ and $|p|=1$, identify shared
+midpoints, and minimize the sum over their six values.
+Denote the minimum by $\mathcal E(t,p)$. There are no extra
+length weights, interface costs or couplings in this test.
+
+\begin{theorem}[Direction dependence]
+Let $e_1$ be a coordinate axis and $n=\one/\sqrt3$. Then
+\begin{equation}
+ \lim_{t\to\infty}
+ \frac{\mathcal E(t,n)-\mathcal E(t,e_1)}{t}
+ =\frac{\sqrt6-2}{3}.
+\end{equation}
+Thus the minimized energy cannot be a radial parent law,
+even after a common positive scalar rescaling.
+\end{theorem}
+\begin{proof}
+The quadratic part is the graph Dirichlet energy up to a
+constant factor since $4P$ is the corner Laplacian. Its unique
+minimizer for parent values $u=tTp$ assigns
+$(u_i+u_j)/6$ at midpoint $ij$, by $L^{-1}R\T u$ and
+$\one\T u=0$. Ordering each child with its old corner in
+position $i$ gives $T\T y_i=tM_i p$, where
+\[
+ M_i=(I_3+s_i s_i\T)/6,\qquad
+ \sum_i M_i\T M_i=2I_3/3.
+\]
+This linear minimizer also fixes the first two large-$t$
+coefficients of the nonlinear minimum. Indeed the quadratic
+Hessian on the six free variables is $L/4>0$. Each subtracted
+$L_0$ is 1-Lipschitz in the child gradient. For a displacement
+$h$ of the midpoints the cost change is bounded below by
+$c|h|^2-C|h|$ for fixed $c>0,C<\infty$ independent of $t$.
+Hence reoptimization saves at most a constant. Each $M_i$ is
+invertible, so substitution at the linear minimizer gives
+\begin{align*}
+ \mathcal E(t,p)&=t^2/3-t\,a(p)+4\log t+O(1),\\
+ a(p)&=\tfrac16\sum_i\sqrt{1+5(s_i\T p)^2}.
+\end{align*}
+For $e_1$ all four squared projections equal one. For $n$
+they are $3,1/3,1/3,1/3$. The respective coefficients are
+$2\sqrt6/3$ and $(2+\sqrt6)/3$. Subtraction proves the limit.
+\end{proof}
+
+\begin{corollary}[One collective cost]
+At depth $d$ let $x_\alpha=T\T y_\alpha$ be the contrast
+of a finest cell and take
+\[
+ s_d=\big((3/2)^d\textstyle\sum_{|\alpha|=d}|x_\alpha|^2\big)^{1/2}.
+\]
+With the same fixed parent data, $\min E(s_d)=E(t)$ at
+every depth.
+\end{corollary}
+\begin{proof}
+The quadratic reduction proved above multiplies the squared
+contrast by $2/3$ per refinement. The children share only
+corner data, so eliminating their new midpoints first proves
+the result by induction for the sum of squares. The function
+$E$ is increasing on the nonnegative half-line. Its minimum
+therefore occurs at the same data, with $s_d=t$.
+\end{proof}
+Here one cost acts on the pooled norm. This extra assumption
+works for any increasing radial cost and leaves the choice of
+interpolation open.
+
+\section*{Verification and scope}
+The standalone verifier gives 58 exact checks. The optional
+repository run adds the original tensor and three Study 06
+suites, including 408 nonlinear stationary states. A separate
+numerical solver enforces the six nonlinear midpoint balances.
+At $t=10^6$ the scaled energy difference is $0.14982884$,
+compared with the limit $0.14982991$. These are model tests.
+
+A physical realization still needs an interaction that
+selects polarization and couples the local response to a
+spatial gradient. These identities predict no gravitational
+constant or nuclear energy.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{lat} Field Dynamics Research,
+\textit{Lattice studies 01--06}, signed cube tensor, shell algebra,
+AQUAL contours and stationary states (2026).
+\bibitem{fly} Field Dynamics Research,
+\textit{Generation and sustained circulation of the eight-vortex
+Triforce flywheel}, Stage VII, and \textit{Constitutive saturation
+of the registered Field Origin}, sections 1--3 (2026).
+\bibitem{cost} Field Dynamics Research,
+\textit{Collective tetrad settlement}, Proof 27, sections 5--8
+(2026).
+\bibitem{bm} J. Bekenstein and M. Milgrom,
+\textit{Astrophys. J.} \textbf{286}, 7--14 (1984),
+\href{https://doi.org/10.1086/162570}{doi:10.1086/162570}.
+\end{thebibliography}
+\end{document}

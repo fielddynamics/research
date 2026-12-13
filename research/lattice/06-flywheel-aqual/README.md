@@ -1,5 +1,7 @@
 # The Hadamard flywheel and static AQUAL
 
+**Proof edition.** [Four-page preprint](../../../proofs/flywheel-aqual/flywheel_aqual.pdf) · [Proof, checks and gasket supplement](../../../proofs/flywheel-aqual/). The proof edition adds the octahedral incidence identity and compares independent and collective costs under refinement. The original longer study remains below.
+
 **Lattice Study 06 · Conditional proof · 13 December 2026**
 
 [Eight-page proof](flywheel.pdf) · [LaTeX source](flywheel.tex) · [Exact checks](tests.txt) · [Stationary states](branches.csv) · [Current probes](check.csv) · [Outer vortex bound and cubic derivation](current-probe.md)
