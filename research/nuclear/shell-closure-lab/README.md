@@ -1,12 +1,14 @@
 # Nuclear Shell Closure Lab
 
-**Eighty-six completed tests · AME2020 · 2,548 nuclei across 110 elements**
+**Ninety-one completed tests · AME2020 · 2,548 nuclei across 110 elements**
 
 [Tetrahedral rotation](test-09-tetrahedral-phase/) · [Third-turn bound](test-10-third-turn-bound/) · [Tin-132 figure](test-09-tetrahedral-phase/tetrahedral-phase.pdf) · [Data sources](data/SOURCES.md) · [Verification task](TASK.md) · [Completed tasks 11–15](NEXT_TEST.md)
 
 **Tests 21–25** · [One-page report](shell-lab-21-25.pdf) · [Plan and findings](TETB_PLAN.md) · [Frozen analysis](test-25-chamber-transfer/PROTOCOL.md)
 
 **[Field closure and BBP synthesis](CLOSURE_AND_BBP.md)** · [Original plan for Tests 21–25](reports/original-plan-21-25.md) · [Combined report for Tests 30–33](reports/axis-and-mev-30-33.pdf)
+
+**[Tests 87–91 · From shell counts to energies](SHELL_ENERGIES.md)** · The four-pole average has trace 21 and rank 53. The 4p transfer ties a simple empirical control, the 83-element benchmark remains at 76 correct, and the 2016 to 2020 comparison measures the cost of removing local masses.
 
 **[Test 86 · Three measured neighbors](test-86-three-neighbor/)** · Shell sharing improves the predicted proton–neutron mixed difference. The middle projector adds no average gain over shell sharing alone. Larger boundary reconstructions accumulate bias.
 

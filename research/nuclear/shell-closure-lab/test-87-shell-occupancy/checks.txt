@@ -1,0 +1,62 @@
+4p first ionizations in eV, Ge As Se Br. Two target anchors Ga and Kr.
+NIST [ 7.899435  9.78855   9.752368 11.81381 ] Se-As -0.036182
+linear [ 7.599363  9.199423 10.799484 12.399545] MAE 0.630512 Se-As 1.600061
+half_step [ 8.082101 10.1649    9.834007 11.916806] MAE 0.185913 Se-As -0.330893
+copy_mean [ 7.77885   9.721627  9.393463 11.608075] MAE 0.188037 Se-As -0.328164
+First ionization energy, eV. Four interior atoms per direction.
+train B test Al eta 0.1683877289515339
+straight MAE 0.78255 p4-p3 predicted 1.9548 actual -0.127
+half-step MAE 0.38125 p4-p3 predicted -0.678515 actual -0.127
+copy row MAE 0.205864 p4-p3 predicted -0.674831 actual -0.127
+train Al test B eta 0.1333128708819317
+straight MAE 1.34165 p4-p3 predicted 2.6534 actual -0.916
+half-step MAE 0.72275 p4-p3 predicted -0.176459 actual -0.916
+copy row MAE 0.279435 p4-p3 predicted -0.172387 actual -0.916
+4p proposal only, no 4p labels read. Normalized profiles from p1 through p6:
+linear [0.  0.2 0.4 0.6 0.8 1. ]
+half-step [0.      0.26034 0.52068 0.47932 0.73966 1.     ]
+copy mean [0.       0.222435 0.465273 0.424254 0.70107  1.      ]
+Nuclear sample, number, MAE in MeV. Refit symmetry and Wigner: False
+subset n shell plus_signed plus_half_cusp plus_both distance peak_1_3 peak_2_3
+standard 1732 0.311398 0.311301 0.297372 0.297332 0.298263 0.306091 0.311671
+through192 1410 0.343689 0.343845 0.333317 0.333296 0.332878 0.341549 0.344263
+light 104 1.578961 1.577948 1.588279 1.585265 1.583335 1.564351 1.592381
+heavy 1628 0.230424 0.230385 0.214906 0.215056 0.21617 0.225711 0.229856
+even-even 462 0.333339 0.334081 0.311094 0.312009 0.312814 0.325954 0.33012
+Proof32 6 1.403691 1.426675 1.350453 1.371343 1.288381 1.374771 1.41908
+shell improved bands 0 of 11 mean band gain 0.0 max error six 2.84239
+plus_signed improved bands 6 of 11 mean band gain -0.000185 max error six 2.846907
+plus_half_cusp improved bands 8 of 11 mean band gain 0.017466 max error six 2.977552
+plus_both improved bands 8 of 11 mean band gain 0.017588 max error six 2.823494
+distance improved bands 9 of 11 mean band gain 0.013564 max error six 2.683774
+peak_1_3 improved bands 7 of 11 mean band gain 0.005416 max error six 2.750033
+peak_2_3 improved bands 4 of 11 mean band gain 0.000781 max error six 3.196184
+Signed errors shell plus_signed plus_half_cusp plus_both distance peak_1_3 peak_2_3
+Ne20 -2.571735 -2.46902 -2.977552 -2.823494 -2.683774 -2.401716 -3.196184
+Mg24 -1.849099 -1.852847 -1.530138 -1.523445 -1.624456 -1.530437 -1.795259
+Si28 -2.84239 -2.846907 -2.484789 -2.478262 -2.61173 -2.750033 -2.714212
+S32 -0.743168 -0.738524 -0.385566 -0.36419 -0.512508 -0.60754 -0.656131
+Ar36 -0.224479 -0.219242 0.094482 0.115738 0.000165 -0.158223 0.069352
+Ca40 -0.191276 -0.433511 -0.630193 -0.922926 -0.297657 -0.800675 -0.083345
+Nuclear sample, number, MAE in MeV. Refit symmetry and Wigner: True
+subset n shell plus_signed plus_half_cusp plus_both distance peak_1_3 peak_2_3
+standard 1732 0.286767 0.286904 0.285912 0.286472 0.284976 0.288462 0.290993
+through192 1410 0.296187 0.296358 0.29693 0.297574 0.295844 0.300066 0.30111
+light 104 1.177767 1.175339 1.181233 1.181097 1.180282 1.167418 1.185341
+heavy 1628 0.229848 0.230149 0.228717 0.229321 0.227782 0.232313 0.23386
+even-even 462 0.303436 0.30399 0.302207 0.30381 0.300813 0.304905 0.308199
+Proof32 6 1.587912 1.603396 1.551668 1.589669 1.54138 1.577309 1.621405
+shell improved bands 0 of 11 mean band gain 0.0 max error six 3.291519
+plus_signed improved bands 5 of 11 mean band gain -0.000264 max error six 3.194595
+plus_half_cusp improved bands 8 of 11 mean band gain 0.003033 max error six 3.530681
+plus_both improved bands 6 of 11 mean band gain 0.002127 max error six 3.42507
+distance improved bands 8 of 11 mean band gain 0.00397 max error six 3.435045
+peak_1_3 improved bands 6 of 11 mean band gain -0.003005 max error six 3.229903
+peak_2_3 improved bands 5 of 11 mean band gain -0.00107 max error six 3.772737
+Signed errors shell plus_signed plus_half_cusp plus_both distance peak_1_3 peak_2_3
+Ne20 -3.291519 -3.194595 -3.530681 -3.42507 -3.435045 -3.229903 -3.772737
+Mg24 -2.05938 -2.065939 -1.90459 -1.912262 -1.924053 -1.855673 -2.036617
+Si28 -2.889943 -2.895168 -2.711251 -2.712366 -2.741717 -2.829461 -2.809256
+S32 -0.708967 -0.704007 -0.530275 -0.516286 -0.560741 -0.619869 -0.654493
+Ar36 -0.179007 -0.175577 -0.024218 -0.017076 -0.043681 -0.142227 -0.003337
+Ca40 -0.398657 -0.58509 -0.608994 -0.954955 -0.543043 -0.786724 -0.451991

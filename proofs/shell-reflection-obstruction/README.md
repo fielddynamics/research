@@ -87,3 +87,5 @@ The verifier uses the Python standard library. The mathematical checks use exact
 ## Related
 
 Data come from M. Wang et al., [AME2020, part II](https://doi.org/10.1088/1674-1137/abddaf), via the lab's [mass excesses](../../research/nuclear/shell-closure-lab/data/ame2020_mass_excess.csv) and [uncertainties](../../research/nuclear/shell-closure-lab/data/ame2020-sigma.csv). The PDF derives the result directly. Related work includes [Proof 26](../recursive-field-closure-response/), [Proof 28](../isobar-error-floor/) and [Test 86](../../research/nuclear/shell-closure-lab/test-86-three-neighbor/). Repository-relative links require the checkout.
+
+[Tests 87–91 · From shell counts to energies](../../research/nuclear/shell-closure-lab/SHELL_ENERGIES.md) follow up on the information lost under reflection. [Test 88](../../research/nuclear/shell-closure-lab/test-88-transition-exchange/) derives the four-orientation spectrum. [Test 91](../../research/nuclear/shell-closure-lab/test-91-boundary-transfer/) compares nuclear forecasts with zero, one and three measured neighbors.

@@ -1,0 +1,13 @@
+Held out period 4 move penalty 0.75 hybrid move and bonus 0.15 0.45
+Held out period 5 move penalty 1.2 hybrid move and bonus 1.2 0.0
+Held out period 6 move penalty 0.35 hybrid move and bonus 0.35 0.0
+Nontrivial candidate sets 47
+madelung 70 of 83; wrong: Cr Cu Nb Mo Ru Rh Pd Ag La Ce Gd Pt Au
+tier_one 76 of 83; wrong: Nb Ru Rh Pd Ce W Pt
+nonrel 67 of 83; wrong: Ti V Co Ni Zr Tc Rh Ce Gd Hf Ta W Re Os Ir Pt
+radial 72 of 83; wrong: Ti V Co Ni Zr Tc Rh Ce Gd W Ir
+veto 75 of 83; wrong: Nb Ru Rh Pd Ce Gd W Pt
+penalty 75 of 83; wrong: V Ni Nb Ru Rh Ce Gd W
+hybrid 73 of 83; wrong: Ti V Co Ni Nb Ru Rh Ce Gd W
+pbe Ni needs delta >= 1.15336004 eV, Pt needs delta <= 0.86603638 eV; minimum separation 0.28732366 eV
+fine Ni needs delta >= 1.15508892 eV, Pt needs delta <= 0.86753041 eV; minimum separation 0.28755851 eV

@@ -1,0 +1,53 @@
+2016 training masses A>=16 Z,N>=2: 2433 2020 newly unmarked targets: 74
+Global zero neighboring masses, 2016 least squares. S2n uses two predictions.
+B drop 74 MAE 2.723075 RMSE 5.580310 bias -1.545339
+B matched drop 46 MAE 3.685579 RMSE 6.915706 bias -2.666343
+B A>=16 drop 73 MAE 2.517729 RMSE 5.221911 bias -1.323860
+S2n drop 46 MAE 0.983476 RMSE 2.037259 bias -0.498464
+B parabolic 74 MAE 3.406231 RMSE 5.599762 bias -2.438286
+B matched parabolic 46 MAE 4.003769 RMSE 6.800928 bias -2.892829
+B A>=16 parabolic 73 MAE 3.220131 RMSE 5.275596 bias -2.238926
+S2n parabolic 46 MAE 0.839922 RMSE 1.906018 bias -0.641778
+B distance 74 MAE 3.631941 RMSE 5.695300 bias -2.635499
+B matched distance 46 MAE 4.039307 RMSE 6.769318 bias -2.902215
+B A>=16 distance 73 MAE 3.450412 RMSE 5.382929 bias -2.440320
+S2n distance 46 MAE 0.881441 RMSE 1.898879 bias -0.649667
+B parabolic_separate 74 MAE 3.712436 RMSE 5.727799 bias -2.582688
+B matched parabolic_separate 46 MAE 4.203436 RMSE 6.855000 bias -2.870692
+B A>=16 parabolic_separate 73 MAE 3.530823 RMSE 5.414063 bias -2.385599
+S2n parabolic_separate 46 MAE 0.886094 RMSE 1.888258 bias -0.709288
+B parabolic_full 74 MAE 3.718793 RMSE 5.731768 bias -2.592953
+B matched parabolic_full 46 MAE 4.207892 RMSE 6.858932 bias -2.866695
+B A>=16 parabolic_full 73 MAE 3.537093 RMSE 5.417773 bias -2.395831
+S2n parabolic_full 46 MAE 0.907058 RMSE 1.894194 bias -0.707449
+B distance_separate 74 MAE 3.848294 RMSE 5.820054 bias -2.729726
+B matched distance_separate 46 MAE 4.221225 RMSE 6.855894 bias -2.892710
+B A>=16 distance_separate 73 MAE 3.667732 RMSE 5.510397 bias -2.533841
+S2n distance_separate 46 MAE 1.089445 RMSE 1.931842 bias -0.845769
+B distance_full 74 MAE 3.855285 RMSE 5.817050 bias -2.730512
+B matched distance_full 46 MAE 4.218801 RMSE 6.843296 bias -2.899908
+B A>=16 distance_full 73 MAE 3.675685 RMSE 5.509851 bias -2.535504
+S2n distance_full 46 MAE 1.050736 RMSE 1.913341 bias -0.830381
+2016 mixed-difference training squares 1915 base [20.32196221  0.69967214] sharing {'parabolic': np.float64(2.1637916927691303), 'distance': np.float64(1.5020809932519537)}
+Three older neighbors, 2
+uncorrected 3 MAE 1.276792 RMSE 1.283632 bias -1.276792
+symmetry_wigner 3 MAE 0.249096 RMSE 0.298308 bias -0.237238
+parabolic 3 MAE 0.232636 RMSE 0.262013 bias -0.189072
+distance 3 MAE 0.225358 RMSE 0.247588 bias -0.171776
+Three older neighbors, 1
+uncorrected 11 MAE 0.535805 RMSE 0.621164 bias -0.530069
+symmetry_wigner 11 MAE 0.260684 RMSE 0.283209 bias -0.159879
+parabolic 11 MAE 0.228699 RMSE 0.247681 bias -0.174893
+distance 11 MAE 0.226658 RMSE 0.246781 bias -0.167956
+Three older neighbors, oriented 2
+uncorrected 46 MAE 2.337751 RMSE 2.811391 bias +2.171212
+uncorrected A>=16 45 MAE 2.248325 RMSE 2.679579 bias +2.078086
+symmetry_wigner 46 MAE 0.462779 RMSE 1.133607 bias -0.000413
+symmetry_wigner A>=16 45 MAE 0.311267 RMSE 0.368262 bias +0.161374
+parabolic 46 MAE 0.433718 RMSE 1.077385 bias +0.006026
+parabolic A>=16 45 MAE 0.289575 RMSE 0.349794 bias +0.159942
+distance 46 MAE 0.415782 RMSE 1.070416 bias -0.020335
+distance A>=16 45 MAE 0.271571 RMSE 0.334109 bias +0.132664
+One neutron-axis anchor drop 46 MAE 1.462565 RMSE 3.250679 bias -1.018898
+One neutron-axis anchor parabolic 46 MAE 1.425873 RMSE 3.182202 bias -1.044070
+One neutron-axis anchor distance 46 MAE 1.423413 RMSE 3.161544 bias -1.021801

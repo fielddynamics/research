@@ -36,7 +36,7 @@ This is MOND's "simple" interpolating function, but here it is not chosen: the e
 - [Flywheel, resonance and settlement studies](research/hadamard-null-cone-vortex-flywheel/closure-audit/)
 - [Isobar error floors for nuclear binding](proofs/isobar-error-floor/)
 - [Isobar contrast bounds and the Stage VII charge response](research/isobar-contrast/)
-- [Nuclear Shell Closure Lab · Eighty-six numbered tests of binding, shell gaps and particle–hole asymmetry](research/nuclear/shell-closure-lab/)
+- [Nuclear Shell Closure Lab · Ninety-one numbered tests of binding, shell gaps and electronic configurations](research/nuclear/shell-closure-lab/)
 - [Field closure and BBP synthesis · Oxygen thresholds, π coverage and octahedral currents](research/nuclear/shell-closure-lab/CLOSURE_AND_BBP.md)
 - [BBP near poles, six equal weights and body-diagonal current](research/nuclear/shell-closure-lab/test-54-bbp-core/) · [Diagram](research/nuclear/shell-closure-lab/test-54-bbp-core/bbp-core.pdf)
 - [Closure energy, face reversal and quadrature instability](research/nuclear/shell-closure-lab/test-58-quadrature-stability/) · [Summary PDF](research/nuclear/shell-closure-lab/test-57-face-intensity/settlement.pdf)
