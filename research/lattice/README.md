@@ -115,3 +115,7 @@ The four-corner map turns a potential-weighted edge overlap into an exact spin-o
 **Study 08** · [Walsh duality and gauge-driven cavity transfer](08-walsh-gauge/README.md) · [PDF](08-walsh-gauge/walsh_gauge.pdf) · [Exact checks](08-walsh-gauge/exact.txt) · [Seed experiment](08-walsh-gauge/stability.csv)
 
 The symplectic Walsh partner of the central current couples the trapped and visible midpoint doublets without driving the axial direction. A static phase on this pattern has a 75% conversion ceiling. In the coupled model an equally populated trapped doublet can amplify a small perturbation over a finite interval of clock ratios.
+
+**Study 09** · [From the Hadamard cube to atomic orbitals](09-orbitals-radial-scf/README.md) · [PDF](09-orbitals-radial-scf/orbitals.pdf) · [83 elements](09-orbitals-radial-scf/elements.csv) · [Exact checks](09-orbitals-radial-scf/angular.txt)
+
+The rotation commutators complete the octahedral incidence block into the five orbital angular momentum states of the d shell. A 38-direction integration rule recovers the exact quartic splitting. On first ionization energies from hydrogen through bismuth, an experimental correlation model improves on exchange alone but trails standard Perdew–Zunger correlation.

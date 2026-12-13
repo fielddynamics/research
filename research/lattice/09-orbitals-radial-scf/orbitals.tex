@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor,geometry,fancyhdr,microtype}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=23mm,headheight=15pt}
+\definecolor{navy}{HTML}{143451}\definecolor{sea}{HTML}{006D72}
+\definecolor{pale}{HTML}{EBF5F4}\definecolor{ink}{HTML}{1E3343}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={From the Hadamard cube to atomic orbitals},pdfauthor={Field Dynamics Research | Lattice Study 09}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{navy}FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\small\sffamily\color{sea}LATTICE \enspace / \enspace 09}
+\fancyfoot[L]{\small\sffamily\color{navy}Mathematical research note \enspace / \enspace 13 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\setlength\parindent{0pt}\setlength\parskip{4.5pt}
+\newcommand{\titleline}[2]{{\sffamily\bfseries\color{sea}\small #1\par}\vspace{2pt}{\sffamily\bfseries\color{navy}\LARGE #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{sea}#1\par}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt}{#1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\prf}{\textbf{Proof.} }
+\newcommand{\qed}{\hfill$\square$}
+\begin{document}\color{ink}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\half}{\tfrac12}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\titleline{01 \enspace / \enspace MAIN FINDINGS}{From the Hadamard cube to atomic orbitals}
+{\large\itshape Which parts of an atom follow from the angular geometry, and which properties survive a comparison with experiment?}\par
+The Lattice 07 incidence map contains a complete $p$ rotation and the block of a $d$ rotation that exchanges two diagonal quadrupoles with three off-diagonal ones. Requiring the angular momentum commutators fixes the missing blocks and the relative gain. This result gives a way to compute magnetic selection rules before choosing an atomic energy model.
+
+\boxnote{\textbf{The first physical test.} A spherical all-electron calculation with an explicit Gaussian relative-entropy correlation hypothesis gives a mean absolute first-ionization error of 0.468 eV across hydrogen through bismuth. Exchange alone gives 0.978 eV. The established Perdew--Zunger correlation gives 0.322 eV on the same atoms, meshes and configuration lists.}
+
+\includegraphics[width=\linewidth]{ionization.pdf}
+
+{\small The top panel compares calculated energy differences with the \href{https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html}{NIST Atomic Spectra Database}. The lower panel shows prediction minus reference. The comparison uses one point per nuclear charge $Z=1,\ldots,83$. This is the contiguous range through Bi, independent of isotope stability.}
+
+\sub{What the comparison can tell us}
+No elemental radii, effective charges, transition energies or per-element correction factors enter the solver. The electronic calculation assumes the nonrelativistic Coulomb Hamiltonian, spin, the usual atomic units and a restricted set of possible occupations. The angular identity reproduces standard orbital mechanics. A new prediction requires an additional physical interaction. We tested one concrete choice for that interaction.
+
+\newpage
+\titleline{02 \enspace / \enspace EXACT ORBITAL ALGEBRA}{Recovering the missing rotation}
+In the order $+e_i,-e_i$ of the six octahedral vertices let $U=(I,-I)\T/\sqrt2$ and $U_e=(I,I)\T/\sqrt2$. For the eight sign rows $s$, let $F_s=s/\sqrt8$, $G_s=(s_2s_3,s_3s_1,s_1s_2)/\sqrt8$. The oriented Lattice 07 map $H_a=D\T W_a L\T$ uses the endpoint average of $a\cdot r$ on each edge. With $N=[\one]_\times$, the two nonzero blocks are
+\[
+ F\T H_a U=[a]_\times,\qquad G\T H_a U_e=B_a=-\diag(a)N .
+\]
+Choose $E=[(1,-1,0)\T/\sqrt2,(-1,-1,2)\T/\sqrt6]$ and $b_a=B_a E$. On the unit sphere use the normalized polynomials $\sqrt3(x,y,z)$, $\sqrt{15/2}(x^2,y^2,z^2)E$ and $\sqrt{15}(yz,zx,xy)$ in the spherical-mean inner product.
+
+\boxnote{\textbf{Orbital completion theorem.} In units of $\hbar$, the matrices of $-\ii a\cdot(r\times\nabla)$ in these ordered bases are
+\[
+ L_p(a)=\ii[a]_\times,\qquad
+ L_d(a)=\ii\begin{pmatrix}0&-\sqrt2\,b_a\T\\
+                       \sqrt2\,b_a&-[a]_\times\end{pmatrix}.
+\]
+For real skew generators with the indicated off-diagonal block up to a common nonzero factor, the rotation commutators force both diagonal blocks and the magnitude of the factor.}
+
+\prf For example $L_x(yz)=-\ii(y^2-z^2)$ and $L_x(zx)=-\ii xy$. Normalizing and cycling the axes gives the displayed matrices. For uniqueness write $A_i=L_i/\ii$ with unknown skew diagonal blocks $D_i,C_i$ and lower block $g b_i$, $b_i=e_i v_i\T=-\diag(e_i)NE$. The three $v_i$ sum to zero and distinct ones have inner product $-1$. For cyclic $i,j,k$, the lower-left commutator divided by $g$ gives
+\[
+ C_i e_j v_j\T-C_j e_i v_i\T+e_i v_i\T D_j-e_j v_j\T D_i=e_kv_k\T .
+\]
+Left multiply by $e_i\T$ and right multiply by $v_i$. Skew symmetry gives $(C_i)_{ij}=0$, then $v_i\T D_j=0$, forcing $D_j=0$ in two dimensions. Independence of $v_i,v_j$ now gives $C_i e_j=-e_k$, $C_j e_i=e_k$. Thus $C_i=-[e_i]_\times$. The lower-right commutator gives $1-g^2=-1$, so $|g|=\sqrt2$. The basis fixes the sign.\qed
+
+The verifier also checks the Casimir $\sum_i L_i^2=\ell(\ell+1)I$ through $f$, and the $L\cdot S$ eigenvalues $\ell/2$ and $-(\ell+1)/2$ for spin one half. The coefficient of spin--orbit coupling still needs a radial law. The two $p$ copies must be identified in a chosen basis. Physical orientation parity of a face current requires its own interpretation.
+
+\newpage
+\titleline{03 \enspace / \enspace A GEOMETRIC FAILURE TEST}{Which directions can resolve an orbital?}
+The six axial samples decompose as $A_{1g}+T_{1u}+E_g$. The eight cube samples give $A_{1g}+T_{1u}+T_{2g}+A_{2u}$ under the scalar action of the full octahedral group. There are sixteen spatial functions through $f$. At the fourteen directions their sample matrix has rank thirteen. The three missing functions are the cyclic permutations of $x(y^2-z^2)$. Each vanishes on both sets, even though $L_x(xyz)=-\ii x(y^2-z^2)$.
+\includegraphics[width=\linewidth]{directions.pdf}
+
+{\small Samples of $x(y^2-z^2)$ on the unit sphere. Grey marks zeros. Teal and orange show opposite signs. Fainter points are on the far side. The 26- and 38-point sets use different third orbits.}
+
+\sub{A precise limit of the 26-point rule}
+The Lebedev rule used in Lattice 03 is exact through degree seven. This suffices for harmonic overlaps through $f$ and for the dipole matrix. For the octahedral perturbation $V=C(x^4+y^4+z^4-3/5)$, the $d$-shell integrand has degree eight. The normalized shifts are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Angular integration & $E_g$ shift$/C$ & $T_{2g}$ shift$/C$ & Gap divided by $C$\\
+\midrule
+Exact spherical integral & $4/35$ & $-8/105$ & $4/21$\\
+26 directions & $9/35$ & $-6/35$ & $3/7$\\
+38 directions & $4/35$ & $-8/105$ & $4/21$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\boxnote{\textbf{The 26-point gap is too large by a factor of $9/4$.} The classical 38-point rule uses per-node weights $1/105$ on axes, $9/280$ on cube corners and $1/35$ on permutations of $(\pm a,\pm b,0)$, where $a^2+b^2=1$, $a^2 b^2=1/6$. These values follow by matching $1,x^2y^2z^2,x^2y^2,x^4y^4$. All even moments through degree eight pass.}
+
+The geometry determines the angular coefficients. A material-specific field strength $C$ requires a ligand potential and radial integral. Similarly the four-site Hadamard and six-site midpoint hybrid bases are orthogonal changes of coordinates. They do not determine equilibrium bond angles or require atomic $d$ hybridization in a particular molecule.
+
+\newpage
+\titleline{04 \enspace / \enspace CONTROLLED COMPARISON}{A radial model with three correlation choices}
+We solve the nonrelativistic spherical radial equations in atomic units. For each spin $\sigma$, with orbital normalization $\int |u|^2 dr=1$, the operator is
+\[
+ -\half\partial_r^2+\frac{\ell(\ell+1)}{2r^2}-\frac Zr
+      +v_H[n]+\partial_{n_\sigma} e_{xc},\qquad
+ n_\sigma(r)=\sum_{n\ell} f_{n\ell\sigma}|u_{n\ell\sigma}(r)|^2/(4\pi r^2).
+\]
+For each candidate occupancy, spins fill a subshell singly before pairing. Open subshells use spherical averages with aligned majority spins. The total energy contains the one-body expectation, half the Hartree integral and the exchange-correlation energy. We minimize separately over neutral and ion candidates and subtract total energies $I_1=E(Z,Z-1)-E(Z,Z)$.
+
+\sub{The hypothesis under test}
+The baseline $X$ uses spin Dirac exchange. PZ81 adds standard \href{https://doi.org/10.1103/PhysRevB.23.5048}{Perdew--Zunger correlation}. The third model uses the same exchange with a proposed local correlation based on the one-mode Gaussian cost $K(m)=[-m-\ln(1-m)]/2$. Use total density $n=n_\uparrow+n_\downarrow$ and define
+\[
+ f=(3\pi^2 n)^{2/3}/2,\qquad p=4\pi n\frac{4n_\uparrow n_\downarrow}{n^2},
+ \qquad m(\omega)=\frac{p}{\omega^2+f^2+p}.
+\]
+Here $f$ is the local Fermi energy, $p$ a plasma frequency squared weighted by opposite-spin availability, and $m$ a single-pole covariance depletion. With $\Omega=\sqrt{f^2+p}$ the postulated correlation energy per electron is
+\[
+ \epsilon_c=-\int_0^\infty K(m(\omega))\frac{d\omega}{\pi}
+            =-\frac{(\Omega-f)^2}{4\Omega}.
+\]
+The log integral gives $\pi(\Omega-f)$ and the rational part $\pi p/(2\Omega)$. We differentiate $n\epsilon_c$ for each spin and check the result independently by finite differences.
+\boxnote{\textbf{Model boundary.} The negative sign, density mapping, pole, spin factor and frequency measure are choices. Lattice 07 specifies a cost on a cone. It does not prescribe these atomic inputs. No constants were optimized against NIST. PZ81 uses its published coefficients.}
+
+\sub{An analytic failure at high density}
+At fixed spin fraction $h=4n_\uparrow n_\downarrow/n^2$ the proposed energy obeys
+\[
+ \lim_{n\to\infty}\epsilon_c=-\lim_{n\to\infty}\frac{p^2}{16 f^3}=-\frac{8h^2}{9\pi^2}.
+\]
+It misses the logarithmic high-density dependence of uniform electron gas correlation. It also vanishes for every fully polarized density. Changing a constant prefactor cannot repair the density dependence.
+\sub{Why the angular map cannot lower the error by itself}
+The spherical Hamiltonian depends only on $\ell$ within each subshell. An orthogonal change from spherical harmonics to real cubic harmonics preserves the spectrum and density sum. The radial solver therefore uses the ordinary centrifugal term and spin capacities. The dipole response uses explicitly integrated angular matrix elements. Changes in ionization error here test the correlation choice.
+
+\newpage
+\titleline{05 \enspace / \enspace ELEMENT BENCHMARK}{Seven exceptions recovered, ten new errors}
+For each neutral we try Madelung filling. In the $d$ rows we also move up to two outer $s$ electrons to $d$ within capacity. For $57\le Z\le70$ we try moving up to two $4f$ electrons to $5d$. Ions use the allowed valence holes described in the README. NIST configurations and energies enter only at scoring time.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & $I_1$ MAE (eV) & Configurations & Of 13 exceptions & Other errors\\
+\midrule
+Madelung & --- & 70/83 & 0 & 0\\
+Exchange only & 0.978 & 66/83 & 8 & 12\\
+PZ81 & 0.322 & 66/83 & 8 & 12\\
+One-pole KL & 0.468 & 67/83 & 7 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only 41 neutrals have competing choices. The other 42 contribute automatic matches. On the 41 actual comparisons the KL model scores 25, PZ81 scores 24 and Madelung scores 28. The repository's earlier heuristic used different information. These rankings cover only the stated candidates.
+
+\includegraphics[width=\linewidth]{exceptions.pdf}
+
+\sub{Three targets with different obstacles}
+\begin{center}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Atom & NIST outer shells & KL minimum & $I_1$ error & Penalty (eV)\\
+\midrule
+Ru & $4d^7 5s^1$ & $4d^8$ & $-0.109$ eV & 0.309\\
+Ce & $4f^1 5d^1 6s^2$ & $4f^2 6s^2$ & $-0.524$ eV & 3.042\\
+Pt & $5d^9 6s^1$ & $5d^{10}$ & $+0.420$ eV & 2.133\\
+\bottomrule
+\end{tabular}
+\end{center}
+The penalty is the model energy of the NIST occupancy above the predicted minimum. It is the change in relative energy required to tie those candidates and has no direct interpretation as an experimental excitation. For Ru both other models pick the correct occupancy. In Ce a fixed maximum-spin treatment misses the singlet coupling of the observed term. The calculation omits relativistic corrections important for Pt.
+
+\boxnote{\textbf{Numerical check.} Increasing the radial mesh from 800 to 1,400 interior points changed no neutral or ion choice. The largest change in any first ionization energy was 0.00328 eV. The largest change in a neutral configuration difference was 0.0330 eV. This checks discretization within the model.}
+
+\newpage
+\titleline{06 \enspace / \enspace INDEPENDENT OBSERVABLES}{Electric and magnetic response}
+\sub{Closed-shell static polarizabilities}
+Apply a weak potential proportional to $r\cos\theta$. The angular sum of squared matrix elements for $\ell\to\ell\pm1$ is $\max(\ell,\ell')/3$. We solve the first-order radial equations projected off the occupied space, with Hartree and local functional derivatives fed back to self-consistency. A separate one-electron Coulomb control gives $4.49999\,a_B^3$ against the exact $4.5\,a_B^3$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Volume in \AA$^3$ & \href{https://cccbdb.nist.gov/pollistx.asp}{NIST CCCBDB} & Exchange & PZ81 & One-pole KL\\
+\midrule
+He & 0.208 & 0.262 & 0.246 & 0.246\\
+Be & 5.600 & 6.984 & 6.486 & 6.537\\
+Ne & 0.381 & 0.483 & 0.453 & 0.453\\
+Mg & 10.600 & 11.530 & 10.570 & 10.670\\
+Ar & 1.664 & 1.891 & 1.780 & 1.779\\
+\midrule
+Mean absolute percentage error & & 19.94\% & 12.03\% & 12.28\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Electron affinity fails the binding check}
+The ordinary iteration failed on 35 of 54 anion cases on the primary mesh. Independent orbital minimization converged in both finite boxes for all 54 cases. All 108 highest occupied eigenvalues were positive relative to the continuum threshold. In the larger box the KL hydrogen anion places about 0.31 electrons beyond $25a_B$. The finite-box energy differences for 12 reference affinities are retained as diagnostics. We cannot report them as validated affinities or use them for hardness and electronegativity.
+
+\sub{Two testable magnetic patterns}
+Within $E_g$ the first-order orbital matrix vanishes. For a real unit $E_g$ state $c$ and a common gap to the triplet, the angular factor in the second-order shift is $2\,|B_a Ec|^2$. Its values for fields along the three axes are
+\[
+ d_{x^2-y^2}:\ (1,1,4),\qquad d_{3z^2-r^2}:\ (3,3,0).
+\]
+Both sum to six, as required by $\ell(\ell+1)$. The actual magnetic response needs the signs and sizes of level gaps, occupied states, spin and spin--orbit coupling.
+
+\boxnote{\textbf{Recommended test.} Ru isolates the effect of the correlation term. A term-resolved $4d^7 5s$ versus $4d^8$ calculation can test the 0.309 eV reversal. The two heavier targets need separate checks of spin coupling and relativistic effects.}
+{\small\color{sea}The accompanying README lists source links, solver assumptions and reproduction commands. All numerical comparisons use saved NIST extracts.}
+\end{document}

@@ -1,0 +1,61 @@
+01 PASS  face boundaries close
+02 PASS  p block from incidence
+03 PASS  eg to t2g block from incidence
+04 PASS  complete unfiltered map
+05 PASS  octahedral hybrid basis
+06 PASS  midpoint energies
+07 PASS  tetrahedral hybrid basis
+Lie closure roots (gain, sign) [(0, 0), (0, 1), (-sqrt(2), -1), (sqrt(2), -1)]
+08 PASS  cross commutators fix all 12 unknown skew entries
+09 PASS  unique zero Eg and negative spin-one T2g blocks
+10 PASS  continuum spherical orthonormality through f
+11 PASS  l=0 commutator axis 0
+12 PASS  l=0 commutator axis 1
+13 PASS  l=0 commutator axis 2
+14 PASS  l=0 Casimir
+15 PASS  l=1 commutator axis 0
+16 PASS  p angular momentum
+17 PASS  l=1 commutator axis 1
+18 PASS  p angular momentum
+19 PASS  l=1 commutator axis 2
+20 PASS  p angular momentum
+21 PASS  l=1 Casimir
+spin-orbit spectrum 1 {-1: 2, 1/2: 4}
+22 PASS  l=2 commutator axis 0
+23 PASS  d angular momentum with t2g completion
+24 PASS  l=2 commutator axis 1
+25 PASS  d angular momentum with t2g completion
+26 PASS  l=2 commutator axis 2
+27 PASS  d angular momentum with t2g completion
+28 PASS  l=2 Casimir
+spin-orbit spectrum 2 {-3/2: 4, 1: 6}
+29 PASS  l=3 commutator axis 0
+30 PASS  l=3 commutator axis 1
+31 PASS  l=3 commutator axis 2
+32 PASS  l=3 Casimir
+spin-orbit spectrum 3 {-2: 6, 3/2: 8}
+33 PASS  14 directions see only 13 of the 16 harmonics
+34 PASS  all three T2u cubics invisible
+35 PASS  rotating xyz leaves the sampled subspace
+36 PASS  26-point shell Gram identity
+37 PASS  full dipole matrix axis 0
+38 PASS  full dipole matrix axis 1
+39 PASS  full dipole matrix axis 2
+40 PASS  dipole strength 0 to 1
+41 PASS  dipole strength 1 to 0
+42 PASS  dipole strength 1 to 2
+43 PASS  dipole strength 2 to 1
+44 PASS  dipole strength 2 to 3
+45 PASS  dipole strength 3 to 2
+46 PASS  orbital mixing tensor
+47 PASS  squared orbital couplings on real Eg basis
+48 PASS  squared orbital couplings on real Eg basis
+49 PASS  quartic crystal-field angular matrix
+50 PASS  26-point quadrature overstates the d gap by factor 9/4
+PASS  all 35 even moments through degree 8 on 38 nodes, odd moments by reflection
+51 PASS  diagonal stationarity
+52 PASS  tangent stiffness
+53 PASS  parallel stiffness at full gain
+54 PASS  KL high-density saturation
+55 PASS  KL dilute square-root limit
+Exact comparisons: 55
