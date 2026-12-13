@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An exact Hadamard return on the stellated octahedron}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 31}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Research draft \quad / \quad Finite Hamiltonians and recursive closure}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\begin{document}
+\color{ink}
+\titleline{An exact Hadamard return on the stellated octahedron}
+Proof 4 identifies a four-point Hadamard matrix in a tetrahedral frame. Proof 16 finds circulating waves on a graph containing that frame. Can a single time-independent Hamiltonian on the same graph actually perform the transform on an arbitrary corner input?
+
+\sub{1 \quad A return for every input}
+Write $S$ for the four rows $(+++),(+--),(-+-),(--+)$, interpreting signs as units. Let $H_4=[\one\ S]$, $P=\one\one^T/4$, $D=I-P$ and $J=\diag(-1,1,1,1)$. Then $SS^T=4D$, $S^TS=4I_3$ and
+\[
+ R=P-D=\frac12\mat{-1&1&1&1\\1&-1&1&1\\1&1&-1&1\\1&1&1&-1},
+ \qquad \boxed{-JRJ=H_4/2}.
+\]
+Thus $R$ fixes the mean and negates three independent differences. A sign on the first input and first output, with an overall minus sign, gives the usual normalized read.
+
+\textbf{Theorem 1.} Order the sites as the origin $O$, six octahedral vertices $F=(+e_i,-e_i)_{i=1}^3$ grouped by sign, and corner families $A=S$, $B=-S$ in matching order. There exist strictly negative center links $u,v,w$ such that the real symmetric Hamiltonian below satisfies, in units with $\hbar=1$,
+\[
+ \boxed{\exp(-i\pi H)=1\oplus X_F\oplus R\oplus R},\qquad (X_F f)(n)=f(-n).
+\]
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Site or unordered pair & Matrix entry\\\midrule
+Diagonals on $O,F,A,B$ respectively & $1,\ 1,\ 0,\ 2$\\
+$O$ to any site in $F,A,B$ respectively & $u,\ v,\ w$ (constructed in Section 3)\\
+Two perpendicular vertices in $F$ & $-1/2$\\
+$n\in F$ to a corner $s$ with $n\cdot s=1$ & $-\sqrt{3}/2$\\
+All remaining pairs & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+A single corner impulse therefore returns with amplitudes $(-1,1,1,1)/2$ in its own family, putting a quarter of its norm squared on each corner. At this instant no corner amplitude leaks into the core or the opposite family. The core may be occupied during the evolution. At $2\pi$ the whole graph returns to the identity.
+
+\sub{A boundary on the claim}
+The result supplies two four-point reads. An eight-point Walsh read in chamber and corner coordinates needs the extra two-point transform across $A,B$. The center links and clock here are designed parameters. Section 4 proves an obstruction when the chambers are identical. Sections 5--6 specify the extra operations connecting the return to the graded operator of Proof 12.
+
+\newpage
+\titleline{Separating the circulating modes}
+\sub{2 \quad An orthogonal decomposition of all fifteen sites}
+Use the four scalar columns for the origin and the normalized constants on $F,A,B$. For the vector columns take the disjoint embeddings
+\[
+  F_6/\sqrt2,\quad S/2,\quad S/2,\qquad F_6=\mat{I_3\\-I_3}.
+\]
+The last two embeddings use the same row labels for antipodal corners. These nine columns are orthonormal and orthogonal to the scalars. The two dimensions left over are supported on $F$, constant on each opposite pair with the three pair values summing to zero.
+
+The two $6\times4$ incidence matrices are $(\one_6\one_4^T\pm F_6 S^T)/2$. On constants each has singular value $\sqrt6$, and on the displayed vector coordinates the entries are $\pm\sqrt2$. The octahedron adjacency is $\one_6\one_6^T-I-X_F$. Its eigenvalues on constants, odd vectors and the even remainder are $4,0,-2$. Substitution gives
+\[
+ H\simeq M\oplus (L\otimes I_3)\oplus 2I_2,\qquad
+ L=\mat{1&-b&b\\-b&0&0\\b&0&2},\quad b=\sqrt6/2,
+\]
+\[
+ M=\mat{1&m^T\\m&B_0},\qquad
+ B_0=\mat{-1&-a&-a\\-a&0&0\\-a&0&2},\quad a=3/\sqrt2,\quad
+ m=\mat{\sqrt6\,u\\2v\\2w}.
+\]
+No center link occurs in $L$. Its characteristic polynomial is $(x+1)(x-1)(x-3)$. All nine vector modes acquire phase $-1$ at $\pi$, while the even remainder acquires $+1$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.34cm,y=.75cm,font=\small\sffamily]
+\foreach \x in {-4,-3,...,4}{
+\draw[ink!13] (\x,0)--(\x,2.5);
+\node[below,ink] at (\x,-.1){$\x$};}
+\foreach \y/\name in {2/Scalar,1/Vector,0/Even core}{
+\node[left] at (-4.28,\y){\name};
+\draw[ink!25] (-4.15,\y)--(4.15,\y);}
+\foreach \x in {-4,0,2,4}{\fill[sea] (\x,2) circle(3.4pt);}
+\foreach \x in {-1,1,3}{\foreach \off in {-.12,0,.12}{\fill[rust] (\x+\off,1) circle(2.1pt);}}
+\foreach \off in {-.07,.07}{\fill[sea] (2+\off,0) circle(2.3pt);}
+\node[right,sea] at (4.23,2){$+1$};
+\node[right,rust] at (4.23,1){$-1$};
+\node[right,sea] at (4.23,0){$+1$};
+\end{tikzpicture}
+
+{\small Each dot is an eigenmode. Columns give energies and the right edge gives phases at $\pi$.\\
+The scalar row is the target constructed on the next page.}
+\end{center}
+
+\sub{Where the vortices enter}
+Each root $E$ of the cubic admits circular polarizations $e_x\pm i e_y$ about the $z$ axis, and cyclic permutations. The ring amplitude $\rho$ cannot vanish since $E\ne 0,2$ and the last two rows of $L$ would then force a zero eigenvector. In the orientation of Proof 16 the current is
+\[
+ I_{\rm ring}=(E-\Delta_f-2h)|\rho|^2=(E-2)|\rho|^2.
+\]
+The three factors are $-3,-1,1$. Conjugation reverses the current. The return uses the common phase of the entire vector space, including real standing waves. It requires no choice of circulation or special initial wave.
+
+\newpage
+\titleline{Constructing the clock and its limits}
+\sub{3 \quad The scalar inverse problem}
+We need phase $+1$ on the scalar space. Choose four even target energies. Set
+\[
+ p(x)=\det(xI-B_0)=x^3-x^2-11x+9,\qquad
+ q(x)=(x+4)x(x-2)(x-4).
+\]
+The values $p(-4),p(0),p(2),p(4)$ are $-27,9,-9,13$. Thus the three roots $\beta_i$ of $p$, in increasing order, strictly interlace those of $q$. In particular $-q(\beta_i)/p'(\beta_i)>0$. Normalize the following real eigenvectors and choose one sign for each projection,
+\[
+ d_i=(1,-a/\beta_i,-a/(\beta_i-2))^T,\quad e_i=d_i/\|d_i\|,\qquad
+ \boxed{m=\sum_{i=1}^3 \sigma_i\sqrt{\frac{-q(\beta_i)}{p'(\beta_i)}}\,e_i}.
+\]
+To see why this works, diagonalize $B_0$ and expand the bordered determinant,
+\[
+ \det(xI-M)=(x-1)p(x)-\sum_i(e_i^Tm)^2\,\frac{p(x)}{x-\beta_i}.
+\]
+Evaluation at each $\beta_i$ gives exactly $q(\beta_i)$. Both quartics are monic with cubic coefficient $-2$ by the trace. Their difference has degree at most two and three distinct roots, hence vanishes. Conversely, evaluating at the roots forces precisely these squared projections. There are eight real borders for this fixed minor and target spectrum.
+
+For $\sigma=(-,+,+)$ the three entries of $m$ lie respectively in
+\[
+ (-.542,-.541),\qquad(-2.247,-2.246),\qquad(-.814,-.813).
+\]
+For reproducibility, bracket the roots in $(-3245,-3244),(806,807),(3438,3439)$ divided by $1000$. Bisect each interval twenty times using the sign of $p$. In the formula for $m$, use rational interval operations and round square roots outwards on a $10^{-12}$ grid. The supplied script certifies the bounds. The links are approximately
+\[
+ (u,v,w)=(-0.221111319233,-1.123014573317,-0.406820531536).
+\]
+The exact construction, before rounding, gives phase $+1$ on every scalar. Hence $F$ keeps its even part and reverses its odd part, while each corner family keeps its mean and reverses all differences. This proves Theorem 1. The energies $0$ and $1$ already force $\pi$ as the earliest positive time for the full target, even allowing a global phase.\done
+
+\sub{4 \quad An obstruction for identical chambers}
+Suppose instead that both corner families have site energy $d$, equal links to the center, and equal strengths on the two incidence matrices. Keep the graph support. With the core empty, $(\one,-\one)$ and $(s,s)$ for any nonzero $s\perp\one$ are eigenvectors of energy $d$. The two incidence matrices have equal row sums and their sum annihilates $s$. The desired corner map gives these states opposite signs. Equal-energy states always acquire the same phase, making that return impossible at any time, even up to global phase.\done
+
+\newpage
+\titleline{From the local read to the graded reversal}
+\sub{5 \quad Which part of the null rotation is realized?}
+First there is a local identity. Put $A(t)=\left(\begin{smallmatrix}1&0\\t&1\end{smallmatrix}\right)$, $N(t)=A(t)\otimes A(t)$ and let $\Pi$ exchange rows two and three. Tensoring the two-point identity $H_2=A(1)\diag(1,-2)A(1)^T$ gives the factorization of Proof 12 in our order,
+\[
+ -2JRJ=H_4=\Pi N(1)\diag(1,-2,-2,4)N(1)^T .
+\]
+For the recursive read use three four-valued digits. Write $P_j$ for averaging over digits after the first $j$ and $D_j=P_j-P_{j-1}$. Initially take equal weights. The detail projectors are
+\[
+ D_1=D\otimes P\otimes P,\quad D_2=I\otimes D\otimes P,\quad D_3=I\otimes I\otimes D.
+\]
+Hold $D_3x$ aside. For each $a$ feed $y_{ab}=\sum_c x_{abc}/2$ across the four $b$ ports, run one return, and distribute each output over $c$ with factor $1/2$. Restore the held residual. This additional wiring gives the exact map
+\[
+ \boxed{U=D_3+I\otimes R\otimes P=I-2D_2}.
+\]
+For unequal positive leaf weights use conditional means. In coordinates multiplied by square roots of weights, each normalized child mean direction is $c_i=\sqrt{w_i/\sum_k w_k}$ for sibling masses $w_i$. Gather and scatter along this unit vector. At the four input ports use an orthogonal alignment $Wc=\one/2$ (a Householder reflection in $c-\one/2$, or identity if equal). Undo it afterwards. Then $W^TRW=2cc^T-I$, giving the same formula for $U$ with weighted projectors.
+
+Let $C$ cycle three labels and fix the fourth, simultaneously on every digit. For weights invariant under this turn the rotation average $Q=(I+C+C^2)/3$ commutes with every $P_j$. Exactly one prefix is fixed by each nonidentity turn, so $\dim\im(QP_j)=(4^j+2)/3$. Consecutive differences give ranks $1,4,16$ on the invariant contrasts $\im(Q-P_0)$.
+
+In any basis ordered by these grades put $M_s(t)=1\oplus sN(t)\oplus N(t)^{\otimes2}$. Since $A(-t)=A(t)^{-1}$, on those contrasts
+\[
+ M_s(t)M_1(-t)=I+(s-1)D_2,\qquad \tr M_s(t)=17+4s .
+\]
+Thus $U$ realizes the relative operation at $s=-1$. The identity, the arithmetic mean $(I+U)/2$ and $U$ give traces $21,17,13$. The mean is an extra read, with no implied half-time evolution. Among signs constant on each grade, trace 13 forces four negative dimensions, uniquely the middle grade. Trace alone allows other subspaces.
+
+The construction leaves the nonunitary shear $N(t)$ undetermined. Although $\det\exp((\log\alpha)M_s)=\alpha^{17+4s}$ for $\alpha>0$, this identity supplies neither a coupling scale nor a value of Newton's constant.
+
+\newpage
+\titleline{An independent way to identify the four channels}
+\sub{6 \quad Recovering the return from a static field measurement}
+Adopt the bound induction dual of bridge B1 and the nested radial model of Test 83. The flux density on link $j$ is $P_jx$ for a nonnegative leaf density $x$. There is no lateral transfer. For a scalar flux $q\geq 0$ and radii $a<b$, direct integration gives
+\[
+ L^*(z)=\tfrac12 z^2+\tfrac23 z^{3/2},\qquad
+ E(q;a,b)=\int_a^b r^2 L^*(q/r^2)\,dr
+ =\tfrac12(1/a-1/b)q^2+\tfrac23\log(b/a)q^{3/2}.
+\]
+On the three successive intervals between radii $1,2,4,8$ let $v(x)=\sum_{j=1}^3 E_j'(P_jx)$ elementwise. This is the weighted gradient of the summed leaf work because $P_j$ is self-adjoint in the weighted metric and fixes functions of $P_jx$. The square-root term cancels in the following two measurements,
+\[
+ 8\big[v(4x)/2-v(x)\big]=Tx,\qquad T=4P_1+2P_2+I .
+\]
+The resulting linear map extends to signed contrasts by subtraction. Its eigenvalues on $P_1,D_2,D_3$ are $7,3,1$. Interpolation therefore recovers the same operator as the wired return,
+\[
+ D_2=\frac{(7I-T)(T-I)}8,\qquad
+ \boxed{U=I-\tfrac14(7I-T)(T-I)} .
+\]
+This gives an independent specification of the reversed subspace. A measurement on one density gives only $Tx$ for that density. Identifying the operator experimentally would require enough independent probes.
+
+\sub{What would distinguish a physical mechanism?}
+The construction solves an inverse spectral problem. It fixes a target first and determines compatible couplings. A physical account would have to fix the link ratios and the clock independently, then predict the return. With the specified graph, changing only the six origin-to-octahedron links equally by $0.01$ preserves tetrahedral symmetry and spoils the exact return at $\pi$. An energy in MeV would additionally require a dimensional scale and a rule relating nuclear inventories to prepared states and observables.
+
+\sub{Sources and checks}
+\small
+\textbf{Repository dependencies.} Proof 4, \emph{Hadamard cube frame}, supplies the sign convention. Proof 16, \emph{Vortices of the stellated octahedron}, supplies the 15-site graph and current formula. Proof 12, \emph{G's graded operator is a null rotation}, supplies the spinor and tensor blocks. Proofs 23 and 26 supply the recursive prefix and invariant contrast constructions. Bridge B1 supplies the dual law. Shell Closure Lab Tests 81--83 motivate the relative operator, delayed returns and static selector.
+
+\textbf{Reproduction.} Run \texttt{python -B verify\_return.py} with SymPy, NumPy and SciPy. The script checks the symbolic blocks, rational enclosures, complete matrix exponential, recursive maps and radial cancellation. The floating-point residual is a diagnostic. The algebra above establishes the equality. No Lean formalization is included.
+\end{document}

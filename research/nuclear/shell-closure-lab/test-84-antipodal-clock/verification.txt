@@ -1,0 +1,166 @@
+PASS odd graph restriction
+PASS core restriction
+PASS orthogonal embedding
+PASS frame
+PASS signed Hadamard
+PASS detuned square
+PASS common dark constraint
+PASS weighted null 0
+PASS weighted metric 0
+PASS unique incidence signs 0
+PASS weighted null 1
+PASS weighted metric 1
+PASS unique incidence signs 1
+PASS weighted null 2
+PASS weighted metric 2
+PASS unique incidence signs 2
+PASS weighted null 3
+PASS weighted metric 3
+PASS unique incidence signs 3
+PASS principal means
+PASS third differences coincide
+PASS angular face fractions
+PASS full graph 0
+PASS full graph 1
+PASS full graph 2
+PASS full graph 3
+PASS full graph 4
+PASS full graph 5
+PASS full graph 6
+PASS full graph 7
+PASS full graph 8
+PASS full graph 9
+PASS full graph 10
+PASS full graph 11
+PASS full graph 12
+PASS full graph 13
+PASS full graph 14
+PASS full graph 15
+PASS clock 1,0
+PASS clock 2,1
+PASS clock 2,-1
+PASS clock 3,2
+PASS clock 3,0
+PASS clock 4,-3
+PASS clock 7,4
+PASS scale freedom
+PASS midpoint mean
+PASS no initial energy shift
+PASS energy variance
+PASS independent input fails
+PASS uniform static
+PASS uniform turn
+PASS uniform ranks
+PASS uniform incidence 0
+PASS uniform incidence 1
+PASS uniform incidence 2
+PASS uniform incidence 3
+PASS uniform coupling metric
+PASS uniform dark mean
+PASS uniform vanishing energy
+PASS uniform spectral powers
+PASS uniform spectral function
+PASS uniform compression 0
+PASS uniform core 0
+PASS uniform trace 0
+PASS uniform determinant 0
+PASS uniform compression 1
+PASS uniform core 1
+PASS uniform trace 1
+PASS uniform determinant 1
+PASS uniform compression 2
+PASS uniform core 2
+PASS uniform trace 2
+PASS uniform determinant 2
+PASS uniform compression 3
+PASS uniform core 3
+PASS uniform trace 3
+PASS uniform determinant 3
+PASS uniform compression 4
+PASS uniform core 4
+PASS uniform trace 4
+PASS uniform determinant 4
+PASS angle static
+PASS angle turn
+PASS angle ranks
+PASS angle incidence 0
+PASS angle incidence 1
+PASS angle incidence 2
+PASS angle incidence 3
+PASS angle coupling metric
+PASS angle dark mean
+PASS angle vanishing energy
+PASS angle spectral powers
+PASS angle spectral function
+PASS angle compression 0
+PASS angle core 0
+PASS angle trace 0
+PASS angle determinant 0
+PASS angle compression 1
+PASS angle core 1
+PASS angle trace 1
+PASS angle determinant 1
+PASS angle compression 2
+PASS angle core 2
+PASS angle trace 2
+PASS angle determinant 2
+PASS angle compression 3
+PASS angle core 3
+PASS angle trace 3
+PASS angle determinant 3
+PASS angle compression 4
+PASS angle core 4
+PASS angle trace 4
+PASS angle determinant 4
+PASS AME oxygen fourth
+PASS windows
+PASS sample sizes
+PASS Test 82 replication
+PASS transfer joint floor
+PASS matched joint floor
+120 checks passed
+{
+  "local_error": 5.697408911687963e-15,
+  "uniform_error": 7.234708645548839e-15,
+  "weighted_error": 4.344426973998035e-15,
+  "oxygen": {
+    "alpha_relative_keV": [
+      0.0,
+      0.0,
+      -91.84026,
+      7274.74761,
+      14436.66565
+    ],
+    "fourth_keV": -15213.36635,
+    "oxygen_sigma_upper_keV": 0.2109,
+    "paths": 516,
+    "outside_3sigma": 388
+  },
+  "mae_MeV": {
+    "transfer": {
+      "n": 357,
+      "baseline": 0.23322889560616247,
+      "sharing": 0.21925105889775912,
+      "single_floors": {
+        "uniform+": 0.23320960355437598,
+        "uniform-": 0.23314887709840934,
+        "angle+": 0.2330815072321939,
+        "angle-": 0.23322681749638743
+      },
+      "joint_floor": 0.23254242472530445
+    },
+    "matched": {
+      "n": 303,
+      "baseline": 0.22461569917821783,
+      "sharing": 0.21342986918151816,
+      "single_floors": {
+        "uniform+": 0.2231912656076278,
+        "uniform-": 0.22432393712575477,
+        "angle+": 0.2238848273730029,
+        "angle-": 0.22461333509099435
+      },
+      "joint_floor": 0.22273511383677874
+    }
+  },
+  "checks": 120
+}

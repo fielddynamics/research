@@ -1,0 +1,8 @@
+proxy train size, test size, coefficients 1556 62 [ 1.17636424  0.57801715 -0.10963729 -0.06614795]
+historical mix trained 1381 weight 0.33711560130408236
+PASS signed Walsh matrices, zinc anchor and 12 basis controls
+PASS proton and neutron term cancellation on all target addresses
+PASS overall 1957 {'unit': 1761, 'diagonal': 136, 'rectangle': 39, 'step2': 21}
+PASS proxy 62 {'unit': 11, 'diagonal': 45, 'rectangle': 4, 'step2': 2}
+Elements with lower combined MAE than repeat 101
+PASS all checks

@@ -1,6 +1,6 @@
 # GFD proof and research dependencies
 
-The [machine-readable manifest](dag_manifest.json) records 63 nodes and 119 dependencies across seven tiers. It includes 30 proof packages, eight earlier algebraic bridges, and eight research results added in December 2026. The proof totals of 2,247 primary and 568 appendix checks are catalog metadata.
+The [machine-readable manifest](dag_manifest.json) records 64 nodes and 125 dependencies across seven tiers. It includes 31 proof packages, eight earlier algebraic bridges, and eight research results added in December 2026. The proof totals of 2,296 primary and 568 appendix checks are catalog metadata.
 
 | Research result | Evidence |
 | --- | --- |
@@ -33,6 +33,12 @@ flowchart TD
     P08["Proof 8 · AQUAL energy"] --> P29
     P23["Proof 23 · Recursive Triforce closure"] --> P30["Proof 30 · Orbital connection refinement"]
     P29 --> P30
+    P04 --> P31["Proof 31 · Hadamard return on the vortex graph"]
+    P12["Proof 12 · Graded null rotation"] --> P31
+    P16["Proof 16 · Vortices"] --> P31
+    P23 --> P31
+    P26 --> P31
+    B1 --> P31
 ~~~
 
 From the repository root, run:

@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,fancyhdr,tikz}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The antipodal Hadamard clock and the limits of phase-only binding}}
+\definecolor{ink}{HTML}{143149}
+\definecolor{sea}{HTML}{006C67}
+\definecolor{rust}{HTML}{A43F26}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} SHELL CLOSURE LAB \quad / \quad 84}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Proof 31 follow-up \quad / \quad Conditional theorem and AME2020 checks}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\begin{document}\color{ink}
+\titleline{The antipodal Hadamard clock}
+Can identical chambers read a four-component input without tuning the center links? Yes, if the chambers carry opposite copies. This removes the scalar inverse problem in Proof 31 for one shared input. The stronger task in that proof, reading two independent inputs, still has its symmetry obstruction.
+
+\sub{1 \quad The invariant subspace}
+Use the 15 sites of Proof 16. Put the origin first, then the six axial vertices $F=(I_3,-I_3)^T$, then the corners $A=S$ and $B=-S$ paired by antipodes. The rows of $S$ are $(+++),(+--),(-+-),(--+)$. Put $P=\one\one^T/4$, $D=I-P$, $R=P-D$. Then $SS^T=4D$ and $S^TS=4I_3$. Proof 4 gives the sign convention $-JRJ=H_4/2$ for $J=\operatorname{diag}(-1,1,1,1)$.
+
+Give both corner families energy $\epsilon$ and the axial sites energy $\epsilon+2\delta$. A corner and an axial vertex with dot product $+1$ have common real matrix entry $g\ne0$. Origin links are uniform on the six vertices and uniform on all eight corners. The origin energy, both origin link strengths and the common octahedral edge strength are arbitrary. No other links occur.
+
+Define the isometries $Wx=(0,0,x,-x)/\sqrt2$ and $Vy=(0,Fy,0,0)/\sqrt2$. With $H'=H-\epsilon I$, direct multiplication gives
+\[
+ \boxed{H'W=gVS^T,\qquad H'V=gWS+2\delta V.}
+\]
+Indeed the incidence matrices are $(\one_6\one_4^T\pm FS^T)/2$. Subtraction cancels their constant parts. Axial opposites cancel at the origin and in the octahedral adjacency. For an input $(a x,b x)$ its uniform component is decoupled from the core exactly when $a+b=0$, since each axial vertex sees two corners in each family. This selects the odd encoding within that class if the mean must stay dark.
+
+\sub{2 \quad The exact read}
+The mean $W\one$ is stationary in this frame. The pairs $(WSy/2,Vy)$ for the three unit polarizations each have block $\left(\begin{smallmatrix}0&2g\\2g&2\delta\end{smallmatrix}\right)$. On resonance $\delta=0$ the full evolution is
+\[
+ e^{-iH't/\hbar}W=W(P+\cos\theta\,D)-i\sin\theta\,VS^T/2,\qquad
+ \theta=2gt/\hbar .
+\]
+Consequently the first complete reversal occurs at $\tau=\pi\hbar/(2|g|)$ and gives $WR$. It works for any complex four-vector. At $\tau/2$ all three differences reside in the core. The uniform part remains on the corners. The identity recurs at $2\tau$.
+
+This extends the earlier core-exchange result by retaining the antipodal uniform mode as the phase reference. Preparing the opposite copies is a boundary condition. The equations do not prepare them from an arbitrary one-chamber excitation.
+
+\newpage
+\titleline{What fixes the clock?}
+\sub{3 \quad Classification including detuned axial sites}
+Subtracting $\delta I$ from each two-dimensional block gives a matrix whose square is $\Omega^2 I$, where $\Omega^2=4g^2+\delta^2$. Relative to the mean, the corner coefficient on every difference is
+\[
+ z(t)=e^{-i\delta t/\hbar}
+ \left[\cos(\Omega t/\hbar)+i\frac{\delta}{\Omega}\sin(\Omega t/\hbar)\right].
+\]
+The core coefficient is $-i(2g/\Omega)e^{-i\delta t/\hbar}\sin(\Omega t/\hbar)$. For an exact reversal it must vanish. Hence $\Omega t/\hbar=n\pi$ for a positive integer $n$. Now $z=-1$ precisely when $\delta t/\hbar=m\pi$ for an integer $m$ with $n+m$ odd. Equivalently,
+\[
+ \boxed{\frac{\delta}{\Omega}=\frac{m}{n},\quad |m|<n,\quad
+ t=\frac{\pi\hbar}{2|g|}\sqrt{n^2-m^2}.}
+\]
+These are necessary and sufficient. In lowest terms both numerator and denominator odd preclude a reversal. For a given $|g|$ the unique fastest choice is $(n,m)=(1,0)$ since $(n-m)(n+m)\ge1$, with equality only there. Fastest return is a design criterion. It cannot determine nature's parameters.
+
+\sub{4 \quad Where the middle channels go}
+On the weighted extension derived on page 3 the compressed corner map is $I+(z-1)D_2$. On rotation-invariant contrasts $D_2$ has rank four in dimension 21. Thus its corner trace is $17+4z$. For resonance this is a real, continuous read.
+
+\begin{center}
+\begin{tikzpicture}[x=10.6cm,y=3.0cm,font=\small\sffamily]
+\foreach \x/\lab in {0/0,0.25/{1/4},0.5/{1/2},0.75/{3/4},1/1}{
+\draw[ink!13] (\x,0)--(\x,1);
+\node[below] at (\x,-.025){$\lab$};}
+\foreach \y/\lab/\rightlab in {0/13/0,.5/17/{1/2},1/21/1}{
+\draw[ink!15] (0,\y)--(1,\y);
+\node[left,sea] at (0,\y){$\lab$};
+\node[right,rust] at (1,\y){$\rightlab$};}
+\draw[sea,very thick,domain=0:1,samples=90] plot (\x,{(1+cos(180*\x))/2});
+\draw[rust,very thick,dashed,domain=0:1,samples=90] plot (\x,{sin(180*\x)^2});
+\node[anchor=west,sea] at (0,1.12){Corner trace};
+\node[anchor=east,rust] at (1,1.12){Core fraction of middle input};
+\node at (.5,-.27){Time in units of the first return $\tau$};
+\end{tikzpicture}
+\end{center}
+At $\tau/2$ the trace is 17 and the core holds \emph{all} the middle norm. The equal-power splits occur at $\tau/4$ and $3\tau/4$. These are separate observables. For a general input the core fraction is $\sin^2\theta\,\|D_2x\|^2/\|x\|^2$.
+
+The resonant bright energies differ by $\Delta E=4|g|$, so $\tau\,\Delta E=2\pi\hbar$. Scaling $H'$ by $\lambda>0$ and dividing time by $\lambda$ preserves every return. No absolute frequency follows without an independent energy or time standard.
+
+\newpage
+\titleline{A fixed coupling for the 64 addresses}
+\sub{5 \quad From conditional means to a static graph}
+Write the addresses as $(a,b,k)$. In density coordinates multiplied by $\sqrt{w_{abk}}$, let $P_j$ be orthogonal projection onto functions of the first $j$ digits, and $D_2=P_2-P_1$. Take one cell per $a$, each with an origin, six axial sites and two sets of 16 corners. The resulting 156 sites are a proposed refinement of the 15-site graph, distinct from the Stage VII dynamics. All four cells run simultaneously.
+
+Within a cell write $w_b=\sum_k w_{abk}$, $c_b=\sqrt{w_b/\sum_j w_j}$ and $G_{b,(j,k)}=\delta_{bj}\sqrt{w_{ajk}/w_j}$. Then $GG^T=I$, and on that cell $D_2=G^T(I-cc^T)G$. Use a real $3\times4$ frame $B$ with $B^TB=I-cc^T$. Define
+\[
+ K=2gBG,\qquad K^TK=4g^2D_2,\qquad KK^T=4g^2I_3 .
+\]
+Why equal singular values? On resonance a nonzero singular value $s_i$ gives a two-state oscillation. To reverse all three differences at time $t$, every $s_it/\hbar$ must be an odd multiple of $\pi$. At fixed $\sum_i s_i^2=12g^2$ this gives $t\geq \pi\hbar/(2|g|)$ with equality only for $s_i=2|g|$. This forces the displayed metric for the chosen active subspace.
+
+For $g<0$ connect $+e_i$ to the A corner at a negative entry of $K$ and to the B corner at a positive entry, with strength $-|K_{ij}|$. Mirror the bonds at $-e_i$. Thus on odd inputs the corner-to-core block equals $K$. The suffix weights enter the fixed bonds. No timed routing or separate storage of fine differences is required.
+
+\sub{6 \quad Uniqueness with the inherited incidence signs}
+Equal weights give $B=S^T/2$. For Test 83's solid angles, the central index $a$ has $c_a=1/\sqrt2$ and each lateral index has $c_b=1/\sqrt6$. Set $n=s_a/\sqrt3$ using the corner as a column. The unique frame preserving the incidence signs, the metric above and equivariance under permutations of the three lateral indices is
+\[
+ B_a=n/\sqrt2,\qquad B_b=(I-nn^T)s_b/2-n/\sqrt6\quad(b\ne a).
+\]
+Indeed the axial line and the transverse plane carry the trivial and the two-dimensional standard representations of $S_3$. In the input $c^\perp$ these occur once each. Any equivariant isometry differs only by two independent signs, because the plane map must commute with both a third-turn and a reflection. The central signs fix the axial choice. The lateral signs fix the transverse one. Substitution verifies the metric. This uniqueness uses reflections as well as rotations. The common strength remains free.
+
+\sub{7 \quad Agreement with the static selector}
+At resonance $H'^2W=4g^2WD_2$ with $W$ now the four-cell odd embedding. The exponential series gives the corner map $I+(\cos\theta-1)D_2$. Test 83's radial response $T=4P_1+2P_2+I$ has eigenvalues $7,3,1$ and $D_2=(7I-T)(T-I)/8$. Both implementations therefore select the same channels. The order-three average has prefix ranks $(4^j+2)/3$ since each nonidentity turn fixes one prefix. Subtraction gives $1,4,16$.
+
+\newpage
+\titleline{What the return can predict}
+\sub{8 \quad Gravity and the missing energy scale}
+The invariant corner block has determinant $z^4$ and trace $17+4z$. At a complete reversal its determinant is one. Its 17 stationary directions rule out uniform one-pass attenuation by $\sqrt{\alpha}<1$. Obtaining $(17/13)\alpha^{21}$ still needs the collective source and stiffness assumptions of the repository's optical closure model.
+
+For an initially empty core, $W^*HW=\epsilon I$. Conservation gives this same mean energy at every time for every normalized input. The resonant energy variance is $4g^2\|D_2x\|^2$. The returned sign alone gives no binding-energy shift. More generally for any fixed spectral function $f$ on this finite graph,
+\[
+ W^*f(H)W=f(\epsilon)I+
+ \left[\frac{f(\epsilon+2g)+f(\epsilon-2g)}2-f(\epsilon)\right]D_2 .
+\]
+This follows by splitting each bright pair equally between its two eigenstates. It limits every such quadratic read on the normalized inventory to one adjustable contrast coefficient.
+
+\sub{9 \quad Two mass tests}
+For a fixed four-slot read $U=P+zD$, average the size-$j$ principal determinants as in Test 83. The answer is $y_j=((4-j)z^j+jz^{j-1})/4$ with $y_0=1$. Both third differences equal $(z-1)^3/4$. In fact $\Delta^4y_0=\det(I-U)=0$ whenever one direction is fixed, even with complex phases. Real projection, a common scale and any cubic background preserve zero. This uses the mean as phase reference and the same matrix at every occupancy.
+
+AME2020 gives $0,0,-0.09184026,7.27474761,14.43666565$ MeV relative to helium for empty, He-4, Be-8, C-12 and O-16. The fourth difference is $-15.21336635$ MeV, with a conservative marginal uncertainty bound of $0.2109$ keV. This differs from Test 83's $-112.83$ keV sum of third differences. Of 516 overlapping windows, 388 exceed three times the corresponding bound. These are descriptive comparisons.
+
+For Test 82's normalized pair prefixes, we allowed even the best in-sample linear combination of four contrast powers (equal or angular weights, sum or difference). Each score is mean absolute error on a six-mass difference in MeV. Lower is better.
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Sample & Baseline & Best four coefficients & Earlier sharing rule\\\midrule
+357 transfer comparisons & 0.23323 & 0.23254 & 0.21925\\
+303 matched subset & 0.22462 & 0.22274 & 0.21343\\\bottomrule
+\end{tabular}
+\end{center}
+The remaining discrepancy cannot be cured by rescaling this family. To move beyond it one needs an independent interaction or a changed preparation or observable. A measured bright splitting and a separate return time would directly test the clock.
+
+{\footnotesize\textbf{Reproduction.} See the accompanying README for repository sources, input conventions and limitations. Run \texttt{python -B verify.py} for the symbolic, full graph and numerical mass checks.}
+\end{document}

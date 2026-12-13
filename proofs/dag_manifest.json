@@ -5,13 +5,13 @@
   "orcid": "0009-0008-6190-3269",
   "repository": "https://github.com/fielddynamics/research",
   "expected_totals": {
-    "proof_packages": 30,
-    "primary_checks": 2247,
+    "proof_packages": 31,
+    "primary_checks": 2296,
     "appendix_checks": 568,
     "lean_formalisations": 18,
     "algebraic_bridges": 8,
-    "nodes": 63,
-    "edges": 119,
+    "nodes": 64,
+    "edges": 125,
     "research_results": 8
   },
   "status_hierarchy": {
@@ -871,6 +871,30 @@
         "proofs/orbital-connection-refinement/PROOF.md",
         "proofs/orbital-connection-refinement/GFD-Proof-30.pdf",
         "proofs/orbital-connection-refinement/verify_orbital_connection_refinement.py"
+      ]
+    },
+    {
+      "id": "P31_hadamard_vortex_return",
+      "tier": 5,
+      "kind": "proof",
+      "folder": "hadamard-vortex-return",
+      "title": "An exact Hadamard return on the stellated octahedron",
+      "status": "T",
+      "checks": 49,
+      "lean": false,
+      "depends_on": [
+        "P04_hadamard_frame",
+        "P12_g_null_rotation",
+        "P16_vortices",
+        "P23_triforce_closure",
+        "P26_closure_response",
+        "B1_regime_duality_fenchel"
+      ],
+      "artifacts": [
+        "proofs/hadamard-vortex-return/proof.tex",
+        "proofs/hadamard-vortex-return/GFD-Proof-31.pdf",
+        "proofs/hadamard-vortex-return/verify_return.py",
+        "proofs/hadamard-vortex-return/verification.txt"
       ]
     },
     {

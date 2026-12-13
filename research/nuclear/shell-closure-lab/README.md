@@ -1,12 +1,18 @@
 # Nuclear Shell Closure Lab
 
-**Eighty-three completed tests · AME2020 · 2,548 nuclei across 110 elements**
+**Eighty-six completed tests · AME2020 · 2,548 nuclei across 110 elements**
 
 [Tetrahedral rotation](test-09-tetrahedral-phase/) · [Third-turn bound](test-10-third-turn-bound/) · [Tin-132 figure](test-09-tetrahedral-phase/tetrahedral-phase.pdf) · [Data sources](data/SOURCES.md) · [Verification task](TASK.md) · [Completed tasks 11–15](NEXT_TEST.md)
 
 **Tests 21–25** · [One-page report](shell-lab-21-25.pdf) · [Plan and findings](TETB_PLAN.md) · [Frozen analysis](test-25-chamber-transfer/PROTOCOL.md)
 
 **[Field closure and BBP synthesis](CLOSURE_AND_BBP.md)** · [Original plan for Tests 21–25](reports/original-plan-21-25.md) · [Combined report for Tests 30–33](reports/axis-and-mev-30-33.pdf)
+
+**[Test 86 · Three measured neighbors](test-86-three-neighbor/)** · Shell sharing improves the predicted proton–neutron mixed difference. The middle projector adds no average gain over shell sharing alone. Larger boundary reconstructions accumulate bias.
+
+**[Test 85 · Predict the missing binding energy](test-85-walsh-forecast/)** · Shell corrections improve the four-mass forecast. A local calculation with more input masses improves it further. The Walsh and ordinary difference bases give identical fitted predictions.
+
+**[Test 84 · The antipodal Hadamard clock](test-84-antipodal-clock/)** · Matched chambers read one shared input without tuning the origin. The clock fixes a time–energy product. Two mass tests exclude the proposed binding rules.
 
 **[Test 83 · Unified response and phase](test-83-unified-response/)** · The radial response and a timed vortex tree select the same four channels. A real determinant inequality excludes the oxygen residual for the stated model.
 

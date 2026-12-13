@@ -36,7 +36,7 @@ This is MOND's "simple" interpolating function, but here it is not chosen: the e
 - [Flywheel, resonance and settlement studies](research/hadamard-null-cone-vortex-flywheel/closure-audit/)
 - [Isobar error floors for nuclear binding](proofs/isobar-error-floor/)
 - [Isobar contrast bounds and the Stage VII charge response](research/isobar-contrast/)
-- [Nuclear Shell Closure Lab · Sixty-two numbered tests of binding, shell gaps and particle–hole asymmetry](research/nuclear/shell-closure-lab/)
+- [Nuclear Shell Closure Lab · Eighty-six numbered tests of binding, shell gaps and particle–hole asymmetry](research/nuclear/shell-closure-lab/)
 - [Field closure and BBP synthesis · Oxygen thresholds, π coverage and octahedral currents](research/nuclear/shell-closure-lab/CLOSURE_AND_BBP.md)
 - [BBP near poles, six equal weights and body-diagonal current](research/nuclear/shell-closure-lab/test-54-bbp-core/) · [Diagram](research/nuclear/shell-closure-lab/test-54-bbp-core/bbp-core.pdf)
 - [Closure energy, face reversal and quadrature instability](research/nuclear/shell-closure-lab/test-58-quadrature-stability/) · [Summary PDF](research/nuclear/shell-closure-lab/test-57-face-intensity/settlement.pdf)
@@ -170,6 +170,7 @@ Each claim is graded by what supports it. **Theorem**: proved, with a script tha
 | A mass-number-only binding law has sharp within-isobar error floors for total binding and two-neutron gaps | Theorem with AME2020 evaluation | [Proof 28](proofs/isobar-error-floor/) |
 | Spherical AQUAL and central-field orbitals share the angular eigenspaces. Pure dipole boundary data generate a second-order quadrupole in the drained law. | Theorem | [Proof 29](proofs/aqual-angular-geometry/) |
 | Equal-weight orbital refinement assigns one quarter of the balanced-mode norm to nonincident torsion slots. The Euclidean trace and axial cancellations hold across the proper-rotation-equivariant parent-local family. | Theorem | [Proof 30](proofs/orbital-connection-refinement/) |
+| An explicit 15-site Hamiltonian realizes a signed Hadamard read in each chamber. With recursive wiring it reverses the four invariant middle channels. | Theorem | [Proof 31](proofs/hadamard-vortex-return/) |
 
 **The argument in four lines** (the machine-readable chain is in [`llms.txt`](llms.txt); a condensed digest of every paper with its algebra is in [`GFD_COLES_NOTES.md`](GFD_COLES_NOTES.md)):
 
@@ -247,7 +248,7 @@ pip install numpy scipy sympy mpmath matplotlib
 | Script | Checks |
 |---|---|
 | [`papers/letter-radial-acceleration-relation-sparc/sparc_rar.py`](papers/letter-radial-acceleration-relation-sparc/sparc_rar.py) `--from-csv supplementary/sparc_rar.csv` | SPARC radial acceleration relation: figure, mean and scatter |
-| [Proof package verifiers](proofs/README.md) | Thirty proofs with 2,247 primary checks and 568 optional appendix checks. Eighteen also have Lean 4 formalisations. |
+| [Proof package verifiers](proofs/README.md) | Thirty-one proofs with 2,296 primary checks and 568 optional appendix checks. Eighteen also have Lean 4 formalisations. |
 | [`papers/letter-1-tetrad-frame-geometry/Supplementary/run_all_validations.py`](papers/letter-1-tetrad-frame-geometry/Supplementary/run_all_validations.py) | Letter 1: tetrad frame geometry (29 claims) |
 | [`papers/letter-2-other-half-of-gravity-torsion/v2/Supplementary/run_all_validations.py`](papers/letter-2-other-half-of-gravity-torsion/v2/Supplementary/run_all_validations.py) | Letters 1–2: geometry, torsion = TetB (52 claims) |
 | [`papers/letter-3-field-closure-of-tetrad-frame/Supplementary/run_all_validations.py`](papers/letter-3-field-closure-of-tetrad-frame/Supplementary/run_all_validations.py) | Letter 3: 40/24 split, polynomial identity, partition (52 claims) |

@@ -1,0 +1,52 @@
+PASS tetrahedral Gram identity
+PASS Hadamard frame
+PASS corner return is a signed Hadamard
+PASS reflection fixes the mean and negates details
+PASS 50 undirected bonds on the prescribed graph
+PASS orthonormal scalar and vector embeddings
+PASS remaining two dimensions are core-only
+PASS scalar restriction for arbitrary center links
+PASS all three polarizations share one block
+PASS core remainder has energy two
+PASS odd cubic spectrum
+PASS ring components are nonzero
+PASS three nonzero current factors
+PASS scalar principal minor
+PASS strict interlacing
+PASS arrowhead constant fixed by trace
+PASS scalar eigenvector identity
+PASS all squared border entries interpolate exactly
+PASS even target polynomial
+PASS reassembled 15-site return
+PASS all corner leakage blocks vanish
+PASS identical chambers: dark mean
+PASS identical chambers: dark detail
+PASS root 1 bracket
+PASS root 2 bracket
+PASS root 3 bracket
+PASS border 1 strictly negative
+PASS border 2 strictly negative
+PASS border 3 strictly negative
+PASS full spectrum
+PASS independent 15 by 15 matrix exponential
+Center links -0.221111319233 -1.123014573317 -0.406820531536
+Frobenius residual 6.290e-15
+PASS symmetry alone does not fix the return
+PASS rotation average rank
+PASS invariant grade ranks
+PASS orthogonal detail decomposition
+PASS local reflection lifts to the middle sign
+PASS one direct middle-level return gives the same map
+PASS endpoint and mean traces
+PASS unique grade-scalar sign with trace 13
+PASS trace alone permits other involutions
+PASS 64-address gather and scatter
+PASS solid-angle alignment
+PASS weighted sibling reflection
+PASS dual radial link cancellation
+PASS radial response selector
+PASS local shear factorization
+PASS null rotation relative law
+PASS graded shear trace
+PASS unipotent shear has unit determinant
+49/49 checks passed
