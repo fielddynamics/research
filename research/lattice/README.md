@@ -99,3 +99,7 @@ The 26 nonzero cube directions give an exact weighted representation through the
 **Study 04** · [Chamber rotations and the sixfold AQUAL response](04-shell-algebra/README.md) · [PDF](04-shell-algebra/shells.pdf) · [Tests](04-shell-algebra/tests.txt)
 
 Source parity turns the chamber commutator into the quadratic inner-to-outer signal. The study checks how this algebra changes on the 19-site simplicial mesh, proves a convexity bound for the sextic contour and isolates the degree-six AQUAL potential at fixed radius.
+
+**Study 05** · [AQUAL on the transverse lattice](05-aqual-contours/README.md) · [PDF](05-aqual-contours/contours.pdf) · [Nonlinear results](05-aqual-contours/nonlinear.csv)
+
+The ordinary tetrahedral and circulation drives exchange the long and short axes of the weakly deformed equipotential. A third direction at 15 degrees distinguishes the nonlinear AQUAL solutions from the opposed-channel contour even after the two extreme radii agree. The note separates exact sign results from numerical evidence.
