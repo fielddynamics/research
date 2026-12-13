@@ -2,11 +2,11 @@
 
 *Research note · Gravity Field Dynamics (GFD) · Field Dynamics Research · December 2026*
 
-`exploratory` `atomic-structure` `Hadamard` `AQUAL` `bound-law` `screening` `hybridisation` `shell-closure`
+`exploratory` `atomic-structure` `Hadamard` `AQUAL` `bound-law` `screening` `hybridisation` `shell-closure` `bond` `ring`
 
 **Status: exploratory [E].** This folder asks what a chemistry model built from three existing pieces of GFD would have to contain, and tests the algebra of each candidate link. The pieces are the Hadamard read ([Proof 26](../../proofs/recursive-field-closure-response/), [Proof 31](../../proofs/hadamard-vortex-return/)), the shell reflection obstruction ([Proof 32](../../proofs/shell-reflection-obstruction/)) and the AQUAL energy with its bound branch ([AQUAL consolidation](../aqual/)). The identities below are exact and checked by script. The physical readings are the framework's and are labelled as readings. No energy in electronvolts is derived here, and no Lean formalisation is included.
 
-[Brainstorm and task list](PLAN.md) · [Algebra script](explore_closure_chemistry.py) · [75 checks](verify_output.txt) · [Data comparison](compare_with_data.py) · [12 checks](compare_output.txt)
+[Brainstorm and task list](PLAN.md) · Algebra: [sections A–H](explore_closure_chemistry.py) ([75 checks](verify_output.txt)), [sections I–N](explore_race_bond_ring.py) ([51 checks](race_bond_ring_output.txt)) · Data: [depth scan](compare_with_data.py) ([12 checks](compare_output.txt)), [rules with no fitted number](compare_races.py) ([7 checks](compare_races_output.txt))
 
 ---
 
@@ -16,10 +16,11 @@ The nuclear lab predicts binding energies in MeV. A chemistry model needs more t
 
 | Layer | What chemistry needs | Candidate GFD structure | Tested in |
 |---|---|---|---|
-| READ | orbitals and their labels | the four-point Hadamard read; harmonic polynomials on the frame space $V=\mathbb R^4$ | C, D |
-| SETTLE | fill, screening, shell energy | the constitutive law as an occupation law; the depth tower of work potentials | A, B, E |
-| CLOCK | level spacing and return time | closure-cycle time $dt = r\,ds$; the $s$–$p$ splitting as the read clock | D, G |
-| REGISTER | what a closed shell shows | a completed block is a pointer: inventory kept, contrast gone | B, F |
+| READ | orbitals and their labels | the four-point Hadamard read; harmonic polynomials on the frame space $V=\mathbb R^4$; the eight Walsh rows as cubic hybrids | C, D, N |
+| SETTLE | fill, screening, shell energy | the constitutive law as an occupation law; the two towers; the pair energy as a race of two clocks | A, B, E, I, J |
+| CLOCK | level spacing and return time | closure-cycle time $dt = r\,ds$; the $s$–$p$ splitting, Harrison's metallic energy, as the read clock | D, G, L |
+| REGISTER | what a closed shell shows | a completed block is a pointer: inventory kept, contrast gone; a filled ring pair carries no current | B, F, N |
+| BOND | how two closures share | the two-level bond in share variables; the sp³ cell split by the read | L, N |
 
 **Premise carried throughout.** An atom is treated as a drainless bound system ([`llms.txt`](../../llms.txt), Rule 16): the field between nucleus and electron is Coulomb's, unmodified. Section H shows why. The constitutive law therefore enters only as an occupation and screening law, never as a change to the nucleus's own field.
 
@@ -50,7 +51,7 @@ $$r_d = T_q^{\,d}(0),\qquad T_q(r)=q\,(1+r),\qquad r_\infty=\frac{q}{1-q}.$$
 
 ### B. The constitutive law is two-state statistics, and Proof 32's loads are its second cumulant [T, script]
 
-- $\mu = x\,\frac{d}{dx}\ln(1+x)$: the share is the mean occupation of one two-state mode at fugacity $x$. Repeating $x\,d/dx$ gives the Bernoulli cumulants $\kappa_1=\mu$, $\kappa_2=\mu(1-\mu)$, $\kappa_3=\mu(1-\mu)(1-2\mu)$.
+- $\mu = x\,\frac{d}{dx}\ln(1+x)$: the share is the mean occupation of one two-state mode at fugacity $x$. (The [lattice study](../diamond-tetrad-lattice/self-consistent/RESULTS.md), S3, already reads $\ln(1+x)$ as that mode's log partition function.) Repeating $x\,d/dx$ gives the Bernoulli cumulants $\kappa_1=\mu$, $\kappa_2=\mu(1-\mu)$, $\kappa_3=\mu(1-\mu)(1-2\mu)$.
 - Exchange $x\to1/x$ sends $\kappa_1\to1-\kappa_1$ and $\kappa_n\to(-1)^n\kappa_n$.
 - $\tfrac12F(x^2) = \tfrac12x^2-[x-\ln(1+x)]$. The bracket is the difference between the Boltzmann and Fermi grand potentials of that mode.
 - AQUAL's response eigenvalues are $\kappa_1$ across the field and $\kappa_1+\kappa_2$ along it.
@@ -74,7 +75,7 @@ These are standard counts. The tetrahedral reading of Janet's closures is known 
 
 Proof 31's return is $R=2P-I$, with $-JRJ=H_4/2$.
 
-- **Hybridisation.** The rows of $H_4/2$ are the four $sp^3$ hybrids, meeting at $\cos\theta=-1/3$.
+- **Hybridisation.** The rows of $H_4/2$ are the four $sp^3$ hybrids, meeting at $\cos\theta=-1/3$. This is result 8 of the [diamond-lattice study](../diamond-tetrad-lattice/), restated.
 - **Coulson's relation.** Orthogonal hybrids with $s$-characters $s_i,s_j$ meet at $\cos\theta_{ij}=-\sqrt{x_ix_j}$, where $x=s/(1-s)$. For equivalent hybrids the $s$-character is $\mu(x)$ at $x=-\cos\theta$: $sp^3$ gives $\tfrac14$, $sp^2$ gives $\tfrac13$, $sp$ gives $\tfrac12$. For $K=D+1$ equivalent hybrids the odds are $1/D$, the forced frame's angle. Water's measured angle of 104.5° gives bond $s$-character 0.200 and places the lone pairs near 115°.
 - **Grover's diffusion.** $R$ is the diffusion operator of Grover's search. One oracle-and-diffusion step finds a marked corner with certainty only for four items. Proof 31's return is that step run backwards.
 - **A physical clock.** A tetrahedron with equal links performs $R$ at one fixed time. An atom's one-electron Hamiltonian in the hybrid basis is exactly that tetrahedron, with links $(\varepsilon_s-\varepsilon_p)/4$, so the read occurs at $t=\pi\hbar/|\varepsilon_s-\varepsilon_p|$. With degenerate $s$ and $p$ levels, as in pure Coulomb, the hybrids are stationary and no read occurs.
@@ -104,6 +105,22 @@ The harness of the two [pre-registered screening tests](../atomic-properties/) i
 
 **The depth is a chosen integer.** This scan was designed after the pre-registered results were known. It is a lead for a pre-registered test on new elements, not evidence for a depth.
 
+**Rules with no fitted number** ([`compare_races.py`](compare_races.py), post hoc). Section I gives screening rules that contain no integer to choose.
+
+| Rule | $Z=1$–20 | $Z=21$–36 |
+|---|---:|---:|
+| One tick each, in exponents: $s=\nu$ | 16.9% | 44.9% |
+| Nodeless race: $s=I_\nu(2n_j+1,2n_i)$ | 24.3% | 65.4% |
+| Hydrogenic functional, direct terms only | 10.0% | 20.6% |
+| Second tower (Section J), $m=3$ | 17.9% | 53.9% |
+
+- Helium is exact under both race rules: $Z_{\rm eff}=27/16$ against the tabulated 1.688.
+- Where the outer orbital has no node (He, and B to Ne) the hydrogenic functional is within 1.4% of the table, mean 0.66%, over seven elements.
+- **Negative results.** The nodeless race over-screens every valence shell (lithium 1.015 against 1.279). The hydrogenic functional fails where nodes and exchange matter (Li, Na, Al, the $3d$ row). The second tower gets worse with every step away from the one-directional rule. The one-tick law does better in radii than in exponents, and no reason is given.
+- The functional of the third row is the screened hydrogenic model (Layzer 1959). It is standard quantum mechanics written in share variables, not a GFD derivation.
+
+Taken with Section I, this weakens the depth lead: the band of good depths is probably imitating penetration by orbitals with nodes, which the race describes directly.
+
 ### F. A completed block is spherical [T, script]
 
 Unsöld's theorem: the squares of a complete set of $p$, $d$ or $f$ harmonics sum to a function of $r$ alone. The address analogue is Proof 26's Theorem 6: a completed block has contrasts only at its own level and above. In both cases a closed shell presents a count and no shape.
@@ -121,6 +138,90 @@ Unsöld's theorem: the squares of a complete set of $p$, $d$ or $f$ harmonics su
 
 Applying the spherical field equation to the nucleus's own field, with the atomic transition acceleration of the [vortex-horizon synthesis](../atom-vortex-horizon/), and quantising $vr=n$ gives $v^4=Z(v^3/n+1)$. Orbital speed then has a floor at $Z^{1/4}$ and orbital frequency falls as $n^{-1}$. The Rydberg series requires $n^{-3}$. This is the atomic form of the per-mass tail that the [net-field proof](../../proofs/net-field-rule/) excludes for stars, and it is why the atom is treated as drainless here. The March 2026 synthesis predates the net-field rule. Reconciling it is the author's decision and no file there is changed.
 
+### I. A pair's Coulomb energy is a race between two clocks [T, script]
+
+Take two electrons in Slater shells of the same $n$ with exponents $a$ and $b$. Write $\mu=a/(a+b)$ for the share of the first and $\kappa=\mu(1-\mu)$ for the share variance of Section B. The direct Coulomb energy $J=\langle 1/r_>\rangle$ is
+
+$$\frac{n\,J}{a+b}=\sum_{k=0}^{2n-1}C_k\,\kappa^{k+1},\qquad C_k=1,1,2,5,14,42,\dots\ \text{(Catalan numbers)}.$$
+
+- **Two $1s$ electrons:** $J=(a+b)(\kappa+\kappa^2)$.
+- **The race.** A Slater shell's radius is the waiting time for $2n+1$ ticks of a clock of rate $2\zeta$. Which electron is outside is decided by which clock finishes last, so $J$ is a sum of two binomial tail probabilities over $4n$ ticks. The identity holds for every number of ticks (checked to 24).
+- **Limit.** The full series is the minority share, $\sum_k C_k\kappa^{k+1}=\min(\mu,1-\mu)$. For large $n$ the energy tends to $\min(a,b)/n$: the outer electron sees the inner one as a point.
+- **Screening is a race probability.** The screening of electron $i$ by electron $j$ is $s_{ij}=n\,\partial J/\partial a=I_\nu(2n+1,2n)$, with $\nu=b/(a+b)$ the share of the screening electron. It is the probability that at least $2n+1$ of $4n$ ticks belong to $j$. For $n=1$, $s=\nu^3(4-3\nu)$.
+- **Helium.** At $\nu=\tfrac12$ this is $5/16$: five of the sixteen outcomes of four fair ticks have a majority of at least three. This is the standard variational result, $Z_{\rm eff}=Z-5/16$, read as a count.
+- **Mutual deficit.** $s_{ij}+s_{ji}=1-\binom{4n}{2n}\kappa^{2n}$. Two electrons of one shell screen each other by less than one unit in total, and the shortfall is the probability of a tied race. Same-shell values are $5/16$, $93/256$, $793/2048$ for $n=1,2,3$. Slater's empirical constants are 0.30 and 0.35 [O].
+- **One tick each is the tug of war.** With one tick per clock the winner's probability is its own rate over the total, $\mu=x/(1+x)$. With $m$ ticks each the law is still exchange-symmetric, with deep-field odds $\propto x^m$. This is an explicit family for the [tug-of-war proof](../../proofs/constitutive-law-tug-of-war/)'s statement that exchange alone does not fix $\mu$.
+- **Unlike shells** have the same race form with $2n_1+2n_2$ ticks, and carry a part odd under $\mu\leftrightarrow1-\mu$. Like shells do not. This is Section B's split into reflection-even and reflection-odd parts.
+- **Orbitals with nodes** are signed mixtures of races. The textbook hydrogenic values $5/8$, $17/81$, $77/512$, $93/512$, $59/243$, $83/512$ are reproduced exactly.
+- The exact same-shell law lies outside the depth tower of Section A: it gives $5/16$ where every depth gives at least $0.382$, and its deep field is cubic.
+
+*Reading [E].* The constitutive law is the one-tick race, and the direct energy of two electrons is a race of $4n$ ticks. For the direct term the question "what sets the depth" (Section E) has a definite answer, the tick counts $2n$ and $2n+1$, supplied by standard quantum mechanics. The integrals are standard and the Catalan form is elementary; no novelty is claimed.
+
+### J. The bound law is the continued fraction of the one-directional law [T, script]
+
+Write $t=1-\mu$ for the TetB share. The bound law $x(1-\mu)^2=\mu$ is the fixed point of
+
+$$t\ \mapsto\ \frac{1}{1+x\,t}.$$
+
+- Starting from $t=1$, the first iterate is the one-directional law, $1-t_1=x/(1+x)$. The limit is the bound law.
+- At $x=1$ the iterates are ratios of Fibonacci numbers, $\mu_m(1)=F_m/F_{m+2}\to1/\varphi^2$.
+- $1-\mu_b(x)=\sum_k(-1)^kC_kx^k$: the Catalan generating function at $-x$. The same function at $+\kappa$ gives the minority share of Section I.
+- The iterates alternate about the bound law and close on it. Odd iterates reach $\mu\to1$ in a strong field. The even iterate $2j$ saturates at $\mu\to j/(j+1)$.
+- $t_{m-1}$ is the end-site resolvent of a chain of $m$ sites. The bound law is the half-infinite chain.
+- This tower is dual to Section A's. There the bound law is depth 1 and the one-directional law the limit. Here the one-directional law is depth 1 and the bound law the limit.
+
+*Reading [E].* The framework says that in the one-directional law the field does not source itself, and that in the bound law each partner is both source and response. The map above is that statement as an iteration: one step, or the regress closed. The continued fraction of the Catalan function is standard.
+
+### K. Proof 26's invariant grades are $1$, $V$ and $V\otimes V$ [T, script]
+
+This settles task N4 of the first plan.
+
+- The mean-zero functions of the last digit carry the regular representation of the three-turn. By Frobenius reciprocity the invariant part of grade $j$ is in linear bijection with the functions of the first $j-1$ digits. The invariant ranks are therefore $1$, $K$, $K^2$, in radix 3 and 5 as well as 4.
+- Under Proof 23's dictionary, grade 3 is $V\otimes V=(1,1)\oplus(1,0)\oplus(0,1)\oplus(0,0)$ with dimensions $9+3+3+1$. It contains no 16-dimensional irreducible part. The Coulomb shell $n=4$, $(\tfrac32,\tfrac32)$, first occurs in $V\otimes V\otimes V$. The match $16=4^2$ is a count and is dropped.
+
+The bijection depends on the choice of turn and is not equivariant for the tetrahedral group. It gives the dimensions $1+K+K^2$ a reason. It does not identify the invariant contrasts with the coupling polynomial's three sectors.
+
+### L. The bond in share variables [T, script]
+
+This builds on result 9 and test T13 of the [diamond-lattice study](../diamond-tetrad-lattice/), which showed that Harrison's bond-orbital model has share $\mu$ on the TetA end.
+
+- Polarity is $2\mu-1$ and covalency squared is $4\kappa_2$ (that study's result, rederived). The minority share is $\sum_kC_k(\text{covalency}^2/4)^{k+1}$, the series of Sections I and J.
+- Two orthogonal hybrids on one atom with $s$-characters $s_i,s_j$ couple by $\sqrt{s_is_j}\,(\varepsilon_s-\varepsilon_p)$. For $sp^3$ this is $(\varepsilon_s-\varepsilon_p)/4$, Harrison's metallic energy $V_1$ up to sign. It is the link of Section D's clock, so the read time is $\pi\hbar/(4V_1)$.
+- At the zone centre, applying $H_4/2$ on each of the two atoms splits the 64-entry $sp^3$ cell exactly into four two-level bonds with one common share.
+
+*Reading [E].* The lattice study's test T09 found that coupling between bonds on one atom moves the share by order $(V_1/V_2)^2$. In present terms that ratio compares the read clock with the bond.
+
+### M. Proof 32's direction test, applied to the third cumulant [T, script]
+
+This settles task N5. Proof 32, Section 6, gives a test for any further term: take its three pair differences $v$ and form $w\cdot v$.
+
+- The script reproduces Proof 32's direction $w$ and its floor of 0.558491 MeV.
+- The term $\kappa_3(i)\kappa_2(j)+\kappa_2(i)\kappa_3(j)$ is odd under shell reflection and has $w\cdot v\neq0$. So does the signed load of Section B.
+- With either term the six targets are fitted exactly, with coefficients $26.06$, $-36.52$ and $-357.24$ MeV. Six targets are then described by six free numbers.
+
+As Proof 32 states, a nonzero result permits interpolation only. The size of the third coefficient is a further warning. No evidence for the term follows.
+
+### N. Projected cube pairs and the signed read [T, script; E readings]
+
+Source: the geometric study *Two sixfold patterns and a signed Hadamard read* (13 December 2026), supplied by the author and not yet in this repository. The script rebuilds its exact part from the definitions and agrees with it: 19 positions with multiplicities 10, 6, 2, 1; the tensor $T_{ijk}=\det(s_i,s_j,s_k)/8$ with 24 entries $\pm\tfrac12$; the cancellation by displacement; the alternating $\pm1$ on the six sites at radius $\sqrt3$; and $K=\tfrac18DXNX^TD$ with rank two and $K^3=-3K$.
+
+What this note adds:
+
+- **The pair map is a Patterson function.** Its transform is the squared structure factor of the cube, $64\prod_i\cos^2(k_i/2)$ (Patterson 1934). On the 64-address register the same statement is Section B's contrast power: $64\times$(self-pairs) minus (all ordered pairs).
+- **Pair types.** A displacement with $k$ zero components occurs $2^k$ times. By corners moved the 64 pairs are 8, 24, 24, 8: on-site, cube edge, same chamber, antipodal. In the $sp^3$ cell of Section L these are the on-site energies, the non-bonded cross terms, the metallic couplings and the bonds.
+- **$K$ as a ring operator.** On the six outer corners $K=\tfrac12[(C-C^{-1})-(C^2-C^{-2})]$, with $C$ the ring shift: first-neighbour circulation minus second-neighbour circulation. It is blind to the ring harmonics $m=0,\pm1,3$ and reads $m=\pm2$.
+- **$K$ on the cube.** It commutes with the cube's nearest-neighbour coupling and acts only on the bivector Walsh triple $(yz,xz,xy)$, as the turn generator $(1,1,1)\times$. The vector triple carries ring harmonics $\pm1$ and 3; the bivector triple carries 0 and $\pm2$.
+- **Cubic hybrids.** The eight Walsh rows, read as angular functions of $s$, $p$, $d$ $(yz,xz,xy)$ and $f$ $(xyz)$ type, are eight orthonormal hybrids, each pointing at its own cube corner. $H_8/\sqrt8$ is a hybrid matrix in the same sense as $H_4/2$. On one chamber the vector and bivector rows coincide, so $sp^3$ and $sd^3$ hybrids are the same four rows (Paper C's restricted kernel).
+- **Rings close like shells.** On a ring a filled $\pm m$ pair has uniform density and no current, and a single state of a pair cannot have both. The closed counts are $4n+2$ (Hückel). This is the ring's form of Section F.
+
+*Reading [E].* If the six-ring is read as a Hückel ring, $m=0,\pm1$ are the three filled orbitals of a six-electron ring and $m=\pm2$ the lowest empty pair, so $K$ reads only the empty pair. The study's own caution stands: these labels describe an operator on a ring and do not identify an atomic orbital.
+
+**On the follow-on summary sheet of the same date.** Four of its statements were tested.
+- *Confirmed:* the complex coordinate $z=d_x+d_y\omega+d_z\omega^2$ with $|z|^2=u^2-uv+v^2$; the $6\times6$ matrix for $K$ and its spectrum $\{0,0,0,0,\pm i\sqrt3\}$.
+- *Not a grading:* "$64=10\oplus36\oplus12\oplus6$" lists multiplicities. Radius 0 mixes self-pairs with axial pairs, and radius 1 mixes cube edges with same-chamber pairs. The 64 pairs do carry a binomial grading $1,6,15,20,15,6,1$, but by height along the viewing axis, which the projection discards. The inner site drawn with multiplicity 8 should read 6.
+- *Sign of the evolution:* on the 19-site disc (19 vertices, 42 edges, 24 triangles) $D=d+\delta$ is symmetric with one zero mode. $d\Psi/dt=D\Psi$ therefore grows without bound. A wave needs $i\,d\Psi/dt=D\Psi$. Nothing yet ties $K$, which lives on the cube's corners, to this complex.
+- *Not supported:* that the two photographed arrangements are dual eigenmodes of one tensor. The lattice has no site at radius 2 between the six rays, so it gives arrangement B only. The study itself states that the photographs do not determine a source, a mechanism or a signed current.
+
 ---
 
 ## Premises
@@ -129,16 +230,21 @@ Applying the spherical field equation to the nucleus's own field, with the atomi
 - **Magnitude reading.** Sections C and G use the Euclidean frame space, premise (M), $|\eta|=I$. Fock's $SO(4)$ belongs to bound states. Scattering states carry $SO(3,1)$.
 - **Fill as share.** Reading the fill fraction as $\mu$ and shell reflection as exchange is an analogy of form.
 - **Standard quantum mechanics** supplies the hybrid-basis Hamiltonian in D and the radial equation in G. GFD has not derived either.
-- **Proof 23's dictionary** from addresses to connection slots is $A_4$-equivariant only. The $SO(4)$ statement in C concerns the tensor spaces, not the Triforce addresses.
+- **Proof 23's dictionary** from addresses to connection slots is $A_4$-equivariant only. The $SO(4)$ statements in C and K concern the tensor spaces, not the Triforce addresses.
+- **Slater orbitals and direct terms.** Section I uses Slater and hydrogenic orbitals and the direct Coulomb term only. Exchange and orthogonality between shells are left out.
+- **The added assignment.** Section N uses the study's assignment of one ordered bit pair per Cartesian axis. As the study says, this is added: the repository's face, child and grandchild labels have a different geometric meaning.
 
 ## What this does not establish
 
 - No ionisation energy, bond energy or bond length is predicted.
-- No depth is selected, and no reason is given why electrons should follow a finite depth.
+- No depth is selected. Section I suggests that no depth should be: the exact direct term is a race, not a member of either tower.
+- The race form is standard quantum mechanics rewritten. That the one-tick race is the constitutive law is an identity of form; it does not derive Coulomb screening from GFD.
+- No bond energy, bond length or bond angle is computed. Section L restates a model whose energies are inputs.
+- Nothing about photographs. Section N concerns the exact construction only.
 - The read clock $t=\pi\hbar/|\varepsilon_s-\varepsilon_p|$ takes the splitting as an input.
-- The identities in C, D, F and G are results of Fock, Coulson, Grover, Hurwitz, Unsöld, Sundman, and Kustaanheimo and Stiefel. No novelty is claimed for them. The new algebra is in A and B.
+- The identities in C, D, F and G are results of Fock, Coulson, Grover, Hurwitz, Unsöld, Sundman, and Kustaanheimo and Stiefel. Those in I, L and N rest on Slater, Layzer, Harrison, Patterson, Hückel and Kimball. No novelty is claimed for them. The algebra particular to this note is in A, B, J and K, and in the Catalan and race forms of I.
 - Nothing here bears on $G$, $a_0$, or the galactic tests.
-- The coincidence that the invariant grades 1, 4, 16 equal $n^2$ at $n=1,2,4$ is a count. No representation-theoretic match has been shown (see the task list).
+- The coincidence that the invariant grades 1, 4, 16 equal $n^2$ at $n=1,2,4$ is a count. Section K shows the grades are $1$, $V$, $V\otimes V$, which is not the Coulomb shell.
 
 ## Reproduce
 
@@ -146,11 +252,13 @@ From this folder, with Python 3.10 or later, NumPy, SciPy and SymPy:
 
 ```sh
 python3 -B explore_closure_chemistry.py     # 75 checks, sections A-D and F-H
-python3 -B compare_with_data.py             # 12 checks, section E
+python3 -B explore_race_bond_ring.py        # 51 checks, sections I-N
+python3 -B compare_with_data.py             # 12 checks, section E (depth scan)
+python3 -B compare_races.py                 #  7 checks, section E (rules with no fitted number; about 40 s)
 ```
 
-The second script imports the harness and data of [`research/atomic-properties/`](../atomic-properties/). The two check counts are separate suites and are not to be added to the proof totals.
+The two comparison scripts import the harness and data of [`research/atomic-properties/`](../atomic-properties/). The four check counts are separate suites and are not to be added to the proof totals.
 
 ## Sources
 
-Fock (1935) on the hydrogen atom's $SO(4)$; Madelung (1936) and Janet (1929) on $n+l$ filling; Unsöld (1927); Slater (1930); Coulson (*Valence*, 1952) on hybrid directions; Clementi and Raimondi (1963) for effective charges; Kustaanheimo and Stiefel (1965); Sundman (1912); Grover (1996); Hurwitz (1919) on integral quaternions; Bekenstein and Milgrom (1984) for AQUAL; Famaey and Binney (2005) for the simple function. Repository sources are linked in the text.
+Fock (1935) on the hydrogen atom's $SO(4)$; Madelung (1936) and Janet (1929) on $n+l$ filling; Unsöld (1927); Slater (1930); Coulson (*Valence*, 1952) on hybrid directions; Clementi and Raimondi (1963) for effective charges; Kustaanheimo and Stiefel (1965); Sundman (1912); Grover (1996); Hurwitz (1919) on integral quaternions; Bekenstein and Milgrom (1984) for AQUAL; Famaey and Binney (2005) for the simple function; Clementi, Raimondi and Reinhardt (1967); Layzer (1959) for the screened hydrogenic model; Harrison (1980) for the bond-orbital model; Patterson (1934); Hückel (1931); Kimball (1940) on directed valence. Repository sources are linked in the text.

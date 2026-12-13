@@ -29,7 +29,7 @@ Each idea is marked **tested** (in this folder), **open**, or **parked**.
 3. **The read is a Hurwitz unit.** $\omega=(1+i+j+k)/2$ is the read by left multiplication and the label turn by conjugation. The read is a square root of the turn in the spinor sense: $\omega^3=-1$. *Tested, D12–D18.*
 4. **One space, three ladders.** Oscillator, Coulomb and $n+l$ closures are symmetric, harmonic and odd-degree polynomial spaces on $V$. *Tested, C1–C8.*
 5. **The Coulomb shell sits in the Christoffel sector.** $(\tfrac32,\tfrac32)$ occurs in the 40 and not in the 24. *Tested, C9–C11.*
-6. **Grades as shells.** The invariant grades 1, 4, 16 equal $n^2$ at $n=1,2,4$, and the radial model of Test 83 uses radii 1, 2, 4, 8. *Open: a count only. See task N4.*
+6. **Grades as shells.** The invariant grades 1, 4, 16 equal $n^2$ at $n=1,2,4$, and the radial model of Test 83 uses radii 1, 2, 4, 8. *Closed: a count only. The grades are $1$, $V$, $V\otimes V$ (K1–K5).*
 7. **Chirality as the second root.** A labelled tetrahedron and its mirror image differ by an odd permutation, and the sign representation occurs only in the torsion sector (torsion proof). An enantiomer pair would then be the chemical image of TetA and TetB. *Parked: the torsion proof states that spatial parity is not a leg permutation, so this is an analogy until that gap closes.*
 
 ### Occupation and energy (SETTLE)
@@ -55,8 +55,8 @@ Each idea is marked **tested** (in this folder), **open**, or **parked**.
 20. **Coulson's relation is the constitutive law's Möbius map.** $s$-character $=\mu(-\cos\theta)$. *Tested, D3–D6.*
 21. **Valence as contrast.** The nested loads of B8 give a contrast at each of three scales. The valence of an atom would be the contrast its open shell presents. *Open, N7.*
 22. **The octet and the 18-electron rule.** $8=2\dim V$ and $18=2\dim\mathcal H_2(V)$, the $n=2$ and $n=3$ Coulomb shells. *Parked: counts with several readings.*
-23. **Bonds as overlapping closures.** Rule 13 says closures overlap and ownership is single-valued. A shared pair would be one inventory registered in two closures. *Open, N8.*
-24. **Ring currents.** The vortex proof gives three vortices and three antivortices per axis. Hückel's $4n+2$ rule counts filled ring modes. *Open, N9.*
+23. **Bonds as overlapping closures.** Rule 13 says closures overlap and ownership is single-valued. A shared pair would be one inventory registered in two closures. *Partly done: the bond in share variables, L1–L4. A two-centre closure is still open, N8.*
+24. **Ring currents.** The vortex proof gives three vortices and three antivortices per axis. Hückel's $4n+2$ rule counts filled ring modes. *Partly done: ring closure and the ring operator, N9–N14 of Section N. Task N9 remains for the vortex proof's states.*
 
 ---
 
@@ -79,14 +79,51 @@ Each idea is marked **tested** (in this folder), **open**, or **parked**.
 | T11 | Coulomb problem on $V$ | Oscillator in Sundman time; Hadamard point of the KS matrix | G1–G5 |
 | T12 | Pointwise law inside an atom | Breaks the Rydberg scaling | H1–H4 |
 
+| T13 | Pair energy and screening of two Slater shells | A race of two clocks; Catalan polynomial in the share variance; helium's 5/16 as a count | I1–I12 |
+| T14 | Relation between the two laws by iteration | Bound law is the continued fraction of the one-directional law; Fibonacci ratios at $x=1$ | J1–J8 |
+| T15 | Are the grades shells? (was N4) | No. Grades are $1$, $V$, $V\otimes V$; the $n=4$ match is a count | K1–K5 |
+| T16 | Bond-orbital model in share variables | Minority share is the Catalan series; hybrid coupling is the read clock's link | L1–L4 |
+| T17 | Proof 32's direction test (was N5) | Third-cumulant term passes the test; interpolation only | M1–M4 |
+| T18 | The sixfold study's exact part, rebuilt | Agrees; pair map is a Patterson function; $K$ reads ring harmonics $\pm2$ and the bivector triple | N1–N18 |
+| T19 | Screening rules with no fitted number | Helium exact; unnoded outer orbitals within 1.4%; nodeless race and second tower fail | E13–E19 |
+
+Check labels E13–E19 are in [`compare_races.py`](compare_races.py); I–N are in [`explore_race_bond_ring.py`](explore_race_bond_ring.py).
+
 ### Next, in order of value
+
+Tasks N2, N4 and N5 of the first list are settled (see T13, T15, T17 above and the notes below). The second round adds R1–R7. Their order of value is R1, R2, N1, N3, R3, then the rest.
+
+**R1. Put exchange and orthogonality into the race.**
+- Section I has the direct term only. The exchange integral of two Slater shells is also a finite sum of gamma integrals, so it should have a race form. Derive it, then repeat the comparison.
+- Expected to repair lithium and sodium, where the direct-only functional misses by 7% and 14%. State that expectation before running it.
+- Fails if the $3d$ row stays worse than the one-directional rule.
+
+**R2. Pre-register the direct-plus-exchange functional on $Z=37$–54.**
+- Same data step as N1. Register R1's rule next to depth 6 and the hybrid rule, so all three meet new elements together.
+
+**R3. Find why the one-tick law works in radii.**
+- The one-directional rule uses the ratio of radii and holds 10.5% and 9.4%. The same law in exponents gives 16.9% and 44.9%. Neither is derived.
+- Candidate: for orbitals with nodes the outermost lobe races the inner shell, so its tick count is set by the lobe, not by $n$. Test on the hydrogenic mixtures of I12 before looking at data.
+
+**R4. The signed read as a physical ring operator.**
+- $K$ is first-neighbour minus second-neighbour circulation on the six-ring and reads harmonics $\pm2$. Find whether any standard observable has that form: the ring-current operator of London's model reads $\pm1$, so $K$ is not it.
+- A clean "none" closes the reading.
+
+**R5. Tie $K$ to the 19-site complex, or drop the wave proposal.**
+- The summary sheet proposes $D=d+\delta$ on the 19 sites as an evolution operator. $K$ lives on cube corners. A link needs a map from corner pairs to the complex under which $K$ is a piece of $D$. If none exists, the two are separate objects.
+
+**R6. Cubic hybrids against measured geometry.**
+- N12 gives eight hybrids pointing at cube corners, of $s$, $p$, $d$, $f$ type. Kimball (1940) lists $sp^3d^3f$ for cubic eightfold coordination. Compare with known eight-coordinate compounds. This is a literature check, not a prediction.
+
+**R7. Decide the future of the depth scan.**
+- Section I suggests the good depths 5–12 imitate penetration. Test directly: fit a depth to the race law's own screening values and see whether 5–12 comes out. If it does, N1's depth registration should be withdrawn in favour of R2.
 
 **N1. Pre-register the depth screening on new elements.**
 - Add Clementi, Raimondi and Reinhardt's effective charges and Cordero's radii for $Z=37$–54, with sources, before any model is run on them.
 - Fix in advance: depth 6 alone, and the hybrid rule alone. Criteria as in the two earlier pre-registrations.
 - Fails if either rule does worse than the one-directional rule on the new elements.
 
-**N2. Find what sets the depth.**
+**N2. Find what sets the depth.** *Settled differently (T13): the exact direct term is a race with tick counts set by the shell numbers, and lies outside the tower. See R7.*
 - Candidates to state before testing: the number of binary digits of the register (6); the number of shells nested below the screened electron; the number of sweeps (3).
 - A depth that varies with the shell number is a different model and needs its own registration.
 - Until one is derived, the depth is a fitted integer and must be called that.
@@ -96,12 +133,12 @@ Each idea is marked **tested** (in this folder), **open**, or **parked**.
 - Proof 31 needs scalar modes at even and vector modes at odd multiples of one unit. Check whether the splittings of successive shells stand in ratios of odd integers within their uncertainties.
 - A clean failure is informative: it says the clock is not common to the shells.
 
-**N4. Decide whether the grades are shells.**
+**N4. Decide whether the grades are shells.** *Settled (T15): they are not.*
 - The invariant grades have ranks 1, 4, 16. Coulomb shells $n=1,2,4$ have the same dimensions.
 - Test: build the grade spaces under Proof 23's $A_4$ dictionary and compare characters with $(0,0)$, $(\tfrac12,\tfrac12)$ and $(\tfrac32,\tfrac32)$ restricted to the tetrahedral group.
 - The invariant spaces are fixed by one three-turn, so they carry no residual tetrahedral action. The comparison may need the full detail spaces of ranks 3, 12, 48 instead. If the characters disagree, record the coincidence as a count and drop it.
 
-**N5. Give Proof 32 its missing direction.**
+**N5. Give Proof 32 its missing direction.** *Settled (T17): the test is passed, and permits interpolation only. Evidence still needs frozen coefficients and another shell.*
 - Proof 32, Section 6, states the test: take a proposed term's three differences in the order Ne–Ca, Mg–Ar, Si–S and dot them with $w=r\times t$.
 - Apply it to the grade-resolved signed loads, the third cumulant at each of the three nested scales of B8.
 - A nonzero result permits interpolation only. Evidence needs frozen coefficients and another shell.
@@ -118,7 +155,7 @@ Each idea is marked **tested** (in this folder), **open**, or **parked**.
 - Smallest case: $\mathrm H_2^+$. Two drainless closures, one shared inventory.
 - The Coulson relation fixes angles once $s$-characters are known. The open step is a rule for the $s$-character from the splitting and the bond coupling. A tug of war between them is the natural candidate and is expected to fail for the hydrides of the second row against the third, where size, not splitting, controls the angle. Run it as a test that can fail.
 
-**N9. Ring currents and Hückel's rule.**
+**N9. Ring currents and Hückel's rule.** *Ring closure done (Section N). The mapping from the vortex proof's states remains.*
 - Map the vortex proof's rotating states onto Hückel ring orbitals for benzene and cyclobutadiene. Check whether the vortex–antivortex pairing reproduces the $4n+2$ count.
 
 **N10. Formalise the new algebra.**

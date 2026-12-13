@@ -1,0 +1,79 @@
+
+==============================================================================
+  I. THE PAIR ENERGY AS A RACE OF TWO CLOCKS
+==============================================================================
+  [PASS] I1  1s-1s: J = (a+b)(kappa + kappa^2), kappa = mu(1-mu), mu = a/(a+b)   J = a*b*(a**2 + 3*a*b + b**2)/(a + b)**3
+  [PASS] I2  like Slater shells n = 1, 2, 3: n J/(a+b) = sum_{k<2n} C_k kappa^(k+1), C_k the Catalan numbers   coefficients 1, 1, 2, 5, 14, 42
+  [PASS] I3  race identity: mu P(Bin(2m,1-mu) > m) + (1-mu) P(Bin(2m,mu) > m) = sum_{k<m} C_k kappa^(k+1), m = 1..12   a like shell n is the case m = 2n
+  [PASS] I4  the full series is the minority share: sum C_k kappa^(k+1) = (1 - sqrt(1-4 kappa))/2 = min(mu, 1-mu)   large-n limit J -> min(a, b)/n
+  [PASS] I5  screening constant s = n dJ/da = P(Bin(4n, nu) >= 2n+1) = I_nu(2n+1, 2n), nu = b/(a+b)   n = 1: s = -nu**3*(3*nu - 4)
+  [PASS] I6  helium: s = 5/16 is 5 of the 16 outcomes of four ticks; Z_eff = Z - 5/16, E = -(Z - 5/16)^2   a majority of at least 3 ticks in 4
+  [PASS] I7  mutual deficit: s_ij + s_ji = 1 - C(4n,2n) kappa^(2n), the probability of a tied race   same-shell s = 5/16, 93/256, 793/2048, 26333/65536
+  [PASS] I8  [O] Slater's empirical same-group constants 0.30 (1s) and 0.35 lie within 0.02 of 5/16 and 93/256   0.3125, 0.3633; n = 3 gives 0.3872
+  [PASS] I9  one tick each: P(first) = own rate / total, the tug-of-war share; m ticks each is exchange-symmetric   deep-field odds exponents [1, 2, 3]: only one tick gives odds = x
+  [PASS] I10 unlike shells: J = (a/n1) P(Bin(N,nu) > 2 n2) + (b/n2) P(Bin(N,1-nu) > 2 n1), N = 2 n1 + 2 n2   unlike shells carry a part odd under mu <-> 1-mu; like shells do not
+  [PASS] I11 the exact law lies outside the depth tower of Section A: s(1/2) = 5/16 < 1/phi^2, deep field ~ 4 x^3
+  [PASS] I12 orbitals with nodes are signed mixtures of races: the textbook hydrogenic F0 values are reproduced   1s,1s: 5/8, 1s,2s: 17/81, 2s,2s: 77/512, 2p,2p: 93/512, 1s,2p: 59/243, 2s,2p: 83/512
+
+==============================================================================
+  J. THE SECOND TOWER: THE BOUND LAW AS A CONTINUED FRACTION
+==============================================================================
+  [PASS] J1  bound law x(1-mu)^2 = mu  <=>  t = 1/(1 + x t) for the TetB share t = 1 - mu
+  [PASS] J2  the first iterate from t = 1 is the one-directional law: 1 - t_1 = x/(1+x)
+  [PASS] J3  at x = 1 the iterates are Fibonacci ratios: mu_m(1) = F_m/F_(m+2) -> 1/phi^2   1/2, 1/3, 2/5, 3/8, 5/13, 8/21
+  [PASS] J4  1 - mu_b(x) = sum (-1)^k C_k x^k: the Catalan generating function at -x, C = 1 + kappa C^2   the same function gives the minority share in I4 at +kappa
+  [PASS] J5  the iterates alternate about the bound law and close on it
+  [PASS] J6  strong field: odd iterates reach mu -> 1; the even iterate 2j saturates at mu -> j/(j+1)
+  [PASS] J7  t_(m-1) = E G_11 for a chain of m sites with (hopping/E)^2 = -x: the end-site resolvent   the bound law is the half-infinite chain
+  [PASS] J8  the two towers are dual: depth 1 of Section A is the limit here, and depth 1 here is the limit there   nine steps reach the bound law to 2e-11, 6e-5 and 2e-3 at x = 0.1, 1, 3
+
+==============================================================================
+  K. PROOF 26'S INVARIANT GRADES ARE 1, V, V (x) V   (task N4)
+==============================================================================
+  [PASS] K1  detail spaces have ranks 3, 12, 48 and invariant ranks 1, 4, 16 under the three-turn
+  [PASS] K2  the last digit's mean-zero functions carry the regular representation of the three-turn   character (3, 0, 0)
+  [PASS] K3  w -> sum_g g(w (x) e) is a linear bijection from functions of the first j-1 digits onto invariant grade j   so the grades are 1, V, V (x) V as vector spaces: 1 + K + K^2
+  [PASS] K4  V (x) V = (1,1)+(1,0)+(0,1)+(0,0), dimensions 9+3+3+1: it has no 16-dimensional irreducible part   the n = 4 Coulomb shell (3/2,3/2) first occurs in V (x) V (x) V: the match 16 = 4^2 is a count
+  [PASS] K5  the same holds in radix 3 and 5 with the multiplicative group of the field: grades 1, K, K^2   {3: [1, 3, 9], 5: [1, 5, 25]}; total (K^3 - 1)/(K - 1)
+
+==============================================================================
+  L. THE BOND IN SHARE VARIABLES   (after research/diamond-tetrad-lattice, result 9)
+==============================================================================
+  [PASS] L1  Harrison's bond: share mu = (1 + polarity)/2 and covalency^2 = 4 mu (1-mu) = 4 kappa_2
+  [PASS] L2  minority share = (1 - |polarity|)/2 = sum C_k (covalency^2/4)^(k+1): the series of I4 and J4
+  [PASS] L3  two orthogonal hybrids on one atom couple by sqrt(s_i s_j)(eps_s - eps_p); sp3 gives (eps_s - eps_p)/4   Harrison's metallic energy V1; it is the link of check D10, so the read time is pi/(4 V1)
+  [PASS] L4  at the zone centre H4/2 on each atom splits the 64-entry sp3 cell into four bonds with one share   levels eps_s -+ gap and eps_p -+ gap (x3), every block with polarity V3/gap (the folder's T13)
+
+==============================================================================
+  M. PROOF 32'S DIRECTION TEST FOR THE THIRD CUMULANT   (task N5)
+==============================================================================
+  [PASS] M1  Proof 32's test direction and its signed floor are reproduced   w/|w|_1 = (0.021228, -0.266404, 0.712368); floor 0.558491 MeV
+  [PASS] M2  the term kappa_3(i) kappa_2(j) + kappa_2(i) kappa_3(j) has a diagonal mixed difference odd under reflection   v = 25/972, -1/324, -1/243
+  [PASS] M3  w.v is nonzero, so r, t and v span the three pair differences: the six targets can be fitted exactly   w.v/|w|_1 = -0.00313; coefficients a, b, c = 26.06, -36.52, -357.24 MeV
+  [PASS] M4  the signed load of check B12 also leaves the plane of r and t (interpolation, not evidence)   w.v/|w|_1 = +0.00429; six targets, six free numbers
+
+==============================================================================
+  N. PROJECTED CUBE PAIRS AND THE SIGNED READ   (geometric study of 13 December 2026)
+==============================================================================
+  [PASS] N1  projected along (1,1,1), the 64 ordered pairs fall on 19 positions with multiplicities 10, 6, 2, 1   radii 0, 1, sqrt 3, 2
+  [PASS] N2  a displacement with k zero components occurs 2^k times; heights along the axis are binomial C(6, k)   generating function (2 + z + 1/z)^3
+  [PASS] N3  the pair map is the cube's Patterson function: its transform is |structure factor|^2 = 64 prod cos^2(k_i/2)
+  [PASS] N4  on the register, contrast power = 64 x (self-pairs) - (all ordered pairs): check B6 as pair counting   Wiener-Khinchin for Walsh characters
+  [PASS] N5  by corners moved: 8 self, 24 cube edges, 24 same-chamber, 8 antipodal: the entry classes of the sp3 cell   on-site, non-bonded cross, metallic (V1), bond (V2)
+  [PASS] N6  T = H^(x3) eps = det(s_i, s_j, s_k)/8 has 24 nonzero entries, each +1/2 or -1/2
+  [PASS] N7  summed by displacement the read vanishes; weighted by source parity it is +1, -1 around the six sqrt 3 sites
+  [PASS] N8  K: zero on the axial corners, sin(2 pi (n-m)/3)/sqrt 3 on the ring, rank 2, K^3 = -3K, K = D X N X^T D/8
+  [PASS] N9  on the ring K = [(C - C^-1) - (C^2 - C^-2)]/2: first-neighbour circulation minus second-neighbour   it is blind to ring harmonics m = 0, +-1, 3 and reads m = +-2 with eigenvalues +-i sqrt 3
+  [PASS] N10 the six outer corners and their cube edges are a six-ring; K commutes with the cube's couplings   K acts only on the bivector triple (yz, xz, xy), as the turn generator (1,1,1) x
+  [PASS] N11 ring harmonics of the Walsh modes: vectors carry m = +-1 and 3, bivectors m = 0 and +-2
+  [PASS] N12 the eight Walsh rows are cubic hybrids of s, p, d (yz, xz, xy) and f (xyz) type: each points at its corner   H8/sqrt 8 as a hybrid matrix; Kimball (1940) lists sp3d3f for the cube
+  [PASS] N13 on one chamber the vector and bivector rows coincide: sp3 and sd3 hybrids are the same four rows   Paper C's restricted Walsh kernel; on the other chamber they differ by a sign
+  [PASS] N14 on a ring, a filled +-m pair has uniform density and no current; one state of a pair cannot have both   closed counts 4n + 2 (Hueckel); the ring's form of check F1
+  [PASS] N15 complex coordinate z = d_x + d_y w + d_z w^2: |z|^2 = u^2 - uv + v^2 = (3/2)|P d|^2 with P = I - J/3
+  [PASS] N16 the radius classes 10, 36, 12, 6 are multiplicities, not grades: radius 0 and radius 1 each mix two pair types   the 64 pairs do carry a binomial grading 1, 6, 15, 20, 15, 6, 1, but by height along the viewing axis
+  [PASS] N17 the 19 sites span a triangulated disc (19, 42, 24; Euler 1); D = d + delta is symmetric with one zero mode   so dPsi/dt = D Psi grows (norm x7.4 at t = 0.7); a wave needs i dPsi/dt = D Psi
+  [PASS] N18 no lattice site lies at radius 2 between the six rays: there the lattice has radii sqrt 3, 2 sqrt 3, ...   the lattice gives arrangement B only; arrangement A's intermediate marks are off the lattice
+
+==============================================================================
+  51/51 checks passed
+==============================================================================
