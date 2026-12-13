@@ -80,6 +80,7 @@ PROGRAMS = [
     ("test-68-four-mask-orbit", "test_four.py"),
     ("test-69-flat-mask-orbit", "test_rotating.py"),
     ("test-70-two-layer-bounds", "test_layers.py"),
+    ("test-71-common-response", "test_common.py"),
 ]
 
 

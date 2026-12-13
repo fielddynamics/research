@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=22mm,right=22mm,top=25mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz,fancyhdr,microtype}
+\definecolor{ink}{HTML}{162F44}
+\definecolor{teal}{HTML}{006F69}
+\definecolor{rust}{HTML}{AC4229}
+\definecolor{light}{HTML}{E8EFF2}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{teal} FIELD DYNAMICS \quad / \quad SHELL CLOSURE LAB}
+\rhead{\sffamily\small TESTS 67--71}
+\lfoot{\small\sffamily\color{teal}ALGEBRAIC RESEARCH NOTE \quad / \quad 50 PYTHON TESTS}
+\rfoot{\small\sffamily\thepage\quad / \quad 2}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries\sffamily\color{teal}#1}\par}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{22}{25}\selectfont #1\par}\medskip}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\begin{document}
+\color{ink}
+\titleline{Can one Walsh response fit every placement?}
+\textbf{Two real channels fall short.} The largest response that one passive linear map can guarantee across all sixteen carbon placements is \textbf{107.789920 keV}. The oxygen comparison is 112.829570 keV. A third channel allows a fit when its direction and strength can be chosen from the target and completed parents may respond.
+
+\topic{What the energy scale means}
+Let $Q_3$ and $Q_4$ be the binding of carbon-12 and oxygen-16 above three and four helium-4 units. AME2020 atomic masses give $Q_3=7.27474761$ MeV and $Q_4=14.43666565$ MeV. The comparison is $2Q_3-Q_4$. We retain the Test 49 assumption that one unit of normalized output power corresponds to $Q_3/64=113.6679314$ keV.
+
+\topic{Shared two-channel response}
+{\sffamily\small The bars show ceilings on the smallest response among the sixteen placements.}
+\begin{center}
+\begin{tikzpicture}[x=.073cm,y=.82cm,font=\sffamily\small]
+\foreach \y/\label/\n/\v in {3/Raw inputs/107.79/107.79,2/Stored inputs/93.45/93.45,1/Raw with silent controls/12.84/12.84}{
+\node[anchor=east] at (-2,\y) {\label};
+\fill[light] (0,\y-.20) rectangle (120,\y+.20);
+\fill[teal] (0,\y-.20) rectangle (\n,\y+.20);
+\node[anchor=west] at (121,\y) {\v\ keV};}
+\draw[rust,very thick] (112.83,.55)--(112.83,3.5);
+\node[anchor=south east,text=rust] at (114,3.5) {Comparison\quad 112.83 keV};
+\foreach \x in {0,30,60,90,120}{\node at (\x,.24) {\x};}
+\end{tikzpicture}
+\end{center}
+{\small Both raw limits are attained. The stored limit is an upper bound. Silent controls require zero output for each complete 16-address parent.}
+
+\topic{What changes when the bases interact}
+\textbf{Tests 67--69.} The two probes have an exact hexagonal power law. With four rotation- and exchange-symmetric sign masks, repeated operations in either basis yield 360 ordered probe pairs up to global sign. Their best raw carbon response is 12.092333 keV. Allowing all 280 rotation-invariant flat masks increases the best raw response to 64.492443 keV and activates completed parents. Both searches closed without a depth cutoff.
+
+\textbf{Test 70.} One unrestricted address layer followed by one Walsh layer can reach the comparison on 15 of 16 raw placements if gains are continuous and chosen separately. Reversing the order gives 12 of 16. The reverse order tests the same inputs and power budget.
+
+\textbf{Test 71.} The shared-operator question is stronger. All sixteen encodings must receive the same minimum response with a single map. They are possible addresses of one inventory, not independent mass measurements. A physical rule selecting one encoding would change this test.
+
+\newpage
+\titleline{Why the ceiling is sharp}
+Let $o_p$ be a completed parent of four disjoint quartet indicators $b_{pj}$. The carbon vectors are $y_{pj}=o_p-b_{pj}$. The fixed denominator $d_{pj}=\norm{Ky_{pj}}^2$ uses the Test 45 stored contrast projector. For a two-row contraction $A$ define
+\[
+ r=\min_{p,j}\frac{\norm{Ay_{pj}}^2}{d_{pj}},
+ \qquad
+ t=\frac{2Q_3-Q_4}{Q_3/64}=0.9926244685\ldots .
+\]
+\topic{1 \quad The least cost of a common response}
+The four inputs within each parent have squared lengths 12 and pairwise inner products 8. Different parents are orthogonal. Within a parent the inverse Gram matrix is
+\[
+ G=(4I+8\mathbf{1}\mathbf{1}^{T})^{-1}
+   =I/4-\mathbf{1}\mathbf{1}^{T}/18.
+\]
+Let $s_p=(\sqrt{d_{pj}})_j$ and let $\ell_p$ be the four output lengths. Least-norm interpolation bounds the squared Frobenius norm of $A$ from below. At given lengths, aligning all four outputs within a parent minimizes the cost, since every off-diagonal entry of $G$ is negative. The actual four denominator lists obey $Gs_p>0$ componentwise. Expanding the cost around $\sqrt r\,s_p$ therefore gives
+\[
+ 2\ \ge\ \norm{A}_F^2\ \ge\ \sum_p\ell_p^T G\ell_p
+ \ \ge\ r\sum_p s_p^T Gs_p.
+\]
+The costs $c_p=s_p^TGs_p$ are $0.91671843$ for parent zero and $0.39744859$ for each of the other three. Thus $r\le 2/\sum c_p=0.948287866\ldots$. The bound is attained by choosing directions $(1,0),(0,1),(\sqrt h,\pm\sqrt{1-h})$ with $h=(\sum c_p/2-c_0)/(2c_1)$. The two rows of the minimum-norm lift are then orthonormal.
+
+\topic{2 \quad Why three channels can fit}
+Place parent zero on one axis and the other three at $120^\circ$ intervals in the perpendicular plane. At the target ratio $t$, the minimum-norm lift has squared singular values $tc_0,3tc_1/2,3tc_1/2$, all below one. Within-quartet differences complete the rows to an orthonormal set while preserving every specified response. This explicitly uses $t$ and does not explain a physical origin for the third channel.
+
+\topic{3 \quad Why exact silence changes the answer}
+For $Ao_p=0$ one has $Ay_{pj}=A(y_{pj}-3o_p/4)$. The vector in parentheses has squared norm 3. Any contraction, regardless of channel count, then has
+\[
+ \frac{\norm{Ay_{pj}}^2}{d_{pj}}\le\frac{3}{d_{pj}}\le\frac{45}{47}<t.
+\]
+The zero-output condition is a model assumption. The next physical question is whether a completed parent retains any measurable mixed response.
+
+\medskip
+{\small\sffamily\color{teal}Sources and replication}\par
+{\small M. Wang et al., AME2020, Chinese Physics C 45 (2021) 030003, DOI 10.1088/1674-1137/abddaf. Shell Closure Lab Tests 44--49 and 65--71. The companion archive includes the proofs, inputs, numerical witnesses and \texttt{run\_walsh\_50.py}.}
+\end{document}
