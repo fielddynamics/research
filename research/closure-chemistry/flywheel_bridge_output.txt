@@ -1,0 +1,44 @@
+
+==============================================================================
+  S. The signed read is the flywheel's cycle frame; C is <L> of a p state
+==============================================================================
+  [PASS] S1 2T on the six edges equals the Levi-Civita symbol eps_ijml
+  [PASS] S1 it is a cycle frame: (2T)^T(2T) = G = 4I - J and B(2T) = 0
+  [PASS] S1 it equals the geometry bridge's oriented boundaries d_m, (-1)^m times each triangle   entry for entry, with no sign change
+  [PASS] S2 the collective engine's edge matrix (Dj)_ij = eps_ij(j_k - j_l) is 2T_ijm   D^T D = 8I - 2J, as that README states
+  [PASS] S3 (s_i x s_j).C = 2 sum_m T_ijm (s_m.C): core currents are T applied to the leg reads   so A0 I = B0 (2T) j over the twelve bonds
+  [PASS] S4 C = -i conj(z) x z equals <L> with (L_k)_ab = -i eps_kab on real p orbitals   real z (a real p orbital) carries no current
+  [PASS] S5 the three-leg phasor (0,1,w,w*) gives <L.s0/|s0|> = +1, its conjugate -1   the silent leg is the rotation axis
+  [PASS] S6 j_s = s.C over the eight stellations has no Walsh grade 0, 2 or 3 part   a p pattern on the corners; TetB's rings carry the opposite current
+  [PASS] S6 with C along (1,1,1) the ring currents s.(1,1,1) are the cube's Hueckel spectrum   value at stellation s = adjacency eigenvalue of the Walsh mode labelled by s
+  [PASS] S7 legs + currents read 7 of the 9 real parameters of a p density matrix   kernel = the traceless diagonal (E, e_g-type) quadrupole
+  [PASS] S7 so real p_x, p_y and p_z are indistinguishable to these reads   unit intensity on all four legs, zero current
+  [PASS] S8 adding the Field Origin's six vertex directions (+-e_a) reads the full p density matrix   the octahedral axes see exactly the E part the legs miss
+
+==============================================================================
+  T. Polar and axial frames; equivariance needs no improper symmetry
+==============================================================================
+  [PASS] T1 label permutations act on the legs as T_d, det O = sgn(p)   odd permutations are the improper elements (mirrors, S4)
+  [PASS] T2 T is a pseudo-tensor: T_p(i)p(j)p(k) = sgn(p) T_ijk   the cut frame M is polar (T2); the cycle frame 2T is axial (T1)
+  [PASS] T3 polar-to-axial equivariant maps: none under T_d, a one-dimensional family under T   dims 0, 1; polar-to-polar 1, 1
+  [PASS] T3 Proof 24's L = D M^T/4 satisfies L M = D, L^T L = I3   isometry from the polar legs onto the axial cycle space
+
+==============================================================================
+  U. Transfer to the antipode on the cube, and a chamber split
+==============================================================================
+  [PASS] U1 exp(-i pi A/2) = i * antipode on the cube's corners   every TetA corner goes to the opposite TetB corner
+  [PASS] U2 with a chamber split eps: H^2 = A^2 + eps^2, and the antipode amplitude is   -(3i/4)[sin(W3 t)/W3 - sin(W1 t)/W1], W3 = sqrt(9+eps^2), W1 = sqrt(1+eps^2)
+  [PASS] U3 the antipode probability never exceeds [(3/4)(1/W3 + 1/W1)]^2, which is 1 only at eps = 0   eps = 1: 0.5891; eps = 0 gives i sin^3 t
+
+==============================================================================
+  V. Spin-orbit coupling on the corner register (plan task S1)
+==============================================================================
+  [PASS] V1 the corner-restricted L keeps each Walsh grade; zero on s (1) and f (xyz)
+  [PASS] V1 on p (x,y,z) it is the true l = 1; on t2 (yz,zx,xy) it is minus that   the T-P equivalence with its sign
+  [PASS] V2 on t2 the restricted L obeys [Lx, Ly] = -i Lz   so it is not an angular momentum on the whole register
+  [PASS] V3 agrees with section R: L.(1,1,1) on corner values = -i(K - K~)
+  [PASS] V4 xi L.S: p splits +1/2 (x4), -1 (x2); t2 splits -1/2 (x4), +1 (x2); s, f stay 0   inverted t2 order, as for an effective l = 1 with k = -1
+
+==============================================================================
+  24/24 checks passed
+==============================================================================

@@ -6,7 +6,7 @@
 
 **Status: exploratory [E].** This folder asks what a chemistry model built from three existing pieces of GFD would have to contain, and tests the algebra of each candidate link. The pieces are the Hadamard read ([Proof 26](../../proofs/recursive-field-closure-response/), [Proof 31](../../proofs/hadamard-vortex-return/)), the shell reflection obstruction ([Proof 32](../../proofs/shell-reflection-obstruction/)) and the AQUAL energy with its bound branch ([AQUAL consolidation](../aqual/)). The identities below are exact and checked by script. The physical readings are the framework's and are labelled as readings. No energy in electronvolts is derived here, and no Lean formalisation is included.
 
-[Brainstorm and task list](PLAN.md) · Algebra: [sections A–H](explore_closure_chemistry.py) ([75 checks](verify_output.txt)), [sections I–N](explore_race_bond_ring.py) ([51 checks](race_bond_ring_output.txt)), [sections O–R](explore_signed_read.py) ([36 checks](signed_read_output.txt)) · Data: [depth scan](compare_with_data.py) ([12 checks](compare_output.txt)), [rules with no fitted number](compare_races.py) ([7 checks](compare_races_output.txt))
+[Brainstorm and task list](PLAN.md) · Algebra: [sections A–H](explore_closure_chemistry.py) ([75 checks](verify_output.txt)), [sections I–N](explore_race_bond_ring.py) ([51 checks](race_bond_ring_output.txt)), [sections O–R](explore_signed_read.py) ([36 checks](signed_read_output.txt)), [sections S–V](explore_flywheel_bridge.py) ([24 checks](flywheel_bridge_output.txt)) · Data: [depth scan](compare_with_data.py) ([12 checks](compare_output.txt)), [rules with no fitted number](compare_races.py) ([7 checks](compare_races_output.txt))
 
 ---
 
@@ -16,7 +16,7 @@ The nuclear lab predicts binding energies in MeV. A chemistry model needs more t
 
 | Layer | What chemistry needs | Candidate GFD structure | Tested in |
 |---|---|---|---|
-| READ | orbitals and their labels | the four-point Hadamard read; harmonic polynomials on the frame space $V=\mathbb R^4$; the eight Walsh rows as cubic hybrids; angular momentum about the trigonal axis | C, D, N, R |
+| READ | orbitals and their labels | the four-point Hadamard read; harmonic polynomials on the frame space $V=\mathbb R^4$; the eight Walsh rows as cubic hybrids; angular momentum about the trigonal axis; the flywheel's current read as $\langle\mathbf L\rangle$ of a $p$ shell | C, D, N, R, S, V |
 | SETTLE | fill, screening, shell energy | the constitutive law as an occupation law; the two towers; the pair energy as a race of two clocks | A, B, E, I, J |
 | CLOCK | level spacing and return time | closure-cycle time $dt = r\,ds$; the $s$–$p$ splitting, Harrison's metallic energy, as the read clock | D, G, L |
 | REGISTER | what a closed shell shows | a completed block is a pointer: inventory kept, contrast gone; a filled ring pair carries no current | B, F, N |
@@ -289,6 +289,39 @@ Notation. $X$ holds the three vector Walsh columns $x,y,z$ on the eight corners.
 
 *On the note's closing question.* A graded first-order structure of the kind sought on the 19-site complex is already present on the cube: $A$ is odd under $D$, and $A^2$ within a chamber is $9I-2G$. No map from $K$ to the 19-site complex was found, and none is needed for these results.
 
+### S. The flywheel's reads are a $p$ shell's angular momentum [T, script; E readings]
+
+The [Hadamard flywheel](../hadamard-null-cone-vortex-flywheel/SUSTAINED_TRIFORCE_FLYWHEEL.md) (Stage VII), [Proof 24](../../proofs/flywheel-tetrad-geometry/), [Proof 25](../../proofs/tetrad-flywheel-convergence/), the [collective engine](../vortex-induced-triforce-refinement/collective-engine/) and the [mobile-shell study](../hadamard-null-cone-vortex-flywheel/closure-audit/mobile-shells/) were read for this round. Their objects are rebuilt here from the published definitions; none of those files is changed.
+
+- **The signed read is the flywheel's cycle frame.** On the six unordered label pairs, $2T_{ijm}=\varepsilon_{ijml}$. This matrix has $(2T)^{\mathsf T}(2T)=G=4I-J$ and $B(2T)=0$, and it equals, entry for entry, the oriented triangle boundaries $d_m$ of the [geometry bridge](../vortex-induced-triforce-refinement/collective-engine/geometry-bridge/). On the twelve ordered core bonds it is the collective engine's edge matrix, $(Dj)_{ij}=\varepsilon_{ij}(j_k-j_l)=2\sum_m T_{ijm}\,j_m$. The tensor of the 13 December sixfold study and the boundary frame of Proofs 24 and 25 are the same object.
+- **The core current law is a contraction with $T$.** $(s_i\times s_j)\cdot C=2\sum_m T_{ijm}\,(s_m\cdot C)$. The twelve core currents are $T$ applied to the four leg reads, which is the collective engine's $A_0I=B_0Dj$.
+- **The chirality is $\langle\mathbf L\rangle$.** Stage VII's chirality vector $C=-i\,\bar z\times z$ is the orbital angular momentum of the $p$ state $\sum_a z_a\,p_a$, since $(L_k)_{ab}=-i\varepsilon_{kab}$ on real $p$ orbitals. A real $z$ is a real $p$ orbital and carries no current, the vortex proof's standing wave. The mobile-shell phasor $(0,1,\omega,\bar\omega)$ gives $\langle\mathbf L\cdot\hat s_0\rangle=+1$ and its conjugate $-1$: the silent leg is the axis of an $m=\pm1$ state.
+- **Ring currents are a $p$ pattern on the corners.** The eight mean ring currents $j_s\propto s\cdot C$ form a pure grade-1 Walsh function, and TetB's rings carry the opposite current. With $C$ along $(1,1,1)$ the values $s\cdot(1,1,1)=3-2k$ are the cube's Hückel spectrum (Section R), indexed by the dual corner.
+- **What the reads see.** Take a $p$ shell's density matrix $\rho$, nine real parameters. The four leg intensities $|s_i\cdot z|^2$ and the current vector $C$ fix seven of them: the trace, the $t_2$-type quadrupole and $\langle\mathbf L\rangle$. The kernel is the traceless diagonal quadrupole, of $E$ ($e_g$) type. Real $p_x$, $p_y$ and $p_z$ give unit intensity on every leg and no current, so these reads cannot tell them apart. This is the same blind spot as Section R's: $e_g$ functions vanish on the corners. Adding the intensities along the six vertex directions $\pm e_a$ of the Field Origin's octahedron, the six $F$ sites of Proof 31's graph, supplies exactly the missing part: the three reads together fix all nine parameters.
+
+*Reading [E].* In its collective sector the flywheel is a read of one $p$ shell: the outer rings report $\langle\mathbf L\rangle$ along the eight stellation axes, the core bonds report it through $T$, and the leg intensities report the shell's alignment except its $e_g$ part, which the octahedral directions supply. Stage VII's chirality is an input; in this reading it is the choice of $m_l$, which time reversal leaves open, as the [vortex proof](../../proofs/vortices-of-the-stellated-octahedron/) states.
+
+### T. Polar and axial frames [T, script; E reading]
+
+- **Signs.** Label permutations act on the legs as $T_d$, with $\det O=\operatorname{sgn}p$: the odd permutations are the improper elements. $T$ is a pseudo-tensor, $T_{p(i)p(j)p(k)}=\operatorname{sgn}(p)\,T_{ijk}$. So the cut frame $M$ transforms as $T_2$ (polar, like $x,y,z$ or a dipole) and the cycle frame $2T$ as $T_1$ (axial, like a rotation or $\mathbf L$).
+- **Equivariance.** There is no nonzero $T_d$-equivariant map from the polar to the axial triple, and a one-dimensional family of maps equivariant under the rotation group $T\cong A_4$. Proof 24's $L=DM^{\mathsf T}/4$ is that map carried to the edge space: $LM=D$, $L^{\mathsf T}L=I_3$. This restates Proof 24's sign twist under odd permutations.
+
+*Reading [E].* In molecular optics, an electric dipole (polar) and a magnetic dipole (axial) can share a transition only when the point group has no improper element. That is the group condition for optical rotation (Rosenfeld; Condon). The flywheel's map from geometry to current exists equivariantly under exactly that condition. The flywheel is chiral in this precise sense, and its chirality is still an input.
+
+### U. Transfer to the antipode, and what a chamber split does [T, script; E reading]
+
+- **Perfect transfer.** On the cube's edges $e^{-i\pi A/2}=i\,\mathcal I$: every corner goes to its antipode, so every TetA corner goes to the opposite TetB corner. This is the hypercube's perfect state transfer (Christandl, Datta, Ekert and Landahl 2004).
+- **A chamber split blocks it.** With on-site energies $\pm\epsilon$ on the two chambers, $H^2=A^2+\epsilon^2$, and the antipode amplitude is exactly $-\tfrac{3i}{4}\left[\sin(\Omega_3t)/\Omega_3-\sin(\Omega_1t)/\Omega_1\right]$ with $\Omega_3=\sqrt{9+\epsilon^2}$, $\Omega_1=\sqrt{1+\epsilon^2}$. At $\epsilon=0$ it is $i\sin^3t$. The transfer probability never exceeds $\left[\tfrac34(1/\Omega_3+1/\Omega_1)\right]^2$, which is 1 only at $\epsilon=0$ (0.589 at $\epsilon=1$).
+
+*Reading [E].* This sits beside [Proof 31](../../proofs/hadamard-vortex-return/) and the [core-exchange study](../hadamard-null-cone-vortex-flywheel/closure-audit/core-exchange/), with the opposite sign of result. On cube edges, identical chambers transfer completely and a split forbids it. In Proof 31's graph, where TetB is reached only through the Field Origin, identical chambers cannot give the exact return. The cube's edges are not part of GFD's chamber graphs, so U is a control, not a GFD mechanism. In chemistry it is the difference between an alternant cage and one with two kinds of atom.
+
+### V. Spin–orbit coupling on the corner register (task S1) [T, script; E reading]
+
+- **The restricted $\mathbf L$.** Restricting functions to the corners ($x^2=y^2=z^2=1$) gives an $\mathbf L$ that keeps each Walsh grade. It is zero on the $s$ and $f\,(xyz)$ functions, the true $l=1$ on $p$, and minus that on $t_2\,(yz,zx,xy)$. On $t_2$ it obeys $[L_x,L_y]=-iL_z$, so it is not an angular momentum on the whole register. Its component along $(1,1,1)$ is $-i(K-\tilde K)$, as in Section R.
+- **The splitting.** With spin added, $\xi\,\mathbf L\cdot\mathbf S$ splits $p$ into $+\tfrac12$ (four states) and $-1$ (two), and $t_2$ into $-\tfrac12$ (four) and $+1$ (two). The $s$ and $f$ states stay at zero. The $t_2$ order is inverted, as for an effective $l=1$ with orbital reduction $k=-1$ (Abragam and Bleaney 1970).
+
+*Reading [E].* The register carries the standard spin–orbit pattern and supplies the model's first operator involving spin. It gives no value of $\xi$: that needs the radial average of $(1/r)\,dV/dr$, and the register has no radial coordinate. The radius belongs to the race and clock layers (Sections G and I).
+
 ---
 
 ## Premises
@@ -299,6 +332,7 @@ Notation. $X$ holds the three vector Walsh columns $x,y,z$ on the eight corners.
 - **Standard quantum mechanics** supplies the hybrid-basis Hamiltonian in D and the radial equation in G. GFD has not derived either.
 - **Proof 23's dictionary** from addresses to connection slots is $A_4$-equivariant only. The $SO(4)$ statements in C and K concern the tensor spaces, not the Triforce addresses.
 - **Slater orbitals and direct terms.** Section I uses Slater and hydrogenic orbitals and the direct Coulomb term only. Exchange and orthogonality between shells are left out.
+- **The flywheel's collective sector.** Section S uses Stage VII's inversion-even ansatz and its bond-current laws as published. It says nothing about states outside that sector.
 - **The added assignment.** Sections N to R use the study's assignment of one ordered bit pair per Cartesian axis. As the study says, this is added: the repository's face, child and grandchild labels have a different geometric meaning.
 
 ## What this does not establish
@@ -312,7 +346,9 @@ Notation. $X$ holds the three vector Walsh columns $x,y,z$ on the eight corners.
 - No new chemical prediction from Sections O to R. The T–P equivalence, the ring current, the pairing theorem and the crystal-field selection rules are standard. What is recorded is that one operator of the study, with its dual, expresses them on the cube's corners.
 - No physical torsion. Section Q's identification of $T$ with a torsion component is an identity of index patterns under a direct labelling.
 - The read clock $t=\pi\hbar/|\varepsilon_s-\varepsilon_p|$ takes the splitting as an input.
-- The identities in C, D, F and G are results of Fock, Coulson, Grover, Hurwitz, Unsöld, Sundman, and Kustaanheimo and Stiefel. Those in I, L and N rest on Slater, Layzer, Harrison, Patterson, Hückel and Kimball, and those in P and R on Molien, Hitchin, Griffith, Abragam and Bleaney, and Coulson and Rushbrooke. No novelty is claimed for them. The algebra particular to this note is in A, B, J, K and Q, and in the Catalan and race forms of I.
+- The identities in C, D, F and G are results of Fock, Coulson, Grover, Hurwitz, Unsöld, Sundman, and Kustaanheimo and Stiefel. Those in I, L and N rest on Slater, Layzer, Harrison, Patterson, Hückel and Kimball, those in P and R on Molien, Hitchin, Griffith, Abragam and Bleaney, and Coulson and Rushbrooke, and those in S to V on Rosenfeld, Condon and Christandl and co-workers. No novelty is claimed for them. The algebra particular to this note is in A, B, J, K, Q and S, and in the Catalan and race forms of I.
+- No new chemical prediction from Sections S to V. That $-i\bar z\times z$ is $\langle\mathbf L\rangle$, the optical-rotation condition, hypercube transfer and the $t_2$ spin–orbit order are standard. What is recorded is that the flywheel's objects are these, and that the sixfold study's tensor is the flywheel's cycle frame.
+- No dynamics. Section S identifies what the flywheel's reads measure; it does not show that a field prepares a $p$ shell or chooses its $m_l$.
 - Nothing here bears on $G$, $a_0$, or the galactic tests.
 - The coincidence that the invariant grades 1, 4, 16 equal $n^2$ at $n=1,2,4$ is a count. Section K shows the grades are $1$, $V$, $V\otimes V$, which is not the Coulomb shell.
 
@@ -324,12 +360,13 @@ From this folder, with Python 3.10 or later, NumPy, SciPy and SymPy:
 python3 -B explore_closure_chemistry.py     # 75 checks, sections A-D and F-H
 python3 -B explore_race_bond_ring.py        # 51 checks, sections I-N
 python3 -B explore_signed_read.py           # 36 checks, sections O-R
+python3 -B explore_flywheel_bridge.py       # 24 checks, sections S-V
 python3 -B compare_with_data.py             # 12 checks, section E (depth scan)
 python3 -B compare_races.py                 #  7 checks, section E (rules with no fitted number; about 40 s)
 ```
 
-The two comparison scripts import the harness and data of [`research/atomic-properties/`](../atomic-properties/). The five check counts are separate suites and are not to be added to the proof totals.
+The two comparison scripts import the harness and data of [`research/atomic-properties/`](../atomic-properties/). The six check counts are separate suites and are not to be added to the proof totals.
 
 ## Sources
 
-Fock (1935) on the hydrogen atom's $SO(4)$; Madelung (1936) and Janet (1929) on $n+l$ filling; Unsöld (1927); Slater (1930); Coulson (*Valence*, 1952) on hybrid directions; Clementi and Raimondi (1963) for effective charges; Kustaanheimo and Stiefel (1965); Sundman (1912); Grover (1996); Hurwitz (1919) on integral quaternions; Bekenstein and Milgrom (1984) for AQUAL; Famaey and Binney (2005) for the simple function; Clementi, Raimondi and Reinhardt (1967); Layzer (1959) for the screened hydrogenic model; Harrison (1980) for the bond-orbital model; Patterson (1934); Hückel (1931); Kimball (1940) on directed valence; Coulson and Rushbrooke (1940) for the pairing theorem; Griffith (1961) and Abragam and Bleaney (1970) for the T–P equivalence; Hitchin (2000) for 3-forms in six dimensions. Repository sources are linked in the text.
+Fock (1935) on the hydrogen atom's $SO(4)$; Madelung (1936) and Janet (1929) on $n+l$ filling; Unsöld (1927); Slater (1930); Coulson (*Valence*, 1952) on hybrid directions; Clementi and Raimondi (1963) for effective charges; Kustaanheimo and Stiefel (1965); Sundman (1912); Grover (1996); Hurwitz (1919) on integral quaternions; Bekenstein and Milgrom (1984) for AQUAL; Famaey and Binney (2005) for the simple function; Clementi, Raimondi and Reinhardt (1967); Layzer (1959) for the screened hydrogenic model; Harrison (1980) for the bond-orbital model; Patterson (1934); Hückel (1931); Kimball (1940) on directed valence; Coulson and Rushbrooke (1940) for the pairing theorem; Griffith (1961) and Abragam and Bleaney (1970) for the T–P equivalence; Hitchin (2000) for 3-forms in six dimensions; Rosenfeld (1928) and Condon (1937) on optical rotation; Christandl, Datta, Ekert and Landahl (2004) on perfect state transfer. Repository sources are linked in the text.

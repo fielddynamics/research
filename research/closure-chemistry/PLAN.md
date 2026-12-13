@@ -89,8 +89,12 @@ Each idea is marked **tested** (in this folder), **open**, or **parked**.
 | T20 | The follow-on note's claims, one by one | Operator algebra confirmed; three statements corrected; the sextic is not a GFD potential | O1–O11, P1–P8 |
 | T21 | What the tensor is on the register | The unique sign vector of $S_4$; witness of Proof 23's obstruction; in Proof 26's top invariant grade | Q1–Q10 |
 | T22 | What $K$ and its dual are in chemistry (was R4) | $K-\tilde K=iL$, the ring current; T–P equivalence; pairing theorem; Walsh pairs as bonds | R1–R7 |
+| T23 | The flywheel's objects against the register | $2T$ is the flywheel's cycle frame and core-current kernel; Stage VII's $C$ is $\langle\mathbf L\rangle$ of a $p$ shell; legs and currents miss only the $e_g$ part, which the octahedral directions supply | S1–S8 |
+| T24 | Polar and axial frames | Cut frame $T_2$, cycle frame $T_1$; equivariant map only without improper symmetry (optical-rotation condition) | T1–T3 |
+| T25 | Transfer to the antipode on cube edges | Perfect at $\epsilon=0$; exact amplitude and bound with a chamber split | U1–U3 |
+| T26 | Spin–orbit on the corner register (was S1) | $p$: $+\tfrac12,-1$; $t_2$ inverted; $s$, $f$ zero; no value of $\xi$ | V1–V4 |
 
-Check labels E13–E19 are in [`compare_races.py`](compare_races.py); I–N are in [`explore_race_bond_ring.py`](explore_race_bond_ring.py); O–R are in [`explore_signed_read.py`](explore_signed_read.py).
+Check labels E13–E19 are in [`compare_races.py`](compare_races.py); I–N are in [`explore_race_bond_ring.py`](explore_race_bond_ring.py); O–R are in [`explore_signed_read.py`](explore_signed_read.py); S–V are in [`explore_flywheel_bridge.py`](explore_flywheel_bridge.py).
 
 ### Next, in order of value
 
@@ -115,9 +119,19 @@ Tasks N2, N4 and N5 of the first list are settled (see T13, T15, T17 above and t
 **R5. Tie $K$ to the 19-site complex, or drop the wave proposal.** *No link found (T20, check O9). The graded first-order structure exists on the cube itself (R4, R5 of Section R). Recommended: drop the 19-site proposal.*
 - The summary sheet proposes $D=d+\delta$ on the 19 sites as an evolution operator. $K$ lives on cube corners. A link needs a map from corner pairs to the complex under which $K$ is a piece of $D$. If none exists, the two are separate objects.
 
-**S1. Spin–orbit coupling on the corner register.**
+**S1. Spin–orbit coupling on the corner register.** *Settled (T26): the register carries the standard pattern, with the $t_2$ order inverted. It supplies no spin–orbit constant.*
 - Section R gives $\mathbf L\cdot(1,1,1)$ on the $p$ and $d$ triples. Add spin, form $\zeta\,\mathbf L\cdot\mathbf S$ with the T–P sign, and check the known splitting of a $t_{2g}$ shell into $j_{\rm eff}=\tfrac12$ and $\tfrac32$ against the splitting of $p$ into $j=\tfrac12,\tfrac32$ with the order reversed.
 - This is a check that the register carries the standard result, and it supplies the first operator in the model that involves spin.
+
+**F1. A complete read of a $p$ shell on Proof 31's graph.**
+- Section S shows that the four leg intensities, the current read and the six octahedral directions together fix a $p$ shell's density matrix. Proof 31's 15-site graph has exactly these sites (four $A$, four $B$, six $F$, the centre).
+- Test whether its exact return $e^{-i\pi H}$ maps a prepared $p$ state to one whose site intensities and bond currents give back $\rho$, and whether the identical-chamber obstruction removes any of the three reads.
+
+**F2. Transfer through the core with a chamber split.**
+- Section U gives the exact bound on cube edges. Compute the same antipode transfer through the Field Origin only (the core-exchange graph), with on-site $\pm\epsilon$, and compare its mismatch law with $4g_A^2g_B^2/(g_A^2+g_B^2)^2$.
+
+**F3. What chooses $m_l$.**
+- In Section S the flywheel's chirality is the choice of $m_l$. Stage VII takes it as an input. Find whether any conservative term in the published models breaks time reversal, or whether an external field must; a clean "external only" closes the question.
 
 **S2. Ring currents against measured anisotropy.**
 - With $K-\tilde K$ as the current operator, compute the London ring-current susceptibility of the six-ring and compare its ratio to cyclobutadiene's and to the measured diamagnetic anisotropy of benzene. State the Hückel prediction first; the framework adds nothing to it unless a share law enters.
