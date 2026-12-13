@@ -82,6 +82,7 @@ PROGRAMS = [
     ("test-70-two-layer-bounds", "test_layers.py"),
     ("test-71-common-response", "test_common.py"),
     ("test-72-third-channel", "test_sweeps.py"),
+    ("test-73-stored-rank", "test_rank.py"),
 ]
 
 

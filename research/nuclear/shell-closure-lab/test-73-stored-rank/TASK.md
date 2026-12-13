@@ -1,0 +1,3 @@
+# Test 73 · How many response components survive the native read?
+
+Use the same 16 carbon labels and retain the four completed controls. Compare raw, rotation-averaged and stored preparations with the original denominators. Determine the minimum real output count for a single linear contraction meeting the Test 71 target on all carbon placements. Use exact rank and trace bounds, with constructions when available. Separate power retained by construction from energy predicted independently. Test whether high carbon retention would require measurable output on completed parents. This is a retrospective stress test of the existing model, with no new energy fit except explicitly labeled feasibility witnesses.

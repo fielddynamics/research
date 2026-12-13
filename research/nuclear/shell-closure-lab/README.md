@@ -1,12 +1,14 @@
 # Nuclear Shell Closure Lab
 
-**Seventy-two completed tests · AME2020 · 2,548 nuclei across 110 elements**
+**Seventy-three completed tests · AME2020 · 2,548 nuclei across 110 elements**
 
 [Tetrahedral rotation](test-09-tetrahedral-phase/) · [Third-turn bound](test-10-third-turn-bound/) · [Tin-132 figure](test-09-tetrahedral-phase/tetrahedral-phase.pdf) · [Data sources](data/SOURCES.md) · [Verification task](TASK.md) · [Completed tasks 11–15](NEXT_TEST.md)
 
 **Tests 21–25** · [One-page report](shell-lab-21-25.pdf) · [Plan and findings](TETB_PLAN.md) · [Frozen analysis](test-25-chamber-transfer/PROTOCOL.md)
 
 **[Field closure and BBP synthesis](CLOSURE_AND_BBP.md)** · [Original plan for Tests 21–25](reports/original-plan-21-25.md) · [Combined report for Tests 30–33](reports/axis-and-mev-30-33.pdf)
+
+**[Test 73 · Minimum output dimensions](test-73-stored-rank/)** · The same threshold needs 3 real outputs on raw inputs, 4 after averaging, and 6 after storage.
 
 **[Test 72 · The native third channel](test-72-third-channel/)** · Three distinct grade probes see one independent carbon signal. Rotation averaging removes the 120-degree parent plane.
 
@@ -235,6 +237,6 @@ From the repository root run the following command with NumPy, SciPy, SymPy and 
 python research/nuclear/shell-closure-lab/run_lab.py --plot
 ~~~
 
-The [runner](run_lab.py) starts from the input tables in a temporary directory, runs all 72 tests in order and compares 211 numerical files byte for byte. It also checks the formats of 68 regenerated figures and three summary PDFs ([11–15](make_summary.py), [21–25](make_chamber_summary.py), [26–28](make_energy_summary.py)) and local links. The original files stay intact. Omit **--plot** to skip rendering. The recorded environment used Python 3.12.14, NumPy 2.3.5, SymPy 1.14.0 and Matplotlib 3.10.8. Different numerical libraries can change last-digit rounding.
+The [runner](run_lab.py) starts from the input tables in a temporary directory, runs all 73 tests in order and compares 213 numerical files byte for byte. It also checks the formats of 68 regenerated figures and three summary PDFs ([11–15](make_summary.py), [21–25](make_chamber_summary.py), [26–28](make_energy_summary.py)) and local links. The original files stay intact. Omit **--plot** to skip rendering. The recorded environment used Python 3.12.14, NumPy 2.3.5, SymPy 1.14.0 and Matplotlib 3.10.8. Different numerical libraries can change last-digit rounding.
 
 Each folder has a lab record, executable calculation and numerical evidence. Tests 01–03 include the underlying research notes and figures. Tests 04–06 verify selected findings from Test 03 through separate calculations on its mass and gap rows. Tests 07–08 decompose the same residuals and propagate nine published mass uncertainties. Tests 09–10 compare geometric phase hypotheses and derive conditional bounds. Tests 11–15 distinguish geometry, current, spectral counts and mass predictions. Tests 16–19 map the complete set of contrasts and check transfer across elements and parity groups. These are checks of the same evaluation. Tests 20–23 investigate contact geometry, boundary response and species placement. Tests 24–25 check the resulting one-sector law against AME2020. Tests 26–28 examine charge correlations, the MeV conversion and equilibrium rearrangement. Tests 55–62 import the inherited Stage VII graph, which requires SciPy. The [template](TEMPLATE.md) records how to document a new test.
