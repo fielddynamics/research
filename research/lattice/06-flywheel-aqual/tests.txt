@@ -1,0 +1,23 @@
+40 det(l I-M) = -10*g**3 - 130*g**2*l - 79*g**2 - 40*g*l**2 + 140*g*l + 38*g + 40*l**3 + 436*l**2 - 164*l - 312
+Resultant / 2560 = 1305625*g**6 - 6388750*g**5 + 22300625*g**4 - 49450540*g**3 + 104076959*g**2 - 166705518*g + 44558199
+One derivative zero in [0,2]. Gain bracket 0.324122394753 0.324122394754
+Read bracket 0.19340457425900687 0.19340457425971896
+Certified signs, nonzero ring and core coefficients on (0,2).
+500 energy comparisons, five zero-circulation minima and full-space controls.
+lower 252 states, max normalized residual 1.4129360690874202e-14 max relative conditional flux error 2.1475891504862196e-11
+upper 156 states, max normalized residual 1.0739314771545882e-11 max relative conditional flux error 4.142461921819908e-11
+Full normalized central current equals -T1 in chamber order.
+Harmonicity condition: 2*(-a**2*b*y + a**2*c*z + a*b**2*x - a*c**2*x - b**2*c*z + b*c**2*y)
+All-time upper bound on individual ring bond correction fraction: 28*sqrt(22)/219 0.5996878597034522
+18 full graph snapshots, 1500 nonempty-core directional probes.
+Max absolute cubic error 7.66053886991358e-15
+Full normalized central current equals -T1 in chamber order.
+Harmonicity condition: 2*(-a**2*b*y + a**2*c*z + a*b**2*x - a*c**2*x - b**2*c*z + b*c**2*y)
+All-time upper bound on individual ring bond correction fraction: 28*sqrt(22)/219 0.5996878597034522
+Frame, transverse null, two completions and determinants verified.
+Projected and rotated cubics differ exactly by the zonal harmonic.
+Vacancy conjugate, energy, tangent and unbounded branch verified.
+Exact 33-site triplet, occupation 2/77, overlap 59/308.
+Squared transverse leakage per unit squared gain change: 39339/11858
+800 static flux and tangent checks. Max flux error 2.0097183471152322e-14
+Alternate cost and off-stationary scaling controls passed.

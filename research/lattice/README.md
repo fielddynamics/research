@@ -103,3 +103,7 @@ Source parity turns the chamber commutator into the quadratic inner-to-outer sig
 **Study 05** · [AQUAL on the transverse lattice](05-aqual-contours/README.md) · [PDF](05-aqual-contours/contours.pdf) · [Nonlinear results](05-aqual-contours/nonlinear.csv)
 
 The ordinary tetrahedral and circulation drives exchange the long and short axes of the weakly deformed equipotential. A third direction at 15 degrees distinguishes the nonlinear AQUAL solutions from the opposed-channel contour even after the two extreme radii agree. The note separates exact sign results from numerical evidence.
+
+**Study 06** · [The Hadamard flywheel and static AQUAL](06-flywheel-aqual/README.md) · [Proof](06-flywheel-aqual/flywheel.pdf) · [Stationary states](06-flywheel-aqual/branches.csv)
+
+The lower collective branch supports every positive overlap ratio and minimizes the vertex energy at fixed intensity in the balanced sector. Ring currents complete the transverse rotation to a three-dimensional isometry. The proof gives necessary and sufficient conditions for the local settlement model to yield static AQUAL and identifies the remaining physical assumptions.

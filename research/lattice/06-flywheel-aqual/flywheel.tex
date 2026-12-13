@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor,geometry,fancyhdr,microtype}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=23mm,headheight=15pt}
+\definecolor{navy}{HTML}{143451}\definecolor{sea}{HTML}{006D72}
+\definecolor{pale}{HTML}{EBF5F4}\definecolor{ink}{HTML}{1E3343}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={The Hadamard flywheel and static AQUAL},pdfauthor={Field Dynamics Research | Lattice Study 06}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{navy}FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\small\sffamily\color{sea}LATTICE \enspace / \enspace 06}
+\fancyfoot[L]{\small\sffamily\color{navy}Mathematical research note \enspace / \enspace 13 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\setlength\parindent{0pt}\setlength\parskip{5.5pt}
+\newcommand{\titleline}[2]{{\sffamily\bfseries\color{sea}\small #1\par}\vspace{2pt}{\sffamily\bfseries\color{navy}\LARGE #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{sea}#1\par}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt}{#1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\prf}{\textbf{Proof.} }
+\newcommand{\qed}{\hfill$\square$}
+\begin{document}\color{ink}
+\titleline{01 \enspace / \enspace PRINCIPAL RESULTS}{The Hadamard flywheel and static AQUAL}
+{\large\itshape Which stationary states can carry the field response, and when does a four-face measurement give the field equation?}\par
+The sustained flywheel has eight outer rings, eight central faces and a scalar centre. Its currents can encode a direction. Its published nonlinear vertex already contains a saturating gain. We ask whether the two can operate together across the full range of the simple AQUAL law
+\[
+ x=\nabla\Phi/a_0,\qquad r=|x|,\qquad \mu(r)=\frac{r}{1+r},\qquad
+ \mathcal F(x)=\mu(r)x .
+\]
+\boxnote{\textbf{Theorem A \enspace / \enspace Stationary realization.}
+At positive overlap in the balanced collective sector of the existing nonlinear model with vertex parameter $t=1$, the lowest of three eigenbranches realizes every $r>0$ as a stationary overlap ratio. It minimizes the energy in that sector at its own norm. The upper branch containing the original witness exists only for $r>0.193404574259\ldots$ on this sheet.}
+\begin{center}
+\includegraphics[width=.99\linewidth]{branches.png}
+\end{center}
+{\small The dots compare the two branches at $r=1$. For the same response $\mu=1/2$, the lower mode places $86.77\%$ of its intensity in the core and the upper mode places $2.60\%$ there. The dashed line marks the divergence of the upper branch's required norm from the right. Curves join tested model states.}
+\sub{Theorem B \enspace / \enspace A criterion for the field equation}
+Within a local model with linear drive and one radial unit capacity, the reduced energy equals simple static AQUAL \emph{if and only if} the drive preserves length and the vacancy cost is $-b-\log(1-b)$. The core rotation misses one direction. The outer rings supply the projector that restores it.
+\sub{What is conditional}
+The graph supplies stationary states. We define how to read a field from them. The theorem on the continuum action separately assumes the work coupling of Proof 27. Neither statement derives a spatial gradient, its source, or a gravitational scale from an isolated oscillator. The result concerns one interpolation law in AQUAL.
+\newpage
+\titleline{02 \enspace / \enspace THE FINITE MODEL}{Two measurements of the same state}
+Let $S$ have rows $s_i=(+++),(+--),(-+-),(--+)$ with signs read as unit numbers. Then $T=S/2$ satisfies $T\T T=I_3$ and $TT\T=P=I_4-\one\one\T/4$. Its range is the three-dimensional contrast space $\mathcal V=\one^\perp$. This is the four-face Hadamard map.
+\sub{The balanced, single-polarization sector}
+Take a complex unit vector $z$, $q=Sz$, $C=-i\bar z\times z$. In the code normalization, the two chambers have identical outer and central amplitudes
+\[
+ \psi^\pm_{ij}=(u q_i+v q_j)/\sqrt8\quad(i\ne j),\qquad
+ y^\pm_i=wq_i/\sqrt8,\qquad \psi_O=0 .
+\]
+Write $d=(u,v,w)\T$. The intensity is $d^\dagger Gd$ and the core intensity is $N_c=|w|^2$. The Stage VII paper instead multiplies these amplitudes by $\sqrt{3/8}$ for its initial coefficient vector. We use the repository's \texttt{embed} convention throughout.
+\[
+ G=\begin{pmatrix}3&-1&0\\-1&3&0\\0&0&1\end{pmatrix},\
+ M(g)=\underbrace{\begin{pmatrix}-2&1&-2\\0&1&0\\-6&2&-99/10\end{pmatrix}}_{M_0}
+ +g\underbrace{\begin{pmatrix}0&-1/2&0\\-1/2&0&-1\\1&-3&1\end{pmatrix}}_{M_1}.
+\]
+On all 33 sites write $H(g)=H_0+gV$ as in the constitutive vertex. Substituting the amplitudes gives $H(g)E_z=E_z M(g)$ and $E_z^\dagger E_z=G$, where $\psi=E_z d$. The reduction holds independently in each of the three spatial columns. $GM$ is symmetric. The linear Stage VII witness takes $g=1$.
+\sub{The current identity}
+Use the directed bond convention $I_{ab}=2H_{ab}\operatorname{Im}(\psi_a\bar\psi_b)$. Let $J$ be the positive-to-negative central block and $j_i$ the three-bond mean around positive ring $i$. With outward cyclic order, the opposite chamber gives $-j$. Then
+\[
+ \boxed{\quad J_{ij}=\frac{g N_c}{8}(s_i\times s_j)\cdot C,\qquad
+ J=-\frac{gN_c}{2}T[C]_\times T\T,\qquad j=\frac{|v|^2}{6}SC .\quad}
+\]
+\prf $2\operatorname{Im}(\bar q_i q_j)=(s_i\times s_j)\cdot C$. Central edges have weight $-g$ for distinct indices. Their diagonal currents vanish. The common offset $u q_i$ cancels in the cyclic sum of imaginary products. For cyclic remaining indices $a,b,c$, the sum $s_a\times s_b+s_b\times s_c+s_c\times s_a=4s_i$. Ring edges have weight $-1$. Dividing by three gives the stated mean. \qed
+
+$J\one=0$. This is an internal circulation. A field flux through physical space needs a further identification. Circular polarization $z=(e+i n\times e)/\sqrt2$, for orthogonal unit $e,n$, gives $C=n$ and makes $S\T j$ point along $n$ whenever $v\ne0$.
+\newpage
+\titleline{03 \enspace / \enspace THEOREM A}{Which stationary states actually exist?}
+Use the previously proposed vertex at $t=1$. Its registered overlap, energy and gain are
+\[
+ \chi=\frac{59}{308},\quad U=\tfrac12\psi^\dagger V\psi,\quad L(s)=s-\log(1+s),\quad
+ \HH=\psi^\dagger H_0\psi+4\chi L(|U|/\chi),\qquad g=\frac{2U}{\chi+|U|}.
+\]
+Thus $i\dot\psi=H(g)\psi$. On $U>0$, put $r=U/\chi$ so $0<g=2r/(1+r)<2$. This gain is an input of the nonlinear model. The issue is whether stationary states can sustain the presumed overlap.
+\sub{Exact reduction to a sign test}
+For an ordered eigenvalue $\ell_k(g)$ of $M(g)$ choose a real eigenvector $d_k$ of unit $G$-norm. Differentiating the eigenvalue equation gives
+\[
+ h_k=\tfrac12 d_k\T GM_1 d_k=\tfrac12\ell_k'(g),\qquad
+ \psi(\tau)=\sqrt{N}\,E_zd_k\,e^{-i\ell_k\tau},\qquad N=\frac{\chi r}{h_k}.
+\]
+Indeed $U=N h_k$, hence a positive finite norm exists exactly for $h_k>0$. Use $p=40\det(\ell I-M)$, where
+\begin{align*}
+ p={}&40\ell^3+(436-40g)\ell^2+(-130g^2+140g-164)\ell\\
+ &-10g^3-79g^2+38g-312 .
+\end{align*}
+Sturm counts on $[0,2]$ give zero roots of $\operatorname{disc}_\ell p$ and one root of $\operatorname{Res}_\ell(p,p_g)$. The latter divided by 2560 is
+\begin{align*}
+ R(g)={}&1305625g^6-6388750g^5+22300625g^4-49450540g^3\\
+        &+104076959g^2-166705518g+44558199.
+\end{align*}
+The root lies between $0.324122394753$ and $0.324122394754$. Evaluating $-p_g/(2p_\ell)$ at the three isolated ordered roots gives the following exact signs. The accompanying script uses rational intervals throughout.
+\begin{center}
+\begin{tabular}{lccc l}
+\toprule Branch & $g=0$ & $g=1$ & $g=2$ & Allowed positive overlap ratio\\\midrule
+Lower & $+$ & $+$ & $+$ & Every $r>0$\\
+Middle & $-$ & $-$ & $-$ & None\\
+Upper & $-$ & $+$ & $+$ & $r>r_c=g_c/(2-g_c)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Simplicity keeps the branches continuous. The upper sign change accounts for the only possible zero. At $g_c$ a positive overlap would require infinite norm. This proves the stated range, with $0.1934045742590<r_c<0.1934045742598$. \qed
+\newpage
+\titleline{04 \enspace / \enspace VARIATIONAL SELECTION}{The lower branch minimizes the energy}
+\textbf{Proposition.} In the balanced collective subspace (all three polarizations), at each fixed intensity $N>0$ there is a unique lower-branch overlap ratio. Its stationary triplet gives precisely the constrained minima of $\HH$ in this subspace.
+\sub{Existence at every intensity}
+The smallest eigenvalue of the Hermitian pencil in the $G$ metric is the minimum of affine Rayleigh quotients. It is concave in $g$. Hence $h_{\rm low}>0$ is nonincreasing. As $g$ rises from 0 to 2, $r=g/(2-g)$ rises from zero to infinity. Thus $N=\chi r/h_{\rm low}$ is strictly increasing from zero to infinity. Simplicity on the closed interval gives finite, positive endpoint values of $h_{\rm low}$.
+\sub{An energy inequality without a small-oscillation approximation}
+Fix that lower solution $\psi_*$ and its gain $g$. Write $F(U)=4\chi L(|U|/\chi)$. Since $F$ is strictly convex and $F'(U_*)=2g$, every collective state $\varphi$ of the same norm obeys
+\begin{align*}
+ \HH(\varphi)-\HH(\psi_*)&=
+ \varphi^\dagger(H(g)-\ell_{\rm low} I)\varphi\\
+ &\quad +F(U_\varphi)-F(U_*)-2g(U_\varphi-U_*)\ \geq\ 0 .
+\end{align*}
+The first term is nonnegative by spectral ordering and the second line by convexity. Equality requires the lower eigenspace, where every polarization at this norm has the prescribed overlap. This proves the proposition. The full graph has additional modes outside this sector. No relaxation mechanism is assumed. \qed
+\sub{Can one actually read the direction?}
+For $e_i$ a coordinate row of $d=(u,v,w)\T$, the determinants of the three stacked rows $e_i,e_iM,e_iM^2$ are
+\[
+ \det O_v=g^2(10g-31)/20,\qquad \det O_w=4g(g^2-2g+8).
+\]
+Both are nonzero on $(0,2)$. If an eigenvector had a zero in the indicated coordinate, all three rows would annihilate it, a contradiction. Thus both measurements on page 2 are available at every positive ratio for circular preparation.
+\boxnote{\textbf{Conditional vector realization.} Define $n=S\T j/|S\T j|$ and assign the local input $x=(U/\chi)n$. Then the observable $(U/\chi)(g/2)n$ equals $\mu(|x|)x$. Every nonzero $x$ is attainable on the lower family. At zero intensity the flux extends by zero.}
+The gain already encodes the rational law. The independent result is existence across the whole range. Real polarization can have $C=0$ at the same energy. No minimization here chooses a circular polarization or aligns it with an external gradient.
+\newpage
+\titleline{05 \enspace / \enspace THE HADAMARD FRAME}{Restoring the missing direction}
+Suppose $C\ne0$, $N_c>0$, $g>0$ and $v\ne0$. For $n=C/|C|$ form
+\[
+ A=\frac{-2J}{gN_c|C|}=T[n]_\times T\T,\qquad
+ Q=\frac{jj\T}{j\T j}=Tnn\T T\T .
+\]
+The central current by itself gives $ATp=T(n\times p)$ for any real probe $p$. In particular $(AT)\T AT=I-nn\T$. It misses exactly the axial component. If $p=n$, the true AQUAL target at unit strength is $n/2$. The uncompleted map yields no correction and leaves the entire $n$ in the model on page 6.
+\sub{The unique orientation-preserving completion}
+Since $[n]_\times^2=nn\T-I$, we have $A^2=Q-P$, $AQ=QA=0$. Therefore
+\[
+ \boxed{\quad B=(A+Q)T=T\big([n]_\times+nn\T\big),\qquad B\T B=I.\quad}
+\]
+On $n^\perp$ this is the prescribed quarter turn. An isometry agreeing there must send $n$ to one of $\pm Tn$. Relative to $T$ only the positive sign has determinant $+1$. This proves uniqueness with that orientation and transverse action. The axis projector can also be inferred from $P+A^2$. The rings measure it independently.
+\sub{A regular alternative through an empty core}
+If an auxiliary frame is transported by $\dot U_f=-\gamma J U_f$, $U_f(0)=I_4$, then $U_f\T U_f=I$ and $U_f\one=\one$ by skew symmetry and the zero row sums. For fixed axis, $U_f T=T R_n(\theta)$, where $R_n$ is a spatial rotation and
+\[
+ \theta=\frac{\gamma}{2}\int_0^\tau g(s)N_c(s)|C(s)|\,\dd s .
+\]
+At $\theta=\pi/2$ this gives $B$. Every angle preserves length. In the original circular stationary witness $N_c=2/77$ and $g=1$, hence $\theta=\gamma\tau/77$. This transport is a proposed readout with arbitrary rate $\gamma$, separate from the Schrödinger evolution. It avoids dividing by a vanishing current.
+\sub{Why scaling the familiar witness fails}
+Let $E$ be the isometric embedding of the original upper triplet at $g=1$, with coefficient ratio $(1/3,1,-4/15)$. Direct rational multiplication gives
+\[
+ E^\dagger V E=2\chi I,\qquad
+ E^\dagger V(I-EE^\dagger)VE=\frac{39339}{11858}I .
+\]
+Scaling to $\sqrt r\,Ez$ gives the requested gain. The part of $H(g)Ez$ outside this triplet has squared norm $(g-1)^2\,39339/11858$. It vanishes only at $r=1$ for positive $r$. The changing eigenvectors on page 3 are essential.
+\newpage
+\titleline{06 \enspace / \enspace THEOREM B}{When the static field equation follows}
+At each point prescribe a linear map $B:\R^3\to\mathcal V$ independent of the trial input $x$. A local variable $q\in\mathcal V$ has $|q|<1$, with no spatial derivative cost. Take $W\in C^2[0,1)$ with $W(0)=W'(0)=0$, $W''>0$ and $W'(1^-)=\infty$. Adopt the work coupling used in collective tetrad settlement (Proof 27).
+\[
+ \mathcal E_B(x)=\min_q\left\{\tfrac12 |x|^2-q\cdot Bx+W(|q|)\right\}.
+\]
+\boxnote{\textbf{Equivalence.} For all $x$ one has $\mathcal E_B(x)=r^2/2-r+\log(1+r)$, $r=|x|$, precisely when $B\T B=I$ and $W(b)=-b-\log(1-b)$. Equivalently the field derivative is $\mu(r)x$ everywhere.}
+\sub{Necessity}
+By Cauchy--Schwarz the optimizer points along $Bx$ when nonzero. Set $s=|Bx|$ and $L_W(s)=\sup_{0\le b<1}(bs-W(b))$. Its derivative is $(W')^{-1}(s)$, increasing from zero to one. Then $\mathcal E_B=r^2/2-L_W(s)$. For $x=tp$ with $|p|=1$, differentiating the required correction yields
+\[
+ |Bp|\,L_W'(t|Bp|)=\frac{t}{1+t}.
+\]
+A zero $Bp$ is impossible. Letting $t\to\infty$ gives $|Bp|=1$ in every direction. Polarization gives $B\T B=I$. Inverting $L_W'(s)=s/(1+s)$ yields $W'(b)=b/(1-b)$. Integration fixes $W$ uniquely. Equality of field derivatives also fixes the energy because both vanish at zero.
+\sub{Sufficiency and variation}
+For this cost, $L_W=L$ and $q_*=Bx/(1+r)$, also at $x=0$. Thus $\mathcal E_B=r^2/2-L(r)$ and $\partial_x\mathcal E_B=x-B\T q_*=\mu(r)x$. Its tangent for $r>0$ is
+\[
+ \mu(r)I+\frac{xx\T}{r(1+r)^2}.
+\]
+It has two eigenvalues $\mu$ and one $r(r+2)/(1+r)^2$, extending by zero at the origin. Integrate $a_0^2\mathcal E_B(\nabla\Phi/a_0)/(4\pi G_{\rm N})+\rho\Phi$ over space. A compactly supported variation and integration by parts give the static weak equation
+\[
+ \boxed{\nabla\cdot\big[\mu(|\nabla\Phi|/a_0)\nabla\Phi\big]=4\pi G_{\rm N}\rho .}
+\]
+This step assumes a potential, source coupling and continuum measure. Any prescribed isometric frame cancels from the reduced energy. Consequently the bulk equation cannot identify the flywheel, its phase or handedness. \qed
+\newpage
+\titleline{07 \enspace / \enspace LATTICE AND BOUNDARY DATA}{What survives in the angular response?}
+For the aligned choice $n=(1,1,1)/\sqrt3$, order the eight vertices $(S,-S)$. Let $X$ stack $S$ above $-S$, let $D$ multiply by the sign product on each row, and put $N_\times=\sqrt3[n]_\times$. The alternating tensor of Studies 01 and 04 is $K=DXN_\times X\T D/8$. Its parity partner is $\widetilde K=DKD$. Since $DX$ stacks two copies of $S$, direct block substitution gives for $C=n$
+\[
+ J_8=\begin{pmatrix}0&J\\-J\T&0\end{pmatrix}
+ =-gN_c T_1,\qquad T_1=\frac{K-\widetilde K}{2\sqrt3}.
+\]
+This identifies one measured generator of the four-dimensional transverse shell algebra. The relation $3D[T_1,T_2]=(\widetilde K^2-K^2)/2$ in Study 04 needs another generator. A single measured current does not supply that entire algebra.
+\sub{Two boundary experiments with the same equator}
+The tetrahedral moment $Y(p)=\sum_i(Sp)_i^3/24=p_xp_yp_z$ follows by expanding the signs. A probe through $AT$ gives $Y(n\times p)$ after undoing the factor $1/2$ in $T$. Its Cartesian Laplacian is $-2(n_y n_z,n_z n_x,n_x n_y)\cdot(n\times p)$. For it to vanish, the displayed coefficient vector must be parallel to $n$. With all components nonzero their squares must coincide. With one zero this fails, and with two zeros the cubic vanishes. A nonzero pure harmonic here requires a body diagonal.
+
+For the completed frame the cubic is instead $Y(R_n(\pi/2)p)$. It is harmonic for every axis. Along the chosen diagonal, with $z_p=n\cdot p$, direct expansion gives
+\[
+ Y(R_n(\pi/2)p)=Y(n\times p)+
+ \frac{z_p(5z_p^2-3|p|^2)}{6\sqrt3}.
+\]
+\boxnote{\textbf{A discriminating probe.} The two traces agree on the equator. At $p=n$ the current-only trace is zero and the completed trace is $1/(3\sqrt3)$. A polar measurement separates them even when both show the same sixfold equatorial pattern.}
+In a spherical annulus with radial background, rotating the entire Dirichlet trace rotates the exact scalar solution. This follows by changing variables in the isotropic equation and applying uniqueness from strict monotonicity of the flux. It holds beyond perturbation theory. Removing the displayed zonal term changes the boundary problem.
+\sub{Relation to the earlier contour test}
+Study 05 used the projected drive. Its weak sixfold orientation result and 54 nonlinear cases at two resolutions remain tests of those specified boundary data. Their intermediate angle at $15^\circ$ distinguishes the contour from the opposed-channel model. They do not determine which trace a real interface applies.
+\newpage
+\titleline{08 \enspace / \enspace EVIDENCE AND LIMITS}{What would complete the physical argument?}
+\sub{Three claims the algebra keeps separate}
+\textbf{1. A stationary representation.} The positive-overlap lower branch has the right range and a constrained energy minimum. The state intensity changes across the family. A closed Hamiltonian trajectory conserves intensity. It cannot traverse that family by itself. The energy also leaves polarization degenerate.
+
+\textbf{2. A variational field law.} The positive vertex interaction is $+4\chi L(|U|/\chi)$. The reduced gravitational density contains $-L(r)$ after subtracting the work of settlement. Identifying these two terms without an independent work argument would reverse the sign. The graph and its axes alone cannot enforce this cost. For example $W(b)+\lambda b^4$ with $\lambda>0$ satisfies the same capacity assumptions but gives a smaller optimal $b$ at every positive drive.
+
+\textbf{3. A physical induction mechanism.} One needs an independently specified spatial interaction that gives the potential gradient, changes local intensity, aligns the ring axis and supplies the work term. A decisive test would perturb the three independent drives and measure the correction susceptibility. Its eigenvalues must be $(1+r)^{-1}$ twice and $(1+r)^{-2}$ once. A scalar regular linear coupling alone supplies at most rank one. The numerical response tests below verify consequences of the assumed model.
+\sub{Which results carry over?}
+The bound law $r(1-\mu)^2=\mu$ would demand correction $r(1-\mu)=(\sqrt{1+4r}-1)/2$, unbounded at large $r$. It cannot follow from the same unit ball and isometry. An unbounded variable with cost $b^2/2+b^3/3$ gives that different law.
+
+The 19-site map and the 64 ordered pairs are geometric constructions. Study 02 shows how displacement aggregation loses two contrasts. Study 03 found the tested tetrahedral extension changed mean absolute error from 0.311398 to 0.311918 MeV on 1,732 cases. Neither those data nor a visual match establishes a nuclear energy scale. The sextic of Study 04 at $74/27$ also fails its convexity test.
+\sub{Reproduction and sources}
+{\small
+\texttt{verify\_branch.py} certifies the rational reduction, root counts and eigenvector constraints, then tests 252 lower and 156 upper nonlinear states in 33 coordinates. \texttt{verify\_currents.py} checks the original linear graph at 18 snapshots and 1,500 active-core probe directions. \texttt{verify\_response.py} checks the completion, stationary leakage, conjugacy, harmonics and 800 conditional flux and tangent evaluations. Counts refer to model checks, not laboratory observations.
+
+The companion README links the source material by path. Primary inputs are \emph{Generation and sustained circulation of the eight-vortex Triforce flywheel}, \S\S1--4, \emph{Constitutive saturation of the registered Field Origin}, \S\S1--3, Proof 27 on collective tetrad settlement, \S\S5--8, and Lattice Studies 01--05. For the AQUAL variational framework see J. Bekenstein and M. Milgrom, \emph{Astrophys. J.} \textbf{286}, 7--14 (1984), \href{https://doi.org/10.1086/162570}{doi:10.1086/162570}. The particular interpolation and flywheel model are separate inputs.}
+\end{document}
