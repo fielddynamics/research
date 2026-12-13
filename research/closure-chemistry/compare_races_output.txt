@@ -1,0 +1,45 @@
+======================================================================================
+  SCREENING RULES WITH NO FITTED NUMBER   (post hoc; outer s/p effective charge)
+======================================================================================
+  rule                                           Z=1-20  Z=21-36    rank   radius
+                                                  err %    err %    corr  log-RMS
+  Slater's rules (1930)                             7.1     27.0   0.879    0.264
+  one-directional rule (pre-registration 1)        10.5      9.4   0.984    0.187
+  1  one tick each: s = nu                         16.9     44.9   0.924    0.195
+  2  nodeless race: s = I_nu(2n_j+1, 2n_i)         24.3     65.4   0.391    0.604
+  3  hydrogenic functional, direct terms           10.0     20.6   0.904    0.228
+  4  second tower, m = 1 (consistency)             10.5      9.4   0.984    0.187
+  4  second tower, m = 3                           17.9     53.9   0.950    0.217
+  4  second tower, m = 5                           29.2     80.9   0.921    0.245
+
+  element   tabulated   nodeless race   hydrogenic     E (hartree)
+  H             1.000           1.000        1.000          -0.500
+  He            1.688           1.688        1.687          -2.848
+  Li            1.279           1.015        1.368          -7.391
+  Be            1.912           1.662        2.101         -14.488
+  B             2.421           2.306        2.389         -24.317
+  C             3.136           2.948        3.097         -37.227
+  N             3.834           3.589        3.781         -53.524
+  O             4.453           4.228        4.452         -73.513
+  F             5.100           4.867        5.116         -97.499
+  Ne            5.758           5.506        5.774        -125.785
+  Na            2.507           1.001        2.849        -158.769
+  Mg            3.308           1.617        3.681        -196.202
+  Al            4.066           2.236        1.968        -237.932
+  Si            4.285           2.858        3.141        -284.231
+  P             4.886           3.481        4.315        -335.298
+  S             5.482           4.105        5.343        -391.305
+  Cl            6.116           4.729        6.252        -452.411
+  Ar            6.764           5.353        7.091        -518.769
+
+  [PASS] E13 helium is exact under both race rules: Z_eff = 27/16 against the tabulated 1.688   1.6875, 1.6875; E = -2.8477 hartree
+  [PASS] E14 where the outer orbital has no node (He, B to Ne) the hydrogenic functional is within 1.5% of the table   mean 0.66%, worst 1.38%, seven elements, no fitted number
+  [PASS] E15 overall it does not beat the one-directional rule on Z = 21-36 (negative: nodes, exchange, 3d)   10.0% and 20.6% against 10.5% and 9.4%
+  [PASS] E16 the nodeless race over-screens the valence shell: worse than Slater on both sets (negative)   24.3% and 65.4%; lithium 1.015 against 1.279
+  [PASS] E17 one tick each, taken in exponents, is worse than the same law taken in radii (negative: the ratio matters)   16.9% and 44.9% against 10.5% and 9.4%
+  [PASS] E19 the second tower at m = 1 reproduces the first pre-registration exactly (harness consistency)
+  [PASS] E18 the second tower moves from the one-directional rule towards the bound rule and gets worse (negative)   m = 3: 17.9%, 53.9%; m = 5: 29.2%, 80.9%
+
+======================================================================================
+  7/7 checks passed   (comparisons with tabulated values, post hoc)
+======================================================================================

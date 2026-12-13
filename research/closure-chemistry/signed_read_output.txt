@@ -1,0 +1,56 @@
+
+==============================================================================
+  O. THE NOTE'S OPERATOR CLAIMS
+==============================================================================
+  [PASS] O1  K = Y N Y^T/8 with Y = D X; its dual D K D = X N X^T/8; D sends Walsh grade k to grade 3 - k   confirmed: K lives on the bivector triple, its dual on the vector triple
+  [PASS] O2  K X = 0, K~ Y = 0; K is even and K~ odd under the antipode; the two axial corners have zero rows   confirmed
+  [PASS] O3  in chamber order K = Pi_+ (x) N and K~ = Pi_- (x) N, so K K~ = K~ K = 0   confirmed
+  [PASS] O4  K + K~ joins corners of one chamber at radius sqrt 3 only; K - K~ joins the two chambers at radius 1 only   on the ring: K - K~ = -(C - C^-1), K + K~ = C^2 - C^-2
+  [PASS] O5  with Z, T1, T2, T3 as the note defines them: [T1,T2] = T3, [T2,T3] = T1, [T3,T1] = T2, and Z is central   confirmed: u(2) on a 4-dimensional space; Casimir -3/4
+  [PASS] O6  CORRECTION: T3 is not confined to radius 2; one third of its squared weight is on radius 1   the generators do not map one-to-one onto the three shells
+  [PASS] O7  linear sums by displacement: plain sums vanish; parity-weighted sums live on the six face diagonals d_i = -d_j   confirmed; vector-weighted edge sums are transverse; antipodal entries of K are zero
+  [PASS] O8  quadratic profiles per site: K^2 gives -6, +1, +1, -1 and K~^2 gives -6, -1, +1, +1 at radii 0, 1, sqrt 3, 2   confirmed
+  [PASS] O9  CORRECTION: (K - K~)^2 = (K + K~)^2 = K^2 + K~^2 is the ring's second difference at double step   an angular operator on six corners shown by displacement, not a radial Laplacian on the 19 sites
+  [PASS] O10 both flows close in Rodrigues form and commute; exp[(2 pi/3 sqrt 3)(K + K~)] is the three-turn of the cube   so K + K~ = (3 sqrt 3/2 pi) log(three-turn); the note's angle 2 pi/3 is in the Z normalisation
+  [PASS] O11 CORRECTION: the flow of K - K~ at a quarter turn is not a swap of the two chambers' corners   it fixes the four turn-invariant functions and is a swap times a quarter turn on the rest; never a permutation
+
+==============================================================================
+  P. THE NOTE'S INVARIANT CLAIMS AND THE CONSTITUTIVE LAW
+==============================================================================
+  [PASS] P1  L^p norm of the circulation N r, pinned at 2 on the main rays: r_mid(p) = 2 sqrt 3/(1 + 2^(p-1))^(1/p)   confirmed: circle at p = 2 and 4, 1.934 at p = 6, sqrt 3 as p grows
+  [PASS] P2  ADDITION: the family is not monotone: p = 1 also gives the flat hexagon, and p = 3 pushes outward   r_mid = sqrt 3, 2, 2.0258, 2 at p = 1, 2, 3, 4
+  [PASS] P3  on x + y + z = 0: sum x^4 = (sum x^2)^2/2, and (x-y)^2(y-z)^2(z-x)^2 + 27 (xyz)^2 = r^6/2   confirmed: Newton's identities and the discriminant of the depressed cubic
+  [PASS] P4  Molien series: the hexagon's invariants are generated in degrees 2 and 6; one chamber triangle's in 2 and 3   standard invariant theory: no sixfold anisotropy below degree six
+  [PASS] P5  CORRECTION: r^6 + (74/27) I~^2 = 64 meets the hexagon at its 12 marked points only; it is not the flat hexagon   it bulges outside the straight side by up to 3.48% at 7.74 degrees
+  [PASS] P6  the SST's F depends on |grad Phi| alone: equal on a main and an intermediate ray at every strength   the action is isotropic: it has no term that could carry a lattice anisotropy of any degree
+  [PASS] P7  NEGATIVE: applying F to each circulation channel separately bulges the intermediate rays outward, never inward   ratio r_mid/r_main from 1.01291 (deep field) through 1.01705 to 1; the flat hexagon needs 0.86603
+  [PASS] P8  selection rules: a sixfold in-plane term acts only for l >= 3; the cubic quartic for l >= 2; xyz joins p to d   standard crystal-field theory (Gaunt coefficients); xyz is Proof 29's first tetrahedral invariant
+
+==============================================================================
+  Q. WHAT THE TENSOR IS ON THE 64-ADDRESS REGISTER
+==============================================================================
+  [PASS] Q1  T_ijk = (1/2) sum_l eps_ijkl: nonzero exactly on the 24 addresses with three distinct labels
+  [PASS] Q2  under S4 acting on all three labels at once, the sign representation occurs once on the 64 addresses: T spans it   T is the one function on the register that changes sign under every transposition of labels
+  [PASS] Q3  the sign vector sits in Proof 23's pointing-positive 40, but in the connection's torsion 24: it is the obstruction   sign multiplicities (1, 0) against (0, 1): an explicit witness for Proof 23, Theorem 5
+  [PASS] Q4  read directly as a connection slot (i; jk), T is totally antisymmetric: the torsion proof's sign vector   axial torsion with axial vector (1,1,1,1); that direct labelling is not Proof 23's dictionary
+  [PASS] Q5  T is invariant under Proof 26's label rotation and has zero sum over every digit: it lies in the invariant grade 16   one of the 21 invariant contrasts, wholly in the top grade
+  [PASS] Q6  the three-sweep Walsh read of T is the Levi-Civita symbol on the three non-constant frequencies   six nonzero coefficients, each +1 or -1
+  [PASS] Q7  on cube-corner pairs Proof 26's rotation is (a, b) -> (a xor b, a), and K_ab = K_(a xor b, a)   K is a function on the 21 orbits, the points of PG(2,4), and vanishes at the fixed pair
+  [PASS] Q8  K is nonzero on 8 orbits: the four lines of the Fano plane that miss the axis point 111, in both orientations   six points, four lines, two lines through each point (the Pasch configuration)
+  [PASS] Q9  in a normal basis of F8 the three-turn is the Frobenius map and chamber parity is the field trace   the two chamber triangles are the roots of x^3+x^2+1 and x^3+x+1; pairs are F8^2, digits are F4^3
+  [PASS] Q10 as a 3-form on the six ring corners K has positive Hitchin invariant: the split type, not the complex type   stabiliser SL(3,R) x SL(3,R); its product structure is the antipode. K alone gives no complex structure
+
+==============================================================================
+  R. WHAT THE OPERATORS ARE IN CHEMISTRY
+==============================================================================
+  [PASS] R1  on functions of the cube's corners, orbital angular momentum about the diagonal is L.(1,1,1) = -i (K - K~)   the corners hold s, p, d(yz, zx, xy) and f(xyz); the e_g pair vanishes on them identically
+  [PASS] R2  the T-P equivalence: L projected on the d triple is minus L on the p triple under x <-> yz   in the full d shell the same state has <L> = -1 and <L^2> = 3: two thirds m = -2, one third m = +1
+  [PASS] R3  K - K~ is the nearest-neighbour circulation of the six-ring, the ring-current operator of Hueckel theory   harmonics m = 1 and m = 2 carry the same current: m = 2 turns like m = -1 but circulates like m = +1
+  [PASS] R4  the pairing theorem: D A D = -A for the cube's hopping A; Walsh grade k has energy 3 - 2k and D pairs k with 3 - k   the two chambers are the starred and unstarred atoms of an alternant system (Coulson and Rushbrooke 1940)
+  [PASS] R5  hopping between the chambers, squared, is the tetrahedral Gram matrix within one: B B^T = 9 I - 2 G   G = 4I - J is the common Gram of Proofs 24 and 25
+  [PASS] R6  mixing p with d: cos t |x> + sin t |yz> has chamber share (1 + sin 2t)/2, and D I generates the mixing   at a quarter turn the state lives on one chamber: the sp3 = sd3 coincidence of check N13
+  [PASS] R7  with the chambers split by +-eps each Walsh pair (k, 3 - k) is a two-level bond: share (1 + eps/sqrt(lam^2 + eps^2))/2   lam = 3 - 2k; at eps = 0 every corner holds exactly 1/2 at half filling (Coulson-Rushbrooke): no contrast
+
+==============================================================================
+  36/36 checks passed
+==============================================================================

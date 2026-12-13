@@ -1,0 +1,115 @@
+
+==============================================================================
+  A. Depth tower: one nesting map behind the bound and one-directional laws
+==============================================================================
+  [PASS] A1  one-directional work potential -q - ln(1-q) = sum_{k>=2} q^k/k (to q^8)
+  [PASS] A2  bound work potential q^2/2 + q^3/3 is that series cut after the cubic term
+  [PASS] A3  W_d'(q) = q + ... + q^(d+1) for d = 1..6
+  [PASS] A4  odds at depth d are the drive of depth d-1: r_d = X_d(q), x_d = X_{d+1}(q)
+  [PASS] A5  r_d = T_q^d(0) with T_q(r) = q(1+r); fixed point r* = q/(1-q)
+  [PASS] A6  depth 1 satisfies x(1-mu)^2 = mu (bound law)
+  [PASS] A7  at the fixed point x = r and mu = q = x/(1+x) (one-directional law)
+  [PASS] A8  reduced energy L_d(x) = x^2/2 - xq + W_d(q) has dL_d/dx = x mu_d  (d = 1..4)
+  [PASS] A9  L_1 = F_1(x^2)/2 with the known closed form F_1 (exact at q = 3/7, 11/5)
+  [PASS] A10 clock factor w = 1/(1-mu) = 1 + q + ... + q^d; at depth 2 it is f(q,+1) = 1+q+q^2
+  [PASS] A11 depth-1 correction response 1/(1+2q) radial, 1/(1+q) transverse (algebraic-bridges)
+  [PASS] A12 deep field: mu_d -> x for every depth
+  [PASS] A13 strong field: 1 - mu_d ~ x^(-d/(d+1)); TetB pull q ~ x^(1/(d+1)), uncapped at finite depth
+  [PASS] A14 Flanagan-type monotonicity: mu_d and the TetB pull q both increase with x
+  [PASS] A15 mu_1(1) = 1/phi^2 = 0.3820 and mu_d(1) -> 1/2 as d grows
+       d   mu_d(1)   tail exponent   pull exponent
+       1   0.3820    -0.5000        +0.5000
+       2   0.4563    -0.6665        +0.3335
+       3   0.4812    -0.7496        +0.2504
+       5   0.4959    -0.8324        +0.1676
+       8   0.4995    -0.8875        +0.1125
+  [PASS] A16 exchange defect |r(2) r(1/2) - 1| is nonzero at finite depth and falls to 0   6.34e-01 3.25e-01 9.72e-02 1.43e-02 5.10e-04 1.79e-12
+
+==============================================================================
+  B. Occupancy statistics: the law as a two-state partition function
+==============================================================================
+  [PASS] B1  mu = x d/dx ln(1+x): the share is the occupation of one two-state mode at fugacity x
+  [PASS] B2  (x d/dx)^n ln(1+x) are the Bernoulli cumulants kappa_n(mu), n = 1..6
+  [PASS] B3  exchange x -> 1/x: kappa_1 -> 1 - kappa_1 and kappa_n -> (-1)^n kappa_n
+  [PASS] B4  F(x^2)/2 = x^2/2 - [x - ln(1+x)]: Newtonian term minus (Boltzmann - Fermi) potential
+  [PASS] B5  AQUAL response eigenvalues: transverse kappa_1, longitudinal kappa_1 + kappa_2
+  [PASS] B6  any occupancy of A addresses: c_0 = A, sum_{a!=0} c_a^2 = A(64-A) = 64^2 kappa_2
+  [PASS] B7  particle-hole conjugation flips every contrast and sends x = A/(64-A) to 1/x
+  [PASS] B8  the three detail grades resolve A(64-A)/64 into nested loads (closed forms, A = 0..64)
+  [PASS] B9  a completed block carries no contrast in the grades below it (Proof 26, Theorem 6)
+  [PASS] B10 Proof 32's pair load U(k) = k(L-k)/L equals L kappa_2 at fill k/L
+  [PASS] B11 mixed differences of any function of the loads agree at reflected steps (Proof 32, Thm 1)
+  [PASS] B12 a signed load sigma(i)U(j) + U(i)sigma(j) reverses sign at reflected steps and is nonzero
+  [PASS] B13 for an arbitrary table the reflected-step asymmetry comes only from its reflection-odd part
+
+==============================================================================
+  C. Shell ladders on the frame space V = R^4
+==============================================================================
+  [PASS] C1  dim Sym^k(V) = C(k+3,3) = tetrahedral number T(k+1), k = 0..8
+  [PASS] C2  3D oscillator closures 2, 8, 20, 40, 70, 112 = 2 dim Sym^N(V)   [2, 8, 20, 40, 70, 112]
+  [PASS] C3  harmonic polynomials of degree k on V: dim (k+1)^2, the Coulomb shell n = k+1
+  [PASS] C4  Coulomb closures: sum_{n<=N} n^2 = T(N) + T(N-1)
+  [PASS] C5  n+l filling closes at 2, 4, 12, 20, 38, 56, 88, 120 = T(m) + [m odd](m+1)/2   [2, 4, 12, 20, 38, 56, 88, 120]
+  [PASS] C6  every second closure is one odd level: T(2j) = dim Sym^(2j-1)(V) = 4 sum_{i<=j} i^2
+  [PASS] C7  Paper XI gate: M(n) = 2[T(n) - C(n,2)] = n(n^2+5)/3 for n >= 4 (28, 50, 82, 126)
+  [PASS] C8  4D oscillator level N splits by fibre charge a-b into (a+1)(b+1); zero charge at N = 2(n-1) is n^2
+  [PASS] C9  V x Sym^2 V (40) and V x Lambda^2 V (24) decompose under SO(4); dimensions 40, 24, 64
+  [PASS] C10 the Coulomb n = 4 multiplet (3/2,3/2) occurs once in the 40 and not at all in the 24   40 = {(3, 3): 1, (3, 1): 1, (1, 3): 1, (1, 1): 2}; 24 = {(3, 1): 1, (1, 3): 1, (1, 1): 2}
+  [PASS] C11 under the diagonal SO(3) that multiplet is l = 0, 1, 2, 3: dimensions 1 + 3 + 5 + 7 = 16
+
+==============================================================================
+  D. The Hadamard read as hybridisation, Grover diffusion and a Hurwitz unit
+==============================================================================
+  [PASS] D1  Proof 31: -J R J = H_4/2 with R = 2P - I
+  [PASS] D2  the rows of H_4/2 are four orthonormal sp^3 hybrids pointing at cos(theta) = -1/3
+  [PASS] D3  Coulson orthogonality: cos(theta_ij) = -sqrt(x_i x_j), with odds x = s/(1-s) of s-character
+  [PASS] D4  equivalent hybrids: s-character = mu(x) at x = -cos(theta): sp^3 1/4, sp^2 1/3, sp 1/2
+  [PASS] D5  K = D+1 equivalent hybrids: s-character 1/K, odds 1/D, the forced frame's cos = -1/D
+  [PASS] D6  water: bond s-character 0.200 from the 104.5 deg angle; lone pairs then sit near 115 deg   s = 0.2002, lone-pair angle 115.3
+  [PASS] D7  R is Grover's diffusion: (R J) uniform = marked corner at N = 4; Proof 31's return is its inverse
+  [PASS] D8  one-step certainty sin^2(3 theta) = 1 with sin(theta) = 1/sqrt(N) holds only at N = 4 (N < 200)
+  [PASS] D9  a tetrahedron with equal links returns exp(-i(pi/4)(J-I)) = -e^{i pi/4} R
+  [PASS] D10 in the hybrid basis the s-p splitting is that coupling: links (e_s - e_p)/4, read at t = pi/|e_s - e_p|
+  [PASS] D11 with degenerate s and p (pure Coulomb) the hybrids are stationary: no read at any time
+  [PASS] D12 the 24 Hurwitz units close under multiplication (binary tetrahedral group)
+  [PASS] D13 left multiplication: 8 units are signed permutations, 16 are half a Hadamard matrix
+  [PASS] D14 w = (1+i+j+k)/2: as a read it has order 6 (w^3 = -1); by conjugation it is the 3-turn i->j->k
+  [PASS] D15 that 3-turn is two commuting reads: C_w = L_w R_w^-1, both half-Hadamard
+  [PASS] D16 Proof 31's read H_4/2 is L_w followed by a signed relabelling of the ports
+  [PASS] D17 w cycles the three cosets of the signed-permutation units (16-cells: axes, even, odd signs)
+  [PASS] D18 modulo sign the group has 12 elements of orders 1, 2 (x3), 3 (x8): the rotation group A_4
+  [PASS] D19 Hopf map u i u^-1 sends the 24 units onto the 6 octahedron vertices, 4 units to each
+  [PASS] D20 with the body diagonal as axis the same units give 4 cube corners: one tetrahedron
+  [PASS] D21 Kustaanheimo-Stiefel square: |u i u*| = |u|^2 and L_u L_u^T = |u|^2 I
+  [PASS] D22 at the uniform point u = (1,1,1,1) the Kustaanheimo-Stiefel matrix is a Hadamard matrix
+
+==============================================================================
+  F. Completed blocks and Unsold's theorem
+==============================================================================
+  [PASS] F1  Unsold: the squares of a complete set of p, d or f harmonics sum to a function of r alone
+  [PASS] F2  an incomplete subshell is not spherical (p_x^2 + p_y^2 depends on direction)
+  [PASS] F3  address analogue: a completed first-digit block has contrasts only on first-digit characters
+  [PASS] F4  half of a block along one binary digit is again blind below that digit (half-filled analogue)
+
+==============================================================================
+  G. Coulomb shells as even levels of the 4D oscillator on V (closure-cycle time)
+==============================================================================
+  [PASS] G1  r = rho^2 turns the Coulomb radial equation into the 4D oscillator's with L = 2l, omega^2 = -8E, energy 4Z
+  [PASS] G2  oscillator levels omega(N+2) = 4Z at N = 2(n-1) give E_n = -Z^2/(2n^2), clock omega_n = 2Z/n
+  [PASS] G3  the 1s state e^(-Zr) is the oscillator's Gaussian ground state at omega = 2Z
+  [PASS] G4  in the time s with dt = r ds a Kepler orbit obeys r'' = 2E r + Z: harmonic about a, frequency sqrt(-2E)
+  [PASS] G5  a quarter period is a Fourier transform: level N returns with (-i)^N, so Coulomb shell n with (-1)^(n-1)
+
+==============================================================================
+  H. The pointwise law inside an atom breaks the Rydberg scaling
+==============================================================================
+  [PASS] H1  spherical field equation + L = n gives v^4 = Z(v^3/n + 1) (Z = 1 shown)
+  [PASS] H2  ground state under the pointwise law: v = 1.380 instead of 1 (in units of alpha c)   v_1 = 1.3803
+  [PASS] H3  orbital speed has a floor Z^(1/4): v_n = 1.026, 1.003, 1.000 at n = 10, 100, 1000 (Coulomb: 1/n)   1.0260 1.0025 1.0003
+  [PASS] H4  orbital frequency then falls as n^-1, not the n^-3 of the Rydberg series   exponent -1.002
+       Reading: the Rydberg formula is observed for n in the hundreds, so the nucleus's own
+       field cannot go through mu. The atom is drainless (llms.txt Rule 16): Coulomb unmodified.
+
+==============================================================================
+  75/75 checks passed
+==============================================================================
