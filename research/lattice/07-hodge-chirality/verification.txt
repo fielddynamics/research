@@ -1,0 +1,57 @@
+01  PASS  outward face boundaries close
+02  PASS  Hadamard contrast isometry
+03  PASS  odd midpoint isometry
+04  PASS  face dipole isometry
+05  PASS  normalized preprint corner transfer
+06  PASS  vertex Hodge stiffness
+07  PASS  face Hodge stiffness
+08  PASS  constant shift makes no mixed work
+09  PASS  constant midpoint input drops out
+10  PASS  face response to all odd midpoint probes
+11  PASS  adjoint sends face dipoles back into odd midpoints
+12  PASS  full eight-by-four identity before projection
+13  PASS  aligned probe is silent
+14  PASS  realified spin on all twelve port variables
+15  PASS  cubic identity for every field
+16  PASS  two positive and two negative nonzero eigenvalues for r > 0
+17  PASS  cross-product norm
+    PASS  all 48 signed axis permutations, including reflections
+18  PASS  even traceless midpoint sector is invisible
+19  PASS  cavity projector
+20  PASS  cavity eigenvalue eight
+21  PASS  transmitting midpoint eigenvalue six
+22  PASS  scalar midpoint eigenvalue two
+23  PASS  full decomposition with face grade two
+24  PASS  constant part of even sector is silent
+25  PASS  face grade two is orthogonal to grade one
+26  PASS  face grade two isometry
+27  PASS  additional squared singular values
+28  PASS  axis cavity squared values
+29  PASS  diagonal cavity squared values
+30  PASS  compression of full weighted square
+31  PASS  full weighted square leaks
+32  PASS  cross-degree interaction closes exactly
+33  PASS  weighting only the cavity keeps the dipole
+34  PASS  enlarged squared trace
+35  PASS  one-sided quadratic coefficient
+36  PASS  cubic residual after quadratic cancellation
+37  PASS  unit axis
+38  PASS  positive circular projector
+39  PASS  helicity complementarity
+40  PASS  spin resolution
+41  PASS  unit circular trace
+42  PASS  three chiral reads
+43  PASS  face read contains transverse projector and rotation
+44  PASS  inverse precision
+45  PASS  KKT dual slack
+46  PASS  Jeffreys equality
+47  PASS  radial flux
+48  PASS  two directions realize the conditional precision
+Exact identities passed: 48.
+PASS  256 dense real KKT, conditioning and noncommuting trial checks (seed 7041)
+Maximum absolute error in reduced gain: 3.55e-14
+Unit drive                    axis       body diagonal
+corner gain               0.306852819  0.306852819
+full midpoint gain        0.573272807  0.613705639
+PASS  64 independent extra-block stability controls, both drive signs
+All checks passed.

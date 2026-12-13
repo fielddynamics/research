@@ -107,3 +107,11 @@ The ordinary tetrahedral and circulation drives exchange the long and short axes
 **Study 06** · [The Hadamard flywheel and static AQUAL](06-flywheel-aqual/README.md) · [Proof](06-flywheel-aqual/flywheel.pdf) · [Stationary states](06-flywheel-aqual/branches.csv)
 
 The lower collective branch supports every positive overlap ratio and minimizes the vertex energy at fixed intensity in the balanced sector. Ring currents complete the transverse rotation to a three-dimensional isometry. The proof gives necessary and sufficient conditions for the local settlement model to yield static AQUAL and identifies the remaining physical assumptions.
+
+**Study 07** · [From octahedral incidence to static AQUAL](07-hodge-chirality/README.md) · [PDF](07-hodge-chirality/hodge_chirality.pdf) · [Gaussian tests](07-hodge-chirality/verification.txt) · [33-site tests](07-hodge-chirality/stage_vii.txt)
+
+The four-corner map turns a potential-weighted edge overlap into an exact spin-one coupling. A constrained Gaussian model then gives the vacancy cost at every prescribed current. The additional midpoint response comes from the trapped cavity sector. Direct substitution of the published flywheel currents gives zero for a shared polarization.
+
+**Study 08** · [Walsh duality and gauge-driven cavity transfer](08-walsh-gauge/README.md) · [PDF](08-walsh-gauge/walsh_gauge.pdf) · [Exact checks](08-walsh-gauge/exact.txt) · [Seed experiment](08-walsh-gauge/stability.csv)
+
+The symplectic Walsh partner of the central current couples the trapped and visible midpoint doublets without driving the axial direction. A static phase on this pattern has a 75% conversion ceiling. In the coupled model an equally populated trapped doublet can amplify a small perturbation over a finite interval of clock ratios.

@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor,geometry,fancyhdr,microtype}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=23mm,headheight=15pt}
+\definecolor{navy}{HTML}{143451}\definecolor{sea}{HTML}{006D72}
+\definecolor{pale}{HTML}{EBF5F4}\definecolor{ink}{HTML}{1E3343}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={From octahedral incidence to static AQUAL},pdfauthor={Field Dynamics Research | Lattice Study 07}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{navy}FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\small\sffamily\color{sea}LATTICE \enspace / \enspace 07}
+\fancyfoot[L]{\small\sffamily\color{navy}Mathematical research note \enspace / \enspace 13 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\setlength\parindent{0pt}\setlength\parskip{4.5pt}
+\newcommand{\titleline}[2]{{\sffamily\bfseries\color{sea}\small #1\par}\vspace{2pt}{\sffamily\bfseries\color{navy}\LARGE #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{sea}#1\par}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt}{#1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\prf}{\textbf{Proof.} }
+\newcommand{\qed}{\hfill$\square$}
+\begin{document}\color{ink}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\saxis}{[x]_\times}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Idn}{\mathsf I}
+\newcommand{\FF}{\mathsf F}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\titleline{01 \enspace / \enspace RESEARCH QUESTION}{From octahedral incidence to static AQUAL}
+{\large\itshape Can a scalar field drive a circular mode without inserting a spin matrix into the graph?}\par
+The earlier flywheel proof specifies the scalar cost that gives simple static AQUAL. Here we start with a different input. A potential weights the overlap of two edge signals on the octahedron. One comes from four corners and one from eight oriented faces. Their overlap vanishes for a constant potential. A linear potential makes their coupling exactly computable.
+
+\boxnote{\textbf{Main result.} The four-corner interaction is the real form of the spin-one matrix $i\saxis$ on six active coordinates. Minimizing a Gaussian relative entropy over all twelve real port variables yields the vacancy cost at \emph{every} prescribed current, and hence the simple AQUAL flux. The coupling and Gaussian model are hypotheses. The spin matrix, its active sector and the scalar cost follow from them.}
+
+\sub{What distinguishes the four-corner measurement?}
+When the six midpoints can fluctuate independently, a second response appears. It comes entirely from the two-dimensional cavity space of the preprint. Its size depends on direction even at fixed magnitude. The table reports the positive amount subtracted from $|x|^2/2$ at $|x|=1$.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Input to the octahedron & Coordinate axis & Body diagonal \\
+\midrule
+Four corner variables & 0.306852819 & 0.306852819 \\
+Six independent midpoint variables & 0.573272807 & 0.613705639 \\
+\bottomrule
+\end{tabular}
+\end{center}
+In the normalized model, the four-corner response already cancels the full quadratic part of the bare energy. Any additional linear coupling in an enlarged Gaussian space destabilizes the origin for at least one sign of a weak drive. Page 4 gives the precise scope of this statement.
+
+\sub{Three inputs and their status}
+\textbf{Geometry.} We reuse the preprint's corner incidence $R$ and the oriented Hodge incidences $L,D$ of the archived flywheel construction. No scalar radial response is specified. Page 6 tests the published 33-site bond currents directly.
+
+\textbf{Work.} We postulate local work proportional to a product of two edge signals, weighted by the endpoint average of the applied potential. Potential-shift invariance selects this product within a restricted class. The overall gain is normalized to one.
+
+\textbf{Fluctuations.} We use an isotropic Gaussian reference and a one-sided covariance constraint. A conditional Gaussian provides one concrete realization. These assumptions require a microscopic explanation before the calculation can identify a physical vacuum.
+
+\boxnote{\textbf{Scope.} This is a finite, static constitutive model. It leaves open the dynamics of the 33-site flywheel, the physical source coupling and the acceleration scale $a_0$.}
+
+\newpage
+\titleline{02 \enspace / \enspace GRAPH THEOREM}{The spin matrix from a scalar weight}
+Let $S$ have rows $(+++),(+--),(-+-),(--+)$ with signs valued at $\pm1$. Set
+\[
+ T=S/2,\quad V=\binom{I_3}{-I_3},\quad U=V/\sqrt2,\quad
+ \FF=\binom{S}{-S}/\sqrt8 .
+\]
+$T,U,\FF$ have orthonormal columns. In midpoint order $01,02,03,23,13,12$, the rows of $V$ are the six positions. The unsigned corner incidence is $R=(\mathbf1_4\mathbf1_6\T+SV\T)/2$, so $RU/\sqrt2=T$. Direct each octahedral edge arbitrarily. Let $L$ be head minus tail ($6\times12$) and $D$ the outward face boundary ($12\times8$). Then $LD=0$.
+
+\sub{The local work rule}
+For a potential $\phi_a=a\cdot x+c_0$ at positions $a$ define the diagonal edge weight $W_{ab}=(\phi_a+\phi_b)/2$. The probes $p\in\R^4$ and $q\in\R^8$ are independent variables in the variational problem. Their edge signals and the proposed work are
+\[
+ d=L\T R\T p/\sqrt2,\quad h=Dq,\quad
+ d\T W h=q\T J_x p,\qquad J_x=D\T W L\T R\T/\sqrt2 .
+\]
+This is the part connecting degrees zero and two in the weighted Dirac product. Reversing an edge flips both factors. Among sums $\sum_e W_e(\alpha d_e^2+\beta d_e h_e+\gamma h_e^2)$ with uniform coefficients, shift invariance for all probes forces $\alpha=\gamma=0$ by setting each probe separately to zero. The mixed part is allowed because $d\T h=0$. Other classes of work are possible.
+
+\boxnote{\textbf{Theorem 1.} With outward orientation and $\saxis u=x\times u$, the entire map is
+\[
+ J_x=\FF\saxis T\T,\qquad
+ \calA_x=\begin{pmatrix}0&J_x\T\\J_x&0\end{pmatrix}
+ =B\begin{pmatrix}0&-\saxis\\\saxis&0\end{pmatrix}B\T,\qquad B=\diag(T,\FF).
+\]}
+
+\prf Put $H_x=D\T W L\T$. On the outward cycle $a,b,c$ of a face with sign vector $s$, the response to $f_a=a\cdot u$ is
+\[
+ \sum_{ab\text{ cyclic}}\frac{\phi_a+\phi_b}{2}(f_b-f_a)
+ =\half\big((b-a)\times(c-a)\big)\cdot(x\times u)=\half s\cdot(x\times u).
+\]
+Thus $H_x U=\FF\saxis$. The lift $R\T p/\sqrt2$ equals $UT\T p$ plus a constant, killed by $L\T$. This proves the identity without a projection on the output.\qed
+
+On $u+iv$ the middle matrix acts as $i\saxis$. For $r=|x|>0$ the spectrum of $\calA_x$ is $+r,-r$ twice each and zero eight times. Changing the surface orientation reverses the coupling for fixed probe labels. If $p=Tx$ the response vanishes. The applied field must be distinguished from the fluctuating probe.
+
+\newpage
+\titleline{03 \enspace / \enspace VARIATIONAL THEOREM}{The vacancy cost at a prescribed current}
+Let $Y=(p,q)$ be a centered real Gaussian with covariance $C=I_{12}-M$, where $0\preceq M\prec I_{12}$. We give the covariance its full real symmetric freedom. Define
+\[
+ \begin{aligned}
+ K(M)&=\KL\big(\mathcal N(0,C)\Vert\mathcal N(0,I)\big)
+       =\half\big[-\Tr M-\log\det(I-M)\big],\\
+ j_i(M)&=\half\Tr(M\calA_{e_i}),\qquad
+ \mathbb E[d\T W h]=\half\Tr(C\calA_x)=-x\cdot j(M).
+ \end{aligned}
+\]
+The last equality uses $\Tr\calA_x=0$. Equivalently $K=\KL(\mathcal N(0,I)\Vert\mathcal N(0,C^{-1}))$. The inverse covariance convention matters for the sign and choice of work.
+
+\boxnote{\textbf{Theorem 2.} The possible currents form the open unit ball. For every such $j$,
+\[
+ \min_{M:\ j(M)=j}K(M)=-b-\log(1-b),\qquad b=|j|.
+\]
+The minimizer is unique. Thus the scalar cost in the preprint follows by eliminating all matrix variables at fixed current.}
+
+\prf Write $P_\pm$ for the two real rank-two spectral projectors of $\calA_n$ at $\pm1$, where $n=x/r$ for $r>0$. For every unit $n$,
+$ n\cdot j(M)=\Tr[M(P_+-P_-)]/2<1$.
+Now minimize $K-x\cdot j$. Its Hessian on symmetric variations $Z$ is
+$\|C^{-1/2} Z C^{-1/2}\|_F^2/2>0$ for $Z\ne0$. With $b=r/(1+r)$ set
+\[
+ M_*=bP_+,\qquad C_*^{-1}=I+rP_+,\qquad
+ 2\nabla_M(K-x\cdot j)\big|_*=rP_-\succeq0.
+\]
+The gradient annihilates $M_*$, so the convex supporting inequality gives global optimality even for noncommuting variations. The spin identity gives $\Tr(P_+\calA_{e_i})=2n_i$, hence $j(M_*)=bn$. Any $0<b<1$ is realized by $x=bn/(1-b)$. Among matrices with that current the work is constant, so $M_*$ also minimizes $K$ alone. Its two equal eigenvalues give the stated cost. At zero current the solution is $M=0$.\qed
+
+\sub{The field law and its sign}
+The eliminated work contributes $-L(r)$ with $L(r)=r-\log(1+r)$. Adding the assumed bare field term gives
+\[
+ E(x)=\half r^2+\min_M[K(M)-x\cdot j(M)]=\half r^2-L(r),
+ \qquad \nabla_x E=x-j(M_*)=\frac{r}{1+r}x .
+\]
+The normalization matters. Multiplying the mixed work by $\kappa>0$ replaces $L(r)$ by $L(\kappa r)$. The net quadratic coefficient becomes $(1-\kappa^2)/2$, so a leading cubic term requires $\kappa=1$ in these units.\par At $r=0$ the flux vanishes and there is no selected axis. For the preprint's four-face variable use $Tj$, since $T$ preserves lengths. With $x=\nabla\Phi/a_0$ and the usual source term, varying the integral of $a_0^2 E/(4\pi G_{\rm N})+\rho\Phi$ gives the static AQUAL equation.
+
+\newpage
+\titleline{04 \enspace / \enspace STABILITY AND CONTROLS}{What changes when the cavity can respond?}
+Drop the corner lift and let the six midpoint variables be independent. Set $U_{\rm e}=|U|$ entrywise, $\Pi=I_3-\mathbf1\mathbf1\T/3$. For the face with signs $s$, define $G_s=(s_2s_3,s_3s_1,s_1s_2)/\sqrt8$. The bases $U,U_{\rm e}$ are orthogonal isometries, as are $\FF,G$. Then
+\[
+ H_x=\FF\saxis U\T + G B_x U_{\rm e}\T,\quad
+ B_x c=\begin{pmatrix}x_1(c_2-c_3)\\x_2(c_3-c_1)\\x_3(c_1-c_2)\end{pmatrix}.
+\]
+Indeed the outward cycle of the three signed axes has orientation $s_1s_2s_3$ relative to axis order. Substituting even values $c_i/\sqrt2$ on each opposite pair gives $G_s B_x c$. Together with the odd calculation on page 2 this covers all six inputs.
+
+\sub{The additional block is exactly the cavity sector}
+$B_x\mathbf1=0$ and $\operatorname{im}(U_{\rm e}\Pi)=\ker R$, the eigenvalue-eight subspace of the Tetrix midpoint operator $8I-R\T R$. This identifies the \emph{input space} of the extra block. Its rank can fall on a special axis. The characteristic polynomial of $B_x\T B_x$ is
+\[
+ z\big(z^2-2r^2z+3\sum_{i<j}x_i^2x_j^2\big).
+\]
+Let $s_\pm$ be the square roots of the two quadratic roots. They are $(\sqrt2 r,0)$ on an axis and $(r,r)$ on a body diagonal. With a relative cavity amplitude $\eta$ the gain is
+\[
+ L(r)+\half\left[L(|\eta|s_+)+L(|\eta|s_-)\right].
+\]
+Consequently $E_\eta=-\eta^2r^2/2+O(r^3)$ for fixed $\eta$. The corner model has $\eta=0$ and $E_0(x)=r^3/3+O(r^4)$.
+
+\boxnote{\textbf{Theorem 3.} Keep the original block $\calA_x$, the bare coefficient and the same Gaussian cone and cost on an enlarged real space. If the origin is a local minimum of the reduced energy, an added symmetric drive linear in $x$ must vanish on and across the new coordinates.}
+
+\prf Write the extended drive as $A'=\bigl(\begin{smallmatrix}\calA_x&Z\\Z\T&B'\end{smallmatrix}\bigr)$, linear in $x$. At $tx$, $t>0$, each positive eigenvalue $a$ of $A'$ contributes $L(ta)/2$ to the gain by the same optimality argument. At $-tx$ the negative eigenvalues contribute instead. Since $\Tr\calA_x^2=4r^2$,
+\[
+ E'(tx)+E'(-tx)=t^2\Big(r^2-\tfrac14\Tr (A')^2\Big)+O(t^3)
+ =-\frac{t^2}{4}\big(2\|Z\|_F^2+\|B'\|_F^2\big)+O(t^3).
+\]
+A nonzero block makes one sign unstable arbitrarily near zero.\qed
+
+The conclusion allows changes to the bare stiffness, constraints, cross-correlations in the reference state or higher-order drives. It does not prohibit cavity dynamics in general.
+
+\newpage
+\titleline{05 \enspace / \enspace INTERPRETATION}{What the covariance can and cannot measure}
+\sub{Circularity and the axial coordinate}
+In complex notation let $P_+^{\mathbb C}=(I-nn\T+i[n]_\times)/2$ and $\Sigma_*=I+rP_+^{\mathbb C}$. One complex dimension corresponds to two real dimensions. In the proper complex Gaussian convention the two KL divergences, in order from the identity to $\Sigma_*$ and back, are $-b-\log(1-b)$ and $L(r)$. They sum to $br$. With $A=T[n]_\times T\T$, $P=TT\T$ and $Q=Tnn\T T\T$, the face signal is
+\[
+ 2T(bP_+^{\mathbb C})T\T=b(P-Q+iA).
+\]
+For $b>0$, the real part gives $P-Q$ after normalization. Subtracting it from the known $P$ recovers $Q$. This is an algebraic reconstruction. It does not show that the original rings perform this operation. The sign of the driven circular mode follows the field.
+
+The two real coordinates in $u+iv$ represent a polar vertex dipole and an oriented axial face dipole. Under an orthogonal symmetry $O$ they transform as $Ou$ and $\det(O)Ov$. Thus $x\cdot(u\times v)$ is a scalar. Complex conjugation here reverses one family of probes. Identifying that operation with physical time reversal would require separate dynamics.
+
+\sub{A concrete realization of the one-sided constraint}
+For a reference $Y\sim\mathcal N(0,I)$ observed through $Z=JY+\epsilon$ with independent standard Gaussian noise, the conditional covariance is
+\[
+ C=I-J\T(I+JJ\T)^{-1}J=(I+J\T J)^{-1}\preceq I.
+\]
+Every allowed $C$ has this form. At the optimum $J\T J=rP_+$ has rank two for $r>0$. Two real observation channels suffice and one cannot reproduce this covariance. This construction models centered conditional fluctuations. It assumes neither a measured apparatus nor a quantum zero-point bound. The entropy objective remains a separate choice.
+
+\sub{Controls and the outstanding physical test}
+\textbf{Remove the cone floor.} Allowing $M$ to be negative while keeping $I-M\succ0$ gives the minimum $\log(1-r^2)$ for $r<1$ and infimum $-\infty$ for $r\ge1$. The missing constraint changes the law.
+
+\textbf{Restore the unweighted Dirac square.} Its cross block is zero by $LD=0$. The vertex and face dipoles have distinct Hodge eigenvalues $4$ and $2$. Even the complete weighted square, before the mixed work rule is chosen, leaks outside the dipole subspace. For $c_0=0$, $Y=\diag(U,\FF)$ and $Z=(L\T\ D)$, direct multiplication gives $\|(I-YY\T)Z\T W ZY\|_F^2=8r^2$.
+
+\textbf{Next test.} Derive a static mixed susceptibility from the original 33-site Hamiltonian with a specified independent scalar perturbation. Compare its coefficient, sign, cavity response and reference covariance with the assumptions here. A phase inserted only as an exact edge difference is removable by a vertex rephasing and cannot supply a spectral splitting.
+
+{\small\color{sea}\textbf{Reproduction}\enspace The README lists the sources and commands for both verifiers. Run \texttt{verify\_hodge.py} and \texttt{verify\_stage\_vii.py} with Python, NumPy and SymPy.}
+
+\newpage
+\titleline{06 \enspace / \enspace DIRECT FLYWHEEL TEST}{Can the existing currents supply the work?}
+The Stage VII graph has 33 sites and 104 bonds. It already gives two measurable inputs. The current between central faces defines a stream function on the six octahedral vertices. Each of the eight outer triangles supplies an outward-oriented mean ring current. We test their product using $H_x=D\T W L\T$ from page 2.
+
+\sub{An exact cancellation in the published collective state}
+Use the Stage VII normalization $\rho=\sqrt3/8$. For independent complex triplets $u,v,w$ in the inversion-even collective sector, both chambers have the same entries
+\[
+ X_{ij}=\rho(s_i\cdot u+s_j\cdot v),\quad
+ y_i=\rho s_i\cdot w,\qquad i\ne j,
+ \quad C_a=-i\overline a\times a .
+\]
+Here $s_i$ are the four rows of $S$ and the central scalar site is dark. With ring and central bonds of weight $-1$, the current $2H_{ij}\operatorname{Im}(\psi_i\overline{\psi_j})$ gives
+\[
+ \sigma=-2\rho^2 V C_w,\qquad j_{\rm ring}=\tfrac1{16}\binom{S}{-S}C_v .
+\]
+For the first identity the common primal edge satisfies $s_i\times(-s_j)=2(b-a)$, so the central current is $\sigma_b-\sigma_a$. For the second, the common offset in a ring cancels in the cyclic sum. The three oriented cross products of its other labels sum to four times its outward sign vector. Dividing by three gives $4\rho^2/3=1/16$.
+
+\boxnote{\textbf{Direct test.} The proposed weighted overlap of these two actual signals is
+\[
+ j_{\rm ring}\T H_x\sigma=-\frac{3}{128}\,x\cdot(C_w\times C_v).
+\]
+In the published single-polarization solution $v=v_0 z$ and $w=w_0 z$. Both currents can be strong, yet this interaction vanishes for every $x$ since $C_{a_0 z}=|a_0|^2 C_z$.}
+
+\sub{A positive control and its symmetry problem}
+Use two exact Stage VII collective eigenvectors, ordered by the $u,v,w$ amplitudes,
+\[
+ d_1=(1/3,1,-4/15)\T,\qquad d_2=(-7+2\sqrt{22},1,10)\T,
+\]
+with spatial polarizations $a=(0,1,i)/\sqrt2$ and $b=(i,0,1)/\sqrt2$, respectively. For $(d_1 a\T+e^{it}d_2 b\T)/N$, $N$ normalizes the 33-site wave and $t$ is the relative phase. Both mixed chirality terms are proportional to the same oscillating vector. Their mutual cross product is zero and the linear oscillations average away. The mean coefficient of $x_3$ is
+\[
+ \frac{3}{128N^4}\left(100-\frac{16}{225}\right)=0.00119650428\ldots
+\]
+Both $C_w$ and $C_v$ are axial. Their cross product is axial too, so pairing it with a polar gradient gives a pseudoscalar. A reflection-invariant scalar energy needs a different input, for example an independent polar, time-odd probe paired with an axial current. The graph calculation gives a precise requirement for such a mechanism.
+\end{document}

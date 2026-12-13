@@ -1,0 +1,16 @@
+PASS  128 random gauge, charge-current and static transfer checks (seed 806)
+PASS  single-edge axial leakage control and exact 75% static maximum
+dual       amplitude=0.200 speed=1.00 load=0.00  peak=0.994174159  max drift=6.08e-11
+dual       amplitude=0.100 speed=1.00 load=0.00  peak=0.997846355  max drift=6.27e-11
+dual       amplitude=0.050 speed=1.00 load=0.00  peak=0.999787995  max drift=6.90e-11
+dual       amplitude=0.025 speed=1.00 load=0.00  peak=0.999939054  max drift=9.04e-11
+slow       amplitude=0.100 speed=0.85 load=0.00  peak=0.275153460  max drift=8.45e-11
+fast       amplitude=0.100 speed=1.15 load=0.00  peak=0.267217998  max drift=3.91e-11
+central    amplitude=0.100 speed=1.00 load=0.00  peak=0.000000000  max drift=6.39e-11
+loaded     amplitude=0.100 speed=1.00 load=0.01  peak=0.998403712  max drift=6.38e-11
+loaded     amplitude=0.100 speed=1.00 load=0.10  peak=0.986202745  max drift=6.11e-11
+loaded     amplitude=0.100 speed=1.00 load=1.00  peak=0.999784549  max drift=2.57e-10
+unseeded   amplitude=0.100 speed=1.00 load=1.00  peak=0.000000000  max drift=6.84e-11
+dual tolerance refinement max difference = 3.659e-11
+loaded_1.0 tolerance refinement max difference = 1.318e-08
+PASS  probe and fully loaded trajectories reproduced at tighter tolerance

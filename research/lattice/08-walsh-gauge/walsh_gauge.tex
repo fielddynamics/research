@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor,geometry,fancyhdr,microtype}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=23mm,headheight=15pt}
+\definecolor{navy}{HTML}{143451}\definecolor{sea}{HTML}{006D72}
+\definecolor{pale}{HTML}{EBF5F4}\definecolor{ink}{HTML}{1E3343}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={Walsh duality and gauge-driven cavity transfer},pdfauthor={Field Dynamics Research | Lattice Study 08}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{navy}FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\small\sffamily\color{sea}LATTICE \enspace / \enspace 08}
+\fancyfoot[L]{\small\sffamily\color{navy}Mathematical research note \enspace / \enspace 13 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\setlength\parindent{0pt}\setlength\parskip{4.5pt}
+\newcommand{\titleline}[2]{{\sffamily\bfseries\color{sea}\small #1\par}\vspace{2pt}{\sffamily\bfseries\color{navy}\LARGE #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{sea}#1\par}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt}{#1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\prf}{\textbf{Proof.} }
+\newcommand{\qed}{\hfill$\square$}
+\begin{document}\color{ink}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Om}{\Omega}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\titleline{01 \enspace / \enspace THE QUESTION}{Walsh duality and gauge-driven cavity transfer}
+{\large\itshape Can a phase on the twelve edges of an octahedron make a trapped mode visible at the four corners?}\par
+At zero flux, opposite midpoints of a tetrahedron can carry identical amplitudes with zero sum at every corner. An octahedron connects those six midpoints. We endow its edges with compact $U(1)$ phase variables and ask which patterns let a trapped amplitude reach a corner measurement.
+
+\boxnote{\textbf{Result.} The symplectic Walsh partner of the central flywheel current is the unique grade-two flux direction, up to scale, that couples the full trapped doublet to the transverse visible doublet while avoiding the axial channel. Holding this pattern fixed in time gives at most 75\% transfer. Oscillating it near the site gap can produce nearly complete transfer.}
+
+\includegraphics[width=\linewidth]{resonance.pdf}
+
+{\small Left, the initial phase amplitude is 0.10 rad. The central pattern keeps the two sectors separate. Right, each curve covers 121 ratios of the small-signal link frequency to the site gap. Each simulation starts from rest in the link sector and spans one predicted weak-drive exchange period. The moving state is a probe with negligible backreaction.}
+
+\sub{What the fraction measures}
+The fraction is the squared amplitude in the odd midpoint eigenspace of the original cell. For this drive it is also half the squared four-corner amplitude. It measures conversion inside a single cell. No energy radiated into space, propagation speed or photon count has been inferred.
+
+\sub{Why the frequency choice matters}
+The free gauge field has three distinct frequencies. One matches the site gap in unit electric, magnetic and hopping conventions. Varying their ratio tests the dependence on that choice. The exact Walsh calculation selects a spatial pattern. The Hamiltonian must still supply the time scale and excite the pattern. Pages 7--8 show that a populated cavity can amplify a small perturbation over an open interval of clock ratios.
+
+\newpage
+\titleline{02 \enspace / \enspace WALSH ALGEBRA}{The four masks and the two missing directions}
+Use the four sign rows $S=(+++,+--,-+-,--+)\T$, writing each sign as $\pm1$. Let $H_4=[\one\ S]/2$. For bit triples $a,b$, set $w_i=2a_i+b_i$ and place
+\[
+ K_{ab}=\det(s_{w_1},s_{w_2},s_{w_3})/8
+\]
+on the 64 addresses. Let $K_m$ keep only entries omitting digit $m$. The four signed tables have disjoint support of size six each. A pair is in the shared zone when one of $a,b,a\oplus b$ is $000$ or $111$. This is equivalent to the three digits using at most two symbols, since the six possible symbol pairs each fix a bit or its XOR. Thus the 24 nonzero determinant entries are precisely the complement of the 40 shared addresses.
+
+\sub{The signed transform}
+Put $\W_{ab,cd}=(-1)^{a\cdot d+b\cdot c}/8$. Grouping by digit makes this $H_4^{\otimes3}$. With $F=[K_0,K_1,K_2,K_3]$ as columns of length 64,
+\[
+ \boxed{\W F=-F H_4},\qquad \W K=-2K_0,\qquad
+ \operatorname{Gram}(K,\W K)=\begin{pmatrix}6&-3\\-3&6\end{pmatrix}.
+\]
+\prf The signed alternating seed on permutations of $(1,2,3)$ is $-2K_0$. Transforming it gives the determinant by expansion. Translating all three symbols by the same two-bit XOR gives each other mask with its sign unchanged, since the translation is even. Under $\W$ these translations give characters. On the six permutations omitting $m$ their values are the entries of row $m$ of $2H_4$, since the XOR of the present digits is $m$. The Gram matrix follows from six amplitudes of modulus $1/2$ per mask.\qed
+
+\sub{Which register contains this pair?}
+Restrict to invariants of $(a,b)\mapsto(b,a\oplus b)$ orthogonal to $f=1_{a=0}+1_{b=0}+1_{a=b}$. On this 21-dimensional register, $P_0$ keeps the shared zone and the exchange-even part of its complement. Both $K$ and $\W K$ are exchange-odd, three-cycle invariant and outside the zone. The common-excluded space has dimension two by the shared-zone proof, also checked by exact rank here. Hence
+\[
+ \ker P_0\cap\ker(\W P_0\W)=\operatorname{span}(K,\W K)
+\]
+on this register, with eigenvectors $K\pm\W K$ of $\W$. The angle of the determinant pair is $120^\circ$.
+
+\boxnote{\textbf{Current exchange.} Define $T_1=(K_1+K_2)/\sqrt3$, $T_2=(K_0-K_3)/\sqrt3$. Then $\W T_1=-T_2$ and $\W T_2=-T_1$. This operates on the entries of a current table. It gives a candidate second current without supplying a physical step that implements the transform.}
+
+\newpage
+\titleline{03 \enspace / \enspace ALL SEVEN FLUX DIRECTIONS}{The transfer rule on the octahedron}
+Reorder each bit index by $(0,3,5,6,7,4,2,1)$ and drop labels $0,7$. Use the preprint's midpoint order $01,02,03,23,13,12$ at positions $\pm e_i$ with positive axes first. Define $N=[\one_3]_\times$, $P=I_3-\one_3\one_3\T/3$, $U=\binom{I_3}{I_3}/\sqrt2$, $V=\binom{I_3}{-I_3}/\sqrt2$. The unsigned corner incidence $R$ gives $L=8I-R\T R$. Its eigenvalue-eight space is $\operatorname{im}(UP)=\ker R$ and the eigenvalue-six space is $\operatorname{im}V$ with $RV/\sqrt2=S/2$. The constant mode has eigenvalue two.
+
+On the six labels put $A_i=2\sqrt3\,T_i$ after restriction. With $X$ the exchange matrix and $Z=\diag(1,-1)$,
+\[
+ A_1=X\otimes N,\qquad A_2=Z\otimes N .
+\]
+For a directed edge $i\to j$ encode a real link $a_e$ as $A_{ji}=a_e=-A_{ij}$. Let $B$ be head minus tail and $D$ the outward face boundary. The link Hamiltonian has $H_{jj}=6$, $H_{ji}=-e^{\ii a_e}$ on edges and Hermitian reverse entries. Nonedges have zero hopping. The first variation at zero is $-\ii A$.
+
+\sub{Classify the flux, then compute the coupling}
+$BD=0$, $\operatorname{rank}B=5$, $\operatorname{rank}D=7$. For the linearized problem take $Ba=0$. Use face signs $s\in\{\pm1\}^3$ in order $(S,-S)$ and define matrices $F_k$ by rows $s$, $(s_2s_3,s_3s_1,s_1s_2)$ and $s_1s_2s_3$ for $k=1,2,3$. Then $D\T D F_k=2kF_k$ by the cube Laplacian. Every transverse potential is uniquely given by
+\[
+ a=D(F_1u/2+F_2p/4+F_3w/6),\qquad D\T a=F_1u+F_2p+F_3w .
+\]
+\boxnote{\textbf{Selection theorem.} For the corresponding skew matrix $A$,
+\[
+ V\T AUP=\diag(p)N,\qquad
+ \|V\T AUP\|_F^2=2|p|^2 .
+\]
+The unique nonzero family with no axial output for any trapped input has $p\parallel\one$ in the active grade. The other four flux coefficients are invisible to this first derivative.}
+
+\prf Inversion reverses face orientation. Odd face grades therefore give inversion-even edge matrices and cannot couple opposite parities. For an edge $\sigma e_i\to\tau e_j$, summing its two incident faces in grade two gives $\epsilon_{ijk}(\sigma p_i+\tau p_j)/2$. Taking the even input sum and odd output difference gives the stated matrix. Its row norms follow from $NN\T=3P$. The axial row is $p\T N$, which vanishes precisely for equal coefficients.\qed
+
+In Lattice 07 the otherwise hidden midpoint block was $-\diag(x)N$. The new transfer has exactly its opposite sign under $p=x$ in the two coordinate bases. Equating a face flux with a gravitational gradient would require a separate physical argument.
+
+\newpage
+\titleline{04 \enspace / \enspace FINITE LINK PHASES}{Why the static ceiling is 75 percent}
+Write $a_1,a_2$ for the link vectors of $A_1,A_2$. The central drive $\theta a_1$ preserves the two levels even at finite phase, since the hopping still commutes with $L$. Its Walsh partner, up to sign, is $\theta a_2$. It circulates oppositely on the two antipodal triangles. Its two distinguished outward face fluxes are $3\theta$ and the other six are $-\theta$, all modulo $2\pi$. This pattern cannot be removed by changing vertex phases unless $\theta$ is a multiple of $2\pi$.
+
+\sub{Exact two-level reduction}
+Put $C=\one\one\T-I_3$. In positive and negative axis order the Hamiltonian is
+\[
+ H(\theta a_2)=6I_6-
+ \begin{pmatrix}
+ C\cos\theta+\ii N\sin\theta&C\\ C&C\cos\theta-\ii N\sin\theta
+ \end{pmatrix}.
+\]
+On $\one^\perp$, $C=-I$ and $(\ii N)^2=3I$. For either unit eigenvector $z_h$ of $\ii N$ with eigenvalue $h\sqrt3$, $h=\pm1$, use the basis $Uz_h,Vz_h$. Then
+\[
+ H_h=(6+\cos\theta)I_2+
+ \begin{pmatrix}1&-h\sqrt3\sin\theta\\-h\sqrt3\sin\theta&-1\end{pmatrix}.
+\]
+The traceless term squares to $\Omega^2 I_2$ where $\Omega^2=1+3\sin^2\theta$. The resulting exponential has the same transition probability for both signs. For every unit trapped input under $\ii\dot\psi=H\psi$,
+\boxnote{\[
+ \Pr_6(t)=\|V\T\psi(t)\|^2=\tfrac12\|R\psi(t)\|^2
+ =\frac{3\sin^2\theta}{1+3\sin^2\theta}\sin^2(\Omega t)\ \le\ \frac34 .
+\]
+Equality occurs at $\theta=\pi/2$, $t=\pi/4$ in hopping units. This bound concerns a constant phase along the Walsh-selected pattern.}
+The longitudinal component remains zero. A generic single-edge drive need not preserve this property. The constant mode has also been excluded by the invariant transverse plane.
+
+\sub{A gauge check that changes the interpretation}
+With $G=\diag(e^{\ii\chi_j})$, $a\mapsto a+B\T\chi$ gives $H\mapsto G H G^\dagger$. States transform by $G$ and the corner probe by $R G^\dagger$. A pure phase gradient then gives zero transfer for a correspondingly transformed trapped input. Holding the numerical entries of the same projector fixed in every gauge would give a spurious signal.
+
+The temporal gauge in the dynamic test fixes reference phases at the initial time and transports the probes in time. A different dressing of a nonlocal measurement can change its value. We also report the continuously unwrapped Coulomb-frame result.
+
+\newpage
+\titleline{05 \enspace / \enspace DYNAMICAL LINKS}{A resonant conversion channel}
+Give each link a compact angle $a_e$ and an electric variable $E_e$. In temporal gauge, choose the free energy $|E|^2/2+v^2\sum_f[1-\cos(D\T a)_f]$ and unit site hopping. The parameter $v$ sets the field clock relative to the site clock. The equations including an optional matter load $\gamma$ are
+\[
+ \ii\dot\psi=H(a)\psi,\quad \dot a=E,\quad
+ \dot E=\gamma J-v^2D\sin(D\T a),\quad
+ J_{i\to j}=-2\operatorname{Im}(\bar\psi_j e^{\ii a_e}\psi_i).
+\]
+With $n_j=|\psi_j|^2$ we have $\dot n=BJ$. Thus $BE-\gamma(n-\one/6)$ is conserved since $BD=0$. A neutralizing background is included on the closed graph. Total energy is the free energy plus $\gamma\psi^\dagger H\psi$. This assumes a common unit link charge. The orientation convention is equivalent to the existing Stage VII gauge completion on reversing its directed-edge convention.
+
+\sub{Exact nonlinear Maxwell orbit in the probe limit}
+For $\gamma=0$ the seven linearized transverse link frequencies are $v\sqrt2,2v,v\sqrt6$ with multiplicities $3,3,1$. Since $D\T a_2$ takes values $3,-1$ and $D\one=0$, the ansatz $a=\theta(t)a_2$ is an exact invariant line even for the compact nonlinear field. In fact
+\[
+ D\sin(\theta D\T a_2)=(\sin3\theta+\sin\theta)a_2,\qquad
+ \ddot\theta+4v^2\sin\theta\cos^2\theta=0 .
+\]
+The infinitesimal frequency is $2v$. The unperturbed site phase gap is $8-6=2$ for first-order Schrödinger dynamics. They match at $v=1$. Using a second-order site wave equation would instead give a gap of $\sqrt8-\sqrt6$.
+
+\sub{Weak-field limit}
+Start at $\theta(0)=\epsilon$, $\dot\theta(0)=0$. At $v=1$, on $0\le t\le C/\epsilon$ the equation above gives $\theta=\epsilon\cos(2t)+O(\epsilon^2)$. Energy conservation bounds $\theta=O(\epsilon)$ in the small well, so the integrated cubic forcing is $O(t\epsilon^3)$. In the interaction frame of $Z$ on page 4 the leading off-diagonal entries have a constant part $-h\sqrt3\epsilon/2$ and harmonics at $\pm4$.
+\boxnote{A bounded primitive of each fast harmonic and integration by parts against amplitudes of derivative $O(\epsilon)$ give an $O(\epsilon)$ error over this interval. Thus
+\[
+ \Pr_6(t)=\sin^2(\sqrt3\epsilon t/2)+O(\epsilon),\qquad
+ \Pr_6\big(\pi/(\sqrt3\epsilon)\big)\longrightarrow1 .
+\]}
+The approach to complete conversion takes increasing time as the drive weakens. This limit assumes a prescribed free orbit. It gives no corresponding guarantee at fixed nonzero load.
+
+\newpage
+\titleline{06 \enspace / \enspace NUMERICAL TEST AND SCOPE}{What the cell establishes}
+The full solver evolves six complex site variables and twelve angle--electric pairs. Start with $\psi=U(1,\omega,\omega^2)\T/\sqrt3$ for $\omega=e^{2\pi\ii/3}$, zero electric field and link amplitude $\epsilon$. This gives uniform initial density and satisfies Gauss's law. Peaks are sampled at 4,001 times up to $2\pi/(\sqrt3\epsilon)$. The unseeded control uses the 0.10 observation window.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Pattern & $\epsilon$ & $v$ & $\gamma$ & Peak visible fraction \\
+\midrule
+Central & 0.100 & 1.00 & 0 & $<10^{-20}$ \\
+Walsh partner & 0.100 & 0.85 & 0 & 0.275153 \\
+Walsh partner & 0.100 & 1.00 & 0 & 0.997846 \\
+Walsh partner & 0.100 & 1.15 & 0 & 0.267218 \\
+Walsh partner & 0.025 & 1.00 & 0 & 0.999939 \\
+Walsh partner & 0.100 & 1.00 & 0.10 & 0.986203 \\
+Walsh partner & 0.100 & 1.00 & 1.00 & 0.999785 \\
+No initial link field & 0 & 1.00 & 1.00 & $<10^{-15}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest norm, Gauss or energy drift in the recorded runs was below $3\times10^{-10}$. Tightening relative tolerance from $10^{-11}$ to $5\times10^{-13}$ changed the sampled probability curve by less than $1.4\times10^{-8}$ at full load. In that run the peak in the alternative Coulomb frame was 0.999798. These checks concern numerical reproducibility in the chosen model.
+
+\sub{Where the Maxwell analogy stops}
+The actual free gauge variables live on the edges. The level-six labels are site modes of the zero-flux midpoint problem. A shared transverse spin matrix identifies a representation but gives no lattice dispersion, longitudinal source law or physical photon identification. This cell has no wave vector. A propagation test requires a connected array with shared links, a Gauss constraint and a long-wavelength calculation.
+
+The Gaussian cone in Study 07 also imposes an upper eigenvalue bound. The Maxwell dominant energy condition allows arbitrary wave intensity. It cannot supply that normalization. A term $\int\mathbf S\cdot\nabla\Phi\,d^3x$ becomes a boundary term for a stationary divergence-free Poynting flux, so a static redshift coupling requires independent justification.
+
+\boxnote{\textbf{Symmetry and stability.} Inversion-even initial data in a symmetric cell cannot generate the odd transfer pattern on their own. This leaves the stability of that trajectory unresolved. We next construct an exact equilibrium by balancing opposite circular populations.}
+
+{\small\color{sea}The accompanying README links the preprint, common-mode proof, Hodge construction and gauge model. The packet includes the symbolic verifier, dynamics, frequency scan and numerical tables.}
+
+\newpage
+\titleline{07 \enspace / \enspace ANALYTICAL STABILITY TEST}{A populated cavity can amplify a seed}
+Place equal, incoherent populations in the two opposite circular trapped states. Their density matrix is $\rho_0=UPU\T/2$. It has trace one, diagonal $1/6$ and zero current. At zero link field it is a stationary solution of $\ii\dot\rho=[H,\rho]$. This is an excited ensemble prepared at the top of the site spectrum. Its occupation supplies the energy available for transfer.
+
+\sub{Linearize the full density and current}
+For $p\in\R^3$ write $a(p)=DF_2p/4$ for a grade-two link and define
+\[
+ M(p)=V\diag(p)NU\T,\quad A(p)=M(p)-M(p)\T,\quad
+ C(p)=M(p)+M(p)\T .
+\]
+The matrix $A(p)$ is exactly the skew table of $a(p)$, by the edge formula on page 3. The perturbation $\delta\rho=C(x)+\ii A(y)$ has zero diagonal. Since $LM=6M$ and $ML=8M$, the two linearized equations on this invariant sector are
+\[
+ \delta\dot\rho=-\ii[L,\delta\rho]-[A(p),\rho_0],\qquad
+ \dot x=-2y-p/2,\quad \dot y=2x .
+\]
+For each edge $i\to j$, $J_e=-2\operatorname{Im}(e^{\ii a_e}\rho_{ij})$. The off-diagonal equilibrium entry on every edge is $-1/12$, giving $\delta J=2a(y)+a(p)/6$. The Gauss constraint holds because both terms have zero divergence. The linearized Maxwell and matter equations therefore reduce to three copies of
+\[
+ \ddot y+4y=-p,\qquad
+ \ddot p+(4v^2-\gamma/6)p=2\gamma y .
+\]
+\boxnote{\textbf{Instability criterion.} The amplitude exponent $s$ satisfies
+\[
+ (s^2+4)(s^2+4v^2-\gamma/6)+2\gamma=0.
+\]
+If $[4(1-v^2)+\gamma/6]^2<8\gamma$, the two roots in $s^2$ are nonreal. Taking square roots gives a growing mode. At $v=\gamma=1$ its real exponent is $0.3511875085$ in inverse hopping time.}
+At unit load this strict inequality gives an open interval in $v$. The two remaining transverse grades commute with $\rho_0$ at linear order. Their link-only equations have squared frequencies $2kv^2-\gamma/6$ for $k=1,3$, both positive at the matched point. The criterion proves instability inside the stated interval. It is not a global stability claim outside it.
+
+\sub{Direction selection remains open}
+All three grade-two channels have the same linear growth rate. The requirement of zero longitudinal output picks the Walsh direction $p\parallel\one$. The growth calculation alone does not select that direction.
+
+\newpage
+\titleline{08 \enspace / \enspace NONLINEAR TEST}{What happens after the initial growth?}
+For the Walsh direction let $z_+=(1,\omega,\omega^2)\T/\sqrt3$ and $z_-=\bar z_+$. Evolve two equally populated, mutually incoherent waves with a common link field. The following family is invariant, with $h=\pm1$, $|c|^2+|b|^2=1$ and $a=\theta a_2$.
+\[
+ \psi_h=(cUz_h+h bVz_h)/\sqrt2 .
+\]
+The combined density stays uniform. Substitution in the twelve bond currents gives
+\[
+ J=\tfrac16\big(\sin\theta+2\sqrt3\cos\theta\operatorname{Re}(\bar c b)\big)a_2.
+\]
+The two site equations reduce to the same two-level system on page 4 with $h=+1$ after absorbing the sign into $b$. The scalar field equation gains $\gamma$ times the coefficient of $a_2$ above. The full solver independently evolves both six-site waves and all twelve link pairs.
+
+\includegraphics[width=\linewidth]{instability.pdf}
+
+{\small Left, $v=\gamma=1$, $c(0)=1$, $b(0)=0$ and the links initially at rest have the small displacements shown. Right, the largest real part of the four roots on page 7 in the tested sector. The orange point has zero linear growth in this sector.}
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Initial displacement & $v$ & First time above 10\% & Peak by $t=45$ \\
+\midrule
+$10^{-3}$ rad & 1.0 & 15.76 & 98.68\% \\
+$10^{-4}$ rad & 1.0 & 22.20 & 97.64\% \\
+$10^{-5}$ rad & 1.0 & 29.20 & 96.11\% \\
+$10^{-3}$ rad & 1.4 & never in window & 0.00126\% \\
+Zero & 1.0 & never in window & $<10^{-15}$\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+The expected delay per decade of initial amplitude is $\log(10)/0.35119\simeq6.56$ during exponential growth. The observed delays are 6.44 and 7.00. The oscillations are reversible and the peak depends on the observation window. Exact zero remains a solution.
+
+\boxnote{\textbf{Physical boundary.} This result requires a populated doublet, a specified gauge energy and a seed. Testing the native flywheel now requires deriving that population and the clock ratio from the 33- or 36-site dynamics and checking how adjacent cells share the link field.}
+\end{document}

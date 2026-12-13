@@ -1,0 +1,10 @@
+PASS  exact two-species wave closure, uniform combined density, all twelve currents
+PASS  tangent polynomial (r^2+4)(r^2+4v^2-gamma/6)+2gamma
+PASS  all three grade-two density channels, exact linearization and current
+PASS  all four grade-one/three potentials commute with the initial density
+exact_zero [0.0, 1.0, 1.0, np.float64(0.3511875085090587), np.float64(2.4428528447017426e-20), np.float64(45.0), '', np.float64(5.287295226186036e-11)]
+weak [1e-05, 1.0, 1.0, np.float64(0.3511875085090587), np.float64(0.961112707885432), np.float64(34.44), np.float64(29.2), np.float64(2.5864199670877497e-11)]
+middle [0.0001, 1.0, 1.0, np.float64(0.3511875085090587), np.float64(0.9764281423274646), np.float64(27.03), np.float64(22.2), np.float64(2.4579893675991116e-11)]
+strong [0.001, 1.0, 1.0, np.float64(0.3511875085090587), np.float64(0.986802788956389), np.float64(20.68), np.float64(15.76), np.float64(1.8903989484897465e-11)]
+detuned [0.001, 1.4, 1.0, np.float64(0.0), np.float64(1.2614386359262798e-05), np.float64(6.53), '', np.float64(1.092364190432433e-14)]
+Tolerance refinement, seed 1e-4, max probability change 1.390e-11
