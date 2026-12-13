@@ -1,0 +1,24 @@
+hydrogen enclosed charge (2*r**2 + 2*r + 1)*exp(-2*r) stationary radii [1]
+hydrogen enclosed charge (r**4 + 4*r**2 + 8*r + 8)*exp(-r)/8 stationary radii [2, 3 - sqrt(5), sqrt(5) + 3]
+Exact identities passed
+depth 0 start -0.7991137036539203 release z,U [0.691073   0.92663589] margin 0.007929663296921075
+depth 1 start -0.712463376990484 release z,U [0.69051494 0.64354084] margin 0.025100573348523614
+depth 2 start -0.64584814700605 release z,U [0.58030546 0.57756645] margin 0.0035121127237511818
+N K z* Jcrit 0.8774851773445587 1.710401610823467 0.7991137036539203 0.7504260304019243
+initial, z barrier, U barrier -0.3854294938294647 -0.2720204049768132 -0.31239146521017613
+unit-hop maximum Jcrit over N 0.7858503401360547
+height 0.31 grid points below both barriers 0 of 1601
+height 0.5 grid points below both barriers 0 of 1601
+height 0.7 grid points below both barriers 274 of 1601
+height 0.9 grid points below both barriers 85 of 1601
+height 1.0 grid points below both barriers 68 of 1601
+height 1.1 grid points below both barriers 66 of 1601
+height 1.2 grid points below both barriers 66 of 1601
+switch [ 0.39665361  0.04733584  0.7812845   0.82096951 -0.41876179] E after -0.3618552015531333 work 0.0235742922763314
+min z,U after pulse sampled [0.68354235 0.37879504]
+ramp 0.1 E -0.36193235763656045 both locked True
+ramp 0.5 E -0.3635051154521241 both locked True
+ramp 1.0 E -0.36599146248878694 both locked True
+ramp 2.0 E -0.36129797000431424 both locked True
+ramp 4.0 E -0.3364251746479626 both locked True
+All numerical checks passed

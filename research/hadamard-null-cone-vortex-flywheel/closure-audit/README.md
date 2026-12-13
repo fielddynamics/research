@@ -14,5 +14,6 @@ The studies follow one question across the inherited Stage VII and Stage IX mode
 | [Registered time-face resonance](time-face-resonance/REPORT.md) | Common carrier frequencies select subspaces of the two-frame problem. Further phase and orientation dynamics depend on the interaction. |
 | [Directional registration and handedness](research-loop/REPORT.md) | Intensity data lose handedness in the unprepared state. A native scalar reference restores a phase-sensitive beat, and a candidate mismatch term changes the relative spatial Gram matrix. |
 | [Hidden modes and TetB loading](sector-conversion/) | A scalar gain conserves the hidden population. Four registered gains allow conversion, while a polar-only drive on an empty host forces equal chamber populations. |
+| [Compression and radial reversal](compression-reversal/) | In a reduced exchange model a pulse can reverse the radial response and leave it positive at fixed total charge. Interval bounds certify four examples. |
 
 The reports use NumPy, SciPy, SymPy, and, where indicated, Matplotlib. The [spherical AQUAL boundary study](../../aqual/spherical-boundary-response/) gives a separate continuum benchmark for the constitutive response.
