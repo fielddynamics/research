@@ -1,0 +1,37 @@
+test_carrier_convention (test_hadamard_closure.Frequency.test_carrier_convention) ... ok
+test_common_slope (test_hadamard_closure.Frequency.test_common_slope) ... ok
+test_exact_krylov_response (test_hadamard_closure.Frequency.test_exact_krylov_response) ... ok
+test_nonzero_drive (test_hadamard_closure.Frequency.test_nonzero_drive) ... ok
+test_unique_flat_sixteenth (test_hadamard_closure.Frequency.test_unique_flat_sixteenth) ... ok
+test_exact_lateral_elimination (test_hadamard_closure.Geometry.test_exact_lateral_elimination) ... ok
+test_independent_cell_from_triangles (test_hadamard_closure.Geometry.test_independent_cell_from_triangles) ... ok
+test_singular_modes_do_not_touch_ports (test_hadamard_closure.Geometry.test_singular_modes_do_not_touch_ports) ... ok
+test_two_sign_frames (test_hadamard_closure.Geometry.test_two_sign_frames) ... ok
+test_fixed_and_joint (test_hadamard_closure.Mass.test_fixed_and_joint) ... ok
+test_inverse_is_circular (test_hadamard_closure.Mass.test_inverse_is_circular) ... ok
+test_original_closure_inputs (test_hadamard_closure.Mass.test_original_closure_inputs) ... ok
+test_scale_sensitivity (test_hadamard_closure.Mass.test_scale_sensitivity) ... ok
+test_cycle_dark_and_normalized (test_hadamard_closure.Source.test_cycle_dark_and_normalized) ... ok
+test_odd_harmonic_is_invisible (test_hadamard_closure.Source.test_odd_harmonic_is_invisible) ... ok
+test_quadratic_source_four_rings (test_hadamard_closure.Source.test_quadratic_source_four_rings) ... ok
+test_static_drive_not_a_relaxation_process (test_hadamard_closure.Source.test_static_drive_not_a_relaxation_process) ... ok
+test_detuning_exact_derivative (test_hadamard_closure.Static.test_detuning_exact_derivative) ... ok
+test_exact_norm_partition (test_hadamard_closure.Static.test_exact_norm_partition) ... ok
+test_exact_transfer (test_hadamard_closure.Static.test_exact_transfer) ... ok
+test_finite_detuning (test_hadamard_closure.Static.test_finite_detuning) ... ok
+test_joint_cancellation_and_enhancement (test_hadamard_closure.Static.test_joint_cancellation_and_enhancement) ... ok
+test_normalized_state_is_different (test_hadamard_closure.Static.test_normalized_state_is_different) ... ok
+test_origin_strength_and_asymmetry (test_hadamard_closure.Static.test_origin_strength_and_asymmetry) ... ok
+test_pole_at_eight (test_hadamard_closure.Static.test_pole_at_eight) ... ok
+test_port_record_sum_vs_transform (test_hadamard_closure.Static.test_port_record_sum_vs_transform) ... ok
+test_pseudoinverse (test_hadamard_closure.Static.test_pseudoinverse) ... ok
+test_random_complex_drives (test_hadamard_closure.Static.test_random_complex_drives) ... ok
+test_scalar_only_perturbation_is_rank_one (test_hadamard_closure.Static.test_scalar_only_perturbation_is_rank_one) ... ok
+test_scalar_polar_read (test_hadamard_closure.Static.test_scalar_polar_read) ... ok
+test_single_and_double_chamber (test_hadamard_closure.Static.test_single_and_double_chamber) ... ok
+test_symmetric_bond_changes (test_hadamard_closure.Static.test_symmetric_bond_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 1.091s
+
+OK

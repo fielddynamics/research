@@ -10,6 +10,8 @@ This folder holds a three-page proof ([PDF](shell_reflection_obstruction.pdf), [
 
 **What the model loses.** At the first step above oxygen-16 and the final step into calcium-40, the shared load is traversed in opposite directions. The mixed difference uses a plus sign for both diagonal corners. It therefore returns the same value for entering and leaving. This ambiguity also pairs magnesium-24 with argon-36 and silicon-28 with sulfur-32. Reflection here means position within a shell, distinct from exchanging protons and neutrons.
 
+[**Latest follow-up**](#two-shell-follow-up) · Test 93 checks the occupied-background model against a second shell, from titanium-44 to nickel-56.
+
 ## How close is the binding-energy curve?
 
 [**Test 86**](../../research/nuclear/shell-closure-lab/test-86-three-neighbor/) forecasts one missing binding energy at a time from three measured neighbors. On **1,732 nuclei across 96 elements**, the shell-sharing forecast has a mean absolute error of **0.311 MeV per nucleus**. It places **1,639 of 1,732 nuclei (94.6%)** within 1 MeV of AME2020.
@@ -60,6 +62,28 @@ For each pair let $\epsilon_i$ be the sum of the quoted standard uncertainties f
 ## Implication for a further linear term (Section 6)
 
 For a proposed additional linear term, take its three differences in the order Ne–Ca, Mg–Ar, Si–S. Dot them with $w=r\times t$ from Section 4. A zero result leaves the signed-model obstruction intact. A nonzero result permits exact interpolation with enough adjustable parameters. Predictive evidence would require deriving or freezing the coefficients independently and evaluating another shell.
+
+## Follow-up on the oscillator response
+
+[Test 92](../../research/nuclear/shell-closure-lab/test-92-cube-reflection/) applies Section 6 to a projected cube response. It adds an independent direction but leaves Si-28 and S-32 indistinguishable at the correction level. With fixed symmetry and arbitrary reflected corrections, adding this term changes the sharp worst-case bound from 1.280584 to 1.049611 MeV. Held-out mean error on the 1,732 step-two targets rises from 0.311398 to 0.316211 MeV. The original proof and benchmark remain unchanged.
+
+## Two-shell follow-up
+
+[**Occupied-background derivation and tests**](../../research/nuclear/shell-closure-lab/test-93-occupied-background/) · [Exact matrices](../../research/nuclear/shell-closure-lab/test-93-occupied-background/two_shells.txt) · [All forecast scores](../../research/nuclear/shell-closure-lab/test-93-occupied-background/scores.csv)
+
+A shared proton–neutron slot now interacts with the slots already occupied. The mixed difference includes their contributions, separating Si-28 and S-32 by a term proportional to $-K_{76}$. The coefficient learned from other elements supplies only **0.000256 MeV** of the **2.099223 MeV** required after the fixed symmetry term. Adding this projected cubic term raises the 1,732-target MAE from 0.311398 to 0.313969 MeV.
+
+**Why a second shell matters.** An exploratory combination of the projected bilinear response and a raw cubic response can fit the original six nuclei to a worst error of 0.191288 MeV. Carrying those same slopes into the next shell gives the wrong sign for both new pair differences. Refitting one common pair of slopes to all ten targets leaves a best worst-case error of 0.705332 MeV. These optimizations use the answers and allow an independent midpoint for each reflected pair.
+
+[![AME2020 residuals compared with the six-target fit carried into the next shell](../../research/nuclear/shell-closure-lab/test-93-occupied-background/two-shells.png)](../../research/nuclear/shell-closure-lab/test-93-occupied-background/two-shells.pdf)
+
+**A new exact constraint.** Order the pair differences of the proposed corrections as Ne–Ca, Mg–Ar, Si–S, Ti–Ni and Cr–Fe. For the same two terms in Test 86 address order, even allowing independent signed weights for all seven classes invariant under digit permutations and simultaneous nonzero-symbol relabeling, every predicted vector $x$ satisfies
+
+$$-x_1-2x_2+4x_3+2x_4+x_5=0.$$
+
+With the symmetry coefficient fixed at 23.29 MeV, the measured residuals give 4.718334 MeV on the left. The exact rank-four calculation gives a sharp worst-error floor of **0.235917 MeV** across ten nuclei for this expanded family. Allowing each mass to vary within its quoted standard uncertainty changes that floor by at most 0.002598 MeV. [Full assumptions, certificate and limitations](../../research/nuclear/shell-closure-lab/test-93-occupied-background/README.md)
+
+This follow-up extends the research around Proof 32. The three-page proof, its signed-model bound and its 40 original checks remain unchanged.
 
 ## Contents
 

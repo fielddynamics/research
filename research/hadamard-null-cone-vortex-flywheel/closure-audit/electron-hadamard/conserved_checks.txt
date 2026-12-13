@@ -1,0 +1,34 @@
+test_bound_and_inverse (test_conserved.Conserved.test_bound_and_inverse) ... ok
+test_dark_cases (test_conserved.Conserved.test_dark_cases) ... ok
+test_dynamics_start_from_zero_origin (test_conserved.Conserved.test_dynamics_start_from_zero_origin) ... ok
+test_energy_gradient (test_conserved.Conserved.test_energy_gradient) ... ok
+test_inverse_instability_independent_of_average (test_conserved.Conserved.test_inverse_instability_independent_of_average) ... ok
+test_jacobian (test_conserved.Conserved.test_jacobian) ... ok
+test_mixed_cubic_identity (test_conserved.Conserved.test_mixed_cubic_identity) ... ok
+test_norm_and_energy_derivatives (test_conserved.Conserved.test_norm_and_energy_derivatives) ... ok
+test_perturbed_state_norm_conservation (test_conserved.Conserved.test_perturbed_state_norm_conservation) ... ok
+test_phase_and_tetrahedral_covariance (test_conserved.Conserved.test_phase_and_tetrahedral_covariance) ... ok
+test_pure_winding_character (test_conserved.Conserved.test_pure_winding_character) ... ok
+test_rotation_phase_period_and_sign (test_conserved.Conserved.test_rotation_phase_period_and_sign) ... ok
+test_same_gain_different_norm_share (test_conserved.Conserved.test_same_gain_different_norm_share) ... ok
+test_spectral_scan_nonmonotone (test_conserved.Conserved.test_spectral_scan_nonmonotone) ... ok
+test_stationary_normalized (test_conserved.Conserved.test_stationary_normalized) ... ok
+test_symbolic_certificate (test_conserved.Conserved.test_symbolic_certificate) ... ok
+test_all_closed_supports (test_conserved.WordRead.test_all_closed_supports) ... ok
+test_common_is_one_pass_on_all_odd_checksums (test_conserved.WordRead.test_common_is_one_pass_on_all_odd_checksums) ... ok
+test_cycle_geometry (test_conserved.WordRead.test_cycle_geometry) ... ok
+test_empty_and_anisotropic_controls (test_conserved.WordRead.test_empty_and_anisotropic_controls) ... ok
+test_equal_marginals_are_insufficient (test_conserved.WordRead.test_equal_marginals_are_insufficient) ... ok
+test_full_histories (test_conserved.WordRead.test_full_histories) ... ok
+test_history_kernel_matches_old_vertex (test_conserved.WordRead.test_history_kernel_matches_old_vertex) ... ok
+test_independent_all_coordinate_parities (test_conserved.WordRead.test_independent_all_coordinate_parities) ... ok
+test_old_grade_traces_unchanged (test_conserved.WordRead.test_old_grade_traces_unchanged) ... ok
+test_single_pole_average (test_conserved.WordRead.test_single_pole_average) ... ok
+test_small_closures (test_conserved.WordRead.test_small_closures) ... ok
+test_unique_linear_symmetric_checksum (test_conserved.WordRead.test_unique_linear_symmetric_checksum) ... ok
+test_xor_intertwines_every_common_turn (test_conserved.WordRead.test_xor_intertwines_every_common_turn) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.743s
+
+OK

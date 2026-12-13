@@ -1,12 +1,16 @@
 # Nuclear Shell Closure Lab
 
-**Ninety-one completed tests · AME2020 · 2,548 nuclei across 110 elements**
+**Ninety-three completed tests · AME2020 · 2,548 nuclei across 110 elements**
 
 [Tetrahedral rotation](test-09-tetrahedral-phase/) · [Third-turn bound](test-10-third-turn-bound/) · [Tin-132 figure](test-09-tetrahedral-phase/tetrahedral-phase.pdf) · [Data sources](data/SOURCES.md) · [Verification task](TASK.md) · [Completed tasks 11–15](NEXT_TEST.md)
 
 **Tests 21–25** · [One-page report](shell-lab-21-25.pdf) · [Plan and findings](TETB_PLAN.md) · [Frozen analysis](test-25-chamber-transfer/PROTOCOL.md)
 
 **[Field closure and BBP synthesis](CLOSURE_AND_BBP.md)** · [Original plan for Tests 21–25](reports/original-plan-21-25.md) · [Combined report for Tests 30–33](reports/axis-and-mev-30-33.pdf)
+
+**[Test 93 · Occupied background and a second shell](test-93-occupied-background/)** · The occupied background separates silicon and sulfur, but the energy correction is too small. Five reflected pairs give a new exact constraint across ten nuclei.
+
+**[Test 92 · Proof 32 and the cube response](test-92-cube-reflection/)** · The projected response distinguishes two reflected pairs. Silicon and sulfur retain an exact obstruction. The shell-only forecast still wins on the full step-two sample.
 
 **[Tests 87–91 · From shell counts to energies](SHELL_ENERGIES.md)** · The four-pole average has trace 21 and rank 53. The 4p transfer ties a simple empirical control, the 83-element benchmark remains at 76 correct, and the 2016 to 2020 comparison measures the cost of removing local masses.
 

@@ -4,6 +4,11 @@ The studies follow one question across the inherited Stage VII and Stage IX mode
 
 | Study | Main result |
 | --- | --- |
+| [Autonomous cube read](electron-hadamard/CUBE_READ.md) | A proposed fixed cube network transmits all 21 invariant contrasts. Seven receiver groups suffice with three timed samples and an independent total. |
+| [Coupled oscillator and three Hadamard sweeps](electron-hadamard/OSCILLATOR_SWEEPS.md) | The resonance sign and contact average factor the oscillator coupling. A cyclic spectral probe preserves the 21 contrasts. |
+| [Conserved source and closure histories](electron-hadamard/CONSERVED.md) | Mixed circulation can drive the scalar origin. The static response and conserved population have different normalizations. |
+| [Three passes and reciprocal feedback](electron-hadamard/FEEDBACK.md) | A conditional theorem separates the steady scalar signal from the stability of the three contrast sectors. The number of passes depends on the registration. |
+| [Electron closure and the static Hadamard response](electron-hadamard/) | A central drive gives an exact one-sixteenth squared response at the origin in unit hopping. The identification with the acceleration ratio is conditional. |
 | [Polar response and static matching](REPORT.md) | The Stage VII response has rank three but stiffens the stationary energy for the tested ring-uniform inputs. The separate static interface calculation conserves flux and gives a boundary harmonic response. |
 | [Circulation and directional Field Origin](vortex-followup/REPORT.md) | The isolated directional Origin read and the galactic circulation identity locate the inputs to a possible vortex-to-field calculation. |
 | [Circulating Flower pair](flower-pair/REPORT.md) | A single-frequency solution has nonzero winding and cancelling polar reads. Its inversion-odd perturbation is unstable for the two tested port kernels. |

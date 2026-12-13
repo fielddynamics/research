@@ -1,0 +1,35 @@
+test_exact_invariant_flow (test_reciprocal.Reduction.test_exact_invariant_flow) ... ok
+test_exchange_sector (test_reciprocal.Reduction.test_exchange_sector) ... ok
+test_four_invariant_blocks (test_reciprocal.Reduction.test_four_invariant_blocks) ... ok
+test_linearization_independent_differences (test_reciprocal.Reduction.test_linearization_independent_differences) ... ok
+test_odd_eigenvalue (test_reciprocal.Reduction.test_odd_eigenvalue) ... ok
+test_orthogonal_frame (test_reciprocal.Reduction.test_orthogonal_frame) ... ok
+test_reduced_and_full_numerical_trajectory (test_reciprocal.Reduction.test_reduced_and_full_numerical_trajectory) ... ok
+test_symbolic_matches_full_jacobian (test_reciprocal.Reduction.test_symbolic_matches_full_jacobian) ... ok
+test_all_bonds_counterexample (test_reciprocal.Stability.test_all_bonds_counterexample) ... ok
+test_alternative_routes_same_steady_signal (test_reciprocal.Stability.test_alternative_routes_same_steady_signal) ... ok
+test_at_least_one_dangerous_contrast (test_reciprocal.Stability.test_at_least_one_dangerous_contrast) ... ok
+test_exact_certificate (test_reciprocal.Stability.test_exact_certificate) ... ok
+test_face_counterexample (test_reciprocal.Stability.test_face_counterexample) ... ok
+test_numerical_threshold (test_reciprocal.Stability.test_numerical_threshold) ... ok
+test_polynomial_sign_checker_not_vacuous (test_reciprocal.Stability.test_polynomial_sign_checker_not_vacuous) ... ok
+test_same_seed_nonlinear (test_reciprocal.Stability.test_same_seed_nonlinear) ... ok
+test_scalar_reduction_misses_instability (test_reciprocal.Stability.test_scalar_reduction_misses_instability) ... ok
+test_three_passes_do_not_work_for_all_couplings (test_reciprocal.Stability.test_three_passes_do_not_work_for_all_couplings) ... ok
+test_zero_eigenvectors (test_reciprocal.Stability.test_zero_eigenvectors) ... ok
+test_energy_conservation_full_nonlinear (test_reciprocal.Vertex.test_energy_conservation_full_nonlinear) ... ok
+test_equal_ring_force (test_reciprocal.Vertex.test_equal_ring_force) ... ok
+test_fixed_phase_breaks_norm (test_reciprocal.Vertex.test_fixed_phase_breaks_norm) ... ok
+test_gain_depends_on_denominator (test_reciprocal.Vertex.test_gain_depends_on_denominator) ... ok
+test_group_average (test_reciprocal.Vertex.test_group_average) ... ok
+test_internal_reference_conserves_norm_and_phase (test_reciprocal.Vertex.test_internal_reference_conserves_norm_and_phase) ... ok
+test_internal_reference_selection (test_reciprocal.Vertex.test_internal_reference_selection) ... ok
+test_iterates (test_reciprocal.Vertex.test_iterates) ... ok
+test_previous_density_drive (test_reciprocal.Vertex.test_previous_density_drive) ... ok
+test_reciprocal_energy_gradients (test_reciprocal.Vertex.test_reciprocal_energy_gradients) ... ok
+test_static_solution_all_phases (test_reciprocal.Vertex.test_static_solution_all_phases) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 2.615s
+
+OK

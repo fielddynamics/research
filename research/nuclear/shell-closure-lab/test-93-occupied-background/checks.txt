@@ -1,0 +1,39 @@
+test_all_mixed_entries (test_background.Background.test_all_mixed_entries) ... ok
+test_all_symmetries (test_background.Background.test_all_symmetries) ... ok
+test_bound_certificates (test_background.Background.test_bound_certificates) ... ok
+test_common_training_band (test_background.Background.test_common_training_band) ... ok
+test_count_control (test_background.Background.test_count_control) ... ok
+test_counting_and_coverage (test_background.Background.test_counting_and_coverage) ... ok
+test_definition (test_background.Background.test_definition) ... ok
+test_direct_rational_inputs (test_background.Background.test_direct_rational_inputs) ... ok
+test_exchange (test_background.Background.test_exchange) ... ok
+test_five_pair_directions (test_background.Background.test_five_pair_directions) ... ok
+test_odd_species_and_sector_reset (test_background.Background.test_odd_species_and_sector_reset) ... ok
+test_row_scores (test_background.Background.test_row_scores) ... ok
+test_silicon_sulfur (test_background.Background.test_silicon_sulfur) ... ok
+test_two_shell_certificates (test_background.Background.test_two_shell_certificates) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.857s
+
+OK
+Pi first-visit diagonal [0.07147523 0.0502703  0.05397272 0.05397272 0.0502703  0.0502703 ]
+Sharp fixed-clock optimum in 0.7053318362366788 0.7053318484164806
+Frozen six-fit slopes [-244.16792802 -194.67682332]
+Later pairs, unavoidable errors with frozen slopes [1.13709524 1.42399092]
+Classes ['uniform', 'one type 1', 'one type 2', 'two and zero', 'one type 3', 'two with repeat', 'all distinct']
+192 times projected bilinear directions
+ [[  0   8   8   8   0 -16  -8]
+ [  0  -8   0 -16   8  16   0]
+ [  0   0   0   0   0   0   0]
+ [  0   0   8  -8   8   0  -8]
+ [  0  -8  -8  -8   0  16   8]]
+64 times raw cubic directions
+ [[ -5 -13   3   6   1   6   2]
+ [ -3  -3   5  10  -1  -6  -2]
+ [ -1  -5  -1  -2   1   6   2]
+ [ -3  -3   5  10  -1  -6  -2]
+ [ -1   7   7  14  -3 -18  -6]]
+Joint rank 4 normal (-1, -2, 4, 2, 1)
+Observed weighted residual 2786364548674081/590539950000000 4.718333702358462
+Sharp relaxed optimum 2786364548674081/11810799000000000 0.2359166851179231 uncertainty radius 0.002597975

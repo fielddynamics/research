@@ -1,0 +1,17 @@
+Polar resolvent (0, 0, 0) 6/((z - 3)*(z - 1)*(z + 1)*(z + 3))
+Polar resolvent (0, 0, 1) 4/((z - 3)*(z - 1)*(z + 1)*(z + 3))
+Polar resolvent (0, 1, 1) 4/((z - 3)*(z - 1)*(z + 1)*(z + 3))
+Polar resolvent (1, 1, 1) 4/((z - 3)*(z - 1)*(z + 1)*(z + 3))
+Polar resolvent (0, 1, 2) 2*(3*z**2 - 1)/(3*(z - 1)*(z + 1)*(z**2 - 2*z - 1)*(z**2 + 2*z - 1))
+Polar resolvent (1, 1, 2) 4/(3*(z - 1)*(z + 1)*(z**2 - 5))
+Polar resolvent (1, 2, 3) 2/((z - 2)*(z - 1)*(z + 1)*(z + 2))
+Three times polar derivatives at orders 3,5,7 Matrix([[12, 6, 4, 6], [-120, -40, -24, -30], [1092, 238, 124, 126]])
+Phase 0 exact rank 14 determinant 0 factorization -
+All-time per-class rank bounds [7, 3, 3, 1] total 14
+Phase 1 exact rank 21 determinant 1228065239180008653522308889889996800 factorization {2: 95, 3: 11, 5: 2, 7: 1}
+All-time per-class rank bounds [7, 6, 6, 2] total 21
+Phase 2 exact rank 21 determinant -1228065239180008653522308889889996800 factorization {2: 95, 3: 11, 5: 2, 7: 1, -1: 1}
+All-time per-class rank bounds [7, 6, 6, 2] total 21
+Tick indices (1, 3, 5) rank 21 condition 2551.796433752536
+Tick indices (3, 9, 15) rank 19 condition 1.0939932149428214e+16
+Tick indices (3, 7, 11) rank 21 condition 32.1518851472355

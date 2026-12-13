@@ -10,6 +10,8 @@ The Standard Field Model (SFM) is the proposed internal research reference archi
 
 ## Start here
 
+**Three Hadamard sweeps.** The [coupled oscillator calculation](closure-audit/electron-hadamard/OSCILLATOR_SWEEPS.md) connects the four-port clock to the 64-address transform. The [diagram](closure-audit/electron-hadamard/oscillator_sweeps.pdf) shows which of the 21 invariant modes a proposed cyclic read recovers.
+
 **TetA–TetB exchange.** The [15-site derivation and tests](closure-audit/core-exchange/README.md) show that matched energies and couplings give periodic exchange through the octahedral core. The [illustrated summary](closure-audit/core-exchange/exchange.pdf) distinguishes this exact result from the proposed four-port response. Permanent capture remains open.
 
 **December closure audit:** [Flywheel closure and resonance studies](closure-audit/) collects the current-based frame reconstruction, time-face carrier matching, Flower surface and return-layer calculations, and directional registration experiments. The reports give the tested model assumptions and reproduction commands.
@@ -227,6 +229,10 @@ Upstream: [GFD research repository](https://github.com/fielddynamics/research), 
 ### Collective optical closure normalization
 
 Run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python verify_g_closure.py` ([log](g_closure_verification_output.txt)). 33 checks at that stage; 4,495 recorded assertions before the tetrad extension. The tetrad-read total was 4,777; the dynamic-tetrad total was 4,987.
+
+## Electron closure and the static Hadamard response
+
+[Static response theorem and 32 checks](closure-audit/electron-hadamard/) · The 36-coordinate cell gives a normalized four-port Hadamard transform times 1/4 for a steady central TetA drive. The squared response is 1/16 in unit hopping. The study tests whether this coefficient can enter the electron-mass relation and distinguishes the drive normalization from the normalized cell state.
 
 ## Electron closure settlement — preceding extension
 
