@@ -1,0 +1,27 @@
+Exact checks passed for all ordered pairs and all 24 common label permutations.
+All exact ring and Walsh checks passed.
+2K in cyclic order followed by the two axial vertices:
+0 1 -1 0 1 -1 0 0
+-1 0 1 -1 0 1 0 0
+1 -1 0 1 -1 0 0 0
+0 1 -1 0 1 -1 0 0
+-1 0 1 -1 0 1 0 0
+1 -1 0 1 -1 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+Rank 2 eigenvalues {-sqrt(3)*I: 1, sqrt(3)*I: 1, 0: 6}
+photograph 1 affine
+median primary / intermediate 1.964 1.964
+RMS inner, primary, intermediate lattice, intermediate circle 0.014 0.048 0.229 0.07
+photograph 1 projective
+median primary / intermediate 1.95 1.936
+RMS inner, primary, intermediate lattice, intermediate circle 0.011 0.07 0.24 0.095
+same winner with +/- 5,10,15 pixel jitter per coordinate (out of 1000) [1000, 1000, 987]
+photograph 2 affine
+median primary / intermediate 2.0 1.697
+RMS inner, primary, intermediate lattice, intermediate circle 0.015 0.243 0.071 0.314
+photograph 2 projective
+median primary / intermediate 2.011 1.698
+RMS inner, primary, intermediate lattice, intermediate circle 0.008 0.204 0.078 0.316
+same winner with +/- 5,10,15 pixel jitter per coordinate (out of 1000) [1000, 1000, 1000]
+All 64 entries agree with Round 05 before reindexing.

@@ -1,0 +1,89 @@
+# Two sixfold patterns and a signed Hadamard read
+
+**Geometric study · 13 December 2026**
+The strongest shared feature is a hexagon surrounded by a near doubling of its radius along the same six rays. The six directions *between* the rays are where the two photographs differ. A single triangular grid plus a radial move of its six side midpoints is one way to draw both arrangements.
+
+![Comparison of the manual landmarks and the exact lattice](comparison.png)
+
+## 1. Testing the outer positions
+
+A regular hexagon of circumradius 2 has side midpoints at radius $2\cos(30^\circ)=\sqrt3$. Moving those midpoints out to the circumcircle preserves the twelve directions and changes only the radius. The required scale factor is $2/\sqrt3$, an increase of 15.47%.
+
+For each inline photograph I estimated six inner landmarks by eye, in clockwise order starting near the top. In A these are the six split disks. In B these are the six junctions around the central flower. Fitting an affine map from a regular unit hexagon to these landmarks accounts approximately for camera angle and scale. The outer positions were excluded from that fit. I then mapped the outer estimates back to the normalized plane.
+
+| Measure in units of the inner radius | A, circular motifs | B, linked petals |
+|:--|--:|--:|
+| Median of the six main outer radii | 1.96 | 2.00 |
+| Median of the six intermediate radii | 1.96 | 1.70 |
+| RMS distance of intermediate marks from the circle model | 0.070 | 0.314 |
+| RMS distance of intermediate marks from the lattice model | 0.229 | 0.071 |
+
+RMS is the square root of the mean squared two-dimensional distance to the corresponding predicted points, including any angular displacement. The comparison uses the larger intermediate perimeter dots in A and the intermediate junctions in B. The fitted inner hexagon cannot independently establish the geometry assumed in fitting it.
+
+**Limitations.** These are hand-selected estimates from the displayed images. There was no survey or calibrated camera model. In B the lower-right outer landmark is particularly uncertain and lies about 0.53 unit from its predicted location. It is retained in the diagram. The ordering of the two models on the intermediate marks survives a projective fit and leaving any one intermediate point out. Those checks do not account for misidentified features. The curves, small dots and petal interiors were not fitted. An exact common tiling cannot be inferred from these observations.
+
+## 2. An exact 19-site construction
+
+Project the eight vertices of a unit cube along $(1,1,1)$. Two vertices coincide at the centre, and six occupy the vertices of a regular hexagon. Count every ordered pair of vertices including pairs with the same start and end. **The resulting diagram is a map of displacements.** It is different from a drawing of the eight vertices themselves.
+
+Let the start and end be $a,b\in\{0,1\}^3$, and $d=b-a$. In triangular coordinates with unit projected edge length,
+
+$$
+u=d_x-d_z,\qquad v=d_y-d_z,\qquad r^2=u^2-uv+v^2 .
+$$
+
+The basis vectors make an angle of 120 degrees. Enumeration gives
+
+| Radius | Positions | Pairs per position | Pairs |
+|:--|--:|--:|--:|
+| $0$ | 1 | 10 | 10 |
+| $1$ | 6 | 6 | 36 |
+| $\sqrt3$ | 6 | 2 | 12 |
+| $2$ | 6 | 1 | 6 |
+| Total | 19 | | 64 |
+
+For example, there are eight self-pairs and two directed pairs between the axial vertices at the origin. The twelve positions at radii $1$ and $\sqrt3$ are exactly the projected ordered differences of the four same-chamber tetrahedral vertices, as in Chapter 07 of the GFD atlas after rescaling. The six positions at radius $2$ come from opposite outer vertices. All 19 positions can also be constructed with a ruler on a triangular lattice.
+
+### The connection to the three sweeps
+
+A possible assignment of the 64 addresses uses one ordered bit pair per Cartesian axis. Write $w_i=2a_i+b_i$. This is a bijection of the eight-by-eight pair table with the four-by-four-by-four address table. It is an added assignment. The repository's face, child and grandchild labels have a different geometric interpretation. The arithmetic alone does not equate the two actions.
+
+Use the normalized four-point Hadamard matrix with rows $(1,s_i)/2$ in tetrahedral order $(+++),(+--),(-+-),(--+)$. The Round 05 tensor is $T=H^{\otimes3}\epsilon$, where $\epsilon$ vanishes on the mean index and is alternating on the remaining three. Then
+
+$$
+T_{ijk}=\tfrac18\det(s_i,s_j,s_k).
+$$
+
+Only 24 entries are nonzero. Each equals $+1/2$ or $-1/2$. None occur at the origin or at radius 2. The counts in the table are multiplicities of pairs, not counts of independent modes.
+
+## 3. Where alternating signs survive
+
+Sum $T$ over all pairs giving the same displacement. **Every sum vanishes**, even before projection. The reason can be seen directly on the three ordered bit pairs.
+
+- If a label repeats, the determinant is zero.
+- If there are two unchanged bits, the two labels 00 and 11 can exchange places without changing the displacement. The determinant changes sign. Source parity stays the same.
+- If there is one unchanged bit, the other two labels must be 01 and 10. Replacing 00 by 11 or vice versa negates the determinant and flips source parity. These are exactly the six displacements at radius $\sqrt3$.
+
+Weighting by $(-1)^{a_x+a_y+a_z}$ subtracts the two source tetrahedra. The first two cases still vanish. The last case now adds constructively, giving alternating $+1,-1$ on the six side midpoints. This result concerns a signed amplitude. A photograph gives neither the phase nor the chamber assignment.
+
+### A second calculation on the six outer vertices
+
+Instead of summing by displacement, keep the starting and ending addresses as row and column of $K_{ab}=T_{w_xw_yw_z}$. The axial vertices have zero rows and columns. On the other six in cyclic order,
+
+$$
+K_{mn}=\frac1{\sqrt3}\sin\!\left(\frac{2\pi(n-m)}3\right).
+$$
+
+Thus $K$ has rank two and $K^3=-3K$. It retains the two conjugate ring harmonics $m=\pm2$. Opposite vertices have identical rows. This is one way a six-point pattern can encode three paired directions. These Fourier labels describe an operator on a ring. They do not identify an atomic orbital.
+
+Let $X$ be the matrix of the three sign functions $(-1)^{a_i}$, $D$ the diagonal matrix of source parities and $N v=(1,1,1)\times v$. Factoring the determinant gives
+
+$$
+K=\tfrac18 DXNX^TD,\qquad KX=0,\qquad DKDX=XN.
+$$
+
+In particular the bare reshaped operator annihilates a grade-one flywheel record $XC$. With parity applied at both ends it measures the transverse rotation $(1,1,1)\times C$. A circulation aligned with the viewing axis gives zero even then. This is a different contraction from the six-edge map in the earlier atlas study. A proposed physical read must specify which indices are actually combined.
+
+### Reproduction and scope
+
+The Python packet includes all 36 approximate landmarks, the 64 ordered pairs, the 19 displacement bins and the exact algebra. It draws the comparison from coordinates only. Run the scripts listed in RUN.md. The reference models are the [GFD Geometric Algebra Atlas](https://github.com/fielddynamics/research/tree/48677e3/research/gfd-geometric-algebra) Chapters 05, 07 and 10 and the local Round 05 alternating tensor. The photographs motivate the comparison. They do not determine a three-dimensional source, a microscopic mechanism or a signed current.
