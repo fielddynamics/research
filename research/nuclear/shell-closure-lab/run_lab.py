@@ -88,6 +88,7 @@ PROGRAMS = [
     ("test-76-quartet-phase", "test_phase.py"),
     ("test-77-joint-read", "test_joint.py"),
     ("test-78-relative-turn", "test_relative.py"),
+    ("test-79-phase-spectrum", "test_spectrum.py"),
 ]
 
 
