@@ -29,7 +29,7 @@
 | Height above east wainscot | 46.32 in (sum 149.33 against 149.35) | Appendix E; the west wainscot height is not transcribed |
 | North low passage (gallery → Antechamber) | 52.0 × 41.5 × 43.0 in | illustrative until §47 is transcribed |
 | South low passage (Antechamber → King's Chamber) | 100.5 × 41.5 × 42.0 in | illustrative until §§47, 51 are transcribed |
-| Groove pairs (3, in the wainscots) | 21.6 × 4.0 × 103.0 in, spacing 26.8 in | illustrative until §49 is transcribed |
+| Groove pairs (3, in the wainscots) | 21.6 in wide (N–S), 4.0 in deep into each wainscot, 103.01 in high (the wainscot height); pitch 26.8 in. Modelled as open-faced widened segments, added area 0.5317 m² | illustrative until §49 is transcribed |
 | King's Chamber doorway | north wall, 10.0 to 51.5 in from the east wall | illustrative until §§51–52 are transcribed |
 | Air sound speed | 343.0 m/s | nominal, as GP-7 and GP-9 |
 
