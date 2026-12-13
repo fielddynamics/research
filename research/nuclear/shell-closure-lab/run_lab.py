@@ -75,6 +75,7 @@ PROGRAMS = [
     ("test-63-walsh-binding", "verify_binding.py"),
     ("test-64-core-energy", "verify_energy.py"),
     ("test-65-walsh-keys", "verify_keys.py"),
+    ("test-66-walsh-energy", "verify_energy.py"),
 ]
 
 
