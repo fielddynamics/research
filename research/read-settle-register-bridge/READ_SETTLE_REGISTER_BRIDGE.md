@@ -154,6 +154,8 @@ The normalization $G=(17/13)\alpha^{21}\hbar c/m_e^2$ (and the proposed one-loop
 
 **Next decisive step:** derive P1 and P2 from a conservative coupled-oscillator Hamiltonian (not a saturation function inserted into the update), show the projected local response emerges under controlled averaging, and derive a geometrically meaningful channel activation rule. These are more precise targets than simply asking why the two chambers couple. A model reproducing only a known static law is not yet independent evidence for GFD's microscopic interpretation.
 
+*Follow-up (December 2026):* [`rate-law-from-hamiltonian/`](rate-law-from-hamiltonian/) reviews an attempt at this step. The rate law is a gradient flow of $W$ with mobility $\kappa(1-b)$, and eliminating $b$ gives $F/2$ exactly, but the proposed reduced Hamiltonian does not contain $W$, so P1 and P2 are still premises.
+
 ## Sources in the GFD repository
 
 All repository paths below refer to `https://github.com/fielddynamics/research/tree/main/`.

@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{premise}{Premise}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The Local Settlement Rate Law as a Capacity-Weighted Gradient Flow\\[4pt]
+\large Revision of ``The Local Settlement Rate Law from a Capacity-Constrained Hamiltonian''}
+\author{Stephen Nelson\\Field Dynamics Research}
+\date{December 2026 (revision draft)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The detailed-balance rate law $\dot b=\kappa[x(1-b)-b]$ of Paper~I and Paper~VII, whose unique
+equilibrium is $b_*=x/(1+x)$, is written here as overdamped gradient flow with the
+remaining-capacity mobility $\kappa(1-b)$. Requiring this flow fixes the work potential
+$W(b)=-b-\ln(1-b)$ uniquely. Minimising the static energy $x^2/2+W(b)-xb$ over $b$ gives
+exactly $F(x^2)/2$, the AQUAL energy of the simple interpolating function, with current
+$\mu(x)\,x$. The vector law $\dot q=\kappa[(1-|q|)p-q]$ is the gradient flow of the same
+potential. Every step is an identity, checked exactly. What is not shown: that $W$, the mobility
+or the linear drive follow from a conservative Hamiltonian on Field-Origin degrees of freedom.
+The reduced Hamiltonian proposed in the first version does not contain $W$
+(Section~\ref{sec:hamiltonian}). The local rate law of the Read--Settle--Register bridge therefore
+remains open; this note fixes what any microscopic derivation must supply.
+\end{abstract}
+
+\section{Setting}
+
+Let $b\in[0,1)$ be the settled share at the Field Origin. At equilibrium $b=\mu$, the TetA share
+of the field; the TetB share is $1-\mu$. Let $x=g_t/a_0>0$ be the dimensionless drive. The rate law
+\begin{equation}\label{eq:rate}
+\dot b=\kappa\bigl[x(1-b)-b\bigr],\qquad \kappa>0,
+\end{equation}
+is the single-channel detailed-balance law of Paper~I (its Lemmas A.1--A.5, with exponent $n=1$)
+and Paper~VII. It is the starting law of the Read--Settle--Register bridge, where it is a stated
+premise. This note does not derive \eqref{eq:rate}; it shows what structure it has.
+
+\begin{premise}[mobility]\label{P:mob}
+In the overdamped regime the velocity of $b$ is proportional to the force, with mobility
+$\kappa(1-b)$, the remaining capacity:
+\begin{equation}\label{eq:flow}
+\dot b=-\kappa(1-b)\,\frac{\partial V}{\partial b}.
+\end{equation}
+\end{premise}
+
+\begin{premise}[linear drive]\label{P:drive}
+The drive enters the potential linearly, $V(b)=W(b)-xb$. This is where the odds are fixed at
+$x^1$: a drive $-x^kb$ gives $b_*/(1-b_*)=x^k$. It is the premise ``strengths are
+accelerations'' of the tug-of-war proof, equivalently flat deep-field rotation curves.
+\end{premise}
+
+\section{The work potential}
+
+\begin{theorem}[work potential]\label{thm:W}
+Under Premises~\ref{P:mob} and~\ref{P:drive}, the flow \eqref{eq:flow} equals \eqref{eq:rate}
+for every $x$ if and only if
+\begin{equation}\label{eq:W}
+W(b)=-b-\ln(1-b),
+\end{equation}
+normalised by $W(0)=0$. $W$ is strictly convex, $W''(b)=(1-b)^{-2}$, and $W\to\infty$ as $b\to1$.
+\end{theorem}
+
+\begin{proof}
+With $V=W-xb$, the flow is $\dot b=-\kappa(1-b)(W'(b)-x)$. Equating with \eqref{eq:rate} gives
+$-(1-b)(W'-x)=x(1-b)-b$, so $W'(b)=b/(1-b)$. Integrating,
+$\int_0^b u/(1-u)\,du=-b-\ln(1-b)$.
+\end{proof}
+
+\begin{remark}
+The logic runs from the rate law to $W$: $W$ is the potential that makes \eqref{eq:rate} a
+gradient flow with mobility $\kappa(1-b)$. It is not obtained from an independent energy.
+\end{remark}
+
+\section{The rate law as a gradient flow}
+
+\begin{proposition}[equilibrium and stability]\label{prop:eq}
+The unique equilibrium of \eqref{eq:rate} in $[0,1)$ is $b_*=x/(1+x)$. It is asymptotically
+stable, with decay rate $\kappa(1+x)$, and $b_*$ is the unique minimum of $V$, where
+$V''(b_*)=(1+x)^2$.
+\end{proposition}
+
+\begin{proof}
+$x(1-b)-b=0$ gives $b(1+x)=x$. The derivative of the right-hand side is $-\kappa(1+x)<0$.
+$V'(b)=b/(1-b)-x$ vanishes only at $b_*$, and $V''=(1-b)^{-2}$.
+\end{proof}
+
+\begin{corollary}[dissipation]
+Along the flow, $\dfrac{dV}{dt}=-\kappa(1-b)\Bigl(\dfrac{\partial V}{\partial b}\Bigr)^2\le0$,
+with equality only at $b_*$.
+\end{corollary}
+
+\section{Elimination recovers the AQUAL energy}
+
+\begin{theorem}[AQUAL energy]\label{thm:aqual}
+Let $E(x,b)=x^2/2+V(b)$, where $x^2/2$ is the Newtonian field energy, added to the settlement
+potential. Then
+\begin{equation}\label{eq:Eeff}
+E_{\rm eff}(x)=\min_b E(x,b)=E(x,b_*)=\frac{x^2}{2}-x+\ln(1+x)=\tfrac12F(x^2),
+\end{equation}
+with $F(y)=y-2\sqrt y+2\ln(1+\sqrt y)$, and $dE_{\rm eff}/dx=\mu(x)\,x$ with $\mu(x)=x/(1+x)$.
+\end{theorem}
+
+\begin{proof}
+$V(b_*)=-\tfrac{x}{1+x}+\ln(1+x)-\tfrac{x^2}{1+x}=-x+\ln(1+x)$. By the envelope theorem,
+$dE_{\rm eff}/dx=x-b_*=x^2/(1+x)=\mu(x)\,x$.
+\end{proof}
+
+\begin{corollary}[field equation]
+With $x=|\nabla\Phi|/a_0$ and the AQUAL static action, varying $\Phi$ gives
+$\nabla\cdot[\mu(|\nabla\Phi|/a_0)\nabla\Phi]=4\pi G\rho$ (see the AQUAL energy functional proof).
+\end{corollary}
+
+\section{Vector settlement}
+
+\begin{theorem}[vector law]\label{thm:vec}
+For $q\in\mathbb R^3$ in the open unit ball and drive $p\in\mathbb R^3$ (units $a_0=1$), the flow
+\begin{equation}\label{eq:vec}
+\dot q=\kappa\bigl[(1-|q|)p-q\bigr]
+\end{equation}
+is the gradient flow $\dot q=-\kappa(1-|q|)\nabla_q[W(|q|)-p\cdot q]$. Its unique equilibrium
+is $q_*=p/(1+|p|)$; the ball is forward invariant. At $q_*$ the magnitude relaxes at rate
+$\kappa(1+|p|)$ and the direction at rate $\kappa$.
+\end{theorem}
+
+\begin{proof}
+$\nabla_qW(|q|)=q/(1-|q|)$ gives the stated flow. At equilibrium $(1-|q|)p=q$, so $q\parallel p$
+and $|q|=|p|/(1+|p|)$. On $|q|=1$ the radial component of $\dot q$ is $-\kappa$. The Jacobian at
+$q_*$ has eigenvalue $-\kappa(1+|p|)$ along $p$ and $-\kappa$ (twice) across it.
+\end{proof}
+
+\begin{remark}[the lift is not unique]
+Isotropy and reduction to \eqref{eq:rate} on aligned states do not fix \eqref{eq:vec}. The term
+$\lambda(|q|p-|p|q)$ is isotropic, vanishes when $q\parallel p$, and leaves $q_*$ unchanged, but
+changes the flow away from alignment; so does a term along $q\times p$. Equation~\eqref{eq:vec}
+is singled out by the further premise that the vector flow is a gradient flow of $W(|q|)-p\cdot q$
+with the same mobility. The equilibrium $q_*$ is unique; the flow is a choice.
+\end{remark}
+
+\section{What a Hamiltonian derivation must supply}\label{sec:hamiltonian}
+
+The first version proposed the reduced Hamiltonian
+\begin{equation}\label{eq:H}
+H=\omega_0(1-b)\,n+\frac{p_b^2(1-b)}{2m_0}-xb.
+\end{equation}
+It does not produce Theorem~\ref{thm:W}:
+\begin{itemize}
+\item The fast-mode term $\omega_0(1-b)n$, with $n$ an adiabatic invariant, is linear in $b$. It
+gives a constant force $-\omega_0n$, a shift of the drive, and no logarithm.
+\item The kinetic term vanishes in the overdamped limit $p_b\to0$ and contributes no potential.
+In overdamped dynamics the mobility is set by friction, not by the reciprocal mass, so
+Premise~\ref{P:mob} is not a consequence of $m(b)=m_0/(1-b)$.
+\end{itemize}
+So $W$ is not in \eqref{eq:H}, and $b_*=x/(1+x)$ does not follow from it. The equilibrium alone
+does not fix the dynamics either: the lattice-gas free energy $b\ln b+(1-b)\ln(1-b)-b\ln x$ has
+the same equilibrium, with a logarithmic drive and a different flow.
+
+A microscopic derivation must therefore supply three things: (i) the potential $W$, or an
+equivalent free energy, from Field-Origin degrees of freedom; (ii) a dissipative channel whose
+mobility is the remaining capacity $1-b$; (iii) a drive linear in $x$. The collective tetrad
+settlement study (one shared vacancy, degree-one settlement) gives the static response
+$p/(1+|p|)$; deriving (i)--(iii) from the 104-bond Triforce graph is open.
+
+\section{Scope}
+\begin{itemize}
+\item \emph{Established} (exact algebra): Theorems~\ref{thm:W}, \ref{thm:aqual} and \ref{thm:vec},
+Proposition~\ref{prop:eq} and the corollaries, under Premises~\ref{P:mob} and~\ref{P:drive}.
+\item \emph{Not established}: the rate law, $W$, the mobility or the linear drive from a
+conservative Hamiltonian; the value of $\kappa$; the drained/drainless distinction, $a_0$, $G$ and
+the ownership sweep.
+\item The linear Stage~VII flywheel Hamiltonian gives eigenstate equilibria, not the saturating
+fixed point of \eqref{eq:rate}; a nonlinearity is needed, and which one is open.
+\end{itemize}
+
+\section{Reproduce}
+\texttt{python projection\_algebra.py} (20 exact checks, SymPy) and
+\texttt{python verify\_rate\_law.py} (25 numerical checks, NumPy).
+
+\begin{thebibliography}{9}
+\bibitem{p1} S. Nelson, The Gravitational Constitutive Law (Paper~I), doi:10.5281/zenodo.18332595.
+\bibitem{p7} S. Nelson, Dual Tetrad Topology and the Field Origin (Paper~VII), v7.
+\bibitem{rsr} S. Nelson, From the Hadamard Read to the Gravitational Action (Read--Settle--Register bridge), \texttt{research/read-settle-register-bridge/}.
+\bibitem{tow} The constitutive law as a tug of war, \texttt{proofs/constitutive-law-tug-of-war/}.
+\bibitem{aq} The AQUAL energy functional, \texttt{proofs/aqual-energy-functional/}.
+\bibitem{cts} Collective AQUAL discretization, \texttt{research/gfd-geometric-algebra/studies/twelve-direction-settlement/}.
+\end{thebibliography}
+\end{document}

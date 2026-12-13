@@ -1,0 +1,22 @@
+PASS W(0) = 0
+PASS W'(b) = b/(1-b)
+PASS W''(b) = 1/(1-b)^2 > 0
+PASS V_eff'(b) = b/(1-b) - x
+PASS gradient flow = kappa[x(1-b) - b]
+PASS unique equilibrium b* = x/(1+x)
+PASS linearisation slope -kappa(1+x)
+PASS dissipation dV/dt = -kappa(1-b) V'^2
+PASS matching the flow fixes W uniquely
+PASS V_eff(b*) = -x + ln(1+x)
+PASS x^2/2 + V_eff(b*) = F(x^2)/2
+PASS b* minimises V_eff (V'' > 0 at b*)
+PASS envelope: dE/dx = x mu(x), the AQUAL current
+PASS fast-mode term gives only a constant force -omega0 n
+PASS at p_b = 0 the b-force from H is linear (no log term)
+PASS drive -x^k b gives odds b*/(1-b*) = x^k
+PASS lattice-gas free energy has the same equilibrium
+PASS extra term vanishes on aligned q = b p/|p|
+PASS equilibrium p/(1+|p|) survives the extra term
+PASS vector law = -kappa(1-|q|) grad[W(|q|) - p.q]
+
+20/20 checks passed.
