@@ -1,0 +1,42 @@
+ 1  PASS  21 contrasts, grades 1,4,16
+ 2  PASS  orbit sums orthogonal, norm^2 192
+ 3  PASS  T1  lambda_A(-r) = R lambda_A(r) = lambda_B(r): R is parity, and also the TetB reading of the same point
+ 4  PASS  T1  R is Proof 31's local return (-JRJ = H4/2)
+ 5  PASS  T2  nonconstant rows of H4 are the coordinates x,y,z of the corners (dipole moments)
+ 6  PASS  T2  R fixes the monopole and flips the three dipoles
+
+   Candidate operators on the 21 contrasts
+      C1 global parity, R (x) R (x) R            trace   -3  per grade (-1, 2, -4)  diagonal True
+ 7  PASS  C1  global parity: sign (-1)^(Hamming weight), trace -3, not 13
+      C3 corner relabelling (0, 1, 2, 3): trace 21, per grade (1, 4, 16)
+      C3 corner relabelling (0, 1, 3, 2): trace 7, per grade (1, 2, 4)
+      C3 corner relabelling (0, 2, 1, 3): trace 7, per grade (1, 2, 4)
+      C3 corner relabelling (0, 2, 3, 1): trace 21, per grade (1, 4, 16)
+      C3 corner relabelling (0, 3, 1, 2): trace 21, per grade (1, 4, 16)
+      C3 corner relabelling (0, 3, 2, 1): trace 7, per grade (1, 2, 4)
+ 8  PASS  C3  no corner relabelling (rotation or mirror) gives trace 13
+ 9  PASS  C3  exactly the 6 relabellings fixing corner 0 preserve V
+10  PASS  C4  scale-1 parity wiring equals I - 2 D_1
+11  PASS  C4  scale-2 parity wiring equals I - 2 D_2
+12  PASS  C4  scale-3 parity wiring equals I - 2 D_3
+      C4 parity at scale 1                       trace   19  per grade (-1, 4, 16)  diagonal True
+13  PASS  C4  scale-1 parity is -1 exactly on grade 1
+      C4 parity at scale 2                       trace   13  per grade (1, -4, 16)  diagonal True
+14  PASS  C4  scale-2 parity is -1 exactly on grade 2
+      C4 parity at scale 3                       trace  -11  per grade (1, 4, -16)  diagonal True
+15  PASS  C4  scale-3 parity is -1 exactly on grade 3
+16  PASS  C4  traces 19, 13, -11: only the middle scale gives f(4,-1) = 13
+17  PASS  C4  even part (I + Pi_2)/2 has trace 17 = f(4,0)
+18  PASS  T4  Pi_2 keeps each child's mass and the finest detail, and point-reflects each child's centre of mass about the child's centre
+
+      C2 doubled Tetrix: invariant contrasts per chamber-frequency sector {(0, 0, 0): 21, (0, 0, 1): 22, (0, 1, 0): 22, (0, 1, 1): 22, (1, 0, 0): 22, (1, 0, 1): 22, (1, 1, 0): 22, (1, 1, 1): 22}
+19  PASS  C2  512-cell Tetrix: 175 invariant contrasts; TetA-sum sector holds the 21, all parity-even
+20  PASS  C2  global parity on the doubled Tetrix acts by sector, trace -1; it does not single out grade 2
+21  PASS  T7  among depths 1-6, only depth 3 scale 2 gives trace 13
+22  PASS  T7  for any q, flipping the middle of grades 1,q,q^2 gives q^2-q+1 = f(q,-1)
+23  PASS  T8  a mirror (corners 2<->3) is Frobenius; it fixes 7 contrasts, grades 1+2+4 (a Fano subplane PG(2,2))
+24  PASS  T8  that Fano subplane is not one of the three L^3 orbits of Proof 35's cycle
+25  PASS  T8  Frobenius does not conjugate this Singer cycle to a power of itself
+26  PASS  T9  Pi_1 Pi_2 Pi_3 is -1 on all 21 contrasts, unlike global parity R(x)R(x)R
+
+26 checks passed (exact).
