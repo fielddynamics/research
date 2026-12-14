@@ -11,6 +11,10 @@ $$f(K,s)=1+sK+K^2,\qquad K=4.$$
 
 It has one term for existence (the origin), one for the face channels (with direction $s$) and one for the full face-to-face interaction. Its three structural states give the integers **21, 17, 13** of TetA, the Field Origin and TetB. These are the integers in Newton's constant $G=\tfrac{17}{13}\alpha^{21}\hbar c/m_e^2$. The proofs show the polynomial is not merely a count. It is the **graded character of a null rotation** on scalar, vector and tensor. Its three states are a row of cyclotomic polynomials. Its 21 is the number of invariant directions of the closure read.
 
+**Illustrated companions** · [The Coupling Polynomial](coupling-polynomial/The-Coupling-Polynomial.pdf) (8 pages) · [Gray-square audit](coupling-polynomial/Gray-square-audit.pdf) (1 page)
+
+The paper follows three Walsh–Hadamard sweeps from the cube to the signed count. The audit enlarges the gray cells on page 6 and explains why they do not contribute to the trace.
+
 ## Building it from the inside out
 
 | Level | What it counts | Term |

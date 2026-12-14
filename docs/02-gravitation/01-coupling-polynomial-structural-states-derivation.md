@@ -7,6 +7,12 @@
 
 **In one paragraph.** The original page gives three routes to $f(K,s)=1+sK+K^2$: Pascal's row and self-duality, three physical constraints, and component counting in the Hassan–Rosen Hamiltonian. The proofs since then supply a fourth route, which is the strongest. **The polynomial is the graded character of a null rotation**, $1+s\chi+\chi^2$ with $\chi=|\mathrm{Tr}A|^2=4$. Its three states are three exact operators. This page sets out what each route establishes and how they fit together.
 
+### Checking the three blocks
+
+Page 6 of [the illustrated paper](coupling-polynomial/The-Coupling-Polynomial.pdf) shows how the three diagonal blocks arise in a sample of the Sierpiński matrix. The [one-page audit](coupling-polynomial/Gray-square-audit.pdf) checks all 441 positions. Choosing different names for the rotational groups can change the gray cells, while the diagonal blocks and the signed trace $1+4s+16$ stay the same.
+
+To reproduce the audit, save the paper and the [Python verifier](coupling-polynomial/audit.py) in the same directory. With Python 3.10 or later and PyMuPDF installed, run `python -B audit.py`. The script writes the row and column labels and all 441 comparisons to `cells.csv`.
+
 ## The common starting point
 
 Every route uses the same three-level inventory:
