@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Tetrix and the Walsh basis},pdfauthor={Stephen Nelson},pdfsubject={Gravity Field Dynamics (GFD) - Proof 35}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad NOTES}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Companion notes \quad / \quad Walsh contrasts and gravitational coupling}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\V}{\mathcal V}
+\titleline{The Tetrix and the Walsh basis}
+A three-digit word can name a cell, a transform input or a frequency. Here is how those labels correspond in Sections 2 and 3 of Proof 35.
+
+\sub{From the cube to 64 addresses}
+Label the rows of $H$ by $a=0,1,2,3$ and write each as $(1,s_a^T)$. The vectors $s_a$ are the four cube corners with coordinate product $+1$. Their opposites give the second tetrahedron of Proof 4.
+\[
+ H=\mat{1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1},
+ \qquad HH^T=4I,\qquad \lambda_a=\frac{1+s_a\cdot r}{4}.
+\]
+Indeed, solving $\sum_a\lambda_a(1,s_a^T)=(1,r^T)$ gives these barycentric coordinates. For the opposite tetrahedron they are $1/2-\lambda_a$. In the intersection, $0\leq\lambda_a\leq1/2$ and $\sum_a\lambda_a=1$. At a vertex no two coordinates can be interior, since one could increase as the other decreases. The sum then forces two halves and two zeros, giving the six edge midpoints of the shared octahedron.
+
+Keeping the four corner regions $\lambda_a\geq1/2$ amounts to applying the maps $h_a(r)=(r+s_a)/2$ to the first tetrahedron. After three cuts the Tetrix centers are $h_a(h_b(h_c(0)))=(4s_a+2s_b+s_c)/8$. This recursion gives a geometric model for the words $abc$. The transform needs only their labels.
+
+For a row $q=(q_1,q_2,q_3)$, consider the following identity in commuting variables.
+\[
+ \prod_{j=1}^3\left(\sum_{a=0}^3 H_{q_j a}z_a^{2^{3-j}}\right)
+ \equiv (z_0+z_1+z_2+z_3)^7\pmod 2 .
+\]
+Each exponent records which of the bits $4,2,1$ went to its symbol, so the 64 monomials are distinct. Their integer coefficients are the row signs of $H^{\otimes3}$. Modulo two the signs disappear and repeated squaring gives the Sierpi\'nski pattern on the right.
+
+\sub{How the two row orders agree}
+Here $H=H_4$. In field order $0,1,\omega,\omega^2$ the row for $\omega$ has signs $+,-,-,+$ because the products are $0,\omega,\omega^2,1$. The row for $\omega^2$ has signs $+,-,+,-$. Thus the last two rows of $H$ exchange places. Dividing by two per sweep gives the overall normalization $1/8$ of $W$.
+
+In binary order, Proof 12 uses $Z_{ij}=\one_{j\subseteq i}$ for sets of occupied bits, where $\one$ denotes an indicator. Its factorization follows from
+\[
+ (Z\diag((-2)^{|k|})Z^T)_{ij}
+ =\sum_{k\subseteq i\cap j}(-2)^{|k|}=(-1)^{|i\cap j|}.
+\]
+Encoding the digits by $00,01,10,11$, the trace table selects binary rows $0,2,3,1$ on each digit. This recovers $8W$ and explains where the triangular Sierpi\'nski factors enter.
+
+\sub{Why the permutation has two periods}
+In Lemma 2, $L$ cycles all 21 one-dimensional subspaces, so it has no eigenline over $\F_4$. Its cubic characteristic polynomial has no root there and is therefore irreducible. The algebra $\F_4[L]$ is a field with 64 elements. Since the projective period is 21, a power returning every vector must be a multiple of 21. The identity $L^{21}=\omega I$ then gives order 63. Thus $L$ generates the multiplicative group, and its projective action is a Singer cycle.
+
+\end{document}

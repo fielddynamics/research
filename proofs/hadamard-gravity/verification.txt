@@ -31,7 +31,7 @@
 30  PASS  unequal complex amplitudes
 31  PASS  intensity determinant
 32  PASS  a single blocked channel stops every input
-33  PASS  cycle covariance forces a common diagonal
+33  PASS  sample unequal diagonal fails to commute and a scalar diagonal commutes
 34  PASS  even source polynomial
 35  PASS  signed reference polynomial
 36  PASS  slope calibration
@@ -47,7 +47,7 @@
 46  PASS  grade recovery
 47  PASS  equal grade products
 48  PASS  distinct scan triples
-49  PASS  no two linear sums determine three free intensities
+49  PASS  each pair of the three selected sums has rank two
 50  PASS  L seventh power on all addresses
 51  PASS  identical scans with mixing
 52  PASS  smaller determinant with mixing

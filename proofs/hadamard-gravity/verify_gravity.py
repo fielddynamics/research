@@ -111,7 +111,7 @@ def run():
     check("unequal complex amplitudes", (C*D)**21 == D.det()*I)
     check("intensity determinant", (D.H*D).det() == s.conjugate(prod(z))*prod(z))
     check("a single blocked channel stops every input", (C*D*s.diag(0,*([1]*20)))**21 == s.zeros(21))
-    check("cycle covariance forces a common diagonal", (C*D-D*C).norm() != 0 and
+    check("sample unequal diagonal fails to commute and a scalar diagonal commutes", (C*D-D*C).norm() != 0 and
           C*(a*I)==(a*I)*C)
     # Source derivatives computed as products of 21 intensity factors.
     e = s.Symbol("e")
@@ -149,7 +149,7 @@ def run():
     check("equal grade products", prod(Q*equal)==prod(Q*unequal)==s.Rational(1,8)**21)
     check("distinct scan triples", B3*equal==s.ones(3,1)/2 and
           B3*unequal==s.Matrix([1,s.Rational(1,2),s.Rational(49,128)]))
-    check("no two linear sums determine three free intensities",
+    check("each pair of the three selected sums has rank two",
           all(B3[rows,:].rank()==2 for rows in ([0,1],[0,2],[1,2])))
     check("L seventh power on all addresses",
           all(orbit[(i+7)%63] == scale(2,tuple(j^k for j,k in zip(v,L(L(v)))))

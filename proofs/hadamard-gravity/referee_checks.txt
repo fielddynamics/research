@@ -1,0 +1,21 @@
+01  PASS  both row conventions
+02  PASS  64 distinct Tetrix centers in eighths
+03  PASS  odd multinomial support
+04  PASS  full 64-dimensional signed wiring
+05  PASS  all printed third coordinates
+06  PASS  mask from recurrence and grade classification
+07  PASS  ordered differences in the table
+08  PASS  one arbitrary deletion per row can erase a column
+09  PASS  all five translated deletion choices are invertible
+10  PASS  three masks cover eleven inputs
+11  PASS  same product and three sums with nonuniform grade three
+12  PASS  shift two detects the change
+13  PASS  unitary routing preserves every intensity but reverses four signs
+14  PASS  the cycle and identity agree on all scans and the full unperturbed return
+15  PASS  every diagonal perturbation gives the same product on both routes
+16  PASS  alternative signed comparison
+17  PASS  quadratic local change preserves slope and changes curvature
+18  PASS  amplitude perturbation halves normalized curvature
+19  PASS  independent scale factor
+
+19 supplementary checks passed. No physical calibration assumed.
