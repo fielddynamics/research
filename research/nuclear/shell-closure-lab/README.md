@@ -8,6 +8,8 @@
 
 **[Field closure and BBP synthesis](CLOSURE_AND_BBP.md)** · [Original plan for Tests 21–25](reports/original-plan-21-25.md) · [Combined report for Tests 30–33](reports/axis-and-mev-30-33.pdf)
 
+**[The 21 hexagram gates and the A = 192 mass test](../../exploratory/i-ching/tetrix-gates/)** · [Illustrated results](../../exploratory/i-ching/tetrix-gates/Hexagrams-and-MeV.pdf) · Adding the gate term to Test 86 lowered mean absolute error by 2.47 keV in seven comparisons centered at 192 and raised it by 0.49 keV across 1,728 comparisons.
+
 **[Test 93 · Occupied background and a second shell](test-93-occupied-background/)** · The occupied background separates silicon and sulfur, but the energy correction is too small. Five reflected pairs give a new exact constraint across ten nuclei.
 
 **[Test 92 · Proof 32 and the cube response](test-92-cube-reflection/)** · The projected response distinguishes two reflected pairs. Silicon and sulfur retain an exact obstruction. The shell-only forecast still wins on the full step-two sample.

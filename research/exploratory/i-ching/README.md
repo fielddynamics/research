@@ -18,6 +18,12 @@ The investigation is not an attempt to derive physics from an ancient text. It i
 
 ![Architecture of the research programme](diagrams/closure-architecture.svg)
 
+**[The 21 gates of the hexagram register](tetrix-gates/)** · [Illustrated study](tetrix-gates/Hexagrams-and-MeV.pdf) · [Python checks](tetrix-gates/gates.py)
+
+Each linear gate reserves 16 of the 64 hexagrams. Every pair of gates shares four reserved addresses. Subtracting the common background gives 21 orthogonal contrasts. The middle Hadamard projector selects four of them, yielding the signed count $1+4s+16$.
+
+[![The 21 gate masks grouped into one coarse, four middle and sixteen fine patterns](tetrix-gates/gate-atlas.png)](tetrix-gates/)
+
 > **Core thesis:** the hexagrams provide a complete binary representation of the dual-tetrad core's candidate closure register. A threefold spectral read, a reciprocal shared-zone geometry, and the registration of standing-wave inventory may be different aspects of one field-closure mechanism. The outstanding task is to derive their composition from the native dynamics, rather than identify them merely because their dimensions agree.
 
 ## 1. The book is a cube
