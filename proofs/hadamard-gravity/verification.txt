@@ -1,0 +1,59 @@
+01  PASS  field trace has values in F2
+02  PASS  tetrahedral Gram matrix
+03  PASS  four point return with signed input and output
+04  PASS  three sweeps equal direct character read
+05  PASS  Parseval
+06  PASS  Pascal subset factorization with trace pairing
+07  PASS  all 4096 adjoint pairings
+08  PASS  L is a permutation
+09  PASS  projective compatibility
+10  PASS  nonzero orbit has length 63
+11  PASS  L^21 is scalar w
+12  PASS  L^3 minus L^2 minus L equals w I
+13  PASS  partition of nonzero frequencies
+14  PASS  orbit sums have squared length 192
+15  PASS  common mass is separate
+16  PASS  each column reads a 16-site plane
+17  PASS  all invariant contrasts recovered
+18  PASS  address permutation induces the cycle
+19  PASS  cycle preserves the common coefficient
+20  PASS  shorter periods excluded
+    grade sequence 1 2 3 3 2 3 3 3 3 3 3 3 3 3 2 3 2 3 3 3 3
+21  PASS  multiplicities
+22  PASS  prefix projection on grade 1
+23  PASS  prefix projection on grade 2
+24  PASS  prefix projection on grade 3
+25  PASS  return and even projection
+26  PASS  signed traces
+27  PASS  sign alone carries no attenuation
+28  PASS  a literal projection stops the cycle
+29  PASS  symbolic weighted return
+30  PASS  unequal complex amplitudes
+31  PASS  intensity determinant
+32  PASS  a single blocked channel stops every input
+33  PASS  cycle covariance forces a common diagonal
+34  PASS  even source polynomial
+35  PASS  signed reference polynomial
+36  PASS  slope calibration
+37  PASS  normalised logarithmic curvatures
+38  PASS  different intensities with identical product
+39  PASS  first projective line
+40  PASS  shifted projective line intersections
+41  PASS  four entries per row and column
+42  PASS  exact mask determinant
+43  PASS  recovery from measured sums
+44  PASS  uniform scan criterion
+45  PASS  three scan rows
+46  PASS  grade recovery
+47  PASS  equal grade products
+48  PASS  distinct scan triples
+49  PASS  no two linear sums determine three free intensities
+50  PASS  L seventh power on all addresses
+51  PASS  identical scans with mixing
+52  PASS  smaller determinant with mixing
+53  PASS  mixed cycle fails scalar identity
+54  PASS  orthogonality alone cannot fix routing
+55  PASS  conditional pair energy
+56  PASS  attractive radial force
+
+56 checks passed. Exact finite algebra and conditional identities only.

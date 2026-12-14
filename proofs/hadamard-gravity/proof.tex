@@ -1,0 +1,654 @@
+\documentclass[twocolumn]{iopjournal}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{booktabs,tikz}
+\providecommand{\ead}[1]{\email{#1}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\jk}{\mathbf{J}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+
+\fancyhfoffset[L]{0mm}
+\setlength{\marginparwidth}{0pt}
+\setlength{\marginparsep}{0pt}
+
+% ==========================================
+% ZENODO PREPRINT HEADERS (ACTIVE)
+% ==========================================
+\renewcommand{\articletype}[1]{%
+  {\vspace*{-8mm}\noindent \Large \sf Preprint}\par
+  \vspace*{6mm}\noindent{\scriptsize \sf{\bfseries \MakeUppercase{#1}}}}
+
+\fancyhead[L]{}
+\fancyhead[R]{}
+
+\hypersetup{pdftitle={A Hadamard Cycle for the Gravitational Coupling},pdfauthor={Stephen Nelson},pdfsubject={Gravity Field Dynamics (GFD) - Proof 35}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\definecolor{teal}{HTML}{006B66}
+\definecolor{blue}{HTML}{1C395F}
+\definecolor{rust}{HTML}{B84B26}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\articletype{Proof 35}\par\vspace{2mm}
+\title{A Hadamard Cycle\\for the Gravitational\\Coupling}
+\author{Stephen Nelson}\par
+\affil{Field Dynamics Research}\par
+\ead{stephen@fielddynamics.org}\par
+
+\begin{abstract}
+How could a single amplitude measure the product of
+21 transmission factors? We construct a permutation
+of 64 addresses that cycles all 21 rotation-invariant
+Walsh contrasts. A diagonal transmission followed by
+this permutation returns every contrast after 21 steps
+with amplitude equal to the determinant of the transmission.
+Two perturbations of the same cycle give a ratio of slopes
+equal to $17/13$ at unit transmission. We prove that
+21 shifted measurements of four channels each recover
+the individual intensities, even though the complete
+cycle sees only their product. For a general mixing
+operator the measurements give a sharp upper bound
+on the intensity determinant. Under an explicit source
+law and an electromagnetic calibration the construction
+reproduces the proposed tree-level expression for Newton's
+constant. Neither the source law nor the calibration
+follows from the Hadamard transform.
+\end{abstract}
+\par\vspace{6pt}
+\keywords{Walsh--Hadamard transform, finite projective plane,
+weighted cyclic shift, gravitational coupling, proof}
+
+\section*{The question}
+A completed block can have mass even when every
+difference within it vanishes. A gravitational model must
+therefore distinguish the mass of a configuration from
+the strength with which two configurations interact.
+
+Proof~26~\cite{closure} proposed a determinant for the
+second quantity. It acts on three spaces of dimensions
+$1,4,16$. Proof~31~\cite{return} supplies a sign on the
+middle space, and Proof~34~\cite{tower} compares two
+possible source responses. We ask how one measurement
+could produce the determinant and how to check the
+equal-gain assumption separately.
+
+Our construction has two operations. A Hadamard
+transform defines the coordinates. A cyclic permutation
+then routes one amplitude through all the coordinates.
+The latter operation is an additional hypothesis about
+the readout. It can equally well be evaluated as a
+product on a frozen configuration.
+
+\section{What the cube supplies}
+In a cube with corners $(\pm1,\pm1,\pm1)$, take the
+four vertices $s_a$ with positive coordinate product.
+Appending a column of ones gives the frame of
+Proof~4~\cite{frame},
+\begin{equation}
+ H=\begin{pmatrix}
+ 1&1&1&1\\1&1&-1&-1\\
+ 1&-1&1&-1\\1&-1&-1&1
+ \end{pmatrix},\qquad HH^t=4I.
+\end{equation}
+Their antipodes give the other tetrahedron.
+The barycentric coordinates in the first are
+$\lambda_a=(1+s_a\cdot r)/4$. The other tetrahedron
+imposes $\lambda_a\leq1/2$. Their intersection is
+the octahedron with vertices at the six edge midpoints.
+
+The regions $\lambda_a\geq1/2$ within the first
+tetrahedron are the four copies under
+$r\mapsto(r+s_a)/2$. Iterating this cut three times
+gives a Tetrix with centers
+\begin{equation}
+ r_{abc}=(4s_a+2s_b+s_c)/8.
+\end{equation}
+Recursion is an extra geometric rule. The labels
+$(a,b,c)$ can also describe a hierarchy of face tiles.
+Only the four choices per digit will enter the proof.
+
+\subsection{The signs on the cells}
+For four indeterminates $z_a$ and row $q$ form
+\begin{equation}
+ \prod_{j=1}^3\left(\sum_{a=0}^3
+ H_{q_j a}z_a^{2^{3-j}}\right).
+\end{equation}
+Each monomial assigns the binary places $4,2,1$ to
+the four symbols. Its exponents recover those choices
+uniquely, so its coefficient is precisely the corresponding
+entry of $H^{\otimes3}$. Modulo two the product reduces
+by repeated squaring to $(\sum_a z_a)^7$.
+Thus the odd multinomial coefficients locate the
+64 cells and the Hadamard rows sign them.
+Proof~12~\cite{null} gives a second Sierpi\'nski
+identity for the matrix itself, which we distinguish
+from this geometric construction. In binary order,
+$Z_{ij}=\one_{j\subseteq i}$ on six-bit strings gives
+\[
+ (Z\diag((-2)^{|k|})Z^t)_{ij}
+ =\sum_{k\subseteq i\cap j}(-2)^{|k|}
+ =(-1)^{|i\cap j|}.
+\]
+This is the unnormalized Walsh matrix up to a
+permutation of the output labels. Neither triangular
+factor supplies the transmission intensities.
+
+\section{The 21 invariant contrasts}
+Write $\F_4=\{0,1,\omega,\omega^2\}$ with
+$\omega^2=\omega+1$ and $\Tr(a)=a+a^2$.
+On $X=\F_4^3$ use the characters
+\begin{equation}
+ \chi_v(x)=(-1)^{\Tr(v^t x)},\qquad
+ W_{vx}=\chi_v(x)/8.
+\end{equation}
+The single-digit character table in the displayed field
+order is $H$ with the last two rows exchanged.
+This fixes the convention when comparing the signed
+read in Proof~31. The three digit transforms commute,
+and character orthogonality gives $W^tW=I$.
+For a vector of masses $m$,
+\begin{equation}
+ (Wm)_0=\frac18\sum_{x\in X}m_x.
+ \label{eq:mass}
+\end{equation}
+
+\begin{lemma}\label{lem:lines}
+The contrasts fixed by the simultaneous turn
+$x\mapsto\omega x$ have an orthonormal basis indexed
+by the 21 points of the projective plane over $\F_4$.
+Sorting these points by last nonzero digit gives
+$1,4,16$ directions.
+\end{lemma}
+\begin{proof}
+Each projective point $[v]$ comprises the three nonzero
+multiples of a nonzero vector. Multiplication by
+$\omega$ cycles their characters. Thus one normalized
+sum per orbit spans the invariant part off the constant,
+\begin{equation}
+ u_{[v]}(x)=\frac{1}{\sqrt{192}}
+ \sum_{a\in\F_4^\times}\chi_{av}(x)
+ =\frac{4\one_{v^tx=0}-1}{\sqrt{192}}.
+\end{equation}
+The last equality follows by summing over all four
+scalars and subtracting the zero term. Distinct sums
+are orthogonal. For last nonzero digit $j$, scale that
+digit to 1 and freely choose the $j-1$ earlier digits.
+This gives $4^{j-1}$ choices.
+\end{proof}
+
+Averaging over the suffix after digit $j$ kills precisely
+those characters with a nonzero frequency there.
+The three groups in Lemma~\ref{lem:lines} are therefore
+the invariant prefix details of Proof~26.
+The first detail compares the distinguished child with
+the other three. The total mass in \eqref{eq:mass}
+lies outside all 21 details.
+
+Let $D_j$ project onto group $j$ in this basis. Put
+\begin{align}
+ U&=I-2D_2,\qquad E=(I+U)/2,\notag\\
+ M_s&=D_1+sD_2+D_3.
+\end{align}
+Proof~31 obtains $U$ with its specified recursive
+wiring. Its local four-point return is
+$R=\one\one^t/2-I$ with $-JRJ=H/2$ for
+$J=\diag(-1,1,1,1)$. The traces are
+\begin{equation}
+\begin{aligned}
+ \tr M_s&=1+4s+16,\\
+ (\tr U,\tr E,\tr I)&=(13,17,21).
+\end{aligned}
+\end{equation}
+We will use $U$ and $E$ as source perturbations.
+They have very different effects if applied directly.
+
+\section{One cycle through every contrast}
+The projective action of multiplication by a generator
+of $\F_{64}^{\times}$ is a Singer cycle~\cite{singer}.
+Here we give an explicit implementation, including the
+action on the original addresses.
+
+\begin{lemma}\label{lem:cycle}
+The linear map on frequencies
+\begin{equation}
+ L(a,b,c)=(\omega c,a+c,b+c)
+ \label{eq:L}
+\end{equation}
+induces a single cycle of length 21 on the projective
+points. Its action on functions is $f(x)\mapsto f(L^t x)$.
+\end{lemma}
+\begin{proof}
+For $v=(1,0,0)^t$, the first three iterates
+$v,Lv,L^2v$ are the coordinate vectors.
+The relation $L^3=L^2+L+\omega I$ gives
+$L^{21}=\omega I$ by repeated multiplication. For instance,
+$L^7=\omega(I+L^2)$, and cubing this equality
+gives the scalar relation.
+The third and seventh iterates of $v$ are
+$(\omega,1,1)^t$ and a nonzero multiple of
+$(1,0,1)^t$, respectively. Neither is proportional
+to $v$. Since the proper divisors of 21 are $1,3,7$,
+the orbit has length 21. Finally
+$\chi_v(L^t x)=\chi_{Lv}(x)$, which gives the stated
+action on orbit sums.
+\end{proof}
+
+Write $u_i=u_{[L^iv]}$ and $Cu_i=u_{i+1}$, with
+indices modulo 21. This permutation on the contrast
+space preserves the common mode when lifted to the
+64 addresses. It mixes address levels. A rigid
+tetrahedral symmetry cannot implement a 21-cycle,
+since its group has order 24.
+
+\begin{theorem}[Cyclic transmission]\label{thm:cycle}
+Let $Tu_i=t_i u_i$ for complex amplitudes $t_i$.
+For every input in the contrast space,
+\begin{align}
+ (CT)^{21}&=(\det T)I,\label{eq:cycle}\\
+ \frac{\|(CT)^{21}y\|^2}{\|y\|^2}
+ &=\det(T^\dagger T)=\prod_i |t_i|^2,\quad y\ne0 .
+\end{align}
+If $t_i$ is constant within each grade with intensities
+$\gamma_1,\gamma_2,\gamma_3$, the intensity is
+$\gamma_1\gamma_2^4\gamma_3^{16}$.
+\end{theorem}
+\begin{proof}
+Starting at $u_i$, the first step multiplies by $t_i$
+and moves to $u_{i+1}$. Induction gives a product of
+the next $k$ factors after $k$ steps. At step 21
+each factor has appeared once and the vector returns
+to its starting point. This proves the operator identity
+even when a factor vanishes. Taking squared norms
+and applying Lemma~\ref{lem:lines} finishes the proof.
+\end{proof}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize]
+\draw[blue!30,line width=1pt] (0,0) circle(2.44);
+\foreach \i in {0,...,20}{
+ \pgfmathsetmacro{\a}{90-\i*360/21}
+ \def\col{blue}
+ \ifnum\i=0\def\col{teal}\fi
+ \foreach \b in {1,4,14,16}{\ifnum\i=\b
+ \fill[rust!18] (\a:2.44) circle(.33);\fi}
+ \ifnum\i=1\def\col{rust}\fi
+ \ifnum\i=4\def\col{rust}\fi
+ \ifnum\i=14\def\col{rust}\fi
+ \ifnum\i=16\def\col{rust}\fi
+ \fill[\col] (\a:2.44) circle(.266);
+ \node[text=white] at (\a:2.44) {\bfseries\i};
+}
+\draw[->,thick,teal] (130:1.65) arc (130:50:1.65);
+\node[blue,font=\sffamily\small\bfseries] at (0,.69){One complete circuit};
+\node[teal] at (0,.16){First grade \quad 1 visit};
+\node[rust] at (0,-.27){Middle grade \quad 4 visits};
+\node[blue] at (0,-.70){Finest grade \quad 16 visits};
+\end{tikzpicture}
+\caption{Indices count applications of $L$. The four
+middle positions are $1,4,14,16$. Starting anywhere
+gives the same product. The three Walsh sweeps
+define these coordinates before the circuit begins.}
+\label{fig:cycle}
+\end{figure}
+
+With one diagonal transmission per step, every route
+that accumulates the product of 21 independent
+variables needs at least 21 steps by polynomial degree.
+This bound concerns a single route. It places no
+restriction on parallel arithmetic.
+
+For a diagonal $T$, the condition $CT=TC$ forces
+$t_{i+1}=t_i$ for every $i$. Equal intensities require
+only $C(T^\dagger T)=(T^\dagger T)C$.
+Routing through a cycle does not impose either
+commutation relation. In fact, replacing two equal
+intensities $p,p$ by $2p,p/2$ for $0<p\leq1/2$
+leaves the complete return unchanged in intensity.
+
+\section{Two source perturbations}
+The signed return by itself gives $(CU)^{21}=I$,
+since exactly four signs reverse. Applying the
+projection $E$ instead gives $(CE)^{21}=0$.
+The numbers 13 and 17 enter as slopes.
+
+For $Y=E$ or $U$, perturb each local intensity by
+the factor $1+eY_{ii}$ with $|e|<1$. Equivalently,
+replace $T$ by $T(I+eY)^{1/2}$. Denote the measured
+full-cycle intensity ratio by $F_Y(T,e)$ and put
+$P=\prod_i |t_i|^2$.
+
+\begin{theorem}[Calibrated response]\label{thm:slope}
+With the same linear source scale in both tests,
+\begin{align}
+ F_E(T,e)&=P(1+e)^{17},\notag\\
+ F_U(T,e)&=P(1+e)^{17}(1-e)^4,\notag\\
+ \mathcal B(T)&=
+ \frac{\partial_e F_E(T,0)}{\partial_e F_U(I,0)}
+ =\frac{17}{13}P .
+ \label{eq:beta}
+\end{align}
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:cycle} multiplies the 21 perturbed
+intensities. The diagonal of $E$ has 17 ones and
+four zeros. The diagonal of $U$ has 17 ones and
+four minus ones. Differentiation gives the result.
+\end{proof}
+
+The denominator uses an independently specified
+unit-transmission reference. If the same transmitting
+device were used in both measurements, the quotient
+would be $17/13$ whenever $P>0$, with no sensitivity
+to the gain. A common rescaling of $e$ cancels.
+Separate source scales would change the result.
+
+For nonzero transmission a further test is the
+dimensionless curvature
+\begin{equation}
+ -\frac{(\log F_Y)''(0)}{[(\log F_Y)'(0)]^2}
+ =\frac{\tr(Y^2)}{(\tr Y)^2}.
+\end{equation}
+This gives $1/17$ for $E$ and $21/169$ for $U$.
+In the units $e\mapsto e/13$, the first polynomial
+at unit gain agrees with the pencil response in
+Proof~34. The signed reference here acts on 21
+directions. Proof~34's alternative signed source acts
+on a larger space and has curvature $137/289$.
+
+\section{How to test equal transmission}
+Complete returns discard information about individual
+gains. A separate experiment can recover that
+information using just the four middle positions
+in figure~\ref{fig:cycle}. For this section $T$ may
+mix the contrasts. Write
+\begin{align}
+ p_i&=\|Tu_i\|^2,\qquad M_k=C^kD_2 C^{-k},\notag\\
+ y_k&=\tr(M_k T^\dagger T).
+ \label{eq:scan}
+\end{align}
+Each $y_k$ is the sum of the output intensities when
+the four selected unit inputs are tested separately.
+Combining their amplitudes coherently would in
+general introduce additional cross terms.
+
+\begin{theorem}[Four inputs per measurement]\label{thm:scan}
+The 21 sums in \eqref{eq:scan} determine all 21
+individual intensities. Write $y=Bp$. Then
+$\|Bz\|_2\geq\|z\|_2$ for every vector $z$.
+In particular $y_k=4p_*$ for every $k$ if and only
+if every $p_i=p_*$.
+\end{theorem}
+\begin{proof}
+Let $S=\{1,4,14,16\}$ in $\mathbb Z/21$.
+Equation~\eqref{eq:L} gives $S$ by taking the indices
+with last nonzero coordinate 2. Row $k$ of $B$
+indicates $k+S$. Adding the missing position $k$
+completes the projective line corresponding initially
+to $c=0$. Thus $A=B+I$ is the matrix of translated
+lines. The 20 ordered differences of distinct elements
+of $\{0,1,4,14,16\}$ give each nonzero residue once.
+Any two columns therefore meet in one row and
+each column has five entries equal to 1. Hence
+\begin{equation}
+ A^t A=4I+\one\one^t .
+\end{equation}
+It follows that $\|Az\|_2\geq 2\|z\|_2$. The reverse
+triangle inequality now gives
+\begin{equation}
+ \|Bz\|_2\geq\|Az\|_2-\|z\|_2\geq\|z\|_2 .
+\end{equation}
+Consequently $B$ is invertible. Its row sums are four,
+which gives the last assertion.
+\end{proof}
+
+This bound also controls absolute error. If measured
+sums have error vector $\delta y$, inversion gives
+$\|\delta p\|_2\leq\|\delta y\|_2$.
+The same argument works for a cyclic projective
+plane of order $q$ with the distinguished point
+removed from each shifted line. The lower bound
+then becomes $\sqrt q-1$.
+
+\begin{corollary}[Sharp bound with mixing]
+If $p_i>0$, the measured data imply
+\begin{equation}
+ \det(T^\dagger T)\leq\prod_i (B^{-1}y)_i ,
+ \label{eq:bound}
+\end{equation}
+with equality precisely for pairwise orthogonal columns.
+If one $p_i$ vanishes, both sides are zero.
+\end{corollary}
+\begin{proof}
+The Gram determinant is the product of the squared
+lengths remaining after successive orthogonal
+projections away from earlier columns. Each length
+can only decrease. For dependent columns the
+determinant is zero. Diagonal transmission attains
+the bound for every nonnegative $p$.
+\end{proof}
+
+\subsection{Two failures the tests can distinguish}
+Take $T=I/2$. In a second device replace only the
+second column by $(3u_0+4u_1)/10$. Both devices
+give $p_i=1/4$ and $y_k=1$ throughout. The
+second determinant is only $16/25$ of the first.
+Column overlaps can therefore be measured separately
+to test saturation of \eqref{eq:bound}.
+
+Even saturation cannot guarantee the required
+routing. Take $T=UC^{-1}$. The columns are
+orthonormal and $\det T=1$, yet
+\begin{equation}
+ (CT)^{21}=CUC^{-1}\ne I.
+\end{equation}
+Here the first equality uses $U^2=I$. An experiment
+must check the return on a basis with a common phase
+reference, or establish diagonality independently.
+
+\section{Conditional gravitational coupling}
+Let $\rho$ be mass density, including the contribution
+of binding energy. Take the static scalar model of
+Proof~26, with $\phi$ of dimension inverse length,
+dimensionless $g$, and $\kappa>0$,
+\begin{equation}
+ \mathcal E=\hbar c\int\left[
+ \frac{\kappa}{8\pi}|\nabla\phi|^2+
+ g\frac{\rho}{m_e}\phi\right]d^3x .
+\end{equation}
+
+\begin{theorem}[Conditional tree value]
+Suppose the scalar model selects
+$g^2/\kappa=\mathcal B(T)$ for the diagonal
+cycle of theorem~\ref{thm:slope}. Then
+\begin{equation}
+ G_{\rm eff}=\frac{\hbar c}{m_e^2}
+ \frac{17}{13}\prod_{i=0}^{20}p_i.
+ \label{eq:g}
+\end{equation}
+If the geometric mean of these intensities equals
+the fine-structure constant $\alpha$, this becomes
+\begin{equation}
+ \boxed{G_{\rm tree}=\frac{17}{13}\alpha^{21}
+                 \frac{\hbar c}{m_e^2}.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Variation with decay at infinity gives
+$\nabla^2\phi=4\pi g\rho/(\kappa m_e)$. A point
+source $m_1$ produces $\phi_1=-g m_1/(\kappa m_e r)$
+away from its position. On the stationary solution,
+integration by parts leaves half the source term.
+The two equal cross terms for separated bodies cancel
+that half, yielding the pair interaction
+\begin{equation}
+ V(r)=-\frac{\hbar c}{r}\frac{g^2}{\kappa}
+          \frac{m_1m_2}{m_e^2}.
+\end{equation}
+One can first remove each body's self-energy for
+smooth sources and then take the separated point
+limit. Comparing the coefficient with $-Gm_1m_2/r$
+and using \eqref{eq:beta} proves \eqref{eq:g}.
+\end{proof}
+
+\subsection{What the formula leaves open}
+The electron mass fixes the reference unit in the
+action. The source supplies the bodies' masses.
+The common Walsh coefficient in \eqref{eq:mass}
+can stay fixed while the internal contrasts change.
+
+The numerical value of $G$ alone could at most
+fix a geometric mean under these assumptions.
+It cannot determine 21 separate gains. Equal
+transmission at $\alpha$ predicts the additional
+measurement $y_k=4\alpha$ for every shift. The
+cycle and its calibration need independent physical
+justification before that prediction can be used
+as evidence for a gravitational mechanism.
+
+The signed perturbation is especially important.
+Replacing the prescribed local intensity factors by
+amplitude factors $1+eY_{ii}$ doubles both slopes
+while preserving their ratio. It halves the two
+normalized log curvatures. A ratio alone cannot
+determine how the source enters the readout.
+
+In particular, the same geometry admits $T=I$,
+$T=tI$ for any $0<t<1$, or the transmission of
+only 20 directions. These give $1,t^{42},0$ for the
+full-cycle intensities. All three share the same
+Hadamard transform and signed counts. Even a
+specified transmission leaves the scalar stiffness
+free until a source law is supplied.
+
+\clearpage
+\section{A three-measurement test}
+Suppose an experiment can prepare individual
+contrast inputs and collect the transmitted energy
+before the cyclic permutation. If the gains are
+constant within grades, only three settings of the
+mask are needed. The full scan in
+theorem~\ref{thm:scan} can test that simplification.
+
+\begin{proposition}
+Under the grade assumption the three intensities
+are determined by $y_0,y_1,y_{20}$ alone:
+\begin{align}
+ \gamma_2&=y_0/4,\qquad\gamma_3=y_1/4,\notag\\
+ \gamma_1&=y_{20}-3y_1/4 .
+ \label{eq:three}
+\end{align}
+Three is minimal among linear measurements for
+three freely variable positive intensities.
+\end{proposition}
+\begin{proof}
+Read the shifted masks from figure~\ref{fig:cycle}.
+The unshifted mask lies entirely in the middle
+grade. Advancing it one place selects four finest
+directions. Moving it back one place selects the
+first direction and three finest directions.
+Thus the coefficient matrix in grade order is
+\[
+ \begin{pmatrix}
+ 0&4&0\\
+ 0&0&4\\
+ 1&0&3
+ \end{pmatrix}.
+\]
+Its determinant is 16. Solving gives
+\eqref{eq:three}. Any two linear measurements
+have a nontrivial common kernel. Small perturbations
+in that kernel preserve positivity at an interior point.
+\end{proof}
+
+\begin{table}[htb]
+\centering
+\caption{The three settings. Indices are reduced
+modulo 21. Each entry in the last column is a sum
+of four intensities.}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Shift & Selected indices & Expected sum\\
+\midrule
+0 & $1,4,14,16$ & $4\gamma_2$\\
+1 & $2,5,15,17$ & $4\gamma_3$\\
+20 & $0,3,13,15$ & $\gamma_1+3\gamma_3$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Two devices with the same return}
+Take two diagonal devices with positive real
+amplitudes. Give the first a common intensity
+$1/8$ and the second the grade intensities
+\[
+ (\gamma_1,\gamma_2,\gamma_3)
+ =(1/128,1/4,1/8).
+\]
+The second raises the middle intensity by a factor
+of two and reduces the first by a factor of sixteen.
+Since the middle grade occurs four times, both
+complete returns have intensity $8^{-21}$.
+They give the same calibrated slope ratio.
+
+The first device produces $(1/2,1/2,1/2)$ in the
+three settings. The second produces
+$(1,1/2,49/128)$. This difference is observable
+before introducing the scalar action or a value of
+Newton's constant.
+
+\subsection{An internal consistency check}
+For diagonal transmission the inferred product
+must agree with the separately measured complete
+return. Under the three-grade assumption it is
+\begin{equation}
+ \left(y_{20}-\frac34 y_1\right)
+ \left(\frac{y_0}{4}\right)^4
+ \left(\frac{y_1}{4}\right)^{16}.
+\end{equation}
+A negative first factor contradicts the ideal
+grade model. A disagreement with the full cycle
+can also indicate mixing or changes in transmission
+between steps. Agreement alone cannot establish
+the gravitational identification in \eqref{eq:g}.
+
+\section*{Verification}
+The accompanying Python program runs 56 exact
+checks using SymPy. It constructs the address
+permutation and all 21 orbit sums, evaluates the
+weighted return, verifies the two response polynomials,
+and inverts the shifted masks. It also checks both
+mixing examples and the conditional pair energy.
+The argument above supplies the proofs. The finite
+computations test their implementation.
+
+\begin{thebibliography}{9}
+\bibitem{closure} S.~Nelson, \textit{Gravity as the Response
+of Recursive Field Closure}, Field Dynamics Research,
+\href{https://github.com/fielddynamics/research/tree/main/proofs/recursive-field-closure-response}{Proof 26}, theorems 3--8 and 11.
+\bibitem{return} S.~Nelson, \textit{An Exact Hadamard
+Return on the Stellated Octahedron},
+\href{https://github.com/fielddynamics/research/tree/main/proofs/hadamard-vortex-return}{Proof 31}.
+\bibitem{tower} S.~Nelson, \textit{The Cyclotomic Tower
+and the GFD Coupling Polynomial},
+\href{https://github.com/fielddynamics/research/tree/main/proofs/cyclotomic-tower}{Proof 34}.
+\bibitem{frame} Field Dynamics Research,
+\textit{The Stellated Octahedron, the Cube and the
+Hadamard Matrix},
+\href{https://github.com/fielddynamics/research/tree/main/proofs/hadamard-cube-frame}{Proof 4}.
+\bibitem{null} Field Dynamics Research,
+\textit{The Sierpi\'nski Blocks of G's Graded Operator
+Are a Null Rotation},
+\href{https://github.com/fielddynamics/research/tree/main/proofs/g-null-rotation}{Proof 12}.
+\bibitem{singer} J.~Singer, A theorem in finite
+projective geometry and some applications to number
+theory, \textit{Trans.\ Amer.\ Math.\ Soc.}
+\textbf{43} (1938), 377--385.
+\end{thebibliography}
+\end{document}

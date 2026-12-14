@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=.84in,bottom=.86in,left=.78in,right=.78in,headheight=16pt,headsep=14pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tikz,amsmath,amssymb,booktabs,microtype,graphicx,fancyhdr}
+\usetikzlibrary{arrows.meta}
+\definecolor{sea}{HTML}{007B70}
+\definecolor{slate}{HTML}{47677F}
+\definecolor{ink}{HTML}{132F45}
+\definecolor{gold}{HTML}{FFDF5A}
+\definecolor{ember}{HTML}{BC4823}
+\definecolor{sky}{HTML}{256FB7}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={The Walsh--Hadamard transform in both directions},pdfauthor={Field Dynamics Research}]{hyperref}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\newcommand{\heading}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{sea}#1\par}}
+\newcommand{\titleline}[1]{{\LARGE\sffamily\bfseries #1\par}\vspace{2pt}}
+\newcommand{\chip}[1]{\tikz[baseline=-.4ex]\fill[#1] (0,0) rectangle(.22,.22);}
+\newcommand{\source}[1]{\par\vfill{\footnotesize\color{slate}#1\par}}
+\newcommand{\proofref}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\sffamily\bfseries FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\small\color{slate}\sffamily PROOF 35\quad / \quad ILLUSTRATED GUIDE}
+\fancyfoot[L]{\small\sffamily\color{slate}The Walsh--Hadamard transform in both directions}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\quad / \quad 6}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\tryit}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{7pt}%
+\colorbox{sea!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textcolor{sea}{\sffamily\bfseries Try it yourself}\quad #1}}\par\endgroup}
+\begin{document}\color{ink}
+\titleline{Can you recover four numbers from four clues?}
+A friend hides twelve counters in four cups. Knowing the total leaves you with many possible arrangements. What else would you need to know to recover the count in each cup?
+
+For the arrangement below, the \textbf{Walsh--Hadamard transform} \(W_4\) gives you four clues called \textbf{Walsh coefficients}. As you follow the arrows, notice how the same calculation takes you back.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily]
+\foreach \x/\lab in {0/Counts in cups,6.1/Walsh coefficients,12.2/Recovered counts}{
+ \node[font=\sffamily\bfseries\small] at (\x+2.25,1.32) {\lab};}
+\foreach \i/\a/\b in {0/4/6,1/2/0,2/6/4,3/0/-2}{
+ \foreach \x/\val/\col in {0/\a/sky,6.1/\b/sea,12.2/\a/sky}{
+  \path[fill=\col!10,rounded corners=2pt] (\x+1.1*\i+.1,-.08) rectangle ++(1,1.02);
+  \node[font=\sffamily\bfseries\large,\col] at (\x+1.1*\i+.6,.43){\(\val\)};}}
+\foreach \x in {4.55,10.65}{\draw[ink,thick,-{Stealth[length=2mm]}] (\x,.42)--++(1.38,0) node[midway,above]{\(\scriptstyle W_4\)};}
+\end{tikzpicture}
+\end{center}
+\heading{One total and three comparisons}
+Number the cups \(0,1,2,3\), so their labels match the corners on the next page. The sign table \(H_4\) inside the parentheses tells you which counts to add and which to subtract. Dividing each result by two gives the coefficient beside that row.
+\[
+ W_4=\frac12
+ \begin{pmatrix}
+ +1&+1&+1&+1\\
+ +1&+1&-1&-1\\
+ +1&-1&+1&-1\\
+ +1&-1&-1&+1
+ \end{pmatrix}
+ \qquad
+ \begin{array}{r@{\;}l}
+ (4+2+6+0)/2&=6\\
+ (4+2-6-0)/2&=0\\
+ (4-2+6-0)/2&=4\\
+ (4-2-6+0)/2&=-2
+ \end{array}
+\]
+The first clue is half the total. Each of the other three compares two pairs of cups, so we call it a \textbf{contrast}. The second row gives zero because both pairs hold six counters. In the last row, cups 0 and 3 hold four fewer than cups 1 and 2, which explains the \(-2\).
+
+\heading{Why the same calculation works twice}
+When you multiply two rows entry by entry and add the products, you get their \textbf{dot product}. Different rows of \(H_4\) agree twice and disagree twice, so the products cancel. When a row is paired with itself, dividing by two changes its dot product from four to one because both copies contribute a factor of \(1/2\).
+
+On the return trip, each pattern therefore picks out its own contribution while the others cancel. If \(x\) is the column of counts and \(c\) the column of clues, then
+\[
+ W_4=H_4/2,\qquad c=W_4x,\qquad x=W_4^{\mathsf T}c=W_4c.
+\]
+The superscript \(\mathsf T\) means \emph{transpose}, or exchange rows and columns. Since the table is symmetric, this leaves it unchanged. Using the first row again therefore recovers the first count, \((6+0+4-2)/2=4\).
+
+\tryit{Can you recover the count in cup 2? The third row ends in a minus sign, so subtracting the last clue adds two. You should get \((6-0+4-(-2))/2=6\).}
+
+\heading{Where the names come from}
+In 1867, James Joseph Sylvester showed how to build larger sign tables from smaller ones. The tables bear Jacques Hadamard's name because they attain the upper bound he proved for determinants in 1893. The sign patterns also appear in the family of step functions Joseph L. Walsh studied in 1923.
+
+\source{\href{https://doi.org/10.1080/14786446708639914}{Sylvester (1867)} \enspace$\cdot$\enspace
+\href{https://mathworld.wolfram.com/HadamardMatrix.html}{Hadamard (1893), bibliography and history} \enspace$\cdot$\enspace
+\href{https://doi.org/10.2307/2387224}{Walsh (1923)} \enspace$\cdot$\enspace
+\href{https://arxiv.org/abs/2105.10386}{O'Donnell, \emph{Analysis of Boolean Functions}, exercise 1.12}. \href{https://arxiv.org/abs/2211.06459}{Alman and Rao, section 1.1}. The scaling preserves the sum of squares, here \(4^2+2^2+6^2=6^2+4^2+(-2)^2=56\).}
+\newpage
+\begingroup\setlength\parskip{3pt}\setlength\abovedisplayskip{4pt}\setlength\belowdisplayskip{4pt}
+\titleline{Where the tetrahedra enter the cube}
+If you leave out the first column of \(H_4\), the three signs left in each row become coordinates. Plotting them places four points at corners of a cube centered at the origin.
+\[
+ H_4=\left(\begin{array}{c|rrr}
+ 1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1
+ \end{array}\right)
+ \qquad
+ \begin{array}{rl}
+ s_0=&(\phantom-1,\phantom-1,\phantom-1)\\
+ s_1=&(\phantom-1,-1,-1)\\
+ s_2=&(-1,\phantom-1,-1)\\
+ s_3=&(-1,-1,\phantom-1)
+ \end{array}
+\]
+Going from \(s_0\) to \(s_1\) changes two coordinates by two units each, giving a distance of \(\sqrt{2^2+2^2}=2\sqrt{2}\). Since every pair has this distance, the four points form a regular tetrahedron.
+\begin{center}
+\includegraphics[width=\linewidth]{stellated-octahedron.pdf}
+\end{center}
+{\small\color{slate}Gravity Field Dynamics (GFD) calls the first tetrahedron TetA and the one formed by the four opposite corners TetB. The last drawing shows the octahedron they share at the center.}
+
+\heading{How much of this picture is classical?}
+Kepler named this compound the \emph{stella octangula} in 1611, a century after Pacioli described it in 1509. The phrase \emph{Hadamard cube} refers here to how we chose the corners. Although the cube and the stellated octahedron share all eight tips, they join them differently.
+
+\heading{What can we learn from opposite corners?}
+If opposite corners hold \(a\) and \(b\), their sum and difference let us recover \(a\) as \(((a+b)+(a-b))/2\). To do this for all four pairs, list the values on TetA first, followed by those at the corresponding opposite corners on TetB.
+
+Sylvester doubles the size of \(H_4\) with four copies. The symbol \(\otimes\) replaces each entry of \(H_2\) by that entry times \(H_4\).
+\[
+ H_8=\underbrace{\begin{pmatrix}1&1\\1&-1\end{pmatrix}}_{H_2}\otimes H_4
+ =\begin{pmatrix} H_4&H_4\\ H_4&-H_4\end{pmatrix},
+ \qquad W_8=\frac{H_8}{\sqrt8}.
+\]
+The upper blocks agree, so they apply \(H_4\) to the four sums, while the lower blocks act on the differences. Dividing by \(\sqrt8\) makes each row's dot product with itself one.
+
+\textbf{Check a corner.} On TetA, \(xyz=1\), so the upper patterns \(1,yz,zx,xy\) and the lower patterns \(xyz,x,y,z\) both give \(1,x,y,z\). At the opposite corner only the lower signs reverse.
+
+\textbf{Why reuse sums and differences?} The fast Walsh--Hadamard transform handles 64 inputs in six rounds of 32 pairs, each costing one addition and one subtraction. That makes \(6\times32\times2=384\) operations before scaling. Pairing the rounds gives the three sweeps on the next page.
+
+\source{\href{https://mathworld.wolfram.com/StellaOctangula.html}{Weisstein, \emph{Stella Octangula}} \enspace$\cdot$\enspace
+\proofref{hadamard-cube-frame}{GFD Proof 4, the bordered frame and parity factorization}. For any of these sign tables of size \(N\), the inverse of \(H_N\) is \(H_N^{\mathsf T}/N\).}\endgroup
+\newpage
+\begingroup\setlength\parskip{3pt}\setlength\abovedisplayskip{4pt}\setlength\belowdisplayskip{4pt}
+\titleline{How the Sierpi\'nski tetrahedron gets its signs}
+Imagine lifting the shared octahedron out of TetA. Four half-size tetrahedra remain, one at each corner. If we repeat that cut inside every copy twice more, we get the 64 cells of a \textbf{Tetrix}. The cube gives us the first cut, while repeating it is a choice we make.
+\par\vspace{5pt}\noindent\makebox[\linewidth][c]{\input{paths.tex}}\par
+\heading{Follow the gold cell}
+The address \(012\) takes us to the top copy (0), then to its left copy (1) and finally to the near corner of that copy (2). Because each move halves the scale, the first choice contributes four times as much as the last to the cell's position. Its center is
+\[
+ r_{012}=\tfrac12s_0+\tfrac14s_1+\tfrac18s_2=\tfrac18(5,3,1).
+\]
+\heading{How a location gets a weight}
+While \(012\) names a cell, \(111\) names a pattern across \emph{all} the cells. Each 1 selects row 1 of \(H_4\), the pattern \((+,+,-,-)\) when we count from zero. The smaller views show how the signs multiply along the path. Since each step also divides by two, cell \(012\) contributes to coefficient \(111\) with weight
+\[
+ \frac{H_4[1,0]}{2}\,\frac{H_4[1,1]}{2}\,\frac{H_4[1,2]}{2}
+ =\frac{(+1)(+1)(-1)}8=-\frac18 .
+\]
+\heading{How three sweeps reach every cell}
+For the first sweep, vary the last digit to group \(010,011,012,013\) together. Applying \(W_4\) to this group and the other 15 groups completes one sweep. When we do the same for the middle and first digits, we have transformed the entire column \(m\) of cell values into coefficients \(c\).
+\[
+ W_{64}=W_4\otimes W_4\otimes W_4,\qquad c=W_{64}m,\qquad m=W_{64}c .
+\]
+Each sweep acts on a different digit, so their order makes no difference. If we place a single counter at \(012\) and leave every other cell empty, all 64 coefficients are \(+1/8\) or \(-1/8\). On the way back, the signs match at \(012\), giving \(64/64=1\). Everywhere else, 32 positive products cancel 32 negative ones.
+
+\source{\href{https://mathworld.wolfram.com/Tetrix.html}{Weisstein, \emph{Tetrix}} \enspace$\cdot$\enspace
+\proofref{hadamard-gravity}{Proof 35, sections 1--2}. We use the symmetric matrix on page 1 throughout. Proof 35's finite-field table exchanges its last two output labels.}\endgroup
+\newpage
+\begingroup\setlength\parskip{3pt}\setlength\abovedisplayskip{4pt}\setlength\belowdisplayskip{4pt}
+\titleline{Why does Pascal's triangle appear here?}
+The gold cell's weights \(4,2,1\) suggest a way to find it again using the four cups from page 1.
+
+\heading{Finding cell \(012\) with three choices}
+If we put four counters in cup 0, two in cup 1 and one in cup 2, we get \((4,2,1,0)\). We can recover the address because each count has a unique breakdown into powers of two.
+
+Once we number the counters, we have 35 ways to choose four for cup 0 and three ways to choose two of the rest for cup 1. That leaves one for cup 2, giving \(35\times3=105\) arrangements.
+
+Why is 105 odd? Write \(P=z_0+z_1+z_2+z_3\), with one variable per cup. In \(P^7\), each factor assigns one counter, so the coefficient of \(z_0^4z_1^2z_2\) is 105. When only odd and even matter, pairs cancel. In this arithmetic \textbf{modulo two}, squaring drops the cross terms, so
+\[
+ P^7=P^4P^2P\equiv
+ \left(\sum_{i=0}^3z_i^4\right)
+ \left(\sum_{i=0}^3z_i^2\right)
+ \left(\sum_{i=0}^3z_i\right)\pmod 2 .
+\]
+Since each of the \(4^3=64\) ways to assign the three piles gives a distinct term, the odd coefficients pick out exactly the 64 retained cells.
+
+\heading{Finding a Walsh sign in a triangle}
+With two cups the counts form Pascal's triangle. The Sierpi\'nski pattern in \(S_d\) marks the odd entries in its first \(2^d\) rows, with zeros above the diagonal. The symbol \(\oplus\) puts the squares on a larger diagonal.
+\par\begingroup\centering
+\resizebox{.74\linewidth}{!}{\input{blocks.tex}}
+
+{\footnotesize\sffamily\chip{ink} \ Diagonal one \qquad \chip{ember!30} \ Off-diagonal one \qquad \chip{slate!10} \ Zero}\par\endgroup
+Row 5 reads \(1,5,10,10,5,1\). Its odd entries occupy columns \(0,1,4,5\), the sums we can make from \(5=4+1=101_2\) in binary. The entry \(S_d[i,k]\) in row \(i\), column \(k\) is 1 exactly when every 1 in \(k\) also appears in the same position in \(i\).
+
+If rows \(i,j\) share \(h\) binary positions with a 1, each shared position has two choices. Leaving it out contributes 1 and including it contributes \(-2\), so summing gives \(1-2=-1\) per position. With \(w(k)\) counting the ones in \(k\), the resulting Walsh sign in binary order is
+\[
+ \sum_{k=0}^{2^d-1} S_d[i,k]\,(-2)^{w(k)}\,S_d[j,k]=(1-2)^h=(-1)^h.
+\]
+For \(5=101_2\) and \(3=011_2\), the last bit alone is shared, giving \(-1\). All six bits enter the 64-point transform. The next page explains the three smaller squares.
+
+\source{\proofref{g-null-rotation}{Proof 12, the Sierpi\'nski blocks} \enspace$\cdot$\enspace \href{https://arxiv.org/abs/1409.3820}{Me\v{s}trovi\'c on Lucas's theorem}. In ordinary binary order \(00,01,10,11\), exchange rows 1 and 2 in each four-point table to match page 1.}
+\endgroup
+\newpage
+\titleline{What does \(1+4+16\) count?}
+How can a Tetrix with 64 cells lead to the number 21? We can find it three ways, depending on whether we look at the solid, the Pascal squares or the Walsh patterns.
+
+\heading{First, count the holes we opened}
+The first cut leaves one octahedral gap. Since it also leaves four smaller tetrahedra, the next round opens four more gaps. Each of the sixteen copies that remain then contributes one final gap. We have opened \(1+4+16=21\) gaps on the way to creating 64 cells.
+
+\heading{Next, follow the dark diagonals on page 4}
+Before we choose a corner, the only address is the empty one. It takes zero bits to write it, which is why \(S_0=[1]\) has a single entry. Each four-way choice takes two binary digits, or bits, so one choice gives \(S_2\) and two choices give \(S_4\). Counting every shaded square gives \(1+9+81=91\). If we count only the diagonal, we get \(1+4+16=21\). The sum along a matrix's main diagonal is its \textbf{trace}.
+
+\heading{Finally, ask what survives a turn}
+Of the 64 Walsh patterns, \(000\) is the only one that adds every cell with the same sign. Its coefficient is the total divided by eight. To see what happens to the other 63 patterns, imagine turning the Tetrix about the axis through corner 0. A third of a turn cycles the other corners \(1\to2\to3\to1\) at every depth. If you look back at \(H_4\), row 1 has plus signs at corners 0 and 1. Turning those corners into 0 and 2 gives row 2. The same rule works in all three digits, so the patterns turn in triples too.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily]
+\foreach \x/\w in {0/012,3.55/023,7.10/031,10.65/012}{
+ \path[fill=sea!9,rounded corners=3pt] (\x,0) rectangle ++(1.72,.83);
+ \node[font=\sffamily\bfseries\large,sea] at (\x+.86,.415){\w};}
+\foreach \x in {1.82,5.37,8.92}{\draw[slate,thick,-{Stealth[length=2mm]}] (\x,.415)--++(1.63,0);}
+\end{tikzpicture}
+\end{center}
+We call such a triple an \textbf{orbit}. A turn just rearranges its three coefficients, so their average stays the same. This gives one \textbf{invariant contrast} per orbit, or \(63/3=21\) in all. To sort them, choose the member whose last nonzero digit is 1. In the example above, that member is \(031\).
+
+\begin{center}
+\begin{tabular}{@{}lclrr@{}}
+\toprule
+Last nonzero position & Chosen label & Free digits & Patterns & Orbits\\
+\midrule
+First & \(100\) & None & 3 & \textbf{1}\\
+Second & \({*}10\) & First & 12 & \textbf{4}\\
+Third & \({*}{*}1\) & First two & 48 & \textbf{16}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each star lets you choose any of the four digits. To see where the GFD coupling polynomial enters, write one weight per contrast along a diagonal. Giving the four middle contrasts weight \(s\) and the others weight 1 yields the trace
+\[
+ f(4,s)=1+4s+16,\qquad f(4,-1)=13,\quad f(4,0)=17,\quad f(4,1)=21 .
+\]
+Only the weight changes as we move between these cases. All 64 cells remain in place.
+
+\tryit{Which orbit contains \(320\)? Following the cycle gives \(320\to130\to210\), so \(210\) names it in the second group. Because each contrast describes a pattern across many cells, equal counts alone cannot pair the contrasts with individual gaps.}
+
+\source{\proofref{recursive-field-closure-response}{Proof 26, theorems 4--7} \enspace$\cdot$\enspace \proofref{hadamard-gravity}{Proof 35, section 2}. For unit-length patterns, the proof divides the sum of three rows by \(\sqrt3\). Dividing by 3 gives the ordinary average and preserves the same information.}
+\newpage
+\titleline{What happens if we change a clue?}
+Suppose your friend reverses the signs of the last two clues. Before you look at the last box, can you predict what will happen to the counts in the four cups?
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \x/\lab/\val/\col in {0/Input/{4,2,6,0}/sky,4.4/Read/{6,0,4,-2}/sea,8.8/Modify/{6,0,-4,2}/ember,13.2/Output/{2,4,0,6}/sky}{
+\path[fill=\col!9,rounded corners=3pt] (\x,0) rectangle ++(3.16,1.55);
+\node[font=\sffamily\bfseries\small,\col] at (\x+1.58,1.1){\lab};
+\node at (\x+1.58,.5){\((\val)\)};}
+\foreach \x/\op in {3.21/W_4,7.61/D,12.01/W_4^{\mathsf T}}{
+\draw[ink,-{Stealth[length=1.8mm]}] (\x,.65) -- ++(1.13,0) node[midway,above]{\(\scriptstyle\op\)};}
+\end{tikzpicture}
+\end{center}
+\heading{Why the neighbors trade places}
+We can record the four multipliers in a diagonal matrix \(D=\mathrm{diag}(1,1,-1,-1)\), where every entry off the diagonal is zero. Reading the product from right to left combines the three steps into one rule, or \textbf{operator}, on the counts.
+\[
+ A=W_4^{\mathsf T} D W_4=
+ \begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}.
+\]
+The first two rows exchange cups 0 and 1, while the last two exchange cups 2 and 3. Since a second swap undoes the first, you can still recover every count.
+
+\heading{How much can we throw away?}
+Although you can undo a nonzero multiplier by dividing by it, a zero multiplier erases a clue. For example, keeping only the scaled total gives \((6,0,0,0)\), which transforms back to \((3,3,3,3)\). You know the average but have lost the differences between cups.
+
+If you keep only the squares of the 64 coefficients on page 3, a single counter gives \(1/64\) in every position wherever you put it. You need the signs to recover its address.
+
+What if we keep the first clue and the 21 averages from page 5? When we give each coefficient its triple's average and transform back, we recover the mean of three orientations. A counter at \(012\), \(023\) or \(031\) then produces the same result, with one third at each location. The 22 numbers suffice if the starting arrangement already looks the same after a turn. Otherwise the two lost differences per triple leave \(2\times21=42\) more numbers to specify.
+
+\heading{What Proof 35 adds}
+Imagine passing a signal around three stations that multiply it by 2, 3 and 5. Wherever you start, you return with \(2\times3\times5=30\) times the original signal. Proof 35 builds such a cycle \(C\) through all 21 contrasts. If \(T\) lists their multipliers on its diagonal, then
+\[
+ (CT)^{21}=(\det T)I.
+\]
+Each step \(CT\) multiplies the signal before moving it to the next station. After one lap it returns to its starting point, as the identity matrix \(I\) indicates, multiplied by the product of all 21 gains. For a diagonal matrix that product is its determinant, \(\det T\).
+
+The Walsh transform gives us the coordinates in which to describe the cycle. Connecting its product to Newton's gravitational constant requires two further ingredients, a law for how matter drives the signal and an independent calibration of the gains.
+
+\source{\proofref{hadamard-vortex-return}{Proof 31, signed return} \enspace$\cdot$\enspace \proofref{hadamard-gravity}{Proof 35, theorems 1--4}. In the companion \emph{Hadamard Lab}, try \emph{Swap neighbors} and \emph{Keep mean only} with your own four counts.}
+\end{document}

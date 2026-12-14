@@ -1,0 +1,22 @@
+% The corner coordinates come from the orthographic projection in render_tetrix.py.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,inner sep=0pt]
+  \node[anchor=south west] at (0,0) {\includegraphics[width=8.45cm]{tetrix-012.png}};
+  \begin{scope}[x=8.45cm,y=8.45cm,font=\sffamily\bfseries\small]
+    \node[above=2pt] at (.568,.948) {0};
+    \node[left=3pt] at (.028,.209) {1};
+    \node[below=3pt] at (.704,.052) {2};
+    \node[right=3pt] at (.972,.262) {3};
+    \draw[white,line width=1.75pt] (.054,.727) -- (.266,.727) -- (.423,.603);
+    \draw[ink,line width=.65pt] (.054,.727) -- (.266,.727) -- (.423,.603);
+    \fill[ink] (.423,.603) circle[radius=1.25pt];
+    \node[anchor=south west] at (.054,.749) {Cell 012};
+  \end{scope}
+  \draw[slate!28] (9,.28) -- (9,8.08);
+  \node[anchor=west,font=\sffamily\bfseries\small] at (9.55,7.93) {Walsh signs at each depth};
+  \node[anchor=west] at (9.55,7.37) {\chip{sea} \ Positive\qquad \chip{ember} \ Negative};
+  \foreach \d/\y/\countcells/\word/\sg in {1/5.95/4/0/+,2/3.66/16/01/+,3/1.37/64/012/-}{
+    \node at (10.62,\y) {\includegraphics[width=2.17cm]{tetrix-signs-\d.png}};
+    \node[anchor=west,font=\sffamily\bfseries] at (12.2,\y+.27) {Depth \d\quad \countcells\ cells};
+    \node[anchor=west,text=slate] at (12.2,\y-.28) {Cell \word\quad sign \(\sg\)};
+  }
+\end{tikzpicture}

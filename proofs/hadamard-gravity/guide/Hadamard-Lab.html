@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walsh in both directions · Field Dynamics Research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:#132f45;font:16px/1.5 system-ui,sans-serif}main,header{max-width:1000px;margin:auto;padding:22px 32px}header{border-bottom:1px solid #92a8ae;display:flex;justify-content:space-between;color:#006e63;letter-spacing:1.4px;font-size:12px;font-weight:750}main{padding-bottom:45px}
+h1,h2,h3,p{margin:0 0 12px}h1{font:normal clamp(31px,5vw,46px)/1.15 Georgia,serif}h2{font:normal 28px/1.22 Georgia,serif}h3{font-size:15px}p{max-width:78ch;color:#36536a}section{background:white;border:1px solid #d4dfe2;margin:22px 0;padding:24px;border-radius:14px}button,input,select{font:inherit;color:inherit;border-radius:7px;border:1px solid #bccbd2;background:white;padding:7px 10px;font-variant-numeric:tabular-nums}button,select{cursor:pointer}button:hover,button.active{color:white;background:#006f68}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cf6814}label{font-size:14px;font-weight:600}input{width:100%;min-width:0;font-size:18px;text-align:center;padding:7px 1px;background:#eef5ff;color:#195d99}#coeff input{background:#e9f8f4;color:#006358}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 66px minmax(0,1fr);align-items:center;margin:22px 0 14px}.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}.row label{font:14px/1.8 ui-monospace,monospace}.arrow{text-align:center;font-size:24px;color:#007b70}.note{background:#eef3f5;padding:12px 16px;border-radius:7px;font-size:15px;margin:14px 0 4px}b,.k{color:#006e63}.k{font-size:12px;letter-spacing:1.2px;font-weight:750;margin-bottom:6px}
+.controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:12px 0}.eq{font:16px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}#out{margin-top:15px}#out span{border-bottom:3px solid #2469a2;padding:7px 0;color:#195d99;font-size:19px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:380px}.grid button{border:0;min-width:0;padding:4px 0;line-height:1.15;font-size:13px;border-radius:3px;color:#fff;background:#007b70}.grid .neg{background:#b74925}.grid .sel{box-shadow:inset 0 0 0 3px #ffda51}.grid small{display:block;font-size:11px;opacity:.95}.full{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}#focus{padding-top:8px}footer{font-size:14px;color:#49657a}a{color:#006e63}
+@media(max-width:720px){main,header{padding:16px 12px}header{font-size:10px}section{padding:15px}.cols,.full{grid-template-columns:100%;gap:6px}.arrow{transform:rotate(90deg);line-height:1.25}.grid{margin:auto;width:100%}.full{gap:16px}.grid button{padding:5px 0}input{font-size:16px}}
+</style></head><body>
+<header><span>FIELD DYNAMICS RESEARCH</span><span>PROOF 35</span></header>
+<main><h1>The Walsh transform in both directions</h1>
+<p>Change a cell or a coefficient. In this ordering the same four-point transform reads the pattern and reconstructs it.</p>
+<section><div class="k">01 &nbsp; / &nbsp; FORWARD AND INVERSE</div><h2>Four values tell the whole story</h2>
+<p>The first coefficient is half the sum. Each remaining coefficient compares two pairs. The signs above each coefficient show which cells add or subtract.</p>
+<div class="cols"><div><h3>Cell values</h3><div class="row" id="cells"></div></div><div class="arrow">⇄</div><div><h3>Walsh coefficients</h3><div class="row" id="coeff"></div></div></div>
+<div class="controls"><button id="reset">Original example</button><button id="uniform">Uniform fill</button><button id="single">One cell</button></div>
+<div class="note" aria-live="polite" id="read"></div></section>
+<section><div class="k">02 &nbsp; / &nbsp; OPERATORS</div><h2>Change the coefficients before returning</h2>
+<p>Each rule multiplies the four coefficients above by fixed numbers. The inverse transform then builds a new set of cell values.</p>
+<div class="controls" id="modes"><button>Recover input</button><button>Swap neighbors</button><button>Keep mean only</button><button>Reverse contrasts</button></div>
+<div class="eq" id="rule"></div><div id="out" class="row" aria-live="polite"></div><div id="why" class="note"></div>
+</section>
+<section><div class="k">03 &nbsp; / &nbsp; THREE FOUR-POINT SWEEPS</div><h2>Recover a single occupied Tetrix cell</h2>
+<p>Choose a unit input at any address. The grid shows all 64 output coefficients. Each address has three digits, one per subdivision. The layout lists the outputs in order, eight per row.</p>
+<div class="full"><div class="grid" id="pattern"></div><div>
+<label for="source">Occupied cell </label><select id="source"></select>
+<div class="controls"><button id="example">Try cell 012</button><button id="zero">Try cell 000</button></div>
+<p id="focus" aria-live="polite"></p>
+<label for="target">Reconstruct cell </label><select id="target"></select>
+<div class="controls"><button id="same">Same cell</button><button id="different">Another cell</button></div>
+<div id="recon" class="note" aria-live="polite"></div></div></div>
+<p style="margin:16px 0 0">All 64 squared magnitudes are always 1/64. The signs let you recover the address. Click any coefficient to see the three factors that determine its sign.</p>
+</section>
+<footer>Orthonormal scaling throughout. The four rows follow the tetrahedral ordering in the illustrated guide. The first two panels display rounded values. The last panel counts exact signs. <a href="Hadamard-Guide.pdf">Read the guide in the package</a>.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), H=[[1,1,1,1],[1,1,-1,-1],[1,-1,1,-1],[1,-1,-1,1]];
+const fmt=v=>String(Number(v.toFixed(6))), W=x=>H.map(r=>r.reduce((s,a,i)=>s+a*x[i],0)/2),norm=x=>x.reduce((s,v)=>s+v*v,0);
+let x,c,mode=0;
+const rules=[[1,1,1,1],[1,1,-1,-1],[1,0,0,0],[1,-1,-1,-1]],notes=['All four patterns survive. This is the identity operator.','Flipping two signs exchanges cells 0 and 1, and cells 2 and 3. Applying the operation twice undoes it.','Every output equals the original mean. The three differences have been discarded, so the original cannot generally be recovered.','Each value is reflected across the mean. This operation is reversible. Negative output values are allowed for signed signals.'];
+function showMode(i){
+ mode=i;const d=rules[i],v=c.map((z,k)=>z*d[k]);
+ Array.from($('modes').children).forEach((b,k)=>{b.classList.toggle('active',k===i);b.setAttribute('aria-pressed',k===i)});
+ $('rule').textContent='Multipliers ('+d.join(', ')+')   →   coefficients ('+v.map(fmt).join(', ')+')';
+ $('out').innerHTML=W(v).map(z=>'<span>'+fmt(z)+'</span>').join('');$('why').textContent=notes[i];
+}
+function update(a,isCell=true,active=null){
+ if(isCell){x=a;c=W(x)}else{c=a;x=W(c)}
+ for(const id of ['cells','coeff']) $(id).querySelectorAll('input').forEach((el,i)=>{if(active!==el)el.value=fmt((id==='cells'?x:c)[i])});
+ $('read').textContent='First cell from the coefficients = ('+c.map(fmt).join(' + ').replaceAll('+ -','− ')+') / 2 = '+fmt(x[0])+'.   Sum of squares on both sides = '+fmt(norm(x))+'.';
+ showMode(mode);
+}
+for (const id of ['cells','coeff']) H.forEach((r,i)=>{
+ const l=document.createElement('label'),e=document.createElement('input');e.type='number';e.step='any';e.setAttribute('aria-label',(id==='cells'?'Cell ':'Coefficient ')+i);
+ l.textContent=id==='cells'?String(i):r.map(v=>v>0?'+':'−').join('');
+ l.append(e);$(id).append(l);
+ e.oninput=()=>{if(Number.isFinite(e.valueAsNumber)&&Math.abs(e.valueAsNumber)<1e50){const a=[...(id==='cells'?x:c)];a[i]=e.valueAsNumber;update(a,id==='cells',e)}};
+ e.onblur=()=>e.value=fmt((id==='cells'?x:c)[i]);
+});
+Array.from($('modes').children).forEach((b,i)=>b.onclick=()=>showMode(i));
+$('reset').onclick=()=>{mode=0;update([4,2,6,0])}; $('uniform').onclick=()=>update([3,3,3,3]);$('single').onclick=()=>update([1,0,0,0]);$('reset').click();
+const words=Array.from({length:64},(_,i)=>i.toString(4).padStart(3,'0')), parts=(a,b)=>[0,1,2].map(i=>H[a[i]][b[i]]),sign=(a,b)=>parts(a,b).reduce((p,z)=>p*z,1);
+let chosen='111';
+for(const w of words){
+ for(const id of ['source','target']) $(id).add(new Option(w,w));
+ const b=document.createElement('button'); b.onclick=()=>{chosen=w;render()};$('pattern').append(b)
+}
+function render(){
+ const a=$('source').value,t=$('target').value;
+ let plus=0;
+ Array.from($('pattern').children).forEach((b,i)=>{
+  const w=words[i],v=sign(a,w);if(v===sign(t,w)) plus++;
+  b.className=(v<0?'neg ':'')+(w===chosen?'sel':'');b.setAttribute('aria-pressed',w===chosen);
+  b.innerHTML='<small>'+w+'</small>'+(v>0?'+':'−')+'⅛';b.setAttribute('aria-label','Coefficient '+w+' is '+(v>0?'plus':'minus')+' one eighth');
+ });
+ $('focus').textContent='Output '+chosen+' for cell '+a+' has factors '+parts(a,chosen).map(v=>v>0?'(+1)':'(−1)').join(' × ')+'. Divide their product by 8 to get '+(sign(a,chosen)>0?'+1/8.':'−1/8.');
+ $('recon').textContent='For '+t+', '+plus+' positive and '+(64-plus)+' negative products give ('+plus+' − '+(64-plus)+') / 64 = '+(2*plus-64)/64+'.';
+}
+$('source').onchange=()=>{$('target').value=$('source').value;render()};$('target').onchange=render;
+$('example').onclick=()=>{$('source').value='012';chosen='111';$('source').onchange()};$('zero').onclick=()=>{$('source').value='000';$('source').onchange()};
+$('same').onclick=$('source').onchange;$('different').onclick=()=>{$('target').value=words[($('source').selectedIndex+1)%64];render()};$('example').click();
+</script></body></html>

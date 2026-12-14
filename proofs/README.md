@@ -6,6 +6,8 @@
 
 Each folder holds one proof: the LaTeX source and PDF, a README that explains in prose what the proof says and why it matters, and a verification script that prints PASS or FAIL for every algebraic step.
 
+**Learning the Walsh–Hadamard transform?** The [six-page illustrated guide](hadamard-gravity/guide/Hadamard-Guide.pdf) follows four counts from the cube to the 64-cell Tetrix. The [interactive lab and worked examples](hadamard-gravity/guide/) accompany the [Proof 35 preprint](hadamard-gravity/GFD-Proof-35.pdf).
+
 Proofs marked **+ Lean** also have a `lean/` folder with a Lean 4 / Mathlib formalisation, checked by GitHub on every change (the badge on each README), and a `LEAN_AUDIT.md` that lists what is proved and what is cited. The formalisations import one another rather than restating definitions, so each chain is checked as a whole:
 
 - forced tetrahedral frame → half-space regions → tetrad scheme → Gram matrix of the tetrad equation → Walsh eigenmodes of the cube
