@@ -109,6 +109,7 @@ The framework's positions now point one way, to C. Everything common to both (th
 
 ## Related
 
+- [The electron scale of the cube](electron-scale/): the cube's size fixed by defining $r_e$ as the Field-Origin-to-vertex distance, the exact lengths that follow ($r_e/3$ to the Field Origin's faces), and why the scale is a definition rather than a selection.
 - [The pixel lattice](../README.md): the diamond nets (result 7) and bond reciprocity (result 2).
 - [The 64-tetrahedron grid](../../stellated%20octahedron%20geometry/README.md): the $2 \times 2 \times 2$ block and its coarse label (section 4).
 - [Pixel tiling and closure](../../stellated%20octahedron%20geometry/pixel_tiling_and_closure.md): the honeycomb, the shared octahedra and the closure labelling.
