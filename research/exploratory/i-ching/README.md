@@ -18,6 +18,8 @@ The investigation is not an attempt to derive physics from an ancient text. It i
 
 ![Architecture of the research programme](diagrams/closure-architecture.svg)
 
+**[Tetrix synthesis](tetrix-synthesis/)** · [Eight layers, 21 gates and the test at 192](tetrix-synthesis/Tetrix-synthesis.pdf) · [38 study summaries](tetrix-synthesis/trials.csv)
+
 **[The 21 gates of the hexagram register](tetrix-gates/)** · [Illustrated study](tetrix-gates/Hexagrams-and-MeV.pdf) · [Python checks](tetrix-gates/gates.py)
 
 Each linear gate reserves 16 of the 64 hexagrams. Every pair of gates shares four reserved addresses. Subtracting the common background gives 21 orthogonal contrasts. The middle Hadamard projector selects four of them, yielding the signed count $1+4s+16$.

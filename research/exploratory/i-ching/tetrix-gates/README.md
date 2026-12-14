@@ -1,5 +1,7 @@
 # The 21 gates of the hexagram register
 
+**[Tetrix synthesis](../tetrix-synthesis/)** · [Eight layers, 21 gates and the test at 192](../tetrix-synthesis/Tetrix-synthesis.pdf) · [38 study summaries](../tetrix-synthesis/trials.csv)
+
 [Illustrated study](Hexagrams-and-MeV.pdf) · [Gate atlas](gate-atlas.png) · [All 21 gates](linear_gates.csv) · [64 addresses](addresses.csv) · [Mass test](#mass-test) · [Reproduce](#reproduce)
 
 **Why 21?** Each gate sets aside 16 of the 64 hexagrams. Two different gates always share exactly four of those 16. Subtract the common background and the resulting patterns are orthogonal. Together they give a basis for all the contrasts preserved by the threefold rotation.
