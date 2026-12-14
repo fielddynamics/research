@@ -8,6 +8,8 @@ A four-way subdivision gives **64 centers** after three steps. Along a tip axis 
 
 **64 + 64 + 64 = 192.** The remaining region has 16 centers and 64 positions. This conclusion depends on the height rule, the chosen axis and the four-unit convention. Identifying the fourth corner tetrahedron with a time face or a physical escape route requires another argument.
 
+[Full research archive and summary](../../../nuclear/tetrix-archive/) · [Excel workbook](../../../nuclear/tetrix-archive/Tetrix-results.xlsx)
+
 ## What survived the mass tests
 
 Each forecast uses three measured neighbors to estimate the fourth binding energy. The entries below are mean absolute errors in MeV per target. The proton and neutron columns score the same nuclei with different training exclusions. The later test trains on 1,911 eligible AME2016 cells and uses three old neighbors for each new AME2020 target.
