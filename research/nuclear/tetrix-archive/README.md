@@ -5,6 +5,12 @@ Field Dynamics Research · 14 December 2026 · Exploratory research
 
 [Download the full archive (69.5 MiB)](https://raw.githubusercontent.com/fielddynamics/research/main/research/nuclear/tetrix-archive/Tetrix-Research.zip) · [Excel workbook](Tetrix-results.xlsx) · [Illustrated synthesis](../../exploratory/i-ching/tetrix-synthesis/Tetrix-synthesis.pdf) · [All 38 study summaries](../../exploratory/i-ching/tetrix-synthesis/#the-38-trials) · [Checksums](SHA256SUMS)
 
+## Follow-up study on compression in TetB
+
+[Five tests and derivations](../tetrix-compression/) · [Illustrated report](../tetrix-compression/Tetrix-compression.pdf) · [Download the complete follow-up](https://raw.githubusercontent.com/fielddynamics/research/main/research/nuclear/tetrix-compression/Tetrix-Compression.zip)
+
+Under strict bottom-up filling, 192 uniquely minimizes the boundary between occupied and vacant regions after accounting for their sizes. Without that ordering, 64 and 128 tie it. The compression model allows early entry into the upper region. The study also tests the flywheel fraction 2/77 and compares the new energy estimates with the earlier results on the same mass data.
+
 ## What the studies found
 
 The geometric question was whether filling a tetrahedron from its broad face could explain why 192 appears in the proposed TetB packing model. The nuclear question was whether that rule improves predictions of measured binding energies.
