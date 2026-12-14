@@ -46,11 +46,11 @@ A step applies $T$ before $C$. For instance, two steps carry $u_i$ to $t_it_{i+1
 \]
 \textit{Proof.} By induction $(CT)^ku_i=(\prod_{j=0}^{k-1}t_{i+j})u_{i+k}$. At step 21 each starting position has visited every factor once, even if one vanishes. Linearity gives the operator identity. Taking squared norms gives $|\det T|^2=\det(T^\dagger T)$, with $\dagger$ denoting the adjoint.\done
 
-For diagonal $T$, $CT=TC$ equates successive amplitudes $t_i$, while $C(T^\dagger T)=(T^\dagger T)C$ equates only their intensities $p_i$. The cycle alone forces neither equality.
+\textbf{Ordering.} Any single cycle through the 21 directions works. Theorem 3 is the first numbered theorem to use the Singer ordering of Lemma 2. It fixes the positions of the four middle directions.
 
 A single route starting at one and multiplying by one independent amplitude per step needs at least 21 steps to reach degree 21. This bound leaves parallel evaluation unrestricted.
 
-Divide the circle into three grades. The first consists of index 0, the middle of $S=\{1,4,14,16\}$ and the finest of the remaining 16 indices. Section 5 derives $S$. To measure a shifted sum $y_k$, prepare each of the four inputs in $k+S$ separately and add the output intensities after $T$.
+Divide the circle into three grades. The first consists of index 0, the middle of $S=\{1,4,14,16\}$ and the finest of the remaining 16 indices. Section 5 derives $S$. Write $y_k$ for the sum of the four output intensities at $k+S$, with indices taken modulo 21.
 
 \textbf{Proposition.} If grade $j$ has a common intensity $\gamma_j$, three sums determine all three intensities. No two fixed real linear measurements suffice for freely varying positive intensities.
 \begin{center}\small
@@ -65,8 +65,8 @@ Divide the circle into three grades. The first consists of index 0, the middle o
 
 For example, uniform intensity $1/8$ and grade intensities $(1/128,1/4,1/8)$ both give $\gamma_1\gamma_2^4\gamma_3^{16}=8^{-21}$. The three sums distinguish them, giving $(1/2,1/2,1/2)$ and $(1,1/2,49/128)$ respectively.
 
-\sub{A boundary on the claim}
-The three sums use eleven distinct inputs. Inferring all 21 factors from them assumes uniformity within grades. Section 5 tests that assumption. Intensity alone loses the phase of the determinant. Sections 3--4 distinguish the calibrated response from the routing that produces it. Section 6 states the two physical assumptions needed to interpret the result as a gravitational coupling.
+\textbf{Scope.} Only constant diagonal patterns commute with $C$. The same shifts also recover patterns constant modulo three. The companion notes explain why both models work.
+The three sums use eleven distinct inputs. The reconstruction above assumes uniformity within grades. Section 5 tests this assumption. Intensities alone lose the determinant phase. Section 6 states the physical assumptions behind the proposed coupling.
 
 \newpage
 \pdfbookmark[0]{The Walsh directions and their cycle}{cycle}
@@ -153,14 +153,16 @@ For $Y=E,U$ and real $|e|<1$, multiply $p_i$ by $1+eY_{ii}$. Write $F_Y(T,e)$ fo
 \]
 \textit{Proof.} Both masks have 17 positive units. The other four entries are zero for $E$ and $-1$ for $U$. Multiplying as in Theorem 1 and differentiating gives slopes $17\mathcal P$ and $13\mathcal P$. The reference has $\mathcal P=1$.\done
 
+\textbf{Choice of masks.} For $Y,Z\in\{I,E,U\}$ the slope ratio is $\mathcal B_{Y,Z}=(\tr Y/\tr Z)\mathcal P$. Equal masks give $\mathcal P$. Distinct masks multiply $\mathcal P$ by $21/17$, $21/13$, $17/13$ or their reciprocals. Theorem 2 reads the inherited choice $f(4,0)/f(4,-1)$ without selecting it.
+
 Using $T$ twice cancels a positive product and gives $0/0$ for a blocked channel. Separate scales $ae,be$ with $a,b>0$ multiply the ratio by $a/b$. For $\mathcal P>0$ let $\ell=\log F_Y(T,e)$. Summing the derivatives of $\log(1+eY_{ii})$ gives
 \[
  -\frac{\ell''(0)}{\ell'(0)^2}=\frac{\tr(Y^2)}{(\tr Y)^2}
  =\begin{cases}1/17 & Y=E,\\21/169 & Y=U.\end{cases}
 \]
-At unit gain $F_E(I,e/13)$ equals the pencil response of Proof 34. Its alternative signed model $(1+e/13)^{77}(1-e/13)^{60}$ has the same slope $17/13$ as the pencil and curvature $137/289$.
+At unit gain $F_E(I,e/13)$ is the pencil response of Proof 34. Its signed model $(1+e/13)^{77}(1-e/13)^{60}$ has the same slope $17/13$ and curvature $137/289$. The numerator counts the $77+60$ factors. Any link to a physical constant is speculative [E].
 
-Adding $b_i e^2$ to each local factor changes this by $-2\sum_i b_i/(\tr Y)^2$ without changing either slope. Applying the linear factors to amplitudes doubles both log derivatives and halves the curvature.
+Adding $b_i e^2$ to each local factor shifts the curvature by $-2\sum_i b_i/(\tr Y)^2$ without changing either slope. Applying the linear factors to amplitudes doubles both log derivatives and halves the curvature.
 
 \sub{4 \quad An obstruction to identifying the route}
 Take $T=UC^{-1}$. It is unitary with determinant one since a 21-cycle and four reversals each have positive sign. Yet $(CT)^{21}=CUC^{-1}\ne I$ because $U^2=I$. A phase reference detects the reversed signs. Even a correct complex return cannot certify diagonality. For $T=C$ the step $C^2$ visits every position since $\gcd(2,21)=1$. It therefore gives the same scans and perturbed returns as $T=I$. To distinguish the routes, check each single-step output $Tu_i$ for components outside $u_i$.
@@ -175,12 +177,12 @@ Write $L^iv=(a_i,b_i,c_i)^T$ for the starting vector of Lemma 2. The cubic relat
 \]
 The five zeros index the projective line $c=0$. Its unique point with $b=0$ is the initial point $[v]$. Removing index zero leaves the four middle positions $S=\{1,4,14,16\}$.
 
-Allow any fixed linear $T$ on $\mathcal V$. For indices modulo 21 the shifted projector selects the corresponding diagonal entries of $T^\dagger T$, so separate unit inputs give
+For any fixed linear $T$ on $\mathcal V$, suppose the detector reports only the sum over each shifted group. The projector selects four diagonal entries of $T^\dagger T$, giving
 \[
  p_i=\|Tu_i\|^2,\qquad B_{ki}=\one_{i-k\in S},\qquad
  y_k=\tr(C^kD_2 C^{-k}T^\dagger T)=\sum_{i\in k+S}p_i .
 \]
-Adding amplitudes before squaring could introduce interference. If individual intensities are available, the same 21 readings suffice to form every sum.
+An incoherent input $C^kD_2C^{-k}/4$ gives mean intensity $y_k/4$. A coherent sum can introduce interference. If separate preparations resolve each $p_i$, no inversion is needed.
 
 \textbf{Theorem 3.} The sums $y=Bp$ determine every column intensity. For $z\in\mathbb C^{21}$,
 \[
@@ -202,7 +204,7 @@ Every nonzero residue occurs once. For distinct columns $i,j$ there is exactly o
 \]
 This proves invertibility. The row sums of $B$ are four, giving the equivalence.\done
 
-The absolute error satisfies $\|\delta p\|_2\leq\|\delta y\|_2$. A small factor can still have a large relative error. For a projective plane of order $q$, the incidence matrix satisfies $A_q^TA_q=qI+\one\one^T$. Deleting a permutation of incidences gives the same bound with constant $\sqrt q-1$, since permutations preserve lengths. Deleting one arbitrary point per line can erase a whole column by removing the same point on every line through it.
+The notes sharpen the error bound to $\|\delta p\|_2\leq0.910\|\delta y\|_2$. Relative errors can still be large. For a projective plane of order $q$, the incidence matrix satisfies $A_q^TA_q=qI+\one\one^T$. Deleting a permutation of incidences gives the same bound with constant $\sqrt q-1$, since permutations preserve lengths. Deleting one arbitrary point per line can erase a whole column by removing the same point on every line through it.
 
 The three sums on page 1 alone can miss a change. Starting at $p_i=1/4$, set $p_6=1/2$ and $p_7=1/8$. Neither index is sampled there. The product is unchanged, yet shift 2 samples $3,6,16,18$ and rises from 1 to $5/4$.
 
@@ -257,5 +259,5 @@ The geometry allows $T=I$, $T=tI$ with $0<t<1$, or a blocked channel, giving ret
 \small
 \textbf{Repository dependencies.} \repo{hadamard-cube-frame}{Proof 4} supplies the frame, \repo{g-null-rotation}{Proof 12} the triangular factorization in the companion notes, \repo{recursive-field-closure-response}{Proof 26} (Theorems 3--8 and 11) the scalar model and \repo{hadamard-vortex-return}{Proof 31} (\S5) the wiring. For the cycle see J. Singer, \emph{A theorem in finite projective geometry and some applications to number theory}, Trans.\ Amer.\ Math.\ Soc. \textbf{43} (1938), 377--385.
 
-\textbf{Reproduction.} Run \texttt{python -B verify\_gravity.py} and \texttt{python -B verify\_referee.py} with SymPy. The 75 checks cover the finite algebra, counterexamples and conditional energy formula. They do not test the physical hypotheses. No Lean formalization is included.
+\textbf{Reproduction.} Run \texttt{verify\_gravity.py}, \texttt{verify\_referee.py} and \texttt{verify\_revision2.py}. The 85 Python checks use SymPy to verify finite algebra, counterexamples and the conditional energy formula. The physical hypotheses remain open. No Lean formalization is included.
 \end{document}

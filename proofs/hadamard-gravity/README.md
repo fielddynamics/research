@@ -1,12 +1,12 @@
 # Proof 35 · A Hadamard cycle for the gravitational coupling
 
-[Five-page proof](GFD-Proof-35.pdf) · [The Tetrix and the Walsh basis](GFD-Proof-35-Notes.pdf) · [LaTeX](proof.tex) · [Python verifier](verify_gravity.py) · [56 original checks](verification.txt) · [19 supplementary checks](referee_checks.txt) · [Review and revision notes](REFEREE_REVIEW.md)
+[Five-page proof](GFD-Proof-35.pdf) · [The Tetrix and the Walsh basis](GFD-Proof-35-Notes.pdf) · [LaTeX](proof.tex) · [Python verifier](verify_gravity.py) · [56 original checks](verification.txt) · [19 supplementary checks](referee_checks.txt) · [10 revision checks](revision2_checks.txt) · [Review and revision notes](REFEREE_REVIEW.md)
 
 [Illustrated guide to the reversible transform](guide/Hadamard-Guide.pdf) · [Interactive Walsh lab](guide/Hadamard-Lab.html) · [Guide source and checks](guide/)
 
 **How could one amplitude read a determinant?** Give each of 21 independent Walsh contrasts a transmission amplitude. Route a signal around a cycle that visits each contrast exactly once. At the end every input returns multiplied by the product of all 21 amplitudes, even when the gains differ.
 
-The paper proves this construction, gives a way to test it and identifies the additional assumptions behind the proposed value of Newton's constant. The cycle is a candidate readout. Its physical realization remains open.
+Proof 35 shows how a serial read can produce G's form. The conclusion depends on the source law and electromagnetic calibration in Theorem 4. The cycle is a candidate readout. Its physical realization remains open.
 
 ## Which previous results matter?
 
@@ -24,7 +24,7 @@ The three Walsh sweeps produce 64 coefficients. The constant coefficient of a ma
 
 On frequencies in $\mathbb F_4^3$, use $L(a,b,c)=(\omega c,a+c,b+c)$ with $\omega^2=\omega+1$. It advances all 21 projective points in a single cycle. It acts on the original addresses by pulling functions back along the transpose. This is a permutation of labels. A rigid tetrahedral rotation cannot perform it.
 
-Let $C$ be the cycle and $T$ a diagonal transmission in that basis. The three Walsh sweeps define the coordinates. The 21 applications below are a separate operation, which can be computed on a single frozen record.
+Let $C$ be the cycle and $T$ a diagonal transmission in that basis. Any single cycle gives the product below. The Singer ordering fixes the placement of the four middle directions used in the scans. The three Walsh sweeps define the coordinates. The 21 applications below are a separate operation, which can be computed on a single frozen record.
 
 $$
 (CT)^{21}=(\det T)I,\qquad \det(T^\dagger T)=\prod_i p_i,\qquad p_i=|t_i|^2.
@@ -37,12 +37,12 @@ $$
 =\frac{17}{13}\prod_i p_i.
 $$
 
-The denominator uses a transparent reference. If both measurements use the same transmitting device, the common product cancels when nonzero.
+The denominator uses a transparent reference. For masks $Y,Z$ the slope ratio is $(\operatorname{tr}Y/\operatorname{tr}Z)\prod_i p_i$. The choice $E,U$ supplies the inherited ratio $17/13$. If both measurements use the same transmitting device, the common product cancels when nonzero.
 
 ## What would distinguish the hypotheses?
 
 1. Resolve each single-step output in the basis to check diagonal transmission. Then compare the 21-step return on each basis vector with its predicted complex amplitude using a common phase reference. A blocked direction in the diagonal model extinguishes the whole return.
-2. Measure output energies separately for the four inputs in each row below and add them. Index 0 is the first coordinate direction in frequency space. The shifts follow the cycle on page 2.
+2. With a detector that reports only a group total, use the four inputs in each row below. An equal incoherent mixture gives $y_k/4$, so multiply its reading by four. If separate measurements give every $p_i$, no inversion is necessary. Index 0 is the first coordinate direction in frequency space. The shifts follow the cycle on page 2.
 3. Compare the reconstructed product with the complete return. If within-grade uniformity is uncertain, the 21 shifted masks recover every column intensity. For a mixing device check column overlaps and the routing independently.
 
 | Shift | Four inputs | Expected total when each grade has a single intensity |
@@ -52,6 +52,8 @@ The denominator uses a transparent reference. If both measurements use the same 
 | 20 | 0, 3, 13, 15 | $\gamma_1+3\gamma_3$ |
 
 Equal intensity $\alpha$ predicts the same sum $4\alpha$ everywhere. Full-cycle agreement is weaker. Page 4 shows why even three matching sums and a matching product can hide unequal intensities within a grade. Section 4 on page 3 gives two different routes that agree on every scan and on both perturbed returns.
+
+The [two-page companion](GFD-Proof-35-Notes.pdf) shows why the same three sums recover intensities that are constant modulo three, describes the three Fano subplanes and gives the sharp least singular value $\sqrt{(7-\sqrt{21})/2}$. The inverse amplifies absolute errors in the sums by at most $0.910$ in Euclidean norm. Only uniform diagonal patterns commute with the one-step cycle.
 
 ## Where gravity enters
 
@@ -70,10 +72,11 @@ Use Python 3.10 or later with SymPy and a LaTeX installation with TikZ and the s
 ~~~sh
 python -B verify_gravity.py
 python -B verify_referee.py
+python -B verify_revision2.py
 pdflatex -jobname=GFD-Proof-35 proof.tex
 pdflatex -jobname=GFD-Proof-35 proof.tex
 pdflatex -jobname=GFD-Proof-35-Notes notes.tex
 pdflatex -jobname=GFD-Proof-35-Notes notes.tex
 ~~~
 
-Both scripts use exact arithmetic. The [supplementary verifier](verify_referee.py) imports field operations from the original script and reconstructs the mask independently from its recurrence. No Lean formalization is included. The checks concern mathematical identities and counterexamples. They contain no observational test of gravity.
+The three scripts run **85 exact checks** in all. The [Revision 2 verifier](verify_revision2.py) imports the guide’s sign table and checks the two label conventions. The [guide](guide/README.md) also has a separate verifier and build instructions. The [supplementary verifier](verify_referee.py) imports field operations from the original script and reconstructs the mask independently from its recurrence. No Lean formalization is included. The checks concern mathematical identities and counterexamples. They contain no observational test of gravity.

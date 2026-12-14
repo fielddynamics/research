@@ -49,7 +49,7 @@ For a row $q=(q_1,q_2,q_3)$, consider the following identity in commuting variab
 Each exponent records which of the bits $4,2,1$ went to its symbol, so the 64 monomials are distinct. Their integer coefficients are the row signs of $H^{\otimes3}$. Modulo two the signs disappear and repeated squaring gives the Sierpi\'nski pattern on the right.
 
 \sub{How the two row orders agree}
-Here $H=H_4$. In field order $0,1,\omega,\omega^2$ the row for $\omega$ has signs $+,-,-,+$ because the products are $0,\omega,\omega^2,1$. The row for $\omega^2$ has signs $+,-,+,-$. Thus the last two rows of $H$ exchange places. Dividing by two per sweep gives the overall normalization $1/8$ of $W$.
+Here $H=H_4$. In field order $0,1,\omega,\omega^2$ the row for $\omega$ has signs $+,-,-,+$ because the products are $0,\omega,\omega^2,1$. The row for $\omega^2$ has signs $+,-,+,-$. Thus the last two rows of $H$ exchange places.\footnote{The guide moves cells by $x\mapsto\omega x$, hence $1\to2\to3\to1$. Pulling a row back by evaluating it at $\omega x$ gives $1\to3\to2\to1$ in the guide's row labels. Moving the pattern with the cells reverses this pullback, as in the guide. Both conventions give the same triples.} Dividing by two per sweep gives the overall normalization $1/8$ of $W$.
 
 In binary order, Proof 12 uses $Z_{ij}=\one_{j\subseteq i}$ for sets of occupied bits, where $\one$ denotes an indicator. Its factorization follows from
 \[
@@ -61,4 +61,37 @@ Encoding the digits by $00,01,10,11$, the trace table selects binary rows $0,2,3
 \sub{Why the permutation has two periods}
 In Lemma 2, $L$ cycles all 21 one-dimensional subspaces, so it has no eigenline over $\F_4$. Its cubic characteristic polynomial has no root there and is therefore irreducible. The algebra $\F_4[L]$ is a field with 64 elements. Since the projective period is 21, a power returning every vector must be a multiple of 21. The identity $L^{21}=\omega I$ then gives order 63. Thus $L$ generates the multiplicative group, and its projective action is a Singer cycle.
 
+\newpage
+\pdfbookmark[0]{What the shifted sums determine}{scan}
+\titleline{What the shifted sums determine}
+The return in Theorem 1 uses only the fact that each direction occurs once. The scans use more information. In the ordering of Lemma 2, the middle grade occupies $S=\{1,4,14,16\}$, so the detector reads $y_k=\sum_{i\in k+S}p_i$ with indices modulo 21.
+
+\sub{Two ways to group the same 21 points}
+A diagonal matrix commutes with $C$ precisely when adjacent entries agree. For $T$ this means equal amplitudes. For $T^\dagger T$ with diagonal $T$ it means equal intensities, leaving phases free. A nonconstant pattern that is uniform within grades therefore fails to commute with $C$, although the Proposition recovers it.
+
+Now suppose $p_i=r_j$ whenever $i\equiv j\pmod3$. These patterns commute with $C^3$. Counting the residues of the four positions in each scan gives
+\[
+ \mat{y_0\\y_1\\y_{20}}=
+ \mat{0&3&1\\1&0&3\\3&1&0}\mat{r_0\\r_1\\r_2}.
+\]
+If the readings vanish, then $r_2=-3r_1$, $r_0=-3r_2$ and $r_1=-3r_0$, which force all three to vanish. Thus the same three scans suffice under either assumption. To use them one must specify the model. Theorem 3 needs neither grouping.
+
+\sub{Why each residue class is a Fano plane [T]}
+In the field model on page 1, write $\xi$ for the generator corresponding to $L$. The projective points are the cosets of $\F_4^\times$ in $\F_{64}^\times$. The subfield $\F_8$ meets $\F_4$ in $\F_2$, so its seven nonzero elements represent distinct points. Their images form the unique subgroup of order seven in the cyclic quotient, namely $\langle[\xi]^3\rangle$.
+
+Choose $\beta\in\F_8\setminus\F_2$. Its degree over $\F_4$ is three because it lies outside $\F_4$ and the extension has prime degree three. In the basis $1,\beta,\beta^2$ the seven points have binary coordinates. Any two span a line whose third binary point is their sum. This is $\mathrm{PG}(2,2)$, the Fano plane. Multiplication by $\xi$ and $\xi^2$ carries this subplane to the other two residue classes. These are the three projective orbits of $L^3$.
+
+\sub{Sharp stability for the sum detector}
+Let $D=S\cup\{0\}$ and $\lambda_\chi=\sum_{d\in D}\chi(d)$ for a character of $\mathbb Z/21\mathbb Z$. The vectors $(\chi(i))_i/\sqrt{21}$ form an orthonormal basis and $B$ acts on each by $\lambda_\chi-1$. The constant vector has eigenvalue four. For the others, the difference table in Section 5 gives $|\lambda_\chi|=2$. Direct expansion of $\det(xI-B^TB)$, checked in \texttt{verify\_revision2.py}, gives
+\[
+ (x-16)(x-7)^2(x-2)^6(x^2-7x+7)^6 .
+\]
+The least singular value is therefore
+\[
+ \min_{\chi\ne1}|\lambda_\chi-1|=\sqrt{(7-\sqrt{21})/2}\simeq1.099414 .
+\]
+Its reciprocal is about $0.909575$, so $\|\delta p\|_2\leq0.910\|\delta y\|_2$ for errors in the sums. Multiply errors in the measured means by four before using this bound.
+
+\small
+\textbf{Classical background.} See J. Singer (1938), cited in Proof 35, for the cyclic construction and P. Yff, \href{https://doi.org/10.1016/0097-3165(77)90072-3}{\emph{On subplane partitions of a finite projective plane}} \emph{J. Combin. Theory Ser. A} 22 (1977), 118--122. The incidence calculation above makes no physical identification.
 \end{document}

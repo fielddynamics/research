@@ -49,3 +49,17 @@ The five-page manuscript follows Proof 31’s article template and section order
 Both Python scripts passed, with 56 original checks and 19 supplementary checks. The five-page paper and one-page note were each built twice and inspected. The LaTeX log contained no warnings or overfull boxes. The scan example using positions 6 and 7 and the alternate routing example are explicit counterexamples to converse inferences. They leave Theorems 1–4 intact under their stated hypotheses.
 
 **Publication assessment.** The manuscript presents a mathematical construction with a conditional application to gravity. Neither the choice of routing nor the identification of the reference slope ratio with the physical coupling follows from Walsh orthogonality. Setting the geometric mean of the intensities to the fine-structure constant is an additional physical hypothesis. The computations check algebra and selected examples. They provide no experimental validation, priority search or independent peer review.
+
+## Task 3 · Revision 2
+
+| Location | Question | Disposition |
+|---|---|---|
+| Guide p. 2 | Which historical source supports the name? | Cite Kepler’s 1619 *Harmonices Mundi*, consistent with Letter 1. |
+| §1 and Lemma 2 | Which claim needs the Singer ordering? | Theorem 1 works for every single cycle. Lemma 2 supplies the order used for the scan mask in Theorem 3. |
+| Proposition and notes p. 2 | Does commuting with the cycle explain three-scan recovery? | A commuting diagonal is constant. The grade and residue families each admit recovery once the family is specified. |
+| §3 | What selects the slope ratio? | Record the general transparent-reference ratio. The specified masks supply the inherited 17/13. Proof 34 supplies the signed exponents. Physical readings of 137 remain exploratory. |
+| §5 and notes p. 2 | What does a detector measure? | A normalized mixture reports a quarter of the group sum. The sharp inverse norm for errors in sums is approximately 0.909575. |
+| Notes pp. 1–2 | How do cell and frequency labels compare? | Distinguish moving a pattern from pulling it back. Both produce the same orbits. Check the classical Fano incidences without a physical interpretation. |
+| Verification | Did the revision change any theorem? | Compared all four statements byte for byte against 72224d4. All match. The three Python verifiers pass 56 + 19 + 10 checks. The separate guide verifier also passes. |
+
+The five-page proof, two-page companion and six-page guide were each built twice and visually inspected. The final logs contain no LaTeX warnings or box diagnostics. The checks are internal. The physical choice of routing, source law and electromagnetic calibration remain open.
