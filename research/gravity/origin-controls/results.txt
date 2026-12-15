@@ -1,0 +1,17 @@
+Middle (1, 4, 14, 16) retained (0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17, 18, 19, 20) reflected omissions [5, 7, 17, 20]
+Check labels on M, forward and reversed
+[[1 1 1 1]
+ [0 1 0 1]
+ [1 1 0 0]
+ [0 1 1 0]]
+[[1 1 1 1]
+ [1 1 0 0]
+ [1 0 0 1]
+ [0 1 1 1]]
+control binary rank 17 integer determinant 76832
+retained inputs binary rank 17
+same read binary rank 16 integer determinant 0
+reverse read binary rank 17 integer determinant 175
+Orbit lengths and counts {1: 1, 3: 1, 7: 1, 21: 6241}
+Fixed Study 14 schedule, peak and sum 11 164
+Retagged within triples, peak and sum (0, 5, 0, 0, 1, 2, 1) 9 144 assignments attaining peak 186

@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Seventeen positions and the sign controls of Proof 35},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 35 routing study}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad RESEARCH 15}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Gravity research \quad / \quad Walsh contrasts and gravitational coupling}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\tagline}[1]{\textcolor{rust}{\sffamily\bfseries #1}}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\ii}{\mathrm i}
+\titleline{What the 17 positions can control}
+Proof 35 numbers 21 Walsh directions around a cycle. Its Field Origin mask keeps 17 of them. Study 14 found that 17 independent yes-or-no choices generate every sign pattern available from the shifted middle-grade reflection. Can the very positions that survive the mask serve as those 17 choices?
+
+\textbf{Yes.} Place a switch at each retained position. Turning on switch $j$ reverses four signs at fixed offsets from $j$. Every reachable pattern has exactly one recipe on these switches. There is a catch when we try to read the switches back.
+
+\sub{One switch explains the catch}
+A reversal changes $+1$ to $-1$ or vice versa. Turning on switch 0 reverses the four signs at $M=\{1,4,14,16\}$. The Field Origin mask hides exactly those four positions. All the visible signs therefore look the same as if we had done nothing.
+\begin{center}
+\begin{tikzpicture}[x=.56cm,y=.82cm,font=\sffamily\scriptsize]
+\foreach \j in {0,...,20}{
+ \node at (\j+.46,.63) {\j};
+ \foreach \k in {0,1,2}{
+ \fill[sea!11] (\j,-\k) rectangle ++(.92,-.66);
+ \node[sea] at (\j+.46,-\k-.33) {$+$};}
+}
+\foreach \j in {1,4,14,16}{
+ \foreach \k in {0,2}{
+ \fill[rust] (\j,-\k) rectangle ++(.92,-.66);
+ \node[white] at (\j+.46,-\k-.33) {$-$};}
+ \fill[ink!20] (\j,-1) rectangle ++(.92,-.66);
+}
+\foreach \j in {5,7,17,20}{\fill[ink!20] (\j,-2) rectangle ++(.92,-.66);}
+\node[anchor=east] at (-.18,-.33) {Switch 0 on};
+\node[anchor=east] at (-.18,-1.33) {Read forward};
+\node[anchor=east] at (-.18,-2.33) {Read in reverse};
+\node[anchor=west] at (0,-3.27) {Gray squares are hidden. The direction labels stay fixed in all three rows.};
+\end{tikzpicture}
+\end{center}
+That single switch accounts for \emph{all} the ambiguity. One additional observation of any hidden sign resolves it. Alternatively, keep the detector count at 17 and reflect the mask around position 0. This hides $-M=\{5,7,17,20\}$ instead. Every switch setting is now recoverable. Reflection here means choosing which signs to inspect. Simply reversing a list of the same measurements would change nothing.
+
+\sub{The same cycle gives the three counts}
+\begin{center}
+\begin{tikzpicture}[x=.51cm,y=.83cm,font=\sffamily\small]
+\foreach \j in {0,...,20}{
+ \foreach \k in {0,1,2}{\fill[sea] (\j,-\k) rectangle ++(.91,-.62);}}
+\foreach \j in {1,4,14,16}{
+ \foreach \k in {1,2}{\fill[ink!18] (\j,-\k) rectangle ++(.91,-.62);}}
+\foreach \j in {2,5,15,17}{\fill[rust!40] (\j,-2) rectangle ++(.91,-.62);}
+\foreach \k/\name/\n in {0/All positions/21,1/First mask/17,2/Second mask/13}{
+\node[anchor=east] at (-.2,-\k-.31) {\name};
+\node[anchor=west,font=\sffamily\bfseries] at (21.3,-\k-.31) {\n};}
+\end{tikzpicture}
+\end{center}
+The first mask removes $M$. Moving it one step removes $M+1=\{2,5,15,17\}$, four new positions. The teal survivors count $21,17,13$. Page 4 explains why this agrees with the signed trace at first order, and how a second-order measurement separates the two mechanisms.
+\newpage
+
+\titleline{An exact map between the two descriptions}
+\sub{From signs to bits}
+Write $C e_j=e_{j+1}$, with indices modulo 21. Let $E$ be Proof 35's diagonal Field Origin projector and $U=2E-I$ its signed mask. These are operators on amplitudes. To record signs we now use the bit 1 for a reversal and 0 for no change. Two reversals cancel by addition modulo two.
+
+Let $F$ be the complement of $M$ and let $J$ insert 17 entries at the positions in $F$, filling the four other slots with zeros. Thus $JJ^\top=E$. With $B$ the scan matrix of Proof 35, define the binary matrix
+\[
+ T=B^\top=\sum_{j\in M} C^j\pmod 2,\qquad
+ b=TJx,\quad x\in\mathbb F_2^{17}.
+\]
+Here $b$ is a string of 21 sign bits. Column $k$ of $T$ marks the reversals made by $C^kUC^{-k}$. We use $T$ only for this binary map. We compare coordinate labels, without equating complex amplitudes to bits or dividing by two in a binary field.
+
+\sub{Why four omissions suffice}
+Study 14 represents a word by $b(X)=\sum b_j X^j$ with $X^{21}=1$. The shifts generate all multiples of
+\[
+ \gcd(X+X^4+X^{14}+X^{16}, X^{21}-1)=(X+1)(X^3+X^2+1).
+\]
+This gives dimension $21-4=17$. With $z^3=z^2+1$ in $\mathbb F_8$, a reachable word satisfies $\sum b_j=0$ and $\sum b_j z^j=0$. Expand $z^j$ as three bits, prepend 1 and call the resulting column $H_j$. The four checks $Hb=0$ are independent, as the invertible minor below confirms.
+
+Let $R e_j=e_{-j}$. Since $RTR=T^\top$, we have $\ker T=\im (HR)^\top$. To see this, $HT=0$ implies $T^\top H^\top=0$, so $T R H^\top=0$. Both spaces have dimension four. The columns in the order $1,4,14,16$ decide the problem.
+\[
+ H_M=\mat{1&1&1&1\\0&1&0&1\\1&1&0&0\\0&1&1&0},
+ \qquad H_{-M}=\mat{1&1&1&1\\1&1&0&0\\1&0&0&1\\0&1&1&1}.
+\]
+The last three rows give the coefficients of $z^2,z,1$. The first three columns on the left are independent and the fourth is their sum. The right matrix is invertible.
+
+Consequently a word in $\ker T$ vanishing on $M$ must be zero, so $TJ$ is injective and covers the entire code. Reading on $F$ loses the single dependency of $H_M$. Reading on $-F$ uniquely fills all four omissions by $H_{-M}$. Independently, the symmetric integer matrix $J^\top R T J$ formed from the zero-one entries has determinant $175$, which is odd. \done
+\newpage
+
+\titleline{A cycle on seventeen switches}
+For any reachable sign word $b$, how do we find the switches? There is a short inverse. Squaring a sum of commuting binary matrices doubles the exponents. Since $4M=M$ modulo 21, $T^4=T$. Thus $T^3 b=b$ on the code.
+
+Start with the provisional controls $v=T^2b$. These generate $b$ but may use forbidden positions. Add a vector $(HR)^\top a$ to $v$ to cancel its four entries on $M$. The required four bits solve $H_{-M}^\top a=v_M$. The corrected controls give exactly the same signs, and their 17 retained entries are unique.
+
+\sub{What happens when the pattern advances?}
+Advance the signs by $C$, then apply the inverse above. Of the 17 individual switches, 13 advance directly to the next retained switch. Only four need replacement.
+\begin{center}
+\small
+\begin{tabular}{@{}rrl@{}}
+\toprule
+Start & Blocked destination & Equivalent retained switches\\
+\midrule
+0 & 1 & $5,6,8,12,13,15,19,20$\\
+3 & 4 & $3,6,10,11,13,17,18,20$\\
+13 & 14 & $0,3,5,6,7,10,12,13,17,19,20$\\
+15 & 16 & $2,3,5,9,10,12,17,19$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a combination of switches, add their replacements modulo two. All $131072$ settings then return after 21 advances. Direct enumeration finds one fixed setting, one orbit of length 3, one of length 7 and 6241 of length 21. The order-three action of $T$ on sign words is distinct from this 21-step advance and from the three digit sweeps of the Walsh transform.
+
+\sub{How much depends on the chosen origin?}
+Proof 35 marks position 0 on the line $D=\{0,1,4,14,16\}$. Marking $d$ instead gives $M_d=(D-d)\setminus\{0\}$. Only $d=0$ and $14$ preserve the omitted set under multiplication by four. These two choices generate the same 17-dimensional binary code because $M_{14}=2M$, giving $T^2$ for the second choice. The other three marks give dimension 20. Seventeen retained switches then miss three independent controls.
+
+We checked all 105 incident point-line pairs in the fixed Singer numbering. The 42 pairs with the fourth-power symmetry give dimension 17 and the other 63 give dimension 20. The correspondence uses the marked geometry.
+
+\sub{A working 24-setting experiment}
+We rebuilt Study 14's interference cancellation experiment using only the 17 allowed switches. The original assignments require 164 shifted reversals. Permuting columns within the seven triples reduces the total to 144 and the largest preparation from eleven to nine. The original unrestricted schedule used 110. Both neighboring detectors still recover the test product ratio $5/9$.
+\newpage
+
+\titleline{What changes for the coupling polynomial?}
+Let $E_k=C^kEC^{-k}$ and $U_k=C^kUC^{-k}$. For the remainder of the calculation all matrices act over the real or complex numbers. A direction survives both masks exactly when it lies outside $M\cup(M+k)$. Hence
+\[
+ \tr(EE_k)=21-8+|M\cap(M+k)|.
+\]
+As shown in Proof 35, the five-point line $D$ has each nonzero difference once. Removing position zero removes exactly the eight differences in $M\cup(-M)$. This accounts for all step sizes.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Step $k$ & Number of steps of this kind & Survivors\\
+\midrule
+$0$ & 1 & 17\\
+$1,4,5,7,14,16,17,20$ & 8 & 13\\
+Other nonzero steps & 12 & 14\\
+\bottomrule
+\end{tabular}
+\end{center}
+At step 1 the two omitted sets are disjoint. Their projectors therefore satisfy $(I-E)(I-E_1)=0$. Expanding gives the operator identity
+\[
+ \boxed{Q=EE_1=\tfrac12(U+U_1)} .
+\]
+Thus $I,E,Q$ have traces $21,17,13$, the three values of $f(4,s)=1+4s+16$. The ratio $17/13$ compares capacities before and after the second mask. Interpreting it as an inverse survival fraction requires uniform weight across the retained directions.
+
+\sub{Same slope, different curvature}
+For Proof 35's linear source pencil, put $F_Y(e)=\det(I+eY)$ at the transparent reference. A product of input intensities would multiply this response by the same constant. The two proposals give
+\[
+ F_Q(e)=(1+e)^{13},\qquad
+ F_U(e)=(1+e)^{17}(1-e)^4=(1-e^2)^4 F_Q(e).
+\]
+Both slopes at zero equal 13. With the same source calibration the second derivatives are $156$ and $148$ respectively. The two predictions can therefore be distinguished, provided the source has no additional quadratic term.
+
+\sub{Where this interpretation stops}
+The next mask leaves 10 positions. The four gaps between successive blocked positions have lengths 3, 10, 2 and 6. After $n$ unit steps with projection, a gap of length $d$ contributes $\max(d-n,0)$ survivors. By step 10 none remain. In the signed circuit of Proof 35, $(CU)^{21}=I$ returns every input. The two models agree on the initial counts. Choosing between them needs a physical premise, and the calculation leaves $G$ undetermined.
+
+{\footnotesize\textcolor{sea}{\textbf{Reproduction.}} Study 15 in \texttt{research/gravity/origin-controls/} includes 30 tests, exact control recipes, the anchor census and all 21 step sizes.}
+\end{document}

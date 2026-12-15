@@ -1,0 +1,35 @@
+test_01_actual_address_projection (test_control.Algebra.test_01_actual_address_projection) ... ok
+test_02_shift_convention (test_control.Algebra.test_02_shift_convention) ... ok
+test_03_parity_checks (test_control.Algebra.test_03_parity_checks) ... ok
+test_04_polynomial_dimension (test_control.Algebra.test_04_polynomial_dimension) ... ok
+test_05_binary_cube_is_projector (test_control.Algebra.test_05_binary_cube_is_projector) ... ok
+test_06_three_cycle_on_reachable_signs (test_control.Algebra.test_06_three_cycle_on_reachable_signs) ... ok
+test_07_all_words_and_unique_lift (test_control.Algebra.test_07_all_words_and_unique_lift) ... ok
+test_29_count_every_four_erasures (test_control.Geometry.test_29_count_every_four_erasures) ... ok
+test_30_all_point_line_flags (test_control.Geometry.test_30_all_point_line_flags) ... ok
+test_25_all_previous_settings (test_control.Implementation.test_25_all_previous_settings) ... ok
+test_26_optimized_schedule (test_control.Implementation.test_26_optimized_schedule) ... ok
+test_27_independent_replay_on_addresses (test_control.Implementation.test_27_independent_replay_on_addresses) ... ok
+test_28_neighbor_reconstruction (test_control.Implementation.test_28_neighbor_reconstruction) ... ok
+test_08_single_bit_loss (test_control.Readout.test_08_single_bit_loss) ... ok
+test_09_all_four_repairs (test_control.Readout.test_09_all_four_repairs) ... ok
+test_10_reverse_completion (test_control.Readout.test_10_reverse_completion) ... ok
+test_11_integer_certificate (test_control.Readout.test_11_integer_certificate) ... ok
+test_12_finest_alone (test_control.Readout.test_12_finest_alone) ... ok
+test_13_reflection_is_reindexing (test_control.Readout.test_13_reflection_is_reindexing) ... ok
+test_21_projector_identity_every_stride (test_control.Response.test_21_projector_identity_every_stride) ... ok
+test_22_polynomial_occupancy (test_control.Response.test_22_polynomial_occupancy) ... ok
+test_23_equal_slope_distinct_curvature (test_control.Response.test_23_equal_slope_distinct_curvature) ... ok
+test_24_nonuniform_power_control (test_control.Response.test_24_nonuniform_power_control) ... ok
+test_14_five_anchor_census (test_control.Routing.test_14_five_anchor_census) ... ok
+test_15_second_anchor_squares_the_first (test_control.Routing.test_15_second_anchor_squares_the_first) ... ok
+test_16_feedback_intertwines_the_cycle (test_control.Routing.test_16_feedback_intertwines_the_cycle) ... ok
+test_17_orbit_counts (test_control.Routing.test_17_orbit_counts) ... ok
+test_18_four_indirect_controls (test_control.Routing.test_18_four_indirect_controls) ... ok
+test_19_all_stride_classes (test_control.Routing.test_19_all_stride_classes) ... ok
+test_20_hard_gate_jordan_chains (test_control.Routing.test_20_hard_gate_jordan_chains) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.910s
+
+OK
