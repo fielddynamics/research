@@ -19,15 +19,16 @@ This folder collects exploratory calculations following [Proof 35](../../proofs/
 | [11 · Reading circulation at the Origin](origin-read/) | Which spatial phases reveal the encoded signal? | Balanced Hadamard signs uniquely maximize the weakest fourth-order response up to phase. Three coherent shift settings recover 20 relative amplitudes. |
 | [12 · The missing common amplitude](common-amplitude/) | Can the central signal complete the read? | A transient scalar sample completes the 20 relative amplitudes. Two shifts suffice with both comparisons. The eight-ring vortex current alone cannot determine a complex amplitude. |
 | [13 · One fixed network](free-read/) | Can free propagation replace external shifts? | A three-unit periodic model gives 17 independent readings at the source and 21 at a neighboring scalar center. For an incoherent ensemble, 21 timed power averages at a neighbor recover all 21 intensities. The wiring and preparation remain assumptions. |
+| [14 · Removing interference](sign-averaging/) | Can we recover the powers of a coherent input? | Exactly 24 real sign settings suffice for universal cancellation. Proof 35’s shifted reflections implement the schedule under external control. Free evolution cannot implement the same map while preserving all powers. |
 
 The distinction between **energy**, **bond current** and **normalized power share** is essential. For a unit load the excess above $1/28$ is exactly the squared distance from equal shares. Physical identification of this cost with the correction to the inverse electromagnetic coupling remains open. Neither a sign switch nor a binary shear is selected by Proof 35. The results here leave its conditional gravity conclusion unchanged.
 
 ## Reproduce
 
-Each directory has a README and its own test output. Keep all thirteen directories together. From this directory run
+Each directory has a README and its own test output. Keep all fourteen directories together. From this directory run
 
     python -B verify_all.py
 
-This runs 364 unit tests across the thirteen studies, the supplied script unchanged and the independent 50-item audit. The overlapping checks are reported separately. The long numerical schedules and figures can be regenerated as described in [study 04](frobenius-balance/). Python 3.10 or later is required with NumPy, SciPy, SymPy and mpmath. Use Matplotlib for the figures.
+This runs 394 unit tests across the fourteen studies, the supplied script unchanged and the independent 50-item audit. The overlapping checks are reported separately. The long numerical schedules and figures can be regenerated as described in [study 04](frobenius-balance/). Python 3.10 or later is required with NumPy, SciPy, SymPy and mpmath. Use Matplotlib for the figures.
 
 15 December 2026 · Based on fielddynamics/research revision 953376f.

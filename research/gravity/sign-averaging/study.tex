@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Removing interference with 24 sign settings},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 35 routing study}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad RESEARCH 14}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Gravity research \quad / \quad Walsh contrasts and gravitational coupling}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\tagline}[1]{\textcolor{rust}{\sffamily\bfseries #1}}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\ii}{\mathrm i}
+\titleline{Removing interference with 24 sign settings}
+Suppose two signals reach a detector together. Their powers can add, reinforce one another or cancel, depending on their relative phase. For a pair, one extra reading settles the matter. Reverse the second sign and average the powers,
+\[
+ \frac{|a+b|^2+|a-b|^2}{2}=|a|^2+|b|^2.
+\]
+Can the four-direction sign reversal in Proof 35 do this for all 21 directions at once?
+
+\sub{Yes, if we can repeat the preparation}
+Each row below is one preparation of the same input. A rust square reverses the sign of a direction and a teal square leaves it alone. Pick any two columns. Their signs agree in twelve rows and disagree in twelve. The average therefore cancels all 210 pairwise interference terms while preserving each power.
+
+\begin{center}
+\begin{tikzpicture}[x=.30cm,y=.30cm,font=\sffamily\footnotesize]
+\input{grid.tex}
+\foreach \j in {0,4,8,12,16,20} \node at (\j+.5,1) {\j};
+\foreach \j in {0,4,8,12,16,20,23} \node[left] at (-.35,-\j-.5) {\j};
+\node[font=\sffamily\bfseries\small] at (10.5,2.5) {Direction in Singer order};
+\node[rotate=90] at (-3.2,-12) {Preparation};
+\draw[ink!30] (22.8,0)--(22.8,-24);
+\node[anchor=west,font=\sffamily\bfseries\small] at (24,-1) {Two example columns};
+\foreach \x/\j in {25/0,28/1} \node at (\x+.5,-3) {\j};
+\node[anchor=west] at (31,-3) {Product};
+\input{pair.tex}
+\node[anchor=west] at (24,-20.5) {12 agreements};
+\node[anchor=west] at (24,-22) {12 disagreements};
+\node[anchor=west,font=\sffamily\bfseries] at (24,-23.5) {Average product $=0$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Twenty-four is the minimum} for any universal average of real sign settings with positive weights. The construction uses the fixed middle-grade reflection and selected shifts of it. The graph alone supplies no such schedule.
+
+\sub{What the experiment costs}
+We apply the signs before loading Study 13's network, let the network evolve freely, and average powers at equal times across the 24 preparations. At either neighboring center, 21 timed averages recover 21 powers. That takes $24\times21=504$ scalar observations under non-disturbing sampling. The benefit is a smaller inverse problem with an explicit cancellation rule.
+\newpage
+
+\titleline{Why waiting cannot do the same job}
+\sub{A conserved quantity detects an invisible sign}
+Let $F$ be the normalized embedding of the 21 amplitudes into the 216 coordinates of Study 13, now in Singer order. Write $H$ for the real symmetric graph matrix, in units of the local hopping coefficient. Restrict $F^\top H F$ to directions 0 and 1. The two-by-two block is
+\[
+ \frac{1}{108}\mat{-372&-108\\-108&-324}.
+\]
+The states $F(e_0+e_1)/\sqrt2$ and $F(e_0-e_1)/\sqrt2$ have identical individual powers. Their expectations of $H$ differ by $-2$ in these units because of the off-diagonal entries. Every evolution $e^{-\ii tH}$ preserves that difference, as does any convex average over waiting times. Exact removal of interference in the original encoding would send both states to the same mixture, which is impossible.
+
+This result concerns the whole encoded state. A particular detector may still be insensitive to a given cross term. The calculation uses the model Hamiltonian and assigns no measured gravitational energy to its units.
+
+\sub{Can a special clock preserve all the powers?}
+Any mixture of unitaries that preserves each encoded basis projector must preserve its line in every contributing unitary. Indeed, a sum of nonnegative leakage probabilities can vanish only when each vanishes. Each unitary then acts by phases $z_i$ on the basis vectors. If it commutes with $H$, then
+\[
+ \overline{z_i}z_j(F^\top H F)_{ij}=(F^\top H F)_{ij}.
+\]
+The nonzero off-diagonal entries connect all 21 labels. This holds for all 24 assignments of the four table slices to the chamber slots. The phases must therefore coincide throughout. A common phase leaves every cross term intact.
+
+\sub{Two other routes and what they lose}
+\textbf{Translate the 64 addresses.} On a normalized triple of Walsh characters, a translation by $h$ followed by projection back to the triple sum has amplitude $(4\one_{v^\top h=0}-1)/3$. Orthogonality over the 64 translations kills every cross term but retains only $1/3$ of the power in the selected space. The other two thirds lie outside it. Only the identity translation preserves all the powers under this projection.
+
+\textbf{Average one shifted reflection.} The 21 cyclic positions of the four reversed signs give pair correlations $5/21$ or $9/21$ according to the separation. Independent repetitions raise these positive factors to successive powers. Every finite repetition leaves a residual. Exact cancellation requires a more deliberate choice.
+\newpage
+
+\titleline{Building the schedule from Proof 35}
+\sub{What a single control can do}
+In Singer order, Proof 35's $U=I-2D_2$ reverses positions $1,4,14,16$. Let $C$ advance one place. A control $C^kUC^{-k}$ translates those positions by $k$ modulo 21. Two reversals at the same position cancel, so the binary polynomial
+\[
+ m(x)=x+x^4+x^{14}+x^{16}
+\]
+describes the control. Adding shifts of $m$ modulo $x^{21}-1$ generates a cyclic binary code. Its generator is the greatest common divisor
+\[
+ \gcd(m,x^{21}-1)=(x+1)(x^3+x^2+1)\quad\text{over }\F_2.
+\]
+Consequently $21-4=17$ binary choices are independent. The code contains $2^{17}$ patterns. The two factors give a practical membership test. There must be an even number of reversals and the sum of their labels $z^j$ must vanish in $\F_8$, where $z^3=z^2+1$. In binary coordinates the labels repeat every seven positions.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Position modulo 7 & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+Three-bit label & 001 & 010 & 100 & 101 & 111 & 011 & 110\\
+\bottomrule
+\end{tabular}
+\end{center}
+This 17 counts independent sign choices. Its calculation is separate from both the 17-dimensional source response in Study 13 and the Field Origin trace in Proof 35.
+
+\sub{How a classical Hadamard matrix supplies the rows}
+Build the order-24 Paley matrix with an all-positive border. For interior indices $i,j$ modulo 23, put $+1$ when $j-i$ is a nonzero square and $-1$ otherwise. Distinct columns are orthogonal. Label each column by the three negative-sign bits in rows 1, 2 and 3, using row 1 as the low bit. Direct counting gives three copies of each three-bit label.
+
+Delete the three zero labels and assign the other columns to their matching positions in the table. Each nonconstant original row has 12 negatives and intersects any other nonconstant negative set in six places. Both counts are even. Thus for every row the sum of the three-bit labels at negative entries vanishes. Deleting zero labels preserves that property. So does reversing the whole row, since the sum of all retained labels vanishes. Use that freedom to make every row even.
+
+The resulting 24 rows pass both membership tests. Orthogonality survives column selection and row reversal. The first nontrivial preparation uses shifts $3,10,17$. The supplied schedule uses 110 shifted reflections in total, with at most seven for any one preparation, counting each conjugated reflection as one control. This cost is optimal over the $6^7$ within-label assignments for these three tagging rows, minimizing the peak first and then the sum.
+\newpage
+
+\titleline{Why fewer real sign settings cannot suffice}
+Let $S$ have $m$ rows of 21 signs and let $w_r>0$ sum to one. To eliminate interference for every input and detector, each pair of columns must have zero weighted inner product. This condition follows by testing inputs supported on a single pair. It is sufficient by expanding the squared amplitude. Equivalently,
+\[
+ S^\top D S=I_{21},\qquad D=\diag(w_1,\ldots,w_m).
+\]
+Reverse entire rows as needed so that each has even parity. With $A=\sqrt D S$, the columns of $A$ are orthonormal. Projecting onto their orthogonal complement gives
+\[
+ B=D^{-1/2}(I-AA^\top)D^{-1/2}=D^{-1}-SS^\top\succeq0.
+\]
+Its diagonal entries $1/w_r-21$ are nonnegative, so $w_r\le1/21$. Suppose $m\le23$. There must be at least four rows with $w_r>1/24$, since otherwise the sum of all weights would be at most $3/21+20/24<1$.
+
+For those four rows $B_{rr}<3$. Positivity gives $|B_{rs}|\le\sqrt{B_{rr}B_{ss}}<3$. Two even-parity sign rows differ in an even number of places, so their dot product is $1$ modulo 4. The only such integer strictly between $-3$ and 3 is $1$. Thus the four-by-four block of $B$ has off-diagonals $-1$. Its quadratic form on the all-ones vector is strictly less than $4\cdot3-12=0$, a contradiction. \done
+
+This minimum concerns universal sign averaging. If arbitrary complex phases are available, the order-21 Fourier matrix works with 21 settings. A particular input or a restricted detector could also need fewer settings.
+
+\sub{Independent checks at the detector}
+The verifier replays all 24 controls on 64 addresses and propagates the outputs by the three Fourier blocks. It then reconstructs the powers using the real graph. For the two Study 13 inputs, unit 1 gives a product ratio $0.55555555556$, agreeing with $5/9$. Integer error bounds certify the 21 averaged samples at either neighbor with clock spacing $\pi/2$ or $\pi$. The source center still misses the distinguishing pair.
+
+\sub{The remaining limit on the coupling claim}
+For a transmission $T$, the product of column powers equals $|\det T|^2$ when its columns are orthogonal. Total-power tests on real signs alone cannot certify this condition. Replace the first two coordinates of $T^\dagger T=I$ by the block $\bigl(\begin{smallmatrix}1&\ii/2\\-\ii/2&1\end{smallmatrix}\bigr)$. Every real probe gives the same total power, yet the determinant falls to $3/4$. A phase-sensitive test of the transmission remains necessary in this setting. The calculation supplies no electromagnetic normalization or value of $G$.
+\end{document}

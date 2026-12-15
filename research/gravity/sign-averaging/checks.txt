@@ -1,0 +1,35 @@
+test_09_single_shift_residuals (test_signs.ControlAlgebra.test_09_single_shift_residuals) ... ok
+test_10_repeated_independent_shifts (test_signs.ControlAlgebra.test_10_repeated_independent_shifts) ... ok
+test_11_binary_span (test_signs.ControlAlgebra.test_11_binary_span) ... ok
+test_12_four_independent_checks (test_signs.ControlAlgebra.test_12_four_independent_checks) ... ok
+test_13_cyclic_polynomial (test_signs.ControlAlgebra.test_13_cyclic_polynomial) ... ok
+test_14_shortest_products (test_signs.ControlAlgebra.test_14_shortest_products) ... ok
+test_15_five_binary_switches (test_signs.ControlAlgebra.test_15_five_binary_switches) ... ok
+test_01_incidence_vs_walsh (test_signs.FreeEvolution.test_01_incidence_vs_walsh) ... ok
+test_02_reflection_and_all_shifts (test_signs.FreeEvolution.test_02_reflection_and_all_shifts) ... ok
+test_03_encoder_alignment (test_signs.FreeEvolution.test_03_encoder_alignment) ... ok
+test_04_energy_connects_all_21 (test_signs.FreeEvolution.test_04_energy_connects_all_21) ... ok
+test_05_conserved_energy_witness (test_signs.FreeEvolution.test_05_conserved_energy_witness) ... ok
+test_06_all_slice_orders (test_signs.FreeEvolution.test_06_all_slice_orders) ... ok
+test_07_walsh_translation_loss (test_signs.FreeEvolution.test_07_walsh_translation_loss) ... ok
+test_08_only_identity_is_lossless (test_signs.FreeEvolution.test_08_only_identity_is_lossless) ... ok
+test_16_paley_by_euler_criterion (test_signs.MinimumSchedule.test_16_paley_by_euler_criterion) ... ok
+test_17_tags_and_even_intersections (test_signs.MinimumSchedule.test_17_tags_and_even_intersections) ... ok
+test_18_sign_membership (test_signs.MinimumSchedule.test_18_sign_membership) ... ok
+test_19_address_replay (test_signs.MinimumSchedule.test_19_address_replay) ... ok
+test_20_cost_search (test_signs.MinimumSchedule.test_20_cost_search) ... ok
+test_21_all_matrix_units (test_signs.MinimumSchedule.test_21_all_matrix_units) ... ok
+test_22_positive_weight_barrier (test_signs.MinimumSchedule.test_22_positive_weight_barrier) ... ok
+test_23_unique_weights (test_signs.MinimumSchedule.test_23_unique_weights) ... ok
+test_24_every_dropout (test_signs.MinimumSchedule.test_24_every_dropout) ... ok
+test_25_complex_phase_alternative (test_signs.MinimumSchedule.test_25_complex_phase_alternative) ... ok
+test_26_recover_coherent_input (test_signs.Transmission.test_26_recover_coherent_input) ... ok
+test_27_source_ambiguity (test_signs.Transmission.test_27_source_ambiguity) ... ok
+test_28_recover_product_ratio (test_signs.Transmission.test_28_recover_product_ratio) ... ok
+test_29_certify_mean_clocks (test_signs.Transmission.test_29_certify_mean_clocks) ... ok
+test_30_total_power_cannot_certify_determinant (test_signs.Transmission.test_30_total_power_cannot_certify_determinant) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 4.388s
+
+OK

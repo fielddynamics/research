@@ -1,0 +1,15 @@
+Singer order [(1, 0, 0), (0, 1, 0), (0, 0, 1), (2, 1, 1), (3, 1, 0), (0, 3, 1), (1, 3, 1), (1, 0, 1), (2, 0, 1), (2, 3, 1), (1, 2, 1), (3, 0, 1), (2, 2, 1), (3, 1, 1), (1, 1, 0), (0, 1, 1), (2, 1, 0), (0, 2, 1), (3, 2, 1), (3, 3, 1), (1, 1, 1)]
+Middle positions [1, 4, 14, 16]
+Encoded energy entries (0,0), (0,1), (1,1), in units of 1/108 [[-372 -108]
+ [-108 -324]]
+Reachable pattern counts by minimum shift count [(0, 1), (1, 21), (2, 210), (3, 1330), (4, 5985), (5, 19467), (6, 40635), (7, 43011), (8, 20412)]
+Optimal triple orders, peak, sum, count attaining peak ((0, 4, 0, 1, 1, 2, 0), 7, 110, 21234)
+Columns omitted [0 4 5]
+unit 1 step in pi/2 1 inverse residual upper bound 6.462155911499623e-12
+unit 1 step in pi/2 2 inverse residual upper bound 2.449073667351839e-11
+unit 1 times 21 max power error 1.5150658505547199e-12 product ratio 0.5555555555600907 max power error if identity omitted 35.239246004131594
+unit 1 times 84 max power error 1.1512735209606717e-12 product ratio 0.555555555550452 max power error if identity omitted 0.24805855206582897
+unit 2 step in pi/2 1 inverse residual upper bound 2.8824570779480064e-13
+unit 2 step in pi/2 2 inverse residual upper bound 1.4585051530319936e-12
+unit 2 times 21 max power error 1.159933260552748e-12 product ratio 0.5555555555519173 max power error if identity omitted 1.136515893491368
+unit 2 times 84 max power error 1.2176371022576404e-12 product ratio 0.5555555555569933 max power error if identity omitted 0.18064688655418326
