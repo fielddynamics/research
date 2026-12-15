@@ -34,7 +34,7 @@ Theorem 1 shows how much the swap decides. A screening law respects it exactly w
 
 ## What fixes the rung
 
-Theorem 2 gives four conditions that each pick out the rung $k = 1$, and shows that they are equivalent. The first is the tug of war itself: with odds $x^k$ the two strengths are $g^k$ and $a_0^k$, and only when $k = 1$ are they accelerations that, weighted by their shares, add back up to the field. The second is astronomical: in the outskirts of a galaxy the rotation speed grows as $r^{(k-1)/(k+1)}$, which is flat only for $k = 1$, and then it obeys the Tully–Fisher relation $v^4 = GMa_0$. The third is algebraic: only $k = 1$ makes the odds a Möbius function, which is the premise the [exchange-symmetry proof](../constitutive-law-exchange-symmetry/) starts from. The fact that $a_0$ is an acceleration, on the same footing as $g$, and the fact that rotation curves are flat are therefore the same constraint seen from two sides.
+Theorem 2 gives four conditions that each pick out the rung $k = 1$, and shows that they are equivalent. The first is the tug of war itself: with odds $x^k$ the two strengths are $g^k$ and $a_0^k$, and only when $k = 1$ are they accelerations that, weighted by their shares, add back up to the field. The second is astronomical: in the outskirts of a galaxy the squared rotation speed scales as $r^{(k-1)/(k+1)}$, which is flat only for $k = 1$, and then it obeys the Tully–Fisher relation $v^4 = GMa_0$. The third is algebraic: only $k = 1$ makes the odds a Möbius function, which is the premise the [exchange-symmetry proof](../constitutive-law-exchange-symmetry/) starts from. The fact that $a_0$ is an acceleration, on the same footing as $g$, and the fact that rotation curves are flat are therefore the same constraint seen from two sides.
 
 ## Every premise is necessary
 
@@ -76,7 +76,7 @@ The [`lean/`](lean/) folder proves the note in [Lean 4](https://lean-lang.org) w
 
 - **Lemma 1** is proved from the cube: symmetric states are two-team states, with the share, the rope position, the swap and the vortex modes as stated. On the cube, the tug of war of $g$ against $a_0$ is proved to give the archive's law.
 - **Theorem 1** is proved for real exponents: the exchange holds exactly when the capacity powers match, and then the odds are $x^{n/p}$.
-- **Theorem 2** is proved in its first three forms. The strengths are accelerations exactly when $k = 1$, and the deep-field speed is $r^{(k-1)/(k+1)}$ times a constant, so it is flat exactly when $k = 1$, with Tully–Fisher. The fourth form is the exchange-symmetry formalisation's `unique_law`.
+- **Theorem 2** is proved in its first three forms. The strengths are accelerations exactly when $k = 1$, and the squared deep-field speed is $r^{(k-1)/(k+1)}$ times a constant, so it is flat exactly when $k = 1$, with Tully–Fisher. The fourth form is the exchange-symmetry formalisation's `unique_law`.
 - **Proposition 1** is proved for the bound-state law and for the standard and exponential functions, all of which break the exchange.
 - **Proposition 2** is proved in full: the knot as a weighted average, the series link, the cap and the fixed point of the swap.
 - **Theorem 3** is proved in full: the decode identity, and quiet, drive and brake as $w = a_0$, $w > a_0$ and $w < a_0$, together with the decoding letter's formula.

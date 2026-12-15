@@ -47,7 +47,7 @@ import numpy as np
 
 K = 4       # frame dimension (number of tetrad legs)
 D = 3       # spatial dimension (number of positive eigenvalues of eta)
-A0 = 1.2e-10  # MOND / GFD acceleration scale [m/s^2], adopted (McGaugh+2016)
+A0 = 1.2e-10  # Empirical transition acceleration [m/s^2], adopted (McGaugh+2016)
 
 
 # =========================================================================
@@ -292,7 +292,7 @@ def midpoint_value() -> float:
     """mu(1) = 1/2.  Derived, not assumed.
 
     Origin: Proof C, Corollary 2 (Midpoint value).
-    At the parity midpoint x = 1 (the MOND transition scale),
+    At the parity midpoint x = 1 (equal shares),
     TetA and TetB contribute equally: sigma(1) = 0.  This
     equal-shares ring is not the Field Origin.  This is a consequence
     of the exchange symmetry, not an independent condition.
@@ -365,7 +365,17 @@ def aqual_energy_functional(y):
     Not fitted.  Not adjusted.
     """
     y = np.asarray(y, dtype=float)
-    return y - 2.0 * np.sqrt(y) + 2.0 * np.log(1.0 + np.sqrt(y))
+    u = np.sqrt(y)
+    # P08. Below 1/8 the linear and quadratic terms cancel. Sum
+    # 2 u^3 (1/3 - u/4 + ...) through degree 21 by Horner's rule.
+    # Mask before evaluating powers so large entries cannot overflow.
+    small = u < 0.125
+    z = np.where(small, u, 0.0)
+    series = 0.0
+    for degree in range(21, 2, -1):
+        series = 2.0 / degree - z * series
+    result = np.where(small, z**3 * series, y - 2 * u + 2 * np.log1p(u))
+    return result[()] if result.ndim == 0 else result
 
 
 def dF_dy(y):
@@ -399,14 +409,14 @@ def F_newtonian_limit(y):
 def F_deep_mond_limit(y):
     """Low-acceleration limit: F(y) -> (2/3) * y^(3/2).
 
-    Origin: Proof B, Corollary 2 (Deep-MOND limit).
+    Origin: Proof B, Corollary 2 (deep-field limit).
     Taylor expand ln(1 + sqrt(y)) about sqrt(y) = 0:
         ln(1+u) = u - u^2/2 + u^3/3 - ...
     Substituting into F:
         F = y - 2u + 2u - y + (2/3)y^(3/2) + O(y^2)
           = (2/3) y^(3/2) + O(y^2)
     The linear and square-root orders cancel exactly among all
-    three terms, leaving the deep-MOND y^(3/2) scaling.
+    three terms, leaving the deep-field y^(3/2) scaling.
     Produces g_t -> sqrt(g_s * a0) and the baryonic Tully-Fisher
     relation M proportional to v^4.
     """
@@ -519,7 +529,8 @@ def gfd_field_equation(g_bar, a0: float = A0) -> np.ndarray:
     Derivation chain (Letter §3, three steps):
 
     Step 1 — Modified Poisson equation (Bekenstein & Milgrom 1984):
-        Vary the F(y) term of the covariant action w.r.t. Phi.
+        Use Proof 13, Lemma 1. Curvature supplies y and the correction
+        supplies F(y) - y. Vary the resulting static F term and -rho*Phi.
         In the weak-field static limit:
             div[mu(|grad Phi|/a0) grad Phi] = 4*pi*G*rho
         The scalar exponential e^{-2Phi/c^2} -> 1 and the vector
@@ -534,7 +545,7 @@ def gfd_field_equation(g_bar, a0: float = A0) -> np.ndarray:
 
     Step 3 — Algebraic substitution:
         Substitute mu(x) = x/(x+1) into mu * g_t = g_bar:
-            g_t/(g_t/a0 + 1) * (g_t/a0) * a0 = ... simplifies to
+            g_bar = g_t * (g_t/a0) / (1 + g_t/a0), hence
             g_bar = g_t^2 / (a0 + g_t)
         This is the spherical field equation (not "the SST").
         Solve the resulting quadratic for g_t:
@@ -597,7 +608,7 @@ where:
     F(y)        = y - 2*sqrt(y) + 2*ln(1 + sqrt(y))  (AQUAL energy functional)
     y           = |grad Phi|^2 / a0^2  (kinetic variable)
     Phi         = gravitational scalar potential (not a new field)
-    F_uv        = field strength of auxiliary vector field
+    F_uv        = electromagnetic field strength
     L_matter    = standard matter Lagrangian
 
 Term 1: spacetime curvature (general relativity).
@@ -677,10 +688,8 @@ def a0_from_electron(k: int = K, G: float = G_SI,
     tile scale.  Each interior sphere has k = 4 coupling faces;
     with 4 spheres packed tetrahedrally: k * k = 16 channels.
 
-    Result: a0 = 1.225e-10 m/s^2.
-    Matches observed MOND scale (1.20 +/- 0.02) to 2%.
-    Only the electron matches among known particles; proton is
-    wrong by 10^7.
+    [D] The default constants give 1.225e-10 m/s^2 under this
+    electron-scale premise. Galactic tests use empirical A0.
     """
     return k**2 * G * m_e / r_e**2
 
@@ -689,15 +698,9 @@ def a0_from_hubble(H_si: float, c: float = C_SI) -> float:
     """a0 = c * H / (2*pi).
 
     Origin: DFP II §2.3; DFP IV §3.2.
-    Horizon thermodynamics route.  The Gibbons-Hawking temperature
-    of the cosmological horizon T_GH = hbar*H/(2*pi*k_B*c)
-    defines a minimum resolvable acceleration via the Unruh
-    relation T = hbar*a/(2*pi*k_B*c).
-    Equating: a0 = c*H/(2*pi).
-
-    For H0 ~ 70 km/s/Mpc = 2.27e-18 s^-1:
-        a0 = 1.08e-10 m/s^2.
-    Matches MOND scale to ~10%.  The 10% gap is the port ratio.
+    [E] Historical horizon-scale comparison. At H = 2.27e-18 s^-1
+    this gives 1.08e-10 m/s^2. The expression is a proposed
+    normalisation, not a derivation of the fixed galactic A0.
     """
     return c * H_si / (2.0 * math.pi)
 
@@ -812,7 +815,8 @@ def a0_cosmological_scaling(H_z: float, H_0: float,
     """a0(z) = a0_0 * (H(z)/H0)^(1 - 1/pi).
 
     Origin: DFP II §7.1.
-    The cosmological scaling law.  Standard a0 = cH/(2pi) is
+    [E] Historical variable-scale hypothesis, in tension with constant A0.
+    The proposed a0 = cH/(2pi) is
     modified by hexagonal tiling suppression (H0/H)^(1/pi):
 
         a0(z) = [cH(z)/(2pi)] * (H0/H(z))^(1/pi)
@@ -933,23 +937,22 @@ def acceleration_from_velocity(v_squared, r_kpc):
 #  all algebraic identities exactly — including the logistic transition
 #  — by pure trigonometry.
 #
-#  Novel result: the MOND transition is an SU(2) rotation between
-#  the dual tetrahedra.  Acceleration x is the geometric readout
-#  of a spinor phase angle θ = 2 arctan(1/√x).
+#  [E] The spinor interpretation needs an independent physical argument.
+#  The change of variables θ = 2 arctan(1/√x) is algebraic.
 
 
 def complex_coupling_polynomial(K: int, theta: float) -> complex:
     """f(K, e^{iθ}) = (1 + K²) + K·e^{iθ} = (1+K²) + K·cos(θ) + iK·sin(θ).
 
     Origin: Analytic continuation of the discrete coupling polynomial.
-    The state parameter s = e^{iθ} lifts the three discrete states
-    to a continuous phase:
+    The phase s = e^{iθ} has unit modulus. Its real part passes
+    through the three labels. No phase gives s = 0. At K = 4:
         θ = 0   → s = +1  → f = 21  (TetA total)
         θ = π/2 → s =  i  → f = 17 + 4i  (Re f = f(4,0); equal shares at x = 1)
         θ = π   → s = -1  → f = 13  (TetB core)
 
     Real part: (1+K²) + K·cos(θ) spans the physical states {13, 17, 21}.
-    Imaginary part: K·sin(θ) is the conjugate momentum of the geometry.
+    Imaginary part: K·sin(θ). A momentum interpretation is exploratory.
     It vanishes at the pure parity states (θ = 0, π) and peaks at the
     transition midpoint (θ = π/2).
     """
@@ -994,7 +997,7 @@ def mu_spinor(theta: float) -> float:
 
     Boundary values:
         θ = 0:  μ = 1     (TetA share → 1, Newtonian)
-        θ = π/2: μ = 1/2  (equal shares, MOND transition)
+        θ = π/2: μ = 1/2  (equal shares)
         θ = π:  μ = 0     (TetB share → 1, deep field)
     The deep field is a regime of the exterior; it is not TetB,
     the throat interior.
@@ -1020,7 +1023,7 @@ def x_from_theta(theta: float) -> float:
     High acceleration (x → ∞) corresponds to θ → 0 (TetA share → 1).
     Low acceleration (x → 0) corresponds to θ → π (TetB share → 1,
     the deep field; not TetB itself).
-    MOND transition (x = 1) corresponds to θ = π/2.
+    equal-share ring (x = 1) corresponds to θ = π/2.
     """
     return 1.0 / math.tan(theta / 2.0) ** 2
 
@@ -1062,7 +1065,7 @@ def spinor_transition_rate(theta: float) -> float:
 
     The product μ(1-μ) measures simultaneous presence of both
     tetrahedral chambers.  In spinor form it equals (sin θ)²/4.
-    Peaks at θ = π/2 (the MOND ring) where μ(1-μ) = 1/4.
+    Peaks at θ = π/2 (the equal-share ring) where μ(1-μ) = 1/4.
 
     This is the squared imaginary part of the normalised complex
     coupling polynomial divided by K²:
@@ -1328,9 +1331,9 @@ def run_checks():
     for y in [0.01, 0.1, 1.0, 10.0, 100.0]:
         assert abs(dF_dy(y) - mu(math.sqrt(y))) < 1e-14, f"dF/dy != mu(sqrt(y)) at y={y}"
     assert abs(long_division_remainder(3.0)) < 1e-14, "long division identity fails"
-    # deep-MOND limit
+    # deep-field limit
     y_small = 1e-6
-    assert abs(aqual_energy_functional(y_small) / F_deep_mond_limit(y_small) - 1.0) < 0.01, "deep-MOND limit fails"
+    assert abs(aqual_energy_functional(y_small) / F_deep_mond_limit(y_small) - 1.0) < 0.01, "deep-field limit fails"
 
     # Coupling polynomial
     assert coupling_polynomial(4, +1) == 21, "f(4,+1) != 21"

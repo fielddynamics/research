@@ -33,7 +33,7 @@ Status tags used throughout this file (the same as GFD_COLES_NOTES.md):
   [D] derived: follows from the framework's stated assumptions
   [E] exploratory: a numerical correspondence or extension, not yet a derivation
   [O] observational: a comparison with data
-Formal proofs: 32 proofs, 2,336 scripted checks (plus 568 optional appendix checks in Proof 26), 18 machine-checked in Lean 4 (proofs/README.md).
+Start with GFD_BOOTSTRAP.md. The DAG registers 32 packages, 2,336 primary checks and 18 Lean 4 formalisations. Keep Proof 26’s 568 appendix checks separate.
 Strongest results:
   - [T+L] mu(x) = x/(x+1) selected premise by premise (exchange symmetry, screening, accelerations as strengths).
   - [O] SPARC (164 galaxies, 3284 points, no per-galaxy fit): scatter 0.181 dex, median residual within
@@ -356,7 +356,9 @@ Section 4 -- Structural states (structural)
   Eq(11): 21 - 17 = 17 - 13 = K            Structural identity
 
 Section 5 -- Gravitational constant [D] (premises: one alpha per coupling level; the combination rule, proposed)
-  Eq(12): G = (17/13) * alpha^21 * (hbar * c / m_e^2)
+  Eq(12): G_tree = (17/13) * alpha^21 * (hbar * c / m_e^2)
+          Proof 26 assumes source selection, common intensity and a long-wave action.
+          The proposed loop factor (1 + alpha/(2 pi)) is external.
 
 Section 6 -- Constitutive law (derived)
   Eq(13): sigma(x) = (x - 1) / (x + 1)    Share difference (Mobius); not the state label s

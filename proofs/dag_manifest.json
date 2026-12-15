@@ -4,6 +4,11 @@
   "author": "Stephen Nelson",
   "orcid": "0009-0008-6190-3269",
   "repository": "https://github.com/fielddynamics/research",
+  "unregistered_folders": [
+    "flywheel-aqual",
+    "frobenius-closure-cost",
+    "hadamard-gravity"
+  ],
   "expected_totals": {
     "proof_packages": 32,
     "primary_checks": 2336,
@@ -413,7 +418,7 @@
       "folder": "constitutive-law-exchange-symmetry",
       "title": "Uniqueness of mu(x) = x/(x+1) from Chamber Exchange Closure and Bilinearity",
       "status": "T+L",
-      "checks": 36,
+      "checks": 34,
       "lean": true,
       "lean_module": "ConstitutiveLaw",
       "lean_imports": [],
@@ -459,7 +464,7 @@
       "folder": "aqual-energy-functional",
       "title": "Closed-Form AQUAL Energy Functional F(y) = y - 2*sqrt(y) + 2*ln(1+sqrt(y)) and Convexity",
       "status": "T+L",
-      "checks": 32,
+      "checks": 24,
       "lean": true,
       "lean_module": "AqualEnergy",
       "lean_imports": [
@@ -609,7 +614,7 @@
       "folder": "sst-khronon-preferred-frame",
       "title": "Preferred-Frame Khronon Stability (beta=lambda=0) and Solar-System alpha_1 = alpha_2 = 0",
       "status": "T+L",
-      "checks": 24,
+      "checks": 32,
       "lean": true,
       "lean_module": "KhrononPreferredFrame",
       "lean_imports": [
@@ -640,7 +645,7 @@
       "folder": "sst-mountain-scale",
       "title": "Mountain Scale: Overlapping Jacobi Balayage, Telescoping Envelopes and Cassini Q_2 Bound",
       "status": "T+L",
-      "checks": 34,
+      "checks": 36,
       "lean": true,
       "lean_module": "MountainScale",
       "lean_imports": [

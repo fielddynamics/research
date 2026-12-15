@@ -1,6 +1,6 @@
 # Gravity Field Dynamics — Coles Notes
 
-*A condensed, LLM-oriented digest of every paper, letter, proof and manuscript in this repository, with the algebra written out. Companion to [`llms.txt`](llms.txt), which holds the rules and glossary; this file holds the content.*
+*A condensed, LLM-oriented digest of papers, letters, proofs and manuscripts in this repository, with the algebra written out. Companion to [`llms.txt`](llms.txt), which holds the rules and glossary; this file holds the content.*
 
 Stephen Nelson · Field Dynamics Research · fielddynamics.org · Last updated 2026-11-26
 
@@ -12,6 +12,8 @@ Stephen Nelson · Field Dynamics Research · fielddynamics.org · Last updated 2
 - **Paper keys.** I–XIII are the numbered Zenodo series (Jan–Mar 2026). L1, L2, L3 are the tetrad letters. CL is the constitutive-law letter, RAR the radial-acceleration-relation letter, DEC the decoding-mass letter, GRAM the Gram-matrix manuscript, TF the Tully–Fisher manuscript, ESS the GFD Essentials primer, A/B/C the algebraic papers, FY the closed-form energy-functional note, P-xxx the formal proofs in [`proofs/`](proofs/).
 - **Where to start.** §1 is the whole structure in one paragraph; §4.8 is the consolidated solve of $\mu(x)$; §12 lists what is open; §13 says how to check each claim. For a general reader, [`THE_MISSING_MASS.md`](THE_MISSING_MASS.md); for rules and glossary, [`llms.txt`](llms.txt).
 - **The series evolved.** Papers I–VI use the older "Distributed Field Processing (DFP)" vocabulary (Field Object, NET Field, Coupling Ports, Field Chamber) and lower-case $k$. Later work uses $K = 4$, $D = 3$ and the tetrad equation as the starting point. Where an early paper and a later letter derive the same result differently, the later letter is the curated statement.
+
+For the current dependency order and individual results see [the mathematical guide](GFD_BOOTSTRAP.md). The table covers registered packages. Counts exclude separate appendices and overlap across packages.
 
 ### The formal proofs (`proofs/`, index [`proofs/README.md`](proofs/README.md))
 
@@ -43,6 +45,12 @@ Stephen Nelson · Field Dynamics Research · fielddynamics.org · Last updated 2
 | P-flywheel (Proof 24) | `flywheel-tetrad-geometry/` | 65 | yes |
 | P-convergence (Proof 25) | `tetrad-flywheel-convergence/` | 297 | yes |
 | P-response (Proof 26) | `recursive-field-closure-response/` | 532 (+568 appendix) | yes (finite theorems) |
+| P27 | `collective-tetrad-settlement/` | 90 | — |
+| P28 | `isobar-error-floor/` | 33 | — |
+| P29 | `aqual-angular-geometry/` | 24 | — |
+| P30 | `orbital-connection-refinement/` | 38 | — |
+| P31 | `hadamard-vortex-return/` | 49 | — |
+| P32 | `shell-reflection-obstruction/` | 40 | — |
 
 The Lean formalisations import one another, so each chain is checked as a whole: P-forced → P-two-regions (half-space) → P-two-regions (scheme) → P-gram → P-walsh; P-forced → P-hadamard; P-exchange → P-aqual → (with the scheme) P-bimond; P-walsh + P-exchange → P-tugofwar → P-netfield → P-khronon → P-mountain → P-closure; P-forced → P-two-regions (half-space) → P-triforce → P-flywheel → P-convergence (all three built and axiom-audited on GitHub Actions, 26 November 2026); P-triforce → P-response (its 36 finite theorems; the physical premises are not formalised).
 

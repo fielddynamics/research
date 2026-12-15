@@ -80,8 +80,12 @@ def audit_files(manifest, proof_nodes, repo_root):
     if len(set(declared_folders)) != len(declared_folders):
         raise ValueError("Proof folder declarations must be unique.")
     disk_folders = {path.name for path in proofs_dir.iterdir() if (path / "README.md").is_file()}
-    if set(declared_folders) != disk_folders:
-        raise ValueError(f"Proof directory mismatch: {sorted(set(declared_folders) ^ disk_folders)}")
+    pending = manifest.get("unregistered_folders", [])
+    if len(set(pending)) != len(pending) or set(pending).intersection(declared_folders):
+        raise ValueError("Unregistered folders must be unique and outside the graph.")
+    expected = set(declared_folders).union(pending)
+    if expected != disk_folders:
+        raise ValueError(f"Proof directory mismatch: {sorted(expected ^ disk_folders)}")
 
     lean_nodes = [node for node in proof_nodes if node.get("lean")]
     modules = {node["lean_module"]: node for node in lean_nodes}
@@ -127,7 +131,8 @@ def main():
         output = {**totals, "proof_check_counts": "declared metadata"}
         if not args.skip_fs:
             imports, artifacts = audit_files(manifest, proof_nodes, REPO_ROOT)
-            output.update(direct_lean_imports=imports, research_artifact_references=artifacts)
+            output.update(unregistered_folders=manifest.get("unregistered_folders", []),
+                          direct_lean_imports=imports, research_artifact_references=artifacts)
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1
