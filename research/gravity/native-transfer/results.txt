@@ -1,0 +1,9 @@
+B-only all-port silent dimensions 5
+H36 characteristic polynomial lambda**5*(lambda - 3)*(lambda - 2)**5*(lambda + 1)*(lambda**3 - 7*lambda + 2)**3*(lambda**3 + 6*lambda**2 - 11*lambda - 24)*(lambda**4 + 2*lambda**3 - 19*lambda**2 - 4*lambda + 32)**3
+B and A circulation norms squared 6 6
+Scalar lateral response H^2 [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+Schur polar stiffness at 16 17208/1109
+Soft response (r,b,transverse,longitudinal) at u=1/2, k=2 (5/4, 3/4, 3/5, 5/11)
+Source origin first coefficient -I
+Active second coefficients [3, 3, 3, 3]
+B lateral third coefficient I/3

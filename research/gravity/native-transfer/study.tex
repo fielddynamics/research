@@ -1,0 +1,339 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Eight vortices, one core, one throat},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 35 routing study}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad RESEARCH 19}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Gravity research \quad / \quad Walsh contrasts and gravitational coupling}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\tagline}[1]{\textcolor{rust}{\sffamily\bfseries #1}}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\ii}{\mathrm i}
+\titleline{Eight vortices, one core, one throat}
+\tagline{Study 19 \quad What counts as crossing?}
+
+Imagine a drain at the centre of a circulating fluid. Moving a pattern from one side of the flow to the other does not tell us how much fluid went down the drain. To answer that question we must measure the flow across the outlet. The distinction changes how we read Study 18.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small]
+\foreach \a/\b/\c in {112.5/B1/rust,157.5/B2/rust,202.5/B3/rust,247.5/B4/rust,67.5/A1/sea,22.5/A2/sea,337.5/A3/sea,292.5/A4/sea}{
+\draw[->,thick,\c] (\a:2.17)--(\a:1.32);
+\draw[thick,\c,fill=\c!7] (\a:2.65) circle (.43);
+\node[\c] at (\a:2.65) {\b};}
+\fill[ink!6] (0,0) circle (1.15);
+\draw[->,very thick,ink] (40:1.15) arc(40:365:1.15);
+\node[align=center] at (0,0) {Collective\\core vortex};
+\draw[->,line width=1.3pt,ink] (1.22,0)--(4.55,0);
+\node[above] at (3,0) {One outlet};
+\node[draw=ink,rounded corners,align=center,minimum height=1cm] at (5.75,0) {Flux\\$6/5$};
+\node[align=left,anchor=west] at (3.42,2.05) {\textcolor{rust}{Four TetB rings}\\\textcolor{sea}{Four TetA rings}};
+\node[align=left,anchor=west] at (3.42,-2.05) {Each feeds $3/20$\\at unit drive.};
+\end{tikzpicture}
+
+{\small Flow balance for the open-cell witness. Ring positions are schematic.\\
+The labels identify the original lateral tiles. The arrows show net inward current.}
+\end{center}
+
+\sub{The collective vortex is already in the model}
+The eight constituent vortices drive circulation on twelve bonds among the eight central triangles of the octahedron. This shared circulation is the core vortex. Counting it as a ninth circulation does not require adding a ninth independent oscillator. A zero at the scalar centre $O$ says nothing on its own about whether this core is turning.
+
+\sub{Two measurements that can disagree}
+The \textbf{TetA share} counts squared amplitudes on sixteen named tiles. The \textbf{outlet flux} measures how quickly the open cell loses that quantity through the central triangles. The closed Stage IX matrix in Study 18 has no external outlet. Its cross terms can move a pattern between the two tile lists. Interpreting those terms as independent physical passages would contradict the single Field Origin premise in the flywheel geometry paper.
+
+\sub{The decisive control}
+Remove only the twelve lateral links between chambers, retaining the central interface. Every balanced pattern on page 2 now stays in its starting chamber. When we instead model the entire cross interaction by one nonlinear vertex, those patterns alone cannot switch it on. With a driven core the pattern can reappear in TetA while leaving the outlet flux unchanged. Page 8 constructs this example and states the required assumptions.
+
+\sub{What would a receiver measure?}
+If the throat is the only input to a receiver with no other gains or losses, the difference between two experiments must satisfy
+\[
+ \Delta N_{\rm rec}(t)-\Delta N_{\rm rec}(0)=\int_0^t\Delta F_{\rm throat}(\tau)\,d\tau .
+\]
+For the same initial receiver and the same flow, the difference is zero at every time. The extra oscillation on the TetA tiles therefore cannot count additional inventory delivered to that receiver.
+\newpage
+\titleline{What moves when the ports stay quiet?}
+\tagline{Study 19 \quad Questions 1, 4 and 10 \quad The unchanged cell}
+
+Study 18 sent a signed pattern from TetB to TetA without a signal at the eight filtered ports. Was that an accident of how the pattern was loaded? We can set the loader aside and find \emph{every} TetB preparation that keeps these ports quiet. Five independent patterns survive. Each transfers completely, even while the scalar and three polar site coordinates remain zero.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\foreach \x/\name/\a/\b in {0/TetB/1/0,5.3/Both chambers/0.5/0.5,10.6/TetA/0/1}{
+\begin{scope}[shift={(\x,0)}]
+\draw[ink!35] (0,0) rectangle (4,0.5);
+\fill[rust] (0,0) rectangle (4*\a,0.5);
+\fill[sea] (4*\a,0) rectangle (4,0.5);
+\node[above] at (2,.54) {\name};
+\end{scope}}
+\foreach \x/\t in {2/0,7.3/{\pi/4},12.6/{\pi/2}}{\node at (\x,-.4) {$t=\t$};}
+\draw[->,ink] (4.2,.25)--(5.1,.25);
+\draw[->,ink] (9.5,.25)--(10.4,.25);
+\node[ink] at (7.3,-1.04) {Squared amplitude on the original tiles \quad
+\textcolor{rust}{TetB $\cos^2t$}\qquad \textcolor{sea}{TetA $\sin^2t$}};
+\end{tikzpicture}
+\end{center}
+
+\sub{Find the patterns before choosing the input}
+The Stage IX Hamiltonian $H$ acts on two sets of 16 tiles and four origin coordinates. We use $\ii\dot\psi=H\psi$ in model units. Each port adds three lateral amplitudes to six times a central tile amplitude. The central tiles belong to the opposite tetrahedron from the three laterals. Thus for a TetB-only start, silence at the first four ports forces all four TetB central amplitudes to vanish.
+
+Index the remaining twelve amplitudes by a vertex $i$ and the other vertex $j$ omitted from its face. Let $x_{ij}$ denote these entries, with $x_{ii}=0$. Let $B$ and $A$ insert them on the respective lateral sites. With $C$ the eight port rows, direct multiplication gives
+\[
+ C Bx=\mat{0\\x\one},\qquad (C H Bx)_{1:4}=-7x^\top\one .
+\]
+Silence and its first derivative therefore require zero row and column sums. Of the eight constraints, exactly seven are independent. To see sufficiency, put $v=Bx$ and $w=-A x^\top$ with those sums zero. The actual bonds give $Hv=Hw=v+w$, with $Cv=Cw=0$. Consequently
+\[
+ H(v-w)=0,\quad H(v+w)=2(v+w),\qquad
+ \psi(t)=e^{-\ii t}(\cos t\,v-\ii\sin t\,w).
+\]
+Each eigenvalue has multiplicity five. The two eigenspaces exhaust the ten coordinates of this motion. A single eigenstate only changes phase. Transfer comes from their relative phase.
+
+\sub{Where does the current go?}
+The edge current into site $i$ is $j_{i\gets j}=2H_{ij}\Im(\bar\psi_i\psi_j)$. Summing it over all sites of TetA cancels internal bonds. For a unit start the effective cross terms supply $\sin 2t$ and every scalar and polar site bond supplies zero. The vanishing scalar is consistent with continuity. The conserved quantity is total squared norm. Page 7 separates this symmetry from chamber exchange.
+
+\begin{center}
+\begin{tikzpicture}[x=1.52cm,y=.97cm,font=\sffamily\small]
+\node[anchor=east,rust] at (-.55,1) {TetB};
+\node[anchor=east,sea] at (-.55,0) {TetA};
+\foreach \p/\fromtile/\totile in {0/19/12,1/20/8,2/23/11,3/24/4,4/27/7,5/28/3}{
+\node[fill=rust!12,minimum width=9mm] at (\p,1) {\fromtile};
+\node[fill=sea!12,minimum width=9mm] at (\p,0) {\totile};
+\draw[ink,thick,->] (\p,.71)--(\p,.29);}
+\node[draw=ink!50,align=center,rounded corners] at (7,.5) {Centre sites\\zero current};
+\end{tikzpicture}
+
+{\small The six effective cross terms carrying current in the linear model of Study 18, by site number.
+Each carries $\sin(2t)/6$ for the first half-period of a unit start. Arrows give the positive direction.}
+\end{center}
+\newpage
+\titleline{What can the input and the detector decide?}
+\tagline{Questions 3 and 5 \quad Symmetry and scalar work}
+
+An observer can miss a real transfer. To understand why, separate the preparation that puts an address on a tile from the measurement that combines tiles into one number.
+
+\sub{The smallest preparation depends on what must move}
+Here a loader is a real linear map from 64 words $ijk$ to TetB lateral amplitudes. We minimize the dimension of its image and require simultaneous relabelling by all of $S_4$, including reflections. These hypotheses matter. We ask for silence on the whole image when the second or third row applies.
+
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Requirement & Minimum & Example\\
+\midrule
+Some transfer & 1 & Put the same total on every lateral\\
+Transfer with all ports silent & 2 & Symmetric, balanced pairs\\
+Include the Study 18 circulation & 3 & Oriented, balanced pairs\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first row works because the cross-chamber block of $H$ acts nontrivially on the uniform vector. For the other rows let $V$ denote the space of balanced arrays on page 2. Transposition splits it into symmetric and antisymmetric parts of dimensions two and three. Here is a short minimality check. Each column is a conjugacy class of $S_4$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Class & identity & $(12)$ & $(12)(34)$ & $(123)$ & $(1234)$\\
+Size & 1&6&3&8&6\\
+\midrule
+Symmetric &2&0&2&$-1$&0\\
+Antisymmetric &3&$-1$&$-1$&0&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Count fixed unordered pairs, using a minus sign for a reversed antisymmetric pair. Then subtract the character of the row sums, which span four coordinates in the symmetric case and three zero-sum coordinates in the antisymmetric case. Each row has class-weighted sum of squares 24. Hence each piece is irreducible, so an invariant image containing a nonzero circulation contains all three dimensions of its orbit span.
+
+For attainment, sum the last letter at each prefix $ij$ with $i\ne j$, then project orthogonally onto either piece. Both steps respect relabelling. Study 18's signed input $Y$ gives twice the unit-edge circulation around $1,2,3$. Its odd part can reach lateral tiles even when any equivariant filtered read kills it. A nonnegative pattern with zero row sums must vanish.
+
+\sub{Three operations pass the gradient test}
+On the eight inner rotation triples let $U$ be contact exchange, trigram exchange or the signed contact operation from frame parity. Each is a symmetric involution with four positive and four negative directions. Each gives $13+4+4s$ after adding the outer contrasts. Writing $P=(I+U)/2$, all three satisfy
+\[
+ \nabla_z\big[\|Pz\|-\log(1+\|Pz\|)\big]=\frac{Pz}{1+\|Pz\|}.
+\]
+The derivative extends to zero. A specified work metric can distinguish them. On the 24 inner words the prefix loader $L$ satisfies $L^\top L=I+U_{\rm contact}$ because two words share a tile precisely when their first two letters agree. Choosing that squared tile norm supplies extra information.
+\newpage
+\titleline{A finer cell can carry less across}
+\tagline{Question 2 \quad Two limits with the same coarse Hamiltonian}
+
+Divide each original triangular tile into $n^2$ children by $d$ midpoint refinements, where $n=2^d$. There are $32n^2+4$ sites. Extend the one-step shared-edge model by giving each tile an internal graph Laplacian of strength $\kappa_n$. Across an old edge connect each matching pair of children by $-n$. Spread each old origin link $h$ across the corresponding tile with weight $h/n$ per child. These are choices of dynamics.
+
+Let $E$ put $1/n$ of a tile amplitude on each child and leave the origin intact. Then $E^\top E=I$ and $E^\top H_n E=H$. Indeed the constant profile kills the internal Laplacian and the $n$ contributions on a shared edge sum to $-1$ after compression. The following experiment starts from the normalized Study 18 circulation at $\kappa_n=1$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.72cm,font=\small\sffamily]
+\node[anchor=west] at (0,6.2) {Sites};
+\node[anchor=west] at (2,6.2) {TetA share at $t=\pi/2$};
+\node[anchor=east] at (14.4,6.2) {Detail rate squared};
+\foreach \y/\size/\val/\lab/\rate in {5/36/1/100/0,4/132/.607848/60.785/5,3/516/.108456/10.846/15,2/2052/.026798/2.680/35,1/8196/.005218/0.522/75,0/32772/.001219/0.122/155}{
+\node[anchor=east] at (1.4,\y) {\size};
+\fill[sea!10] (2,\y-.26) rectangle (9,\y+.26);
+\fill[sea] (2,\y-.26) rectangle (2+7*\val,\y+.26);
+\node[anchor=east] at (11,\y) {\lab\%};
+\node[anchor=east] at (13.6,\y) {\rate};}
+\end{tikzpicture}
+\end{center}
+
+\sub{The first loss of a uniform profile is exact}
+For every unit TetB start $v$ from page 2,
+$\|(H_n E-EH)v\|^2=5(n-1)$.
+For a receiving tile write $a_e$ for the sum of neighboring amplitudes along each of its three old edges. Before compression each edge contributes to $n$ children. Two different edges overlap at one corner child. Subtracting the squared coarse sum cancels all cross terms, leaving $(n-1)\sum_e|a_e|^2$. Each occupied lateral has two edges facing single laterals and one shared by three other tiles. At that edge it is the only populated sender. Hence the summed coefficient is $2+3=5$. This instantaneous rate measures excitation of unequal child amplitudes.
+
+\sub{Two fixed-time limits}
+\textbf{Fixed strength.} Set the boundary children of $Ev$ to zero. The difference has norm $O(n^{-1/2})$, since only $O(n)$ of $n^2$ children per tile are removed. Cross-edge and origin terms now vanish on this truncated state. The internal Laplacian acts only on the removed difference and has bounded norm. Unitarity bounds the change from $Ev$ by $O((1+|t|)/\sqrt n)$. Thus the TetA share tends to zero.
+
+\textbf{Strong locking.} Take $\kappa_n=n^7$ as a sufficient example. In coarse and orthogonal detail coordinates write $H_n=\left(\begin{smallmatrix}H&R^\top\\R&D\end{smallmatrix}\right)$. Bounded degree gives $\|R\|=O(n)$. On each connected tile the detail gap is at least $n^{-4}$ before scaling, by bounding every pair difference along a path of length at most $n^2$. Thus $D\ge n^3-O(n)$. For $p=e^{-\ii Ht}v$, the trial solution $(p,-D^{-1}Rp)$ has initial error $O(n^{-2})$ and equation residual $O(n^{-1})$. Integrating the residual gives convergence to the original oscillation on bounded time intervals.
+\newpage
+\titleline{What would it take to obtain settlement?}
+\tagline{Questions 6 and 7 \quad Linear response and the drained share}
+
+The transfer on page 2 describes reversible motion. The equilibrium law $q_*(z)=z/(1+\|z\|)$ describes the response to an applied field. If we double the initial amplitudes, every linear refinement doubles its output. Any pointwise limit with linear preparation and readout retains this property. A saturating response needs an extra step.
+
+\sub{What the cell supplies before a vacancy is added}
+Take the positive quadratic form $\lambda I-H$ at $\lambda>13$, above the largest absolute row sum. This static probe is a choice. Let $T$ be the tile block of $H$ and $Q$ its three columns from polar origin coordinates to tiles. Exact multiplication gives
+\[
+ (T^3+2T^2-11T+4I)Q=0,\qquad
+ Q^\top (I,T,T^2)Q=(8I,-8I,72I)
+\]
+where the second equality lists three moments. The scalar column is orthogonal to the same three blocks. Eliminating the tiles therefore gives an isotropic polar stiffness
+\[
+ \lambda I-Q^\top(\lambda I-T)^{-1}Q
+ =\left(\lambda-\frac{8(\lambda^2+\lambda-4)}{\lambda^3+2\lambda^2-11\lambda+4}\right)I .
+\]
+The three moments determine the inverse on the span of $Q,TQ,T^2Q$ by the cubic. In four face coordinates the normalized tetrahedral matrix $S$ with rows $(\pm1,\pm1,\pm1)/2$ of positive sign product gives $SS^\top=I-\one\one^\top/4$. This already couples different faces. Its gain is independent of drive amplitude.
+
+\sub{A controlled test of a soft vacancy}
+Normalize the polar stiffness to one. Let $u\in[0,1)$ be an occupied fraction with vacancy $1-u$. Set $b=\|q\|$, $r=\|z\|$ and add a finite penalty $k>0$,
+\[
+ {\cal E}=\half b^2-z^\top q + F(u)+\tfrac k2(b-u)^2,\quad
+ F(u)=-u-\log(1-u)-\half u^2 .
+\]
+We chose $F$ to reproduce the settlement cost when $u=b$. For a given $b$, alignment minimizes the work term. The remaining function of $(b,u)$ is strictly convex because $F''\ge0$ and the two quadratic terms together are positive definite. With $g=F'=u^2/(1-u)$ its minimizer and response for $r>0$ satisfy
+\[
+ b=u+g/k,\quad r=b+g,\qquad
+ \chi_\perp=b/r,\quad \chi_\parallel=\frac{1+g'/k}{1+g'/k+g'} .
+\]
+The four-face derivative is $S[\chi_\perp I+(\chi_\parallel-\chi_\perp)\hat z\hat z^\top]S^\top$. At $k=2$, $u=1/2$, $r=5/4$, the eigenvalues are $3/5,5/11$. Exact settlement gives $4/9,16/81$. At high drive $b/r\to1/(1+k)$ for finite $k$. Only the hard limit of this family recovers the target at every drive. This example tests a particular added interaction.
+
+\sub{The average cannot fix the units}
+A full transfer period gives $\langle\sin^2 t\rangle=1/2$. This agrees with $1-\mu(x)=1/(1+x)$ only at $x=1$. A clock weighted by the field would have to satisfy $\langle\cos 2t\rangle_x=(x-1)/(x+1)$. That condition describes the required input to the clock. Neither its dynamics nor a conversion to acceleration follows from the mean.
+\newpage
+\titleline{Can torsion carry the silent motion?}
+\tagline{Question 8 \quad An explicit local realization}
+
+Yes, as a prescribed connection. We can encode all five transferring patterns and both quadratures of each one. This construction distinguishes the ability to represent a motion from a field equation that would make the motion happen.
+
+\sub{From tiles to a tensor and back}
+For a real balanced pattern $a$, remove the phase $e^{-\ii t}$ and multiply the TetA component by $\ii$. The resulting real coordinates are $x=a\cos t$ on TetB and $y=-a^\top\sin t$ on TetA. Both arrays have zero row and column sums. Assign to each of the 24 independent components of a torsion tensor, antisymmetric in its final two indices,
+\[
+ T^i{}_{ij}=x_{ij}\quad(i\ne j),\qquad
+ T^i{}_{jk}=y_{ij}-y_{ik}\quad(i,j,k\text{ distinct}).
+\]
+There is no summation over $i$. The first twelve entries carry $x$. For each fixed $i$ the three remaining differences recover the three row entries of $y$ because they sum to zero,
+\[
+ y_{ij}=\tfrac13\sum_{k\ne i,j}T^i{}_{jk}.
+\]
+In the unit wedge basis the squared coefficient norm is $\|x\|^2+3\|y\|^2$. The factor three comes from the pair differences of a zero-sum triple. Thus even this reversible map needs a normalization choice before a tensor norm could stand for transferred inventory.
+
+\begin{center}
+\begin{tikzpicture}[font=\small\sffamily]
+\node[fill=rust!10,minimum width=3.6cm,minimum height=1.2cm,align=center] (a) at (0,0) {TetB and TetA\\5 + 5 coordinates};
+\node[fill=sea!10,minimum width=3.7cm,minimum height=1.2cm,align=center] (b) at (5.1,0) {Torsion\\24 component slots};
+\node[fill=ink!9,minimum width=3.65cm,minimum height=1.2cm,align=center] (c) at (10.2,0) {Connection\\along 12 edges};
+\draw[<->,thick,ink] (a)--(b);
+\draw[->,thick,ink] (b)--(c);
+\end{tikzpicture}
+\end{center}
+
+\sub{Why the restriction matters}
+The encoding commutes with all label permutations before fixing the metric. There is no such equivariant bijection from two \emph{unrestricted} lateral arrays onto the 24 torsion components. A transposition has trace four on those two arrays and zero on torsion. Study 18's full 24-coordinate Hadamard map starts instead with the distinct-letter words, which transform differently. Either construction requires us to specify what the coordinates mean.
+
+\sub{Metric compatibility on the stellated octahedron}
+Place the two tetrahedra at opposite sets of alternating cube vertices in a spatial slice of a coordinate patch with $\eta=\diag(-1,1,1,1)$. Extend $T$ uniformly over space at each time and lower its first index with $\eta$. Use the coordinate convention $K_{abc}=\eta(e_a,\nabla_{e_b}e_c)$ and set
+\[
+ 2K_{abc}=T_{abc}-T_{bca}+T_{cab}.
+\]
+Substitution gives $K_{abc}=-K_{cba}$ and $K_{abc}-K_{acb}=T_{abc}$. Along each straight edge of displacement $d$, $G^a{}_c=\eta^{af}K_{fbc}d^b$ satisfies $G^\top\eta+\eta G=0$, so $\exp(-G)$ preserves the metric. We check all twelve edges. Silence follows after decoding and applying the native ports. A gravitational detector of torsion would need its own specified coupling.
+\newpage
+\titleline{Which signal appears first?}
+\tagline{Questions 4, 9 and 10 \quad A source test and its control}
+
+\sub{A quiet scalar and a quiet port are different tests}
+Start with any TetB lateral state $Bx$. There is no direct hop to the scalar coordinate $0$. There are two length-two paths per site, with equal products of bond weights. Consequently
+\[
+ \psi_0(t)=-t^2\sum_{i\ne j}x_{ij}+O(t^3).
+\]
+Every nonempty nonnegative load has this quadratic onset. Its net scalar inflow, $d|\psi_0|^2/dt$, begins at $4t^3|\sum x_{ij}|^2$. For signed or complex data a zero sum keeps the scalar quiet for all time. The reason is that tetrahedral relabellings act transitively on lateral sites and fix the scalar. Each row $e_0^\top H^k B$ is therefore constant. Silence at all ports additionally requires the separate row and column balances of page 2.
+
+\sub{Two ways to couple a weak source}
+A Newtonian source vertex has yet to be specified. As a test of a scalar drive, switch on a constant additive term $\ii\dot\psi=H\psi+\epsilon e_0$ at time zero. Use the unnormalized unit-edge circulation of page 3. Differentiating at $\epsilon=0$ gives
+\[
+ \partial_\epsilon\psi=-\ii t e_0-\tfrac12 t^2 H e_0+
+ \tfrac{\ii}{6}t^3 H^2e_0+O(t^4).
+\]
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Response per unit source & Leading term\\
+\midrule
+Scalar amplitude & $-\ii t$\\
+Each unnormalized filtered port & $3t^2$\\
+Each lateral amplitude & $\ii t^3/3$\\
+Current into tile 23 from tile 30 & $-2t^3/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The indicated TetB bond has $H_{23,30}=-1$ and initial amplitudes $1,0$. The ordering is for coherent amplitudes and a local current. The source-induced change in the \emph{total} TetA squared norm has no linear term in $\epsilon$, because the forced response is uniform on its laterals and the free motion sums to zero there. For the control $H+\epsilon e_0 e_0^\top$, the perturbation annihilates the whole transfer space. All responses vanish.
+
+\sub{What is conserved?}
+The undriven cell has a continuous phase symmetry. Its norm satisfies the local continuity law on page 2. Exchanging chambers, fixing the scalar and negating the polar triple gives an involution $X$ commuting with $H$. A discrete exchange alone has no infinitesimal Noether generator. In this linear model the continuous family $\exp(-\ii\theta X)$ also commutes with $H$, so $\langle X\rangle$ is conserved. The difference of chamber populations fails to commute with $H$. Neither conserved charge makes origin flux equal the rate of TetA occupation.
+
+\tagline{Implication for Proof 35.} The cell supports exchange without guaranteeing registration. A quantitative gravity model still needs a physical preparation, a detector and an independently specified coupling to the field. The accompanying scripts and tables reproduce these tests.
+\newpage
+\titleline{A single interaction with a driven core}
+\tagline{Reanalysis \quad The outlet and the registered time faces}
+
+\sub{Close the putative shortcut}
+Write a chamber as $(x,y)$ with twelve lateral and four central coordinates. Let $R$ take row sums, $T$ transpose lateral arrays and $D=[I_{12}\ \ R^\top]$. The uniform Stage IX cross block is exactly
+\[
+ K=-D^\top T D,\qquad \operatorname{rank}K=12.
+\]
+Thus 48 nonzero entries can factor through \emph{one} registered interface carrying twelve complex amplitudes. This applies to these uniform weights. It does not assign twelve spatial openings. If instead we require every exchange to visit a central triangle, delete just the $-T$ lateral block and its adjoint. For every pattern on page 2 the cut Hamiltonian gives $H_{\rm cut}v=v$. No transition occurs. A central coupling that reads only vanishing sums cannot recruit that pattern.
+
+\sub{Reproduce the open flywheel}
+Let $P$ remove the mean on each set of four central tiles and vanish elsewhere. With $\gamma=1/2$ the Stage VIII boundary has flux $F=2\gamma\|P\psi\|^2$. For the unit drive $f$ of that study, the steady state $s$ satisfies $(2I-H+\ii\gamma P)s=f$. The scalar and polar site amplitudes are zero, so the 33-site solution also works in 36 coordinates. Direct evaluation gives
+\[
+ F(s)=8(3/20)=6/5,\qquad \|\text{core angular moment}\|=8/15 .
+\]
+The eight inputs sum to the entire exported current. This driven loss model uses one outlet with internal directional channels. It does not determine the destination of a physical drain.
+
+\sub{Activate one candidate nonlinear vertex}
+Write $V$ for the two off-diagonal chamber blocks $K,K^\top$ and $H_0=H-V$. Adopt the aperture study's gain at scale one, here applied to the uniform cell. Let $c_0=59/308$,
+\[
+ u=\psi^\dagger V\psi/2,\quad g(u)=2u/(c_0+|u|),\quad
+ \ii\dot\psi=(H_0+g(u)V-\ii\gamma P)\psi+\rho f e^{-2\ii t}.
+\]
+The separate origin coordinates remain zero throughout these examples. With zero drive and only $v$ present, $u=0$ and the state is $e^{-\ii t}v$. In contrast $u(s)=611/480$. Choose $\rho^2=c_0/u(s)=7080/47047$ to make the gain unity. Then, for any constant $\epsilon$,
+\[
+ \psi(t)=\rho e^{-2\ii t}s+\epsilon e^{-\ii t}(\cos t\,v-\ii\sin t\,w)
+\]
+is exact. The added pattern is orthogonal to the background in each chamber because its row and column sums vanish. Its two components are in quadrature, so its own real overlap vanishes too. Hence $u=c_0$ throughout. For unit $v$, TetA gains $|\epsilon|^2\sin^2t$ above its background while $F$ remains $8496/47047$. The contrast contributes zero additional outlet flow.
+
+\tagline{Scope.} The drive was chosen to match a known solution. Identifying the nonlinear exchange current with outgoing physical flux would require a receiver and an independent balance law. The derivation supplies neither a second physical passage nor a gravitational calibration.
+\end{document}

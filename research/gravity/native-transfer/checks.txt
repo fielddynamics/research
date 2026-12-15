@@ -1,0 +1,43 @@
+test_24_decode (test_native.Connection.test_24_decode) ... ok
+test_25_leg_action (test_native.Connection.test_25_leg_action) ... ok
+test_26_metric (test_native.Connection.test_26_metric) ... ok
+test_27_edges (test_native.Connection.test_27_edges) ... ok
+test_01_necessity (test_native.Native.test_01_necessity) ... ok
+test_02_sufficiency (test_native.Native.test_02_sufficiency) ... ok
+test_03_spectral_exhaustion (test_native.Native.test_03_spectral_exhaustion) ... ok
+test_04_independent_preparation (test_native.Native.test_04_independent_preparation) ... ok
+test_05_scalar_taylor (test_native.Native.test_05_scalar_taylor) ... ok
+test_06_all_powers (test_native.Native.test_06_all_powers) ... ok
+test_07_exchange_charge (test_native.Native.test_07_exchange_charge) ... ok
+test_08_continuity (test_native.Native.test_08_continuity) ... ok
+test_15_compression (test_native.Refinement.test_15_compression) ... ok
+test_16_detail_growth (test_native.Refinement.test_16_detail_growth) ... ok
+test_17_fixed_coupling (test_native.Refinement.test_17_fixed_coupling) ... ok
+test_18_stiff_control (test_native.Refinement.test_18_stiff_control) ... ok
+test_09_gradients (test_native.Registration.test_09_gradients) ... ok
+test_10_work_metric (test_native.Registration.test_10_work_metric) ... ok
+test_11_rank_one (test_native.Registration.test_11_rank_one) ... ok
+test_12_minimality (test_native.Registration.test_12_minimality) ... ok
+test_13_equivariance (test_native.Registration.test_13_equivariance) ... ok
+test_14_oriented_loader (test_native.Registration.test_14_oriented_loader) ... ok
+test_19_native_cubic (test_native.Response.test_19_native_cubic) ... ok
+test_20_schur (test_native.Response.test_20_schur) ... ok
+test_21_penalty (test_native.Response.test_21_penalty) ... ok
+test_22_hard_limit (test_native.Response.test_22_hard_limit) ... ok
+test_23_average (test_native.Response.test_23_average) ... ok
+test_28_first_terms (test_native.Source.test_28_first_terms) ... ok
+test_29_bond_current (test_native.Source.test_29_bond_current) ... ok
+test_30_controls (test_native.Source.test_30_controls) ... ok
+test_31_one_interface (test_throat.Throat.test_31_one_interface) ... ok
+test_32_only_inner_route (test_throat.Throat.test_32_only_inner_route) ... ok
+test_33_empty_partner (test_throat.Throat.test_33_empty_partner) ... ok
+test_34_driven_eight (test_throat.Throat.test_34_driven_eight) ... ok
+test_35_cut_balance (test_throat.Throat.test_35_cut_balance) ... ok
+test_36_operating_point (test_throat.Throat.test_36_operating_point) ... ok
+test_37_exact_superposition (test_throat.Throat.test_37_exact_superposition) ... ok
+test_38_vertex_rate (test_throat.Throat.test_38_vertex_rate) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.966s
+
+OK

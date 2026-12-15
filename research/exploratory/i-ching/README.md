@@ -30,6 +30,10 @@ Study 17 follows a signed channel through all three Walsh sweeps by taking the f
 
 Study 18 tests the two probes from the [TetB atlas](tetb-coordinates/). Under an explicit loading rule the filtered signals recover the four inner trigram-exchange sums. One signed difference transfers completely between chambers while remaining invisible at the ports.
 
+**[Eight vortices, one core, one throat](../../gravity/native-transfer/)** · [Eight-page report](../../gravity/native-transfer/study.pdf) · [Refinement results](../../gravity/native-transfer/refinement.csv)
+
+Study 19 finds all five independent silent patterns in the native cell. The oriented trigram contrast of Study 18 occupies one of them. On a driven eight-vortex background this contrast changes the recorded TetA occupation with exactly zero extra outlet flux. The model gives no evidence of a second physical passage.
+
 **[Tetrix synthesis](tetrix-synthesis/)** · [Eight layers, 21 gates and the test at 192](tetrix-synthesis/Tetrix-synthesis.pdf) · [38 study summaries](tetrix-synthesis/trials.csv)
 
 **[The 21 gates of the hexagram register](tetrix-gates/)** · [Illustrated study](tetrix-gates/Hexagrams-and-MeV.pdf) · [Python checks](tetrix-gates/gates.py)
