@@ -1,0 +1,30 @@
+01  PASS  Alternating corners partition the cube
+02  PASS  Eight vertices, twelve edges and eight faces
+03  PASS  Constant z, y, x edge pairs in the marked table
+04  PASS  Geometric inversion exchanges the chamber halves
+05  PASS  Neutral trace and signed endpoints
+06  PASS  Eight independent records give 137, one shared record gives 18
+07  PASS  Proof 35 field generator and scalar at step 21
+08  PASS  Two clocks distinguish all exponents
+09  PASS  The eighth power fixes the first clock and reverses the second
+10  PASS  One fixed label and four reflected pairs per group
+11  PASS  The norm is constant exactly within one group
+12  PASS  Norm labels reproduce the seven marked cube rows
+13  PASS  Each direction has exactly the three scalar copies
+14  PASS  Every step-three circuit visits every group
+15  PASS  Advancing a field exponent by one can break reflection pairing
+16  PASS  Hadamard row orthogonality
+17  PASS  Theorem 1, all 784 Gram entries
+18  PASS  Theorem 2, all 784 Gram entries
+19  PASS  Correct row totals can cost four times the minimum
+20  PASS  Transferring a share has quadratic penalty coefficient two
+21  PASS  Proposition 4, every signed comparison advances by one
+22  PASS  Routing alone has two circuits
+23  PASS  Theorem 5, adding inversion is transitive
+24  PASS  A routing invariant can fail chamber exchange
+25  PASS  Exact balancing on every basis input
+26  PASS  Twice the edge stiffness gives a stationary cost of 1/22
+27  PASS  Subdividing a fixed length leaves its stiffness unchanged
+28  PASS  Shortfall of 2.08 ppm overall and 0.79 percent of the fraction
+
+28/28 exact checks passed.

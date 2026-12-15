@@ -1,0 +1,292 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[margin=21mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Geometry of Field Closure}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 36}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Research draft \quad / \quad The Geometry of Field Closure}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\begin{document}
+\color{ink}\raggedbottom
+\setlength{\emergencystretch}{2em}
+\pdfbookmark[0]{The Geometry of Field Closure}{section1}
+\titleline{The Geometry of Field Closure}
+\begingroup
+\fontsize{10.4}{12.4}\selectfont
+\abovedisplayskip=5pt\belowdisplayskip=5pt
+\sub{1\quad The fraction beyond 137}
+The fine-structure constant $\alpha$ measures the strength of electromagnetic interactions. At low energy its inverse is about 137.036. In his \href{https://github.com/fielddynamics/research/blob/953376f7895c96a7bd8d4c78d4ea0b900def8e7b/papers/07-dual-tetrad-topology-field-origin/v7/not\%20needed\%20technical\%20notes/Why\_the\_Fine-Structure\_Constant\_Governs\_Gravitational\_Coupling.pdf}{\textcolor{sea}{fine-structure note}}, Stephen Nelson asks whether the whole number and the small fraction come from two features of the same geometry. How many interactions can the structure register? What does it cost to complete one turn through its parts?
+
+The proposed count gives 137. The original two tetrahedra have 28 parts between them. The reciprocal of 28 is close to the fraction left over.
+
+\[
+\begin{aligned}
+\alpha^{-1}_{\rm CODATA}-137&=0.035999177\\
+1/28&=0.035714286\ldots
+\end{aligned}
+\]
+\textbf{Why should counting 28 parts give a reciprocal?} Imagine twisting a rod. A full turn concentrated in a short section strains it much more than the same turn spread along its length. If 28 equal sections can share the twist and each section stores energy in proportion to the square of its twist, the least energy is exactly one twenty-eighth of the energy needed to put the entire twist into one section.
+
+That result gives us a precise question about the field. Does its geometry furnish 28 sections with that response? We will first count the parts, then prove the energy ratio under explicit assumptions. The last section explains what an electromagnetic measurement would still have to establish.
+
+\sub{2\quad Four faces give sixteen pairings}
+Take a cube and colour alternate corners blue and orange. Connect every pair of blue corners to obtain a tetrahedron called TetA. The orange corners give its inverted partner, TetB. The two interlocking tetrahedra form the stellated octahedron. Each has four faces and four vertices.
+
+\par\medskip{\centering\includegraphics[page=1,width=.89\linewidth]{figures.pdf}\par}
+{\small \textbf{Figure 1.} The two tetrahedra occupy opposite sets of cube corners. The last view puts them back in the same cube. Their common centre is the Field Origin in Gravity Field Dynamics (GFD).\par}
+
+Give the faces of each tetrahedron the names A, B, C and D. Pick face A on TetA. Its possible partners on TetB are A, B, C and D. Repeating that choice for the other three starting faces gives the following table.
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+From TetA to TetB & A & B & C & D \\ \midrule
+\textbf{A} & AA & AB & AC & AD \\
+\textbf{B} & BA & BB & BC & BD \\
+\textbf{C} & CA & CB & CC & CD \\
+\textbf{D} & DA & DB & DC & DD \\ \bottomrule
+\end{tabular}
+\end{center}
+AB and BA differ because the first letter always belongs to TetA. The table has four rows and four columns, giving sixteen ordered pairings. Each cell names a possible interaction. Whether its strength is nonzero or independent of the other strengths is a question about the field.
+
+\endgroup
+\newpage
+\pdfbookmark[0]{3  Why the Field Origin gives 17}{section2}
+\begingroup
+\fontsize{10.3}{12.2}\selectfont
+\abovedisplayskip=5pt\belowdisplayskip=5pt
+\titleline{3\quad Why the Field Origin gives 17}
+A soap film stretched across a ring has a surface. A bubble also encloses a volume. GFD records whether a complete local frame exists with \textbf{one scalar entry} for closure. The mathematical condition is a nonzero frame determinant. Counting that condition once is a modelling choice.
+
+Alongside this scalar the model records four directed face entries and the sixteen pairings. To see which entries survive at the centre, imagine reversing every arrow. A directed quantity changes sign, while a product of two directed quantities keeps its sign because ($-$a)($-$b) = ab.
+
+\par\medskip{\centering\includegraphics[page=2,width=.91\linewidth]{figures.pdf}\par}
+{\small \textbf{Figure 2.} Each square represents one entry. The two chamber readings give opposite signs to the four directed entries. Taking their average leaves one closure entry and the sixteen pairings.\par}
+
+The \href{https://github.com/fielddynamics/research/blob/953376f7895c96a7bd8d4c78d4ea0b900def8e7b/docs/02-gravitation/01-coupling-polynomial-structural-states-derivation.md}{\textcolor{sea}{coupling polynomial}} collects these three contributions. K counts the face directions and s weights the directed part. K stays equal to four throughout.
+
+\[
+f(K,s)=1+sK+K^2,\qquad K=4.
+\]
+The Field Origin uses the average of the two sign choices. The four directions are still present in the geometry. Each contributes zero to the average.
+
+\[
+\frac{\overbrace{(1+4+16)}^{\rm TetA}+\overbrace{(1-4+16)}^{\rm TetB}}{2}
+=1+0+16=17.
+\]
+In matrix language a \textbf{trace} is the sum of the diagonal entries. Write $P_{0}$, $P_{1}$ and $P_{2}$ for the projections that keep respectively the scalar, directed and paired entries. Their traces are 1, 4 and 16. The average of the two signed operators is exactly
+
+\[
+\frac{(P_0+P_1+P_2)+(P_0-P_1+P_2)}2=P_0+P_2.
+\]
+This is the neutral operator in \href{https://github.com/fielddynamics/research/blob/953376f7895c96a7bd8d4c78d4ea0b900def8e7b/proofs/hadamard-gravity/proof.tex}{\textcolor{sea}{Proof 35}}. In this construction 17 is the number of entries it retains. The chamber sign convention here reverses the whole directed block. Spatial reflection alone need not give this operator.
+
+\sub{4\quad Why the count reaches 137}
+Choose one of the eight cube corners. Imagine making a separate record there with one place for the local closure condition and sixteen places for the pairings in the table. Nelson's \href{https://github.com/fielddynamics/research/blob/953376f7895c96a7bd8d4c78d4ea0b900def8e7b/docs/03-fundamental-constants/01-fine-structure-constant-alpha.md}{\textcolor{sea}{breadth proposal}} assigns a complete neutral record to each corner and counts one shared Field Origin for the whole structure.
+
+\[
+\underbrace{1}_{\text{shared origin}}
++\underbrace{8}_{\text{corners}}\,
+\underbrace{(1+16)}_{\text{local record}}
+=1+136=137.
+\]
+The two occurrences of one answer different questions. The outer one counts the common point where the chambers meet. The inner one marks the local frame condition at the selected corner.
+
+\textbf{Where the assumption enters.} If eight corners merely copy the same record, there are seventeen independent local entries and one shared origin, giving eighteen. Reaching 137 requires eight independent records. The neutral trace alone gives the size of one record.
+
+\endgroup
+\newpage
+\pdfbookmark[0]{5  Finding all 28 parts}{section3}
+\begingroup
+\fontsize{11}{13.4}\selectfont
+\abovedisplayskip=5pt\belowdisplayskip=5pt
+\titleline{5\quad Finding all 28 parts}
+The first count concerned interactions. Now hold the two tetrahedra in your hands and count the pieces of each one. Start with the corners. Joining four corners in pairs gives six edges, since each corner meets three edges and each edge has two ends. The triangular face opposite each corner supplies the last set of labels, one face per corner.
+
+\par\medskip{\centering\includegraphics[page=3,width=.94\linewidth]{figures.pdf}\par}
+{\small \textbf{Figure 3.} Count the marked vertices, follow the six segments of each wire frame, then unfold the four faces. Every face appears once, including the face that would be hidden behind a solid tetrahedron.\par}
+
+\[
+\underbrace{8}_{\rm vertices}+\underbrace{12}_{\rm edges}+\underbrace{8}_{\rm faces}=2(4+6+4)=28.
+\]
+The count keeps the original pieces of TetA and TetB. Where the two solids intersect, we keep following the same edge or face. Cutting every face along the intersection would define a different collection of pieces.
+
+\textbf{Why six edges and sixteen pairings can coexist.} An edge joins two distinct corners of one tetrahedron. Exchanging its endpoints leaves the edge unchanged. The earlier table chose one face from each chamber and recorded which chamber supplied each letter. These are different counting questions.
+
+\endgroup
+\newpage
+\pdfbookmark[0]{6  How sharing a turn produces a reciprocal}{section4}
+\begingroup
+\fontsize{11}{13.4}\selectfont
+\abovedisplayskip=5pt\belowdisplayskip=5pt
+\titleline{6\quad How sharing a turn produces a reciprocal}
+A winding of one means that, as we go once around a closed path, a phase advances by 2$\pi$ radians. Think of a dial whose hand ends at its starting position while a counter records that it has made a full turn. We measure each increment in turns and write $q_{e}$ for the increment assigned to part e. A backwards increment is negative.
+
+\textbf{Model premises.} We assign one increment to each of the 28 labelled parts and allow them to vary freely subject to a total of one turn. Every part contributes the square of its own increment, with the same coefficient and no terms coupling different parts. We choose the cost of a whole turn at one part as the unit. The resulting quantity D is dimensionless. Assigning these increments to parts is an extra hypothesis about how the phase is carried.
+
+\par\medskip{\centering\includegraphics[page=4,width=.98\linewidth]{figures.pdf}\par}
+{\small \textbf{Figure 4.} Each square has side length equal to one share of the turn. Its area is the cost of that share. The total width stays fixed at one turn. Compare the area when one, four, seven or all 28 places share it equally.\par}
+
+Two half turns cost 2 $\times$ (1/2)\textsuperscript{2} = 1/2. Each half costs a quarter, so making the two halves together costs half as much as putting the whole turn in one place. The same reasoning gives 28 $\times$ (1/28)\textsuperscript{2} = 1/28. We still need to prove that no uneven arrangement costs less.
+
+\textbf{Theorem 1  Least cost of one turn [T].} Among all real increments with sum one, the unique minimum of D occurs when all 28 shares equal 1/28. The excess above the minimum measures the entire squared departure from equal sharing.
+
+\[
+D(q)=\sum_e q_e^2=\frac1{28}+\sum_e\left(q_e-\frac1{28}\right)^2.
+\]
+\textbf{Proof.} Expand the last sum. Its linear term is $-$2/28 because all the increments sum to one. The 28 constant terms add to 1/28. Rearranging gives the identity. Every square is nonnegative, and they vanish together only when every share equals 1/28. $\square$
+
+\textbf{A useful test.} Move an amount $\delta$ from one equal share to another. The dial finishes the same turn, yet the cost increases by exactly 2$\delta$\textsuperscript{2}. If the cost were proportional to the absolute angle instead, every forward-only distribution would cost one. The square is what makes sharing economical.
+
+\endgroup
+\newpage
+\pdfbookmark[0]{7  How the Hadamard comparisons find an imbalance}{section5}
+\begingroup
+\fontsize{10.5}{12.5}\selectfont
+\abovedisplayskip=5pt\belowdisplayskip=5pt
+\titleline{7\quad How the Hadamard comparisons find an imbalance}
+\sub{Seven groups of four}
+Label the blue vertices $A_{1}$ to $A_{4}$ by the cube signs $(+,+,+)$, $(+,-,-)$, $(-,+,-)$ and $(-,-,+)$. Their orange partners $B_{i}$ lie across the centre. Each body diagonal has two endpoints and supplies two opposite faces, one from each tetrahedron. Write F($A_{i}$) for the face opposite $A_{i}$. That accounts for four groups of four.
+
+Each edge keeps one coordinate constant. For example, $A_{1}$ and $A_{2}$ agree only in x. Put their edge $A_{12}$ in the constant x group. The three coordinate choices account for the remaining three groups. The row labels g anticipate the field calculation below.
+
+\begin{center}
+\begin{tabular}{clll}
+\toprule
+g & Group & TetA pair & TetB pair \\ \midrule
+0 & Diagonal 1 & $A_{1}$, F($A_{1}$) & $B_{1}$, F($B_{1}$) \\
+1 & Constant z & $A_{14}$, $A_{23}$ & $B_{14}$, $B_{23}$ \\
+2 & Constant y & $A_{13}$, $A_{24}$ & $B_{13}$, $B_{24}$ \\
+3 & Diagonal 4 & $A_{4}$, F($A_{4}$) & $B_{4}$, F($B_{4}$) \\
+4 & Constant x & $A_{12}$, $A_{34}$ & $B_{12}$, $B_{34}$ \\
+5 & Diagonal 2 & $A_{2}$, F($A_{2}$) & $B_{2}$, F($B_{2}$) \\
+6 & Diagonal 3 & $A_{3}$, F($A_{3}$) & $B_{3}$, F($B_{3}$) \\ \bottomrule
+\end{tabular}
+\end{center}
+\sub{Three comparisons in each group}
+Call the four entries in one row a, b, c and d, with total u. Compare the blue half with the orange half. The difference is a + b $-$ c $-$ d. There are two other ways to split four entries into two pairs. The normalised Hadamard transform gives all three differences and the total, each divided by two.
+
+\[
+\begin{pmatrix}u/2\\c_0\\c_1\\c_2\end{pmatrix}
+=\frac12\begin{pmatrix}1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{pmatrix}
+\begin{pmatrix}a\\b\\c\\d\end{pmatrix}.
+\]
+\textbf{Theorem 2  Two sources of excess cost [T].} Write $u^{g}$ for the total of group g and $c^{g}_{h}$ for its comparison h. For a unit load,
+
+\[
+D-\frac1{28}=\frac14\sum_{g=0}^6\left(u^g-\frac17\right)^2+\sum_{g=0}^6\sum_{h=0}^2(c_h^g)^2.
+\]
+\textbf{Proof.} The displayed sign matrix H satisfies $H^{T}$H = 4I, so H/2 preserves the sum of squares. Each row contributes one quarter of its squared total plus the squares of its three comparisons. Completing the square in the seven totals gives the result because they sum to one. Multiplication by $H^{T}$/2 also reconstructs the original shares. $\square$
+
+\textbf{Why all 21 comparisons matter.} Put 1/7 in the first place of each row and zero elsewhere. Every row total is correct. The cost is still 1/7, four times the minimum. The 21 comparisons detect exactly the imbalance hidden by the totals.
+
+\endgroup
+\newpage
+\pdfbookmark[0]{The seven groups and the 21 directions}{section6}
+\titleline{The seven groups and the 21 directions}
+\begingroup
+\fontsize{11}{13.6}\selectfont
+\abovedisplayskip=5pt\belowdisplayskip=5pt
+\sub{Where Frobenius enters}
+\href{https://github.com/fielddynamics/research/blob/953376f7895c96a7bd8d4c78d4ea0b900def8e7b/proofs/hadamard-gravity/proof.tex}{\textcolor{sea}{Proof 35, Lemma 2}} gives a generator t of the nonzero elements of the field with 64 elements. Its powers label 63 positions. Think of an exponent k as a time read on two clocks, one of size seven and the other of size nine. Record the remainders g = k mod 7 and b = k mod 9. These determine k modulo 63 because 7 and 9 have no common factor greater than one.
+
+\textbf{Lemma 3  A common group label [T].} The field reflection $\tau$(x) = $x^{8}$ gives four unordered pairs per group, while projective identification gives three directions per group.
+
+\textbf{Proof.} In characteristic two, squaring preserves addition and multiplication. Three squarings send k to 8k, leaving g fixed and reversing b. Of the nine readings on the second clock, zero stays fixed and the other eight form the pairs $\pm$1, $\pm$2, $\pm$3 and $\pm$4. Thus seven groups yield 28 pairs.
+
+The three scalar copies of a direction have exponents k, k + 21 and k + 42 because $t^{21}$ generates the three nonzero scalars of the four-element field. These copies keep g fixed and advance b by three. They give three sets in each group, namely \{0,3,6\}, \{1,4,7\} and \{2,5,8\}. A projective position i therefore has coordinates (i mod 7, i mod 3). The field norm $x^{9}$ = $t^{9k}$ depends precisely on g because $t^{9}$ has order seven. $\square$
+
+For example, positions 0, 7 and 14 all belong to group zero. By contrast, the circuit 0, 3, 6, 9, 12, 15, 18 visits every group once. A load spread evenly over this circuit balances the seven totals. The four shares within each group still need to be checked. The match to the cube uses the chosen labels in the table.
+
+\sub{What makes the places equivalent}
+Assign the four pairs to the slots in each row in the order $\pm$3, $\pm$1, $\pm$2, $\pm$4. Choose a routing R that advances the group by one and doubles the pair label modulo nine. The first pair stays in the first slot while the other three cycle. The shares move from (a,b,c,d) to (a,d,b,c) in the next row. This is an explicit choice of connections since it can carry a vertex reading to an edge reading.
+
+\textbf{Proposition 4  The 21 comparisons [T].} R advances the signed comparisons in the order of the projective cycle in Proof 35.
+
+\textbf{Proof.} Substituting the new shares into H/2 gives the old comparisons in the order 2, 0, 1. Each comparison therefore advances from (g,h) to (g + 1,h + 1) modulo seven and three respectively. Lemma 3 identifies this action with advancing i by one modulo 21. $\square$
+
+This identifies a permutation. The comparisons can have either sign, while the intensities in Proof 35 are nonnegative. Multiplication by t alone sends the reflected pair \{1,8\} on the second clock to \{2,0\}, which fails to be a reflected pair.
+
+\endgroup
+\newpage
+\pdfbookmark[0]{Equal costs and the energy of a twist}{section7}
+\titleline{Equal costs and the energy of a twist}
+\begingroup
+\fontsize{10.5}{12.7}\selectfont
+\abovedisplayskip=5pt\belowdisplayskip=5pt
+\textbf{Theorem 5  Equal coefficients from two symmetries [T].} Let I exchange the chambers by inversion, sending (a,b,c,d) to (c,d,a,b) in each row. Suppose the cost is a sum of positive weighted squares. If every load has the same cost after R and after I, all 28 weights agree. Choosing one weight as the unit gives the minimum in Theorem 1.
+
+\textbf{Proof.} Put the whole turn in a single slot. Its cost is the weight of that slot. Invariance under R forces the weight to remain constant around each circuit. The first slots make a circuit of seven. The others make a circuit of 21 because the periods seven and three are coprime. Inversion takes a first slot to a third slot, so the two weights must agree. $\square$
+
+R alone would permit the first slots to cost twice as much as the others. The chamber exchange rules out that freedom. A physical basis for the chosen routing remains open.
+
+\textbf{An exact balancing procedure.} Let Q average the 21 snapshots from the original load through its twentieth shift. Each row of Qq has the form (a,b,b,b), where 7(a + 3b) = 1. Invert and average again. Each row of QIQq is (b,m,m,m), where m = (a + 2b)/3. One copy of the first average and three of the second give
+
+\[
+\frac{(a,b,b,b)+3(b,m,m,m)}4=\frac1{28}(1,1,1,1).
+\]
+This balances averaged shares. Permuting a single snapshot preserves its cost.
+
+\sub{8\quad What the energy ratio measures}
+\sub{From a dimensionless cost to energy}
+\textbf{A physical example [D].} Consider 28 identical torsion springs in series. Hold one end fixed and rotate the other through a total angle $\Theta$ in radians. A spring with stiffness $\kappa$ stores energy $\kappa\theta^2/2$ when twisted through $\theta$. If each spring stays in its quadratic regime and can relax freely, Theorem 1 gives the minimum energy and its normalised curvature,
+
+\[
+U_{\min}(\Theta)=\frac{\kappa\Theta^2}{2\cdot28},\qquad \frac1\kappa\frac{d^2U_{\min}}{d\Theta^2}=\frac1{28}.
+\]
+Here the energy is elastic and the ratio is measurable. Compare the torque required to twist the chain with the torque required to twist one spring through the same small angle. The ratio is independent of that angle.
+
+\textbf{A test for field energy [D].} Suppose a phase field $\phi$ along a path of length L stores energy when the phase varies with position. One familiar model with positive stiffness C has
+
+\[
+U[\phi]=\frac C2\int_0^L\left(\frac{d\phi}{ds}\right)^2ds.
+\]
+On a section of length $\ell$ with total phase change $\theta$, the least energy is C$\theta$\textsuperscript{2}/(2$\ell$). Expanding the integral of the square of the difference between the actual gradient and $\theta$/$\ell$ proves this bound. Equality requires a uniform gradient throughout the section.
+
+\textbf{Why the reference matters.} If all 28 sections have the same physical length $\ell$ and stiffness, spreading a twist across 28$\ell$ costs 1/28 as much as confining it to $\ell$. If instead we divide a fixed path of length L into 28 pieces on paper, the coefficient C/$\ell$ grows by 28 as $\ell$ becomes L/28. The minimum stays C$\Theta$\textsuperscript{2}/(2L). Drawing subdivisions cannot change the energy of a fixed field.
+
+\endgroup
+\newpage
+\pdfbookmark[0]{Testing the proposed response}{section8}
+\titleline{Testing the proposed response}
+\begingroup
+\fontsize{11}{13.5}\selectfont
+\abovedisplayskip=5pt\belowdisplayskip=5pt
+The same warning applies to the tetrahedra. A vertex, a line and a face have different dimensions. The model needs a physical reason to assign them comparable phase responses. For example, if each edge has twice the weight of a vertex or face, minimising the weighted cost gives $2w_{e}q_{e}$ equal to one common multiplier. Summing the shares fixes the multiplier and yields
+
+\[
+D_{\min}=\frac1{\sum_e1/w_e}=\frac1{8+12/2+8}=\frac1{22}.
+\]
+Even both symmetries in Theorem 5 allow an extra cost proportional to the square of the total turn. The assumption of independent contributions matters. A derivation of the field energy must determine any such terms and the stiffnesses from the dynamics.
+
+\sub{Returning to the fine-structure constant}
+Nelson's note reads the inverse coupling as a ratio between a closure rate and the electron's angular Compton frequency. A phase winding alone fixes neither the duration of the turn nor the energy scale. Indeed the 28 increments at the minimum each advance by 2$\pi$/28, while the completed turn has phase factor
+
+\[
+\prod_e \exp(2\pi\mathrm{i}q_e)=\exp(2\pi\mathrm{i})=1.
+\]
+\textbf{Proposed identification [E].} To add the cost to the state count, a physical law must put both quantities in the units of the same electromagnetic observable. With that additional identification, the proposal is
+
+\[
+\alpha_{\rm candidate}^{-1}=1+8(1+4^2)+\frac1{8+12+8}=\frac{3837}{28}.
+\]
+\textbf{Comparison [O].} This is about 2.08 parts per million below the \href{https://physics.nist.gov/cgi-bin/cuu/Value?alphinv}{\textcolor{sea}{2022 CODATA value}} of 137.035999177. When judged against the small fraction beyond 137 alone, the shortfall is about 0.79\%. The difference exceeds the measurement uncertainty.
+
+The proof identifies a reciprocal response that can be tested. A decisive next calculation would start from a field action, perturb the phase at each labelled part and compute the resulting energy changes. That would test whether the 28 responses are independent and equally stiff. Establishing eight independent neutral records and an electromagnetic law that adds the two contributions remains necessary to derive $\alpha$.
+
+\sub{Sources and scope}
+{\small Stephen Nelson, \href{https://github.com/fielddynamics/research/blob/953376f7895c96a7bd8d4c78d4ea0b900def8e7b/papers/07-dual-tetrad-topology-field-origin/v7/not\%20needed\%20technical\%20notes/Why\_the\_Fine-Structure\_Constant\_Governs\_Gravitational\_Coupling.pdf}{\textcolor{sea}{Why the Fine-Structure Constant Governs Gravitational Coupling}}, February 2026, sections III and VII. The \href{https://github.com/fielddynamics/research/blob/953376f7895c96a7bd8d4c78d4ea0b900def8e7b/docs/01-foundations/09-twenty-eight-geometric-elements.md}{\textcolor{sea}{geometric inventory}} counts the two original tetrahedra. The \href{https://github.com/fielddynamics/research/blob/953376f7895c96a7bd8d4c78d4ea0b900def8e7b/docs/02-gravitation/01-coupling-polynomial-structural-states-derivation.md}{\textcolor{sea}{coupling derivation}} and \href{https://github.com/fielddynamics/research/tree/953376f7895c96a7bd8d4c78d4ea0b900def8e7b/proofs/hadamard-gravity}{\textcolor{sea}{Proof 35}} supply the neutral operator and the projective cycle.\par}
+
+{\small [T] marks a finite mathematical result, [D] a deduction under stated physical assumptions, [E] an exploratory identification and [O] an observational comparison. The gravitational conclusion of Proof 35 still requires electromagnetic calibration.\par}
+
+\endgroup
+\end{document}
