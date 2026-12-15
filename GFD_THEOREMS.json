@@ -277,7 +277,8 @@
       "downstream_results": [
         "FW-1",
         "RD-3",
-        "OR-1"
+        "OR-1",
+        "OR-2"
       ],
       "lean_witnesses": [
         "RecursiveTriforceClosure.pointing_counts",
@@ -364,6 +365,7 @@
         "BB-1",
         "NR-1",
         "RD-7",
+        "AP-1",
         "HR-1"
       ],
       "lean_witnesses": []
@@ -533,6 +535,7 @@
         "RD-7",
         "RD-8",
         "RD-11",
+        "VR-3",
         "SH-1"
       ],
       "lean_witnesses": [
@@ -732,6 +735,27 @@
       "lean_scope": "Trace and determinant comparison for real uniform gain"
     },
     {
+      "id": "AP-1",
+      "name": "Optional incidence ratio",
+      "expression": "tr Qπ / tr Q_B = 17/13",
+      "status": "T",
+      "source_node": "P26_closure_response",
+      "source": "proofs/recursive-field-closure-response/APPENDIX_PROJECTIVE_GEOMETRY.md",
+      "section": "Appendix A3",
+      "assumptions": [
+        "Puncture PG(2,16) at one point, use unweighted pencil and Baer partition indicators"
+      ],
+      "scope": "The 272 remaining points form 17 pencil fibres of size 16. The Baer classes have sizes 20 and twelve times 21. No source law follows.",
+      "dependencies": [
+        "ALG-001"
+      ],
+      "verification": [
+        "proofs/recursive-field-closure-response/verify_projective_pencil.py"
+      ],
+      "downstream_results": [],
+      "lean_witnesses": []
+    },
+    {
       "id": "CS-1",
       "name": "Collective vacancy",
       "expression": "q=z/(1+R), R=‖z‖",
@@ -915,6 +939,7 @@
         "proofs/aqual-energy-functional/verify_aqual_energy_functional.py"
       ],
       "downstream_results": [
+        "BI-2",
         "AN-1"
       ],
       "lean_witnesses": [
@@ -939,10 +964,36 @@
       "verification": [
         "proofs/bimetric-two-potential-energy/verify_bimetric_two_potential_energy.py"
       ],
-      "downstream_results": [],
+      "downstream_results": [
+        "BI-2"
+      ],
       "lean_witnesses": [
         "BimondInteraction.nu_eq",
         "BimondInteraction.xOf_yOf"
+      ]
+    },
+    {
+      "id": "BI-2",
+      "name": "Dual radial curvature",
+      "expression": "Q″(b)/(Q′(b)/b)=(x+1)/(x+2)",
+      "status": "T",
+      "source_node": "P09_bimond_energy",
+      "source": "proofs/bimetric-two-potential-energy/bimetric_two_potential_energy.tex",
+      "section": "Corollary 2",
+      "assumptions": [
+        "x>0, b=xμ(x), Q′=2x at the matching pair"
+      ],
+      "scope": "This ratio is reciprocal to AQ-2 at matched arguments. Do not compare the two at the same numerical input.",
+      "dependencies": [
+        "BI-1",
+        "AQ-2"
+      ],
+      "verification": [
+        "proofs/bimetric-two-potential-energy/verify_bimetric_two_potential_energy.py"
+      ],
+      "downstream_results": [],
+      "lean_witnesses": [
+        "BimondInteraction.cor2"
       ]
     },
     {
@@ -1148,8 +1199,31 @@
         "proofs/aqual-angular-geometry/verify_aqual_angular_geometry.py"
       ],
       "downstream_results": [
-        "OR-1"
+        "AN-2",
+        "OR-1",
+        "OR-2"
       ],
+      "lean_witnesses": []
+    },
+    {
+      "id": "AN-2",
+      "name": "Radial sign obstruction",
+      "expression": "(r²AU′)′=ℓ(ℓ+1)μU",
+      "status": "T",
+      "source_node": "P29_aqual_angular_geometry",
+      "source": "proofs/aqual-angular-geometry/PROOF.md",
+      "section": "§1",
+      "assumptions": [
+        "Positive radial and tangential coefficients on a regular exterior, ℓ≥1, positive inner value and decay"
+      ],
+      "scope": "An interior negative minimum contradicts the equation. A zero minimum contradicts ODE uniqueness. Hydrogenic radial nodes cannot follow from angular agreement.",
+      "dependencies": [
+        "AN-1"
+      ],
+      "verification": [
+        "proofs/aqual-angular-geometry/verify_aqual_angular_geometry.py"
+      ],
+      "downstream_results": [],
       "lean_witnesses": []
     },
     {
@@ -1175,6 +1249,28 @@
       "lean_witnesses": []
     },
     {
+      "id": "OR-2",
+      "name": "Variable torsion share",
+      "expression": "τ=abs(γ)²",
+      "status": "T",
+      "source_node": "P30_orbital_connection_refinement",
+      "source": "proofs/orbital-connection-refinement/PROOF.md",
+      "section": "§5",
+      "assumptions": [
+        "A₄-equivariant parent-local isometry, balanced off-diagonal modes and Euclidean labels"
+      ],
+      "scope": "Both sectors have the same τ, which can span [0,1]. Axial cancellation requires the common coefficient.",
+      "dependencies": [
+        "TR-1",
+        "AN-1"
+      ],
+      "verification": [
+        "proofs/orbital-connection-refinement/verify_orbital_connection_refinement.py"
+      ],
+      "downstream_results": [],
+      "lean_witnesses": []
+    },
+    {
       "id": "VR-1",
       "name": "Signed return",
       "expression": "−JRJ=H₄/2",
@@ -1189,6 +1285,72 @@
       "dependencies": [
         "HD-1",
         "VO-1"
+      ],
+      "verification": [
+        "proofs/hadamard-vortex-return/verify_return.py"
+      ],
+      "downstream_results": [
+        "VR-3"
+      ],
+      "lean_witnesses": []
+    },
+    {
+      "id": "VR-2",
+      "name": "Identical chamber obstruction",
+      "expression": "exp(−itH)v=exp(−itd)v for Hv=dv",
+      "status": "T",
+      "source_node": "P31_hadamard_vortex_return",
+      "source": "proofs/hadamard-vortex-return/proof.tex",
+      "section": "§4",
+      "assumptions": [
+        "Equal chamber energies and equal centre and incidence strengths on the prescribed graph"
+      ],
+      "scope": "The opposite chamber means and the paired details require opposite return phases at one energy. A global phase cannot fix this.",
+      "dependencies": [],
+      "verification": [
+        "proofs/hadamard-vortex-return/verify_return.py"
+      ],
+      "downstream_results": [],
+      "lean_witnesses": []
+    },
+    {
+      "id": "VR-3",
+      "name": "Relative reversal",
+      "expression": "U=I−2D₂, D₂=P₂−P₁",
+      "status": "T",
+      "source_node": "P31_hadamard_vortex_return",
+      "source": "proofs/hadamard-vortex-return/proof.tex",
+      "section": "§5",
+      "assumptions": [
+        "Nested orthogonal prefix projectors, normalised gather and scatter, third details restored"
+      ],
+      "scope": "Traces 21,17,13 on invariant contrasts require cycle-invariant weights. The relative sign does not measure the shear.",
+      "dependencies": [
+        "VR-1",
+        "RD-5"
+      ],
+      "verification": [
+        "proofs/hadamard-vortex-return/verify_return.py"
+      ],
+      "downstream_results": [
+        "VR-4"
+      ],
+      "lean_witnesses": []
+    },
+    {
+      "id": "VR-4",
+      "name": "Static recovery",
+      "expression": "Tx=8[v(4x)/2−v(x)]",
+      "status": "T",
+      "source_node": "P31_hadamard_vortex_return",
+      "source": "proofs/hadamard-vortex-return/proof.tex",
+      "section": "§6",
+      "assumptions": [
+        "Bound induction dual, radii 1,2,4,8, x nonnegative and no lateral transfer"
+      ],
+      "scope": "T=4P₁+2P₂+I. Recover U by spectral interpolation. One probe gives a vector, not the full operator.",
+      "dependencies": [
+        "VR-3"
       ],
       "verification": [
         "proofs/hadamard-vortex-return/verify_return.py"

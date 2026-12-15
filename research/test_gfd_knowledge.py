@@ -127,3 +127,39 @@ class Knowledge(unittest.TestCase):
         common = (a*u+c*v)/(a+c)
         self.assertEqual(s.simplify(pair.diff(z).subs(z,common)),0)
         self.assertEqual(s.simplify(pair.subs(z,common)-a*c*(u-v)**2/(2*(a+c))),0)
+
+    def test_prefix_recovery(self):
+        mean = s.ones(4)/4
+        identity = s.eye(4)
+        p1 = s.kronecker_product(identity,mean,mean)
+        p2 = s.kronecker_product(identity,identity,mean)
+        eye = s.eye(64)
+        response = 4*p1+2*p2+eye
+        self.assertEqual((7*eye-response)*(response-eye)/8,p2-p1)
+        returned = eye-p2+s.kronecker_product(identity,2*mean-identity,mean)
+        self.assertEqual(returned,eye-2*(p2-p1))
+        self.assertEqual(returned**2,eye)
+        q,a,b = s.symbols('q a b',positive=True)
+        slope = (1/a-1/b)*q+s.log(b/a)*s.sqrt(q)
+        self.assertEqual(s.simplify(slope.subs(q,4*q)/2-slope-(1/a-1/b)*q),0)
+
+    def test_primal_dual_curvature(self):
+        x = s.Symbol('x',positive=True)
+        b = x**2/(1+x)
+        primal = x*b.diff(x)/b
+        dual = (2/b.diff(x))/(2*x/b)
+        self.assertEqual(s.simplify(primal*dual),1)
+        self.assertEqual(s.limit(dual,x,0),s.Rational(1,2))
+
+    def test_frame_counterexamples(self):
+        t = s.sqrt(2)
+        V = s.Matrix([[-1,0,0],[1,1,1],[1,-1+t,-1-t],[1,-1-t,-1+t]]).T
+        self.assertEqual((V.T*V).applyfunc(s.expand),s.diag(2,4,8,8)-s.ones(4))
+        self.assertEqual(V.rank(),3)
+        self.assertNotEqual(V*s.ones(4,1),s.zeros(3,1))
+        for k in range(2,9):
+            P = s.eye(k)-s.ones(k)/k
+            X = s.sqrt(s.Rational(k,k-1))*P
+            self.assertEqual(X.T*X,k*P/(k-1))
+            self.assertEqual(X.rank(),k-1)
+            self.assertEqual(X*s.ones(k,1),s.zeros(k,1))

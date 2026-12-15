@@ -14,11 +14,11 @@ DISPLAY = re.compile(
     r'\\begin\{(equation\*?|align\*?|gather\*?|multline\*?)\}.*?\\end\{\1\}'
     r'|\\\[.*?\\\]|\$\$.*?\$\$', re.S)
 CLAIM = re.compile(
-    r'(?im)^[ \t]*(?:\\(?:begin\{|paragraph\*?\{|textbf\{|subsection\*?\{)|\*\*|#+ +)?'
+    r'(?im)^[ \t]*(?:\\(?:begin\{|paragraph\*?\{|textbf\{|(?:sub)*section\*?\{)|\*\*|#+ +)?'
     r'(theorem|lemma|proposition|definition|corollary|premise|remark|assumption|appendix)\b')
 LEAN = re.compile(r"(?m)^(?:@\[.*?\] +)?(?:(?:private|protected|noncomputable) +)*"
                   r"(theorem|lemma|def|abbrev|structure|inductive) +([^\s(:]+)")
-HEAD = re.compile(r'(?m)^(?:#+ +|\\(?:sub)*section\*?\{)(.+?)\}?$')
+HEAD = re.compile(r'(?m)^(?:#+ +|\\(?:(?:sub)*section|sub|titleline)\*?\{)(.+?)\}?$')
 
 
 def inventory(folder):

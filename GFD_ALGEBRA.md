@@ -148,7 +148,7 @@ Three ordered four-way addresses with the manuscript labelling. There are 40 pos
 
 Inputs · HS-1
 
-Used by · FW-1, RD-3, OR-1
+Used by · FW-1, RD-3, OR-1, OR-2
 
 Lean · [`pointing_counts`](proofs/recursive-triforce-closure/lean/RecursiveTriforceClosure.lean#L214) · [`invariant_pointing_counts`](proofs/recursive-triforce-closure/lean/RecursiveTriforceClosure.lean#L451)
 
@@ -190,7 +190,7 @@ Ranks 0,1,2 with weights 1,s,1. Sector labels s=1,0,−1 and K=4 for GFD. Dimens
 
 Inputs · HD-1, GR-1
 
-Used by · BB-1, NR-1, RD-7, HR-1
+Used by · BB-1, NR-1, RD-7, AP-1, HR-1
 
 | Sector | s | f(4,s) |
 |---|---:|---:|
@@ -290,7 +290,7 @@ Simultaneous cycling of the three nonzero symbols, prefix averaging. Remove the 
 
 Inputs · RD-3
 
-Used by · RD-7, RD-8, RD-11, SH-1
+Used by · RD-7, RD-8, RD-11, VR-3, SH-1
 
 Lean · [`invariant_directions`](proofs/recursive-field-closure-response/lean/RecursiveFieldClosureResponse.lean#L189) · [`grade_counts`](proofs/recursive-field-closure-response/lean/RecursiveFieldClosureResponse.lean#L171)
 
@@ -410,6 +410,18 @@ Lean · [`trace_versus_determinant`](proofs/recursive-field-closure-response/lea
 
 Formal scope · Trace and determinant comparison for real uniform gain
 
+## AP-1 · Optional incidence ratio [T]
+
+`tr Qπ / tr Q_B = 17/13`
+
+Puncture PG(2,16) at one point, use unweighted pencil and Baer partition indicators. The 272 remaining points form 17 pencil fibres of size 16. The Baer classes have sizes 20 and twelve times 21. No source law follows.
+
+[P26_closure_response · Appendix A3](proofs/recursive-field-closure-response/APPENDIX_PROJECTIVE_GEOMETRY.md) · [test 1](proofs/recursive-field-closure-response/verify_projective_pencil.py)
+
+Inputs · ALG-001
+
+Used by · no further indexed step
+
 ## CS-1 · Collective vacancy [T]
 
 `q=z/(1+R), R=‖z‖`
@@ -512,7 +524,7 @@ Flux derivative at x=√y>0. Both eigenvalues vanish at zero. Bounded ratio does
 
 Inputs · AQ-1
 
-Used by · AN-1
+Used by · BI-2, AN-1
 
 Lean · [`hessian`](proofs/aqual-energy-functional/lean/AqualEnergy.lean#L360)
 
@@ -526,9 +538,23 @@ Positive dimensionless dual magnitude b=xμ(x), specified two-potential coupling
 
 Inputs · AQ-1
 
-Used by · no further indexed step
+Used by · BI-2
 
 Lean · [`nu_eq`](proofs/bimetric-two-potential-energy/lean/BimondInteraction.lean#L171) · [`xOf_yOf`](proofs/bimetric-two-potential-energy/lean/BimondInteraction.lean#L146)
+
+## BI-2 · Dual radial curvature [T]
+
+`Q″(b)/(Q′(b)/b)=(x+1)/(x+2)`
+
+x>0, b=xμ(x), Q′=2x at the matching pair. This ratio is reciprocal to AQ-2 at matched arguments. Do not compare the two at the same numerical input.
+
+[P09_bimond_energy · Corollary 2](proofs/bimetric-two-potential-energy/bimetric_two_potential_energy.tex) · [test 1](proofs/bimetric-two-potential-energy/verify_bimetric_two_potential_energy.py)
+
+Inputs · BI-1, AQ-2
+
+Used by · no further indexed step
+
+Lean · [`cor2`](proofs/bimetric-two-potential-energy/lean/BimondInteraction.lean#L642)
 
 ## HR-1 · Locked potential [T]
 
@@ -644,7 +670,19 @@ Linearisation about a regular spherical vacuum background on an annulus. The com
 
 Inputs · AQ-2
 
-Used by · OR-1
+Used by · AN-2, OR-1, OR-2
+
+## AN-2 · Radial sign obstruction [T]
+
+`(r²AU′)′=ℓ(ℓ+1)μU`
+
+Positive radial and tangential coefficients on a regular exterior, ℓ≥1, positive inner value and decay. An interior negative minimum contradicts the equation. A zero minimum contradicts ODE uniqueness. Hydrogenic radial nodes cannot follow from angular agreement.
+
+[P29_aqual_angular_geometry · §1](proofs/aqual-angular-geometry/PROOF.md) · [test 1](proofs/aqual-angular-geometry/verify_aqual_angular_geometry.py)
+
+Inputs · AN-1
+
+Used by · no further indexed step
 
 ## OR-1 · Uniform refinement [T]
 
@@ -658,6 +696,18 @@ Inputs · AN-1, TR-1
 
 Used by · no further indexed step
 
+## OR-2 · Variable torsion share [T]
+
+`τ=abs(γ)²`
+
+A₄-equivariant parent-local isometry, balanced off-diagonal modes and Euclidean labels. Both sectors have the same τ, which can span [0,1]. Axial cancellation requires the common coefficient.
+
+[P30_orbital_connection_refinement · §5](proofs/orbital-connection-refinement/PROOF.md) · [test 1](proofs/orbital-connection-refinement/verify_orbital_connection_refinement.py)
+
+Inputs · TR-1, AN-1
+
+Used by · no further indexed step
+
 ## VR-1 · Signed return [T]
 
 `−JRJ=H₄/2`
@@ -667,6 +717,42 @@ R=2P−I with P the mean projector, J=diag(−1,1,1,1), constructed 15-site Hami
 [P31_hadamard_vortex_return · exact propagator](proofs/hadamard-vortex-return/README.md) · [test 1](proofs/hadamard-vortex-return/verify_return.py)
 
 Inputs · HD-1, VO-1
+
+Used by · VR-3
+
+## VR-2 · Identical chamber obstruction [T]
+
+`exp(−itH)v=exp(−itd)v for Hv=dv`
+
+Equal chamber energies and equal centre and incidence strengths on the prescribed graph. The opposite chamber means and the paired details require opposite return phases at one energy. A global phase cannot fix this.
+
+[P31_hadamard_vortex_return · §4](proofs/hadamard-vortex-return/proof.tex) · [test 1](proofs/hadamard-vortex-return/verify_return.py)
+
+Inputs · stated premises only
+
+Used by · no further indexed step
+
+## VR-3 · Relative reversal [T]
+
+`U=I−2D₂, D₂=P₂−P₁`
+
+Nested orthogonal prefix projectors, normalised gather and scatter, third details restored. Traces 21,17,13 on invariant contrasts require cycle-invariant weights. The relative sign does not measure the shear.
+
+[P31_hadamard_vortex_return · §5](proofs/hadamard-vortex-return/proof.tex) · [test 1](proofs/hadamard-vortex-return/verify_return.py)
+
+Inputs · VR-1, RD-5
+
+Used by · VR-4
+
+## VR-4 · Static recovery [T]
+
+`Tx=8[v(4x)/2−v(x)]`
+
+Bound induction dual, radii 1,2,4,8, x nonnegative and no lateral transfer. T=4P₁+2P₂+I. Recover U by spectral interpolation. One probe gives a vector, not the full operator.
+
+[P31_hadamard_vortex_return · §6](proofs/hadamard-vortex-return/proof.tex) · [test 1](proofs/hadamard-vortex-return/verify_return.py)
+
+Inputs · VR-3
 
 Used by · no further indexed step
 

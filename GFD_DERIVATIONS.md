@@ -73,3 +73,33 @@ Only **if** P3 selects q²/κ=(17/13)det(T†T), each pⱼ=α and P4 supplies th
 **IS-1 → SH-1.** For a fixed A, write the observed extremes as l,h. The triangle inequality gives h−l≤2 maxᵢ|Bᵢ−c|. The midpoint attains equality. The median minimises absolute loss and the mean minimises squared loss. [P28](proofs/isobar-error-floor/) applies these separately to each isobar class.
 
 For [P32](proofs/shell-reflection-obstruction/), subtract the known neighbours and any fixed symmetry contribution first. Reflection preserves k(6−k)/6. The specified three prefix differences also agree at every reflected step. Any function of these same inputs must give each pair the same correction. The half-range argument now applies to each residual pair. Sharpness additionally requires enough freedom to attain the pair midpoints. P32 proves this for its shared-load class. A common fitted coefficient couples the pairs, so optimise the maximum of their absolute affine gaps before halving. Neither result is a universal error floor on binding models.
+
+## 7. The same middle sign from two constructions [T within the specified models]
+
+[Proof 31 §§4–6](proofs/hadamard-vortex-return/proof.tex) uses P04's sign convention and P16's graph. Its corner return R=2P−I fixes the common mode and negates the three details. The required phases come from a constructed spectrum. For identical chambers the opposite common modes and equal paired details share one energy d but require opposite signs. Their common phase exp(−itd) cannot implement both. A successful asymmetric construction still needs an independently selected physical time scale.
+
+**VR-3.** For three digits use prefix averages Pⱼ and differences Dⱼ=Pⱼ−Pⱼ₋₁. Gathering the final digit with factor 1/2 and scattering with 1/2 implements the four-way mean. On the middle digit, R therefore gives 2P₁−P₂. Restore the held detail I−P₂ to obtain I−2D₂. Nested orthogonal projectors make D₂ idempotent. Hence U²=I. The weighted version needs the corresponding weighted inner product. Rotation-invariant weights preserve the grade counts.
+
+**VR-4.** In the no-lateral-transfer model, integrate r²[(q/r²)²/2+2(q/r²)^(3/2)/3] between a and b for q≥0. Differentiation gives E′(q)=(1/a−1/b)q+ln(b/a)√q. In E′(4q)/2−E′(q) the square root cancels. The successive intervals [1,2], [2,4], [4,8] then give T=4P₁+2P₂+I after multiplication by 8. On P₁,D₂,D₃ the eigenvalues are 7,3,1. The polynomial (7−t)(t−1)/8 picks out only the middle value. Applying it to T yields D₂. The radial law here is the bound induction dual used in P31. Substituting the drained BIMOND dual BI-1 would require a new calculation.
+
+**Separate check on the sign.** On invariant contrasts, reversing an entire grade subtracts twice its dimension from 21. Obtaining 13 requires a negative subspace of dimension four. Among complete grades of sizes 1,4,16 this singles out the middle one. Among arbitrary subspaces the trace cannot select it. The identity provides no measurement of the shear parameter in P12.
+
+## 8. Which ratio survives a change of representation?
+
+For **BI-2**, b=xμ(x), so db/dx=μ+xμ′ and the matching scalar dual has Q′(b)=2x. Divide Q″ by Q′/b to obtain μ/(μ+xμ′). This inverts the AQ-2 ratio only at the matched pair. In particular the primal ratio tends to two in the deep field while the dual tends to one half.
+
+For **AP-1**, the [optional appendix](proofs/recursive-field-closure-response/APPENDIX_PROJECTIVE_GEOMETRY.md) deletes a point of PG(2,16). The pencil partitions 272 survivors into 17 blocks of 16. The Baer partition has one block of 20 and twelve of 21. For either incidence matrix C the nonzero disjoint rows make CCᵀ diagonal and invertible. Cyclicity of trace gives tr(Cᵀ(CCᵀ)⁻¹C)=rank C. The ratio of ranks is 17/13. The earlier norm compression instead gives eigenvalues 1 twenty times and 12/13 once, hence trace 272/13 and ordinary mean 272/273. Dividing that trace by 16 is an extra operation. No equality of physical operators follows from equality of ratios.
+
+## 9. Why the dimension requirement matters [P03, T]
+
+The [manuscript](proofs/forced-tetrahedral-frame/forced_tetrahedral_frame.tex) and [formal proof](proofs/forced-tetrahedral-frame/LEAN_AUDIT.md) reach FR-1 by different routes. The rank argument in §1 has a useful general form. For K≥2 let a=c²−β. Noncollapse makes a>0. In any linear dependence ∑λᵢvᵢ=0, taking the product with vⱼ gives aλⱼ+β∑λᵢ=0. Subtract two such equations. Every coefficient is the same. Hence any nonzero dependence already implies closure and β=−c²/(K−1).
+
+| Ambient dimension | Existence and necessity |
+|---|---|
+| D<K−1 | Impossible. The zero-sum subspace alone has rank K−1. |
+| D=K−1 | A dependence exists and is unique up to scale. The projected coordinate vectors c√(K/(K−1))(eᵢ−1/K·1) realise the Gram in the zero-sum hyperplane. |
+| D≥K | Equal orthogonal vectors satisfy the magnitude and relation requirements without closing. More generally the mean eigenvalue a+Kβ may be any nonnegative value compatible with the diagonal. |
+
+Thus the dimension of interest is where a realisation **exists and is forced**. For K=1 the noncollapse premise is impossible. Equal full-rank Grams determine a unique orthogonal map on the ambient space because Uλ↦Vλ is well defined by equality of squared norms and the columns span. If the span is smaller, the map on its complement need not be unique.
+
+The necessity examples separate the premises. Without equal relation a centred square suffices. Without noncollapse all columns may coincide. Without (M), even requiring every column nonzero is insufficient. Take the four columns (−1,0,0), (1,1,1), (1,−1+√2,−1−√2), (1,−1−√2,−1+√2). Their Gram has diagonal 1,3,7,7 and every off-diagonal entry −1. This has rank three. It retains equal pair relation but violates closure. Reproduce with `test_frame_counterexamples`. The general proof is in `cor2_exists_iff` and `cor2_forced_iff`. The finite dimension sweep in Python is illustrative.
