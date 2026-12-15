@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How the octahedral core compares two labels},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 35 routing study}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad RESEARCH 08}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Gravity research \quad / \quad Walsh contrasts and gravitational coupling}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\tagline}[1]{\textcolor{rust}{\sffamily\bfseries #1}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\w}{\omega}
+\definecolor{azure}{HTML}{2768AD}
+\titleline{How the octahedral core compares two labels}
+Proof 35 needs to compare two four-valued symbols. In study 07 we did this by changing a reference four times. Here we use a feature already present in Proof 31. When a signal at one vertex of the central octahedron returns, it arrives at the opposite vertex.
+
+\sub{1 \quad Where do the sixteen signals go?}
+Give TetA's corners the names $A,B,C,D$ and use the same names for their antipodes on TetB. The six edges of TetA have their midpoints at the six octahedral sites. In particular, $AB$ and $CD$ have opposite midpoints. This partitions the sixteen ordered pairs into four groups.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small]
+\coordinate (A) at (0,1.95);
+\coordinate (B) at (-2,-.94);
+\coordinate (C) at (.34,-.34);
+\coordinate (D) at (1.7,-1.12);
+\foreach \v in {A,B,C,D}{\coordinate (\v b) at ([rotate=180]\v);}
+\foreach \u/\v in {A/B,A/C,A/D,B/C,B/D,C/D}{
+ \draw[rust!65,dashed,thick] (\u b)--(\v b);
+}
+\foreach \u/\v in {A/B,A/C,A/D,B/C,B/D,C/D}{
+ \draw[ink!70,thick] (\u)--(\v);
+}
+\foreach \u/\v/\c in {A/B/sea,C/D/sea,A/C/azure,B/D/azure,A/D/rust,B/C/rust}{
+ \path (\u)--(\v) node[midway,circle,inner sep=2.7pt,fill=\c,draw=white]{};
+}
+\foreach \u/\pos in {A/above,B/left,C/below,D/right}{
+ \fill[ink] (\u) circle (2pt) node[\pos] {\u};
+ \fill[rust] (\u b) circle (2pt);
+}
+\node at (0,-2.4) {\textcolor{ink}{TetA solid}\quad \textcolor{rust}{TetB dashed}};
+\begin{scope}[shift={(4.1,1.36)}]
+\foreach \i/\lab in {0/A,1/B,2/C,3/D}{
+ \node at (.85*\i,.65) {\lab};
+ \node at (-.68,-.85*\i) {\lab};
+}
+\foreach \i/\j/\c in {0/0/ink,0/1/sea,0/2/azure,0/3/rust,1/0/sea,1/1/ink,1/2/rust,1/3/azure,2/0/azure,2/1/rust,2/2/ink,2/3/sea,3/0/rust,3/1/azure,3/2/sea,3/3/ink}{
+ \node[fill=\c!12,text=\c,minimum size=.80cm,font=\sffamily\bfseries\small] at (.85*\i,-.85*\j) {\ifcase\j A\or B\or C\or D\fi\ifcase\i A\or B\or C\or D\fi};
+}
+\node at (1.28,-3.76) {Four groups of four};
+\end{scope}
+\end{tikzpicture}
+
+{\small The equal pairs form the dark diagonal. Each other color pairs opposite edges and keeps both directions along each edge. The projection is schematic.}
+\end{center}
+\sub{2 \quad Follow one input}
+Put unit amplitude in $AB$. Its symmetric part shares the signal equally between $AB$ and $BA$. The octahedron sends that part to $CD$ and $DC$. The difference between $AB$ and $BA$ changes sign. Recombining gives
+\[
+ \ket{AB}\longmapsto
+ \tfrac12\big(-\ket{AB}+\ket{BA}+\ket{CD}+\ket{DC}\big).
+\]
+This is exactly the four-port return of Proof 31 on the green group. The same rule works on the other three groups. Page 2 explains why three additional phase channels are needed to preserve every ordered input in a single return.
+
+\tagline{Scope}\quad The encoding is a proposed fixed wiring. The existing Hamiltonian supplies the opposite-site exchange. We have yet to establish a physical source for the wiring and the three additional channels.
+
+\newpage
+\titleline{What the fifteen sites can carry}
+\sub{3 \quad Splitting the signal without losing information}
+Write the sixteen amplitudes as $x_{ij}$. Put $d_i=x_{ii}$ and for $i<j$ define
+\[
+ p_{ij}=(x_{ij}+x_{ji})/\sqrt2,\qquad
+ m_{ij}=(x_{ij}-x_{ji})/\sqrt2.
+\]
+The four equal entries, six sums and six differences preserve the original squared norm. This is the symmetric and antisymmetric split of the lower pair in Letter 3, applied here to one signal table. We retain all six differences.
+
+Orient the six tetrahedral edges from the smaller index to the larger. Let $B$ have columns $e_i-e_j$, and put $P=\one\one^\top/4$. Then $BB^\top=4(I-P)$. The six differences split into a corner contrast $g=Bm/2$ and three independent circulations $h=Z^\top m$, where the columns of $Z$ form an orthonormal basis of $\ker B$. Indeed,
+\[
+ \one^\top g=0,\qquad B^\top B/4+ZZ^\top=I_6,\qquad
+ \|m\|^2=\|g\|^2+\|h\|^2 .
+\]
+A circulation here is an oriented edge signal whose signed sum vanishes at every corner. This linear definition does not identify a new physical vortex.
+
+\sub{4 \quad The fixed encoder and the clock}
+Use the following isometry $E$ before the evolution and its adjoint afterward.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Location & Initial amplitude & At time $\pi$\\
+\midrule
+Origin & $0$ & $0$\\
+Six octahedral sites & $p$ at edge midpoints & $X_Fp$ at opposite sites\\
+Four TetA corners & $(d+g)/\sqrt2$ & $(Rd-g)/\sqrt2$\\
+Four TetB corners & $(d-g)/\sqrt2$ & $(Rd+g)/\sqrt2$\\
+Three added channels & $h$ & $-h$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $R=2P-I$ negates $g$ because its entries sum to zero. The first four rows use Theorem 1 of Proof 31 with its prescribed center links. We give the last row the independent Hamiltonian $I_3$ in the same time units. At return the output is again in the image of $E$. Decoding yields $(Rd,X_Fp,-m)$.
+
+\sub{5 \quad Why three extra channels are necessary}
+The desired four copies of $R$ reverse $4\cdot3=12$ independent directions. The given cell reverses three in each corner family and three at the core, hence nine in total. With a fixed isometry, its adjoint as decoder, an unchanged cell and a direct sum of auxiliary channels, every negative input must encode into the negative eigenspace at $\pi$. The deficit is three. The construction attains this bound for the specified phase convention.
+
+\newpage
+\titleline{From the edge pairs to Proof 35}
+\sub{6 \quad The geometry selects the four groups}
+Label $A,B,C,D$ by the four two-bit words. Write $+$ for XOR. The groups on page 1 consist of all $(a,b)$ with fixed $a+b$. This description survives any common permutation of the four names. In fact these are the unique four equal blocks of ordered pairs invariant as a partition under both common relabeling and slot exchange.
+
+To see why, the diagonal pairs either stay together or occupy distinct blocks. A split into two pairs would fail under a permutation exchanging one member of each pair. If the diagonals occupy distinct blocks, the stabilizer of $AA$ allows only its row or its column as the block containing $AA$. Exchange interchanges those two partitions. If the diagonal is a block, the other three blocks contain only unequal pairs. The stabilizer of $AB$ interchanges $C,D$ and preserves its block. Its action on the remaining unequal pairs has just one other singleton, $BA$, which must be included to reach four. Relabeling gives reversal closure throughout. The remaining edge must be $CD$, since an edge sharing $A$ or $B$ would bring a second edge with it under $C,D$ exchange.\done
+
+\sub{7 \quad Why a Walsh read detects equality}
+Let $X_r$ add $r$ to one label. The four simultaneous translations are the identity and three half-turns of the tetrahedron, viewed as permutations. Their average $Q$ averages within each of the four groups. Thus our decoded return is
+\[
+ D=2Q-I,\qquad Q=\tfrac14\sum_r X_r\otimes X_r.
+\]
+The trace Walsh transform $W$ of Proof 35 multiplies a frequency pair $(t,c)$ under each translation by the character of $t+c$ at $r$. Averaging gives one for $t=c$ and zero otherwise. Therefore $(W\otimes W)D(W\otimes W)$ has sign $+1$ for equality and $-1$ elsewhere. This is exactly the product of the four reference signs in study 07.
+
+Set $J=\diag(-1,1,1,1)$ and $H=-JRJ$. Applying $J\otimes J$ to these signs gives the entries of $2H$. For fixed $c$ this column is a character. Conjugating by $H$ on the first slot sends $(t,c)$ to $(t+c,c)$. Two such additions, a turn $k$ and a reordering give
+\[
+ (a,b,c)\longmapsto(kc,a+c,b+c).
+\]
+For $k=\w$ or $\w^2$ the 21 directions form one circuit with middle positions $1,4,14,16$. For $k=1$ the update has order four. The graph comparison alone leaves the turn open.
+
+{\small\tagline{Resource distinction}\quad Study 07 counts two-slot gates with no auxiliary space. Here we use a joint encoder and extra modes. One comparison acts on a 16-entry table. Applying it to three slots requires a separate slice for each spectator value, in parallel or in sequence.}
+\newpage
+\titleline{What happens between returns?}
+\sub{8 \quad The center participates without choosing a label}
+Proof 31 splits the 15-site Hamiltonian into a four-dimensional scalar block containing the origin and three uniform sums, a nine-dimensional vector block $L\otimes I_3$ and a two-dimensional remainder. The origin couples only to the scalar block. At any time its response into either corner family is uniform. A corner-to-corner block has the form $\alpha(t)P+\beta(t)(I-P)$ because the three vector axes have identical evolution.
+
+Consequently waiting a different length of time cannot produce a distinguished nonzero reference from an origin-only drive in this isolated linear model. The fixed encoder changes the question by placing information on the octahedron as well as on the corners.
+
+\sub{9 \quad A check using the full Hamiltonian}
+With $H_{31}$ from Proof 31, write $V(t)=\exp[-it(H_{31}\oplus I_3)]$. The table reports maxima over normalized 16-entry inputs, separately for each column. The first two columns measure squared norms. The final column measures the operator error $\|V(t)E-ED\|_2$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$t/\pi$ & Maximum at origin & Maximum outside $\im E$ & Return error\\
+\midrule
+$0$     & 0 & 0 & 2\\
+$1/4$   & 0.60316 & 0.91233 & 1.99671\\
+$1/2$   & 0.10594 & 0.26254 & 2\\
+$3/4$   & 0.60316 & 0.91233 & 1.99671\\
+$1$     & 0 & 0 & $<10^{-12}$\\
+$2$     & 0 & 0 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+These numerical checks use the negative-link solution of Proof 31. The exact return follows from the block identity on page 2. At $2\pi$ the state is back at the input. Power outside the encoded space during evolution remains in the full system. It is not dissipated energy.
+
+\sub{10 \quad Could a different encoding avoid the origin?}
+Every eigenvector of the scalar block has nonzero amplitude at the origin. Otherwise its energy would also belong to the scalar principal minor. That minor has polynomial $x^3-x^2-11x+9$, nonzero at each scalar energy $-4,0,2,4$. Since those energies are distinct, a signal silent at the origin for an entire interval must have zero scalar component. This leaves only $9+2+3=14$ dimensions in the extended model. A lossless encoding of all 16 inputs therefore needs some states that engage the origin.
+
+\tagline{Physical reading}\quad The center must participate for some inputs, yet its scalar coupling alone cannot tell which edge pair is present. The geometry of the six octahedral sites carries that information.
+
+\newpage
+\titleline{Does the 36-site flywheel supply the missing three?}
+\sub{11 \quad A natural set of three circulations in each chamber}
+The Stage IX Hamiltonian $H_{36}$ of gravity study 03 contains twelve directed edge tiles per chamber. Use the same three orthonormal edge circulations $Z$ as on page 2. In each chamber put $Z_{ij}/\sqrt2$ and $-Z_{ij}/\sqrt2$ on opposite directed tiles, with zero on the bases and origin. Write $C_A,C_B$ for the resulting $36\times3$ matrices. Their six columns are orthonormal.
+
+Each triangle of outer tiles has zero total amplitude because $BZ=0$. Within a triangle the negative adjacency therefore returns each amplitude with sign $+1$. Between chambers the coupling to the reversed edge also gives sign $+1$. Direct multiplication verifies
+\[
+ H_{36}[C_A\ C_B]=[C_A\ C_B]\mat{I_3&I_3\\I_3&I_3}.
+\]
+So there are exactly three modes at energy two in the symmetric combination and three at zero in the antisymmetric combination within these six coordinates.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Normalized mode & Energy & Phase at $\pi/2$ & Phase at $\pi$\\
+\midrule
+$(C_A+C_B)/\sqrt2$ & 2 & $-1$ & $+1$\\
+$(C_A-C_B)/\sqrt2$ & 0 & $+1$ & $+1$\\
+Required auxiliary mode in study 08 & 1 & $-i$ & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At half the interval the signal moves from one chamber to the other with a minus sign. At the full interval it returns unchanged. The filtered intercell links also vanish on these circulations because each port reads its three outer tiles equally and its base is silent. This statement concerns the specified filter $(1,1,1,6)$.
+
+\sub{12 \quad The missing input is now a relative clock}
+In the isolated $H_{36}$ the only odd integer energies are $-1$ and $3$, both simple. Even allowing a different choice of modes, only two dimensions can supply phase $-1$ at $\pi$. The three required channels cannot all come from this cell at the same clock.
+
+Replacing $H_{36}$ by $H_{36}/2$ makes the symmetric triplet work exactly. This is a testable timing requirement, conditional on comparing the models in common units. We have no derivation of their relative rate. A physical model would also need the encoder, the output turn and a transmission law before this result could bear on $G$.
+
+{\small\tagline{Reproduction}\quad The package includes 41 tests, a timing table and the Stage IX graph from study 03. Sources are Proof 31, Theorem 1 and \S2, Proof 35, Lemmas 1--2 and Theorem 3, Letter 3 and gravity studies 03, 06 and 07.}
+\end{document}

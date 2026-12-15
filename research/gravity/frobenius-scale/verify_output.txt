@@ -1,0 +1,25 @@
+Fixed projective positions
+J [0, 1, 2, 7, 14, 15, 20]
+tau [0, 3, 6, 9, 12, 15, 18]
+Free pairs: 28 with 7 projecting to one point.
+Direct endpoint counts: {2: 7, 3: 14} rank 14
+Norm and geometry incidence ranks: 7 7
+Field labels of seven groups in cycle order: ['111', '110', '101', '001', '011', '100', '010']
+Projective character orders: {1: 1, 21: 12, 7: 6, 3: 2}
+Positive scan eigenspace dimension: 1
+Three Fano classes: [[0, 3, 1], [1, 0, 3], [3, 1, 0]] (lambda - 4)*(lambda**2 + 4*lambda + 7)
+Local quadratic cost: (lambda**3 + 6*lambda**2 + 5*lambda + 1)/(4*(7*lambda**3 + 14*lambda**2 + 7*lambda + 1))
+Excess over 1/28: (14*lambda**2 + 14*lambda + 3)/(14*(7*lambda**3 + 14*lambda**2 + 7*lambda + 1))
+Uniform injection cost: 1/28
+lambda 0 cost 1/4 model intensity 4/549
+lambda 1 cost 13/116 model intensity 116/15905
+lambda 4 cost 181/2804 model intensity 2804/384329
+lambda oo cost 1/28 model intensity 28/3837
+Candidate vs reference inverse alpha, ppm: -2.07895215
+Relative shift of alpha^21, ppm: 43.6589936
+Fano incidence: [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]
+Grade counts by norm: [[1, 1, 1], [0, 1, 2], [0, 1, 2], [0, 0, 3], [0, 1, 2], [0, 0, 3], [0, 0, 3]]
+Middle positions by norm: [1, 1, 1, 0, 1, 0, 0]
+s = -1 source: [1/13, 1/13, 1/13, 3/13, 1/13, 3/13, 3/13] excess / local excess: 8/169
+s = 0 source: [2/17, 2/17, 2/17, 3/17, 2/17, 3/17, 3/17] excess / local excess: 2/289
+s = 1 source: [1/7, 1/7, 1/7, 1/7, 1/7, 1/7, 1/7] excess / local excess: 0

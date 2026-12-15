@@ -1,0 +1,27 @@
+test_axis_permutations (test_balance.Geometry.test_axis_permutations) ... ok
+test_filter (test_balance.Geometry.test_filter) ... ok
+test_inversion (test_balance.Geometry.test_inversion) ... ok
+test_same_opposite_span (test_balance.Geometry.test_same_opposite_span) ... ok
+test_spans (test_balance.Geometry.test_spans) ... ok
+test_28_equal (test_balance.Mixing.test_28_equal) ... ok
+test_bond_subsets (test_balance.Mixing.test_bond_subsets) ... ok
+test_modular_lie (test_balance.Mixing.test_modular_lie) ... ok
+test_norm_energy_and_currents (test_balance.Mixing.test_norm_energy_and_currents) ... ok
+test_power_costs (test_balance.Mixing.test_power_costs) ... ok
+test_snapshot_moments (test_balance.Mixing.test_snapshot_moments) ... ok
+test_addresses (test_balance.Schedules.test_addresses) ... ok
+test_finite_walk (test_balance.Schedules.test_finite_walk) ... ok
+test_normalization (test_balance.Schedules.test_normalization) ... ok
+test_numeric_against_symbolic (test_balance.Schedules.test_numeric_against_symbolic) ... ok
+test_slots (test_balance.Schedules.test_slots) ... ok
+test_all_ports (test_conserve.Energy.test_all_ports) ... ok
+test_bias (test_conserve.Energy.test_bias) ... ok
+test_density (test_conserve.Energy.test_density) ... ok
+test_exact_reflection (test_conserve.Energy.test_exact_reflection) ... ok
+test_sequence (test_conserve.Energy.test_sequence) ... ok
+test_spectrum (test_conserve.Energy.test_spectrum) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 8.501s
+
+OK

@@ -1,0 +1,51 @@
+id,supplied_label,independent_check,original_form
+1,01 L full orbit 63,verified,literal True
+2,02 projective 21,verified,literal True
+3,03 Frobenius fixed 7,verified,other
+4,04 conjugate pairs 28,verified,other
+5,05 weight dist 9/27/27,verified,other
+6,06 L9 orbits 9,verified,other
+7,07 all size 7,verified,other
+8,"08 C(9,4)=126",verified,other
+9,09 weight-sum classes 3,verified,other
+10,"10 sums are 14,16,18",verified,other
+11,11 balanced =1/28,verified,other
+12,12 penalty >0,verified,other
+13,13 7*4=28,verified,other
+14,14 7*3=21,verified,other
+15,15 7*9=63,verified,other
+16,16 8+12+8=28,verified,other
+17,17 137+1/28,verified,other
+18,18 17**2=289,verified,other
+19,19 13**2=169,verified,other
+20,20 excess 2/289,verified,other
+21,21 excess 8/169,verified,other
+22,22 17/13,verified,self comparison
+23,23 L^{63}=id,verified,other
+24,24 weight total 144,verified,other
+25,"25 comb(28,2)=378",verified,other
+26,"26 comb(21,2)=210",verified,other
+27,27 4 body *7,verified,other
+28,28 mu(1)=1/2,verified,self comparison
+29,29 mu exchange holds,verified,literal True
+30,30 AQUAL F(0)=0,verified,literal True
+31,31 31 orbits of size 7 only,verified,other
+32,32 32 three weight classes,verified,literal True
+33,33 33 energy floor positive,verified,other
+34,34 34 28-set count positive,verified,other
+35,35 35 fixed under tau 7,verified,other
+36,36 36 pairs exactly 28,verified,other
+37,37 37 K=4 D=3 identity,verified,other
+38,38 38 grades sum to 63,verified,literal True
+39,39 39 product return degree 21,verified,self comparison
+40,40 40 scan matrix invertible,verified,literal True
+41,41 41 1/alpha candidate,verified,other
+42,42 42 alpha**21 tiny,verified,literal True
+43,43 43 17/13 * product,verified,literal True
+44,44 44 TetA 21 balanced,verified,literal True
+45,45 45 Field Origin 17,verified,self comparison
+46,46 46 TetB 13,verified,self comparison
+47,47 47 quadratic penalty form,verified,literal True
+48,48 48 seven groups cover 28,verified,other
+49,49 49 three edge classes,verified,self comparison
+50,50 50 all identities consistent,verified,count guard

@@ -1,0 +1,33 @@
+test_fano_recovery (test_routing.Detector.test_fano_recovery) ... ok
+test_full_kernel (test_routing.Detector.test_full_kernel) ... ok
+test_period_and_support (test_routing.Detector.test_period_and_support) ... ok
+test_positive_ambiguity (test_routing.Detector.test_positive_ambiguity) ... ok
+test_reconstruct_from_sums (test_routing.Detector.test_reconstruct_from_sums) ... ok
+test_standard_scan (test_routing.Detector.test_standard_scan) ... ok
+test_unique_same_line_repair (test_routing.Detector.test_unique_same_line_repair) ... ok
+test_fourth_step (test_routing.Return.test_fourth_step) ... ok
+test_middle_positions (test_routing.Return.test_middle_positions) ... ok
+test_powers_and_order (test_routing.Return.test_powers_and_order) ... ok
+test_reversed_return (test_routing.Return.test_reversed_return) ... ok
+test_short_plane (test_routing.Return.test_short_plane) ... ok
+test_weighted_return (test_routing.Return.test_weighted_return) ... ok
+test_combined_counts (test_routing.Selection.test_combined_counts) ... ok
+test_flag_and_invertibility (test_routing.Selection.test_flag_and_invertibility) ... ok
+test_independent_flag_enumeration (test_routing.Selection.test_independent_flag_enumeration) ... ok
+test_minimal_connections (test_routing.Selection.test_minimal_connections) ... ok
+test_selected_routes (test_routing.Selection.test_selected_routes) ... ok
+test_swap_family (test_routing.Selection.test_swap_family) ... ok
+test_trivial_twist (test_routing.Selection.test_trivial_twist) ... ok
+test_without_advance (test_routing.Selection.test_without_advance) ... ok
+test_without_swap (test_routing.Selection.test_without_swap) ... ok
+test_contrasts (test_routing.Walsh.test_contrasts) ... ok
+test_coordinate_frobenius (test_routing.Walsh.test_coordinate_frobenius) ... ok
+test_scalar_partition (test_routing.Walsh.test_scalar_partition) ... ok
+test_swap_fixed_points (test_routing.Walsh.test_swap_fixed_points) ... ok
+test_turn_orientation (test_routing.Walsh.test_turn_orientation) ... ok
+test_walsh_pullback (test_routing.Walsh.test_walsh_pullback) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.647s
+
+OK

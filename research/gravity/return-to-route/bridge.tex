@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={From the four-port return to the 21-direction cycle},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 35 routing study}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad RESEARCH 07}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Gravity research \quad / \quad Walsh contrasts and gravitational coupling}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\tagline}[1]{\textcolor{rust}{\sffamily\bfseries #1}}
+\newcommand{\w}{\omega}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sg}{\varepsilon}
+\titleline{From the four-port return to the 21-direction cycle}
+Proof 31 describes how a signal returns to the four corners of a tetrahedral chamber. Proof 35 asks how a signal could visit 21 Walsh directions in sequence. The missing operation is a comparison. A signal must carry information from one slot of its label into another.
+
+\sub{What happens in one step?}
+Write a frequency label as three symbols $(a,b,c)$. Each symbol is a pair of bits, written as $0,1,\w,\w^2$ in the field $\F_4$ where $\w^2=1+\w$. Addition is XOR. Adding $c$ to $b$ gives zero exactly when they agree. Proof 35 uses the update
+\[
+ \boxed{L_\w(a,b,c)=(\w c,\ a+c,\ b+c).}
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.88cm,font=\sffamily]
+\foreach \y/\lab in {2/a,1/b,0/c}{
+\node[left] at (0,\y) {$\lab$};
+\draw[ink!60,thick] (0,\y)--(6,\y);}
+\foreach \x/\y in {1.6/2,3.9/1}{
+\draw[sea,very thick] (\x,0)--(\x,\y);
+\fill[sea] (\x,0) circle (2.6pt);
+\node[circle,fill=white,draw=sea,thick,inner sep=1pt,text=sea] at (\x,\y) {$+$};}
+\node[fill=white,draw=rust,rounded corners=2pt,text=rust,inner sep=3pt] at (5.15,0) {$\times\,\w$};
+\foreach \y/\lab in {2/{a+c},1/{b+c},0/{\w c}}{\node[anchor=west] at (6,\y) {$\lab$};}
+\draw[->,sea,thick] (7.55,1)--(9,1);
+\node[above,sea,font=\sffamily\footnotesize] at (8.27,1.05) {reorder};
+\foreach \y/\lab in {2/{\w c},1/{a+c},0/{b+c}}{\node[anchor=west] at (9.3,\y) {$\lab$};}
+\end{tikzpicture}
+
+{\small Each green addition uses four applications of the wired return. The orange turn acts on the third symbol before the output order changes.}
+\end{center}
+Multiplication by $\w$ cycles the three nonzero symbols. When all slots turn together, the 63 nonzero triples form 21 groups of three. Each group defines one Walsh contrast in Proof 35. A single application of $L_\w$ advances one position among these groups. The three Walsh sweeps define the frequency coordinates in which we draw the diagram.
+
+\sub{Why the reference matters}
+Suppose each slot can tell zero from nonzero but treats all three nonzero labels alike. A label with just one active slot then has no relative orientation to record. Once all three slots are active, relative orientation matters. For example, $[1,1,1]$ and $[\w,1,1]$ give different contrasts even though the same three slots are active.
+
+The fixed-reference operations on page 2 preserve this loss of information. Giving both slots access to the same selectable reference lets them test equality. The complete comparison treats all four reference settings equally.
+
+\sub{What the calculation establishes}
+We construct the update on all 64 inputs and give a test that selects the two mirror routes from 54 candidates. The construction requires controllable operations between returns. Whether the unforced dynamics provides that control remains open. The 21 gains, the source ratio $17/13$ and the value of $G$ remain conditional.
+
+
+{\small\tagline{Reading guide}\quad Proof 31, \S5 defines the wired return. Proof 35, Lemmas 1--2 define the direction labels and cycle. Gravity study 06 derives the two candidate routes from local rules. Here we test what it takes to implement them.}
+\newpage
+\titleline{How four returns compare two symbols}
+\sub{1 \quad A symmetry obstruction [T]}
+Consider a fixed-reference library consisting of one-slot Walsh sweeps, sign changes at zero, permutations fixing zero, slot permutations and the equal-weight wiring of Proof 31 on any pair. Allow also the one-slot mean and its reflection. In frequency coordinates these operations preserve the space of arrays that depend only on which slots are zero. Indeed the one-slot space is spanned by $(1,0,0,0)$ and $(0,1,1,1)$. The Walsh matrices preserve this span, as do the other local operations. The wiring tests only zero status, and permutations of slots permute the support patterns.
+
+Among the 21 directions the seven nonempty patterns have sizes
+\[
+ \underbrace{1,\ 1,\ 1}_{\text{one active slot}}\qquad
+ \underbrace{3,\ 3,\ 3}_{\text{two active slots}}\qquad
+ \underbrace{9}_{\text{three active slots}} .
+\]
+A single-direction contrast lies in this space precisely for the three singleton patterns. Any permutation of directions made by this library must keep those three together. Consequently it cannot be a 21-cycle. These seven patterns classify supports and have no assumed identification with a Fano plane.
+
+\sub{2 \quad Giving the two slots a shared reference [T]}
+Let $P=\one\one^\top/4$, $R=2P-I$, $J=\diag(-1,1,1,1)$ and $H=-JRJ$. Proof 31, \S5 gives the two active slots of the wired operation in address coordinates as
+\[
+ U=I\otimes(I-P)+R\otimes P .
+\]
+Conjugating by the one-slot trace Walsh transform on each slot sends $P$ to the projector onto label zero. Thus $U$ changes sign precisely when the target $t$ is nonzero and the control $c$ is zero. Allow a joint translation by $r$ on the two frequency labels before and after this operation. The resulting diagonal sign is
+\[
+ U_r(t,c)=(-1)^{[t\ne r][c=r]} .
+\]
+Here brackets mean 1 for a true statement and 0 otherwise. In the product over the four possible $r$, only the setting $r=c$ can change the sign. This yields
+\[
+ \prod_r U_r(t,c)=(-1)^{[t\ne c]},\qquad
+ \sg(t,c)=J_{tt}J_{cc}(-1)^{[t\ne c]}=2H_{tc}.
+\]
+For each fixed $c$, this column of signs is a Walsh character of $t$. Since $\sg(t,c)\sg(t,x)=\sg(t,c+x)$, conjugating the phase by $H$ on the target adds $c$ to that target.
+\[
+ (H\otimes I)\,\diag_{t,c}\big(\sg(t,c)\big)\,(H\otimes I)\ket{t,c}
+   =\ket{t+c,c}.
+\]
+For instance, take $t=\w$ and $c=1$. Only the $r=1$ setting changes the sign. After the two Walsh reads, the output target is $\w+1=\w^2$. With $t=c=1$ the output target is zero, which records their agreement.
+
+In address coordinates the translation by $r$ corresponds to applying the sign $(-1)^{\mathrm{Tr}_{\F_4/\F_2}(rx)}$ on address $x$. A controllable sign on a selected pair of ports is therefore one concrete way to supply the added reference.
+
+The two additions cost eight paired uses of $U$. Appendix A proves optimality for this particular full-space operation with fixed input and output ports.
+
+\newpage
+\titleline{Can we recognize the route after five steps?}
+Changing a local turn leaves the number of operations unchanged. For $i,j,k\in\F_4^\times$, consider the 27 updates
+\[
+ A_{ijk}(a,b,c)=(kc,\ a+ic,\ b+jc).
+\]
+We also test 27 alternatives that square all three symbols before each update. Squaring preserves all symbol equalities but interchanges $\w$ and $\w^2$. This is the coordinate Frobenius reflection used in study 06.
+
+\sub{3 \quad Three observations on the unweighted route [T]}
+Start a single label at $[1,0,0]$. Independently prepare the four middle directions $M=\{[a,b,c]:b\ne0,\ c=0\}$. Let $C$ be the candidate permutation and write $m_s=|M\cap C^sM|$. The three observations are
+\[
+ \boxed{\quad b_3=c_3,\qquad m_4=0,\qquad m_5=0.\quad}
+\]
+The first asks whether the lower slots agree after three steps. The other two ask whether any of the four starting directions has returned to the initial \emph{set}. No individual gain is needed for these overlap calculations.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Candidates remaining & Preserving & Reversing & Total\\
+\midrule
+All updates & 27 & 27 & 54\\
+Lower slots agree at step 3 & 9 & 9 & 18\\
+Also disjoint at step 4 & 4 & 2 & 6\\
+Also disjoint at step 5 & 2 & 0 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=.40cm,y=.47cm,font=\sffamily\small]
+\foreach \s/\row in {0/2,4/1,5/0}{
+\node[left] at (-.5,\row) {Step \s};
+\foreach \n in {0,...,20} {\fill[ink!13] (\n,\row) circle (2.7pt);}
+\foreach \n in {1,4,14,16} {\draw[rust,thick] (\n,\row) circle (4pt);
+\fill[sea] ({mod(\n+\s,21)},\row) circle (2.7pt);}}
+\end{tikzpicture}
+
+{\footnotesize Proof 35 order, positions 0 to 20. Green dots miss all four orange rings at steps 4 and 5.}
+\end{center}
+The first two steps reach the second and third axes. The third reaches $[k,i,j]$ in both cases, so the first test is $i=j$. For the last two tests, apply each update to each of the four labels through step five, dividing by the last nonzero coordinate after each step. The accompanying \texttt{diagnostic.csv} gives all 54 rows. Only $i=j=1$ and $k\in\{\w,\w^2\}$ survive, both preserving the turn. Removing any one test admits extra routes.
+
+\sub{4 \quad What the signed operator sees}
+On the 21 contrasts, write $D$ for the projector onto $M$ and $U=I-2D$ for Proof 31's sign. Since $\tr D=4$, expanding the product gives
+\[
+ \tr\big(U C^s U C^{-s}\big)=21-8-8+4m_s=5+4m_s .
+\]
+The selected routes give the trace 5 at both steps. This provides a direct link from the sign of Proof 31 to the order used by Proof 35. Measuring these traces would require access to the route or equivalent calibrated preparations. Ordinary intensity data from an unknown transmission need not reveal the overlaps.
+
+{\small\tagline{Limit}\quad This finite test distinguishes the stated family. It does not test every possible permutation of the 21 directions or identify which mirror sense occurs in nature.}
+\newpage
+\titleline{Appendix A \quad Why eight paired uses suffice and are needed}
+\tagline{Cost model [T]}\quad There are three fixed four-state slots $A,B,C$ and no auxiliary space. Single-slot unitaries are free. One paid operation applies the equal-weight two-slot $U$ of page 2 to any chosen pair, leaving the spectator unchanged. The target on the full 64-dimensional space is
+\[
+ \ket{a,b,c}\longmapsto\ket{a+c,b+c,c}.
+\]
+The turn and relabeling of output ports in the diagram come afterward. This bound concerns the two additions with these fixed port assignments. It gives no minimum for a circuit specified only on the 21 contrasts.
+
+\sub{A.1 \quad Each slot must participate at least four times}
+In frequency coordinates multiplying $U_0$ by $I\otimes J$ gives a reflection that negates only $\ket{0,0}$ on its pair. With free local changes of basis, each paid gate thus reflects a subspace of the form $u\otimes v\otimes\mathbb C^4$, up to slot order. Its difference from the identity has rank four.
+
+Conjugating both targets by $H$ makes the desired operation diagonal with signs $\sg(a+b,c)=\sg(a,c)\sg(b,c)$. Separate one slot $X$ from the other two. Up to an operation on the other side alone, the target takes the form
+\[
+ D=\sum_{i,j=0}^3 \sg(i,j)\ket i\langle i|\otimes Q_j .
+\]
+The $Q_j$ are orthogonal projectors of dimension four. For $X=A$ or $B$ they select $c=j$. For $X=C$ they select $a+b=j$. The omitted factor for $X=A$, for instance, is the diagonal sign $\sg(b,c)$.
+
+Let $m$ count gates touching $X$. Move all operations local to either side of the separation to the end, conjugating the $m$ reflections as they pass. Thus $D=(V\otimes W)F$, where $F$ is their product. Telescoping gives $\rank(I-F)\le4m$. Write $a_i=\overline{V_{ii}}$ and $b_j=\tr(W^\dagger Q_j)/4$. Both vectors have entries of modulus at most one. Since $\sg=2H$ has operator norm two,
+\[
+ |\tr F|=4|a^\top\sg b|\le4\cdot2\cdot2\cdot2=32.
+\]
+Every eigenvalue of $F$ has modulus one, and at most $4m$ differ from one. Hence $\operatorname{Re}\tr F\ge64-8m$, proving $m\ge4$.
+
+\sub{A.2 \quad Equality restricts the four reflections}
+For $m=4$ all bounds are equalities. Exactly 16 eigenvalues are $-1$ and the rest are $+1$. All $|a_i|=|b_j|=1$, so $V$ is diagonal and $W$ is scalar on each $Q_j$. Indeed, a unitary with a diagonal entry of modulus one fixes that basis line. A block average has modulus one only if all four entries give the same phase.
+
+\newpage
+\titleline{Appendix A \quad The equality case fixes the partner}
+The entries of $F$ now form a four-by-four table of signs $a_i\sg(i,j)b_j$, each repeated four times. Its row and column sums are all two. To see this, the total sum is eight and the rows are orthogonal of norm two, so the vector of row sums has squared norm 16. Equality in Cauchy--Schwarz forces it to be $(2,2,2,2)$. The same holds for columns. There is exactly one minus sign per row and column.
+
+Thus the negative space is a direct sum of four blocks $\ket i\otimes\im Q_{\pi(i)}$ for a permutation $\pi$. It lies in the sum of the four conjugated reflection spaces because every vector orthogonal to that sum is fixed. Both dimensions are 16, so these spaces span the negative space. Each has form $u\otimes S$ with $\dim S=4$, since the conjugations act separately on the two sides. A vector $u$ with two nonzero entries would require $S$ to lie in two disjoint $Q$ blocks. Each reflection must therefore use an entire block on the opposite side.
+
+\sub{A.3 \quad A gate on the wrong pair is too expensive}
+Consider one of these four gates. Before conjugation its opposite-side space fixes one slot and leaves the other free. At the input end the preceding opposite-side gates must carry such a space to a $Q$ block, up to the direction of the change of basis. Reversing the circuit gives the same requirement at the output end, since the target sign is self-inverse.
+
+For $X=A$, a gate on $AB$ fixes a line in $B$ and leaves $C$ free. Even after separate local rotations this space intersects the required $c=j$ block in only one dimension. The same argument applies to $X=B$ with $A,B$ exchanged. For $X=C$ either partner is problematic. In $a+b=j$ each $a$ has a distinct partner $b$, so fixing either slot to a line leaves at most one dimension in that block.
+
+Two four-dimensional subspaces meeting in at most one dimension require at least three opposite-side reflections to map one to the other. Indeed the projection of the first onto the orthogonal complement of the second has rank at least three. After moving all one-slot rotations aside, each gate on that pair differs from identity by rank one. Telescoping therefore requires at least three such gates before the problematic gate and three after it.
+
+\sub{A.4 \quad Counting the gates}
+With at most seven gates there are at most 14 slot participations. Since each slot needs four, some slot has exactly four. That slot cannot be $C$, which would require six additional gates. If it is $A$ or $B$, all four of its gates must pair with $C$ by the same bound. The remaining slot still needs four gates. This proves the lower bound of eight, achieved on page 2.\done
+\end{document}

@@ -1,0 +1,35 @@
+test_all_subsets_through_five (test_frobenius.PlacedSwaps.test_all_subsets_through_five) ... ok
+test_energy_line_is_not_published_grade_line (test_frobenius.PlacedSwaps.test_energy_line_is_not_published_grade_line) ... ok
+test_fifth_placement_counts (test_frobenius.PlacedSwaps.test_fifth_placement_counts) ... ok
+test_four_and_five_stability (test_frobenius.PlacedSwaps.test_four_and_five_stability) ... ok
+test_four_consecutive_always_select_an_incident_flag (test_frobenius.PlacedSwaps.test_four_consecutive_always_select_an_incident_flag) ... ok
+test_grade_quartet_breaks_singer_residue_ambiguity (test_frobenius.PlacedSwaps.test_grade_quartet_breaks_singer_residue_ambiguity) ... ok
+test_gram_polynomial (test_frobenius.PlacedSwaps.test_gram_polynomial) ... ok
+test_group_orders (test_frobenius.PlacedSwaps.test_group_orders) ... ok
+test_independent_orbit_implementation (test_frobenius.PlacedSwaps.test_independent_orbit_implementation) ... ok
+test_labelled_quartet_unique (test_frobenius.PlacedSwaps.test_labelled_quartet_unique) ... ok
+test_nonuniform_grade_intensities (test_frobenius.PlacedSwaps.test_nonuniform_grade_intensities) ... ok
+test_projective_line_preservation (test_frobenius.PlacedSwaps.test_projective_line_preservation) ... ok
+test_same_singer_scan_different_fixed_scan (test_frobenius.PlacedSwaps.test_same_singer_scan_different_fixed_scan) ... ok
+test_two_scan_ranks (test_frobenius.PlacedSwaps.test_two_scan_ranks) ... ok
+test_uniformity_only_if_diagonal_and_equivariant (test_frobenius.PlacedSwaps.test_uniformity_only_if_diagonal_and_equivariant) ... ok
+test_all_four_fano_planes (test_frobenius.Planes.test_all_four_fano_planes) ... ok
+test_conjugated_step (test_frobenius.Planes.test_conjugated_step) ... ok
+test_cycle (test_frobenius.Planes.test_cycle) ... ok
+test_field_power_eight (test_frobenius.Planes.test_field_power_eight) ... ok
+test_fixed_by_coordinate_squaring (test_frobenius.Planes.test_fixed_by_coordinate_squaring) ... ok
+test_intersections (test_frobenius.Planes.test_intersections) ... ok
+test_not_a_shift_or_reversal (test_frobenius.Planes.test_not_a_shift_or_reversal) ... ok
+test_exchange_reverses_turn_preserves_chambers (test_frobenius.WalshExchange.test_exchange_reverses_turn_preserves_chambers) ... ok
+test_fixed_binary_walsh_reconstruction (test_frobenius.WalshExchange.test_fixed_binary_walsh_reconstruction) ... ok
+test_grades_and_traces (test_frobenius.WalshExchange.test_grades_and_traces) ... ok
+test_pairing_and_orbit_sums (test_frobenius.WalshExchange.test_pairing_and_orbit_sums) ... ok
+test_pairs_are_seven_oriented_binary_lines (test_frobenius.WalshExchange.test_pairs_are_seven_oriented_binary_lines) ... ok
+test_spatial_inversion_commutes_with_turn (test_frobenius.WalshExchange.test_spatial_inversion_commutes_with_turn) ... ok
+test_symmetry_dimensions (test_frobenius.WalshExchange.test_symmetry_dimensions) ... ok
+test_trigram_rotation_and_swap (test_frobenius.WalshExchange.test_trigram_rotation_and_swap) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.571s
+
+OK

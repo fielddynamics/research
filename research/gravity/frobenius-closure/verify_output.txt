@@ -1,0 +1,26 @@
+Coefficient Frobenius fixed positions [0, 1, 2, 7, 14, 15, 20]
+Conjugate pairs ((3, 13), (4, 16), (5, 17), (6, 10), (8, 11), (9, 18), (12, 19))
+Intersections with three Singer planes [[0, 15], [1, 7], [2, 14, 20]]
+s, fixed, odd, even, total [(-1, 3, 5, 8, 13), (0, 5, 6, 11, 17), (1, 7, 7, 14, 21)]
+Ordered consecutive placements
+(0,) group order 2 orbit sizes [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2]
+(0, 1) group order 6 orbit sizes [1, 1, 1, 1, 2, 3, 3, 3, 6]
+(0, 1, 2) group order 72 orbit sizes [1, 1, 3, 4, 12]
+(0, 1, 2, 3) group order 1152 orbit sizes [1, 4, 16]
+(0, 1, 2, 3, 4) group order 120960 orbit sizes [21]
+k 1 sets 21 transitive 0 1+4+16 0 flags 0
+k 2 sets 210 transitive 0 1+4+16 0 flags 0
+k 3 sets 1330 transitive 126 1+4+16 0 flags 0
+k 4 sets 5985 transitive 4725 1+4+16 252 flags 84
+k 5 sets 20349 transitive 19530 1+4+16 168 flags 63
+point on D, preserving placements, group order, sizes
+0 (0, 1, 7, 14, 20) 1152 [1, 4, 16]
+1 (0, 1, 2, 7, 15, 20) 1152 [1, 4, 16]
+4 (2,) 2 [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2]
+14 (0, 7, 14, 15, 20) 1152 [1, 4, 16]
+16 (1, 2, 14, 15) 384 [1, 4, 16]
+Quartets for published grades [(1, 7, 14, 20)]
+Quintets for published grades [(0, 1, 7, 14, 20)]
+Four consecutive blocks [[2], [1, 5, 15, 17], [0, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 20]]
+fixed scan rank 21 Gram polynomial (lambda - 49)*(lambda - 1)**2*(lambda**3 - 28*lambda**2 + 84*lambda - 56)**2*(lambda**3 - 10*lambda**2 + 24*lambda - 8)**4
+Singer scan rank 3 Gram polynomial lambda**18*(lambda - 49)**3

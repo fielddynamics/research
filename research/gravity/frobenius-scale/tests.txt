@@ -1,0 +1,31 @@
+test_basis (test_study.Field.test_basis) ... ok
+test_generator_and_field (test_study.Field.test_generator_and_field) ... ok
+test_involutions (test_study.Field.test_involutions) ... ok
+test_multiplicative_stabilizer (test_study.Field.test_multiplicative_stabilizer) ... ok
+test_operators (test_study.Field.test_operators) ... ok
+test_positions (test_study.Field.test_positions) ... ok
+test_rotation_obstruction (test_study.Field.test_rotation_obstruction) ... ok
+test_skew_bijection (test_study.Field.test_skew_bijection) ... ok
+test_transitive_affine_extension_moves_zero (test_study.Field.test_transitive_affine_extension_moves_zero) ... ok
+test_trigram_edges (test_study.Field.test_trigram_edges) ... ok
+test_two_orbits_under_scaling_and_squaring (test_study.Field.test_two_orbits_under_scaling_and_squaring) ... ok
+test_endpoint_projection (test_study.Projection.test_endpoint_projection) ... ok
+test_grade_recovery (test_study.Projection.test_grade_recovery) ... ok
+test_norm_and_geometric_projection (test_study.Projection.test_norm_and_geometric_projection) ... ok
+test_norm_cost_source (test_study.Projection.test_norm_cost_source) ... ok
+test_projective_characters (test_study.Projection.test_projective_characters) ... ok
+test_scaffold_weight_alternative (test_study.Projection.test_scaffold_weight_alternative) ... ok
+test_scale_counterexample (test_study.Projection.test_scale_counterexample) ... ok
+test_scan (test_study.Projection.test_scan) ... ok
+test_three_fano_classes (test_study.Projection.test_three_fano_classes) ... ok
+test_difference_set (test_study.Response.test_difference_set) ... ok
+test_flat_input (test_study.Response.test_flat_input) ... ok
+test_full_source_law (test_study.Response.test_full_source_law) ... ok
+test_local_source (test_study.Response.test_local_source) ... ok
+test_rescaling_all_unit_costs (test_study.Response.test_rescaling_all_unit_costs) ... ok
+test_the_three_states (test_study.Response.test_the_three_states) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 1.745s
+
+OK

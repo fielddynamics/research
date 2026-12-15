@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When the two flywheel clocks disagree},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 35 routing study}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad RESEARCH 09}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Gravity research \quad / \quad Walsh contrasts and gravitational coupling}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\tagline}[1]{\textcolor{rust}{\sffamily\bfseries #1}}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\ii}{\mathrm i}
+\titleline{When the two flywheel clocks disagree}
+Proof 35 uses 21 Walsh directions to measure a product. Gravity study 08 built the comparison it needs from a 15-site cell and three extra circulation channels. At time $\pi$ the cell is ready. The natural circulation modes of the 36-site flywheel have already changed sign twice. Can the links between cells bring them back into step?
+
+\sub{1 \quad Two answers to two different questions}
+\tagline{Does every signal return?}\quad No. With unit hopping, neither of the two published interface matrices gives the missing sign at any odd multiple of $\pi$ in the spatially uniform sector. This assumes a common time unit and the energy offsets of the supplied matrices.
+
+\tagline{Can one signal survive?}\quad Yes. Suppose the detector retains the encoded output after each comparison, with unused auxiliary modes reset before the next comparison. With unit transmission and genuine loss in the three circulation channels, each successive step narrows the set of inputs that retain all their power.
+\begin{center}
+\begin{tikzpicture}[x=.42cm,y=.62cm,font=\sffamily\small]
+\foreach \y/\n/\lab in {4/21/Input,3/14/Step 1,2/8/Step 2,1/3/Step 3,0/1/Step 4}{
+\node[left] at (-.25,\y) {\lab};
+\foreach \j in {1,...,21} {\fill[ink!10] (\j-1,\y-.28) rectangle (\j-.08,\y+.28);}
+\foreach \j in {1,...,\n} {\fill[sea] (\j-1,\y-.28) rectangle (\j-.08,\y+.28);}
+\node[right,ink] at (21.15,\y) {\n};}
+\end{tikzpicture}
+
+{\small The bars count independent lossless inputs. Each bar describes a subspace. An arbitrary signal need not become uniform in four steps.}
+\end{center}
+
+The surviving line is spanned by $u=(1,\ldots,1)^\top/\sqrt{21}$. All 21 amplitudes agree in magnitude and phase. In the original 64 addresses, this is the contrast between address zero and the average of the full table. Address zero is a label in the Walsh calculation. A physical identification with the central site would require a preparation rule.
+
+\sub{2 \quad An observable distinction}
+For this input with equal gains, the first derivatives of the log intensity under the two masks of Proof 35 remain exactly 17 and 13. Higher derivatives can reveal the timing error. For example, at $9\pi$ the second derivatives are approximately $-16.9621$ and $-20.8483$, compared with $-17$ and $-21$ for the ideal cycle.
+
+{\small\tagline{Scope}\quad The analysis distinguishes free propagation from a projected measurement with fresh auxiliary modes. It leaves the relative physical clock, the source masks and the electromagnetic calibration open.}
+
+\newpage
+\titleline{What the full optical interface changes}
+\sub{3 \quad Reducing 72 coordinates to a path}
+The three edge circulations in each chamber have zero sum on each port's three outer tiles and zero amplitude on its base. The filtered interface $(1,1,1,6)^\top(1,1,1,6)/54$ annihilates them. Its full counterpart acts with eigenvalue $-2/9$ because its outer off-diagonal entries are $2/9$ and its diagonal entries there vanish.
+
+At zero Bloch momentum, denoted $\Gamma$, all four face phases agree. Take hopping strength $\kappa\ge0$. With the model's minus sign on the intercell link, each circulation gives the same four-coordinate Hamiltonian
+\[
+ K=\mat{1&1&0&0\\1&1&h&0\\0&h&1&1\\0&0&1&1},
+ \qquad h=\frac{2\kappa}{9}.
+\]
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small]
+\foreach \x/\lab/\c in {0/1/sea,3/h/rust,6/1/sea}{
+ \draw[\c,very thick] (\x,0)--node[above] {$\lab$} (\x+3,0);}
+\foreach \x/\lab in {0/B_1,3/A_1,6/B_2,9/A_2}{
+ \fill[ink] (\x,0) circle (3pt);
+ \node[below] at (\x,-.14) {$\lab$};}
+\end{tikzpicture}
+
+{\small The subscripts label two cells. The orange link transmits the circulation between cells.}
+\end{center}
+The shifted matrix $K-I$ has polynomial $(x^2-hx-1)(x^2+hx-1)$. Its four eigenvalues are $\pm a,\pm b$, with
+\[
+ a=\sqrt{1+(\kappa/9)^2}+\kappa/9,\qquad
+ b=\sqrt{1+(\kappa/9)^2}-\kappa/9,\qquad ab=1.
+\]
+\sub{4 \quad The exact obstruction}
+The encoded 15-site input spans all nine odd modes, including energies $1,-1,3$. Reversing them fixes $t=m\pi$ with $m$ odd. Then the unit diagonal of $K$ already supplies a minus sign. To return the entire path with that sign requires $ma$ and $mb$ both even integers. Their product is the odd integer $m^2$, an impossibility.
+
+A signal started on $B_1$ also samples all four eigenvalues for $h>0$. Its first four Krylov columns $e_1,Ke_1,K^2e_1,K^3e_1$ have determinant $h^2$. A prepared eigenmode can evade this argument at selected couplings. At $\kappa=1$ even this option fails. The full 72-dimensional matrix at $\Gamma$ has no rational eigenvalues, and the filtered matrix has only $0,2$ as rational eigenvalues. Phase $-1$ would require an odd integer divided by $m$.
+
+{\small\tagline{Unit convention}\quad Proof 31 designs a return in model units. The optical link has a free dimensionless strength. An independent offset of one energy unit in the auxiliary Hamiltonian would also reverse its phase at $\pi$. A physical model must specify relative offsets as well as rates.}
+
+\newpage
+\titleline{Why the number 333 appears}
+\sub{5 \quad A recurrence in model time}
+For the full interface at $\Gamma$ and $\kappa=1$, the worst amplitude error relative to $-I$ on the circulation path is
+\[
+ d_m=\max_{\pm}\operatorname{dist}\left(\frac{m(\sqrt{82}\pm1)}9,2\mathbb Z\right),
+ \qquad \|e^{-\ii m\pi K}+I\|_2=2\sin(\pi d_m/2).
+\]
+If $9\nmid m$, subtracting the nearest even integers gives $d_m\ge \operatorname{dist}(m/9,\mathbb Z)\ge1/9$. But $d_9=\epsilon=\sqrt{82}-9<1/9$. Thus a better return requires $m=9q$ with $q$ odd. In that case $d_m=\operatorname{dist}(q\epsilon,2\mathbb Z)$.
+
+For $3\le q\le35$, the two distances $q\epsilon$ and $2-q\epsilon$ both exceed $\epsilon$, since $36\epsilon<2$. At $q=37$ the distance is $37\epsilon-2<\epsilon$. The first improvement after $9\pi$ is therefore at $\boxed{333\pi}$. A much closer return comes from
+\[
+ (9+\sqrt{82})^3=2943+325\sqrt{82},\qquad m=9\cdot325=2925 .
+\]
+The integer norm $2943^2-82\cdot325^2=-1$ explains why the residual is small.
+
+\sub{6 \quad How sensitive is it?}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Hopping $\kappa$ & Error at $9\pi$ & Error at $333\pi$ & First better $m$ after 9\\
+\midrule
+0.999 & 0.17656 & 0.25742 & 811\\
+1.000 & 0.17378 & 0.15457 & 333\\
+1.001 & 0.17725 & 0.28285 & 809\\
+\bottomrule
+\end{tabular}
+\end{center}
+A spatial phase also changes the result. At momentum $(\pi/4,0,0)$ the error at $333\pi$ rises to $1.4233$ on the same twelve input columns. In general, let $z_i$ be the four unit face phases and $P$ project onto those twelve modes. The port matrices give
+\[
+ \|(I-P)H_{72}P\|_F^2
+ =2h^2\,\frac5{32}\left(16-\left|\sum_i z_i\right|^2\right).
+\]
+At nonzero hopping the whole subspace is invariant only for equal phases.
+
+\sub{7 \quad Comparing the octal walk}
+Independently certified base-eight digits of $\pi$ give first coverage of the 64 pairs on transition 332, ending at $(3,2)$. Counting the initial position gives 333 positions. The recurrence counts elapsed clock intervals. No rule here maps those positions to intervals, and the recurrence follows from $\sqrt{82}$ without using any digits of $\pi$.
+
+\newpage
+\titleline{Why one coherent input survives}
+\sub{8 \quad Specify what the detector keeps}
+Prepare the three auxiliary coordinates on $B_1$ at $\Gamma$. Retain only that port after the interval and reset the others for each comparison. At odd $m$ the recovered amplitude relative to the desired minus sign is
+\[
+ r=-[e^{-\ii m\pi K}]_{11}
+ =\frac{b\cos(\pi ma)+a\cos(\pi mb)}{a+b}.
+\]
+The weights follow from the second moment $[(K-I)^2]_{11}=1$ and the spectrum on page 2. Escaped amplitude remains in the full unprojected system. The following calculation applies to the retained output.
+
+\sub{9 \quad A finite certificate}
+Let $C$ be the Proof 35 cycle. On the 21 contrasts, $B$ selects the circulation components of the first addition and $D$ selects those of the second, expressed before the first ideal addition. Each is an orthogonal projector of dimension four. The retained update is
+\[
+ M_r=C[I+(r-1)D][I+(r-1)B].
+\]
+The code constructs both projectors from study 08's encoder. For a projector $P$, the squared norm lost in one factor is $(1-|r|^2)\|Px\|^2$. Thus for $|r|<1$ a lossless step requires $Bx=Dx=0$ and then advances by $C$ alone. The lossless inputs after $k$ steps form the kernel of
+\[
+ G_k=\sum_{j=0}^{k-1}(C^j)^\top(B+D)C^j .
+\]
+Exact rational elimination gives nullities $14,8,3,1$ for $k=1,2,3,4$. The leading order-20 minor of $G_4$ is $1300181309/4294967296$. Since $Bu=Du=0$ and $Cu=u$, the uniform line survives indefinitely. The argument also allows different strict contractions at different comparisons.
+
+\sub{10 \quad What a complete circuit retains}
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ per comparison & $r$ & Least power & Mean power & Greatest power\\
+\midrule
+1 & $-0.940247$ & 0.123353 & 0.415956 & 1\\
+9 & 0.984901 & 0.679104 & 0.787431 & 1\\
+333 & 0.988054 & 0.736658 & 0.827362 & 1\\
+2925 & 0.99999986 & 0.99999638 & 0.99999772 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row uses 21 updates with two comparisons each and no transmission loss. The extrema are squared singular values of $M_r^{21}$ and the mean averages all 21 squared singular values. These powers include any amplitude that arrives in a different retained direction.
+
+\newpage
+\titleline{What this changes for Proof 35}
+\sub{11 \quad The signed response survives to first order}
+Write $D_2$ for the projector onto the four middle directions and take the same two intensity masks as Proof 35, $E=I-D_2$ and $U=I-2D_2$. Apply a common nonzero transmission amplitude $t$ and the perturbation before every update. For the uniform input $u$, measure
+\[
+ F_Y(e)=\left\|\big[M_r\,t(I+eY)^{1/2}\big]^{21}u\right\|^2,\qquad Y=E,U .
+\]
+Both $M_ru=u$ and $M_r^\dagger u=u$ follow from the two projector identities on page 4. At zero perturbation $F_Y(0)=|t|^{42}$. Differentiating gives 21 terms. In the inner product with $u$, each term contributes $\langle u,Yu\rangle/2$ before the squared norm doubles it. Hence
+\[
+ \boxed{\left.\frac{d}{de}\log F_Y(e)\right|_0
+ =21\langle u,Yu\rangle=\tr Y.}
+\]
+The final equality uses diagonality of the masks. The slopes are $17$ and $13$ for any retained amplitude in this model. Their ratio is inherited from the chosen masks. A perfect all-input return is unnecessary for this particular first-order observation.
+
+\sub{12 \quad Why the curvature matters}
+For $r=1$ the ideal product gives second log derivatives $-17,-21$. For $r=3/5$ exact series propagation gives approximately $-16.34468,-18.37873$. These changes come from mixing and projection between successive masks. They do not alter the ideal diagonal product formula of Proof 35. The file \texttt{response.csv} records the comparisons.
+
+\sub{13 \quad A counterexample to equal gains}
+Let $v$ be the vector of ones with the entry at $[0,1,0]$ doubled. The exact projectors satisfy $Bv=Dv=0$. Put $x=Cv$ and set the diagonal amplitudes to $T_{ii}=v_i/(2x_i)$. Then
+\[
+ M_rTx=x/2,\qquad
+ \{T_{ii}\}=\{1,\ 1/4,\ \underbrace{1/2,\ldots,1/2}_{19}\}.
+\]
+This prepared signal has the same unperturbed power ratio $2^{-42}$ after one circuit as uniform amplitudes $1/2$ on $u$. Its two log slopes at $r=3/5$ are approximately $16.932$ and $12.864$. The uniqueness statement on page 4 assumes a bare route. It cannot force all physical gains to agree.
+
+{\small\tagline{Status}\quad The finite calculations and conditional response identities leave the physical choice of interface, resetting protocol and calibration open. The package includes 32 checks, both characteristic polynomials and the source references. Proof 35 remains unchanged.}
+\end{document}

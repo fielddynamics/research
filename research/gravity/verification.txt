@@ -1,0 +1,68 @@
+frobenius-closure
+----------------------------------------------------------------------
+Ran 30 tests in 0.645s
+
+OK
+frobenius-scale
+----------------------------------------------------------------------
+Ran 26 tests in 1.821s
+
+OK
+frobenius-action
+----------------------------------------------------------------------
+Ran 27 tests in 0.972s
+
+OK
+frobenius-balance
+----------------------------------------------------------------------
+Ran 22 tests in 9.535s
+
+OK
+exploratory-algebra
+----------------------------------------------------------------------
+Ran 7 tests in 0.166s
+
+OK
+singer-routing
+----------------------------------------------------------------------
+Ran 28 tests in 0.684s
+
+OK
+return-to-route
+----------------------------------------------------------------------
+Ran 32 tests in 4.940s
+
+OK
+paired-core
+----------------------------------------------------------------------
+Ran 41 tests in 4.048s
+
+OK
+clock-alignment
+----------------------------------------------------------------------
+Ran 32 tests in 6.481s
+
+OK
+exploratory_algebra_50_tests.py
+Total: 50
+Passed: 50
+Failed: 0
+ALL 50 EXPLORATORY ALGEBRA TESTS PASSED
+audit.py
+Independent checks passed: 50
+L^9 Hamming sums: [18, 16, 14, 18, 16, 14, 18, 16, 14]
+Vector grades: {0: 3, 1: 12, 2: 48} scan determinant: 76832
+Candidate power: 1.33810710e-45
+orbit_read.py
+L^9 [7, 7, 7, 7]
+plus squaring [7, 21]
+plus all H swaps [7, 21]
+L^9 and shear [28]
+Fixed-class points remaining in class after each of six shears: [1, 1, 1, 1, 1, 1]
+T - P equals -(Q - P)/7: True
+One unchanged plus seven switched averages: True
+Hamming example, total endpoint weight 126
+0 diagonal share 2/7 cost 37/1029 excess 1/4116
+1 diagonal share 12/49 cost 1801/50421 excess 1/201684
+2 diagonal share 86/343 cost 88237/2470629 excess 1/9882516
+3 diagonal share 600/2401 cost 4323601/121060821 excess 1/484243284

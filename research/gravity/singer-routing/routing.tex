@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Choosing a route through 21 Walsh directions},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 35 routing study}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad RESEARCH 06}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Gravity research \quad / \quad Walsh contrasts and gravitational coupling}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\w}{\omega}
+\newcommand{\spc}{\vspace{3pt}}
+\newcommand{\badge}[1]{{\color{rust}\sffamily\bfseries #1}}
+\newcommand{\ringplot}[4]{
+\begin{scope}[shift={(#1,0)}]
+\draw[ink!30] (0,0) circle (#2);
+\foreach \i in {1,...,#3} {\fill[sea] ({90-360*\i/#3}:#2) circle (2.6pt);}
+\foreach \i in {#4} {\fill[rust] ({90-360*\i/#3}:#2) circle (3.6pt);}
+\node[font=\sffamily\bfseries\large] at (0,0) {#3};
+\end{scope}}
+\titleline{What makes the 21 directions close in one circuit?}
+Proof 35 sends a signal through 21 directions. If it visits each one exactly once, its return amplitude is the product of all 21 local gains. Multiplication gives the same answer in any order. What rule could pick the particular order that Proof 35 uses?
+
+\sub{Two routes with the same local comparisons}
+Imagine reading three symbols $(a,b,c)$ at a time. Each belongs to the four-element field
+$\F_4=\{0,1,\w,\w^2\}$, with $\w^2=1+\w$ and $\w^3=1$. Addition is bitwise XOR, so $b+c$ is zero exactly when $b=c$. Consider the following two updates.
+\[
+ L_k(a,b,c)=(kc,a+c,b+c),\qquad
+ R_k(a,b,c)=L_k(a^2,b^2,c^2),\qquad k=\w\ \text{or}\ \w^2 .
+\]
+Squaring every symbol interchanges $\w$ and $\w^2$ while fixing 0 and 1. This reflection, called coordinate Frobenius, preserves every equality between symbols. Inserting it before \emph{each} step changes what the detector can see.
+
+\begin{center}
+\begin{tikzpicture}
+\ringplot{0}{1.50}{21}{1,4,14,16}
+\ringplot{6}{1.27}{14}{1,4,6}
+\ringplot{9.35}{0.89}{7}{6}
+\draw[ink!20] (3.1,-2.1)--(3.1,2.1);
+\node[font=\sffamily\bfseries] at (0,1.97) {Preserve the turn};
+\node[font=\sffamily\bfseries] at (7.55,1.97) {Reverse the turn};
+\node[font=\sffamily\small] at (0,-1.92) {21 independent readings};
+\node[font=\sffamily\small] at (7.55,-1.92) {14 independent readings};
+\end{tikzpicture}
+
+{\small Each dot is a Walsh direction. The four \textcolor{rust}{orange dots} move clockwise together by one position per reading. Each reading sums their intensities.}
+\end{center}
+
+\sub{What a direction represents}
+A Walsh transform resolves the 64 inputs into 64 frequency labels. Set the constant label aside. The simultaneous turn $v\mapsto\w v$ groups the other 63 into triples $[v]=\{v,\w v,\w^2v\}$. Each triple gives one of the 21 contrasts in Proof 35, Lemma 1. The detector initially selects all four directions with $c=0$ and $b\ne0$.
+
+\sub{A test after only four steps}
+Start at $[1,0,0]$. Both routes go through $[0,1,0]$, $[0,0,1]$ and $[k,1,1]$. At step four the preserving route reaches $[k^2,1,0]$, while the reversing route reaches $[1,1,0]$. A detector that can resolve a single direction can distinguish them here. For a detector that reports sums alone, compare readings 0 and 14 on the same input. Unequal readings rule out the reversing route because its pattern repeats after 14 shifts. Equal readings are inconclusive, as a uniform input shows.
+
+\smallskip
+{\small\badge{Scope}\quad The circles depict the order of a read. Whether a physical field implements either update remains open. The three Walsh sweeps build the basis before any routing begins.}
+\newpage
+\titleline{Which assumptions select the route?}
+The lower-slot interchange in Letter 3 motivates asking whether a step can carry a comparison between slots forward. We test four local rules on an update $A$ of the frequency labels. These rules are hypotheses about transmission.
+
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item The update is reversible and additive, and preserves the turn $A(\w v)=\w A(v)$. This makes $A$ linear over $\F_4$.
+\item Write $(a',b',c')=A(a,b,c)$. Require $c'=0$ exactly when $b=c$, and $b'=c'=0$ exactly when $a=b=c$. These nested comparisons define the \emph{flag}.
+\item Exchanging inputs 1 and 2 has the same effect as exchanging outputs 2 and 3, so $A\tau_{12}=\tau_{23}A$.
+\item A signal confined to the first slot advances to the second, $A[e_1]=[e_2]$.
+\end{enumerate}
+\badge{Conditional result [T]}\quad If no direction stays fixed, these rules leave exactly $L_\w$ and $L_{\w^2}$ up to a common scalar. Each cycles through all 21 directions.
+
+\sub{Deriving the update}
+The zero set of $c'$ fixes its row up to scale, so divide all outputs by the same nonzero scalar to make $c'=b+c$. The interchange rule then gives $b'=a+c$ and forces $a'$ to be symmetric in $a,b$. Thus
+\[
+ A(a,b,c)=\big(t(a+b)+kc,\ a+c,\ b+c\big).
+\]
+Invertibility requires $k\ne0$ since the last two outputs vanish together on $(c,c,c)$. The first-slot rule gives $t=0$. With $k=1$ the direction $[1,0,1]$ stays fixed.
+
+For either remaining $k$, put $L=L_k$. Multiplying the matrix using $k^2=k+1$ gives
+\[
+ L^3=L^2+L+kI,\qquad L^4=k^2L+kI,\qquad L^7=k(I+L^2).
+\]
+Since $L^6=I+k^2L+L^2$, cubing the last identity gives $L^{21}=I+L^2+L^4+L^6=kI$.
+Neither $L^3e_1$ nor $L^7e_1$ is proportional to $e_1$. Every proper divisor of 21 divides 3 or 7, so the orbit fills all 21 directions. On vectors the period is 63.\done
+
+\sub{What each rule contributes}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Preserving maps, up to scale & All & No fixed point & One circuit\\
+\midrule
+Flag alone &576&240&144\\
+Flag and interchange &12&5&4\\
+Flag, interchange and first-slot advance &3&2&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first row, the second output has coefficients $(x,y,x+y)$ with $x\ne0$, giving 12 choices. The first row must have nonzero sum, giving 48 choices. The script checks every map. For example, $t=k=1$ gives three loops of seven despite having no fixed direction.
+
+{\small\badge{Orientation}\quad A global change of labels $J(v)=v^2$ conjugates $L_\w$ to $L_{\w^2}$. Both have middle positions $\{1,4,14,16\}$. Inserting $J$ at each step instead gives $R_k$.}
+
+\smallskip
+{\small\badge{Why reversal matters}\quad Any reversing update $R$ satisfies $R(\w v)=\w^2R(v)$. An odd power still reverses the turn. If $R^{21}$ fixed every direction, additivity applied to the basis vectors and their pairwise sums would force one common scalar on the basis. Applying it to $e_1+\w e_2$ gives a contradiction. Thus no such reversing update has a single 21-cycle.}
+\newpage
+\titleline{How to recover the seven missing measurements}
+For $R_k$ the orbit of $[1,0,0]$ has length 14. The remaining seven directions form a second orbit. Name the two lists $a_i$ and $b_j$ in traversal order, starting the short list at its only selected direction $[k^2,1,0]$. The file \texttt{orbits.csv} lists the cycles before this last reindexing. Here $x_i$ and $z_j$ denote their respective intensities.
+
+\sub{What the original detector misses}
+The four selected positions give one sum per shift. Indices on $x$ wrap at 14 and those on $z$ wrap at 7.
+\[
+ y_i=x_{i+1}+x_{i+4}+x_{i+6}+z_i.
+\]
+For example, increasing every $x$ by one and decreasing every $z$ by three leaves every reading unchanged, provided the intensities remain nonnegative. More generally, for \emph{any} seven numbers $u_0,\ldots,u_6$ the following adjustments are invisible.
+\[
+ \delta x_i=u_{i\bmod 7},\qquad
+ \delta z_i=-u_{i+1}-u_{i+4}-u_{i+6}\qquad (\text{indices on }u\bmod 7).
+\]
+For a concrete pair, start with intensity 2 everywhere and take $u=(1,-1,0,0,0,0,0)$. Adding or subtracting the adjustment gives distinct patterns with five ones, eleven twos and five threes. Both give the same product $497\,664$ and the same reading 8 at every shift.
+
+The seven parameters account for every ambiguity. Subtracting $y_{i+7}$ from $y_i$ gives $d_{i+1}+d_{i+4}+d_{i+6}$, where $d_i=x_i-x_{i+7}$ satisfies $d_{i+7}=-d_i$. This seven-by-seven system has absolute determinant 29 by integer elimination. Hence any invisible adjustment preserves every $d_i$ and must have the form above.
+
+\sub{Changing one point restores all 21 intensities}
+The line $c=0$ has five directions. Change which one is left out, then take seven shifts of the new group. The orange dots below mark the four selected points at shift zero.
+
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=.65cm]
+\foreach \x/\lab in {0/{[1,0,0]},1/{[0,1,0]},2/{[1,1,0]},3/{[k,1,0]},4/{[k^2,1,0]}} {
+\node[font=\small] at (\x,1) {$\lab$};
+\fill[rust] (\x,0) circle (4pt);
+\fill[rust] (\x,-1) circle (4pt);}
+\foreach \x/\y in {0/0,4/-1}{\draw[sea,fill=white,thick] (\x,\y) circle (4pt);}
+\node[anchor=east,font=\sffamily\small] at (-.6,0) {First 14};
+\node[anchor=east,font=\sffamily\small] at (-.6,-1) {Next 7};
+\end{tikzpicture}
+\end{center}
+On the seven invisible variables the new detector reads $u_i+u_{i+1}+u_{i+4}+u_{i+6}$. Call its matrix $K$. Each row has four ones and any two distinct rows overlap twice, so
+\[
+ KK^\top=2I+2\one\one^\top,\qquad |\det K|=32.
+\]
+The three omitted residues $\{2,3,5\}$ and their shifts give the seven lines of a Fano plane, since their six ordered differences cover every nonzero residue once. This explains why the modified readings separate the ambiguities. Omitting any other long-orbit point keeps the uniform adjustment invisible. Seven extra scalar readings are necessary by dimension, so the repair is minimal for this detector.
+
+\smallskip
+{\small\badge{Implication for Proof 35}\quad The original route already recovers every intensity. The modified detector recovers the intensities under an alternative route. Even perfect recovery leaves the physical choice of route, the $17/13$ source ratio and the electromagnetic normalization open.}
+\end{document}

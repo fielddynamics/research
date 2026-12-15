@@ -1,0 +1,32 @@
+test_maxwell_source_scaling (test_action.Action.test_maxwell_source_scaling) ... ok
+test_parallel_closure (test_action.Action.test_parallel_closure) ... ok
+test_relaxation_sign (test_action.Action.test_relaxation_sign) ... ok
+test_unit_curvature (test_action.Action.test_unit_curvature) ... ok
+test_all_origin_sources (test_action.Measurements.test_all_origin_sources) ... ok
+test_currents (test_action.Measurements.test_currents) ... ok
+test_frobenius_incidence (test_action.Measurements.test_frobenius_incidence) ... ok
+test_leaves_equality (test_action.Measurements.test_leaves_equality) ... ok
+test_one_more_mode (test_action.Measurements.test_one_more_mode) ... ok
+test_plucker (test_action.Measurements.test_plucker) ... ok
+test_pure_scalar_has_no_normalization (test_action.Measurements.test_pure_scalar_has_no_normalization) ... ok
+test_sharp_bound_identity (test_action.Measurements.test_sharp_bound_identity) ... ok
+test_sharp_state (test_action.Measurements.test_sharp_state) ... ok
+test_signal_does_not_fix_charge (test_action.Measurements.test_signal_does_not_fix_charge) ... ok
+test_time_or_ensemble_bound (test_action.Measurements.test_time_or_ensemble_bound) ... ok
+test_core_spectra (test_action.Origin.test_core_spectra) ... ok
+test_even_odd_beats (test_action.Origin.test_even_odd_beats) ... ok
+test_field_origin_and_cayley_hamilton (test_action.Origin.test_field_origin_and_cayley_hamilton) ... ok
+test_hamiltonian (test_action.Origin.test_hamiltonian) ... ok
+test_inversion_and_character (test_action.Origin.test_inversion_and_character) ... ok
+test_label_flip (test_action.Origin.test_label_flip) ... ok
+test_parity (test_action.Origin.test_parity) ... ok
+test_all_dipoles_transmit_identically (test_averages.Averages.test_all_dipoles_transmit_identically) ... ok
+test_amplitude_routing (test_averages.Averages.test_amplitude_routing) ... ok
+test_disjoint_differences_inside_each_pair (test_averages.Averages.test_disjoint_differences_inside_each_pair) ... ok
+test_normalize_after_averaging (test_averages.Averages.test_normalize_after_averaging) ... ok
+test_resolvents (test_averages.Averages.test_resolvents) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.954s
+
+OK

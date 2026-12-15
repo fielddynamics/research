@@ -1,0 +1,46 @@
+test_all_possible_odd_integer_modes (test_native.Native.test_all_possible_odd_integer_modes) ... ok
+test_clock_error (test_native.Native.test_clock_error) ... ok
+test_conditional_half_rate (test_native.Native.test_conditional_half_rate) ... ok
+test_exhaust_axial_sector (test_native.Native.test_exhaust_axial_sector) ... ok
+test_filtered_ports (test_native.Native.test_filtered_ports) ... ok
+test_half_and_full_time (test_native.Native.test_half_and_full_time) ... ok
+test_parity_energies (test_native.Native.test_parity_energies) ... ok
+test_restricted_hamiltonian (test_native.Native.test_restricted_hamiltonian) ... ok
+test_six_cycle_modes (test_native.Native.test_six_cycle_modes) ... ok
+test_all_time_invariant_blocks (test_paired.Cell.test_all_time_invariant_blocks) ... ok
+test_full_return_from_three_blocks (test_paired.Cell.test_full_return_from_three_blocks) ... ok
+test_origin_cannot_choose_corner (test_paired.Cell.test_origin_cannot_choose_corner) ... ok
+test_scalar_projection_of_code (test_paired.Cell.test_scalar_projection_of_code) ... ok
+test_scalar_spectrum_no_dark_mode (test_paired.Cell.test_scalar_spectrum_no_dark_mode) ... ok
+test_site_phase_multiplicities (test_paired.Cell.test_site_phase_multiplicities) ... ok
+test_independent_exponential (test_paired.Clock.test_independent_exponential) ... ok
+test_intermediate_origin (test_paired.Clock.test_intermediate_origin) ... ok
+test_cycles (test_paired.Geometry.test_cycles) ... ok
+test_dot_label_geometry (test_paired.Geometry.test_dot_label_geometry) ... ok
+test_gradient (test_paired.Geometry.test_gradient) ... ok
+test_opposite_edges (test_paired.Geometry.test_opposite_edges) ... ok
+test_split (test_paired.Geometry.test_split) ... ok
+test_swap_selects_matching (test_paired.Geometry.test_swap_selects_matching) ... ok
+test_three_partitions (test_paired.Geometry.test_three_partitions) ... ok
+test_edge_example (test_paired.Paired.test_edge_example) ... ok
+test_fibers (test_paired.Paired.test_fibers) ... ok
+test_isometry (test_paired.Paired.test_isometry) ... ok
+test_klein_average (test_paired.Paired.test_klein_average) ... ok
+test_no_antipodal_exchange (test_paired.Paired.test_no_antipodal_exchange) ... ok
+test_no_leakage (test_paired.Paired.test_no_leakage) ... ok
+test_six_line_cross_check (test_paired.Paired.test_six_line_cross_check) ... ok
+test_wrong_phase_and_dropped_lines (test_paired.Paired.test_wrong_phase_and_dropped_lines) ... ok
+test_add (test_paired.Route.test_add) ... ok
+test_cycle_and_positions (test_paired.Route.test_cycle_and_positions) ... ok
+test_equality_phase (test_paired.Route.test_equality_phase) ... ok
+test_fan (test_paired.Route.test_fan) ... ok
+test_four_reference_equivalence (test_paired.Route.test_four_reference_equivalence) ... ok
+test_grade_detector (test_paired.Route.test_grade_detector) ... ok
+test_individual_steps (test_paired.Route.test_individual_steps) ... ok
+test_relative_coordinate_interchange (test_paired.Route.test_relative_coordinate_interchange) ... ok
+test_twist_remains_a_choice (test_paired.Route.test_twist_remains_a_choice) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 4.537s
+
+OK

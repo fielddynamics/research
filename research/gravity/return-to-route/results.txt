@@ -1,0 +1,17 @@
+ 6 schedules   lengths (1, 1, 2, 2, 3, 6, 6)   overlaps (0, 1, 1, 1, 0)   middle -
+ 3 schedules   lengths (1, 2, 2, 4, 4, 4, 4)   overlaps (0, 1, 0, 4, 0)   middle -
+ 6 schedules   lengths (1, 5, 5, 5, 5)   overlaps (0, 1, 1, 0, 4)   middle -
+ 6 schedules   lengths (21,)   overlaps (0, 1, 1, 0, 0)   middle (1, 4, 14, 16)
+ 6 schedules   lengths (21,)   overlaps (0, 1, 0, 1, 1)   middle (1, 6, 8, 18)
+Three binary observations (equality, zero at four, zero at five)
+(0, 0, 0) 4
+(0, 0, 1) 20
+(0, 1, 0) 8
+(0, 1, 1) 4
+(1, 0, 0) 2
+(1, 0, 1) 10
+(1, 1, 0) 4
+(1, 1, 1) 2
+k=1  exact agreement on all 64 inputs, projective periods [1, 2, 2, 4, 4, 4, 4]
+k=2  exact agreement on all 64 inputs, projective periods [21]
+k=3  exact agreement on all 64 inputs, projective periods [21]

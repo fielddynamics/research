@@ -1,0 +1,37 @@
+test_cut_structure (test_bridge.Bounds.test_cut_structure) ... ok
+test_diagonal_model (test_bridge.Bounds.test_diagonal_model) ... ok
+test_gate_counts (test_bridge.Bounds.test_gate_counts) ... ok
+test_saturated_sign_patterns (test_bridge.Bounds.test_saturated_sign_patterns) ... ok
+test_subspace_intersections (test_bridge.Bounds.test_subspace_intersections) ... ok
+test_anchor_signs (test_bridge.Construction.test_anchor_signs) ... ok
+test_collective_turn (test_bridge.Construction.test_collective_turn) ... ok
+test_contrast_action (test_bridge.Construction.test_contrast_action) ... ok
+test_full_operator (test_bridge.Construction.test_full_operator) ... ok
+test_loss_of_independent_invariance (test_bridge.Construction.test_loss_of_independent_invariance) ... ok
+test_one_addition (test_bridge.Construction.test_one_addition) ... ok
+test_phase (test_bridge.Construction.test_phase) ... ok
+test_pullback_on_addresses (test_bridge.Construction.test_pullback_on_addresses) ... ok
+test_reference_order (test_bridge.Construction.test_reference_order) ... ok
+test_two_additions (test_bridge.Construction.test_two_additions) ... ok
+test_all_schedules (test_bridge.Measurement.test_all_schedules) ... ok
+test_coefficient_rule (test_bridge.Measurement.test_coefficient_rule) ... ok
+test_each_observation_needed (test_bridge.Measurement.test_each_observation_needed) ... ok
+test_earlier_lags_insufficient (test_bridge.Measurement.test_earlier_lags_insufficient) ... ok
+test_grade_flag (test_bridge.Measurement.test_grade_flag) ... ok
+test_lower_pair_at_step_three (test_bridge.Measurement.test_lower_pair_at_step_three) ... ok
+test_no_extra_twist (test_bridge.Measurement.test_no_extra_twist) ... ok
+test_signed_trace (test_bridge.Measurement.test_signed_trace) ... ok
+test_three_observations_reject_reversal (test_bridge.Measurement.test_three_observations_reject_reversal) ... ok
+test_two_lags (test_bridge.Measurement.test_two_lags) ... ok
+test_address_shift_and_frequency_shift (test_bridge.Resources.test_address_shift_and_frequency_shift) ... ok
+test_gather_scatter (test_bridge.Resources.test_gather_scatter) ... ok
+test_local_walsh (test_bridge.Resources.test_local_walsh) ... ok
+test_return_preserves_profiles (test_bridge.Resources.test_return_preserves_profiles) ... ok
+test_single_point_cost_model (test_bridge.Resources.test_single_point_cost_model) ... ok
+test_single_slot_generators (test_bridge.Resources.test_single_slot_generators) ... ok
+test_support_classes (test_bridge.Resources.test_support_classes) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 4.621s
+
+OK

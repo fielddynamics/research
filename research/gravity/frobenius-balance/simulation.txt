@@ -1,0 +1,26 @@
+pi slots dt=1 n=333 active=28 D=0.03618282 excess=1.3119% worst=28.515% snapshot=0.083917 H=-0.35245
+pi slots dt=1 n=4096 active=28 D=0.03572975 excess=0.0433% worst=3.982% snapshot=0.083376 H=-0.36247
+pi slots dt=1 n=65536 active=28 D=0.03571549 excess=0.0034% worst=1.186% snapshot=0.083411 H=-0.35944
+pi independent dt=1 n=333 active=28 D=0.03604699 excess=0.9316% worst=22.757% snapshot=0.084184 H=-0.34137
+pi independent dt=1 n=4096 active=28 D=0.03573286 excess=0.0520% worst=6.511% snapshot=0.082790 H=-0.43911
+pi independent dt=1 n=65536 active=28 D=0.03571567 excess=0.0039% worst=1.505% snapshot=0.083249 H=-0.37602
+pi paired dt=1 n=333 active=12 D=0.08360217 excess=134.0861% worst=151.198% snapshot=0.148879 H=-0.27376
+pi paired dt=1 n=4096 active=12 D=0.08334937 excess=133.3782% worst=138.437% snapshot=0.150526 H=-0.28167
+pi paired dt=1 n=65536 active=12 D=0.08333360 excess=133.3341% worst=133.910% snapshot=0.150002 H=-0.47306
+pi one_side dt=1 n=333 active=28 D=0.03612317 excess=1.1449% worst=24.177% snapshot=0.083833 H=-0.35742
+pi one_side dt=1 n=4096 active=28 D=0.03573540 excess=0.0591% worst=5.388% snapshot=0.083244 H=-0.44875
+pi one_side dt=1 n=65536 active=28 D=0.03571637 excess=0.0058% worst=2.173% snapshot=0.083335 H=-0.35022
+pi independent dt=0.5 n=333 active=28 D=0.03599163 excess=0.7766% worst=16.696% snapshot=0.083043 H=-0.31290
+pi independent dt=0.5 n=4096 active=28 D=0.03573754 excess=0.0651% worst=6.298% snapshot=0.082866 H=-0.28597
+pi independent dt=0.5 n=65536 active=28 D=0.03571536 excess=0.0030% worst=1.183% snapshot=0.083258 H=-0.41914
+pi independent dt=2 n=333 active=28 D=0.03602895 excess=0.8811% worst=22.543% snapshot=0.082653 H=-0.77383
+pi independent dt=2 n=4096 active=28 D=0.03573528 excess=0.0588% worst=5.943% snapshot=0.083346 H=-0.49565
+pi independent dt=2 n=65536 active=28 D=0.03571559 excess=0.0036% worst=1.207% snapshot=0.083386 H=-0.40663
+repeat333 independent dt=1 n=4096 active=28 D=0.03572848 excess=0.0397% worst=4.647% snapshot=0.083151 H=-0.54310
+repeat333 independent dt=1 n=65536 active=28 D=0.03571534 excess=0.0029% worst=1.082% snapshot=0.083371 H=-0.46051
+iid independent dt=1 n=333 active=28 D=0.03587219 excess=0.4421% worst=17.743% snapshot=0.085036 H=-0.57854
+iid independent dt=1 n=4096 active=28 D=0.03573159 excess=0.0485% worst=5.201% snapshot=0.083640 H=-0.50617
+iid independent dt=1 n=65536 active=28 D=0.03571566 excess=0.0038% worst=1.444% snapshot=0.083374 H=-0.39072
+n 333 lower cost than pi: 73 of 99 shuffle median 0.03600025107442134
+n 65536 lower cost than pi: 14 of 19 shuffle median 0.03571548218414707
+worst norm drift 2.1355583967874736e-11

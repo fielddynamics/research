@@ -1,0 +1,30 @@
+turn      restrictions         maps  no fixed point  single cycle
+preserve  flag                   576             240           144
+preserve  flag+advance           144              60            36
+preserve  flag+swap               12               5             4
+preserve  flag+swap+advance        3               2             2
+reverse   flag                   576             216             0
+reverse   flag+advance           144              54             0
+reverse   flag+swap               12               9             0
+reverse   flag+swap+advance        3               2             0
+reverse=0 k=1 orbit=0 length=4 middle=(1,)
+reverse=0 k=1 orbit=1 length=2 middle=(1,)
+reverse=0 k=1 orbit=2 length=4 middle=(3,)
+reverse=0 k=1 orbit=3 length=4 middle=(3,)
+reverse=0 k=1 orbit=4 length=1 middle=()
+reverse=0 k=1 orbit=5 length=4 middle=()
+reverse=0 k=1 orbit=6 length=2 middle=()
+reverse=0 k=2 orbit=0 length=21 middle=(1, 4, 14, 16)
+reverse=0 k=3 orbit=0 length=21 middle=(1, 4, 14, 16)
+reverse=1 k=1 orbit=0 length=4 middle=(1,)
+reverse=1 k=1 orbit=1 length=2 middle=(1,)
+reverse=1 k=1 orbit=2 length=4 middle=(3,)
+reverse=1 k=1 orbit=3 length=4 middle=(3,)
+reverse=1 k=1 orbit=4 length=1 middle=()
+reverse=1 k=1 orbit=5 length=4 middle=()
+reverse=1 k=1 orbit=6 length=1 middle=()
+reverse=1 k=1 orbit=7 length=1 middle=()
+reverse=1 k=2 orbit=0 length=14 middle=(1, 4, 6)
+reverse=1 k=2 orbit=1 length=7 middle=(6,)
+reverse=1 k=3 orbit=0 length=14 middle=(1, 4, 6)
+reverse=1 k=3 orbit=1 length=7 middle=(6,)

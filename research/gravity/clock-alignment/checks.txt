@@ -1,0 +1,37 @@
+test_different_gain (test_clock.MaskResponse.test_different_gain) ... ok
+test_equal_gain (test_clock.MaskResponse.test_equal_gain) ... ok
+test_ideal_reference (test_clock.MaskResponse.test_ideal_reference) ... ok
+test_independent_numerical_curvature (test_clock.MaskResponse.test_independent_numerical_curvature) ... ok
+test_surviving_slopes (test_clock.MaskResponse.test_surviving_slopes) ... ok
+test_gram (test_clock.Momentum.test_gram) ... ok
+test_nonuniform_leakage (test_clock.Momentum.test_nonuniform_leakage) ... ok
+test_direct_projected_step (test_clock.Recovery.test_direct_projected_step) ... ok
+test_four_steps (test_clock.Recovery.test_four_steps) ... ok
+test_grade_response (test_clock.Recovery.test_grade_response) ... ok
+test_instantaneous_losses (test_clock.Recovery.test_instantaneous_losses) ... ok
+test_mirror (test_clock.Recovery.test_mirror) ... ok
+test_nonuniform_stationary_transmission (test_clock.Recovery.test_nonuniform_stationary_transmission) ... ok
+test_numerical_power_and_volume (test_clock.Recovery.test_numerical_power_and_volume) ... ok
+test_orbit_basis (test_clock.Recovery.test_orbit_basis) ... ok
+test_uniform_signal (test_clock.Recovery.test_uniform_signal) ... ok
+test_all_gamma_modes (test_clock.Spectrum.test_all_gamma_modes) ... ok
+test_clock_constraint (test_clock.Spectrum.test_clock_constraint) ... ok
+test_cycles (test_clock.Spectrum.test_cycles) ... ok
+test_exact_polynomial (test_clock.Spectrum.test_exact_polynomial) ... ok
+test_paths (test_clock.Spectrum.test_paths) ... ok
+test_ports (test_clock.Spectrum.test_ports) ... ok
+test_prepared_exception (test_clock.Spectrum.test_prepared_exception) ... ok
+test_rate_vs_offset (test_clock.Spectrum.test_rate_vs_offset) ... ok
+test_reciprocal_splitting (test_clock.Spectrum.test_reciprocal_splitting) ... ok
+test_certified_records (test_clock.Timing.test_certified_records) ... ok
+test_digit_definition (test_clock.Timing.test_digit_definition) ... ok
+test_first_improvement (test_clock.Timing.test_first_improvement) ... ok
+test_numerical_full_graph (test_clock.Timing.test_numerical_full_graph) ... ok
+test_numerical_hopping_control (test_clock.Timing.test_numerical_hopping_control) ... ok
+test_numerical_projection_amplitude (test_clock.Timing.test_numerical_projection_amplitude) ... ok
+test_pell_subsequence (test_clock.Timing.test_pell_subsequence) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 7.127s
+
+OK

@@ -1,0 +1,29 @@
+# Gravity research · closure, Frobenius and the 28 channels
+
+This folder collects exploratory calculations following [Proof 35](../../proofs/hadamard-gravity/). Start with the [seven-by-four chart](frobenius-balance/seven-groups.pdf) and the [audit of the supplied algebra tests](exploratory-algebra/).
+
+**What the seven groups explain.** A balanced unit load on seven equal groups of four paths has quadratic cost $1/28$. Balancing the seven group totals alone still allows a load on just one channel in each group, with cost $1/7$. The experiments ask what can equalize all four members.
+
+| Study | Question | Finding |
+|---|---|---|
+| [01 · Frobenius reflection](frobenius-closure/) | Which seven directions are fixed? | Squaring coordinates and raising a field element to the eighth power fix different planes. |
+| [02 · From 28 to 21](frobenius-scale/) | How do the two inventories line up? | Seven norm labels connect four objects to three projective positions per label after marking a cube frame. |
+| [03 · Isolated cell](frobenius-action/) | Can all 28 readings coincide? | A four-coordinate origin drive misses four channels. Chamber parity opens them. Long-time balance depends on preparation. |
+| [04 · Port switching](frobenius-balance/) | Can one scalar input produce balance? | Independent switching on three axes suffices under a stated stochastic model. A nonlinear fixed-energy comparison comes very close. |
+| [05 · Nine orbits and the binary shear](exploratory-algebra/) | What follows from the supplied 50 checks? | Sevenfold averaging equalizes the rows. A further shear and class averaging reduce the excess cost by a factor of 49 per round. |
+| [06 · Choosing a route](singer-routing/) | Can local comparisons select the 21-cycle? | Two mirror routes survive the stated rules. Reversing the turn splits the cycle into 14 and 7. A second four-point mask recovers all seven missing intensities. |
+| [07 · From return to route](return-to-route/) | Can Proof 31 implement the cycle? | A fixed reference leaves a symmetry obstruction. With selectable references, eight pair operations implement both additions. Three observations select the two mirror routes among 54 candidates. |
+| [08 · The paired core](paired-core/) | Can the octahedral return compare two labels? | Opposite core sites exchange the symmetric edge signals. Three extra phase channels suffice and are necessary in the stated one-return model. |
+| [09 · Clock alignment](clock-alignment/) | What survives a timing mismatch? | At unit hopping the full interface has no exact common return. With projection after each comparison, four steps isolate the uniform contrast, whose first-order responses remain 17 and 13 for equal gains. |
+
+The distinction between **energy**, **bond current** and **normalized power share** is essential. For a unit load the excess above $1/28$ is exactly the squared distance from equal shares. Physical identification of this cost with the correction to the inverse electromagnetic coupling remains open. Neither a sign switch nor a binary shear is selected by Proof 35. The results here leave its conditional gravity conclusion unchanged.
+
+## Reproduce
+
+Each directory has a README and its own test output. Keep all nine directories together. From this directory run
+
+    python -B verify_all.py
+
+This runs 245 unit tests across the nine studies, the supplied script unchanged and the independent 50-item audit. The overlapping checks are reported separately. The long numerical schedules and figures can be regenerated as described in [study 04](frobenius-balance/). Python 3.10 or later is required with NumPy, SciPy, SymPy and mpmath. Use Matplotlib for the figures.
+
+15 December 2026 · Based on fielddynamics/research revision 953376f.
