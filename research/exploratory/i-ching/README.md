@@ -26,6 +26,10 @@ Swapping the upper and lower trigrams pairs the 24 hexagrams outside the Heaven�
 
 Study 17 follows a signed channel through all three Walsh sweeps by taking the field reciprocal of each endpoint. Together with XOR gates this permits a balanced read of 28 channel powers in 56 equally weighted settings. Restricting the marks to Heaven and the identity leaves six separate channel orbits.
 
+**[What crosses from TetB to TetA?](../../gravity/tetb-transfer/)** · [Illustrated report](../../gravity/tetb-transfer/study.pdf) · [Contact table](../../gravity/tetb-transfer/contacts.csv)
+
+Study 18 tests the two probes from the [TetB atlas](tetb-coordinates/). Under an explicit loading rule the filtered signals recover the four inner trigram-exchange sums. One signed difference transfers completely between chambers while remaining invisible at the ports.
+
 **[Tetrix synthesis](tetrix-synthesis/)** · [Eight layers, 21 gates and the test at 192](tetrix-synthesis/Tetrix-synthesis.pdf) · [38 study summaries](tetrix-synthesis/trials.csv)
 
 **[The 21 gates of the hexagram register](tetrix-gates/)** · [Illustrated study](tetrix-gates/Hexagrams-and-MeV.pdf) · [Python checks](tetrix-gates/gates.py)

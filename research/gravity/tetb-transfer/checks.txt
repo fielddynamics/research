@@ -1,0 +1,35 @@
+test_13_full_native_symmetry (test_transfer.Dynamics.test_13_full_native_symmetry) ... ok
+test_14_conditional_prefix_and_first_moment (test_transfer.Dynamics.test_14_conditional_prefix_and_first_moment) ... ok
+test_15_whole_odd_space_is_protected (test_transfer.Dynamics.test_15_whole_odd_space_is_protected) ... ok
+test_16_odd_optical_null_all_six_loads (test_transfer.Dynamics.test_16_odd_optical_null_all_six_loads) ... ok
+test_17_even_vs_odd_before_and_after_walsh (test_transfer.Dynamics.test_17_even_vs_odd_before_and_after_walsh) ... ok
+test_18_transfer_inside_a_dark_pair (test_transfer.Dynamics.test_18_transfer_inside_a_dark_pair) ... ok
+test_19_direct_time_integration (test_transfer.Dynamics.test_19_direct_time_integration) ... ok
+test_20_full_overlap_control (test_transfer.Dynamics.test_20_full_overlap_control) ... ok
+test_21_equal_binary_load_and_different_a_response (test_transfer.Dynamics.test_21_equal_binary_load_and_different_a_response) ... ok
+test_22_same_filtered_read_opposite_inventory_contrast (test_transfer.Dynamics.test_22_same_filtered_read_opposite_inventory_contrast) ... ok
+test_23_scalar_origin_depends_on_total_only (test_transfer.Dynamics.test_23_scalar_origin_depends_on_total_only) ... ok
+test_24_changing_only_inventory (test_transfer.Dynamics.test_24_changing_only_inventory) ... ok
+test_01_radii_and_shared_membership (test_transfer.Geometry.test_01_radii_and_shared_membership) ... ok
+test_02_reconstruct_all_interior_junctions (test_transfer.Geometry.test_02_reconstruct_all_interior_junctions) ... ok
+test_03_isometric_seed (test_transfer.Geometry.test_03_isometric_seed) ... ok
+test_04_equivariance_and_frame_sign (test_transfer.Geometry.test_04_equivariance_and_frame_sign) ... ok
+test_05_all_twelve_contact_hadamards (test_transfer.Geometry.test_05_all_twelve_contact_hadamards) ... ok
+test_06_marked_time_parity (test_transfer.Geometry.test_06_marked_time_parity) ... ok
+test_07_full_walsh_factorization (test_transfer.Reads.test_07_full_walsh_factorization) ... ok
+test_08_compression_loss (test_transfer.Reads.test_08_compression_loss) ... ok
+test_09_wedge_read_closed_and_inequivalent (test_transfer.Reads.test_09_wedge_read_closed_and_inequivalent) ... ok
+test_10_three_four_dimensional_splits (test_transfer.Reads.test_10_three_four_dimensional_splits) ... ok
+test_11_joint_retained_counts (test_transfer.Reads.test_11_joint_retained_counts) ... ok
+test_12_discriminating_probes (test_transfer.Reads.test_12_discriminating_probes) ... ok
+test_25_recovery_certificate (test_transfer.Recovery.test_25_recovery_certificate) ... ok
+test_26_all_digit_choices (test_transfer.Recovery.test_26_all_digit_choices) ... ok
+test_27_direct_read_alone_loses_fourth_sum (test_transfer.Recovery.test_27_direct_read_alone_loses_fourth_sum) ... ok
+test_28_no_gain_from_longer_words (test_transfer.Recovery.test_28_no_gain_from_longer_words) ... ok
+test_29_scalar_rejects_walsh_first_inner_input (test_transfer.Recovery.test_29_scalar_rejects_walsh_first_inner_input) ... ok
+test_30_two_equal_loads_different_detectability (test_transfer.Recovery.test_30_two_equal_loads_different_detectability) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.447s
+
+OK

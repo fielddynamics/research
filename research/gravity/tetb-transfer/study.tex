@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What crosses from TetB to TetA?},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 35 routing study}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad RESEARCH 18}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Gravity research \quad / \quad Walsh contrasts and gravitational coupling}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\tagline}[1]{\textcolor{rust}{\sffamily\bfseries #1}}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\ii}{\mathrm i}
+\titleline{What crosses from TetB to TetA?}
+Suppose the field has a signal in TetB and the detector on TetA reads zero. Does that mean the signal stayed in TetB? In the repository's 36-coordinate vortex model we can answer this question exactly. There is a signed difference between two equally loaded preparations that moves entirely from TetB to TetA while every filtered port stays silent.
+
+\begin{center}
+\begin{tikzpicture}[x=3.8cm,y=3.45cm,font=\sffamily\small]
+\foreach \y/\v in {0/0,.5/50,1/100}{
+\draw[ink!16] (0,\y)--(3.14159,\y);
+\node[left] at (0,\y) {\v\%};}
+\foreach \x/\v in {0/0,0.7854/{\pi/4},1.5708/{\pi/2},2.3562/{3\pi/4},3.14159/{\pi}}{
+\draw[ink!16] (\x,0)--(\x,1);\node[below] at (\x,0) {$\v$};}
+\draw[rust,very thick,domain=0:pi,samples=90] plot (\x,{cos(\x r)^2});
+\draw[sea,very thick,domain=0:pi,samples=90] plot (\x,{sin(\x r)^2});
+\draw[ink,thick,dashed] (0,0)--(pi,0);
+\node[above,rust] at (.13,1) {TetB};
+\node[above,sea] at (1.57,1) {TetA};
+\node[below] at (1.57,-.15) {Dimensionless time};
+\end{tikzpicture}
+
+{\small\sffamily Share of squared amplitude in each chamber. The dashed line shows the zero port signal.}
+\end{center}
+
+At time zero only TetB's lateral tiles carry amplitude. At $\pi/2$ only TetA's lateral tiles do. The ports add amplitudes with signs before measuring. Opposite contributions cancel in that sum even when both tiles are active.
+
+\sub{How this connects to the I Ching}
+The two trigrams of a hexagram give three paired digits. These digits also label the 64 cells of a depth-three Tetrix. The innermost 24 cells meet in 12 pairs. Taking sums and differences in those pairs produces an explicit map onto the 24 formal torsion components of a four-label connection.
+
+We then tested the two inputs proposed in the TetB coordinate study. They separate two ways to pair the inner cells. In our experiment a direct read and a Walsh read together determine exactly the four sums selected by trigram exchange. One of the differences they miss gives the complete transfer above.
+
+\tagline{Where the assumption enters.} The 36-site Hamiltonian and detector come from the existing research. We choose how a 64-address input prepares the cell. The transfer curve is exact for the prepared state. Squared amplitude measures model occupancy here. No gravitational acceleration, energy in joules or physical clock has been assigned.
+
+\sub{Where to check the calculation}
+{\small\href{https://github.com/fielddynamics/research/tree/main/research/gravity/tetb-transfer}{\textcolor{sea}{Study 18 data and 30 Python tests}}\quad
+\href{https://github.com/fielddynamics/research/tree/f3408ed/research/exploratory/i-ching/tetb-coordinates}{\textcolor{sea}{TetB coordinates, section 5}}\quad
+\href{https://github.com/fielddynamics/research/tree/f3408ed/proofs/torsion-regular-representation}{\textcolor{sea}{Torsion basis}}}
+
+\newpage
+\titleline{Twelve contacts give 24 tensor coordinates}
+Read each trigram from bottom to top. Pair each lower line $a_i$ with the corresponding upper line $b_i$, using $2a_i+b_i$ as a digit. The three digits $i,j,k$ select successive children. For tetrahedral corners $v_i$ given by the sign triples of product $+1$, the cell centre is $(4v_i+2v_j+v_k)/8$.
+
+The 24 words with distinct digits minimize the squared radius at $35/64$. For each, let $\ell$ be the missing digit. The cells $ijk$ and $ij\ell$ meet at a point with positive barycentric weights $4,2,1,1$ divided by eight. They have the same first two digits, which makes their sum a natural coarse measurement.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily]
+\foreach \y/\word in {1/120,-1/123}{
+\node[fill=rust!12,rounded corners,minimum width=2.1cm,minimum height=.8cm] at (0,\y) {\textbf{\word}};
+\draw[thick,rust,->] (1.1,\y)--(3.2,\y);}
+\node[fill=ink!7,rounded corners,minimum width=3.5cm,minimum height=3.1cm] at (5,0) {};
+\node at (5,.70) {Hadamard};
+\node at (5,-.32) {$\dfrac{1}{\sqrt2}\mat{1&1\\1&-1}$};
+\draw[thick,sea,->] (6.8,1)--(8.1,1);
+\draw[thick,sea,->] (6.8,-1)--(8.1,-1);
+\node[anchor=west] at (8.15,1) {Sum $\to T^1{}_{12}$};
+\node[anchor=west] at (8.15,-1) {Difference $\to T^1{}_{03}$};
+\end{tikzpicture}
+\end{center}
+
+\sub{The map and its inverse}
+Write $t_{i;jk}=e_i\otimes(e_j\wedge e_k)$, with $t_{i;kj}=-t_{i;jk}$. Use the unit wedge basis $j<k$. The regular-representation seed from the torsion proof gives
+\[
+ \Phi e_{ijk}=\frac{t_{i;ij}+t_{i;k\ell}}{\sqrt2}.
+\]
+Interchanging $k$ and $\ell$ reverses only the second term. Each of the twelve ordered prefixes $ij$ therefore supplies one incident component, whose lower pair contains $i$, and one nonincident component. Each occurs once up to orientation. The two-input Hadamard is its own inverse, so the map preserves the Euclidean coefficient norm.
+
+For example, $120$ and $123$ share the prefix $12$. With equal input amplitudes $+1,+1$, their only output is $\sqrt2$ in $T^1{}_{12}$. With amplitudes $+1,-1$, that output disappears and the same magnitude moves to $T^1{}_{03}$. The second experiment changes no contact in the Tetrix.
+
+Every simultaneous relabelling of the four legs commutes with $\Phi$ because the missing digit relabels along with the other three. The verifier checks all 24 permutations. Simply antisymmetrizing the last two digits of the original inner words would span only 12 directions.
+
+\tagline{Scope.} The seed and its ordering are choices. The isometry uses unit coordinate weights. It establishes an algebraic correspondence under leg permutations and supplies no spacetime connection by itself.
+
+\newpage
+\titleline{Three operations with the same count}
+Let $R$ be the XOR turn $(a,b)\mapsto(b,a+b)$ on the hexagram pair, with binary addition. It cycles digits $1\to3\to2\to1$ and fixes 0. The inner 24 words give eight triples. Outside them the 40 addresses give 14 orbit values. Removing the common line of Study 16 leaves 13 outer contrasts.
+
+\sub{Which four inner values survive?}
+Contact $B$ exchanges $ijk$ and $ij\ell$. Trigram exchange $J$ swaps digits 1 and 2. For a third comparison, mark label 0 as time and apply the frame parity $\operatorname{diag}(1,-1,-1,-1)$ on all tensor indices. With $\sigma=(1,-1,-1,-1)$ the incident component gains sign $\sigma_j$, the nonincident component $-\sigma_j$. Pulling parity back by $\Phi$ gives
+\[
+ P e_{ijk}=\sigma_j e_{ij\ell}.
+\]
+This is a signed contact exchange in the chosen frame. An odd permutation of labels has a different action. Extend each operation by identity on the outer contrasts for this count.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Kept in common & Contact & Trigram exchange & Frame parity\\
+\midrule
+Contact & 17 & 16 & 14\\
+Trigram exchange & 16 & 17 & 15\\
+Frame parity & 14 & 15 & 17\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each operation splits the eight inner orbit coordinates into four positive and four negative directions. Weighting its negative directions by $s$ gives $13+4+4s$ in all three cases. The off-diagonal entries show why the coupling polynomial cannot select the physical operation on its own.
+
+\sub{The full Walsh read separates the spaces}
+Write $W=H_4^{\otimes3}$ using the normalized symplectic four-point transform. Compress it to the 24 inner words. Exact diagonalization gives
+\[
+\begin{array}{c|rrrr}
+\text{Eigenvalue}&1&-1&1/2&-1/2\\ \hline
+\text{Multiplicity}&1&3&15&5
+\end{array}
+\]
+Only four independent directions stay completely inside. On each of the other twenty eigenvectors, three quarters of the squared norm leaves the inner shell. The complete read remains reversible.
+
+By contrast, swapping the last two tensor indices commutes with three identical sweeps, so the antisymmetric tensor space stays closed. Its restricted read has trace zero, while the inner compression has trace three. No change of basis identifies these two reads. This limits what the 24-component map on page 2 establishes.
+
+\newpage
+\titleline{Which pairing reaches the detector?}
+Use the unchanged \href{https://github.com/fielddynamics/research/blob/f3408ed/research/gravity/paired-core/native_cell.py}{\textcolor{sea}{Stage IX cell}} $i\dot\psi=H\psi$ with eight central triangles, 24 lateral tiles and the four Field Origin coordinates. The four active port rows $C$ each carry the existing weights $(1,1,1,6)$ on three laterals and one base. Tile ownership below follows the original face. A port includes the opposite chamber's base.
+
+\sub{An explicit loading assumption}
+For a register $b$ load only the twelve TetB laterals by $(Lb)_{ij}=\sum_k b_{ijk}$ for $i\ne j$. Here $i$ labels an apex and $j$ the omitted neighbour. Set every other initial amplitude to zero. In a second preparation load $LWb$. This choice drops equal-index terms and sums a digit. It can change the input norm. Both preparations use the same gain throughout.
+
+Use the least word of each rotation triple to name its amplitude. Trigram exchange keeps sums along the teal lines below, while contact keeps sums along the orange lines. Two further pairs, $012,013$ and $102,103$, agree under either rule.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily]
+\draw[sea,very thick] (0,0)--(3,0) (0,-1.45)--(3,-1.45);
+\draw[rust,very thick] (0,0)--(0,-1.45) (3,0)--(3,-1.45);
+\foreach \x/\y/\w in {0/0/120,3/0/130,0/-1.45/123,3/-1.45/132}{
+\node[rounded corners,fill=ink!9,minimum width=1.2cm,minimum height=.65cm] at (\x,\y) {\w};}
+\node[anchor=west,sea] at (4.4,-.25) {Exchange keeps $X=(1,1,-1,-1)$};
+\node[anchor=west,rust] at (4.4,-1.2) {Contact keeps $Y=(1,-1,1,-1)$};
+\end{tikzpicture}
+\end{center}
+
+\sub{Four measurements give four sums}
+Let $a,b',c,d$ denote the sums for $012+013$, $102+103$, $120+130$ and $123+132$. Let $m_r=CH^rLb$ and $w_r=CH^rLWb$. These are $i^r$ times the port derivatives at zero. For inputs supported on the eight inner triples, direct matrix multiplication gives
+\[
+\mat{m_{1,0}\\m_{1,1}\\m_{2,0}\\2w_{1,0}}=
+\begin{pmatrix}
+0&-21&0&0\\-7&0&-7&-7\\0&54&42&42\\0&0&21&0
+\end{pmatrix}
+\mat{a\\b'\\c\\d}.
+\]
+The first three rows give $b'$, then $c+d$ and $a$. The Walsh preparation isolates $c$. All six ordered choices of two address digits recover the same four-dimensional space, although their coefficients differ. Reconstructing the full 17 would additionally require the 13 outer contrasts.
+
+\newpage
+\titleline{Participation depends on what we measure}
+The probe $Y$ from page 4 assigns $+1$ to six cells and $-1$ to another six. It gives $v=LY$. Define $w=Hv-v$. Direct evaluation in the cell gives $\|v\|^2=\|w\|^2=24$ and $v^\top w=0$. Only TetB laterals support $v$ and only TetA laterals support $w$. The two equations $Hv=v+w$ and $Hw=v+w$ give
+\[
+ e^{-itH}v=e^{-it}(\cos t\,v-i\sin t\,w).
+\]
+All eight filtered port rows annihilate both vectors. Every central triangle and the Field Origin stay at zero in this solution. The complete four-tile overlap in the repository, used as a separate diagnostic, responds to the lateral differences. The cancellation depends on the detector.
+
+\sub{Why more of the same gates cannot recover the difference}
+Every XOR-invariant difference that reverses under trigram exchange changes sign under odd permutations of the three nonzero labels. It belongs to the seven-dimensional space of Study 17. The Walsh read and every marked gate preserve this space. After our load, its image lies on one line spanned by $v$.
+
+More generally, suppose a linear loader respects all permutations of the three nonzero labels, as the native Hamiltonian does. The output has a fixed port 0 and three permuted ports. No nonzero vector there changes sign under every transposition. Each port can be fixed by such a swap, which would require its amplitude to equal its own negative. Thus even the complete time history misses the odd sector for any such loader. An intensity read before adding the three laterals would be a different measurement.
+
+\sub{Change the inventory and hold geometry fixed}
+Load one unit on each cell of the indicated rotation triple. In both trials the initial squared norm is three and all TetA amplitudes start at zero.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Input & First port moment $CHLb$ & TetA squared norm near zero\\
+\midrule
+$012$ & $(0,-7,-7,-7)$ & $12t^2+O(t^4)$\\
+$102$ & $(-21,0,0,0)$ & $6t^2+O(t^4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The scalar Field Origin amplitude begins at $-3t^2$ in both cases. By symmetry its full history depends only on the sum of the twelve loaded amplitudes. Doubling the direct total from three to six doubles that leading amplitude. Neither change modifies the graph.
+
+\tagline{Conclusion.} TetB can affect TetA in this cell. The scalar origin, filtered ports and lateral tiles have different sensitivities. A physical derivation still requires a loading law, a detector and a connection to the drained field equation.
+\end{document}
