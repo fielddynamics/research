@@ -22,15 +22,16 @@ This folder collects exploratory calculations following [Proof 35](../../proofs/
 | [14 · Removing interference](sign-averaging/) | Can we recover the powers of a coherent input? | Exactly 24 real sign settings suffice for universal cancellation. Proof 35’s shifted reflections implement the schedule under external control. Free evolution cannot implement the same map while preserving all powers. |
 | [15 · The 17 retained controls](origin-controls/) | Do the Field Origin positions generate the sign code? | The 17 retained shifts give unique recipes. Reading on the same positions loses one bit. The reflected positions recover all 17. Two consecutive masks retain 13 directions. |
 | [16 · I Ching and the 17 controls](hexagram-controls/) | What do the binary checks measure on a hexagram? | Each independent trigram pair gives a plane normal. In field coordinates, switch 0 and all 17 switches select opposite orientations of the 24 exterior records. |
+| [17 · How the I Ching routes 28 channels](trigram-routes/) | Can Walsh and the marked gates balance an uneven input? | On skew channels they act by reciprocal and XOR. A minimal schedule of 56 equally weighted settings balances every input. Heaven alone leaves six orbits. |
 
 The distinction between **energy**, **bond current** and **normalized power share** is essential. For a unit load the excess above $1/28$ is exactly the squared distance from equal shares. Physical identification of this cost with the correction to the inverse electromagnetic coupling remains open. Neither a sign switch nor a binary shear is selected by Proof 35. The results here leave its conditional gravity conclusion unchanged.
 
 ## Reproduce
 
-Each directory has a README and its own test output. Keep all sixteen directories together. From this directory run
+Each directory has a README and its own test output. Keep all seventeen directories together. From this directory run
 
     python -B verify_all.py
 
-This runs 454 unit tests across the sixteen studies, the supplied script unchanged and the independent 50-item audit. The overlapping checks are reported separately. The long numerical schedules and figures can be regenerated as described in [study 04](frobenius-balance/). Python 3.10 or later is required with NumPy, SciPy, SymPy and mpmath. Use Matplotlib for the figures.
+This runs 484 unit tests across the seventeen studies, the supplied script unchanged and the independent 50-item audit. The overlapping checks are reported separately. The long numerical schedules and figures can be regenerated as described in [study 04](frobenius-balance/). Python 3.10 or later is required with NumPy, SciPy, SymPy and mpmath. Use Matplotlib for the figures.
 
 15 December 2026 · Based on fielddynamics/research revision 953376f.

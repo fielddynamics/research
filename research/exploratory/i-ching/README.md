@@ -22,6 +22,10 @@ The investigation is not an attempt to derive physics from an ancient text. It i
 
 Swapping the upper and lower trigrams pairs the 24 hexagrams outside the Heaven–Earth shared zone. Study 16 shows how two combinations of the Proof 35 sign controls select the two orientations in finite-field coordinates.
 
+**[How the I Ching routes 28 channels](../../gravity/trigram-routes/)** · [Illustrated report](../../gravity/trigram-routes/study.pdf) · [Detector settings](../../gravity/trigram-routes/schedule.csv)
+
+Study 17 follows a signed channel through all three Walsh sweeps by taking the field reciprocal of each endpoint. Together with XOR gates this permits a balanced read of 28 channel powers in 56 equally weighted settings. Restricting the marks to Heaven and the identity leaves six separate channel orbits.
+
 **[Tetrix synthesis](tetrix-synthesis/)** · [Eight layers, 21 gates and the test at 192](tetrix-synthesis/Tetrix-synthesis.pdf) · [38 study summaries](tetrix-synthesis/trials.csv)
 
 **[The 21 gates of the hexagram register](tetrix-gates/)** · [Illustrated study](tetrix-gates/Hexagrams-and-MeV.pdf) · [Python checks](tetrix-gates/gates.py)

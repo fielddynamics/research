@@ -1,0 +1,35 @@
+test_25_exact_schedule (test_routes.Balance.test_25_exact_schedule) ... ok
+test_26_every_ordered_pair_once (test_routes.Balance.test_26_every_ordered_pair_once) ... ok
+test_27_independent_full_matrix_read (test_routes.Balance.test_27_independent_full_matrix_read) ... ok
+test_28_parity_obstruction (test_routes.Balance.test_28_parity_obstruction) ... ok
+test_29_one_mark_has_a_stationary_channel (test_routes.Balance.test_29_one_mark_has_a_stationary_channel) ... ok
+test_30_uniform_powers_do_not_force_decoherence (test_routes.Balance.test_30_uniform_powers_do_not_force_decoherence) ... ok
+test_11_joint_space (test_routes.Differences.test_11_joint_space) ... ok
+test_12_four_per_column (test_routes.Differences.test_12_four_per_column) ... ok
+test_13_power_propagation (test_routes.Differences.test_13_power_propagation) ... ok
+test_14_all_orientation_conventions (test_routes.Differences.test_14_all_orientation_conventions) ... ok
+test_15_three_binary_control_generators (test_routes.Differences.test_15_three_binary_control_generators) ... ok
+test_01_three_radix_four_sweeps (test_routes.Register.test_01_three_radix_four_sweeps) ... ok
+test_02_basis_and_complete_skew_projection (test_routes.Register.test_02_basis_and_complete_skew_projection) ... ok
+test_03_two_different_negative_spaces (test_routes.Register.test_03_two_different_negative_spaces) ... ok
+test_04_cross_product_as_field_formula (test_routes.Register.test_04_cross_product_as_field_formula) ... ok
+test_05_native_orientation_equals_determinant_phase (test_routes.Register.test_05_native_orientation_equals_determinant_phase) ... ok
+test_06_all_channel_labels (test_routes.Register.test_06_all_channel_labels) ... ok
+test_07_old_frobenius_label_conversion (test_routes.Register.test_07_old_frobenius_label_conversion) ... ok
+test_08_walsh_as_reciprocal (test_routes.Register.test_08_walsh_as_reciprocal) ... ok
+test_09_orientation_as_translation (test_routes.Register.test_09_orientation_as_translation) ... ok
+test_10_conjugate_normal_bases (test_routes.Register.test_10_conjugate_normal_bases) ... ok
+test_16_full_group_certificate (test_routes.Routing.test_16_full_group_certificate) ... ok
+test_17_restricted_axes (test_routes.Routing.test_17_restricted_axes) ... ok
+test_18_all_pairs_of_marks (test_routes.Routing.test_18_all_pairs_of_marks) ... ok
+test_19_shortest_words (test_routes.Routing.test_19_shortest_words) ... ok
+test_20_full_register_lift (test_routes.Routing.test_20_full_register_lift) ... ok
+test_21_contragredient_scaling (test_routes.Routing.test_21_contragredient_scaling) ... ok
+test_22_singer_shadow (test_routes.Routing.test_22_singer_shadow) ... ok
+test_23_signed_cycle_and_all_seven_inputs (test_routes.Routing.test_23_signed_cycle_and_all_seven_inputs) ... ok
+test_24_four_seven_cycles (test_routes.Routing.test_24_four_seven_cycles) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.415s
+
+OK

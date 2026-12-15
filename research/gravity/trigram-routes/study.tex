@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How the I Ching routes 28 channels},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 35 routing study}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad RESEARCH 17}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Gravity research \quad / \quad Walsh contrasts and gravitational coupling}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\tagline}[1]{\textcolor{rust}{\sffamily\bfseries #1}}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\ii}{\mathrm i}
+\titleline{How the I Ching routes 28 channels}
+Pick any two different trigrams, for example Earth and Mountain. If we care which goes below the other, there are two hexagrams. If we ask what changes when we exchange them, we get one difference. The eight trigrams give $8\times7/2=28$ independent differences.
+
+\begin{center}
+\input{pairs.tex}
+
+{\small\sffamily\textcolor{sea}{TetA \quad 6 pairs}\qquad
+\textcolor{rust}{TetB \quad 6 pairs}\qquad
+\textcolor{ink}{Between the two families \quad 16 pairs}}
+\end{center}
+
+The rows follow the family convention of the I Ching notes. Read the three lines from bottom to top. Each curved line joins two trigrams on one tetrahedron. The straight lines connect the families. This diagram counts pairs. The geometric inventory of Proof 36 counts vertices, edges and faces separately.
+
+\sub{What happens when the register is read?}
+A convenient basis combines four elementary differences into one signed channel. We can still label each channel by a pair of trigrams. In that basis the entire three-sweep Walsh transform takes the reciprocal of each endpoint in a field of eight elements. The orientation gate of Study 16 adds a selected trigram to both endpoints by XOR.
+
+\tagline{A worked example.} Walsh takes the channel labelled Earth--Mountain to Earth--Fire. Applying the Heaven gate next complements both three-bit strings, giving Heaven--Water. Every step preserves the magnitude of the channel's coefficient as it moves.
+
+\sub{What this lets us test}
+Can a detector see equal power in all 28 channels even when the input is uneven? We construct a schedule that works for every input in this space. It takes 56 equally weighted readings. A detector restricted to the Heaven gate and Walsh can leave one channel in place forever.
+
+\newpage
+\titleline{Two ways to see the same read}
+Put the 64 hexagram amplitudes in an $8\times8$ matrix $X$. Row $a$ names the lower trigram and column $b$ the upper. Exchange is $JX=X^\top$. A matrix of differences satisfies $X^\top=-X$. We call this the skew sector.
+
+\sub{Seven differences inside the 28}
+The XOR turn cycles $(a,b)$, $(b,a+b)$ and $(a+b,a)$, where $+$ means XOR. For each independent pair, the three trigrams span a plane with nonzero binary normal $n$. Subtract the reversed triple from the original and divide by $\sqrt6$. This gives a unit difference $d_n$. Study 16 fixes an orientation for each of the seven planes.
+
+For a mark $u$, exactly four of the seven normals satisfy $n\cdot u=1$ when $u\ne0$. The gate $S_u$ reverses those four differences. In the 21 contrasts of Study 16 their weight $s$ gives the trace $17+4s$. We can now ask where the read sends the four differences.
+
+Each of the three Walsh sweeps acts on one corresponding pair of lines. Their product is the symplectic Walsh transform $W(X)=HX^\top H$ with $H_{ij}=(-1)^{i\cdot j}/\sqrt8$. On the seven differences, twice its matrix in ascending binary order is
+\[
+ K=\begin{pmatrix}
+1&0&1&0&-1&0&-1\\
+0&1&-1&0&0&1&-1\\
+1&-1&0&0&1&1&0\\
+0&0&0&1&1&-1&-1\\
+-1&0&1&1&0&1&0\\
+0&1&1&-1&1&0&0\\
+-1&-1&0&-1&0&0&-1
+\end{pmatrix},\quad K^2=4I .
+\]
+Direct summation gives $K_{mn}^2=m\cdot n$ with the dot product read as a bit. Changing an orientation flips the corresponding row and column together. For a single input $d_n$, four outputs receive one quarter of its power each. Heaven selects Mountain, Water, Thunder and Heaven, exactly the four normals of Study 16.
+
+\sub{Why equal splitting alone cannot settle the question}
+Apply the same Walsh read twice without intermediate measurement. The original input returns because $W^2=I$. If we instead discard all off-diagonal coherences before the next read, the power matrix is $B_{mn}=(m\cdot n)/4$. Two distinct rows share two entries, so
+\[
+ B^2=\tfrac18(I+\one\one^\top).
+\]
+These experiments give different answers. The schedule on page 5 keeps the amplitudes coherent within each experiment and averages powers across experiments.
+
+\tagline{Space matters.} The condition $JX=-X$ differs from $WX=-X$. Right multiplication by $H$ maps the first space onto the second. The routing below acts in the first space. To use it in the second space one must conjugate the operations as well.
+
+\newpage
+\titleline{Why a Walsh read takes reciprocals}
+For nonzero shift $d$ and phase label $k$ with $d\cdot k=1$, define a signed matrix by
+\[
+ A_{d,k}e_b=(-1)^{k\cdot b}e_{b+d}.
+\]
+The two entries of each pair have opposite signs. There are four pairs in each matrix and four choices of $k$ for each of seven shifts. The 28 matrices $A_{d,k}/\sqrt8$ are orthonormal because different shifts have disjoint support and different phases sum to zero against one another.
+
+\sub{Follow one basis matrix}
+Walsh conjugation exchanges shift and phase. Reordering them contributes the sign $(-1)^{d\cdot k}=-1$, which cancels the transpose sign in $W$. The orientation gate $S_u$ of Study 16 exchanges a pair when its plane misses $u$. On a skew matrix this multiplies entry $(a,b)$ by $(-1)^{\det(u,a,b)}$, with binary determinant. At $a=b+d$ the exponent is $(u\times d)\cdot b$, where $\times$ uses the three binary cofactors. Hence
+\[
+ W(A_{d,k})=A_{k,d},\qquad S_u(A_{d,k})=A_{d,k+u\times d}.
+\]
+
+\sub{Give each channel two endpoints}
+Use the self-dual basis $\beta,\beta^2,\beta^4$ of $\F_8$ with $\beta^3=\beta^2+1$. The field unit is Heaven. Write $\iota(x)=x^{-1}$ for $x\ne0$ and $\iota(0)=0$. Label the unordered pair $\{a,b\}$ by
+\[
+ d=a+b,\qquad k=\iota(d)+a\times b .
+\]
+Then $d\cdot k=\Tr(1)=1$. For fixed $d$, the map $a\mapsto a\times d$ has kernel $\{0,d\}$, so each pair gives a distinct label. Translating both endpoints by $u$ adds $u\times d$ to $k$.
+
+For inversion, the normal basis gives $a\times b=a^2b^4+a^4b^2$ by checking the three basis pairs. Put $z=a/d$ and $w=z^2+z$. Then $dk=1+w^2$. If neither endpoint vanishes, $w$ has zero trace and $w^3+w+1=0$. Thus $k=1/(dw)=\iota(a)+\iota(b)$. If one endpoint vanishes, $k=\iota(d)$ directly. Inversion is an involution, so it exchanges $d$ and $k$.
+
+\[
+\boxed{\quad W:\{a,b\}\mapsto\{\iota(a),\iota(b)\},\qquad
+S_u:\{a,b\}\mapsto\{a+u,b+u\}.\quad}
+\]
+This endpoint convention refines the earlier Frobenius labels. For the same pair, the older phase was $k_{\rm old}=(1+w)/d$, so $k=d\,k_{\rm old}^2$. The two conventions agree on seven pairs.
+
+\newpage
+\titleline{How far can the gates move a signal?}
+Write one step as $WS_u$, so the orientation gate acts first. A step sends each endpoint $x$ to $\iota(x+u)$. The empty mark $000$ means Walsh alone. For decimal labels, Mountain is 1, Water 2, Thunder 4 and Heaven 7. The program searches the permutations of eight endpoints in order of increasing step count.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Available marks in decimal & Permutations & Channel orbit sizes\\
+\midrule
+0, 7 & 12 & 1, 3, 3, 3, 6, 12\\
+0, 1, 7 & 384 & 4, 24\\
+0, 1, 2 & 336 & 28\\
+1, 2, 4 & 40\,320 & 28\\
+All eight & 40\,320 & 28\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Heaven alone leaves Earth--Heaven fixed under both operations. With Mountain, Water and Thunder as marks, the available words realize all $8!$ permutations. A mark controls an orientation operation on a whole register. A single changing line in a particular hexagram would describe a different experiment.
+
+\sub{A check independent of the search}
+With all marks available, Walsh and all translations are available. Cubing the Heaven step exchanges $0$ and $1$ in field notation and fixes the other six endpoints. Translating this exchange gives every transposition of difference $1$. Applying inversion to both ends gives differences $001,011,101,111$ in binary notation. These span all three bits. Their translates connect every vertex, and transpositions along the edges of a connected graph generate every permutation.
+
+\sub{A seven-position cycle inside Proof 35's labels}
+The following sequence, read left to right, implements $x\mapsto\beta^{-1}x$ on the channel endpoints. Its eight steps are minimal among words in the specified alphabet $WS_u$.
+\[
+\texttt{001}\quad\texttt{010}\quad\texttt{010}\quad\texttt{001}\quad
+\texttt{100}\quad\texttt{110}\quad\texttt{011}\quad\texttt{010}
+\]
+In the skew sector this word acts just like scaling both raw trigrams by $\beta^{-1}$. It fixes every symmetric matrix because the word has even length. In the field convention of Study 16, $\beta=t^{27}$, so the simultaneous scaling advances the projective label by $-27\equiv15\bmod21$. For plane normals this is multiplication by $\beta$, an advance of one exponent modulo seven. Seven repetitions return the full 64-record state to its starting value.
+
+\tagline{Limit on the lift.} Every word commutes with trigram exchange. On the projective labels, exchange multiplies by 8. A shift by $j$ can commute with exchange only if $7j=0\bmod21$. This rules out the full one-place Singer shift with these gates alone.
+
+\newpage
+\titleline{Why the balanced schedule takes 56 reads}
+Prepare the same input for each setting. Use the seven powers of the scaling word from page 4, each followed by one of the eight orientation gates. There are 56 settings. Their endpoint maps are
+\[
+ x\longmapsto\beta^{-j}x+u,\qquad 0\le j<7,\quad u\in\F_8 .
+\]
+\begin{center}
+\input{grid.tex}
+
+{\small\sffamily Destinations of Earth and Mountain. Each column gives the XOR mark $u$.\\
+Digits 0 to 7 abbreviate binary trigrams. Colour shows which endpoint is larger.}
+\end{center}
+
+To send distinct endpoints $a,b$ to $c,d$ in that order, the multiplier must be $(c+d)/(a+b)$. This fixes $j$, and then $u=c+\beta^{-j}a$. Every ordered destination occurs once. Each unordered destination therefore occurs twice.
+
+For a channel vector $x$ of unit norm, every output sees every coefficient twice. The average power at each output is exactly $2\sum_i|x_i|^2/56=1/28$. This also holds for complex inputs. A coherent uniform input can retain all its off-diagonal correlations under these permutations.
+
+\sub{Why 28 equally weighted settings cannot suffice}
+Uniformity for every input requires a multiple of 28 settings, by testing one occupied channel. With exactly 28 settings, each input pair would visit each output pair once. Choose three input pairs forming a triangle and seven output pairs meeting a single vertex. Each permutation sends the triangle to another triangle, meeting the seven pairs in zero or two edges. The total must be even, yet one visit per pair would give $3\times7=21$. This proves minimality for equally weighted endpoint permutations.
+
+\tagline{Physical boundary.} This is a detector schedule. It assumes access to the gates, equal weights and a reproducible input. The unit-power shares attain the quadratic minimum in Proof 36 if used as shares. Identifying them with increments of a physical phase or with electromagnetic coupling requires a separate law.
+\end{document}
