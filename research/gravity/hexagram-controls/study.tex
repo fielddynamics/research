@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The I Ching and the 17 sign controls},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 35 routing study}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad RESEARCH 16}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Gravity research \quad / \quad Walsh contrasts and gravitational coupling}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\tagline}[1]{\textcolor{rust}{\sffamily\bfseries #1}}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\ii}{\mathrm i}
+\titleline{The I Ching and the 17 sign controls}
+Take a hexagram and exchange its upper and lower trigrams. In the grid below, that move reflects a square across the diagonal. Look at the coloured squares. Each teal square has a rust partner, and the two colours cover exactly the 24 hexagrams outside the Heaven--Earth shared zone.
+
+\sub{How to read the grid}
+Choose the lower trigram on the left and the upper one across the top. Read each three-bit label from the bottom line up, with 1 for solid and 0 for broken. Each number inside the grid names a group of three hexagrams in the finite-field ordering of this study.
+\begin{center}
+\input{grid.tex}
+
+\small\sffamily
+\textcolor{sea}{\textbf{12 in the first orientation}}\quad
+\textcolor{rust}{\textbf{12 in the opposite orientation}}\quad
+\textbf{40 shared, including $\circ$}
+\end{center}
+\sub{Try Water below Mountain}
+Start at row 010, column 001. The teal 1 repeats three times. To find its other two squares, move the upper trigram down and put the bitwise exclusive OR (XOR) of the two trigrams above it. A bit of the XOR is 1 when the lines differ.
+\[
+  (010,001)\longrightarrow(001,011)\longrightarrow(011,010)
+                 \longrightarrow(010,001).
+\]
+Exchange the trigrams in any of these three squares and you get a rust 8. The other exchanges are $4\leftrightarrow11$, $14\leftrightarrow7$ and $16\leftrightarrow2$. The small circle marks Earth below Earth, the only hexagram fixed by the XOR turn.
+
+\tagline{Why the colours matter.} Study 15 gives 17 switches for changing signs on the 21 directions. Switch 0 alone picks out the teal labels. Turning on all 17 together picks out their rust partners. We will derive both results from the trigram lines.
+
+\newpage
+\titleline{How three lines select a direction}
+Write $a$ for the lower trigram and $b$ for the upper. Addition of binary strings means XOR. The turn cycles through $a,b,a+b$, so the 63 nonzero hexagrams give 21 triples. Mark Earth $000$ and Heaven $111$. A hexagram belongs to the \textbf{shared zone} when one of $a,b,a+b$ equals either mark.
+
+\sub{Seven triples stay together when we exchange the trigrams}
+When the list contains zero it has the form $0,v,v$ in some order. Each of the seven nonzero trigrams $v$ gives one such triple. They account for 21 shared hexagrams, in addition to Earth below Earth.
+
+For every other pair, $a,b,a+b$ are distinct and nonzero. Along with zero they form a binary plane. Each plane gives two triples because the three nonzero entries can run around the cycle in either order. Exchanging the trigrams reverses that order.
+
+\begin{center}
+\begin{tikzpicture}[x=3.45cm,y=1cm,font=\sffamily\small]
+\foreach \k/\a/\b in {0/010/001,1/001/011,2/011/010}{
+ \node[fill=sea,rounded corners=2pt,text=white,minimum width=2.75cm,minimum height=7mm] at (\k,0) {\a\enspace/\enspace\b};
+ \node[fill=rust,rounded corners=2pt,text=white,minimum width=2.75cm,minimum height=7mm] at (\k,-1.28) {\b\enspace/\enspace\a};
+ \draw[<->,ink!65,thick] (\k,-.4) -- (\k,-.88);
+}
+\foreach \k in {0,1}{
+ \draw[->,sea,thick] (\k+.415,0)--(\k+.585,0);
+ \draw[<-,rust,thick] (\k+.415,-1.28)--(\k+.585,-1.28);
+}
+\node[anchor=east,sea] at (-.42,0) {Group 1};
+\node[anchor=east,rust] at (-.42,-1.28) {Group 8};
+\end{tikzpicture}
+
+{\small\sffamily Move horizontally for the XOR turn. Move vertically to exchange trigrams.}
+\end{center}
+\sub{A three-bit test for membership}
+The plane has one nonzero normal $n$. A trigram $u$ belongs to the plane exactly when $n\cdot u=0$, where the dot product counts overlapping ones modulo two. For Water and Mountain, both strings begin with zero, so their plane has normal $100$. Heaven begins with one and lies outside this plane.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Normal $n$ & A lower / upper example & \textcolor{sea}{First} & \textcolor{rust}{Exchanged}\\
+\midrule
+$100$ & Water / Mountain & 1 & 8\\
+$001$ & Water / Lake & 4 & 11\\
+$111$ & Wind / Fire & 14 & 7\\
+$010$ & Mountain / Thunder & 16 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These four normals have an odd number of ones, so $n\cdot111=1$. Each contributes two triples outside the zone. The other three normals admit Heaven, so both orientations of each of those planes stay inside.
+
+\[
+\underbrace{1+7\cdot3+3\cdot6}_{40\ \mathrm{shared}}
++\underbrace{4\cdot6}_{24\ \mathrm{exterior}}=64 .
+\]
+\tagline{What the seven labels measure.} The binary checks of Study 15 use seven nonzero field labels. For an independent pair, each label tells us the normal of its plane. We next establish that correspondence in the coordinates of the I Ching research.
+
+\newpage
+\titleline{From a hexagram to a Singer position}
+The plane test used only binary addition and a dot product. To put a triple on Proof 35's cycle, we also need multiplication. We use the self-dual normal basis from \emph{I Ching, finite-field reciprocity and the 17-direction register}, \S1.
+
+\sub{Keep three different moves distinct}
+Choose $\beta^3+\beta^2+1=0$ in $\F_8$, and write $a=a_1\beta+a_2\beta^2+a_3\beta^4$ for a trigram. In this basis $111=1$ and $a\cdot b=\Tr(ab)$, where $\Tr(z)=z+z^2+z^4$. Encode a pair as $X=a+\omega b$ with $\omega^2+\omega+1=0$ in $\F_{64}$. Choose the root $t$ of $t^3=t^2+t+\omega$ with $t^{27}=\beta$. It has order 63 and $t^{21}=\omega$.
+
+When $X=t^k$, its position is $i=k\bmod 21$. The position 0 is the triple of $X=1$, while $X=0$ has no position. Multiplying by $t$ advances one place on the Singer cycle.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Move on a pair & Field result & New position modulo 21\\
+\midrule
+XOR turn $(a,b)\mapsto(b,a+b)$ & $\omega X$ & $i$\\
+Exchange $(a,b)\mapsto(b,a)$ & $\omega X^8$ & $8i$\\
+Rotate both line strings $100\mapsto010$ & $X^{16}$ & $16i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These formulas follow from $\omega^8=\omega^2$, $\omega^{16}=\omega$ and $a^{16}=a^2$. The Walsh sign also survives this encoding. For $Y=c+\omega d$, the absolute binary trace of $XY^8$ is $a\cdot d+b\cdot c$, the exponent of the register's Walsh sign.
+
+\sub{Why the normal is precisely the check label}
+Let $a,b$ be independent and put $N=X^9=(a+\omega b)(a+\omega^2 b)=a^2+ab+b^2$. The monic polynomial with roots $0,a,b,a+b$ is
+\[
+ Z(Z+a)(Z+b)(Z+a+b)= Z^4+NZ^2+ab(a+b)Z .
+\]
+The same four roots solve $\Tr(nZ)=0$. Dividing that polynomial by its leading coefficient $n^4$ gives $Z^4+n^{-2}Z^2+n^{-3}Z$. Equality of the coefficients gives $N=n^{-2}$. Since $n^7=1$, cubing yields
+\[
+ \boxed{\quad n=N^3=X^{27}=\beta^i .\quad}
+\]
+This is the field element used in Study 15's parity column $(1,\beta^i)$. Express its last three bits in the normal basis before taking the binary dot product. The seven dependent triples have labels too, but their two trigrams do not determine a unique plane.
+
+\tagline{Check the example.} At position 1 the label is $\beta$, or $100$ in the normal basis. Position 8 gives the same normal because $\beta^7=1$. The two orientations share the plane, as the grid suggests.
+
+\newpage
+\titleline{One switch and all seventeen}
+Exchange fixes $i$ when $8i=i\bmod 21$, precisely at the multiples of three. These are the seven dependent triples. For the rest, Heaven is outside the plane when $\Tr(\beta^i)=1$. Since $\Tr(1)=\Tr(\beta)=1$ and squaring preserves trace, the four exponents modulo seven are $0,1,2,4$. The two tests together give
+\[
+ \{i:3\nmid i,\ i\bmod 7\in\{0,1,2,4\}\}
+ =\underbrace{\{1,4,14,16\}}_{\textcolor{sea}{M}}
+ \ \sqcup\ \underbrace{\{2,7,8,11\}}_{\textcolor{rust}{8M=2M}}.
+\]
+The first set is the four-position mask of Proof 35. The equality $8M=2M$ holds because $4M=M$ modulo 21. Doubling multiplies the position numbers by two.
+
+\sub{Why the second orientation needs all 17 switches}
+A switch at position $j$ reverses the signs at $M+j$. Reversing twice cancels, so we add switch patterns modulo two. Represent $M$ by $m(z)=z+z^4+z^{14}+z^{16}$ and work with $z^{21}=1$. Switch 0 produces $m$. The allowed switches occupy the complement of $M$, so their sum is $h+m$, where $h=1+z+\cdots+z^{20}$.
+\[
+ \underbrace{m(h+m)}_{\text{all allowed switches}}
+ =\underbrace{4h}_{0}+m^2
+ = z^2+z^8+z^7+z^{11}.
+\]
+Every translate of $h$ equals $h$, and in characteristic two the cross terms in a square cancel. The surviving exponents give exactly the opposite orientation. Study 15 proves that the allowed switches are independent, so this recipe is unique.
+
+\sub{Every other marked trigram works too}
+Choose one position per exchanged pair, using $M$ and $10,13,19$ here. For any nonzero mark $u$ the rule $n\cdot u=1$ selects four of those seven positions. Their normals form a translated binary plane and sum to zero. Four is even, so the constant check also vanishes. Both orientations therefore pass all four parity checks of Study 15 and admit unique switch recipes for this choice of labels.
+
+XOR of two marks adds their masks and their recipes. The seven nonzero masks and the empty mask form a three-dimensional subspace of the 17-bit code. The accompanying table lists all $7\cdot4=28$ mark--normal incidences. This count alone supplies no energy normalization.
+
+\tagline{A useful distinction.} For Heaven, combining the two recipes cancels switch 0 and leaves the other 16 switches on. Their output flips both colours and leaves every shared triple unchanged. This gives a direct sign test for the whole exterior without deciding which orientation came first.
+
+\newpage
+\titleline{What the Hadamard operation keeps}
+In the raw grid, exchanging trigrams swaps two triples. Form their difference and sum, each divided by $\sqrt2$. This two-input Hadamard operation turns exchange into a sign on the difference. The sum stays fixed. For positions 1 and 8 the two new coordinates are
+\[
+ d=(e_1-e_8)/\sqrt2,\qquad s=(e_1+e_8)/\sqrt2 .
+\]
+Here $e_i$ is the unit vector supported equally on the three hexagrams of triple $i$. We assign $d$ to slot 1 and $s$ to slot 8. The exchange of trigrams now acts diagonally in these coordinates.
+
+\sub{From 22 orbit sums to 21 contrasts}
+The 21 triple sums and the singleton $e_\circ$ span 22 dimensions. The common vector $f$ has value 3 at the singleton, 1 at each of the 21 nonzero dependent records and 0 elsewhere. Its squared length is 30. Let $F=ff^\top/30$. Removing this common component leaves 21 dimensions.
+
+Let $Q$ keep the shared zone and $J$ exchange trigrams. The orientation operator $S=Q+(I-Q)J$ exchanges only the exterior pairs. Averaging $P=(I+S)/2$ keeps their sums. Each of $S,P,Q$ fixes $f$. On the remaining space we have
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llc@{}}
+\toprule
+Operation & Exterior coordinates kept & Dimension\\
+\midrule
+Keep all contrasts & Four sums and four differences & 21\\
+Apply $P-F$ & Four sums & 17\\
+Apply $Q-F$ & None & 13\\
+\bottomrule
+\end{tabular}
+\end{center}
+For an explicit check, let $Y$ perform the seven pairwise changes of basis above. Reflect $e_\circ$ to $f/\sqrt{30}$ by the Householder reflection $A$ normal to $e_\circ-f/\sqrt{30}$. Let $V$ contain the first 21 columns of $AY$, with the singleton last. If $E_D$ zeros the slots in $D$, the verified identities are
+\[
+ V E_M V^\top=P-F,\quad
+ V E_M E_{2M}V^\top=Q-F,\quad
+ V(2E_M-I)V^\top=S-F .
+\]
+In particular, $V$ carries the signed interpolation $E_M+s(I-E_M)$ to $(P-F)+s(I-P)$. Its trace is $17+4s=f(4,s)$, the coupling polynomial. Changing $s$ from $+1$ through $0$ to $-1$ keeps, suppresses and reverses the four differences in turn.
+
+The last operator in the display has signed trace $17-4=13$ and keeps all 21 contrasts. The middle one projects onto 13 contrasts.
+
+\tagline{Scope.} The choice of coordinates matters. Using direct paired lines and consecutive masks $M,M+1$ also leaves 39 nonzero hexagrams. Only 27 agree with the 39 shared ones above. The identities establish a correspondence for the stated operators. They leave the physical routing, transmission strengths and gravitational coupling open.
+\end{document}

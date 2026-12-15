@@ -1,0 +1,35 @@
+test_19_all_arms_reachable (test_bridge.Controls.test_19_all_arms_reachable) ... ok
+test_20_single_and_all (test_bridge.Controls.test_20_single_and_all) ... ok
+test_21_code_square_and_native_swap (test_bridge.Controls.test_21_code_square_and_native_swap) ... ok
+test_22_trigram_swap_is_not_reversed_read (test_bridge.Controls.test_22_trigram_swap_is_not_reversed_read) ... ok
+test_23_axis_group_law (test_bridge.Controls.test_23_axis_group_law) ... ok
+test_24_different_thirteens (test_bridge.Controls.test_24_different_thirteens) ... ok
+test_06_self_dual_normal_bases (test_bridge.Field.test_06_self_dual_normal_bases) ... ok
+test_07_cubic_and_norm (test_bridge.Field.test_07_cubic_and_norm) ... ok
+test_08_independent_power_basis (test_bridge.Field.test_08_independent_power_basis) ... ok
+test_09_symplectic_walsh (test_bridge.Field.test_09_symplectic_walsh) ... ok
+test_10_projective_actions (test_bridge.Field.test_10_projective_actions) ... ok
+test_11_two_coordinate_systems (test_bridge.Field.test_11_two_coordinate_systems) ... ok
+test_12_nine_compatible_choices (test_bridge.Field.test_12_nine_compatible_choices) ... ok
+test_13_shared_zone_by_membership (test_bridge.Geometry.test_13_shared_zone_by_membership) ... ok
+test_14_binary_normal_formula (test_bridge.Geometry.test_14_binary_normal_formula) ... ok
+test_15_linearized_plane (test_bridge.Geometry.test_15_linearized_plane) ... ok
+test_16_heaven_trace (test_bridge.Geometry.test_16_heaven_trace) ... ok
+test_17_one_normal_per_arm (test_bridge.Geometry.test_17_one_normal_per_arm) ... ok
+test_18_all_28_incident_pairs (test_bridge.Geometry.test_18_all_28_incident_pairs) ... ok
+test_25_common_line (test_bridge.RealOperators.test_25_common_line) ... ok
+test_26_householder (test_bridge.RealOperators.test_26_householder) ... ok
+test_27_full_action_all_axes (test_bridge.RealOperators.test_27_full_action_all_axes) ... ok
+test_28_nested_filters_after_common_removal (test_bridge.RealOperators.test_28_nested_filters_after_common_removal) ... ok
+test_29_raw_swap_and_odd_basis (test_bridge.RealOperators.test_29_raw_swap_and_odd_basis) ... ok
+test_30_lift_from_64_records (test_bridge.RealOperators.test_30_lift_from_64_records) ... ok
+test_01_original_address_table (test_bridge.Register.test_01_original_address_table) ... ok
+test_02_original_gates_and_walsh_convention (test_bridge.Register.test_02_original_gates_and_walsh_convention) ... ok
+test_03_two_rotations (test_bridge.Register.test_03_two_rotations) ... ok
+test_04_direct_height_classes (test_bridge.Register.test_04_direct_height_classes) ... ok
+test_05_first_step_and_third_mask (test_bridge.Register.test_05_first_step_and_third_mask) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 3.617s
+
+OK

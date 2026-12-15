@@ -5,7 +5,7 @@ import sys
 import os
 root = Path(__file__).resolve().parent
 env = dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1')
-for folder in ['frobenius-closure','frobenius-scale','frobenius-action','frobenius-balance','exploratory-algebra','singer-routing','return-to-route','paired-core','clock-alignment','coherent-memory','origin-read','common-amplitude','free-read','sign-averaging','origin-controls']:
+for folder in ['frobenius-closure','frobenius-scale','frobenius-action','frobenius-balance','exploratory-algebra','singer-routing','return-to-route','paired-core','clock-alignment','coherent-memory','origin-read','common-amplitude','free-read','sign-averaging','origin-controls','hexagram-controls']:
     print(folder, flush=True)
     subprocess.run([sys.executable, '-B','-m','unittest','-q'], cwd=root/folder, env=env, check=True)
 for script in ['exploratory_algebra_50_tests.py','audit.py','orbit_read.py']:

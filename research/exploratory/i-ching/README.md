@@ -18,6 +18,10 @@ The investigation is not an attempt to derive physics from an ancient text. It i
 
 ![Architecture of the research programme](diagrams/closure-architecture.svg)
 
+**[The I Ching and the 17 sign controls](../../gravity/hexagram-controls/)** · [Illustrated map](../../gravity/hexagram-controls/study.pdf) · [All 64 addresses](../../gravity/hexagram-controls/hexagrams.csv)
+
+Swapping the upper and lower trigrams pairs the 24 hexagrams outside the Heaven–Earth shared zone. Study 16 shows how two combinations of the Proof 35 sign controls select the two orientations in finite-field coordinates.
+
 **[Tetrix synthesis](tetrix-synthesis/)** · [Eight layers, 21 gates and the test at 192](tetrix-synthesis/Tetrix-synthesis.pdf) · [38 study summaries](tetrix-synthesis/trials.csv)
 
 **[The 21 gates of the hexagram register](tetrix-gates/)** · [Illustrated study](tetrix-gates/Hexagrams-and-MeV.pdf) · [Python checks](tetrix-gates/gates.py)
