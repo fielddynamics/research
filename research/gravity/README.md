@@ -15,15 +15,19 @@ This folder collects exploratory calculations following [Proof 35](../../proofs/
 | [07 · From return to route](return-to-route/) | Can Proof 31 implement the cycle? | A fixed reference leaves a symmetry obstruction. With selectable references, eight pair operations implement both additions. Three observations select the two mirror routes among 54 candidates. |
 | [08 · The paired core](paired-core/) | Can the octahedral return compare two labels? | Opposite core sites exchange the symmetric edge signals. Three extra phase channels suffice and are necessary in the stated one-return model. |
 | [09 · Clock alignment](clock-alignment/) | What survives a timing mismatch? | At unit hopping the full interface has no exact common return. With projection after each comparison, four steps isolate the uniform contrast, whose first-order responses remain 17 and 13 for equal gains. |
+| [10 · Coherent memory](coherent-memory/) | Can a comparison reuse its stored signal? | In 20 of 72 sign and clock cases, 13 independent inputs leave storage empty. In all 72, only the uniform direction returns with its original amplitude. |
+| [11 · Reading circulation at the Origin](origin-read/) | Which spatial phases reveal the encoded signal? | Balanced Hadamard signs uniquely maximize the weakest fourth-order response up to phase. Three coherent shift settings recover 20 relative amplitudes. |
+| [12 · The missing common amplitude](common-amplitude/) | Can the central signal complete the read? | A transient scalar sample completes the 20 relative amplitudes. Two shifts suffice with both comparisons. The eight-ring vortex current alone cannot determine a complex amplitude. |
+| [13 · One fixed network](free-read/) | Can free propagation replace external shifts? | A three-unit periodic model gives 17 independent readings at the source and 21 at a neighboring scalar center. For an incoherent ensemble, 21 timed power averages at a neighbor recover all 21 intensities. The wiring and preparation remain assumptions. |
 
 The distinction between **energy**, **bond current** and **normalized power share** is essential. For a unit load the excess above $1/28$ is exactly the squared distance from equal shares. Physical identification of this cost with the correction to the inverse electromagnetic coupling remains open. Neither a sign switch nor a binary shear is selected by Proof 35. The results here leave its conditional gravity conclusion unchanged.
 
 ## Reproduce
 
-Each directory has a README and its own test output. Keep all nine directories together. From this directory run
+Each directory has a README and its own test output. Keep all thirteen directories together. From this directory run
 
     python -B verify_all.py
 
-This runs 245 unit tests across the nine studies, the supplied script unchanged and the independent 50-item audit. The overlapping checks are reported separately. The long numerical schedules and figures can be regenerated as described in [study 04](frobenius-balance/). Python 3.10 or later is required with NumPy, SciPy, SymPy and mpmath. Use Matplotlib for the figures.
+This runs 364 unit tests across the thirteen studies, the supplied script unchanged and the independent 50-item audit. The overlapping checks are reported separately. The long numerical schedules and figures can be regenerated as described in [study 04](frobenius-balance/). Python 3.10 or later is required with NumPy, SciPy, SymPy and mpmath. Use Matplotlib for the figures.
 
 15 December 2026 · Based on fielddynamics/research revision 953376f.

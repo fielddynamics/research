@@ -1,0 +1,42 @@
+test_commutator_transpose (test_power.Power.test_commutator_transpose) ... ok
+test_condition_improves (test_power.Power.test_condition_improves) ... ok
+test_diagonal_average (test_power.Power.test_diagonal_average) ... ok
+test_diagonal_spans (test_power.Power.test_diagonal_spans) ... ok
+test_exact_spans (test_power.Power.test_exact_spans) ... ok
+test_hermitian_coordinates (test_power.Power.test_hermitian_coordinates) ... ok
+test_leibniz (test_power.Power.test_leibniz) ... ok
+test_noisy_product (test_power.Power.test_noisy_product) ... ok
+test_power_reconstruction (test_power.Power.test_power_reconstruction) ... ok
+test_all_four_port_symmetries (test_ring.Layouts.test_all_four_port_symmetries) ... ok
+test_complete_layout_classification (test_ring.Layouts.test_complete_layout_classification) ... ok
+test_indistinguishable_pair (test_ring.Layouts.test_indistinguishable_pair) ... ok
+test_bloch_exact (test_ring.Network.test_bloch_exact) ... ok
+test_collapsed_quotient (test_ring.Network.test_collapsed_quotient) ... ok
+test_geometric_fourier_synthesis (test_ring.Network.test_geometric_fourier_synthesis) ... ok
+test_no_injected_phase (test_ring.Network.test_no_injected_phase) ... ok
+test_oriented_labels (test_ring.Network.test_oriented_labels) ... ok
+test_preparation (test_ring.Network.test_preparation) ... ok
+test_real_links (test_ring.Network.test_real_links) ... ok
+test_all_balanced_layouts (test_ring.Observable.test_all_balanced_layouts) ... ok
+test_all_slice_orders (test_ring.Observable.test_all_slice_orders) ... ok
+test_bounds (test_ring.Observable.test_bounds) ... ok
+test_hidden_grade (test_ring.Observable.test_hidden_grade) ... ok
+test_leading_rows (test_ring.Observable.test_leading_rows) ... ok
+test_loss_on_filtered_links (test_ring.Observable.test_loss_on_filtered_links) ... ok
+test_power_product_counterexample (test_ring.Observable.test_power_product_counterexample) ... ok
+test_reflected_traces (test_ring.Observable.test_reflected_traces) ... ok
+test_residue_certificates (test_ring.Observable.test_residue_certificates) ... ok
+test_smaller_periods (test_ring.Observable.test_smaller_periods) ... ok
+test_exact_time_bound (test_ring.Sampling.test_exact_time_bound) ... ok
+test_independent_fixed_point (test_ring.Sampling.test_independent_fixed_point) ... ok
+test_integer_certificates (test_ring.Sampling.test_integer_certificates) ... ok
+test_longer_observation (test_ring.Sampling.test_longer_observation) ... ok
+test_power_ambiguity (test_ring.Sampling.test_power_ambiguity) ... ok
+test_raw_reconstruction (test_ring.Sampling.test_raw_reconstruction) ... ok
+test_source_grade_recovery (test_ring.Sampling.test_source_grade_recovery) ... ok
+test_timing_comparison (test_ring.Sampling.test_timing_comparison) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 9.720s
+
+OK

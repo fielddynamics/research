@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={One scalar trace for 21 amplitudes},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 35 routing study}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad RESEARCH 13}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Gravity research \quad / \quad Walsh contrasts and gravitational coupling}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\tagline}[1]{\textcolor{rust}{\sffamily\bfseries #1}}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\ii}{\mathrm i}
+\titleline{One scalar trace for 21 amplitudes}
+What could a detector learn if we loaded the flywheel network once and left it to evolve? Study 12 changed the input between measurements by cycling the 21 directions of Proof 35. Here we keep the input fixed and change where we listen.
+
+\sub{One preparation, two different views}
+Imagine three identical units arranged in a ring. We load unit 0 and follow the complex amplitude at the center of its first cell. Even an indefinitely long record leaves four combinations of the input undetermined. Move the detector one unit around the ring and \textbf{21 timed samples distinguish all 21 amplitudes}.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \x/\j/\tone/\res in {0/0/rust/17,5/1/sea/21,10/2/sea/21}{
+ \filldraw[fill=\tone!5,draw=\tone!65,rounded corners=5pt] (\x-2.08,0) rectangle (\x+2.08,2.6);
+ \node[font=\sffamily\bfseries,text=\tone] at (\x,2.15) {Unit \j};
+ \foreach \d/\label in {-0.98/1,0.98/2}{
+  \draw[ink!50,fill=white] (\x+\d-.82,.31) rectangle (\x+\d+.82,1.75);
+  \node[font=\sffamily\footnotesize] at (\x+\d,1.46) {Cell \label};
+  \node[sea] at (\x+\d-.39,.96) {A};
+  \node[rust] at (\x+\d+.39,.96) {B};
+ }
+ \fill[\tone] (\x-.98,.96) circle (.09);
+ \draw[ink!45] (\x+.98,.96) circle (.07);
+ \node[text=\tone,font=\sffamily\footnotesize\bfseries] at (\x,3.70) {\res\ visible combinations};
+}
+\node[above,rust] at (0,2.62) {Load here};
+\node[above,sea] at (5,2.62) {Neighbor};
+\node[above,sea] at (10,2.62) {Neighbor};
+\draw[thick,ink] (-1.37,.33)--(-1.37,-1.08)--(1.37,-1.08)--(1.37,.33);
+\draw[thick,sea] (-1.54,.33)--(-1.54,-1.87)--(6.37,-1.87)--(6.37,.33);
+\draw[thick,rust] (-1.71,.33)--(-1.71,-2.66)--(11.37,-2.66)--(11.37,.33);
+\node[fill=white,inner sep=2pt] at (0,-1.08) {Ports $0,1$};
+\node[fill=white,text=sea,inner sep=2pt] at (2.5,-1.87) {Port $\omega$};
+\node[fill=white,text=rust,inner sep=2pt] at (5,-2.66) {Port $\omega^2$};
+\end{tikzpicture}
+
+\begin{minipage}{.94\linewidth}\small
+Each cell contains both chambers, TetA and TetB. A filled dot marks a possible scalar detector. The lines show only the four bonds from TetA of cell 1 in unit 0. Repeat this pattern at units 1 and 2, wrapping around the ring. Every bond works in both directions.
+\end{minipage}
+\end{center}
+
+\sub{Why moving the detector matters}
+Reflection exchanges the two neighbors while leaving the source center fixed. A pair of inputs related by the corresponding exchange of ports can therefore look identical at the source. A detector at a neighbor breaks that symmetry. Page 3 gives a pair whose transmission products differ by a factor of $5/9$.
+
+\sub{What the calculation assumes}
+We supply the periodic wiring, a Walsh encoding and a clock. In the first experiment each sample records both quadratures against a common phase reference without disturbing the evolving state. Recovering the inputs requires a known transfer matrix. This study leaves the physical origin of the wiring and the calibration of $G$ open.
+
+\sub{Can a power detector do the same job?}
+Pages 5 and 6 show that if the 21 directions fluctuate independently with zero mean, a neighbor can recover all 21 mean powers from 21 timed averages. Interference complicates this experiment. When it persists, 441 power samples suffice in exact arithmetic, but small errors can dominate the recovered product.
+\newpage
+
+\titleline{How the Hadamard input reaches the center}
+\sub{From 21 directions to 64 tile values}
+There are $4^3-1=63$ nonzero triples over $\F_4=\{0,1,\omega,\omega^2\}$, where $\omega^2=\omega+1$. The three triples $v,\omega v,\omega^2v$ represent one direction. Let $X$ be the $64\times21$ incidence matrix of those triples, with a zero row at the origin. Its columns have disjoint supports, so $X^\top X=3I$.
+
+Write $T=[\one,S]$, where $S$ has rows $(+++),(+--),(-+-),(--+)$ in that order. The normalized Walsh matrix $W_{ij}=(-1)^{\Tr(ij)}/2$ uses the field trace $\Tr(z)=z+z^2$. For $x\in\mathbb C^{21}$ we keep Study 12's table
+\[
+ \frac{Ex}{\sqrt{12}}=
+ \left[I_4\otimes\big((W\otimes W)(T/2\otimes I_4)\big)\right]\frac{Xx}{\sqrt3}.
+\]
+The orthogonal factors preserve the norm. In this ordering $E$ has integer entries and $E^\top E=12I$. The four slices of 16 tile values fill $B_1,A_1,B_2,A_2$ in unit 0. The placement matrix $P$ leaves all center coordinates and both neighbors empty.
+
+\sub{The graph and its symmetries}
+Each 36-coordinate cell has $2\times16$ tiles, a scalar center and three polar coordinates. We keep the local bonds of Study 11. From port $i$ in $A_1$ at unit $j$, connect to port $i$ in $B_2$ at $j+d_i$ modulo 3. In the order of three outer tiles followed by the base, the bond matrix and offsets are
+\[
+ -\frac19\mat{0&2&2&1\\2&0&2&1\\2&2&0&1\\1&1&1&6},
+ \qquad d=(0,0,1,2).
+\]
+With real symmetric graph matrix $H$ and scalar sensor $e_j$ in cell 1, the measured amplitude in unit hopping units is $y_j(t)=e_j^\top e^{-\ii tH}PEx/\sqrt{12}$.
+
+Let $L$ exchange $0,1$ and $R$ exchange $\omega,\omega^2$ simultaneously on both indices of each tile. Under a permutation $g$, the polar coordinates transform by $S^\top P_g S/4$. Equal offsets make $L$ a symmetry everywhere. Combining $R$ with $j\mapsto-j$ fixes unit 0 and exchanges the other units. A sensor fixed by a symmetry can see only the input averaged over that symmetry.
+
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Sensor & Averaging matrix up to scale & On 64 tiles & On $E$'s 21 columns\\
+\midrule
+Source & $(I+L)(I+R)$ & 24 & 17\\
+Either neighbor & $I+L$ & 40 & 21\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table gives upper bounds by exact elimination. For a lower bound, reduce the integer rows $e_j^\top(9H)^nPE$ modulo 1009 and again modulo 1013. Orders $1$ through $17$ at the source and $2$ through $22$ at each neighbor are independent. These rows are scaled time derivatives at zero, so the bounds are attained.
+\newpage
+
+\titleline{What the missing four can change}
+The three grades of Proof 35 group the directions by the position of the last nonzero digit. Their sizes are $1,4,16$. Since the source sees 17 independent combinations, it is tempting to identify its reading with the $1+16$ Field Origin count.
+
+Exact elimination gives a different answer. Every vector in the four-dimensional kernel of $(I+L)(I+R)E$ vanishes on the first five directions and sums to zero on the last sixteen. The source can recover \textbf{every middle-grade amplitude} and all three grade sums. It loses four differences within the largest grade.
+
+\sub{An example that changes the product}
+Set nineteen amplitudes to $1/2$. On the other two directions use the following values, where $\ii$ denotes the imaginary unit.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Input & $(0,\omega,1)$ & $(0,\omega^2,1)$ & Sum of the two powers\\
+\midrule
+A & $(3+\ii)/4$ & $1/4$ & $(10+1)/16$\\
+B & $(1+\ii)/4$ & $3/4$ & $(2+9)/16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Their difference is half the contrast between these two directions, which the source annihilates. Both inputs even agree in total power within every grade. Yet if we interpret them as transmission amplitudes, the product in Proof 35 changes by
+\[
+ \frac{\prod_i |x_i^{\rm A}|^2}{\prod_i |x_i^{\rm B}|^2}
+   =\frac{10\cdot1}{2\cdot9}=\frac59 .
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=.65cm,y=1cm,font=\sffamily\footnotesize]
+\node[anchor=west] at (1,1.22) {\textbf{Source center}\quad Both records coincide for all times.};
+\node[anchor=west] at (1,-2.03) {\textbf{Unit 1 center}\quad The same two inputs separate.};
+\input{traces.tex}
+\foreach \x in {1,5,9,13,17,21}{
+\draw[ink!45] (\x,-3.97)--(\x,-4.07);
+\node[below] at (\x,-4.07) {\x};}
+\node at (11,-4.83) {Sample number $n$ at time $n\pi/2$};
+\end{tikzpicture}
+
+\small\textcolor{sea}{\textbf{A, solid}}\quad \textcolor{rust}{\textbf{B, dashed}}\qquad
+Real parts of the complex readings. Lines join samples.
+\end{center}
+The largest complex difference at unit 1 is about $0.0263$. In a noiseless simulation we generated the samples with three Fourier blocks and inverted them on the full real graph. Both inputs were recovered to within $1.3\times10^{-11}$ per amplitude.
+\newpage
+\titleline{Which connections and clocks work?}
+\sub{An exhaustive check of the wiring}
+A port can stay in its unit, cross to the next unit or cross to the previous one. With four labeled ports we have $3^4=81$ possibilities. We held the input encoding fixed and asked whether any one of the three scalar centers could see all 21 amplitudes over time.
+
+\textbf{Exactly 18 layouts succeed.} All three offsets must occur, and the pair of ports that share an offset must include the field label $0$. There are three choices for the shared offset, three choices for the other member of the pair and two ways to assign the remaining offsets.
+
+To check the rule, average the input over every permutation of ports having equal offsets. Such permutations fix all scalar sensors, giving an upper bound by the dimension of the averaged table. For every layout, the largest dimension found from the three sets of derivative rows meets that bound. A swap between two nonzero labels alone reduces the bound to 19. A swap involving $0$ retains 21. In the same family the best upper bounds for periods one and two are 4 and 17. This establishes minimal period three within this wiring family.
+
+\sub{From derivatives to readings on a clock}
+The derivative argument leaves a timing question. Could a regularly spaced clock miss part of the signal? For $d=(0,0,1,2)$ we checked the actual sample matrices at $t=n\pi/2$ and $t=n\pi$, starting at $n=1$. The first 17 samples at the source attain its limit at both spacings. At either neighbor the first 21 samples suffice.
+
+To certify this we use integer Taylor arithmetic with a bounded remainder to enclose each entry. We then propose an approximate inverse $B$ for a square minor $A$ and bound $\|I-BA\|_\infty$ by exact arithmetic. All six residual bounds fall below $2.2\times10^{-10}$. A bound below one ensures invertibility by the geometric series.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Complex measurements & Times & Unit 1 $\kappa_2$ & Unit 2 $\kappa_2$\\
+\midrule
+Scalar every $\pi$ & 21 & 161631 & 73700\\
+Scalar every $\pi/2$ & 21 & 3363 & 2466\\
+Scalar every $\pi/2$ & 84 & 282 & 267\\
+Scalar and three polar coordinates every $\pi/2$ & 21 & 51 & 57\\
+\bottomrule
+\end{tabular}
+\end{center}
+The numerical condition number $\kappa_2$ measures potential amplification of relative errors in inversion. A shorter spacing helps at fixed sample count here. A longer record or more channels make the inversion more robust.
+
+\sub{What if the detector measures only power?}
+For an invertible 21-sample amplitude matrix, take two output vectors with identical magnitudes and different relative signs. Their inverse images give different inputs with identical measured powers. A longer power record changes the question.
+\newpage
+\titleline{Recovering the product from power alone}
+Write $a_j(t)=e_j^\top e^{-\ii t H}PE/\sqrt{12}$. A detector that loses the absolute phase still measures $|a_j(t)x|^2$. This is linear in the Hermitian matrix $Q=xx^\dagger$,
+\[
+ |a_j(t)x|^2=\tr\!\left(a_j(t)^\dagger a_j(t)\,Q\right).
+\]
+The diagonal of $Q$ gives the 21 powers. The other entries describe interference. For an ensemble we can replace $Q$ by $\mathbb E[xx^\dagger]$ if the detector reports the mean power.
+\sub{A second algebraic check}
+Start with $D_0=e_je_j^\top$ and form $D_{n+1}=9H D_n-D_n9H$. Differentiating the measurement matrix $a_j^\dagger a_j$ at zero gives
+\[
+ \frac{(\ii/9)^n}{12}\, E^\top P^\top D_n P E .
+\]
+Even orders are real symmetric and odd orders are imaginary skew-symmetric. Reducing the integer parts modulo 1009 and 1013 gives the same dimensions. Selected orders through 464 also agree with direct differentiation of the product by the binomial rule.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Sensor & Symmetric & Skew & Total & Diagonal input only\\
+\midrule
+Source & 153 & 136 & 289 & 20\\
+Either neighbor & 231 & 210 & 441 & 21\\
+\bottomrule
+\end{tabular}
+\end{center}
+The source sees at most $17^2$ Hermitian coordinates. The identical response to the two directions on page 3 also bounds its diagonal measurement by 20. At a neighbor the two counts exhaust the dimensions $21^2$ and 21. Thus a sufficiently detailed power record determines the product even when the common phase is unknown.
+
+\sub{Why a uniform clock can work}
+Let $m$ be 441 for arbitrary $Q$ or 21 for diagonal $Q$. At either neighbor, write each measurement as a row of $m$ real coefficients. Stack these rows at times $h,2h,\ldots,mh$. The determinant is analytic in $h$. Choose the first independent Taylor rows in increasing order $n_1,\ldots,n_m$. They give the unique lowest total order of a nonzero minor by greedy elimination. Its coefficient is that minor times $\det[k^{n_\ell}]_{k,\ell=1}^m$, which is nonzero since a nonzero real polynomial with at most $m$ terms has at most $m-1$ distinct positive roots by Descartes' rule.
+
+Since $H$ is rational and symmetric, its eigenvalues and spectral projectors are algebraic. The determinant is a finite sum of exponentials $e^{\beta h}$ with algebraic exponents and coefficients. Combine equal exponents. By Lindemann--Weierstrass the sum cannot vanish at any nonzero algebraic $h$. This covers $h=1$. It supplies a sufficient sample count for linear recovery and leaves open smaller counts for pure states.
+\newpage
+\titleline{Which experiment should come next?}
+\sub{Two ways to measure power}
+With a coherent input, interference between different directions persists in the power signal. Recovering all 441 real coordinates of $Q$ by linear inversion allows any such interference. In the example on page 3, the noiseless calculation at unit 1 gives a product ratio of $0.5555555502$ from 441 samples at unit spacing.
+
+If the directions are mutually incoherent, the off-diagonal terms average to zero. We then have a simpler system for the mean powers $p_i$,
+\[
+ \mathbb E[|y_j(t)|^2]=\sum_{i=1}^{21}|a_{j,i}(t)|^2p_i .
+\]
+This is especially relevant to Proof 35 because its product uses only individual intensities. The measurement returns $\prod_i p_i$, which can differ from the average of the products in individual trials. An ensemble or controlled phase averaging is an additional requirement. For instance, multiplying input $i$ by $e^{2\pi\ii ki/21}$ in trial $k$ and averaging over 21 trials cancels all cross terms exactly.
+
+\sub{A stress test of the product}
+For input A on page 3 we simulated 128 additive errors, each with Euclidean norm one millionth of the noiseless power record. At each sample count we used unit spacing and unregularized least squares. The table gives median absolute relative errors in the recovered product.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Samples & Unit 1 & Unit 2\\
+\midrule
+Full Hermitian & 441 & $46.0\%$ & $68.4\%$\\
+Full Hermitian & 1764 & $0.360\%$ & $0.403\%$\\
+Diagonal mean power & 21 & $0.108\%$ & $0.041\%$\\
+Diagonal mean power & 84 & $0.00332\%$ & $0.00316\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These simulations test a single input and noise model. They show how badly the shortest full inversion can amplify small errors. The diagonal model benefits from a much smaller number of unknowns.
+
+\sub{The remaining physical question}
+A fixed periodic network suffices for recovery under the stated preparations. Whether a flywheel supplies a diagonal ensemble is still open. The next test should vary residual coherence and check the resulting bias in the 21 inferred powers. Neither this construction nor the count 17 selects an electromagnetic scale, a Singer route or a value of $G$.
+
+\smallskip
+{\footnotesize\textcolor{sea}{\textbf{Reproduction.}} Study 13 in \texttt{research/gravity/free-read/} includes the graph, clock certificate, power tests, raw readings and numerical tables. The source note lists dependencies and the exact error bounds.}
+\end{document}

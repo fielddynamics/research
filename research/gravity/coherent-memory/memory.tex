@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When the signal comes back},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 35 routing study}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad RESEARCH 10}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Gravity research \quad / \quad Walsh contrasts and gravitational coupling}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\tagline}[1]{\textcolor{rust}{\sffamily\bfseries #1}}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\ii}{\mathrm i}
+\titleline{When the signal comes back}
+Imagine sending a pulse into one of 21 directions. In the ideal cycle of Proof 35, the pulse visits each direction once and arrives home after 21 steps. A physical comparison can leave part of the pulse in other ports. If we keep that part, can it find its way home?
+
+\sub{Where does the power go?}
+Study 09 cleared the other ports after each comparison. Here we also let them hold their amplitudes until the next use, with the option of reversing their sign. Each bar averages 21 trials, one for each initial direction, with the same interval $333\pi$ per comparison. The time unit is set by the hopping rate.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \y/\name/\a/\b/\pct in {2.0/Reset/0.826210/0.827362/82.62,1/Keep/0.798703/0.972986/79.87,0/Reverse sign/0.953880/0.990710/95.39}{
+\node[anchor=east] at (-0.15,\y+.29) {\name};
+\fill[sea] (0,\y) rectangle (11*\a,\y+.58);
+\fill[rust] (11*\a,\y) rectangle (11*\b,\y+.58);
+\fill[ink!22] (11*\b,\y) rectangle (11,\y+.58);
+\node[anchor=west,text=white,font=\sffamily\bfseries\small] at (.10,\y+.29) {\pct\%};}
+\foreach \x/\col/\lab in {-2/sea/Original direction,2.65/rust/Other directions,7/ink!22/Stored or discarded}{
+\fill[\col] (\x,-.84) rectangle (\x+.32,-.52);
+\node[anchor=west,font=\sffamily\footnotesize] at (\x+.41,-.68) {\lab};}
+\end{tikzpicture}
+\end{center}
+Keeping the signal puts $97.30\%$ of its power back into the 21 directions. Of the initial power, $17.43\%$ ends up in the wrong directions. Reversing the stored amplitudes reduces this share to $3.68\%$. That reversal requires an additional control.
+
+\sub{Three ways to ask whether the pulse returned}
+\textbf{Did it leave storage empty?} With either uniform sign choice at this interval, a space of dimension 13 passes this test. The pulse can still have changed direction.
+
+\textbf{Did it return to the same label?} The green bars measure this for individual input directions. A change of phase leaves the green fraction unchanged.
+
+\textbf{Did it reproduce the whole input?} Only one independent amplitude pattern returns exactly in the coherent model. It gives every direction the same complex amplitude. Even with sign reversal, the largest signal error over unit inputs is $0.520$, compared with $0.142$ under reset and $1.317$ under passive storage. An improvement in the average can come at a cost for superpositions.
+
+\sub{What the count suggests}
+Under certain timing and sign choices, each comparison uses just four independent storage coordinates. Asking first one store and then both to finish empty gives $21\to17\to13$. The next page checks which inputs those counts describe.
+
+\newpage
+\titleline{How two stores remove eight freedoms}
+Study 09 gives two orthogonal projection matrices $B,D$ of dimension four each, one for each addition in a step. Their ranges may overlap. The ideal step $C$ cycles the 21 labels obtained by identifying nonzero triples over $\F_4$ up to common scaling. The cycle comes from $(a,b,c)\mapsto(\omega c,a+c,b+c)$, where $\omega^2=\omega+1$.
+
+For each $Q=B,D$, let the four columns of $E_Q$ be an orthonormal basis of its range. Each entry of $E_Q^\dagger x$ enters the first port of a path with three storage ports. The other part $(I-Q)x$ passes unchanged. Apply the following gate to each path, restore the first output through $E_Q$, and keep the other three in their own store.
+\[
+ K=\mat{1&1&0&0\\1&1&2/9&0\\0&2/9&1&1\\0&0&1&1},\qquad
+ G=\diag(-1,a,b,d)\exp(-\ii m\pi K).
+\]
+Here $a,b,d\in\{\pm1\}$ are fixed signs, unrelated to the field labels above. The first sign corrects the comparison phase of study 09. We use the same gate for both stores, first $B$ then $D$, followed by $C$ on the signal. The idle store waits unchanged. With both stores initially empty, the 45 coordinates comprise $21+2(3\cdot4)$ amplitudes.
+
+\sub{Two ways a path can use only one storage direction}
+Let $J$ reverse the four ports and put $S=(9(K-I)-J)/\sqrt{82}$. Direct multiplication gives $S^2=J^2=I$ and $SJ=JS$. If $m$ is an odd multiple of nine, the $J$ exponential is $-I$. The path then stays in the span of $e_1$ and $Se_1=(0,9,0,-1)^\top/\sqrt{82}$ whenever $a=d$.
+
+For any odd $m$, the alternating signs $R=\diag(-1,1,-1,1)$ satisfy $RKR=2I-K$. Thus $(R\exp(-\ii m\pi K))^2=I$. The span of $e_1$ and its first output is invariant. Reversing all three memory signs preserves that span because it multiplies the output by $2e_1 e_1^\top-I$.
+
+\sub{Are these the same 17 and 13 as before?}
+With one active storage direction per path, a single store imposes at most four conditions. At step 21 each imposes exactly four and together they impose eight. The measurements below test the resulting spaces against the earlier ones.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Spaces compared & Dimensions & Shared dimensions\\\midrule
+One store empty and the Field Origin mask's image & $17,\ 17$ & 13\\
+Both empty and the lower-slot swap's fixed space & $13,\ 13$ & 5\\
+Both empty and the Field Origin mask's image & $13,\ 17$ & 9\\\bottomrule
+\end{tabular}
+\end{center}
+These are the smallest possible intersections in dimension 21. In Proof 35 the signed TetB mask has trace $17-4=13$ and is invertible. Its trace counts signs. The new calculation counts independent conditions on stored amplitudes.
+
+\newpage
+\titleline{Checking every odd interval}
+Write $X_j$ for the signal output and $W_j$ for the two stores after $j$ steps, viewed as linear maps on the original 21 inputs. Empty storage means $W_j x=0$. Exact return additionally requires $(X_j-I)x=0$, including the phase.
+
+\sub{Complete classification for the stated gate}
+Take any positive odd integer $m$. The first row applies if $a=d$ and either $9\mid m$ or $b=-a$. Each of the eight sign triples is paired with each of the nine odd residues modulo 18. The entries give $\dim\ker W_j$.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+& Cases & Step 1 & Step 2 & Step 3 & Steps 4--21\\\midrule
+One storage direction per path & 20 & 14&13&13&13\\
+All other cases & 52 &14&8&3&1\\\bottomrule
+\end{tabular}
+\end{center}
+In all 72 cases the exact return space at step 21 has dimension one. The uniform input always works because both projectors annihilate it and $C$ fixes it.
+
+\sub{Why a finite calculation covers infinitely many times}
+Define $R_A(t)=((t^{-1}+t)I+(t^{-1}-t)A)/2$ for an involution $A$. Put $\zeta=\exp(\ii\pi/9)$ and $z=\exp(\ii\pi m\sqrt{82}/9)$. The path exponential factors as
+\[
+ \exp(-\ii m\pi K)=-R_S(z)R_J(\zeta^m).
+\]
+Represent each storage port by a vector in the range of its rational projector. This removes the arbitrary basis $E_Q$ and preserves every kernel. Each minor is now a Laurent polynomial in $z$ over $\mathbb Q(\sqrt{82},\zeta)$. The Gelfond--Schneider theorem makes $z$ transcendental, since it is a value of $(-1)^{m\sqrt{82}/9}$.
+
+The script evaluates the minors by elimination modulo 1009, sending $\sqrt{82}$ to 456, $\zeta$ to $11^{56}$, and $z$ to 11. The first two satisfy the square and primitive-root relations. The unique quadratic subfield of $\mathbb Q(\zeta)$ is $\mathbb Q(\sqrt{-3})$, so the two choices are compatible. All denominators are units. A surviving minor certifies a lower bound on the true rank.
+
+For the matching upper bounds, the inputs that never use storage have dimensions $14,8,3,1$ by the stacked constraints $BC^i x=DC^i x=0$ for $0\le i<j$. The two-store bound on page 2 additionally guarantees at least 13 empty inputs in the first row. For the intersections, apply $W_{21}$ to the indicated subspace and subtract its certified rank from that subspace's dimension.
+
+\small\textcolor{sea}{\textbf{Scope.}} This is a controlled model at unit hopping and zero Bloch momentum. The waiting rule and the sign controls are assumptions. The analysis leaves the transmission scale, the source masks and the physical timing of Proof 35 open. See study 09 for the projectors and \texttt{certificate.csv} for the modular ranks.
+\newpage
+\titleline{The slopes agree. Can a second reading tell?}
+Proof 35 probes a transmission by changing the intensity a little before every step. Its Field Origin mask $E$ turns off the perturbation on four middle directions. The TetB mask $U$ reverses it there. A small increase in the source therefore gives first-order readings of $17$ and $13$. We can ask how much the response bends as we increase the source further.
+
+\sub{The measured quantity}
+Write $P$ for projection onto the 21 signal coordinates, $M$ for the four middle directions $(a,b,0)$ with $b\ne0$, and $u$ for the normalized uniform signal with empty stores. Set $Y_k=P-kM$ for $k=1,2$, corresponding to $E,U$. Let $V$ be one full coherent step without a source. With unit transmission and no perturbation in the stores, define
+\[
+ x_j=(V\sqrt{I+eY_k})^j u,\qquad
+ \ell_k(e)=\log\|P x_{21}\|^2 .
+\]
+Since $Vu=u$, the slopes are $\ell_k'(0)=21-4k$. Let $v=(M-\tfrac4{21}P)u$ and $z=\sum_{j=1}^{21} V^j v$. The ideal cycle gives $z=0$ because the centered pattern visits every label once. In the coherent model we instead find
+\[
+ \boxed{\quad \ell_1''(0)=-17+\Delta,\qquad
+ \ell_2''(0)=-21+4\Delta,\qquad
+ \Delta=\|Pz\|^2+\tfrac12\|(I-P)z\|^2>0 .\quad}
+\]
+
+\sub{Where the factor of four comes from}
+Let $y=Y_k u$, $\mu=u^\dagger y$, and $n=21$. Unitarity gives
+$\|x_{j+1}\|^2-\|x_j\|^2=e\,x_j^\dagger Y_k x_j$.
+Differentiating at zero gives $x_j'(0)=\tfrac12\sum_{h=1}^j V^h y$. Summing the power changes gives first derivative $n\mu$ and second derivative
+\[
+ 2\sum_{h=1}^{n-1}(n-h)\Re(y^\dagger V^h y)
+ =\Big\|\sum_{h=1}^{n} V^h y\Big\|^2-n\|y\|^2 .
+\]
+Taking the logarithm subtracts $(n\mu)^2$. Since $y=\mu u-kv$ and $v\perp u$, this leaves $k^2\|z\|^2-n\|y\|^2$. Observing only the signal subtracts $2\|(I-P)x_n'(0)\|^2$, giving the boxed formula. If $z=0$, telescoping would give $V^{21}v=v$, contradicting page 3 because $v$ is nonzero and perpendicular to $u$.
+
+\sub{A tradeoff at the same clock setting}
+At $333\pi$, keeping the signal gives $\Delta\simeq0.0140$. Reversing its stored sign raises $\Delta$ to $0.2897$ even as the green bar on page 1 grows. The two tests ask different questions. One measures return to individual labels, while the other probes a coherent superposition. The factor of four follows from doubling the centered source and squaring its amplitude. It supplies no independent calibration of $G$.
+\end{document}

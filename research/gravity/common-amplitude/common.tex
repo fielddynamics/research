@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The missing common amplitude},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 35 routing study}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad RESEARCH 12}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Gravity research \quad / \quad Walsh contrasts and gravitational coupling}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\tagline}[1]{\textcolor{rust}{\sffamily\bfseries #1}}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\ii}{\mathrm i}
+\titleline{The missing common amplitude}
+Take 21 complex amplitudes and add the same number to each. Every difference between them stays the same. That is precisely the ambiguity left by the circulation measurements in Study 11. Can the existing comparison tell those two signals apart?
+
+\sub{Look halfway through the return}
+The 15-site cell of Proof 31 has a scalar center $O$, six octahedral sites and the eight corners of TetA and TetB. The comparison starts with the center empty. At time $\pi$ its signal has left the center again. Between those instants, the center carries information that the circulation measurement misses.
+
+\begin{center}
+\begin{tikzpicture}[x=13cm,y=16cm,font=\sffamily\footnotesize]
+\foreach \y in {-.15,-.10,-.05,0,.05,.10}{
+\draw[ink!13] (0,\y)--(1,\y);
+\node[left] at (0,\y) {\pgfmathprintnumber[fixed,precision=2]{\y}};}
+\draw[ink!55] (0,0)--(1,0);
+\foreach \x/\lab in {0/0,.25/{\pi/4},.5/{\pi/2},.75/{3\pi/4},1/{\pi}}{
+\draw[densely dotted,ink!45] (\x,-.15)--(\x,.11);
+\node[below] at (\x,-.15) {$\lab$};}
+\input{wave.tex}
+\fill[sea] (.5,.04359) circle(2pt);
+\node[anchor=south,fill=white,inner sep=1pt,text=sea] at (.5,.057) {$0.04359$};
+\draw[sea,thick] (.07,.139)--(.15,.139) node[right] {Real component};
+\draw[rust,thick,dashed] (.53,.139)--(.61,.139) node[right] {Imaginary component};
+\end{tikzpicture}
+
+{\small Center amplitude for the unit uniform input in a nonzero spectator label. The horizontal axis uses the dimensionless time of Proof 31.}
+\end{center}
+
+\sub{Why one additional complex reading suffices}
+Write $x=d+\mu\one$, where the 21 entries of $d$ sum to zero. The earlier experiment recovers $d$ with cycle shifts $0,3,6$. Let $r$ be the halfway center response for one nonzero spectator, so a fresh preparation gives $y=rx$. Since $r\one\ne0$, the mean follows by subtraction,
+\[
+ \boxed{\displaystyle \mu=\frac{y-rd}{r\one}.}
+\]
+The center generally mixes the mean with the differences. The earlier measurement lets us remove the latter. With center readings in both comparisons we can go further and reconstruct all 21 amplitudes with two cycle settings.
+
+\small\textbf{Scope.} These results require a common phase reference, known transfer coefficients, ideal input shifts and repeatable preparations. The center amplitude is a linear measurement. The current circulating around the octahedron is a separate observable.
+
+\newpage
+\titleline{What was missing from the read?}
+Proof 35 groups the 63 nonconstant Walsh frequencies in triples under simultaneous multiplication by $\omega$ in $\F_4$. The matrix $X$ places each of the 21 amplitudes at the three frequencies in its group. Dividing by $\sqrt3$ preserves the norm. Let $W$ be the normalized four-digit field transform with entries $(-1)^{\Tr(ij)}/2$, and let $T$ be the tetrahedral sign matrix with a leading column of ones. The last two rows of $T/2$ exchange places in $W$.
+
+\sub{From an ordered pair to the scalar center}
+The first comparison leaves the first digit, called the spectator, available as a label. For each spectator $a$ the 16 entries of the other two digits form a table $Z_a$. The four tables together are
+\[
+ \operatorname{vec}Z=\big[I_4\otimes ((W\otimes W)(T/2\otimes I_4))\big]Xx/\sqrt3
+\]
+in row order. The second comparison uses the permutation $P$ sending $(a,b,c)$ to $(b+c,a,c)$ before the same operation. Study 08 sends the symmetric sums on the six unordered edges to the octahedron. The diagonals feed both corner families, while the gradient differences sum to zero in each family.
+
+The normalized mean on the six sites is $F_a x=\sum_{i\ne j}Z_a(i,j)/\sqrt{12}$. The normalized mean on either set of four corners is $D_a x=\sum_i Z_a(i,i)/(2\sqrt2)$. Thus the four scalar coordinates start at $(0,F_ax,D_ax,D_ax)$. Three nonzero spectator labels give identical scalar rows after compression. Keep labels $0,1$ and define $A=12F_{\{0,1\}}$ and $B=4\sqrt6 D_{\{0,1\}}$. Direct multiplication yields
+\[
+ A\one=\mat{9\\12},\qquad B\one=\mat{3\\4},\qquad
+ (A+z B)\one=(3+z)\mat{3\\4}.
+\]
+Page 3 gives the physical value of $z$. This calculation locates the missing signal in the part that the edge-circulation encoder of Study 11 leaves aside.
+
+\sub{A check in the address basis}
+The common amplitude across the 21 projective directions is different from the constant Walsh frequency, which is absent here. The zero \emph{address} of the inverse transform has value
+\[
+ (W^{\otimes3} Xx/\sqrt3)_0=\frac{\sqrt3}{8}\sum_j x_j .
+\]
+Every column of the transform has the same first entry. If that address is accessible it supplies a direct reference for the mean. Identifying the zero address with the physical center would require extra wiring. The transient measurement above uses the specified encoder instead.
+
+\newpage
+\titleline{Two settings recover all 21 amplitudes}
+In the scalar basis of page 2 the Hamiltonian is
+\[
+ M=\mat{1&m_F&m_A&m_B\\m_F&-1&-a&-a\\m_A&-a&0&0\\m_B&-a&0&2},
+ \qquad a=3/\sqrt2 .
+\]
+Proof 31 chooses the three links to give the spectrum $-4,0,2,4$. Let $\Pi_j$ project onto energy $j$. The central entry of $(\lambda I-M)^{-1}$ is the ratio of its principal minor $\lambda^3-\lambda^2-11\lambda+9$ to $(\lambda+4)\lambda(\lambda-2)(\lambda-4)$. Taking residues gives $(\Pi_2)_{OO}=3/8$ and $(\Pi_0)_{OO}=9/32$.
+
+\sub{Calibrating the halfway signal}
+At time $\pi/2$ the propagator is $I-2\Pi_2$. In an energy-$j$ eigenvector with center entry one, write $f$ for the octahedral coordinate and $b$ for the sum of the two chamber coordinates. The last row gives $f=m_B/a$ at $j=2$. The octahedral row gives $ab=m_F-(j+1)f$. Hence the two independent center readings at half time are
+\[
+ y=h_2(A+z_2B)x,\quad h_2=-\frac{3m_B}{4a\cdot12},
+ \quad z_2=\sqrt{3/2}\,\frac{m_F}{m_B}-\sqrt3 .
+\]
+The certified negative-link bounds in Proof 31 imply $-0.919<z_2<-0.915$. Thus $h_2\ne0$ and neither scalar row misses the uniform input.
+
+\sub{An exact two-setting test}
+Study 11 gives seven independent relative readings per shift from the two comparisons. Write their integer row basis as $U$ in the order specified in the code. Append two independent center rows for each comparison to form
+\[
+ V(z)=\mat{U\\ A+zB\\ (A+zB)P}.
+\]
+Each shift $k$ gives $V(z_2)C^k x$, with $C$ the ideal 21-cycle. One setting gives at most eleven independent readings. For shifts 0 and 8, the determinant of the first 21 rows of the stacked matrix is
+\[
+ 10616832\,(z-1)^4(z+3)^3.
+\]
+It is nonzero throughout the certified interval. Direct propagation on the 15-site and 72-coordinate graphs independently recovers a complex test input.
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Shorter distance between settings & 1 & 2 through 8 & 9 or 10\\\midrule
+Independent readings & 19 & 21 & 20\\\bottomrule
+\end{tabular}
+\end{center}
+The two settings refer to cycle positions. Each uses multiple measurements.
+
+\newpage
+\titleline{How the center separates the grades}
+A second time sample allows a different experiment. The energy-zero eigenvector with center entry one has $f=m_A/a$. Define $h_0=(9/32)m_A/(12a)$ and $z_0=\sqrt{3/2}\,m_F/m_A-1/\sqrt3$. At $\pi/4$ the scalar propagator is $-I+2\Pi_0+(1-\ii)\Pi_2$. On an initially empty center this gives
+\[
+ y_{\pi/4}=2h_0(A+z_0 B)x-\frac{1-\ii}{2}y_{\pi/2}.
+\]
+Since $-0.283<z_0<-0.281$, the two times separate $Ax$ and $Bx$ by linear inversion. This uses complex amplitudes from identically prepared trials.
+
+\sub{Why one point and four more appear}
+Adding the two rows of measurements componentwise gives $A+B$, proportional to summing the whole pair table. Summing a Walsh output selects its zero input frequency. In this wiring that selects the line $c=0$. Using the second comparison puts the singleton at $(1,0,0)$. With brackets denoting indicator rows on the projective labels, the exact identity is
+\[
+ \diag(1/12,1/4)(A+B)P =
+ \mat{[b=c=0]\\{}[b\ne0,\ c=0]} .
+\]
+The singleton is grade one. The other four points form grade two.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small,x=1cm,y=.78cm]
+\node[fill=ink,circle,text=white,minimum size=9mm] at (0,0) {0};
+\foreach \y/\k/\a/\b/\c/\d/\col in {2/0/1/4/14/16/rust,1/1/3/13/15/20/sea,0/4/10/12/17/18/sea,-1/14/2/7/8/11/sea,-2/16/5/6/9/19/sea}{
+\draw[\col!60] (.48,0)--(3,\y)--(9,\y);
+\foreach \x/\v in {3/\a,5/\b,7/\c,9/\d}{
+\node[circle,draw=\col,fill=white,text=\col,minimum size=7mm] at (\x,\y) {\v};}
+\node[anchor=west] at (10,\y) {shift $\k$};}
+\end{tikzpicture}
+
+{\small The numbers are cycle positions starting at $(1,0,0)$. Each row uses point 0 once. The orange row gives the four middle positions of Proof 35.}
+\end{center}
+The other four rows cover the remaining sixteen positions exactly once after removing their shared point. Thus five settings of the scalar experiment alone give all three grade sums. For unit entries these are $1,4,16$. Weighting the middle sum by $s$ gives $1+4s+16$. For a general input the sums depend on its amplitudes. The experiment does not force equal entries or identify amplitudes with intensities.
+
+\newpage
+\titleline{What the central vortex contributes}
+The flywheel has eight constituent rings and a collective circulation on the central triangles. To ask which measurement carries the missing information, we reconstructed the earlier sustained vortex on its own 33-site graph, keeping all 104 bonds.
+
+\sub{An explicit state with current around an empty center}
+Let $s_i$ denote the four tetrahedral sign vectors and set $q_i=s_i\cdot(1,\ii,0)$. In each chamber the Stage VII witness has directed outer entries and central triangle entries proportional to
+\[
+ X^\pm_{ij}=5q_i+15q_j\quad(i\ne j),\qquad
+ y^\pm_i=-4q_i,\qquad \psi_O=0 .
+\]
+The graph Hamiltonian sends this state to $11/10$ times itself. The three bond currents of each outer ring have a common orientation around that ring, and the central triangles carry nonzero current. Their fraction of the squared norm is $2/77$. The scalar center stays empty because $\sum_i q_i=0$.
+
+The current on a bond is proportional to $\operatorname{Im}(\bar\psi_i\psi_j)$. Multiplying the whole state by $\ii$ leaves every current unchanged, while the complex mean of a signal acquires that same factor $\ii$. A current detector on its own therefore cannot determine an arbitrary absolute complex amplitude. Interference with a known reference would be a different experiment.
+
+\sub{Three calculations with different roles}
+\begin{center}\small
+\begin{tabular}{@{}p{3.15cm}p{5.45cm}p{6.05cm}@{}}\toprule
+Model & Measured or checked & Result\\\midrule
+Stage VII, 33 sites & Currents in the eight rings and the collective core & A sustained core circulation is compatible with $\psi_O=0$.\\[4pt]
+Study 11, 72 coordinates & Directional Origin amplitudes for the skew input & Three suitable shifts recover all 20 relative amplitudes.\\[4pt]
+Proof 31, 15 sites & Scalar center amplitude before the return & A calibrated reading supplies the missing linear information.\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{What remains open}
+The comparison circuit combines measurements from separate preparations. The calculations do not show how one autonomous lattice implements the encoder, chooses the balanced link phases, synchronizes the reads or supplies a phase reference. They also leave the gravitational transmission scale open.
+
+\small The companion files include symbolic minors, tests of the full graphs and a reconstruction from synthetic complex inputs. The source list in the README identifies the earlier models and their assumptions. This study leaves Proof 35 unchanged.
+\end{document}

@@ -1,0 +1,35 @@
+test_coherent_detection_required (test_common.Controls.test_coherent_detection_required) ... ok
+test_same_mean_different_half_signals (test_common.Controls.test_same_mean_different_half_signals) ... ok
+test_zero_address_independent_mean (test_common.Controls.test_zero_address_independent_mean) ... ok
+test_complete_witness (test_common.Core.test_complete_witness) ... ok
+test_eight_rings_and_core (test_common.Core.test_eight_rings_and_core) ... ok
+test_phase_blind_current (test_common.Core.test_phase_blind_current) ... ok
+test_column_selection (test_common.Grades.test_column_selection) ... ok
+test_direct_complex_grades (test_common.Grades.test_direct_complex_grades) ... ok
+test_line_masks (test_common.Grades.test_line_masks) ... ok
+test_pencil (test_common.Grades.test_pencil) ... ok
+test_uniform_counts (test_common.Grades.test_uniform_counts) ... ok
+test_all_distances (test_common.Return.test_all_distances) ... ok
+test_endpoint_does_not_help (test_common.Return.test_endpoint_does_not_help) ... ok
+test_gap_certificate (test_common.Return.test_gap_certificate) ... ok
+test_one_sample_exact (test_common.Return.test_one_sample_exact) ... ok
+test_one_sample_raw (test_common.Return.test_one_sample_raw) ... ok
+test_single_setting_bounds (test_common.Return.test_single_setting_bounds) ... ok
+test_two_shifts_raw (test_common.Return.test_two_shifts_raw) ... ok
+test_two_times_any_gap (test_common.Return.test_two_times_any_gap) ... ok
+test_central_is_a_mixture (test_common.Scalar.test_central_is_a_mixture) ... ok
+test_complement (test_common.Scalar.test_complement) ... ok
+test_duplicates (test_common.Scalar.test_duplicates) ... ok
+test_embedding (test_common.Scalar.test_embedding) ... ok
+test_full_endpoint (test_common.Scalar.test_full_endpoint) ... ok
+test_half_row_by_exponential (test_common.Scalar.test_half_row_by_exponential) ... ok
+test_means_from_geometry (test_common.Scalar.test_means_from_geometry) ... ok
+test_quarter_row_by_exponential (test_common.Scalar.test_quarter_row_by_exponential) ... ok
+test_ratio_bounds (test_common.Scalar.test_ratio_bounds) ... ok
+test_scalar_minor (test_common.Scalar.test_scalar_minor) ... ok
+test_silent_uniform (test_common.Scalar.test_silent_uniform) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 4.154s
+
+OK

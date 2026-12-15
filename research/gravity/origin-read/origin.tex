@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which circulations reach the Origin?},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 35 routing study}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad RESEARCH 11}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Gravity research \quad / \quad Walsh contrasts and gravitational coupling}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\tagline}[1]{\textcolor{rust}{\sffamily\bfseries #1}}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\ii}{\mathrm i}
+\titleline{Which circulations reach the Origin?}
+A circulation can be present around the tetrahedral edges while the center records zero. The reason is much like the cancellation in a balanced electrical bridge. What happens if we change the phases on the four links between cells?
+
+\sub{A choice dictated by the measurement}
+Suppose we want to read the four independent components used by one comparison in Study 08's implementation of the Proof 35 route. We want the weakest component to give as strong a signal as possible in the first nonzero term of the central response. Of all four unit phases, exactly three patterns achieve this, up to a common phase. They are the three contrast columns of the tetrahedral Hadamard matrix.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \x/\lab/\pA/\pB/\pC/\pD in {0/Mean/1/1/1/1,3.85/First axis/1/1/-1/-1,7.7/Second axis/1/-1/1/-1,11.55/Third axis/1/-1/-1/1}{
+\begin{scope}[shift={(\x,0)}]
+\draw[ink!42,thick] (0,1.35)--(-1.34,-.85)--(1.34,-.85)--cycle;
+\draw[ink!42,thick] (0,1.35)--(.2,.03)--(-1.34,-.85) (.2,.03)--(1.34,-.85);
+\foreach \xx/\yy/\sig in {0/1.35/\pA,-1.34/-.85/\pB,.2/.03/\pC,1.34/-.85/\pD}{
+\ifnum\sig=1 \fill[sea] (\xx,\yy) circle(.27);
+\node[white] at (\xx,\yy) {$+$};\else
+\fill[rust] (\xx,\yy) circle(.27);\node[white] at (\xx,\yy) {$-$};\fi}
+\node[font=\sffamily\bfseries\small] at (0,-1.62) {\lab};
+\end{scope}}
+\end{tikzpicture}
+
+{\small Each dot labels one of the four matched links. The lines show their common tetrahedral frame. A minus sign means a phase difference of $\pi$.}
+\end{center}
+The mean pattern leaves this circulation invisible. Each balanced pattern gives the same sensitivity in all four encoded directions. The result concerns the leading term in time. We also checked that a balanced pattern still works at the clock time $\pi$.
+
+\sub{Why four components can be seen}
+Imagine a detector that cannot see the first of three coordinates. One unrestricted vector would lose information. The Walsh encoding supplies four related vectors. With the labels retained, the complete input and its visible coordinates have the form
+\[
+\begin{array}{c|ccc|cc}
+\text{label}&\multicolumn{3}{c|}{\text{stored vector}}&\multicolumn{2}{c}{\text{visible pair}}\\\hline
+0&a&a&a&a&a\\
+1&b&c&d&c&d\\
+\omega&c&d&b&d&b\\
+\omega^2&d&b&c&b&c
+\end{array}
+\]
+Each letter occurs three times on the left and twice on the right. The detector keeps exactly two thirds of the encoded squared norm, before the common transfer factor.
+
+\sub{What this answers about Study 10}
+Spatial phases can reveal signal stored in a circulation. A separate question is whether waiting can reverse every stored amplitude. A persistent four-site path rules out that operation by free evolution alone in the full interface model.
+
+\newpage
+\titleline{From the cube to four related vectors}
+Collect the three contrast columns on page 1 into $S$, with rows in the order top, left, interior, right. The four rows form TetA and their negatives form TetB. Together the eight vertices occupy the cube. Write $T=[\one\ S]$, so $T^\top T=4I$. The four-digit Walsh matrix $W_{ij}=(-1)^{\mathrm{Tr}(ij)}/2$ uses the digit order $0,1,\omega,\omega^2$ and the field trace $\mathrm{Tr}(x)=x+x^2$. It is $T/2$ with its final two rows exchanged. Keeping that exchange matters.
+
+\sub{Three sweeps and a separate route}
+On the 64 addresses the three Walsh sweeps give $W^{\otimes3}$. Each sweep is its own inverse. The simultaneous turn by $\omega$ groups the 63 nonconstant frequencies into triples. Let $X$ be the $64\times21$ matrix with a one at each frequency in its triple's column and zeros elsewhere. Then $X^\top X=3I$, and $X/\sqrt3$ embeds the 21 amplitudes. The last nonzero digit gives grades $1,4,16$.
+
+The 21-cycle $C$ uses the additional map $(a,b,c)\mapsto(\omega c,a+c,b+c)$ on those triples. For the first comparison, the label $a$ stays available while $b,c$ are compared. For the second, the first ideal addition changes the input order to $(b+c,a,c)$. Denote this permutation on the 21 labels by $P$.
+
+\sub{Two constructions of the same circulation}
+Use the oriented area of each pair of tetrahedral rows $s_i,s_j$ to form a $3\times16$ matrix with columns
+\[
+ Y_{ij}=\frac{s_i\times s_j}{4\sqrt2},\qquad
+ F=\left(I_4\otimes\left[Y(W\otimes W)(T/2\otimes I_4)\right]\right)X/\sqrt3 .
+\]
+The columns for $i=j$ vanish. The six reversed pairs have opposite signs, and $YY^\top=I_3$. An independent construction from edge differences and the tetrahedral Hodge star in Study 08 gives exactly $Y$. The two input projectors from Study 09 are $F^\top F$ and $P^\top F^\top FP$.
+
+To check the pattern on page 1, stack the twelve entries in the left half of the table into a column $L(a,b,c,d)^\top$, where $L$ denotes the resulting $12\times4$ map. Multiplication gives
+\[
+ L^\top L=3I_4,\qquad FF^\top=LL^\top/3 .
+\]
+Thus the table describes the entire image of $F$. It imposes no equality on the four free letters.
+
+\sub{What the central coordinates see}
+For one vector $v$, the directed outer tiles carry $X_v=-S[v]_\times S^\top/(4\sqrt2)$, where $[v]_\times w=v\times w$. Both row and column sums vanish. The earlier Stage IX input $(s_i+3s_j)\cdot v$ for $i\ne j$ has zero row sums but column sums $8s_j\cdot v$. That input can excite the Origin at second order. We keep the scalar and three directional coordinates of each Origin throughout.
+
+\newpage
+\titleline{Why the balanced patterns win}
+The full Stage IX Bloch matrix $H$ joins two 36-coordinate cells through four ports carrying phases $p_i$ of modulus one. The relevant chamber order is $B_1,A_1,B_2,A_2$. Start with $X_v$ in $B_1$. Within a chamber a balanced array is unchanged by its outer triangle block. The transfer to the other chamber is negative transpose, which fixes $X_v$. The transfer from $A_1$ to $B_2$ multiplies its rows by $h\bar p_i$, with $h=2/9$.
+
+\sub{The first nonzero term}
+The weighted rows still sum to zero. The weighted columns give $hX_v^\top\bar p$ at the next transfer, up to the base link sign. One more link through the Origin frame gives the first possible central amplitude. If $O$ selects both Origins and $J$ inserts $X_v$ in $B_1$, the first four moments $OH^jJ$ for $0\le j<4$ vanish. At $j=4$ only the directional components of the second Origin respond, with
+\[
+ OH^4J\big|_{\rm polar\,2}=-\frac h{\sqrt2}[q]_\times,\qquad q=S^\top\bar p .
+\]
+The amplitude at short times is this coefficient times $t^4/24$ plus higher orders. A single unconstrained vector parallel to $q$ gives zero. Applying this map separately to the four labeled rows of $L/\sqrt3$ gives the encoded read $A_p$.
+
+\sub{A bound for every complex phase choice}
+Let $g(p)=\min_{\|x\|=1}\|A_p x\|^2$ over the four encoded coordinates. The smallest squared gain cannot exceed the average over the final three unit inputs. They cycle through each of the three axes once per row. Since $[q]_\times^\dagger[q]_\times=\|q\|^2 I-qq^\dagger$ and $TT^\top=4I$,
+\[
+ g(p)\le\frac{h^2}{3}\|q\|^2
+ =\frac{h^2}{3}\left(16-\left|\sum_i p_i\right|^2\right)\le \frac{64}{243}.
+\]
+Equality requires $\sum p_i=0$. Four unit complex numbers with zero sum occur in opposite pairs. Indeed their first and third elementary symmetric sums vanish by conjugation, so their root polynomial is even. One contrast coordinate of $q$ therefore vanishes. The last three columns of $A_p$ must be orthogonal to reach their mean bound. Their off-diagonal Gram entry is proportional to
+$q_1\bar q_2+q_2\bar q_3+q_3\bar q_1$.
+With one coordinate zero this forces a second zero. Inverting $T$ leaves just a contrast column times a common phase. Conversely the page 1 table gives equality for every such column.
+
+\small\textcolor{sea}{\textbf{Physical scope.}} For the first axis, wave vector $(\pi/2,0,0)$ gives $\ii S_{:1}$ under the model's spatial phase convention. This is a chosen wave vector. The bound does not show spontaneous selection or optimality at later times. The filtered interface annihilates these circulations at every wave vector.
+
+\newpage
+\titleline{A reading at the return clock}
+For $p=S_{:1}$ the first coordinate of $v$ remains hidden at all times. Write $v=(x,y,z)$. The two Origin amplitudes have the exact form
+\[
+ (0,0,a(t)y,-a(t)z),\qquad (0,0,b(t)z,-b(t)y).
+\]
+We checked this pattern for $OH^jJ$ at all $j=0,\ldots,71$ by integer multiplication after clearing the denominators. The characteristic equation of the $72\times72$ matrix gives the same pattern at every higher power, hence for the exponential. The two functions can be complex.
+
+\sub{A small but nonzero signal}
+For the four labeled inputs the total squared gain is $\rho(t)=2(|a(t)|^2+|b(t)|^2)/3$. Two numerical calculations, by matrix exponential and spectral decomposition, agree. An independent rational enclosure gives
+\[
+ 0.0069340568328872 < \rho(\pi) < 0.0069340568328873 .
+\]
+The certificate bounds $\pi$ by Machin's formula to $10^{-20}$. The maximum absolute row sum of $H$ is 14, so truncating the exponential at degree 180 has norm error at most $44^{181}/181!$ by the unitary integral remainder. This certifies a nonzero read at the clock of Proof 31. It concerns power in the encoded component. An arbitrary input may have little projection onto that component.
+
+\sub{How many settings recover the relative amplitudes?}
+Prepare the original signal afresh, apply the ideal shift $C^k$, and record the complex outputs for the two comparisons separately. After calibration the stacked measurement has the same kernel as
+\[
+ \mat{F\\FP}C^k.
+\]
+Each setting provides seven independent linear combinations. All vanish on the uniform vector. Two settings cannot recover the other 20 amplitudes, while three well-chosen settings suffice.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Shifts & Independent readings & Unseen dimensions\\\midrule
+$0,1,2$ &18&3\\
+$0,3,6$ &20&1\\
+$0,7,14$&17&4\\\bottomrule
+\end{tabular}
+\end{center}
+Exactly 93 of the 190 triples containing zero reach 20. For $0,3,6$ the integer rows specified in the companion code have a $20\times20$ minor of determinant $131072$. A separate measurement of the complex mean restores the last dimension. Summing powers or discarding the four spectator labels would change the experiment.
+
+\small\textcolor{sea}{\textbf{Relation to Proof 35.}} These are measurements of amplitudes on repeated preparations with ideal routing supplied. Proof 35's intensity scan uses a different detector. Its result about the product of the transmission intensities remains conditional.
+
+\newpage
+\titleline{Can waiting supply the missing sign?}
+Study 10 reversed stored amplitudes as an extra control. Could the free lattice apply that sign automatically? The answer for a universal storage operation in this model follows from a four-dimensional family of states that never reaches the Origin.
+
+\sub{A path that survives every spatial phase choice}
+Let $D=\diag(p)$ and take a nonzero skew array $X=X_v$ with $X^\top p=0$. Such an array exists because $v$ can be chosen parallel to $S^\top p$. If $p$ is constant, every $v$ works. Then $Z=DX$ has zero row and column sums. Place the following profiles in separate slots.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \x/\lab/\prof in {0/B_1/-Z^\top,3.65/A_1/Z,7.30/B_2/X,10.95/A_2/-X^\top}{
+\node[fill=sea!9,draw=sea!60,rounded corners=3pt,minimum width=2.05cm,minimum height=1cm] at (\x,0) {$\prof$};
+\node at (\x,-.94) {$\lab$};}
+\foreach \x/\val in {0/1,3.65/{2/9},7.3/1}{
+\draw[<->,thick,ink] (\x+1.07,0)--node[above]{$\val$}(\x+2.58,0);}
+\end{tikzpicture}
+\end{center}
+All four profiles have equal norm. The intrachamber triangle coupling, the negative transpose between chambers and the phased interface leave their span invariant. In this order their Hamiltonian is
+\[
+ K=\mat{1&1&0&0\\1&1&2/9&0\\0&2/9&1&1\\0&0&1&1},
+ \qquad \lambda=1\pm\frac{\sqrt{82}\pm1}{9}
+\]
+with the two signs chosen independently. This specializes the balanced-array construction in the repository's \emph{Native lattice propagation of the balanced modes} to a skew input on the final storage port.
+
+\sub{Why a universal reversal fails}
+An eigenvector with zero last entry would vanish along the whole path by the last row and then each preceding row. Hence a pulse on the last port contains all four frequencies. A return to that port, even up to a common phase, would require both $2t/9$ and $2\sqrt{82}\,t/9$ to be integer multiples of $2\pi$. Their irrational ratio forbids every positive time. The last port is a genuine stored skew input. Even on the encoded table, the row labeled $1$ can carry an arbitrary $(b,c,d)$. If each spectator evolves independently under the same $H$, an exact reversal for the entire table on that port would have to reverse this row for every vector, including the example above.
+
+\sub{What remains open}
+This argument permits special preparations, switched links and different clocks. A gate acting jointly on the spectator labels would require a separate analysis. The next question is whether a symmetry of the full lattice can prepare a balanced spatial phase and keep the four spectator records distinguishable.
+
+\small\textcolor{sea}{\textbf{Reproduction.}} The accompanying Python files reconstruct the graph, compare it with the geometric tile construction, certify the clock reading and enumerate the shifts. The README lists the source studies, conventions and commands.
+\end{document}

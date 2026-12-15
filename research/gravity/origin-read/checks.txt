@@ -1,0 +1,34 @@
+test_raw_amplitudes_at_pi (test_origin.EndToEnd.test_raw_amplitudes_at_pi) ... ok
+test_spectator_one_spans_all_three (test_origin.EndToEnd.test_spectator_one_spans_all_three) ... ok
+test_area_vs_hodge (test_origin.Frame.test_area_vs_hodge) ... ok
+test_frame (test_origin.Frame.test_frame) ... ok
+test_independent_comparisons (test_origin.Frame.test_independent_comparisons) ... ok
+test_no_hidden_projection (test_origin.Frame.test_no_hidden_projection) ... ok
+test_projective_bundles (test_origin.Frame.test_projective_bundles) ... ok
+test_spectator_pattern (test_origin.Frame.test_spectator_pattern) ... ok
+test_three_sweeps (test_origin.Frame.test_three_sweeps) ... ok
+test_all_time_path (test_origin.Geometry.test_all_time_path) ... ok
+test_all_time_read (test_origin.Geometry.test_all_time_read) ... ok
+test_certified_time (test_origin.Geometry.test_certified_time) ... ok
+test_filtered_isolation (test_origin.Geometry.test_filtered_isolation) ... ok
+test_full_72_by_tile_intersection (test_origin.Geometry.test_full_72_by_tile_intersection) ... ok
+test_gamma_chain (test_origin.Geometry.test_gamma_chain) ... ok
+test_moments_vs_cross_product (test_origin.Geometry.test_moments_vs_cross_product) ... ok
+test_no_recurrence (test_origin.Geometry.test_no_recurrence) ... ok
+test_numeric_methods (test_origin.Geometry.test_numeric_methods) ... ok
+test_origin_drive_distinct (test_origin.Geometry.test_origin_drive_distinct) ... ok
+test_sign_classification (test_origin.Geometry.test_sign_classification) ... ok
+test_unrestricted_vector (test_origin.Geometry.test_unrestricted_vector) ... ok
+test_all_triples (test_origin.Recovery.test_all_triples) ... ok
+test_invertible_minor (test_origin.Recovery.test_invertible_minor) ... ok
+test_minimum_and_counterexamples (test_origin.Recovery.test_minimum_and_counterexamples) ... ok
+test_reconstruct_complex_input (test_origin.Recovery.test_reconstruct_complex_input) ... ok
+test_fourth_roots_exhaustive (test_origin.Selection.test_fourth_roots_exhaustive) ... ok
+test_independent_kernel_at_two_shifts (test_origin.Selection.test_independent_kernel_at_two_shifts) ... ok
+test_reference_label_exception (test_origin.Selection.test_reference_label_exception) ... ok
+test_symbolic_mean_bound (test_origin.Selection.test_symbolic_mean_bound) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 12.014s
+
+OK

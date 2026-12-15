@@ -1,0 +1,28 @@
+test_all_endpoint_bounds (test_memory.Algebra.test_all_endpoint_bounds) ... ok
+test_alternating_echo (test_memory.Algebra.test_alternating_echo) ... ok
+test_bank_ranks (test_memory.Algebra.test_bank_ranks) ... ok
+test_comparisons (test_memory.Algebra.test_comparisons) ... ok
+test_exact_amplitude (test_memory.Algebra.test_exact_amplitude) ... ok
+test_invalid_inputs (test_memory.Algebra.test_invalid_inputs) ... ok
+test_modular_factorization (test_memory.Algebra.test_modular_factorization) ... ok
+test_never_stored (test_memory.Algebra.test_never_stored) ... ok
+test_origin_subspace (test_memory.Algebra.test_origin_subspace) ... ok
+test_residue_coverage (test_memory.Algebra.test_residue_coverage) ... ok
+test_residue_field (test_memory.Algebra.test_residue_field) ... ok
+test_single_leg (test_memory.Algebra.test_single_leg) ... ok
+test_slot_symmetry (test_memory.Algebra.test_slot_symmetry) ... ok
+test_splitting (test_memory.Algebra.test_splitting) ... ok
+test_centered_norm_formula (test_memory.Curvature.test_centered_norm_formula) ... ok
+test_fourfold_excess (test_memory.Curvature.test_fourfold_excess) ... ok
+test_ideal_cycle (test_memory.Curvature.test_ideal_cycle) ... ok
+test_control_cost (test_memory.PhysicalCrossChecks.test_control_cost) ... ok
+test_exponential (test_memory.PhysicalCrossChecks.test_exponential) ... ok
+test_independent_endpoint (test_memory.PhysicalCrossChecks.test_independent_endpoint) ... ok
+test_reset_matches_initial_step (test_memory.PhysicalCrossChecks.test_reset_matches_initial_step) ... ok
+test_uniform_fixed (test_memory.PhysicalCrossChecks.test_uniform_fixed) ... ok
+test_unitarity (test_memory.PhysicalCrossChecks.test_unitarity) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 3.834s
+
+OK
