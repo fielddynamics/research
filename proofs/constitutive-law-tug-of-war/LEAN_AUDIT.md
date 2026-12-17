@@ -41,6 +41,8 @@
 | Proposition 3 (i) | `burgers` | the derivatives as `HasDerivAt`, and `u_r ω' = α ω + ν(ω'' + ω'/r)` with `β = α/4ν` |
 | Proposition 3 (ii) | `lamb_oseen` | the time derivative as `HasDerivAt`, the radial profile as a Burgers profile with `β = 1/4νt`, and `∂_t ω = ν(ω'' + ω'/r)` |
 
+In Proposition 2(ii), `prop2` identifies the contribution (1 − μ)g with μa₀. At g = a₀ this gives a₀/2 by substitution. In Theorem 3, `decode` compares w with a₀ and g − g_bar with μa₀ separately. The distinction changes no formal statements.
+
 ## 3. Not formalised
 
 - **Theorem 2 (iv)** classifies fractional linear powers directly in the manuscript. The imported theorem `ConstitutiveLaw.unique_law` concerns a bilinear relation with endpoint and complement hypotheses. The script checks specific powers.
