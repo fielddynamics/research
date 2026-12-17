@@ -1,0 +1,245 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[margin=.83in,top=.9in,bottom=.85in,headheight=23pt,headsep=16pt,footskip=27pt]{geometry}
+\definecolor{sea}{HTML}{006D67}
+\definecolor{ink}{HTML}{12344A}
+\definecolor{rust}{HTML}{A44526}
+\definecolor{stone}{HTML}{405C6F}
+\definecolor{pale}{HTML}{E8F5F3}
+\definecolor{edge}{HTML}{AFC4CF}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={Four ports, two transfer directions and the BBP clock},pdfauthor={GFD research note}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea}GRAVITY FIELD DYNAMICS}
+\fancyhead[R]{\sffamily\small\color{ink}Research note \quad / \quad Boundary and clock}
+\fancyfoot[L]{\sffamily\footnotesize\color{stone}17 DECEMBER 2026 \quad / \quad DIMENSIONLESS MODELS}
+\fancyfoot[R]{\sffamily\footnotesize\color{ink}\thepage\ / 6}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{edge}\leaders\hrule height .6pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\newcommand{\hero}[2]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\par\begingroup\color{stone}\sffamily #1\par\endgroup}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{ink}\small #1}}\par\endgroup}
+\newcommand{\src}[1]{\vfill{\footnotesize\sffamily\color{stone}#1\par}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/blob/28fdf13f0e628c083af5ab0177cfa37f6b267841/#1}{#2}}
+\newcommand{\op}{\mathcal{H}}
+\newcommand{\XX}{\mathsf{X}}
+\newcommand{\ZZ}{\mathsf{Z}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\tw}{\mathcal W}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\fref}[2]{\repo{research/hadamard-null-cone-vortex-flywheel/#1}{#2}}
+\newcommand{\HC}{H_{\!36}}
+\newcommand{\eq}{\mathrm{e}}
+\newcommand{\Zr}{Z}
+\newcommand{\A}{\mathrm A}
+\newcommand{\B}{\mathrm B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\pg}[1]{\par{\color{rust}\sffamily\bfseries #1}\par\nopagebreak}
+\tikzset{smalllabel/.style={font=\sffamily\small,text=stone}, dot/.style={circle,inner sep=0pt,minimum size=23pt,text=white,font=\bfseries\sffamily\small,fill=ink},conn/.style={line width=1pt,draw=sea}}
+\begin{document}\color{ink}\raggedbottom
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\ladder}[1]{\repo{proofs/bbp-coupling-polynomial-ladder/bbp_coupling_polynomial_ladder.tex}{#1}}
+\newcommand{\vertex}[2]{\fref{vertex-research/#1}{#2}}
+\newcommand{\bbpcore}[2]{\repo{research/g_from_topology/updated-research/gravity-time-recursion-bbp/#1}{#2}}
+\newcommand{\ang}{\Theta}
+\newcommand{\dd}{\mathrm{d}}
+
+\newcommand{\flying}[1]{\fref{SUSTAINED_TRIFORCE_FLYWHEEL.md}{#1}}
+\newcommand{\ringc}{j_*}
+\newcommand{\Dark}{\mathcal D}
+
+\newcommand{\netref}[1]{\fref{UNIFIED_HADAMARD_FIELD_DYNAMICS.md}{#1}}
+\newcommand{\optref}[1]{\fref{OPTICAL_FOUR_PORT_RESONATOR.md}{#1}}
+\hero{1}{Four ports and two transfer directions}
+\tagline{Thirty new Python tests of the Flower boundary, Hadamard scattering and the BBP clock. All times and frequencies in this note are dimensionless.}
+
+Imagine exciting four neighbouring fields and watching the six places where their signals meet. When the four inputs agree, those meeting points receive a signal whose sum vanishes in every column. Change one input and the neighbouring Field Origins respond. Their leading polar power measures the differences among the four inputs.
+
+\sub{What follows from the existing network}
+The twelve lateral addresses per chamber include a five-dimensional signal space. In an isolated field its rows and columns sum to zero. The full Flower interface transmits these patterns. The central branch alone blocks them.
+
+For a particular four-site preparation the motion stays on ten fields. We calibrated the receiving chamber twice by asking when equal-strength launches on opposite sides give equal power. Each crossing resolves one direction of transfer.
+\begin{center}
+\begin{tikzpicture}[x=3.4cm,y=1cm]
+\draw[edge] (0,0) rectangle (3.12,2.4);
+\foreach \y/\lab in {0/0,1/5,2/10}{
+ \draw[edge] (0,\y)--(3.12,\y);
+ \node[anchor=east,smalllabel] at (0,\y){$\lab\%$};}
+\foreach \x in {0,1,2,3}{\node[smalllabel] at (\x,-.25){$\x$};}
+\foreach \x/\lab in {1.32073/First,2.49956/Second}{
+ \draw[dashed,stone](\x,0)--(\x,2.4);
+ \node[smalllabel] at (\x,2.66){\lab};}
+\foreach \sgn/\tint in {-1/sea,1/rust}{
+ \draw[\tint,very thick,domain=0:3.12,samples=120]plot(\x,{10*((9/sqrt(82))*sin(deg(sqrt(82)*\x/9))*sin(deg(\x/9))+\sgn*(cos(deg(sqrt(82)*\x/9))*sin(deg(\x/9))+sin(deg(sqrt(82)*\x/9))*cos(deg(\x/9))/sqrt(82)))^2});}
+\node[text=sea,font=\sffamily\small] at (.65,-.67){Forward input};
+\node[text=rust,font=\sffamily\small] at (1.69,-.67){Reverse input};
+\node[smalllabel] at (2.83,-.67){Time};
+\end{tikzpicture}
+
+{\small\color{stone}Fraction of launched norm measured in the receiving TetB chamber. The dashed lines mark calibration with pure chamber launches. The curves show the separate direction tests.\par}
+\end{center}
+
+\textbf{The second crossing gives the BBP sensitivity.} At $t=2.4995632935$ the reverse contribution vanishes in this measurement. The forward input sends $5.1072\%$ of its norm to the measured chamber. Other chambers still carry signal.
+
+\textbf{The four-point reflection is accessible by scattering.} With four proposed external probes, an exact argument guarantees a frequency with the required relative phase. A direct solve at unit lead strength agrees with the normalized Hadamard matrix within $4.7\times10^{-13}$ after phase and sign corrections.
+
+\note{The network does not select a probe or an operating frequency by itself. Its free evolution cannot give an exact return of these four inputs. The clock result on page 6 concerns the earlier Stage VII orbit, which has a different Hamiltonian.}
+\src{\netref{Flower network} \quad / \quad \optref{Optical resonator} \hfill Tests 01--30}
+\newpage
+
+\hero{2}{How a neighbouring Origin sees the signal}
+\tagline{The calculation begins with one occupied field and four empty neighbours. Keep their polar signals separate. Adding their amplitudes first would erase the leading information.}
+
+\sub{The boundary}
+The Stage IX network contains $2\cdot3^3=54$ fields with 36 amplitudes each. Let $S$ be the four sign triples $(+++),(+--),(-+-),(--+)$. In each chamber, arrange the lateral tiles as $x_{ij}$ for $i\ne j$ with $i,j=0,1,2,3$. Let $\tau$ transpose the array. In $\Dark$ both row and column sums vanish. Its dimension is five.
+
+Write the initial pair as $(x,\tau y)$ for arbitrary complex $x,y\in\Dark$, with bases and Origin empty. Locally the Hamiltonian in aligned coordinates is $\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$. The full overlap $W$ has eigenvalue $-2/9$ on a zero-sum lateral row with empty base. With intercell hopping $-W$, that row crosses with coefficient $g=2/9$. The proposed central factor $W_c$ annihilates it.
+
+\sub{Proposition 1. Two consecutive derivatives carry both chambers}
+Let $o(t)$ stack the three polar coordinates at each of the four neighbouring Origins. Set $(Lx)_i=\sum_{j\ne i}S_j x_{ij}$. The row sums give $L^\dagger Lx=4x$ because $SS^T=4I-\one\one^T$. Also $\sum_i(Lx)_i=0$ by the column sums. With the energy reference of the repository,
+\[
+ \boxed{o(t)=\frac{\ii g}{6}Lx\,t^3-\frac{g}{24}Ly\,t^4+O(t^5).}
+\]
+After a row crosses, the receiving cell's second and third Hamiltonian powers give $+L$ and $-L$ on that incoming row. The fourth-order contribution is therefore $-gLx+gL(x-y)$. Three crossings plus one local hop cannot reach an Origin from a zero-sum outer row. Tests 03--04 verify the vanishing lower powers and rank ten directly on all 1,944 coordinates.
+
+For $P(t)=\|o(t)\|^2$ the first two nonzero orders are
+\[
+ [t^6]P=\frac{g^2}{9}\|x\|^2,\qquad
+ [t^7]P=-\frac{g^2}{18}\operatorname{Im}\langle x,y\rangle .
+\]
+These power coefficients survive a global shift of the carrier frequency. Given the input norm $N$, the forward directional power is $N/2-18[t^7]P/g^2=\|x-\ii y\|^2/2$. This is a short-time reconstruction. Extracting a seventh-order coefficient from noisy data could be difficult.
+
+\note{The full network and the isolated 36-coordinate operator were checked against the original geometry scripts by exact integer fingerprints. The four shifted cells are distinct on the tested torus. The central-only control stays dark for all time on this signal space.}
+\src{\fref{verify_unified_flower.py}{Network construction} \quad / \quad \fref{verify_optical_ports.py}{Origin moments} \hfill Tests 01--07}
+\newpage
+
+\hero{3}{A compact four-source preparation}
+\tagline{This is a different launch from page 2. It shows how to arrange the same five-dimensional signals so that cancellations persist across the interface.}
+
+\sub{The signal that fits the four sites}
+Write $q_0=0$ and $q_i=-e_i$ for the other three diamond shifts. A lateral row $j$ on site $q_i$ arrives at the facing site $q_i+q_j$. Place a template at each of the four sites. For distinct labels use the alternating symbol of the four labels,
+\[
+ (X_{q_i})_{jk}=a_i\epsilon_{jki\ell},\quad
+ \{i,j,k,\ell\}=\{0,1,2,3\},
+\]
+with remaining entries zero. Each site carries a real oriented pattern times its own complex input $a_i$. The template has squared norm six. These are prepared amplitudes. A real pattern on its own carries no instantaneous circulation.
+
+At $q_i+q_j$ the two incident rows leave a column residual $\pm(a_i-a_j)(e_k-e_\ell)$. The squared sum of all six residuals is
+\[
+ 2\sum_{i<j}|a_i-a_j|^2=2a^\dagger(4I-\one\one^T)a.
+\]
+By page 2 the coefficient of $t^6$ in the combined receiving polar power is therefore $(8/729)a^\dagger(4I-\one\one^T)a$. This is the tetrahedral Gram matrix in a native measurement. Its null direction is the equal input. Even allowing all five independent signals at each of these four sites gives a rank-19 constraint on 20 variables, so this solution is unique up to a complex factor on this support.
+
+\sub{Proposition 2. Exact four-dimensional motion}
+Take the common template pattern $X$ with all $a_i=1$, and let $Y$ be the result of routing its rows. Both have zero row and column sums at every site. Embed four equal-norm columns, in order, as $(\tau X)_{B0},X_{A0},Y_{B1},(\tau Y)_{A1}$. Subscript 0 denotes the four sources and 1 the six receivers. The network Hamiltonian intertwines this embedding with
+\[
+ C=I+
+ \begin{pmatrix}
+ 0&-1&0&0\\-1&0&g&0\\0&g&0&-1\\0&0&-1&0
+ \end{pmatrix},\qquad g=2/9.
+\]
+The local swaps supply the two outer couplings. Only the facing rows meet through the middle link. The evolution remains on these ten sites. There is no fitted coupling in this reduction.
+
+\note{\textbf{Free return is excluded.} The spectrum is $1+(\pm\sqrt{82}\pm1)/9$ with independent signs. The $A0$ input is cyclic by the rank-four calculation in test 16. A return up to phase would require both $2t/9$ and $2\sqrt{82}\,t/9$ to be multiples of $2\pi$, impossible at positive time.}
+\src{\netref{Interface and routing, sections 4--6} \hfill Tests 08--11, 16}
+\newpage
+
+\hero{4}{Two times that separate the directions}
+\tagline{Equal power on two calibration trials fixes two events. Their order matters when deciding which direction reaches the receiver.}
+
+\sub{Proposition 3. Two crossings without fitted delays}
+Use normalized columns of the embedding on page 3. Launch the pair $(\ii b,a)$ on $(B0,A0)$ and measure only $B1$. With the common phase $e^{-\ii t}$ removed, its amplitude is $\ii(x b-y a)$, where
+\[
+ \omega=\sqrt{1+g^2/4},\quad u=\omega t,\quad v=gt/2,
+ \qquad x=\frac{\sin u\sin v}{\omega},\quad
+ y=\cos u\sin v+\frac{g}{2\omega}\sin u\cos v .
+\]
+To obtain this row, fold $C-I$ into its even and odd sectors under reversal of the four sites. The blocks are $\left(\begin{smallmatrix}0&-1\\-1&\pm g\end{smallmatrix}\right)$. Subtracting half the trace from either leaves a matrix whose square is $\omega^2 I$. Exponentiating the two blocks and undoing the fold gives the expression above.
+
+On $0<u<\pi$ the function $x$ is positive and
+\[
+ \frac{y}{x}=\omega\cot u+\frac g2\cot v
+\]
+decreases strictly from $+\infty$ to $-\infty$. The two trials $(a,b)=(1,0),(0,1)$ have equal received power exactly at $y/x=+1$ and $-1$. A direct numerical calibration used the matrix exponential, with the intervening zero of pure-A transmission to separate the two roots.
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Event & Time & Forward input & Reverse input\\\midrule
+First crossing & 1.3207331372 & 0 & 0.0398156801\\
+Pure-A zero & 2.0108199140 & 0.0196142270 & 0.0196142270\\
+Second crossing & 2.4995632935 & 0.0510722758 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+Forward and reverse trials use $(a,b)=(1,\pm1)/\sqrt2$. Each zero follows from the amplitude formula. The full 1,944-coordinate evolution gave residual power below $3\times10^{-33}$. The other receiving chamber still contains reverse power exceeding $0.09$ at the second event.
+
+\sub{Link to the earlier closure result}
+There $R(\epsilon)=x^2[(1+\epsilon)a+b]^2$ when only the A amplitude changes. For $a=\cos(\Theta/2)$ and $b=\sin(\Theta/2)$, the logarithmic derivative gives $F=2a/(a+b)$. With the earlier coordinate $z=1-a/(1+b)$,
+\[
+ F\,\frac{\dd\Theta}{\dd z}=\frac{4-2z^3-z^4-z^5}{1-z^8/16}.
+\]
+The maximum absolute difference was $2.23\times10^{-15}$ or less at 19 phases. This selects the second event and a particular receiving chamber. Why a physical interface would make those choices remains open.
+\src{Independent full-network check in \texttt{response.csv} \hfill Tests 12--15}
+\newpage
+
+\hero{5}{A four-point Hadamard by scattering}
+\tagline{The internal graph stays fixed. The extension adds four external leads coupled to the four unit templates on page 3. The result is conditional on that choice of leads.}
+
+\sub{Theorem 4. A resonant frequency exists for every lead strength}
+Let $B$ have the four unit templates as columns, $H$ be the full network, $P=\one\one^T/4$, $D=I-P$, and $\gamma>0$ the common lead strength. In the repository's lossless scattering convention put
+\[
+ K=B^\dagger(\nu I-H)^{-1}B,\qquad
+ \mathcal S=(I-\ii\gamma K)(I+\ii\gamma K)^{-1}.
+\]
+At removable singularities take the continuous scattering limit. A permutation of tetrahedral labels acts on the four templates by that permutation times its sign. In fact, if $Lq_i+t=q_{\pi i}$, then source sites transform by $Ln+t$ and receiving sites by $Ln+2t$. This preserves all links. Test 17 checks all 24 actions. Hence $K=r_0P+r_1D$. The two scattering phases are opposite precisely when
+\[
+ 1+\gamma^2 r_0r_1=0 .
+\]
+
+\textbf{Mean channel.} The input is exactly the $A0$ column on page 3. Put $w=\nu-1$. A cofactor of the four-state resolvent gives $r_0=w(w^2-1)/[(w^2-1)^2-g^2w^2]$, strictly positive above $20/9$ since all four poles are lower.
+
+\textbf{Contrast channel.} Let $A=9H$ and $v=\sqrt6(B_0-B_1)$, where $B_i$ are the lead columns. Form $U=[v,Av,\ldots,A^7v]$. The successive leading determinants of $U^T(A-20I)U$ have signs
+\[
+ -,\ +,\ -,\ +,\ +,\ -,\ +,\ + .
+\]
+The successive determinant ratios have two positive signs. Thus the cyclic subspace generated by $v$ has at least two eigenvalues above 20 for $A$. Each distinct eigenvalue contributes just one direction on this cyclic subspace. Hence $r_1$ has at least two distinct poles above $20/9$. Between consecutive such poles it falls from $+\infty$ to $-\infty$ because all spectral weights are positive. Continuity proves existence.
+
+After removing the mean phase, $\mathcal S=P-D$. With $J=\operatorname{diag}(-1,1,1,1)$, the repository convention gives $-J(P-D)J=H_4/2$. At $\gamma=1$ a numerical search found $\nu=2.299422563267424$. The independent full complex solve used
+\[
+ I-2\ii\gamma B^\dagger(\nu I-H+\ii\gamma BB^\dagger)^{-1}B.
+\]
+The largest entry error after the stated corrections was $4.68\times10^{-13}$ or less. Detuning the frequency breaks the match. This is a driven measurement, with no claim of autonomous tuning.
+\src{\optref{Scattering convention, section 5} \quad / \quad \repo{proofs/hadamard-vortex-return/proof.tex}{Proof 31 sign convention} \hfill Tests 17--23}
+\newpage
+
+\hero{6}{What a clock can and cannot select}
+\tagline{This last test returns to the isolated Stage VII stationary flywheel. Its clock cannot be substituted for the coupled Stage IX dynamics on the previous pages.}
+
+\sub{Conditional sampling rule}
+The three frequencies of the reference plus signal are $1/2,11/10,3/2$. A phase-insensitive observation depends on differences, generated by $1/5$. Sample at $m$ equally spaced steps per calibrated quarter cycle, $\Delta=\pi/(2m)$. At $20m$ steps all three amplitudes have acquired the same phase. Any fixed function of finitely many samples at fixed lags must therefore repeat within $20m$ steps, assuming no independent memory or counter.
+
+Let $a_n$ be Taylor coefficients of the earlier response kernel, and $r_n=(\sqrt2)^n a_n$ remove the common radial decay. Exact division gives the periods below. For the half-visibility case the negative multiplier at length 12 means the normalized sequence first repeats after 24 steps.
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Contrast & Period of $r_n$ & Required $m$ & First possible degree\\\midrule
+Full & 8 & Multiple of 2 & 4 at $m=2$\\
+Half & 24 & Multiple of 6 & 7 at $m=6$\\\bottomrule
+\end{tabular}
+\end{center}
+The divisibility condition is $N\mid20m$. For sufficiency use powers of the exchange phasor $\cos t+\ii\sin t$ from normalized occupation contrast and signed current. The active harmonics on the two periods are $0,\pm1,4$ and $\pm1,\pm3,\pm7$. At the first allowed subdivision these are also the physical frequency indices. Each quadratic observation has bandwidth at most one. A polynomial of degree $d$ in such readings cannot reach a frequency above $d$ before aliasing. The shortest representatives therefore require the degrees in the table. For the full case, with $Z_n=\cos(n\pi/4)$,
+\[
+ \boxed{r_n=4Z_n-8\sqrt2\,Z_n^2(1-Z_n^2).}
+\]
+
+\sub{Why arbitrary real slot weights give no extra case}
+Use the preceding note's calibrated rational coordinate $z$ and interior contrast $0<\kappa<1$. The quartic pole factor splits into two quadratics $z^2-2(1+u)z+2u$ with $u^2+2\kappa u+1=0$. For a geometric denominator every pole divided by $\sqrt2$ is a root of unity, using the pole $1+\ii$. For one pair $\zeta,\xi$, their product is $u$ and their sum is $\sqrt2(1+u)$. Thus $\zeta/\xi+\xi/\zeta=2+2(u+1/u)$. This holds under every cyclotomic conjugation, forcing every conjugate of $u$ to have nonpositive real part. An order $n\ge5$ would include $e^{2\pi\ii/n}$, impossible. Only order 3 gives interior contrast, $\kappa=1/2$.
+
+\note{Full visibility has the lowest sampling burden in this class. The field equations do not impose that optimization. A repeating read also needs a separate decay factor to give $a_n$, and does not by itself produce digits of $\pi$.}
+\src{\flying{Stage VII} \quad / \quad \ladder{BBP ladder} \hfill Tests 24--30}
+\end{document}

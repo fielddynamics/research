@@ -1,0 +1,35 @@
+test_01_original_stage_ix_fingerprints (test_boundary_clock.Boundary.test_01_original_stage_ix_fingerprints) ... ok
+test_02_local_darkness_and_filtered_interface (test_boundary_clock.Boundary.test_02_local_darkness_and_filtered_interface) ... ok
+test_03_third_and_fourth_powers_separate_all_ten_inputs (test_boundary_clock.Boundary.test_03_third_and_fourth_powers_separate_all_ten_inputs) ... ok
+test_04_inverse_and_why_spatial_resolution_matters (test_boundary_clock.Boundary.test_04_inverse_and_why_spatial_resolution_matters) ... ok
+test_05_phase_free_power_matches_signed_flux (test_boundary_clock.Boundary.test_05_phase_free_power_matches_signed_flux) ... ok
+test_06_carrier_shift_changes_amplitude_but_not_power (test_boundary_clock.Boundary.test_06_carrier_shift_changes_amplitude_but_not_power) ... ok
+test_07_single_site_time_extrapolation (test_boundary_clock.Boundary.test_07_single_site_time_extrapolation) ... ok
+test_24_projective_period_from_original_stationary_spectrum (test_boundary_clock.Clock.test_24_projective_period_from_original_stationary_spectrum) ... ok
+test_25_derive_normalized_slot_periods_from_rational_functions (test_boundary_clock.Clock.test_25_derive_normalized_slot_periods_from_rational_functions) ... ok
+test_26_conjugate_root_constraint_without_rational_coefficients (test_boundary_clock.Clock.test_26_conjugate_root_constraint_without_rational_coefficients) ... ok
+test_27_harmonics_and_minimum_sampling_burden (test_boundary_clock.Clock.test_27_harmonics_and_minimum_sampling_burden) ... ok
+test_28_minimum_degree_by_exact_frequency_support (test_boundary_clock.Clock.test_28_minimum_degree_by_exact_frequency_support) ... ok
+test_29_measured_contrast_polynomial_is_exact (test_boundary_clock.Clock.test_29_measured_contrast_polynomial_is_exact) ... ok
+test_30_subdivision_alone_does_not_generate_the_slots (test_boundary_clock.Clock.test_30_subdivision_alone_does_not_generate_the_slots) ... ok
+test_08_intertwining_on_two_compact_launches (test_boundary_clock.Compact.test_08_intertwining_on_two_compact_launches) ... ok
+test_09_fixed_four_site_shape_is_unique (test_boundary_clock.Compact.test_09_fixed_four_site_shape_is_unique) ... ok
+test_10_unfitted_tetrahedral_gram_from_actual_polar_power (test_boundary_clock.Compact.test_10_unfitted_tetrahedral_gram_from_actual_polar_power) ... ok
+test_11_reversing_a_single_template_activates_origins (test_boundary_clock.Compact.test_11_reversing_a_single_template_activates_origins) ... ok
+test_12_reduced_propagator_has_the_predicted_two_paths (test_boundary_clock.Compact.test_12_reduced_propagator_has_the_predicted_two_paths) ... ok
+test_13_two_crossings_select_opposite_directions (test_boundary_clock.Compact.test_13_two_crossings_select_opposite_directions) ... ok
+test_14_dark_in_one_channel_does_not_imply_absent (test_boundary_clock.Compact.test_14_dark_in_one_channel_does_not_imply_absent) ... ok
+test_15_full_graph_source_perturbation_recovers_response (test_boundary_clock.Compact.test_15_full_graph_source_perturbation_recovers_response) ... ok
+test_16_no_exact_free_return_of_the_uniform_input (test_boundary_clock.Compact.test_16_no_exact_free_return_of_the_uniform_input) ... ok
+test_17_all_tetrahedral_permutations_on_full_network (test_boundary_clock.Scattering.test_17_all_tetrahedral_permutations_on_full_network) ... ok
+test_18_exact_contrast_inertia (test_boundary_clock.Scattering.test_18_exact_contrast_inertia) ... ok
+test_19_uniform_resolvent_and_spectral_threshold (test_boundary_clock.Scattering.test_19_uniform_resolvent_and_spectral_threshold) ... ok
+test_20_cayley_condition_is_necessary_and_sufficient (test_boundary_clock.Scattering.test_20_cayley_condition_is_necessary_and_sufficient) ... ok
+test_21_direct_scattering_solve_and_arbitrary_input (test_boundary_clock.Scattering.test_21_direct_scattering_solve_and_arbitrary_input) ... ok
+test_22_coupling_change_moves_the_frequency (test_boundary_clock.Scattering.test_22_coupling_change_moves_the_frequency) ... ok
+test_23_off_resonance_falsification (test_boundary_clock.Scattering.test_23_off_resonance_falsification) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 3.834s
+
+OK
