@@ -109,7 +109,12 @@ check("the inversion -I swaps the teams: mu -> 1 - mu (50 random states)", ok)
 base = np.where(IN_A, 2.0, 1.0)
 ok = all(math.isclose(share(base + sum(rng.normal() * walsh(S) for S in SUBSETS if sum(S) in (1, 2))), share(base))
          for _ in range(50))
-check("adding any T2 (vortex) mode leaves mu unchanged (50 random combinations)", ok)
+# The first coordinate is a grade-one Walsh mode. Pair each A tip with its antipode.
+changed = base + walsh((1, 0, 0)) / 2
+pairs = [(changed[i], changed[IDX[tuple(-s)]]) for i, s in enumerate(CORNERS) if IN_A[i]]
+ok &= sorted(pairs) == [(1.5, 1.5)] * 2 + [(2.5, 0.5)] * 2
+ok &= changed[IN_A].sum() == 8 and changed[~IN_A].sum() == 4 and share(changed) == 2 / 3
+check("T2 modes preserve the global share (50 combinations) while local pairs can rebalance", ok)
 
 # ======================================================================== B
 print("B. Theorem 1: exchange turns screening into a power law")

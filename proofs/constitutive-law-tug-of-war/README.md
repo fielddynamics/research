@@ -24,7 +24,9 @@ The picture is simple, and the proof's job is to show that it is not merely a co
 
 The stellated octahedron sits inside a cube, with TetA on four of the cube's corners and TetB on the other four. A field state on those eight corners that respects the tetrahedral symmetry of the figure cannot vary within a chamber, because the symmetry carries every corner of a chamber onto every other. Such a state therefore consists of exactly two numbers, one strength for each team, and its TetA share is the first strength divided by their sum (Lemma 1).
 
-Two further facts come with the lemma, and both matter later. The position of the rope, the ratio of the cube's $xyz$ Walsh coefficient to its constant coefficient, turns out to be the Möbius map $s = (x - 1)/(x + 1)$ of the archive's coupling polynomial, so the docs' capacity $f = 17 + 4s$ is the same tug of war written on a dial. And the six Walsh modes out of which the cube's vortices are built sum to zero on each chamber, so no amount of rotation can move the rope. The vortex lives in a different part of the field from the share.
+For weights $x$ on TetA and $1$ on TetB, the chamber shares are $x/(1+x)$ and $1/(1+x)$. Their difference is the signed balance $s=c_{xyz}/c_1=(x-1)/(x+1)$, and the coupling polynomial reads $17+4s$. With uniform weights in each chamber every diagonal gives that same signed reading.
+
+Each of the six vortex modes sums to zero on each chamber. Adding them can change the balance on a particular diagonal while preserving the two totals. The example after Lemma 1 shows local TetA shares of $5/6$ and $1/2$ with the overall share still at $2/3$.
 
 ## Why the exchange shapes the law
 

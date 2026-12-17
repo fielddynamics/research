@@ -3,7 +3,7 @@ A. Lemma 1: the cube forces a two-team share
   [PASS] the T_d-symmetric states form a 2-dimensional space, spanned by the chamber indicators
   [PASS] mu = wA/(wA+wB); rope position s = c_xyz/c_1 = (x-1)/(x+1) = 2mu - 1; f = 17 + 4s = (21x+13)/(x+1)
   [PASS] the inversion -I swaps the teams: mu -> 1 - mu (50 random states)
-  [PASS] adding any T2 (vortex) mode leaves mu unchanged (50 random combinations)
+  [PASS] T2 modes preserve the global share (50 combinations) while local pairs can rebalance
 B. Theorem 1: exchange turns screening into a power law
   [PASS] x^n (1-mu)^m = mu^p is exchange-symmetric iff m = p (all 27 cases n, m, p in {1,2,3})
   [PASS] the step of the proof: q^m = q^p with 0 < q = mu(1-mu) <= 1/4 forces m = p

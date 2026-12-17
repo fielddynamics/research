@@ -43,7 +43,11 @@
 
 In Proposition 2(ii), `prop2` identifies the contribution (1 − μ)g with μa₀. At g = a₀ this gives a₀/2 by substitution. In Theorem 3, `decode` compares w with a₀ and g − g_bar with μa₀ separately. The distinction changes no formal statements.
 
+For Lemma 1(iv), `WalshEigenmodes.field_closure` gives zero chamber sums for grades one and two. `node_mu` uses these sums to prove invariance of the global share for a single scaled mode. The last conjunct of `TugOfWar.lemma1` imports this result. Iterating it gives the finite sum in the paper. The ratio of Walsh coefficients requires a nonzero total. The common signed coordinate on each diagonal uses the uniform `teams` state. No invariance of individual diagonal weights is asserted.
+
 ## 3. Not formalised
+
+- The numerical example following Lemma 1 is checked by the verification script. The geometric face crossings in Chapter 7 are separate consequences of the chosen law.
 
 - **Theorem 2 (iv)** classifies fractional linear powers directly in the manuscript. The imported theorem `ConstitutiveLaw.unique_law` concerns a bilinear relation with endpoint and complement hypotheses. The script checks specific powers.
 - **Proposition 1 (a).** The counterexample's MOND limits need asymptotic analysis. The script checks the exchange exactly, and the limits and monotonicity on twelve decades.

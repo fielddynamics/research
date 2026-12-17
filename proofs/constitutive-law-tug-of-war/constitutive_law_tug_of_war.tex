@@ -47,7 +47,7 @@ the outcome of a tug of war with strengths $g$ for TetA and $a_0$
 for TetB, so that $\mu = g/(g+a_0)$, and we identify
 exactly which premises make it so. On the cube, every state with the
 tetrahedral symmetry holds one value on each chamber, and the vortex modes
-cannot move the share. When a law obeys a screening relation of
+preserve each chamber total. When a law obeys a screening relation of
 mass-action form, $x^n(1-\mu)^m = \mu^p$, reciprocal exchange
 holds exactly when $m = p$, and its odds $\mu/(1-\mu)$ are then a power of
 $x$. Among those powers, the first is singled out by each of three
@@ -104,28 +104,38 @@ $w_B$ on TetB's. For nonnegative weights with $w_A+w_B>0$,
 \item[(ii)] the ratio of its $xyz$ and constant Walsh coefficients is
   $s = (w_A - w_B)/(w_A + w_B) = 2\mu - 1$;
 \item[(iii)] the inversion $-I$ swaps $w_A$ and $w_B$, so $\mu \to 1-\mu$;
-\item[(iv)] adding any combination of the six $T_2$ modes leaves $\mu$
-  unchanged.
+\item[(iv)] adding any combination of the six $T_2$ modes preserves both
+  chamber sums $S_A,S_B$ and hence the overall share
+  $\mu=S_A/(S_A+S_B)$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 $T_d$ acts transitively on each chamber, so a symmetric state is constant
 on each, and (i)--(iii) are then direct sums over the corners. The $T_2$
-modes sum to zero over each chamber, which is (iv). All four are proved in
-the Walsh-eigenmodes formalisation~\cite{NelsonWalsh}.
+modes sum to zero over each chamber, so (iv) follows by linearity.
+The formal proof uses the Walsh identities of~\cite{NelsonWalsh}.
 \end{proof}
 
-The lemma says that the geometry leaves exactly two numbers free, one
-strength per team, and that their competition is all the share can
-express. The quantity $s$ is the position of the rope: it is the balance
-point of a corner $v$ weighted by $w_A$ and its antipode $-v$ weighted by
-$w_B$ on the body diagonal through the Field Origin, and with $w_A = x$,
-$w_B = 1$ it is the Möbius map $s = (x-1)/(x+1)$ of the archive's coupling
-polynomial, whose capacity $f = 17 + 4s = (21x+13)/(x+1)$ follows
-at once~\cite{NelsonDocs}. Item (iv) matters for what follows, because the
-cube's vortices are built from the $T_2$ modes~\cite{NelsonWalsh}: whatever
-rotation does, it cannot move the rope.
+On each body diagonal put the TetA tip $v$ at $+1$ and its antipode
+at $-1$. With uniform weights within each chamber, every pair balances
+at the same signed coordinate $s$. Its position in the cube is $sv$.
+Choosing $w_A=x$ and $w_B=1$ gives
+\[
+ \mu_A=\mu=\frac{x}{1+x},\quad \mu_B=\frac{1}{1+x}.
+\]
+Their difference $s=\mu_A-\mu_B=(x-1)/(x+1)$ gives the
+coupling polynomial reading $f=17+4s=(21x+13)/(1+x)$~\cite{NelsonDocs}.
+
+After a change of the kind in (iv), the overall balance
+$(S_A-S_B)/(S_A+S_B)$ stays fixed even if individual pairs rebalance.
+For example, start with weights $2$ on TetA and $1$ on TetB. Add the
+Walsh mode $X/2$, where $X=\pm1$ is the first corner coordinate.
+On two diagonals the weights in TetA, TetB order become $(5/2,1/2)$,
+and on the other two they become $(3/2,3/2)$. The local TetA shares
+are now $5/6$ and $1/2$, while the totals remain $8$ and $4$.
+The six modes used to describe the cube's vortices~\cite{NelsonWalsh}
+thus preserve the overall share $2/3$ in this example.
 
 \section*{Exchange turns screening into a power law}
 
@@ -387,7 +397,7 @@ Theorem~\ref{thm:power}, Theorem~\ref{thm:k} (i)--(iii),
 Proposition~\ref{prop:need} (b)--(d), Proposition~\ref{prop:node},
 Theorem~\ref{thm:decode} and Proposition~\ref{prop:vortex} (i)--(ii) are
 checked in Lean~4 with Mathlib (\texttt{lean/TugOfWar.lean}), importing the
-Walsh-eigenmodes and constitutive-law formalisations. For (iii)
+Walsh-eigenmodes and constitutive-law formalisations. The diagonal example is a numerical illustration. For (iii)
 Lean treats the exact leading power law. The limiting argument
 above and the fractional linear test in (iv) are given here on paper.
 The script checks examples for (iv), the counterexample (a), the
