@@ -83,7 +83,7 @@ w = a_ * sp.Matrix([1, 0, 0, -1]) + b_ * sp.Matrix([0, 0, 1, 0])
 check("Theorem 3: its fixed vectors are the plane spanned by k = (1, 0, 0, -1) (the state |11>) and y; the only light ray in it is k",
       len(fix) == 2 and sp.Matrix.hstack(*fix, sp.Matrix([1, 0, 0, -1]), sp.Matrix([0, 0, 1, 0])).rank() == 2
       and sp.solve(sp.Eq((w.T * eta * w)[0], 0), b_) == [0])
-check("Theorem 3 (remark): every real A with det A = 1 fixes y (the antisymmetric part i sy of X), so the Sierpinski blocks act as the "
+check("Theorem 3 (remark): every real A with det A = 1 fixes y (the antisymmetric part y sy of X), so the Sierpinski blocks act as the "
       "2+1 Lorentz group on (t, x, z)", all((Lam(Mx) * sp.Matrix([0, 0, 1, 0]) - sp.Matrix([0, 0, 1, 0])).is_zero_matrix
                                              for Mx in (A, A.T, sp.diag(2, sp.Rational(1, 2)))))
 
@@ -142,18 +142,25 @@ check("Theorem 6: S_4 commutes with the exchange of the two vector factors; on t
       and restricted_sizes((sp.eye(16) - P) / 2) == [3, 3])
 
 
-# ---- Theorem 7: the tetrad frame is the 4-block's Walsh-Hadamard read
+# ---- Theorem 7: the tetrad frame and binary Walsh-Hadamard read
 corners = [(a, b, c) for a in (1, -1) for b in (1, -1) for c in (1, -1) if a * b * c == 1]
 H4 = sp.kronecker_product(H2, H2)
 frame = sp.Matrix([[1, 1, 1, 1], [1, 1, -1, -1], [1, -1, 1, -1], [1, -1, -1, 1]])     # hadamard-cube-frame's bordered frame
-Prow = sp.Matrix([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]])
+Rrow = sp.Matrix([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]])
 check("Theorem 7: the archive's tetrad frame (a row of ones over the four TetA corners) is H_2 (x) H_2 with its 2nd and 3rd rows exchanged; "
       "its legs point at the four corners with xyz = +1",
-      Prow * H4 == frame and sorted(tuple(frame[1:, c]) for c in range(4)) == sorted(corners))
-check("Theorem 7: so the frame factors through the Sierpinski block: frame = P S_2 diag((-2)^popcount) S_2^T, a null rotation, a boost of "
-      "rapidity ln 2 with a pi twist, and the reverse null rotation", frame == Prow * S[2] * sp.diag(*[(-2)**popc(i) for i in range(4)]) * S[2].T)
+      Rrow * H4 == frame and sorted(tuple(frame[1:, c]) for c in range(4)) == sorted(corners))
+check("Theorem 7: so the frame factors through the Sierpinski block: frame = R S_2 diag((-2)^popcount) S_2^T, with R the row exchange",
+      frame == Rrow * S[2] * sp.diag(*[(-2)**popc(i) for i in range(4)]) * S[2].T)
 check("Theorem 7: read in (t, x, y, z) the frame is not a Lorentz structure: frame^T eta frame = 2J - 4I (legs of norm -2, pairwise 2), the "
       "archive's forced Gram matrix up to sign and scale", frame.T * eta * frame == 2 * sp.ones(4, 4) - 4 * sp.eye(4))
+
+# Keep the Pauli basis fixed while comparing both row orders.
+vec_X = sp.Matrix(list(X))
+check("Theorem 7: binary half-turn (t,z,-y,x) versus tip-order reflection (t,z,y,x)",
+      H4.trace() == 0 and frame.trace() == 4
+      and H4 * vec_X / 2 == sp.Matrix(list(t*I2 + z*sx - y*sy + x*sz))
+      and frame * vec_X / 2 == sp.Matrix(list(t*I2 + z*sx + y*sy + x*sz)))
 
 # ---- Theorem 8: in the spinor reading the legs are a Newman-Penrose null tetrad
 hcol = [H2[:, 0], H2[:, 1]]
@@ -197,6 +204,10 @@ check("R2 M_(-1) = rho(-(A (x) A)): TetB is the null rotation composed with the 
       "tensors; M_0 = (M_(+1) + M_(-1))/2 = rho(A (x) A) Pi_+, with Pi_+ the projection onto the part even under -1",
       M(-1) == rho(-S[2]) and M(0) == (rho(S[2]) + rho(-S[2])) / 2
       and M(0) == rho(S[2]) * (sp.eye(21) + rho(-sp.eye(4))) / 2)
+Pi_even = (sp.eye(21) + rho(-sp.eye(4))) / 2
+check("Theorem 5: the even projector is idempotent, the Field Origin operator is not",
+      Pi_even**2 == Pi_even and Pi_even * rho(S[2]) == M(0)
+      and M(0)**2 != M(0) and M(0).trace() == 17)
 Ppar = sp.diag(1, -1, -1, -1)
 check("R3 spatial parity P = diag(1,-1,-1,-1) does not give TetB: Tr(P Lambda) = -1 and the graded trace of P Lambda is 1, not 13; "
       "only the total inversion -1 gives 1 - 4 + 16 = 13",
@@ -222,3 +233,5 @@ check("R8 the NP dyad normalisation: epsilon(h_0, h_1) = det[h_0 h_1] = -2, so t
       sp.Matrix.hstack(hcol[0], hcol[1]).det() == -2)
 
 print(f"\n{sum(ok)}/{len(ok)} checks passed")
+if not all(ok):
+    raise SystemExit(1)

@@ -206,7 +206,7 @@ PASS graded repaired S4 action agrees with connection (3, 2, 1, 0)
 PASS repaired signed action obeys group law for all 24^2 permutations and 64 addresses
 PASS nontrivial face-preserving A4 equivariant relabeling of incident family
 PASS full 64x64 tree transform: B B^T = 64 I exactly
-PASS full tree has 21 nodes and 63 noncommon rows
+PASS full tree has 21 nodes, 63 details and root coefficient eight times the mean
 PASS physical prefix orbits depth 1: 2
 PASS physical prefix orbits depth 2: 6
 PASS physical prefix orbits depth 3: 22

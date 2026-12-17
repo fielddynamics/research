@@ -6,7 +6,7 @@
 
 ---
 
-This folder holds a five-page proof with one figure, and a script that checks every step (41 checks, exact algebra). It was revised after an internal referee-style review ([`referee_review.md`](referee_review.md)); the first version was titled *G's Graded Operator Is a Null Rotation*. The archive derives Newton's constant as G = (17/13) α²¹ ħc/m_e² from a graded operator on blocks of size 1, 4 and 16 ([`g_matrix_synthesis.md`](../../research/g_from_topology/g_matrix_synthesis.md)). Its diagram, [`g_three_sierpinski_blocks.html`](../../research/g_from_topology/g_three_sierpinski_blocks.html), draws those blocks as Sierpiński triangles. The proof works out what those blocks are.
+This folder holds a standalone proof with one figure and 43 computational checks. It was revised after an internal referee-style review ([`referee_review.md`](referee_review.md)); the first version was titled *G's Graded Operator Is a Null Rotation*. The archive proposes the conditional expression G = (17/13) α²¹ ħc/m_e² from a graded operator on blocks of size 1, 4 and 16 ([`g_matrix_synthesis.md`](../../research/g_from_topology/g_matrix_synthesis.md)). Its diagram, [`g_three_sierpinski_blocks.html`](../../research/g_from_topology/g_three_sierpinski_blocks.html), draws those blocks as Sierpiński triangles. The proof works out what those blocks are.
 
 ![G's graded operator as Sierpiński blocks, the Hadamard factorisation, and the null rotation](g_null_rotation_figure.png)
 
@@ -37,7 +37,9 @@ The operator is a null rotation only at TetA. The three states are:
 |---|---|---|
 | TetA, s = +1 | the null rotation acting on scalar, vector and tensor | 21 |
 | TetB, s = −1 | the same rotation composed with the total inversion −1 (time and space reversed together) | 13 |
-| Field Origin, s = 0 | their average: the part even under −1 | 17 = (21 + 13)/2 |
+| Field Origin, s = 0 | ρ(Λ) Π₊, the even projection followed by the induced null rotation | 17 = (21 + 13)/2 |
+
+Only Π₊ is a projection. On rank two, M₀ acts as the invertible, nonidentity block S₄, so M₀² ≠ M₀. Its trace is still 17.
 
 - **TetB is not spatial parity.** Spatial parity would give a graded trace of 1, not 13. Only the total inversion reproduces TetB. Whether GFD's TetA ↔ TetB exchange should be read as this inversion on the frame's vector block is left open.
 - **χ = 4 doesn't single out null rotations.** It also holds for the identity and for some elements that combine a boost with a rotation. Among Lorentz transformations whose 2×2 matrix has a real trace, it holds exactly for ±1 and the null rotations.
@@ -59,18 +61,18 @@ The Sierpiński chains split each block without changing its size:
 | 16, symmetric part (the 10 GR keeps) | 5 + 3 + 1 + 1 |
 | 16, antisymmetric part (the 6, torsion-type) | 3 + 3 |
 
-These are the pieces of a symmetric tensor (a metric) and of a 2-form.
+These are the pieces of a symmetric tensor and a 2-form. A torsion field also requires a vector index and a connection.
 
-## Result 6: the tetrad frame is the same read (Theorem 7)
+## Result 6: the tetrad frame and the binary Walsh operator (Theorem 7)
 
 The archive's tetrad frame ([`hadamard-cube-frame/`](../hadamard-cube-frame/)) is a row of ones over the four TetA corners.
-- **It is the 4-block's read.** The frame is exactly H₂ ⊗ H₂ with two rows exchanged: the Walsh–Hadamard read on G's 4-block.
+- **Row order matters.** Write R for the exchange of rows 01 and 10. For the tip-labelled frame e, R e = H₂ ⊗ H₂. Their unscaled traces are Tr(e) = 4 and Tr(R e) = 0.
 - **So it factors through the null rotation:** frame = (row swap) · S · diag((−2)^popcount) · Sᵀ.
-- **One matrix, two roles.** As an operator on the 4-block it is a Lorentz transformation, the rotation by π. As four legs read in (t, x, y, z), it is not a Lorentz structure: each leg has norm −2.
+- **Normalisation and action.** In the fixed bit basis, R e/2 sends (t, x, y, z) to (t, z, −y, x), a proper half-turn. Using e/2 instead transposes the output, so (t, x, y, z) goes to (t, z, y, x), a reflection. Read directly in spacetime coordinates, each unscaled column of e has squared interval −2 in the (+, −, −, −) convention.
 
 ## Result 7: the legs are a Newman–Penrose null tetrad (Theorem 8)
 
-Read the frame's two bits as spinor indices. Each leg is then an outer product h_a h_bᵀ of two columns of H₂, so every leg is null:
+Read the two bits of the unscaled binary matrix R e as spinor indices. Each leg is then an outer product h_a h_bᵀ of two columns of H₂, so every leg is null:
 
 | Leg | Minkowski components | Kind |
 |---|---|---|
@@ -111,7 +113,7 @@ Minor points:
 
 | File | Contents |
 |---|---|
-| [`g_null_rotation.pdf`](g_null_rotation.pdf) | The proof, five pages, Theorems 1–8 and Figure 1 |
+| [`g_null_rotation.pdf`](g_null_rotation.pdf) | The proof, Theorems 1–8 and Figure 1 |
 | [`referee_review.md`](referee_review.md) | The internal referee-style review and the response to each point |
 | [`g_null_rotation.tex`](g_null_rotation.tex) | LaTeX source (IOP journal class, included) |
 | [`g_null_rotation_figure.png`](g_null_rotation_figure.png) | Figure 1 |
@@ -121,7 +123,7 @@ Minor points:
 
 ```bash
 pip install sympy mpmath
-python verify_g_null_rotation.py      # 41/41
+python verify_g_null_rotation.py      # 43/43
 python make_figure.py                 # needs numpy, matplotlib
 pdflatex -interaction=nonstopmode g_null_rotation.tex
 ```

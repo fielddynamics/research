@@ -158,7 +158,12 @@ def tree_row(r,x):
     return 1
 B=[[tree_row(r,x) for x in X] for r in X]
 check('full 64x64 tree transform: B B^T = 64 I exactly',all(sum(a*b for a,b in zip(B[i],B[j]))==64*(i==j) for i,j in product(range(64),repeat=2)))
-check('full tree has 21 nodes and 63 noncommon rows',1+4+16==21 and sum(r!=(0,0,0) for r in X)==63)
+# The all-common path applies the normalised first row at each level.
+# Compare every input coefficient with the scaled tree and the mean row.
+common = [F(H[0][i]*H[0][j]*H[0][k], 8) for i,j,k in X]
+check('full tree has 21 nodes, 63 details and root coefficient eight times the mean',
+      1+4+16 == 21 and sum(r!=(0,0,0) for r in X)==63
+      and common == [F(v, 8) for v in B[X.index((0,0,0))]] == [8*F(1,64)]*64)
 cyc=(0,2,3,1)
 for n,expected in [(1,2),(2,6),(3,22)]:
     P=set(product(range(4),repeat=n)); o=0

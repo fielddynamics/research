@@ -97,7 +97,11 @@ The repaired action is an algebraic construction, not a law for the reflection o
 A four-way orthogonal tree provides a reversible read of the sixty-four addresses with twenty-one internal readers, sixty-three details and one common mode. Under a physical threefold rotation, the invariant detail ranks are $1,4,16$. Ordered cube-corner pairs do not admit a rotation-equivariant bijection to these geometric addresses.
 \end{theorem}
 \begin{proof}
-At each node apply the normalized four-point Hadamard matrix $h=H_4/2$, retaining one common mode and three details. The root, four intermediate nodes and sixteen fine nodes give $1+4+16=21$ readers. Orthogonality of the local blocks gives an orthogonal product and hence an inverse. The detail counts from coarse to fine are $3,12,48$, and the remaining scalar is the uniform mean.
+At each node apply the normalized four-point Hadamard matrix $h=H_4/2$, retaining one common mode and three details. The root, four intermediate nodes and sixteen fine nodes give $1+4+16=21$ readers. Orthogonality of the local blocks gives an orthogonal product and hence an inverse. The detail counts from coarse to fine are $3,12,48$. Each common row divides its sum by two. After three levels the common coefficient is
+\[
+ c_0=2^{-3}\sum_{i=1}^{64} b_i=8\bar b,
+ \qquad \bar b=\frac{1}{64}\sum_{i=1}^{64}b_i .
+\]
 
 The physical three-cycle fixes one face label. Its simultaneous action on depth-$k$ prefixes has one fixed word for $k\ge1$ and otherwise triples. Burnside's lemma gives invariant prefix dimensions $1,2,6,22$ at depths $0,1,2,3$. Their successive differences are $1,4,16$. In contrast, the physical body-diagonal rotation of the eight cube corners has two fixed corners, so on ordered pairs it fixes four of sixty-four pairs. The pair invariant dimension is $(64+4+4)/3=24$, different from $22$. An equivariant bijection would preserve the fixed-point count, which proves the obstruction.
 \end{proof}
