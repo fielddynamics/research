@@ -1,6 +1,6 @@
 # Proof 35 · A Hadamard cycle for the gravitational coupling
 
-[Five-page proof](GFD-Proof-35.pdf) · [The Tetrix and the Walsh basis](GFD-Proof-35-Notes.pdf) · [LaTeX](proof.tex) · [Python verifier](verify_gravity.py) · [56 original checks](verification.txt) · [19 supplementary checks](referee_checks.txt) · [10 revision checks](revision2_checks.txt) · [Review and revision notes](REFEREE_REVIEW.md)
+[Proof and conditional comparison](GFD-Proof-35.pdf) · [The Tetrix and the Walsh basis](GFD-Proof-35-Notes.pdf) · [LaTeX](proof.tex) · [Python verifier](verify_gravity.py) · [56 original checks](verification.txt) · [19 supplementary checks](referee_checks.txt) · [10 revision checks](revision2_checks.txt) · [Review and revision notes](REFEREE_REVIEW.md)
 
 [Illustrated guide to the reversible transform](guide/Hadamard-Guide.pdf) · [Interactive Walsh lab](guide/Hadamard-Lab.html) · [Guide source and checks](guide/)
 
@@ -63,7 +63,9 @@ $$
 G_{\rm tree}=\frac{17}{13}\alpha^{21}\frac{\hbar c}{m_e^2}.
 $$
 
-The proof derives the finite response and the implication for the specified scalar action. It leaves open the physical selection of this cycle, the coupling to matter and the electromagnetic calibration. It uses no fitted value of $G$, loop correction, nuclear mass table or assumed filling time. A mass distribution and a universal coupling serve different roles.
+The proof derives the finite response and the implication for the specified scalar action. It leaves open the physical selection of this cycle, the coupling to matter and the electromagnetic calibration. Theorem 4 uses no fitted value of $G$ or loop correction.
+
+Section 7 tests a [separate hypothesis](../../research/g_from_topology/synthesis_one_loop_G.md) suggested by the tree-level residual. The [Schwinger term](https://doi.org/10.1103/PhysRev.73.416) belongs to the electron’s magnetic anomaly. Applying the factor $1+\alpha/(2\pi)$ once to the complete gravitational coefficient gives $6.67421905\times10^{-11}$ in SI units, 12.13 ppm below the 2022 CODATA value. Deriving that coefficient for gravity remains open. The [comparison script](verify_one_loop.py) checks the arithmetic and the first-order condition on the source coupling and stiffness.
 
 ## Reproduce
 
@@ -73,10 +75,11 @@ Use Python 3.10 or later with SymPy and a LaTeX installation with TikZ and the s
 python -B verify_gravity.py
 python -B verify_referee.py
 python -B verify_revision2.py
+python -B verify_one_loop.py
 pdflatex -jobname=GFD-Proof-35 proof.tex
 pdflatex -jobname=GFD-Proof-35 proof.tex
 pdflatex -jobname=GFD-Proof-35-Notes notes.tex
 pdflatex -jobname=GFD-Proof-35-Notes notes.tex
 ~~~
 
-The three scripts run **85 exact checks** in all. The [Revision 2 verifier](verify_revision2.py) imports the guide’s sign table and checks the two label conventions. The [guide](guide/README.md) also has a separate verifier and build instructions. The [supplementary verifier](verify_referee.py) imports field operations from the original script and reconstructs the mask independently from its recurrence. No Lean formalization is included. The checks concern mathematical identities and counterexamples. They contain no observational test of gravity.
+The first three scripts run **85 exact checks** in all. The [Revision 2 verifier](verify_revision2.py) imports the guide’s sign table and checks the two label conventions. The [guide](guide/README.md) also has a separate verifier and build instructions. The [supplementary verifier](verify_referee.py) imports field operations from the original script and reconstructs the mask independently from its recurrence. No Lean formalization is included. The checks concern mathematical identities and counterexamples. They contain no observational test of gravity.

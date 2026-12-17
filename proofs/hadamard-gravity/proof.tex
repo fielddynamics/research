@@ -255,9 +255,38 @@ Comparing with $-G_{\rm eff}m_1m_2/r$ and applying Theorem 2 proves the first fo
 \sub{What would distinguish a physical mechanism?}
 The geometry allows $T=I$, $T=tI$ with $0<t<1$, or a blocked channel, giving returns $1,t^{42},0$. Under the source law a measured $G$ fixes only the geometric mean. Equal intensities at $\alpha$ predict $y_k=4\alpha$ at every shift. The routing, source law and electromagnetic scale each require independent physical evidence.
 
+\newpage
+\pdfbookmark[0]{Testing a proposed one-loop factor}{oneloop}
+\sub{7 \quad Testing a proposed one-loop factor}
+
+Theorem 4 ends at tree level. With the \href{https://physics.nist.gov/cuu/Constants/}{2022 CODATA} central values $\alpha^{-1}=137.035999177$ and $m_e=9.1093837139\times10^{-31}\,\mathrm{kg}$ it gives $G_{\rm tree}\simeq6.66647654$ in units of $10^{-11}\,\mathrm{m^3\,kg^{-1}\,s^{-2}}$. The recommended value in those units is $6.67430\pm0.00015$. The fractional increase needed to reach its centre is $G_{\rm CODATA}/G_{\rm tree}-1\simeq0.00117355$.
+
+\textbf{Origin of the hypothesis.} In quantum electrodynamics the electron's magnetic anomaly $(g_e-2)/2$ has leading term $\delta=\alpha/(2\pi)\simeq0.00116141$. Schwinger calculated this term for the electron's electromagnetic interaction. The electron's $g_e$ is distinct from the scalar coupling $g$ in Section 6. The loop here refers to a virtual photon in a quantum calculation. One traversal of the 21 Walsh directions gives the tree product alone.
+
+The \href{https://github.com/fielddynamics/research/blob/97201883a44d97a5f4626c75abdaf72c29262c57/research/g_from_topology/synthesis_one_loop_G.md}{Field Origin proposal} writes $\delta=(2/17)(17\alpha)/(4\pi)$. The same cancellation works with any nonzero weight $w$ in place of 17. This identity by itself selects neither the weight nor the interaction.
+
+\textbf{Conditional calculation.} Keep the kernel and reference mass of Section 6 fixed. Let $g_0^2/\kappa_0=\mathcal B(T)$ at tree level with the assumed geometric mean $\alpha$. Suppose the only changes at first order are
+\[
+ g=g_0(1+a\delta),\qquad \kappa=\kappa_0(1+b\delta)
+\]
+up to terms of order $\delta^2$. The interaction energy derived above gives
+\[
+ \frac{G_{\rm eff}}{G_{\rm tree}}
+ =\frac{g^2}{g_0^2}\frac{\kappa_0}{\kappa}
+ =1+(2a-b)\delta+O(\delta^2).
+\]
+Thus the proposed correction requires $2a-b=1$. Correcting each matter vertex by $1+\delta$ at fixed stiffness would instead give $2a-b=2$. Assuming the unit coefficient and retaining only first order gives
+\[
+ G_{\rm trial}=G_{\rm tree}\left(1+\frac{\alpha}{2\pi}\right)
+ \simeq 6.67421905
+\]
+in the same units. This is $12.13$ parts per million below the recommended value, or $0.54$ of its quoted standard uncertainty. The comparison motivated the hypothesis. An independent derivation would have to calculate the coefficient from the field dynamics without using the measured $G$.
+
 \sub{Sources and checks}
 \small
+\textbf{One-loop comparison.} J. Schwinger, \href{https://doi.org/10.1103/PhysRev.73.416}{\emph{On Quantum-Electrodynamics and the Magnetic Moment of the Electron}}, Phys.\ Rev.\ \textbf{73} (1948), 416--417. Run \texttt{verify\_one\_loop.py} to check the expansion and numerical comparison.
+
 \textbf{Repository dependencies.} \repo{hadamard-cube-frame}{Proof 4} supplies the frame, \repo{g-null-rotation}{Proof 12} the triangular factorization in the companion notes, \repo{recursive-field-closure-response}{Proof 26} (Theorems 3--8 and 11) the scalar model and \repo{hadamard-vortex-return}{Proof 31} (\S5) the wiring. For the cycle see J. Singer, \emph{A theorem in finite projective geometry and some applications to number theory}, Trans.\ Amer.\ Math.\ Soc. \textbf{43} (1938), 377--385.
 
-\textbf{Reproduction.} Run \texttt{verify\_gravity.py}, \texttt{verify\_referee.py} and \texttt{verify\_revision2.py}. The 85 Python checks use SymPy to verify finite algebra, counterexamples and the conditional energy formula. The physical hypotheses remain open. No Lean formalization is included.
+\textbf{Reproduction.} Run \texttt{verify\_gravity.py}, \texttt{verify\_referee.py} and \texttt{verify\_revision2.py}. Those 85 checks use SymPy to verify finite algebra, counterexamples and the conditional energy formula. The physical hypotheses remain open. No Lean formalization is included.
 \end{document}
