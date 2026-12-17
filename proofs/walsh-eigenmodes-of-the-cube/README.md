@@ -56,10 +56,10 @@ This is the cube's version of the standard s–f and p–d mixing of tetrahedral
 
 | Roots used | What it reads |
 |---|---|
-| one (TetA alone) | four modes, 1 and x, y, z: on the null cone, time and the three directions of space, TetA's 3+1 |
+| one (TetA alone) | four independent sums of paired Walsh coefficients |
 | both (field closure) | all eight modes |
 
-The four modes one root confuses with these are the bivector modes and the chamber sign. They are also the four the metric cannot see.
+Pair 1 with xyz, x with yz, y with xz and z with xy. Divide each chamber sum and each frame component by four. TetA gives the sum of the two coefficients in each pair and TetB gives their difference. Half the sum and half the difference of those readings separate the two coefficients. The partners xyz, yz, xz and xy are the four modes the metric readout cannot see.
 
 Under field closure the work splits cleanly:
 - **Scalars:** the two chamber sums read 1 and xyz, and give μ.
@@ -105,7 +105,7 @@ The [`lean/`](lean/) folder proves the note in [Lean 4](https://lean-lang.org) w
 - **Result 3.**
   - Every symmetric linear readout is proved to be built from the two chamber sums and the two frames.
   - Closure is proved to be the frame ignoring the constant mode.
-  - One root is proved to read only four modes. Field closure is proved to read all eight: the sums read 1 and xyz, the frames read the six T₂ modes.
+  - One chamber gives four independent combinations of eight coefficients. Field closure is proved to read all eight: the sums read 1 and xyz, the frames read the six T₂ modes.
 - **Result 4.** μ is proved to be the TetA share, unchanged by any T₂ mode. Parseval and the contraction of the spread are proved, and so is the inward update's fixed point.
 - **Result 5.** Both readings of μ are proved, with the exchange x → 1/x. The two readings are proved to agree only at x = 1.
 

@@ -38,7 +38,7 @@
 
 \affil{Field Dynamics Research}
 
-\ead{stephen@fielddynamics.org}
+\email{stephen@fielddynamics.org}
 
 \begin{abstract}
 The eight Walsh functions $1, x, y, z, yz, xz, xy, xyz$ on the corners of
@@ -53,9 +53,9 @@ on the cube's corners exactly when TetA and TetB are alike; otherwise $1
 \leftrightarrow xyz$ and $x \leftrightarrow yz$, $y \leftrightarrow xz$, $z
 \leftrightarrow xy$ mix, with angles in closed form, and in the whole
 cube, with its Field Origin, the pairing holds mode by mode. The cube's
-vortices are made of $T_2$ modes. Among linear symmetric readouts of the eight corner states, one
-root reads half of the spectrum, the four modes that are time and space on
-the null cone, and field closure, with both roots active, reads all of it:
+vortices are made of $T_2$ modes. One chamber recovers four independent combinations
+of the eight Walsh coefficients. Together the chambers separate
+all eight coefficients through linear symmetric readouts. The
 scalars read $1$ and $xyz$ and give $\mu$, and the two frames read the six
 $T_2$ modes. Letter~1's closure $\sum v_i = 0$ is the same equation as the
 frame's blindness to the constant mode. In the archive's oscillator node,
@@ -278,14 +278,15 @@ These are readouts of the eight corner states.
   bordering row of ones and, on the null cone, the time
   direction~\cite{NelsonHadamard, NelsonCoupling}. With $T_d$ it also
   follows from the orbit sum, since the legs are one $T_d$-orbit and $T_d$
-  fixes no nonzero vector. $R_A$ is injective on the sum-zero modes.
+  fixes no nonzero vector. On amplitudes supported on TetA, $R_A$ is injective on the
+  three-dimensional subspace $S_A=0$.
 \item[(iii)] One root: TetA's readouts $S_A, R_A$ have rank 4 on the eight
   corners and cannot tell $w_S$ from $w_{\bar S}$ ($\bar S$ the
-  complement), the collapse on one tetrahedron~\cite{NelsonHadamard}. They
-  read four modes, $1$ and $x, y, z$, which on the null cone are time and
-  the three directions of space, TetA's $3+1$~\cite{NelsonCoupling}; the
-  bivector modes and the chamber sign, which they confuse with these, are
-  also the four the metric cannot see.
+  complement), the collapse on one tetrahedron~\cite{NelsonHadamard}. The
+  four patterns $1,x,y,z$ restrict to a basis on TetA, corresponding
+  to time and three spatial directions on the null cone~\cite{NelsonCoupling}.
+  Their partners $xyz,yz,xz,xy$ have the same restrictions and span
+  the kernel of the metric readout on the eight null directions.
 \item[(iv)] Field closure: $(S_A, S_B, R_A, R_B)$ is an invertible readout
   of all eight corners. $S_A, S_B$ read exactly $1$ and $xyz$; $R_A, R_B$
   read exactly the six $T_2$ modes. The $T_d$-equivariant linear readouts
@@ -306,11 +307,24 @@ The metric's kernel on the null directions is grades 2 and
 linear equations.
 \end{proof}
 
-So a readout that uses one root reads half of the Walsh spectrum, the
-$3+1$ part, and field closure is what makes the reading complete. $\mu =
-S_A/(S_A + S_B)$ cannot be formed from TetA alone: an amplitude supported
-on TetA and the constant amplitude have the same TetA readouts and $\mu =
-1$, $\frac12$. The division into two sectors is a property of
+To see what one chamber recovers, write $c_S=\tfrac18\sum_v
+w_S(v)\psi(v)$. Each complementary pair satisfies
+$w_{\bar S}=xyz\,w_S$. For $S=1,x,y,z$, the corresponding
+entry of $(S_C,R_C)/4$ is therefore
+\[
+  \begin{cases}
+    c_S+c_{\bar S} & C=A,\\
+    c_S-c_{\bar S} & C=B.
+  \end{cases}
+\]
+One chamber gives four independent combinations of the eight
+coefficients. Adding and subtracting the two readings for each
+pair and dividing by two recovers both coefficients.
+
+For $S_A+S_B\ne0$, the raw share $\mu=S_A/(S_A+S_B)$ cannot be
+formed from TetA alone. Its indicator and the constant function
+$1$ have the same TetA readings but shares $1$ and $1/2$.
+The division into two sectors is a property of
 \emph{linear} readouts: a quadratic invariant, such as $\lvert
 R_A\psi\rvert^2$, is a scalar that reads the $T_2$ modes. And it concerns
 the eight corner \emph{states}: in GFD field closure reads the 64 ordered
@@ -422,10 +436,9 @@ represents, not about $\mu$.
 The cube's corners hold the Walsh standing waves exactly when TetA and
 TetB are alike, and in rotated pairs when they differ; in the whole cube
 the pairing holds mode by mode. The cube's vortices are made of $T_2$
-modes. Among
-linear symmetric readouts of the corner states, one root reads half of the
-spectrum, the $3+1$ part, and field closure reads all of it, in two
-sectors: the scalars read $1$ and $xyz$ and give $\mu$; the frames read the
+modes. A single chamber gives four independent combinations of the
+eight Walsh coefficients. Together the chambers separate them all.
+Among linear symmetric readouts, the scalars read $1$ and $xyz$ and give $\mu$; the frames read the
 six $T_2$ modes. The node's closure rule sees the rest only through the
 total Walsh weight.
 \end{remark}

@@ -64,7 +64,7 @@ The original note is [`supplementary_scheme_proof.tex`](../../papers/letter-1-te
 - Adds the two caveats above: same shape, and future-pointing frames.
 - Tightens "four points with constant pairwise inner product" to "four unit vectors with common pairwise inner product $-1/3$", the hypothesis the regular-tetrahedron result actually needs.
 
-**Both schemes are necessarily present** ("Both Components" in the original)
+**Both orientations solve the same metric equation** ("Both Components" in the original)
 - Adds the reason the metric cannot choose, $(\det e)^2 = \kappa$, and the list of quantities that agree on both.
 - Changes "there is no consistent way to retain one component and discard the other" to the exact statement: retaining one is consistent, but it replaces the tetrad equation with the system $g = e^T\eta\,e$, $\det e = +\sqrt\kappa$, whose second equation the metric does not contain, just as $x = +\sqrt a$ is not $x^2 = a$. The stronger wording could be refuted by pointing at general relativity itself, which does retain one.
 - Corrects the convention. The original identified root selection with choosing the signature convention $(-,+,+,+)$ or $(+,-,-,-)$. That choice flips $\eta$ as a whole, leaves the Lorentz group unchanged and selects nothing. The convention that keeps one component is the restriction to the proper orthochronous group, and the revision says so, keeping the original's sentence that it is "a valid computational choice" and that "the scheme itself contains both".

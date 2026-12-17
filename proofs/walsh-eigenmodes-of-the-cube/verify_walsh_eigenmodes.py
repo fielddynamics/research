@@ -359,10 +359,15 @@ RA = sp.Matrix([[s[d] if s in TETA else 0 for s in CORNERS] for d in range(3)])
 RB = sp.Matrix([[s[d] if s in TETB else 0 for s in CORNERS] for d in range(3)])
 one_root = sp.Matrix.vstack(SA_row, RA); both = sp.Matrix.vstack(SA_row, SB_row, RA, RB)
 Wmat = sp.Matrix.hstack(*[W[S] for S in SUBSETS])
-check("Theorem 3(iii), one root: TetA's readouts (its sum S_A and its frame) have rank 4 on the 8 corners, kill "
-      "every amplitude on TetB and cannot tell w_S from its complement (the collapse of the Hadamard cube frame "
-      "proof); they read the four modes 1, x, y, z (time and space on the null cone), half of the spectrum",
-      one_root.rank() == 4 and all(one_root * W[S] == one_root * W[tuple(sorted(set(range(3)) - set(S)))] for S in SUBSETS))
+# Columns are ordered by complementary pairs, with the first members first.
+first = [(), (0,), (1,), (2,)]
+partners = [(0,1,2), (1,2), (0,2), (0,1)]
+basis = sp.Matrix.hstack(*[W[s] for s in first + partners])
+other_root = sp.Matrix.vstack(SB_row, RB)
+check("Theorem 3(iii): after division by four TetA reads four sums of paired coefficients and TetB reads their differences",
+      one_root.rank() == 4 and other_root.rank() == 4
+      and one_root * basis / 4 == sp.eye(4).row_join(sp.eye(4))
+      and other_root * basis / 4 == sp.eye(4).row_join(-sp.eye(4)))
 check("Theorem 3(iv), field closure (both roots active): S_A, S_B and the TetA and TetB frames together form an "
       "invertible 8 x 8 readout, so they read all eight Walsh functions; S_A, S_B read exactly 1 and xyz, and "
       "the two frames exactly the six T2 modes",
