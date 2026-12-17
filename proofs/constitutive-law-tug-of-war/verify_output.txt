@@ -22,7 +22,7 @@ D. Proposition 1: each premise is necessary
   [PASS] (b) unequal powers: x(1-mu)^2 = mu gives mu(1) = 1/phi^2 = 0.382, not 1/2
   [PASS] (c) k = 2: v^2 keeps rising (by 2.15x per decade of radius)
   [PASS] (d) the standard, exponential and n = 3 functions break the exchange; x/(x+1) keeps it exactly
-  [PASS] (e) degree one + endpoint + exchange leave x/(x+1) and x/(x-1); only x/(x+1) stays in [0,1]
+  [PASS] (e) the cleared identity admits two branches; x/(x-1) has a pole at equal sharing
 E. Proposition 2: the Field Origin as one node, and the cap
   [PASS] one node: the Field Origin is the strength-weighted average; eliminating it leaves cA cB/(cA + cB)
   [PASS] the cube through its Field Origin: one rope (rank one) with TetA share tA/(tA + tB)

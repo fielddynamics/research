@@ -164,7 +164,7 @@ def omega_counter(X, cc):
     return X * np.exp(cc * t * np.exp(-t * t))
 
 
-ok = True
+ok = 1 - 2 * 0.3 / math.e > 0
 xs = np.logspace(-6, 6, 4001)
 for cc in (0.3, -0.3, 0.6):
     Om = omega_counter(xs, cc)
@@ -195,8 +195,9 @@ for sol in sp.solve(coeffs, [pq, qq, rq, tq], dict=True):
     free = sorted(mm.free_symbols - {x}, key=str)
     for e in sp.solve(sp.Eq(mm.subs(x, 0), 0), free[0]):
         laws.add(sp.simplify(mm.subs(free[0], e)))
-check("(e) degree one + endpoint + exchange leave x/(x+1) and x/(x-1); only x/(x+1) stays in [0,1]",
-      laws == {x / (x + 1), x / (x - 1)})
+check("(e) the cleared identity admits two branches; x/(x-1) has a pole at equal sharing",
+      laws == {x / (x + 1), x / (x - 1)} and sp.limit(x / (x - 1), x, 1, dir="+") == sp.oo
+      and law(sp.Integer(1)) == sp.Rational(1, 2))
 
 # ======================================================================== E
 print("E. Proposition 2: the Field Origin as one node, and the cap")

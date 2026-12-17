@@ -38,7 +38,7 @@
 
 \affil{Field Dynamics Research}
 
-\ead{stephen@fielddynamics.org}
+\email{stephen@fielddynamics.org}
 
 \begin{abstract}
 In Gravity Field Dynamics the constitutive law $\mu(x) = x/(x+1)$, with
@@ -99,7 +99,7 @@ time.
 \begin{lemma}[Two teams]\label{lem:teams}
 Let a state on the cube's eight corners have the tetrahedral symmetry
 $T_d$. Then it holds one value $w_A$ on TetA's four corners and one value
-$w_B$ on TetB's, and
+$w_B$ on TetB's. For nonnegative weights with $w_A+w_B>0$,
 \begin{enumerate}
 \item[(i)] its TetA share is $\mu = w_A/(w_A + w_B)$;
 \item[(ii)] the ratio of its $xyz$ and constant Walsh coefficients is
@@ -205,7 +205,7 @@ $k = 1$.
 Each premise is necessary.
 \begin{enumerate}
 \item[(a)] Without (S), a law can keep the exchange, both MOND limits
-  and monotonicity, and still differ from $x/(x+1)$: for $c \ne 0$ the
+  and monotonicity, and still differ from $x/(x+1)$. For $c=3/10$ the
   odds
   \[\Omega = x\exp\bigl(c\,t\,e^{-t^2}\bigr),\qquad t = \ln x,\]
   do all of this.
@@ -215,23 +215,31 @@ Each premise is necessary.
   $v^2 \propto r^{1/3}$.
 \item[(d)] The standard function $x/\sqrt{1+x^2}$ and the exponential
   function $1 - e^{-x}$ break the exchange.
-\item[(e)] Degree one, $\mu(0) = 0$ and the exchange leave two branches,
-  $x/(x+1)$ and $x/(x-1)$, and only the first stays in $[0,1]$.
+\item[(e)] For a nonconstant fractional-linear share vanishing at zero,
+  the cleared exchange identity gives two formal branches, $x/(x+1)$
+  and $x/(x-1)$. The second has a pole at $x=1$ and cannot be a
+  share on the positive axis.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(a) $\ln\Omega - t$ is odd in $t$, which is (X), and vanishes as
-$t \to \pm\infty$, which gives both limits. (b) and (d) follow because (X)
+(a) $\ln\Omega - t$ is odd in $t$, which gives (X), and vanishes as
+$t \to \pm\infty$, which gives both limits. The derivative of
+$\ln\Omega$ with respect to $t$ is $1+c(1-2t^2)e^{-t^2}$.
+Since $u e^{-u}\leq 1/e$ for $u\geq0$, this is at least
+$1-2c/e>0$ for the chosen $c$. Hence the share increases.
+At $t=1$ the odds differ from $x$. (b) and (d) follow because (X)
 forces $\mu(1) = 1/2$, while these laws give $1/\varphi^2$, $1/\sqrt2$ and
-$1 - e^{-1}$. (c) is Theorem~\ref{thm:k}. (e) is the coefficient
-comparison of the degree-one relation.
+$1 - e^{-1}$. (c) is Theorem~\ref{thm:k}. For (e), write $\mu=ax/(1+bx)$ with $a\ne0$.
+Clearing denominators in $\mu(x)+\mu(1/x)=1$ gives
+$a=b$ and $2ab=1+b^2$, hence $a=b=\pm1$.
+Only the positive choice defines a share for all $x>0$.
 \end{proof}
 
 Item (b) is worth stating plainly. The bound-state law is not wrong; it
 describes a self-sourcing field, which couples in both directions, and the
 proposition shows that such a field cannot be exchange-symmetric. The
-11.8\% gap between $1/2$ and $1/\varphi^2$ at $x = 1$, which the
+gap of 11.8 percentage points between $1/2$ and $1/\varphi^2$ at $x = 1$, which the
 synthesis~\cite{NelsonSynth} proposes as a test with SPARC~\cite{SPARC}, is
 therefore a test of the exchange itself.
 
@@ -240,22 +248,25 @@ therefore a test of the exchange itself.
 \begin{proposition}\label{prop:node}
 Between the two teams the following hold.
 \begin{enumerate}
-\item[(i)] A single node between two teams, in balance
+\item[(i)] For $c_A+c_B>0$, a single node between two teams, in balance
   $c_A(V_A - V_O) + c_B(V_B - V_O) = 0$, sits at their weighted average
   $V_O = (c_AV_A + c_BV_B)/(c_A + c_B)$, and eliminating it leaves the
   series link $c_Ac_B/(c_A+c_B)$.
-\item[(ii)] Each team carries $\mu$ times its own strength:
+\item[(ii)] For $g,a_0>0$ and $\mu=g/(g+a_0)$, each team carries $\mu$ times its own strength, so
   $g = \mu g + \mu a_0$. TetB therefore carries $(1-\mu)g = \mu a_0$, which
   rises with $g$ towards $a_0$ and never reaches it, and the missing pull
   over the visible pull is $a_0/g$.
-\item[(iii)] A swap of strong and weak pulls that commutes with rescaling
-  is $g \mapsto c/g$, and its only fixed pull is $\sqrt c$, which is $a_0$.
+\item[(iii)] If a positive swap satisfies $E(\lambda g)=E(g)/\lambda$
+  for all $\lambda,g>0$, then $E(g)=c/g$. Its only fixed pull
+  is $\sqrt c$, so fixing $a_0$ gives $c=a_0^2$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Each item is a line of algebra; for (iii), set the scale equal to $g$ in
-$E(\lambda g) = E(g)/\lambda$.
+For (i), solve for $V_O$ and substitute into $c_A(V_A-V_O)$.
+For (ii), the derivative of $ga_0/(g+a_0)$ is $a_0^2/(g+a_0)^2>0$.
+For (iii), take a reference pull $g_*$ and set $\lambda=g/g_*$.
+Then $c=g_* E(g_*)$.
 \end{proof}
 
 Item (i) is why the Field Origin matters. If the two chambers meet only
@@ -280,7 +291,7 @@ the quiet one is
 \end{equation}
 
 \begin{theorem}\label{thm:decode}
-At every radius,
+At every radius with $r,g,g_{\rm bar},G,a_0>0$,
 \begin{equation}
   \frac{M_{\rm dec}}{M_{\rm phot}} = \frac{g + w}{g + a_0},\qquad
   \frac{\Delta M}{M_{\rm phot}} = \frac{w - a_0}{g + a_0}.
@@ -309,8 +320,8 @@ solar system.
 \section*{The vortex}
 
 \begin{proposition}\label{prop:vortex}
-Three exact solutions of the Navier--Stokes equations describe a drained
-vortex.
+The Burgers and Lamb--Oseen solutions of the Navier--Stokes
+equations give the following vortex profiles and scaling law.
 \begin{enumerate}
 \item[(i)] (Burgers~\cite{Burgers1948}.) With inflow $u_r = -\alpha r/2$
   and axial outflow $u_z = \alpha z$, the vorticity

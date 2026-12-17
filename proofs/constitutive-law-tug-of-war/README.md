@@ -8,7 +8,7 @@
 
 ---
 
-This folder holds a four-page proof, a script that checks every statement in it (42 checks), and a Lean formalisation that proves its algebraic and geometric core. The working notes it grew from, with 85 finer tests, are in [`research/constitutive-law-u(x)/`](../../research/constitutive-law-u(x)/). This page explains the proof the way a textbook on vortices would explain a drain: first the picture, then the equations, and then what the equations allow us to measure.
+This folder holds a four-page proof, a verification script (42 checks), and a Lean formalisation that proves its algebraic and geometric core. The working notes it grew from, with 85 finer tests, are in [`research/constitutive-law-u(x)/`](../../research/constitutive-law-u(x)/). This page explains the proof the way a textbook on vortices would explain a drain: first the picture, then the equations, and then what the equations allow us to measure.
 
 ## A tug of war
 
@@ -38,7 +38,7 @@ Theorem 2 gives four conditions that each pick out the rung $k = 1$, and shows t
 
 ## Every premise is necessary
 
-Proposition 1 removes the premises one at a time and exhibits what appears in their place. Without the screening form, a law can respect the exchange and both of Milgrom's limits and still differ from $x/(x + 1)$ by a few per cent. Without equal capacity powers, the exchange fails, and the bound-state law gives a share of $1/\varphi^2 \approx 0.382$ at $x = 1$ instead of one half. That law is not wrong; it describes a field that sources itself and couples in both directions, and the proposition shows that such a field cannot be exchange-symmetric. The 11.8% gap between the two at $x = 1$, which the synthesis proposes as a test against galaxy rotation curves, is therefore a test of the exchange. Without $k = 1$, rotation curves keep rising. And the standard and exponential interpolating functions of the MOND literature both break the exchange.
+Proposition 1 removes the premises one at a time and exhibits what appears in their place. Without the screening form, a law can respect the exchange and both of Milgrom's limits and still differ from $x/(x + 1)$ by a few per cent. Without equal capacity powers, the exchange fails, and the bound-state law gives a share of $1/\varphi^2 \approx 0.382$ at $x = 1$ instead of one half. That law is not wrong; it describes a field that sources itself and couples in both directions, and the proposition shows that such a field cannot be exchange-symmetric. The gap of 11.8 percentage points between the two at $x = 1$, which the synthesis proposes as a test against galaxy rotation curves, is therefore a test of the exchange. At $k = 2$, rotation curves keep rising. And the standard and exponential interpolating functions of the MOND literature both break the exchange.
 
 ## The Field Origin as the knot
 
@@ -82,7 +82,7 @@ The [`lean/`](lean/) folder proves the note in [Lean 4](https://lean-lang.org) w
 - **Theorem 3** is proved in full: the decode identity, and quiet, drive and brake as $w = a_0$, $w > a_0$ and $w < a_0$, together with the decoding letter's formula.
 - **Proposition 3** is proved for the Burgers and Lamb–Oseen vortices, with every derivative computed in Lean.
 
-The counterexample of Proposition 1 (a), whose limits need asymptotic analysis, the branch count of (e) and the Burgers core scaling are checked by the script rather than proved. GitHub re-checks the proof automatically whenever it, or any proof it builds on, changes, and the badge at the top of this page shows the latest result; it is green only if the proof builds with no warnings, no gaps (`sorry`) and only Lean's standard axioms. [`LEAN_AUDIT.md`](LEAN_AUDIT.md) is a referee's guide to the formalisation.
+The counterexample of Proposition 1 (a), whose limits need asymptotic analysis, the branch count of (e) and the Burgers core scaling are checked by the script and outside the Lean formalisation. GitHub re-checks the proof automatically whenever it, or any proof it builds on, changes, and the badge at the top of this page shows the latest result; it is green only if the proof builds with no warnings, no gaps (`sorry`) and only Lean's standard axioms. [`LEAN_AUDIT.md`](LEAN_AUDIT.md) is a referee's guide to the formalisation.
 
 ## Contents
 
@@ -90,7 +90,7 @@ The counterexample of Proposition 1 (a), whose limits need asymptotic analysis, 
 |---|---|
 | [`constitutive_law_tug_of_war.pdf`](constitutive_law_tug_of_war.pdf) | The proof (four pages, including references) |
 | [`constitutive_law_tug_of_war.tex`](constitutive_law_tug_of_war.tex) | LaTeX source |
-| [`verify_constitutive_law_tug_of_war.py`](verify_constitutive_law_tug_of_war.py) | 42 checks of every statement (numpy, scipy, sympy) |
+| [`verify_constitutive_law_tug_of_war.py`](verify_constitutive_law_tug_of_war.py) | 42 checks (numpy, scipy, sympy) |
 | [`verify_output.txt`](verify_output.txt) | The script's output |
 | [`lean/TugOfWar.lean`](lean/TugOfWar.lean) | The Lean 4 formalisation |
 | [`lean/lakefile.toml`](lean/lakefile.toml), [`lean/lean-toolchain`](lean/lean-toolchain), [`lean/lake-manifest.json`](lean/lake-manifest.json) | Project files: Lean 4.36.0, Mathlib v4.36.0, and the six formalisations it imports |
