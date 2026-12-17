@@ -8,7 +8,7 @@
 
 ---
 
-This folder holds a four-page proof, a verification script (42 checks), and a Lean formalisation that proves its algebraic and geometric core. The working notes it grew from, with 85 finer tests, are in [`research/constitutive-law-u(x)/`](../../research/constitutive-law-u(x)/). This page explains the proof the way a textbook on vortices would explain a drain: first the picture, then the equations, and then what the equations allow us to measure.
+This folder holds the complete proof, a verification script (42 checks), and a Lean formalisation that proves its algebraic and geometric core. The working notes it grew from, with 85 finer tests, are in [`research/constitutive-law-u(x)/`](../../research/constitutive-law-u(x)/). This page explains the proof the way a textbook on vortices would explain a drain: first the picture, then the equations, and then what the equations allow us to measure.
 
 ## A tug of war
 
@@ -28,13 +28,15 @@ Two further facts come with the lemma, and both matter later. The position of th
 
 ## Why the exchange shapes the law
 
-The constitutive-law synthesis writes the law as a screening balance, in which the signal times the remaining capacity equals the used capacity: $x(1 - \mu) = \mu$. That balance is one member of a broader family, $x^n(1 - \mu)^m = \mu^p$, which also contains the bound-state law $x(1 - \mu)^2 = \mu$ and the cooperative binding laws of chemistry. Swapping the two chambers turns odds of $\Omega = \mu/(1 - \mu)$ into odds of $1/\Omega$, and if that swap is a symmetry, the law must obey $\mu(1/x) = 1 - \mu(x)$; at $x = 1$ this already forces an even split.
+The screening balance $x(1-\mu)=\mu$ belongs to the family $x^n(1-\mu)^m=\mu^p$. Swapping chamber weights at a fixed acceleration inverts the odds. Here we also require $\mu(1/x)=1-\mu(x)$ for $x>0$. This hypothesis pairs readings on the response curve and gives $\mu(1)=1/2$. Proof 7 derives that pairing under separate assumptions.
 
-Theorem 1 shows how much the swap decides. A screening law respects it exactly when its two capacity powers are equal, $m = p$, and when they are equal the odds become a pure power of the field, $\Omega = x^k$. A single reflection has thus reduced an infinite family of possible laws to a ladder with one rung for each exponent $k$.
+Under the screening hypothesis, Theorem 1 shows that reciprocal exchange holds exactly when $m=p$. The odds then reduce to $x^k$ with $k=n/p$. What selects the exponent?
 
 ## What fixes the rung
 
-Theorem 2 gives four conditions that each pick out the rung $k = 1$, and shows that they are equivalent. The first is the tug of war itself: with odds $x^k$ the two strengths are $g^k$ and $a_0^k$, and only when $k = 1$ are they accelerations that, weighted by their shares, add back up to the field. The second is astronomical: in the outskirts of a galaxy the squared rotation speed scales as $r^{(k-1)/(k+1)}$, which is flat only for $k = 1$, and then it obeys the Tully–Fisher relation $v^4 = GMa_0$. The third is algebraic: only $k = 1$ makes the odds a Möbius function, which is the premise the [exchange-symmetry proof](../constitutive-law-exchange-symmetry/) starts from. The fact that $a_0$ is an acceleration, on the same footing as $g$, and the fact that rotation curves are flat are therefore the same constraint seen from two sides.
+Theorem 2 gives three tests for $k=1$. With TetB’s strength fixed at $a_0$, require TetA’s strength to equal $g$ for every positive pull. Units alone leave the power free. The strengths $a_0x^k$ and $a_0$ both have acceleration units for any $k>0$, yet at $x=2$ the first is $2a_0$ only when $k=1$.
+
+For an isolated finite spherical source, the limiting circular speed is finite and nonzero only for this power, since $v^2$ scales as $r^{(k-1)/(k+1)}$. Then $v_\infty^4=GMa_0$. The third test asks whether the odds are fractional linear in $x$. Of the positive powers, only $x$ itself passes.
 
 ## Every premise is necessary
 
@@ -66,7 +68,7 @@ These three solutions map directly onto the three states of the decode. A drain 
 
 ## What is proved, assumed and measured
 
-The two-team share on the cube and the exchange as an operation on the cube are geometry, proved in Lean. Three premises are physical: that the law has the screening form, that the chamber swap acts on the field as $x \to 1/x$, and that the two strengths are accelerations; the last is confirmed independently by flat rotation curves. The value of $a_0$ is the one measurement the law needs.
+The geometry pairs chamber weights. The screening relation and reciprocal exchange are hypotheses about the response. Either the fixed-strength calibration or the spherical limiting-speed condition selects the first power within this family. The numerical value of $a_0$ remains a measurement.
 
 Two statements of the March 2026 synthesis need rewording, although neither changes the law. Independent binding sites fill to $x/(1 + x)$ whatever their number, so the form $x^N/(1 + x^N)$ that the synthesis attributes to $N$ sites requires them to fill together, as in Hill's cooperative binding. And the inverse of the standard function $x/\sqrt{1 + x^2}$ is algebraic; what sets $x/(x + 1)$ apart is that its inverse is rational.
 
@@ -76,7 +78,7 @@ The [`lean/`](lean/) folder proves the note in [Lean 4](https://lean-lang.org) w
 
 - **Lemma 1** is proved from the cube: symmetric states are two-team states, with the share, the rope position, the swap and the vortex modes as stated. On the cube, the tug of war of $g$ against $a_0$ is proved to give the archive's law.
 - **Theorem 1** is proved for real exponents: the exchange holds exactly when the capacity powers match, and then the odds are $x^{n/p}$.
-- **Theorem 2** is proved in its first three forms. The strengths are accelerations exactly when $k = 1$, and the squared deep-field speed is $r^{(k-1)/(k+1)}$ times a constant, so it is flat exactly when $k = 1$, with Tully–Fisher. The fourth form is the exchange-symmetry formalisation's `unique_law`.
+- **Theorem 2.** Lean checks the identity $\mu_k(g/a_0)(g+a_0)=g$ for every $g>0$ exactly when $k=1$, and tests flatness for the exact leading power law. The full asymptotic passage and the fractional linear classification in (iv) are arguments in the paper.
 - **Proposition 1** is proved for the bound-state law and for the standard and exponential functions, all of which break the exchange.
 - **Proposition 2** is proved in full: the knot as a weighted average, the series link, the cap and the fixed point of the swap.
 - **Theorem 3** is proved in full: the decode identity, and quiet, drive and brake as $w = a_0$, $w > a_0$ and $w < a_0$, together with the decoding letter's formula.

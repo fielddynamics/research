@@ -21,8 +21,8 @@ which TetA pulls with the local field `g` and TetB pulls with `a₀`. The file p
   from `WalshEigenmodes`.
 * **Theorem 1.** A law obeying the screening relation `xⁿ(1 − μ)ᵐ = μᵖ` is exchange-symmetric
   exactly when `m = p`, and then its odds are the power `x^(n/p)`.
-* **Theorem 2.** For the power-law family `μ_k = x^k/(1 + x^k)`, `k = 1` is equivalent to the two
-  strengths being accelerations (`μ (g + a₀) = g`) and to flat rotation curves in the deep field;
+* **Theorem 2.** For the power-law family `μ_k = x^k/(1 + x^k)`, `k = 1` is equivalent to the
+  fixed-strength balance (`μ (g + a₀) = g`) and to flat rotation curves in the deep field;
   `k = 1` gives the Tully–Fisher relation and is `ConstitutiveLaw.law`.
 * **Proposition 1.** The bound-state law `x(1 − μ)² = μ`, the standard function and the exponential
   function all break the exchange.
@@ -157,7 +157,7 @@ theorem theorem1 (n m p : ℝ) (hp : 0 < p) (μ : ℝ → ℝ)
 
 /-! ## Theorem 2: what fixes the power -/
 
-/-- **Theorem 2 (i) ⟺ (ii).** The two strengths add up in the units of the field,
+/-- **Theorem 2 (i) ⟺ (ii).** For strengths g and a₀, the balance holds,
 `μ_k(g/a₀)·(g + a₀) = g` for every pull, exactly when `k = 1`. -/
 theorem strengths_are_accelerations (k a0 : ℝ) (ha : 0 < a0) :
     (∀ g, 0 < g → muk k (g / a0) * (g + a0) = g) ↔ k = 1 := by

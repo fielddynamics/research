@@ -35,14 +35,11 @@ from Exchange Symmetry}
 The tetrad equation produces two parity-related bounded regions,
 TetA and TetB~\cite{Nelson2026geometry}. Let the acceleration and
 the fraction $\mu$ of field capacity carried by TetA satisfy a
-polynomial equation. Three premises determine that equation: the endpoint $\mu(0) = 0$; closure of the partition states
-under the exchange of the regions; and degree one in each variable,
-the degree in $\mu$ counting the directions in which the coupling
-runs. A short lemma on degrees makes the relation bilinear, and the
-premises then force the screening identity $x(1-\mu) = \mu$, that is
-$\mu(x) = x/(x+1)$. The exchange is derived, not assumed: it is the
-inversion $x \to 1/x$ about the scale $a_0$, and parity reversing the
-coordinate $s = 2\mu - 1$. Removing any premise admits explicit
+polynomial equation. We assume $\mu(0)=0$, closure of attainable
+shares under complementation and degree one in each variable.
+These premises force $x(1-\mu)=\mu$, hence $\mu=x/(1+x)$.
+Parity swaps the chambers at fixed acceleration. The law locates
+the complementary reading at $1/x$ for $x>0$. Removing any premise admits explicit
 alternatives, among them the framework's own bound-state law, so each
 is necessary. No coupling polynomial, field equation or equilibrium
 postulate enters the proof.
@@ -76,12 +73,11 @@ field sits entirely in TetB.
 letter~\cite{Nelson2026geometry} and its
 supplement~\cite{Nelson2026scheme} show that the identity and parity
 components of the tetrad equation give TetA and TetB, exchanged by
-spatial parity $P$. Parity leaves $|g|$ unchanged; it acts on the
-partition states, sending the state in which TetA carries a share
-$\mu$ to the state in which TetB carries that share. Since $P$ is a
-symmetry, the set of partition states realised on $[0,\infty]$ is
-closed under it: if $\mu$ is realised at some acceleration, so is
-$1 - \mu$. Nothing more about the exchange is assumed.
+spatial parity $P$. Parity leaves the acceleration magnitude unchanged.
+We assume separately that the set of shares attainable by TetA
+on $[0,\infty]$ is closed under complementation. If TetA can
+carry $\mu$, it can carry $1-\mu$ at some reading. We do not
+specify which reading.
 
 \paragraph{(A) Degree one.} The tetrad equation is polynomial, and
 we take $\tilde x$ and $\mu$ to satisfy a real polynomial equation
@@ -121,8 +117,8 @@ $ad - bc = 0$.
 
 \paragraph{Theorem.} \textit{Under (E), (X) and (A), with
 $x = g/a_0$ for a unique scale $a_0$, the partition relation is
-$x(1-\mu) = \mu$, so that $\mu(x) = x/(x+1)$, and the exchange acts
-on accelerations as $x \to 1/x$.}
+$x(1-\mu) = \mu$, so that $\mu(x) = x/(x+1)$. For $x>0$ the
+complementary share occurs uniquely at $1/x$.}
 
 \paragraph{Step 1: bilinear.} By (A) and the lemma,
 $P = a\tilde x\mu + b\tilde x + c\mu + d$ with $ad - bc \neq 0$. By
@@ -150,28 +146,25 @@ $x = g/a_0$ gives $\Omega(x) = x$, and by Eq.~\eqref{eq:odds}
   \boxed{x\,(1-\mu) = \mu, \qquad \mu(x) = \frac{x}{x+1}.}
   \label{eq:law}
 \end{equation}
-The map $(x,\mu) \to (1/x,\, 1-\mu)$ carries Eq.~\eqref{eq:law} to
-itself, and $\mu$ is single-valued in $x$, so the state exchanged
-with the one at $x$ sits at $1/x$: the exchange is the inversion
-$\iota(x) = 1/x$, whose fixed point is $x = 1$, that is $g = a_0$.
+For $x>0$, substitution gives $\mu(1/x)=1-\mu(x)$.
+Since $\mu$ increases strictly, only $1/x$ gives that share.
 \hfill $\square$
 
-\paragraph{Consequences.} The argument identifies $a_0$ as the fixed
-point of the exchange without evaluating it. The second endpoint,
-$\mu \to 1$ as $x \to \infty$, is derived. The complement symmetry
-$\mu(x) + \mu(1/x) = 1$ is derived. The involution property
-$\iota \circ \iota = \mathrm{id}$, which parity requires through
-$P^2 = 1$, is not used and is recovered. At the fixed point
-$\mu(1) = 1/2$.
+\paragraph{Consequences.} The law gives $\mu\to1$ as $x\to\infty$.
+Applying $\iota(x)=1/x$ twice returns $x$. Its sole positive
+fixed point is $x=1$, where $\mu=1/2$. This identifies the
+equal-share scale without determining its numerical value.
 
-\paragraph{Parity form.} Let $s = 2\mu - 1 \in [-1,1]$, so that TetA
+\paragraph{Two ways to reverse the balance.} Let $s = 2\mu - 1 \in [-1,1]$, so that TetA
 is $s = +1$ and TetB is $s = -1$. Equation~\eqref{eq:law} becomes
 \begin{equation}
   x\,(1-s) = 1+s, \qquad s(x) = \frac{x-1}{x+1},
 \end{equation}
-and the exchange becomes $(x, s) \to (1/x, -s)$. In this coordinate
-the exchange is parity itself, reversing $s$ as it reverses the
-rank-one term $Ks$ of the coupling polynomial
+so two operations reverse $s$. Spatial parity exchanges the
+chamber labels at fixed $x$. On the response curve the point
+$(x,s)$ instead pairs with $(1/x,-s)$. For example, reflecting
+the chambers at $x=2$ leaves $x=2$, while the complementary
+reading lies at $x=1/2$. Both reverse the middle term $Ks$ of
 $f(K,s) = 1 + sK + K^2$, whose normalisation
 $\big(f(K,s) - f(K,-1)\big)/2K$ is
 $\mu = (1+s)/2$~\cite{Nelson2026geometry}.
@@ -236,10 +229,8 @@ field degrees and the irreducibility in the table, which are cited.
 
 \section*{Summary}
 
-For a coupling of degree one in each variable, closure of the
-partition states under the exchange of TetA and TetB forces the
-screening identity $x(1-\mu) = \mu$, whose solution is the
-constitutive law $\mu(x) = x/(x+1)$; each premise is necessary.
+The endpoint, closure under complementation and degree one
+in each variable together force $\mu(x)=x/(1+x)$.
 
 Milgrom~\cite{Milgrom1983} specified the limits of the interpolating
 function. Famaey and Binney~\cite{FamaeyBinney2005} tested this

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Formalisation** | [`lean/ConstitutiveLaw.lean`](lean/ConstitutiveLaw.lean), 439 lines, Lean 4.36.0 + Mathlib v4.36.0 |
-| **Depends on** | Mathlib only. Premise (X) enters as a closure property of the realised states; the geometry behind it is the subject of the [tetrad scheme](../tetrad-scheme-two-bounded-regions/) and [half-space](../half-space-two-bounded-regions/) proofs |
+| **Depends on** | Mathlib only. Premise (X) is an assumption about the attainable shares. Its geometric motivation comes from the [tetrad scheme](../tetrad-scheme-two-bounded-regions/) and [half-space](../half-space-two-bounded-regions/) proofs |
 | **Build** | 0 errors · 0 warnings · no `sorry` / `admit` / custom `axiom` / `native_decide` |
 | **Axioms** | All 8 `#print axioms` checks report only `propext`, `Classical.choice`, `Quot.sound` |
 | **Reproduce** | `cd lean && lake exe cache get && lake build` |
@@ -39,5 +39,5 @@
 ## 3. Notes for a referee
 
 - **`x̃ = ∞`.** The note works on `[0, ∞]`. Lean keeps `x ≥ 0` real and reads the state at infinity off the projective closure of the relation, which is what "realised at `x̃ = ∞`" means for an algebraic relation. In Step 2 the case `γ = 0` is exactly the case where `μ = 1` is realised there.
-- **Strict monotonicity** is the precise form of "μ is single-valued in x, so the exchanged state sits at 1/x".
-- **Physics.** That TetA and TetB exist and are exchanged by parity, and that the unbound coupling is one-directional, are the framework's premises; the proof shows only that the law follows from them.
+- **Uniqueness of the complementary reading.** For positive `x`, strict monotonicity and the complement identity in `consequences` locate the unique partner at `1/x`.
+- **Physical interpretation.** `unique_law` assumes closure of attainable shares under complementation. `parity_form` describes the sign reversal of the balance on the curve. Neither declaration derives closure from spatial parity or assigns an acceleration change to a spatial reflection.

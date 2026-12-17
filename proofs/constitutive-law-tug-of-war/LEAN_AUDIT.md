@@ -9,7 +9,7 @@
 | **Reproduce** | `cd lean && lake exe cache get && lake build` |
 | **CI** | `.github/workflows/lean-constitutive-law-tug-of-war.yml`, on every change to this proof or any proof it imports |
 
-**Verdict.** Lemma 1, Theorem 1, Theorem 2 (i)–(iii), Proposition 1 (b)–(d), Proposition 2, Theorem 3 and Proposition 3 (i)–(ii) are proved. Theorem 2 (iv) is the imported `unique_law`. Proposition 1 (a) and (e) and the Burgers core scaling are checked by the script.
+**Verdict.** Lean covers Lemma 1, Theorem 1, Theorem 2 (i)–(ii) and the leading law for (iii), Proposition 1 (b)–(d), Proposition 2, Theorem 3 and Proposition 3 (i)–(ii). The paper supplies the asymptotic passage and the fractional linear test.
 
 ## 1. Definitions to check against the paper
 
@@ -43,7 +43,7 @@
 
 ## 3. Not formalised
 
-- **Theorem 2 (iv)** is not restated. Its content, that degree one with the endpoint and exchange closure gives the law, is `ConstitutiveLaw.unique_law`, imported by the chain. The script checks that `x^k` has no Möbius form for `k = 2, 3`.
+- **Theorem 2 (iv)** classifies fractional linear powers directly in the manuscript. The imported theorem `ConstitutiveLaw.unique_law` concerns a bilinear relation with endpoint and complement hypotheses. The script checks specific powers.
 - **Proposition 1 (a).** The counterexample's MOND limits need asymptotic analysis. The script checks the exchange exactly, and the limits and monotonicity on twelve decades.
 - **Proposition 1 (e)**, the two branches of the degree-one relation, is a sympy coefficient comparison.
 - **Proposition 3 (iii).** The core radius, the central vorticity at fixed circulation (an integral) and the far-field limit are checked by sympy and numerically.
@@ -53,4 +53,4 @@
 
 - **Real exponents.** Theorem 1 is proved with `Real.rpow`. The proof that (X) forces `m = p` uses only `x = 1`, where (X) gives `μ(1) = ½` and (S) gives `(½)^m = (½)^p`.
 - **The deep field** is stated for the exact deep law `μ = x^k`, the leading behaviour of `μ_k` as `x → 0`. The full rotation curves for `k = ½, 1, 2, 3` are solved numerically in the script.
-- **Physical premises.** These are the screening form, the chamber swap read as `x → 1/x`, and the strengths being accelerations. They enter as hypotheses (`Screens`, `Exchange`, and the identity in `strengths_are_accelerations`), never as axioms.
+- **Physical premises.** `lemma1` swaps weights on the cube. `Exchange` separately pairs reciprocal readings on the response curve. The identity in `strengths_are_accelerations` uses the calibration A = g, B = a₀. No physical units are encoded in these real variables. The example A = a₀xᵏ, B = a₀ illustrates this distinction in the paper.

@@ -42,7 +42,7 @@ Odds run from 0 (all TetB) to infinity (all TetA), and even odds, $\Omega = 1$, 
 
 **(E) Endpoint.** At zero acceleration the field sits entirely in TetB: $\mu(0) = 0$.
 
-**(X) Exchange closure.** Parity exchanges TetA and TetB, and parity is a symmetry of the tetrad equation. So if some acceleration produces a state in which TetA carries a share $\mu$, some acceleration must produce the mirror state, in which TetB carries that share. The proof assumes nothing more about the exchange than this. It does not assume where the mirror state sits, or what the exchange does to accelerations. Those come out of the proof.
+**(X) Exchange closure.** Spatial parity exchanges the chambers at fixed acceleration magnitude. We assume separately that whenever TetA can carry $\mu$, it can also carry $1-\mu$, including limiting shares. We have yet to locate the second reading.
 
 **(A) Degree one.** The tetrad equation is polynomial, so the acceleration and the share are taken to satisfy a polynomial equation. The premise is that this equation has degree one in each variable.
 
@@ -77,9 +77,9 @@ The odds between the two regions equal the acceleration ratio itself.
 Several properties that are usually assumed now follow from the proof:
 
 - **Newton is recovered.** As $x \to \infty$, $\mu \to 1$. This was not put in.
-- **The exchange is an inversion.** Swapping TetA and TetB is the map $x \to 1/x$. Equivalently, $\mu(x) + \mu(1/x) = 1$: a field at twice $a_0$ and a field at half $a_0$ split their capacity in mirror proportions.
+- **Where the complement occurs.** Since $\mu$ is strictly increasing and $\mu(1/x)=1-\mu(x)$, the complement to the reading at $2a_0$ occurs only at $a_0/2$.
 - **$a_0$ has a meaning.** It is the fixed point of the inversion, the acceleration at which TetA and TetB carry equal shares, $\mu(1) = \tfrac12$. The proof says what $a_0$ is. It does not give its numerical value, which the framework derives elsewhere.
-- **The exchange is parity itself.** Writing $s = 2\mu - 1$, so that TetA is $s = +1$ and TetB is $s = -1$, the law becomes $s(x) = (x-1)/(x+1)$, and the exchange becomes $s \to -s$, the sign flip that parity applies to the rank-one term of the coupling polynomial $f(K,s) = 1 + sK + K^2$.
+- **The sign of the balance.** With $s=2\mu-1$, spatial parity swaps weights at fixed $x$. On the response curve, reciprocal exchange sends $(x,s)$ to $(1/x,-s)$. Both reverse the middle term $Ks$ in $f(K,s)=1+Ks+K^2$. Only the latter pairs different accelerations for $x\ne1$.
 
 ## Each premise is necessary
 
@@ -122,7 +122,7 @@ The same algebra also places the galactic law and the nuclear law side by side: 
 
 ## What it does not do
 
-The proof does not establish its premises. The geometry of TetA and TetB, the parity exchange and the one-directional coupling of unbound fields are claims of the framework, argued in the papers listed below. Nor does the proof compute $a_0$. Its job is narrower and exact: if GFD's geometry is right, the constitutive law cannot be anything else.
+The uniqueness result depends on all three premises. The geometry motivates the complement condition, while the model assumes that the response can realise every such complement. The proof identifies the scale $a_0$ by equal sharing and leaves its numerical value open.
 
 ## A note on earlier versions
 

@@ -48,11 +48,12 @@ and TetB pulls with $a_0$, so that $\mu = g/(g+a_0)$, and we identify
 exactly which premises make it so. On the cube, every state with the
 tetrahedral symmetry holds one value on each chamber, and the vortex modes
 cannot move the share. When a law obeys a screening relation of
-mass-action form, $x^n(1-\mu)^m = \mu^p$, the exchange of the two chambers
+mass-action form, $x^n(1-\mu)^m = \mu^p$, reciprocal exchange
 holds exactly when $m = p$, and its odds $\mu/(1-\mu)$ are then a power of
 $x$. Among those powers, the first is singled out by each of three
-equivalent conditions: the two strengths are accelerations, rotation
-curves are flat, and the relation has degree one. Every other premise is
+equivalent conditions. We can require the
+share $g/(g+a_0)$ at every positive pull, a finite nonzero limiting
+circular speed in the spherical model, or fractional linear odds. Every other premise is
 shown necessary by an explicit alternative. The same algebra reads the
 decoding-mass letter's drive and brake as TetB pulling harder or softer
 than $a_0$: the fractional excess of decoded over photometric mass is
@@ -79,20 +80,18 @@ written as odds,
   \Omega = \frac{\mu}{1-\mu},
 \end{equation}
 which run from $0$ (all TetB) to $\infty$ (all TetA) and equal $1$ at an
-even split. The exchange of the two chambers sends $\Omega$ to $1/\Omega$,
-and it is written
+even split. Swapping the chamber weights inverts the odds at fixed
+acceleration. Here we impose a separate condition on the response
+curve. For $x>0$ we require complementary shares at reciprocal readings,
 \begin{equation}
   \mu(1/x) = 1 - \mu(x). \tag{X}
 \end{equation}
-Taken at $x = 1$, (X) gives $\mu(1) = 1/2$, so the scale $a_0$ marks the
+Proof~7 derives this relation from other premises~\cite{NelsonCL}.
+Here (X) at $x = 1$ gives $\mu(1) = 1/2$, so the scale $a_0$ marks the
 pull at which the two chambers carry equal shares.
 
-The question this proof answers is the one a referee asks first: AQUAL
-admits infinitely many interpolating functions with the right limits, so
-what, exactly, selects $x/(x+1)$? Earlier routes~\cite{NelsonCL,NelsonCLL}
-each identify the odds with the acceleration ratio; here that
-identification is decomposed into premises that can be tested one at a
-time.
+Many functions have the required limits. Which assumptions
+select $x/(1+x)$ from among them~\cite{NelsonCL,NelsonCLL}?
 
 \section*{Two teams on the cube}
 
@@ -158,48 +157,54 @@ $\Omega^p = x^n$, so $\Omega = x^{n/p}$; and
 $\mu_k(1/x) = 1/(1+x^k) = 1 - \mu_k(x)$.
 \end{proof}
 
-The theorem converts a symmetry into a shape. The exchange, a statement
-about one reflection, removes every law in which the screening powers
-differ, and what survives is a family with a single exponent. Scale
-covariance, $\Omega(\lambda x) = \Omega(\lambda)\,\Omega(x)$, which an
-earlier draft of this argument had to assume, now follows.
+The surviving power laws satisfy
+$\Omega(\lambda x)=\Omega(\lambda)\Omega(x)$ for $\lambda,x>0$.
+Which power does the field follow?
 
 \section*{What fixes the power}
 
 \begin{theorem}\label{thm:k}
-For the family $\mu_k$, the following are equivalent:
+For $\mu_k$ with $k>0$ and $a_0>0$, the following are equivalent:
 \begin{enumerate}
 \item[(i)] $k = 1$;
-\item[(ii)] the two strengths are accelerations that add up to the field:
+\item[(ii)] with TetB's strength fixed at $a_0$, TetA's strength equals $g$,
+or equivalently
   $\mu_k(g/a_0)\,(g + a_0) = g$ for every $g > 0$;
 \item[(iii)] the circular speed tends to a finite nonzero limit outside an isolated spherical source of finite positive mass;
 \item[(iv)] the odds are a degree-one (Möbius) function of $x$.
 \end{enumerate}
-When they hold, $\mu = g/(g+a_0) = x/(x+1)$, TetB's strength is $a_0$, and
+When they hold, $\mu = g/(g+a_0) = x/(x+1)$ and
 $v_\infty^4 = GMa_0$.
 \end{theorem}
 
 \begin{proof}
 (i)$\Leftrightarrow$(ii): $\mu_k(x)(x+1) = x$ is equivalent to $x^k = x$,
-and at $x = 2$ that forces $k = 1$. (i)$\Leftrightarrow$(iii): in the deep
-field $\mu_k \simeq x^k$, so $g^{k+1} = GMa_0^k/r^2$ and the circular speed
-obeys
+and at $x = 2$ that forces $k = 1$. (i)$\Leftrightarrow$(iii): outside the source, $\mu_k(g/a_0)g=GM/r^2$.
+The left side increases from zero, so $g\to0$ as $r\to\infty$.
+Since $\mu_k(x)\sim x^k$ as $x\to0$, we have
+$g^{k+1}\sim GMa_0^k/r^2$ and hence
 \begin{equation}
-  v^2 = g\,r = (GMa_0^k)^{1/(k+1)}\, r^{(k-1)/(k+1)},
+  v^2=gr\sim (GMa_0^k)^{1/(k+1)}\,r^{(k-1)/(k+1)}.
 \end{equation}
-which is independent of $r$ exactly when $k = 1$, and then $v_\infty^4 = GMa_0$.
-(i)$\Leftrightarrow$(iv): $x^k$ is Möbius only for $k = \pm 1$, and $k > 0$.
+The speed tends to a finite, nonzero limit exactly when the
+exponent vanishes, giving $k=1$ and $v_\infty^4=GMa_0$.
+(i)$\Leftrightarrow$(iv): for $k>0$, $x^k$ vanishes at zero
+and grows without bound. A fractional linear function with these
+endpoints is proportional to $x$. Its value at one fixes the
+constant to one.
 \end{proof}
 
-Condition (ii) is the tug of war itself. With $\Omega = x^k$ the strengths
-are $g^k$ and $a_0^k$, and only for $k = 1$ are they accelerations whose
-sum, weighted by the share, returns the field. So the observation that
-$a_0$ is an acceleration, on the same footing as $g$, is what fixes the
-exponent, and flat rotation curves fix it independently. Condition (iv) is
-the premise (A) of the exchange-symmetry proof~\cite{NelsonCL}, which
-reaches the same law from degree one, the endpoint $\mu(0) = 0$ and
-closure under exchange; the two routes agree because they meet only at
-$k = 1$.
+What do the units tell us? The share $\mu=A/(A+B)$ fixes only the
+ratio $A/B$ of the two strengths. For every $k>0$ we can take
+\[
+ A=a_0 x^k,\qquad B=a_0.
+\]
+Both have units of acceleration. At $g=2a_0$, for example,
+$k=2$ gives $A=4a_0$. Condition (ii) requires $A=2a_0$ there
+and $A=g$ at every positive pull, with $B=a_0$ throughout.
+The limiting speed supplies a separate test of the exponent
+within this family. Multiplying both weights by the same positive
+factor always leaves the share unchanged.
 
 \begin{proposition}\label{prop:need}
 Each premise is necessary.
@@ -359,11 +364,11 @@ decode identity are exact.
 
 \section*{Scope}
 
-Lemma~\ref{lem:teams} and the exchange as an operation are geometry. Three
-premises are physical: the screening form (S), the reading of the chamber
-swap as $x \to 1/x$, and the statement that the strengths are
-accelerations, which flat rotation curves confirm independently. The value
-of $a_0$ is measured. Two statements of the March 2026
+Lemma~\ref{lem:teams} describes the geometry. The screening law (S)
+and reciprocal exchange (X) are assumptions about the response.
+Within the resulting family either the calibration in condition (ii)
+or a finite nonzero limiting circular speed in the spherical model
+selects $k=1$. The scale $a_0$ is measured. Two statements of the March 2026
 synthesis~\cite{NelsonSynth} need rewording without changing the law: $N$
 independent sites fill to $x/(1+x)$ for every $N$, so the Hill form
 $x^N/(1+x^N)$ requires cooperative filling~\cite{Hill1910,Langmuir1918};
@@ -384,10 +389,11 @@ Theorem~\ref{thm:power}, Theorem~\ref{thm:k} (i)--(iii),
 Proposition~\ref{prop:need} (b)--(d), Proposition~\ref{prop:node},
 Theorem~\ref{thm:decode} and Proposition~\ref{prop:vortex} (i)--(ii) are
 checked in Lean~4 with Mathlib (\texttt{lean/TugOfWar.lean}), importing the
-Walsh-eigenmodes and constitutive-law formalisations. Item (iv) of
-Theorem~\ref{thm:k} is the constitutive-law formalisation's
-\texttt{unique\_law}; the counterexample (a), the branch count (e) and the
-Burgers core scaling are checked by the script.
+Walsh-eigenmodes and constitutive-law formalisations. For (iii)
+Lean treats the exact leading power law. The limiting argument
+above and the fractional linear test in (iv) are given here on paper.
+The script checks examples for (iv), the counterexample (a), the
+branch count (e) and the Burgers core scaling.
 
 \begin{thebibliography}{99}
 
