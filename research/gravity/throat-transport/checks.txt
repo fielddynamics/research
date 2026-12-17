@@ -1,0 +1,35 @@
+unittest.case.FunctionTestCase (test_01_a_torque_free_streamline_is_not_a_rolling_contact) ... ok
+unittest.case.FunctionTestCase (test_02_closed_passive_torque_requires_an_energy_ledger) ... ok
+unittest.case.FunctionTestCase (test_03_native_geometry_against_pinned_arrays) ... ok
+unittest.case.FunctionTestCase (test_04_three_directional_modes_and_a_dark_scalar) ... ok
+unittest.case.FunctionTestCase (test_05_reproduce_the_upstream_eight_ring_witness) ... ok
+unittest.case.FunctionTestCase (test_06_shared_amplitude_with_unequal_loads) ... ok
+unittest.case.FunctionTestCase (test_07_port_matching_does_not_require_a_symmetric_source) ... ok
+unittest.case.FunctionTestCase (test_08_nullspace_does_not_change_any_readout) ... ok
+unittest.case.FunctionTestCase (test_09_origin_transfers_exactly_half_the_outlet_imbalance) ... ok
+unittest.case.FunctionTestCase (test_10_scalar_centre_alone_fails_the_matching_test) ... ok
+unittest.case.FunctionTestCase (test_11_exact_condition_for_a_general_polar_interface) ... ok
+unittest.case.FunctionTestCase (test_12_origin_forcing_or_detuning_breaks_the_lock) ... ok
+unittest.case.FunctionTestCase (test_13_resolvents_by_exact_graph_reduction) ... ok
+unittest.case.FunctionTestCase (test_14_finite_frequency_law_on_full_graph) ... ok
+unittest.case.FunctionTestCase (test_15_three_matches_and_quadratic_detuning) ... ok
+unittest.case.FunctionTestCase (test_16_fixed_rates_can_reverse_the_dominant_outlet) ... ok
+unittest.case.FunctionTestCase (test_17_phase_controls_confirm_that_share_and_throughput_differ) ... ok
+unittest.case.FunctionTestCase (test_18_identical_complex_outputs_opposite_internal_currents) ... ok
+unittest.case.FunctionTestCase (test_19_directional_charge_is_distinct_from_occupation) ... ok
+unittest.case.FunctionTestCase (test_20_receiver_waves_export_the_injected_current) ... ok
+unittest.case.FunctionTestCase (test_21_reversal_survives_lossless_outgoing_receivers) ... ok
+unittest.case.FunctionTestCase (test_22_closed_receivers_conserve_norm_energy_and_axial_charge) ... ok
+unittest.case.FunctionTestCase (test_23_forcing_amplitude_is_not_an_acceleration_law) ... ok
+unittest.case.FunctionTestCase (test_24_conservation_and_exchange_leave_rival_laws) ... ok
+unittest.case.FunctionTestCase (test_25_independent_scale_comparison_is_a_new_assumption) ... ok
+unittest.case.FunctionTestCase (test_26_actual_h36_polar_response_and_paired_contact_stiffness) ... ok
+unittest.case.FunctionTestCase (test_27_even_and_odd_static_coefficients_cannot_coincide) ... ok
+unittest.case.FunctionTestCase (test_28_polar_read_and_one_chamber_are_different) ... ok
+unittest.case.FunctionTestCase (test_29_matching_theorem_and_hidden_directional_mismatch) ... ok
+unittest.case.FunctionTestCase (test_30_work_conjugacy_and_aqual_tangent) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 13.505s
+
+OK
