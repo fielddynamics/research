@@ -86,6 +86,7 @@ The audit also tested whether drive and brake follow a galaxy's share inside the
 
 ## Related
 
+- [Gravity Study 20 · One vortex and two measured outlets](../gravity/throat-transport/) shows that identical outlet signals can accompany opposite internal occupation currents in the H36 model. The connection to torsion and gravitational drive or brake remains open.
 - [Gram matrix of the tetrad equation](../../proofs/gram-matrix-tetrad-equation/): the two roots differ only in orientation; torsion is the only place a metric connection can tell them apart.
 - [Exchange symmetry](../../proofs/constitutive-law-exchange-symmetry/): $\mu(x) = x/(x+1)$.
 - [Chiral holonomy](../../proofs/chiral-holonomy-closed-frame/): the twist $\sigma = (x-1)/(x+1)$.
