@@ -11,7 +11,7 @@
   ],
   "expected_totals": {
     "proof_packages": 32,
-    "primary_checks": 2336,
+    "primary_checks": 2342,
     "appendix_checks": 568,
     "lean_formalisations": 18,
     "algebraic_bridges": 8,
@@ -554,7 +554,7 @@
       "folder": "sst-quasi-static-limit",
       "title": "Four-Term SST Covariant Action Quasi-Static Limit, Spherical Field Eq and gamma = 1",
       "status": "D",
-      "checks": 26,
+      "checks": 32,
       "lean": false,
       "equations": [
         "Eq(18)",

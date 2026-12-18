@@ -4,7 +4,7 @@ The source checkout was [4ed7f85664f0313dc08c01c81bc6f154f594e397](https://githu
 
 ## What is covered
 
-- **32 registered packages.** All primary Python suites passed, with 2,336 reported checks. Counts include overlapping cases, numerical comparisons and repeated identities. They are not counts of independent results. Proof 26's 568 optional projective checks passed separately.
+- **32 registered packages.** All primary Python suites passed, with 2,342 reported checks. Counts include overlapping cases, numerical comparisons and repeated identities. They are not counts of independent results. Proof 26's 568 optional projective checks passed separately.
 - **18 formalised packages.** All 19 source files compiled directly with Lean 4.36.0 and the Mathlib dependency of the pinned forced-frame project. The extra module is TetrahedralAngle. This shared build checks the sources together. It does not exercise every package's independent Lake configuration or CI workflow.
 - **[Formal dependency graph](formal.jsonl).** 662 theorem or lemma declarations and 292 other named declarations with 2,997 links. The exporter read elaborated types and proof bodies. Every source declaration matched a file and line. Axiom collection across exported theorems found only propext, Classical.choice and Quot.sound or subsets thereof. Compiler helpers are traversed to the first located declarations. External Mathlib dependencies are outside this graph. The 954 declarations are not 954 independent mathematical results.
 - **[Selected claims](../../GFD_THEOREMS.json).** 57 results and 63 guide dependencies, with 51 links to Lean witnesses across 31 results. These edges describe the exposition. A package dependency can supply context without appearing in the algebraic proof. Empty witness lists mean no witness mapped here. The package Lean audit remains authoritative.
@@ -60,7 +60,7 @@ The [check log](checks.jsonl) preserves verifier labels, including repeated para
 | [P18](../../proofs/constitutive-law-tug-of-war/README.md) | `python verify_constitutive_law_tug_of_war.py` | 42 | [built](../../proofs/constitutive-law-tug-of-war/LEAN_AUDIT.md) | EX-2, EX-3 |
 | [P08](../../proofs/aqual-energy-functional/README.md) | `python verify_aqual_energy_functional.py` | 24 | [built](../../proofs/aqual-energy-functional/LEAN_AUDIT.md) | AQ-1, AQ-2 |
 | [P09](../../proofs/bimetric-two-potential-energy/README.md) | `python verify_bimetric_two_potential_energy.py` | 39 | [built](../../proofs/bimetric-two-potential-energy/LEAN_AUDIT.md) | BI-1, BI-2 |
-| [P13](../../proofs/sst-quasi-static-limit/README.md) | `python verify_sst_quasi_static.py` | 26 | — | SS-1 |
+| [P13](../../proofs/sst-quasi-static-limit/README.md) | `python verify_sst_quasi_static.py` | 32 | — | SS-1 |
 | [P14](../../proofs/sst-covariant-time-leg/README.md) | `python verify_sst_covariant_time_leg.py` | 16 | — | SS-2 |
 | [P28](../../proofs/isobar-error-floor/README.md) | `python verify_isobar_error_floor.py` | 33 | — | IS-1 |
 | [P32](../../proofs/shell-reflection-obstruction/README.md) | `python verify_shell_reflection_obstruction.py` | 40 | — | SH-1 |
