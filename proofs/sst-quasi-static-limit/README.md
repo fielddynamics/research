@@ -49,7 +49,7 @@ The first version took the action as written with $F$ and stated, as "reading (2
 | 3. The spherical field equation | It integrates exactly to the conserved flux r²μg_t = GM, i.e. g_s = g_t²/(a₀ + g_t). The forward solver g_t = ½[g_s + √(g_s² + 4g_sa₀)] is the unique nonnegative root for g_s ≥ 0, and the decoder M_dec = rv⁴/[G(a₀r + v²)] is its exact inverse |
 | 4. Limits and scales | See the list below this table |
 | 5. Convexity and uniqueness | The energy is strictly convex, with Hessian eigenvalues 2μ/a₀² and 2(xμ)′/a₀²; the field equation is elliptic where ∇Φ ≠ 0 (anisotropy 1 + (1 − μ) ∈ [1, 2], the TetB share). On a bounded domain a weak H¹ solution with given source and Dirichlet trace is unique |
-| 6. The single potential | Since Ψ = Φ, light is deflected by the same Φ that sets the dynamics (geometric optics, smooth nonzero Z; Born approximation). A point mass deflects light by 4GM/(bc²) and the deep field by 2π√(GMa₀)/c². Lensing mass equals dynamical mass. The EM factor differs from 1 by ~10⁻⁶ in a galaxy |
+| 6. The single potential | Since Ψ = Φ, light is deflected by the same Φ that sets the dynamics (geometric optics, smooth nonzero Z; Born approximation). A point mass deflects light by 4GM/(bc²) and the deep field by 2π√(GMa₀)/c², for impact parameters well inside the radius R_ext where an external field ends the 1/r regime. Lensing mass equals dynamical mass. The EM factor differs from 1 by ~10⁻⁶ in a galaxy |
 
 Theorem 4 in full:
 - **Newtonian limit:** g_t = g_s + a₀ − a₀²/g_s + ….
@@ -71,7 +71,7 @@ The internal review ([`referee_review.md`](referee_review.md)) raised four major
 
 Minor points:
 - the static frame is needed to define |∇Φ|²;
-- the deflections use the Born approximation;
+- the deflections use the Born approximation, and the constant deep-field deflection holds only for b ≪ R_ext (the part of the ray inside R_ext gives the fraction (2/π)arctan(√(R_ext² − b²)/b));
 - Tully–Fisher holds for an isolated mass, with an external field effect otherwise;
 - uniqueness needs boundary conditions (revision 2: weak H¹, fixed Dirichlet trace, bounded domain);
 - the remark on Paper I's processing boundary is rephrased neutrally.
