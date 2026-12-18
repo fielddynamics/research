@@ -24,7 +24,7 @@ Here e₀ is the tetrad's time leg, taken normal to GFD's time foliation, and a 
 |---|---|---|
 | 1. Covariance and positivity | y is a spacetime scalar. a·u = 0, so a is spacelike or zero, and **y ≥ 0 for every configuration**. F needs no timelike branch | 2 |
 | 2. The static reduction | For −N²c²dt² + h, a_i = ∂_i ln N exactly. With N = e^{Φ/c²}, **c²a_i = ∂_iΦ** and y = h^{ij}∂_iΦ∂_jΦ/a₀², which is \|∇Φ\|²/a₀² in the weak field. **Φ is the lapse potential of the metric**, not a separate field | 1 |
-| 3. The covariant SST | **The SST is taken exactly as written.** Varied as the framework varies it (Lemma 1 of the quasi-static proof: the curvature term supplies the Newtonian part y of F), it has the field equations of Blanchet–Marsat's preferred-foliation theory with their function **f = a₀²[F(y) − y]**, and μ_total = 1 + f′/2a = **x/(x+1) exactly**. Its static weak field gives Ψ = Φ (γ = 1) and ∇·[μ∇Φ] = 4πGρ | 1, 3 |
+| 3. The covariant SST | **The SST adds H = F − y.** The curvature term already supplies the Newtonian part y of F (Lemma 1 of the quasi-static proof, revision 2), so the added function is the rest. With it, the action has the field equations of Blanchet–Marsat's preferred-foliation theory with their function **f = a₀²[F(y) − y]**, and μ_total = 1 + f′/2a = **x/(x+1) exactly**. Its static weak field gives Ψ = Φ (γ = 1) and ∇·[μ∇Φ] = 4πGρ. F added literally would give ∇·[(1+μ)∇Φ] = 4πGρ | 1, 3 |
 | 4. The metric equations | Einstein's equation with the time-leg stress tensor as extra source, plus the foliation's equation. There is **no separate scalar stress tensor**, because Φ is the lapse. The 00-equation is ∇²Φ = 4πG(ρ + ρ_ph), the TetB share as phantom density. The time-leg energy is the gravitational field energy, v²/2c² times ρ_ph (about 2 × 10⁻⁷ at 200 km/s) | 3 |
 | 5. The cosmological background | The comoving time leg of FLRW is geodesic, so a = 0, y = 0, F(0) = 0: **the background is exactly GR**, and the SST acts on perturbations | — |
 | 6. The two limits of f | Deep field: f = −a² + 2a³/3a₀ + …, the MOND condition. Strong field: f = −2a₀a + 2a₀² ln(a/a₀) + …, which does **not** tend to a constant, so (1 − μ)g → a₀ | — |
@@ -54,7 +54,7 @@ Related constructions:
 
 What this note adds:
 - the identification of the SST's y with the acceleration of the tetrad's time leg;
-- the correspondence: the SST as written, varied as in Lemma 1, has that theory's field equations with f = a₀²[F(y) − y], which gives the archive's μ exactly;
+- the correspondence: the SST, with the added function H = F − y, has that theory's field equations with f = a₀²[F(y) − y], which gives the archive's μ exactly;
 - Φ as the lapse;
 - the strong-field limit of this f and what it means for the net-field rule;
 - machine checks of every step.

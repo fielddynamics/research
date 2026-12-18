@@ -40,12 +40,12 @@ or zero, so $y \ge 0$ for every configuration and $F$ needs no
 extension. In a static metric $-N^2c^2dt^2 + h_{ij}dx^idx^j$ with
 $N = e^{\Phi/c^2}$, $c^2 a_i = \partial_i\Phi$ exactly, so $y$ reduces
 to the archive's $|\nabla\Phi|^2/a_0^2$, and $\Phi$ is the lapse
-potential of the metric, not a separate field. The SST is taken
-exactly as written. Varied as the framework varies it (Lemma~1
-of~\cite{NelsonPqs}: the curvature term supplies the Newtonian part
-$y$ of $F$), it has the field equations of Blanchet and Marsat's
+potential of the metric, not a separate field. The curvature term
+already supplies the Newtonian part $y$ of $F$ (Lemma~1
+of~\cite{NelsonPqs}), so the SST adds $H(y) = F(y) - y$. With it, the
+action has the field equations of Blanchet and Marsat's
 preferred-foliation theory~\cite{BM2011,BM2012} with their function
-$f(a) = a_0^2[F(y) - y]$, and $\mu_{\rm total} = 1 + f'(a)/2a =
+$f(a) = a_0^2H(y)$, and $\mu_{\rm total} = 1 + f'(a)/2a =
 x/(x+1)$ exactly. Its static weak field gives $\Psi =
 \Phi$ and $\nabla\cdot[\mu\nabla\Phi] = 4\pi G\rho$; the metric
 equations carry the TetB share as phantom density; the time-leg
@@ -65,22 +65,26 @@ from an action is open.
 
 \section*{Setting}
 
-The SST is the action~\cite{NelsonL3,NelsonL3supp,NelsonII}
+The SST is the action of~\cite{NelsonL3,NelsonL3supp,NelsonII}, with its
+added function written as in~\cite{NelsonPqs},
 \begin{equation}
 \begin{aligned}
-S = \!\int\! d^4x\sqrt{-g}\Big[&\frac{R}{16\pi G} - \frac{a_0^2}{8\pi G}F(y)\\
+S = \!\int\! d^4x\sqrt{-g}\Big[&\frac{R}{16\pi G} - \frac{a_0^2}{8\pi G}H(y)\\
 &- \tfrac14 e^{-2\Phi/c^2}F_{\mu\nu}F^{\mu\nu} + \mathcal L_{\rm m}\Big],
 \end{aligned}
 \label{eq:sst}
 \end{equation}
-with $F(y) = y - 2\sqrt y + 2\ln(1+\sqrt y)$ and
+with $H(y) = F(y) - y$, $F(y) = y - 2\sqrt y + 2\ln(1+\sqrt y)$ and
 $\mu(x) = x/(x+1)$, $x = \sqrt y$. The quasi-static
-proof~\cite{NelsonPqs} reads the action as the framework does
-(Lemma~1 there): in the static weak field the curvature term supplies
-the Newtonian part $y$ of $F$, and the scalar term supplies
-$F(y) - y$. It derives the field equation, $\gamma = 1$ and the
-galactic results from that reading. Its Scope listed three open
-points, and this note answers them.
+proof~\cite{NelsonPqs} explains the choice of $H$. In the static weak
+field the curvature term already supplies the Newtonian part $y$ of
+$F$ (its Lemma~1), so the added function is the rest, $F - y$. The
+papers write $F$ in this place and vary only that term; with $\Phi$ the
+lapse, the curvature term depends on $\Phi$ too, and $F$ added
+literally would give $\nabla\cdot[(1+\mu)\nabla\Phi] = 4\pi G\rho$.
+The quasi-static proof derives the field equation, $\gamma = 1$ and the
+galactic results with $H$. Its Scope listed three open points, and
+this note answers them.
 
 \textbf{The time leg.} The tetrad's leg $e_0$ is unit timelike,
 $g(e_0,e_0) = -1$. We take it normal to GFD's time foliation (in the
@@ -106,9 +110,9 @@ this note adds:
 \begin{itemize}
 \item the identification of the SST's $y$ with the acceleration of the
 tetrad's time leg;
-\item the correspondence: the SST as written, varied as in Lemma~1,
+\item the correspondence: the SST, with the added function $H = F - y$,
 has the field equations of that theory with
-$f = a_0^2[F(y) - y]$, which gives the archive's $\mu = x/(x+1)$
+$f = a_0^2H(y)$, which gives the archive's $\mu = x/(x+1)$
 exactly;
 \item the identification of $\Phi$ with the lapse;
 \item the strong-field limit of this $f$, and what it means for the
@@ -164,18 +168,17 @@ So the archive's $y$ is the static form of a covariant scalar. The
 field strength is the acceleration of the frame's time leg: what an
 observer at rest in the foliation measures on an accelerometer. In
 the static case $\Phi \equiv c^2\ln N$ is the lapse potential of the
-metric. It is not a field added to the metric, which is the framework's
-reading~(i) in~\cite{NelsonPqs}, now stated exactly.
+metric. It is not a field added to the metric, as the quasi-static
+proof~\cite{NelsonPqs} uses it, now stated exactly.
 
 % ----------------------------------------------------------------------
 
 \section*{Theorem 3 (the covariant SST)}
 
-\emph{Take the SST~(\ref{eq:sst}) as written, with $y$ as defined,
-and vary it as the framework does (Lemma~1 of~\cite{NelsonPqs}): the
-curvature term supplies the Newtonian part $y$ of $F$, so the scalar
-term's contribution beyond general relativity is $F(y) - y$. Then, in
-units $c = 1$ with $y = a^2/a_0^2$:
+\emph{Take the SST~(\ref{eq:sst}) with $y$ as defined. Its added
+function $H = F - y$ is the scalar term's contribution beyond general
+relativity: the $y$ of $F$ is supplied by the curvature term (Lemma~1
+of~\cite{NelsonPqs}). Then, in units $c = 1$ with $y = a^2/a_0^2$:
 \begin{enumerate}
 \item the field equations are those of Blanchet and Marsat's
 preferred-foliation theory~\cite{BM2011}, with their function
@@ -185,8 +188,8 @@ f(a) = a_0^2\big[F(y) - y\big],
 \end{equation}
 and their $\chi = f'(a)/2a$ is $\chi = \mu - 1$, so
 $\mu_{\rm total} = 1 + \chi = \mu(a/a_0) = x/(x+1)$ exactly;
-\item term by term, $-2f/16\pi G = -(a_0^2/8\pi G)[F(y) - y]$: the
-$y$ of $F$ is the curvature term's, and $F - y$ is the rest;
+\item term by term, $-2f/16\pi G = -(a_0^2/8\pi G)H(y)$: the
+$y$ of $F$ is the curvature term's, and $H = F - y$ is the rest;
 \item in the static weak field, with minimal coupling,
 $\nabla^2(\Phi - \Psi) = 0$, so $\Psi = \Phi$ ($\gamma = 1$), and
 \begin{equation}
@@ -199,7 +202,7 @@ $\nabla^2(\Phi - \Psi) = 0$, so $\Psi = \Phi$ ($\gamma = 1$), and
 (1) Differentiate $f(a) = a_0^2[F(a^2/a_0^2) - a^2/a_0^2]$; using
 $F'(y) = \mu(\sqrt y)$ gives $f'/2a = \mu - 1$ (checked exactly).
 (2) is checked exactly. (3) By Theorem~2 the static weak-field
-Lagrangian of the SST, varied this way, is Lemma~1 of~\cite{NelsonPqs},
+Lagrangian of the SST is Lemma~1 of~\cite{NelsonPqs},
 \[
 \frac{(\nabla\Psi)^2 - 2\nabla\Phi\cdot\nabla\Psi}{8\pi G}
 - \frac{a_0^2}{8\pi G}\big[F(y) - y\big] - \rho\Phi .
@@ -209,11 +212,12 @@ $\nabla^2(\Phi - \Psi) = 0$, and the $\Phi$-equation on $\Psi = \Phi$
 is~(\ref{eq:field}).
 \end{proof}
 
-The action is~(\ref{eq:sst}) as written; Lemma~1 is how its terms
-are varied, and~(\ref{eq:cov}) names the equivalent function in
-Blanchet and Marsat's notation. If the $y$ of $F$ were counted in
-addition to the curvature term's, the field equation would be
-$\nabla\cdot[(1+\mu)\nabla\Phi] = 4\pi G\rho$~\cite{NelsonPqs}.
+Equation~(\ref{eq:cov}) names $H$ in Blanchet and Marsat's
+notation, $f = a_0^2H$. If $F$ itself were added, so that the $y$ of
+$F$ were counted in addition to the curvature term's, the field
+equation would be $\nabla\cdot[(1+\mu)\nabla\Phi] = 4\pi
+G\rho$~\cite{NelsonPqs}: half of Newton's pull near a mass, and no
+flat rotation curves. That is why the added function is $H$.
 
 % ----------------------------------------------------------------------
 
@@ -251,13 +255,13 @@ post-Newtonian order, as the energy of any gravitational field does.
 \section*{Theorem 5 (the cosmological background)}
 
 \emph{In a homogeneous, isotropic background the comoving time leg is
-geodesic, $a = 0$, so $y = 0$ and $F(0) = 0$. The background is
+geodesic, $a = 0$, so $y = 0$ and $H(0) = F(0) = 0$. The background is
 exactly general relativity, and the SST acts on perturbations.}
 
 \begin{proof}
 For $-dt^2 + a(t)^2d\mathbf x^2$ with $u = \partial_t$, every
 component of $u^\nu\nabla_\nu u^\mu$ vanishes (checked), and
-$F(0) = 0$.
+$H(0) = F(0) = 0$.
 \end{proof}
 
 % ----------------------------------------------------------------------
@@ -302,7 +306,7 @@ Proved here:
 \begin{itemize}
 \item the covariant $y$ and its positivity;
 \item its exact static reduction, and $\Phi$ as the lapse;
-\item the SST as written, varied as in Lemma~1, has Blanchet and
+\item the SST, with the added function $H = F - y$, has Blanchet and
 Marsat's field equations with $f$ as in~(\ref{eq:cov}), and
 $\mu = x/(x+1)$ exactly;
 \item $\gamma = 1$ and the field equation from it;
@@ -347,7 +351,7 @@ a vorticity sector not treated here.
 
 \bibitem{NelsonPqs}
 S.~Nelson,
-\textit{The SST Covariant Completion in Its Quasi-Static Limit} (2026),
+\textit{The SST Covariant Completion in Its Quasi-Static Limit}, revision~2 (2026),
 \texttt{proofs/sst-quasi-static-limit/}.
 
 \bibitem{NelsonMS}
