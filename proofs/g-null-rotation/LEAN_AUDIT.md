@@ -4,7 +4,7 @@
 |---|---|
 | **Formalisation source** | [`lean/GNullRotation.lean`](lean/GNullRotation.lean) |
 | **Toolchain** | Lean 4.36.0, Lean core only (no Mathlib) |
-| **Build status** | **Pending** first GitHub Actions run |
+| **Build status** | **Passed** on GitHub Actions, run [50438174422](https://github.com/fielddynamics/research/actions/runs/50438174422), 19 December 2026; local `lake build` also clean |
 | **Axioms** | 43 `#print axioms` reports. Locally every theorem depends only on Lean's standard axioms (`propext`, `Quot.sound`, and in a few cases `Classical.choice`), or on none. No `sorry`, no custom axiom, no native decision procedure. |
 | **Method** | Explicit finite models; the finite checks are kernel `decide +kernel` proofs, the general statements are ordinary proofs. |
 | **Reproduce** | `cd proofs/g-null-rotation/lean`, then `lake build`. No Mathlib cache is needed. |
@@ -25,4 +25,4 @@
 | Theorem 7 | `tetrad_frame` | Complete, with `η = diag(1, −1, −1, −1)`. |
 | Theorem 8 | `null_tetrad`, `hadamard_combinations` | Components and products are checked over Gaussian integers. The bound "at most two real light rays in any spinor reading" is not formalised. |
 
-**Verdict:** pending the first CI run.
+**Verdict:** the finite and algebraic statements listed above build with no `sorry`, no warnings and standard axioms only. The rows marked as not formalised remain prose proofs or citations, and no physical premise is formalised.

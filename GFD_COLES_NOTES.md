@@ -24,7 +24,7 @@ For the current dependency order and individual results see [the mathematical gu
 | P-forced | `forced-tetrahedral-frame/` | 36 | yes |
 | P-hadamard | `hadamard-cube-frame/` | 25 | yes |
 | P-gram | `gram-matrix-tetrad-equation/` | 76 | yes |
-| P-torsion | `torsion-regular-representation/` | 36 | — |
+| P-torsion | `torsion-regular-representation/` | 36 | yes (finite statements) |
 | P-exchange | `constitutive-law-exchange-symmetry/` | 34 | yes |
 | P-aqual | `aqual-energy-functional/` | 24 | yes |
 | P-bimond | `bimetric-two-potential-energy/` | 39 | yes |
@@ -34,7 +34,7 @@ For the current dependency order and individual results see [the mathematical gu
 | P-vortex | `vortices-of-the-stellated-octahedron/` | 81 | — |
 | P-chiral | `chiral-holonomy-closed-frame/` | 32 | — |
 | P-bbp | `bbp-coupling-polynomial-ladder/` | 61 | — |
-| P-gnull | `g-null-rotation/` | 41 | — |
+| P-gnull | `g-null-rotation/` | 41 | yes (finite statements) |
 | P-sst | `sst-quasi-static-limit/` | 32 | — |
 | P-timeleg | `sst-covariant-time-leg/` | 16 | — |
 | P-khronon | `sst-khronon-preferred-frame/` | 32 | yes |
@@ -50,7 +50,7 @@ For the current dependency order and individual results see [the mathematical gu
 | P29 | `aqual-angular-geometry/` | 24 | — |
 | P30 | `orbital-connection-refinement/` | 38 | — |
 | P31 | `hadamard-vortex-return/` | 49 | — |
-| P32 | `shell-reflection-obstruction/` | 40 | — |
+| P32 | `shell-reflection-obstruction/` | 40 | yes (finite statements) |
 
 The Lean formalisations import one another, so each chain is checked as a whole: P-forced → P-two-regions (half-space) → P-two-regions (scheme) → P-gram → P-walsh; P-forced → P-hadamard; P-exchange → P-aqual → (with the scheme) P-bimond; P-walsh + P-exchange → P-tugofwar → P-netfield → P-khronon → P-mountain → P-closure; P-forced → P-two-regions (half-space) → P-triforce → P-flywheel → P-convergence (all three built and axiom-audited on GitHub Actions, 26 November 2026); P-triforce → P-response (its 36 finite theorems; the physical premises are not formalised).
 

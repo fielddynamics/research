@@ -250,7 +250,7 @@ pip install numpy scipy sympy mpmath matplotlib
 | Script | Checks |
 |---|---|
 | [`papers/letter-radial-acceleration-relation-sparc/sparc_rar.py`](papers/letter-radial-acceleration-relation-sparc/sparc_rar.py) `--from-csv supplementary/sparc_rar.csv` | SPARC radial acceleration relation: figure, mean and scatter |
-| [Proof package verifiers](proofs/README.md) | Thirty-two proofs with 2,342 primary checks and 568 optional appendix checks. Eighteen also have Lean 4 formalisations. |
+| [Proof package verifiers](proofs/README.md) | Thirty-two proofs with 2,342 primary checks and 568 optional appendix checks. Twenty-one also have Lean 4 formalisations, and the unregistered Proof 35 has one. |
 | [`papers/letter-1-tetrad-frame-geometry/Supplementary/run_all_validations.py`](papers/letter-1-tetrad-frame-geometry/Supplementary/run_all_validations.py) | Letter 1: tetrad frame geometry (29 claims) |
 | [`papers/letter-2-other-half-of-gravity-torsion/v2/Supplementary/run_all_validations.py`](papers/letter-2-other-half-of-gravity-torsion/v2/Supplementary/run_all_validations.py) | Letters 1–2: geometry, torsion = TetB (52 claims) |
 | [`papers/letter-3-field-closure-of-tetrad-frame/Supplementary/run_all_validations.py`](papers/letter-3-field-closure-of-tetrad-frame/Supplementary/run_all_validations.py) | Letter 3: 40/24 split, polynomial identity, partition (52 claims) |

@@ -4,7 +4,7 @@
 |---|---|
 | **Formalisation source** | [`lean/ShellReflectionObstruction.lean`](lean/ShellReflectionObstruction.lean) |
 | **Toolchain** | Lean 4.36.0, Lean core only (no Mathlib) |
-| **Build status** | **Pending** first GitHub Actions run |
+| **Build status** | **Passed** on GitHub Actions, run [50438174404](https://github.com/fielddynamics/research/actions/runs/50438174404), 19 December 2026; local `lake build` also clean |
 | **Axioms** | 29 `#print axioms` reports. Locally every theorem depends only on Lean's standard axioms (`propext`, `Quot.sound`, and in a few cases `Classical.choice`), or on none. No `sorry`, no custom axiom, no native decision procedure. |
 | **Method** | Explicit finite models; the finite checks are kernel `decide +kernel` proofs, the general statements are ordinary proofs. |
 | **Reproduce** | `cd proofs/shell-reflection-obstruction/lean`, then `lake build`. No Mathlib cache is needed. |
@@ -24,4 +24,4 @@
 | Corollary | `table_values`, `floor_at_fixed_a`, `floor_free_a`, `floor_signed` | All numbers are recomputed in Lean from the 19 AME2020 mass excesses. The lower bound for every `a` is argued in prose; Lean checks its value and its attainment at `a⋆`. |
 | Remark | — | The uncertainty propagation is not formalised. |
 
-**Verdict:** pending the first CI run.
+**Verdict:** the finite and algebraic statements listed above build with no `sorry`, no warnings and standard axioms only. The rows marked as not formalised remain prose proofs or citations, and no physical premise is formalised.

@@ -33,7 +33,7 @@ Status tags used throughout this file (the same as GFD_COLES_NOTES.md):
   [D] derived: follows from the framework's stated assumptions
   [E] exploratory: a numerical correspondence or extension, not yet a derivation
   [O] observational: a comparison with data
-Start with GFD_BOOTSTRAP.md. The DAG registers 32 packages, 2,342 primary checks and 18 Lean 4 formalisations. Keep Proof 26’s 568 appendix checks separate.
+Start with GFD_BOOTSTRAP.md. The DAG registers 32 packages, 2,342 primary checks and 21 Lean 4 formalisations. Keep Proof 26’s 568 appendix checks separate.
 Strongest results:
   - [T+L] mu(x) = x/(x+1) selected premise by premise (exchange symmetry, screening, accelerations as strengths).
   - [O] SPARC (164 galaxies, 3284 points, no per-galaxy fit): scatter 0.181 dex, median residual within

@@ -13,7 +13,7 @@
     "proof_packages": 32,
     "primary_checks": 2342,
     "appendix_checks": 568,
-    "lean_formalisations": 18,
+    "lean_formalisations": 21,
     "algebraic_bridges": 8,
     "nodes": 65,
     "edges": 127,
@@ -202,7 +202,9 @@
       "title": "24-Component Torsion Sector as Regular Representation R[S_4]",
       "status": "T",
       "checks": 36,
-      "lean": false,
+      "lean": true,
+      "lean_module": "TorsionRegularRepresentation",
+      "lean_imports": [],
       "depends_on": [
         "P06_gram_matrix"
       ]
@@ -347,7 +349,9 @@
       "title": "Sierpinski Unipotent Blocks S_m = A^(x)m, Null Rotation and Diagonal Trace 21",
       "status": "T",
       "checks": 41,
-      "lean": false,
+      "lean": true,
+      "lean_module": "GNullRotation",
+      "lean_imports": [],
       "depends_on": [
         "T3_coupling_polynomial",
         "P23_triforce_closure"
@@ -910,7 +914,9 @@
       "title": "A shell-reflection obstruction for nuclear binding forecasts",
       "status": "T",
       "checks": 40,
-      "lean": false,
+      "lean": true,
+      "lean_module": "ShellReflectionObstruction",
+      "lean_imports": [],
       "depends_on": [
         "P26_closure_response",
         "P28_isobar_error_floors"

@@ -4,7 +4,7 @@
 |---|---|
 | **Formalisation source** | [`lean/HadamardGravity.lean`](lean/HadamardGravity.lean) |
 | **Toolchain** | Lean 4.36.0, Lean core only (no Mathlib) |
-| **Build status** | **Pending** first GitHub Actions run |
+| **Build status** | **Passed** on GitHub Actions, run [50438174411](https://github.com/fielddynamics/research/actions/runs/50438174411), 19 December 2026; local `lake build` also clean |
 | **Axioms** | 59 `#print axioms` reports. Locally every theorem depends only on Lean's standard axioms (`propext`, `Quot.sound`, and in a few cases `Classical.choice`), or on none. No `sorry`, no custom axiom, no native decision procedure. |
 | **Method** | Explicit finite models; the finite checks are kernel `decide +kernel` proofs, the general statements are ordinary proofs. |
 | **Reproduce** | `cd proofs/hadamard-gravity/lean`, then `lake build`. No Mathlib cache is needed. |
@@ -27,4 +27,4 @@
 | Section 7 | `one_loop_order` | Only the first-order bookkeeping `(1+aδ)²/(1+bδ) = 1 + (2a−b)δ`. The CODATA arithmetic is checked in Python. |
 | Physics | — | The routing, source law and the scale `|t|² = α` are physical premises, outside any formalisation. |
 
-**Verdict:** pending the first CI run.
+**Verdict:** the finite and algebraic statements listed above build with no `sorry`, no warnings and standard axioms only. The rows marked as not formalised remain prose proofs or citations, and no physical premise is formalised.

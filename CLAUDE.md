@@ -86,7 +86,8 @@ This sentence is true (the two agree to rounding on all 3,284 SPARC points) and 
 | Result | Grade |
 |---|---|
 | Tetrad geometry: forced frame, half-space, scheme, Hadamard, Gram, Walsh | [T+L] |
-| Torsion regular representation, chiral holonomy, vortices | [T] (no Lean) |
+| Torsion regular representation | [T]; its finite and character-level statements are also in Lean (see its audit) |
+| Chiral holonomy, vortices | [T] (no Lean) |
 | Constitutive law: exchange symmetry, tug of war | [T+L] within the stated premise classes |
 | AQUAL energy functional, BIMOND bridge | [T+L] |
 | Net-field rule, closure surface, khronon, mountain scale | [T+L] algebra; data comparisons [O]; physical premises stated |
