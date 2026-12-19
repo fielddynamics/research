@@ -844,6 +844,13 @@ theorem example1 (k : ℝ) :
   · intro Γ hΓ hT
     exact theorem3_iii eta eta eta_mul_eta eta_mul_eta Γ (gammaK k) ((compat eta).sub_mem hΓ hc) hT
 
+/-- Proposition 2 (c) for a constant frame at the point: handing `ω` to `P · 1` is handing `PωP` to `1`. -/
+lemma handover_const (ω : Fin 4 → Matrix (Fin 4) (Fin 4) ℝ) :
+    gammaOf (P * 1) (fun _ => 0) ω = gammaOf 1 (fun _ => 0) (fun m => P * ω m * P) := by
+  have h := prop2_same_numbers 1 (fun _ => 0) ω
+  simp only [Matrix.mul_zero] at h
+  exact h
+
 /-- The boost of Examples 1 and 2: `ω^0_{01} = ω^1_{00} = k` for steps along `x^0`. -/
 def omB (k : ℝ) : Fin 4 → Matrix (Fin 4) (Fin 4) ℝ := fun m =>
   if m = 0 then !![0, k, 0, 0; k, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0] else 0
@@ -864,8 +871,11 @@ theorem example2 (k : ℝ) :
       gammaOf (P * 1) (fun _ => 0) (omR k) = gammaOf 1 (fun _ => 0) (omR k) ∧
       torsion (gammaOf 1 (fun _ => 0) (omR k)) (1, 0, 2) = k ∧
       torsion (gammaOf 1 (fun _ => 0) (omR k)) (2, 0, 1) = -k := by
-  have hP1 : (P * 1)⁻¹ = P := by rw [Matrix.mul_one]; exact inv_eq_left_inv PP
-  refine ⟨fun m => ?_, fun m => ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  have h3 : gammaOf 1 (fun _ => 0) (omB k) = gammaK k := by
+    funext ⟨l, m, n⟩
+    simp only [gammaOf, inv_one, Matrix.one_mul, zero_add, Matrix.mul_one]
+    fin_cases l <;> fin_cases m <;> fin_cases n <;> simp [omB, gammaK]
+  refine ⟨fun m => ?_, fun m => ?_, h3, ?_, ?_, ?_, ?_, ?_⟩
   · by_cases hm : m = 0
     · simp only [omB, hm, ite_true]
       ext i j; fin_cases i <;> fin_cases j <;> simp [etaR, Matrix.mul_apply, Fin.sum_univ_four]
@@ -874,23 +884,25 @@ theorem example2 (k : ℝ) :
     · simp only [omR, hm, ite_true]
       ext i j; fin_cases i <;> fin_cases j <;> simp [etaR, Matrix.mul_apply, Fin.sum_univ_four]
     · simp [omR, hm]
-  · funext ⟨l, m, n⟩
-    simp only [gammaOf, inv_one, Matrix.one_mul, zero_add, Matrix.mul_one]
+  · rw [handover_const]
+    funext ⟨l, m, n⟩
+    simp only [gammaOf, inv_one, Matrix.one_mul, zero_add, Matrix.mul_one, Pi.neg_apply]
+    rw [P_conj_entry]
     fin_cases l <;> fin_cases m <;> fin_cases n <;> simp [omB, gammaK]
-  · funext ⟨l, m, n⟩
-    simp only [gammaOf, hP1, zero_add, Matrix.mul_one, Pi.neg_apply]
-    fin_cases l <;> fin_cases m <;> fin_cases n <;>
-      simp [omB, gammaK, P, Matrix.mul_diagonal, Matrix.diagonal_mul, Matrix.mul_apply,
-        Fin.sum_univ_four]
-  · funext ⟨l, m, n⟩
-    simp only [gammaOf, hP1, zero_add, Matrix.mul_one]
-    fin_cases l <;> fin_cases m <;> fin_cases n <;>
-      simp [omB, gammaK, P, Matrix.mul_diagonal, Matrix.diagonal_mul, Matrix.mul_apply,
-        Fin.sum_univ_four]
-  · funext ⟨l, m, n⟩
-    simp only [gammaOf, hP1, inv_one, Matrix.one_mul, zero_add, Matrix.mul_one]
-    fin_cases l <;> fin_cases m <;> fin_cases n <;>
-      simp [omR, P, Matrix.mul_diagonal, Matrix.diagonal_mul, Matrix.mul_apply, Fin.sum_univ_four]
+  · rw [handover_const]
+    have hPP : (fun m => P * (P * omB k m * P) * P) = omB k := by
+      funext m
+      simp only [Matrix.mul_assoc, PP, Matrix.mul_one, PPx]
+    rw [hPP, h3]
+  · rw [handover_const]
+    congr 1
+    funext m
+    by_cases hm : m = 0
+    · simp only [omR, hm, ite_true]
+      ext i j
+      rw [P_conj_entry]
+      fin_cases i <;> fin_cases j <;> simp
+    · simp [omR, hm]
   · simp [torsion, tau_apply, swapIdx, gammaOf, omR]
   · simp [torsion, tau_apply, swapIdx, gammaOf, omR]
 

@@ -8,8 +8,8 @@ Source: [repository proof index, pinned](https://github.com/fielddynamics/resear
 | tetrad-scheme-two-bounded-regions | 39 + Lean | Two determinant roots; parity relation, not physical charge |
 | forced-tetrahedral-frame | 36 + Lean | Regular tetrahedral spatial realization under equal-leg premises |
 | hadamard-cube-frame | 25 + Lean | Hadamard border and two parity classes of three-cube |
-| torsion-regular-representation | 36 | 24-slot S4 representation, not a dynamical source |
-| gram-matrix-tetrad-equation | 76 + Lean | Common Gram, orientation and 40/24 projection |
+| torsion-regular-representation | 38 | 24-slot S4 representation, not a dynamical source |
+| gram-matrix-tetrad-equation | 89 + Lean | Common Gram, orientation and 40/24 projection |
 | constitutive-law-exchange-symmetry | 36 + Lean | Conditional uniqueness of rational partition law |
 | aqual-energy-functional | 32 + Lean | Strict convexity of gradient energy, static field equation |
 | bimetric-two-potential-energy | 39 + Lean | Conditional Legendre dual and two-potential split |
