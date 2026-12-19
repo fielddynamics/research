@@ -1,0 +1,6 @@
+name = "shell_reflection_obstruction"
+defaultTargets = ["ShellReflectionObstruction"]
+
+# Lean core only: the finite checks need no Mathlib.
+[[lean_lib]]
+name = "ShellReflectionObstruction"

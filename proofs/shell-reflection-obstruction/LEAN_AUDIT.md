@@ -1,0 +1,27 @@
+# Lean audit: Shell Reflection and the Limits of a Common Binding Forecast (Proof 32)
+
+| | |
+|---|---|
+| **Formalisation source** | [`lean/ShellReflectionObstruction.lean`](lean/ShellReflectionObstruction.lean) |
+| **Toolchain** | Lean 4.36.0, Lean core only (no Mathlib) |
+| **Build status** | **Pending** first GitHub Actions run |
+| **Axioms** | 29 `#print axioms` reports. Locally every theorem depends only on Lean's standard axioms (`propext`, `Quot.sound`, and in a few cases `Classical.choice`), or on none. No `sorry`, no custom axiom, no native decision procedure. |
+| **Method** | Explicit finite models; the finite checks are kernel `decide +kernel` proofs, the general statements are ordinary proofs. |
+| **Reproduce** | `cd proofs/shell-reflection-obstruction/lean`, then `lake build`. No Mathlib cache is needed. |
+| **CI** | [`lean-shell-reflection-obstruction.yml`](../../.github/workflows/lean-shell-reflection-obstruction.yml) rebuilds on every change and fails on any warning, `sorry`, missing axiom report or non-standard axiom. [![Lean proof](https://github.com/fielddynamics/research/actions/workflows/lean-shell-reflection-obstruction.yml/badge.svg)](https://github.com/fielddynamics/research/actions/workflows/lean-shell-reflection-obstruction.yml) |
+
+**What is formalised is the mathematics.** Python checks are separate and are not added to the Lean theorem count.
+
+## Statement coverage
+
+| Manuscript | Lean statements | Limitations |
+|---|---|---|
+| Theorem 1 | `reflect_first`, `reflect_second`, `shell_reflection` | Proved for any load function symmetric under `k ↦ L − k` and any `Φ`; the corner identities hold in any codomain, the mixed-difference form is stated for integer values. |
+| Six-pair shell | `loads`, `shared_load_values`, `folded_form` | Exact rationals. |
+| Lemma 1 | `prefix_traces`, `K*_projection_*`, `K_symmetric`, `prefix_contrasts` | `192 K_j` is checked idempotent and symmetric, so its rank equals its trace. |
+| Theorem 2 | `symmetry_difference`, `wigner_difference`, `pair_minimax` | The pair minimax lemma is formalised; the characterisation of the forecast class (interpolation through `h_i`) is not. |
+| Theorem 3 | `signed_load`, `floor_signed` | The signed load and the vector `w` are checked; the general inequality `|w·v| ≤ ‖w‖₁‖v‖∞` and attainment are not formalised. |
+| Corollary | `table_values`, `floor_at_fixed_a`, `floor_free_a`, `floor_signed` | All numbers are recomputed in Lean from the 19 AME2020 mass excesses. The lower bound for every `a` is argued in prose; Lean checks its value and its attainment at `a⋆`. |
+| Remark | — | The uncertainty propagation is not formalised. |
+
+**Verdict:** pending the first CI run.

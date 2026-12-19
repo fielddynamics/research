@@ -1,0 +1,6 @@
+name = "torsion_regular_representation"
+defaultTargets = ["TorsionRegularRepresentation"]
+
+# Lean core only: the finite checks need no Mathlib.
+[[lean_lib]]
+name = "TorsionRegularRepresentation"

@@ -1,0 +1,6 @@
+name = "hadamard_gravity"
+defaultTargets = ["HadamardGravity"]
+
+# Lean core only: the finite checks need no Mathlib.
+[[lean_lib]]
+name = "HadamardGravity"
