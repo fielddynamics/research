@@ -43,8 +43,8 @@
 \begin{abstract}
 The eight Walsh functions $1, x, y, z, yz, xz, xy, xyz$ on the corners of
 the cube, the rows of the Hadamard matrix, are its eigenmodes, and under
-the cube's full symmetry they diagonalise the archive's coupling
-algebra. Here the two chambers are kept distinct. Under the tetrahedral
+the cube's full symmetry they diagonalise the coupling
+algebra~\cite{NelsonCoupling}. Here the two chambers are kept distinct. Under the tetrahedral
 symmetry $T_d$ the modes fall into two sectors: the constant mode $1$ and
 the chamber sign $xyz$ ($A_1$), and the six $T_2$ modes, three vector
 modes $x, y, z$ and three bivector modes $yz, xz, xy$. We prove four
@@ -58,7 +58,7 @@ of the eight Walsh coefficients. Together the chambers separate
 all eight coefficients through linear symmetric readouts. The
 scalars read $1$ and $xyz$ and give $\mu$, and the two frames read the six
 $T_2$ modes. Letter~1's closure $\sum v_i = 0$ is the same equation as the
-frame's blindness to the constant mode. In the archive's oscillator node,
+frame's blindness to the constant mode. In the oscillator node of~\cite{NelsonPixelated},
 $\mu$ is the TetA share and depends on $1$ and $xyz$ alone, and the
 closure rule sees the rest only through the total Walsh weight. Finally,
 with corner values read as field values, $\mu = x/(1+x)$ makes the bonding
@@ -80,7 +80,7 @@ $O$~\cite{NelsonColes}. The corners are $s \in \{\pm1\}^3$; TetA is the four
 with $xyz = +1$ and TetB the four with $xyz = -1$~\cite{NelsonHadamard}.
 The Walsh functions $w_S(s) = \prod_{d\in S}s_d$, $S \subseteq \{x, y,
 z\}$, have \emph{grade} $\lvert S\rvert$ and are orthogonal, $w_S \cdot
-w_T = 8\delta_{ST}$. We use the archive's names~\cite{NelsonCoupling}: the
+w_T = 8\delta_{ST}$. We use the names of~\cite{NelsonCoupling}: the
 \emph{constant mode} $1$; the \emph{vector modes} $x, y, z$; the
 \emph{bivector modes} $yz, xz, xy$, which correspond to the Clifford
 bivectors, the rotation generators; and the \emph{chamber sign} $xyz$. On
@@ -336,7 +336,7 @@ are not treated here.
 
 \section{What the oscillator node's closure rule reads}
 
-The archive's octahedral resonance node~\cite{NelsonPixelated} runs eight
+The octahedral resonance node of~\cite{NelsonPixelated} runs eight
 corner oscillators, mixes them, and forms a vertex state $v_k$ with Walsh
 coefficients $c_S = \frac18\sum_kw_S(s_k)v_k$. It computes $\mu = (1 +
 c_{xyz}/c_1)/2$, and its closure rule makes three updates at rate $\kappa =
@@ -358,7 +358,7 @@ couplings toward 1 or $\min(r, 5)$; inward couplings by $c_k \leftarrow c_k
   and at equal amplitudes a step rescales the carrier's whole spectrum by
   one factor.
 \item[(iii)] The inward-coupling update is corner-local and depends on the
-  signal; it is inert in the archive only because every $c_k$ starts at its
+  signal; it is inert in the node's runs only because every $c_k$ starts at its
   fixed point 1.
 \end{enumerate}
 \end{theorem}
@@ -418,7 +418,7 @@ proposition uses only the partition.
 For the cube the linear reading is the consistent one. Every readout in
 Sections~4 and~5 is linear in the corner values; Letter~3 states the
 partition as a division of the field itself, $g_s = \mu g_t$, with general
-relativity the case $\mu = 1$~\cite{NelsonL3}; the archive measures the
+relativity the case $\mu = 1$~\cite{NelsonL3}; the vortex study measures the
 TetA share as $g_{\rm bar}/g_{\rm obs}$~\cite{NelsonHourglass}; and the
 coupling algebra obtains $\mu$ as a linear stationary share of a two-rate
 flow~\cite{NelsonCoupling}. Proposition~\ref{prop:mu}(ii) reproduces the
@@ -455,13 +455,14 @@ nonlinear, non-analytic at zero field~\cite{NelsonColes}.
 
 \section*{Verification}
 
-\texttt{verify\_walsh\_eigenmodes.py} runs 47 checks in six parts: the
+The verification script \texttt{verify\_walsh\_eigenmodes.py}, at
+\url{https://github.com/fielddynamics/research/tree/main/proofs/walsh-eigenmodes-of-the-cube}, runs 47 checks in six parts: the
 cube's eigenmodes; the pairing on the corners, in all parameters, and in
 the whole cube (exactly for alike chambers, numerically mode by mode
 otherwise); the
 vortices and the cube vortex; the readouts, solved from their equivariance
 equations; the node, symbolically and on its own code
-(\texttt{octahedral\_node.py} in~\cite{NelsonPixelated}); and the two
+(the script \texttt{octahedral\_node.py} of~\cite{NelsonPixelated}); and the two
 readings of $\mu$.
 
 % Lean: new paragraph.
@@ -479,24 +480,24 @@ kernel and the node's code runs are not formalised.
 S.~Nelson,
 \textit{The Stellated Octahedron, the Cube and the Hadamard Matrix},
 Field Dynamics Research (2026),
-\url{proofs/hadamard-cube-frame}.
+\url{https://github.com/fielddynamics/research/tree/main/proofs/hadamard-cube-frame}.
 
 \bibitem{NelsonCoupling}
 S.~Nelson,
 \textit{The Coupling Algebra}, research note, Field Dynamics Research
-(2026), \url{research/coupling-algebra}.
+(2026), \url{https://github.com/fielddynamics/research/tree/main/research/coupling-algebra}.
 
 \bibitem{NelsonVortex}
 S.~Nelson,
 \textit{Vortices of the Stellated Octahedron},
 Field Dynamics Research (2026),
-\url{proofs/vortices-of-the-stellated-octahedron}.
+\url{https://github.com/fielddynamics/research/tree/main/proofs/vortices-of-the-stellated-octahedron}.
 
 \bibitem{NelsonForced}
 S.~Nelson,
 \textit{The Forced Tetrahedral Frame},
 Field Dynamics Research (2026),
-\url{proofs/forced-tetrahedral-frame}.
+\url{https://github.com/fielddynamics/research/tree/main/proofs/forced-tetrahedral-frame}.
 
 \bibitem{NelsonL1}
 S.~Nelson,
@@ -511,23 +512,23 @@ S.~Nelson,
 \bibitem{NelsonFieldClosure}
 S.~Nelson,
 \textit{Field Closure}, research note, Field Dynamics Research (2026),
-\url{research/field-closure}.
+\url{https://github.com/fielddynamics/research/tree/main/research/field-closure}.
 
 \bibitem{NelsonColes}
 S.~Nelson,
 \textit{GFD Coles Notes}, Field Dynamics Research (2026),
-\url{GFD_COLES_NOTES.md}.
+\url{https://github.com/fielddynamics/research/blob/main/GFD_COLES_NOTES.md}.
 
 \bibitem{NelsonHourglass}
 S.~Nelson,
 \textit{TetA and TetB as One Vortex}, research note, Field Dynamics
-Research (2026), \url{research/vortex-hourglass}.
+Research (2026), \url{https://github.com/fielddynamics/research/tree/main/research/vortex-hourglass}.
 
 \bibitem{NelsonPixelated}
 S.~Nelson,
 \textit{The Universe Is Pixelated}, research note with the octahedral
 resonance node, Field Dynamics Research (2026),
-\url{research/universe-is-pixelated}.
+\url{https://github.com/fielddynamics/research/tree/main/research/universe-is-pixelated}.
 
 \bibitem{ODonnell2014}
 R.~O'Donnell,

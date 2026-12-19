@@ -36,7 +36,7 @@ whole mountain shows, and the constitutive law acts on it.
 
 GFD already says how a body meets that mountain: a field object couples
 to the NET Field as a whole, at its closure boundary~\cite{NelsonI},
-and closure boundaries overlap~\cite{NelsonII}. This note writes that
+and closure boundaries overlap~\cite{NelsonII}. This proof writes that
 into the action. Each bound system sweeps \emph{its own} mass onto its
 own closure sphere, its Jacobi sphere; the spheres may overlap and
 contain other systems. The law's term reads the total field minus each
@@ -105,8 +105,9 @@ assumptions, not derived from the split. $G$ is Newton's
 constant $G_{\rm N}$ throughout; Paper~VII writes it as
 $(17/13)\,G_{\rm bare}$~\cite{NelsonVII}.
 
-Every statement is checked by script (36 checks) with two 3D solutions;
-the algebra is machine-checked in Lean~4 (15 theorems)~\cite{NelsonScript}.
+Every statement is checked by the verification script (36 checks, labelled
+A1--J5 below) with two 3D solutions; the algebra is machine-checked in
+Lean~4 (15 theorems)~\cite{NelsonScript}.
 
 % ----------------------------------------------------------------------
 
@@ -152,7 +153,7 @@ cluster) has a locally settled residual: its own field $d_k$ is
 Newtonian, as in~(\ref{eq:d}). This is the observable TetA
 representation of the settled NET Field, not a claim that TetB is
 absent. A drained object (a galaxy) has an additional constitutive
-response at its own accounting level. This note works inside one
+response at its own accounting level. This proof works inside one
 drained host, a galaxy: the law acts on its mountain, and the local
 residuals of its drainless children are not repartitioned.
 The local clock frame (Theorem~2) describes the child's reference
@@ -207,7 +208,7 @@ Subtract $\nabla^2\sum_kd_k$ (Lean \texttt{ownership\_split},
 whose spheres overlap and each contain the other's mass: each $d_k$
 vanishes outside its sphere to $4\times10^{-14}$; the mountain solves
 the plain law to $10^{-11}$ under two laws, which change it by 2\%
-while the $d_k$ are shared (script A1--A5).
+while the $d_k$ are shared (checks A1--A5).
 \end{proof}
 
 Inside the Sun's sphere the mountain carries the galaxy's slope and
@@ -233,7 +234,7 @@ extent, suppressed by $(s/r_J)^3$: $4\times10^{-17}$ at 1~AU,
 $3\times10^{-14}$ at Saturn.}
 
 \begin{proof}
-Lean \texttt{four\_ports}; script C1--C2.
+Lean \texttt{four\_ports}; checks C1--C2.
 \end{proof}
 
 These match the tetrad's four legs, one timelike and three spacelike,
@@ -272,7 +273,7 @@ harmonic extension of its own multipoles from $\Sigma_k$ enters the
 mountain, suppressed as in Theorem~2.}
 
 \begin{proof}
-(a) script B1--B2; (b), (c) Fig.~\ref{fig:demo} and script G1--G3; (d), (e)
+(a) checks B1--B2; (b), (c) Fig.~\ref{fig:demo} and checks G1--G3; (d), (e)
 from Theorems~1--2 and~\cite{NelsonTL,NelsonKh}.
 \end{proof}
 
@@ -284,8 +285,8 @@ from Theorems~1--2 and~\cite{NelsonTL,NelsonKh}.
 beyond its own Newtonian pull. Read pointwise (orange) it is the tail,
 matching $a_0\mu(x)$ (dashed); read by ownership (blue) it is zero. A
 second run adds a star whose sphere overlaps the Sun's and contains
-its centre: no tail around either (script G3). Scripts:
-\texttt{demo\_mountain\_scale.py}, \texttt{demo\_ownership\_3d.py}.}
+its centre: no tail around either (check G3). The figure's scripts are
+with the verifier~\cite{NelsonScript}.}
 \label{fig:demo}
 \end{figure}
 
@@ -311,7 +312,7 @@ Gentile2010,Sollima2012}; the significance quoted there is that
 analysis's, under its assumptions.}
 
 \begin{proof}
-Script D1--D3 ($v = 220$~km/s at the Sun, $184$~km/s in the outer
+Checks D1--D3 ($v = 220$~km/s at the Sun, $184$~km/s in the outer
 halo; local stellar density $0.05\,M_\odot$\,pc$^{-3}$).
 \end{proof}
 
@@ -329,7 +330,7 @@ field through $r_{J,k}$ adds a source to the mountain's equation alone,
 so~(\ref{eq:mountain}) holds up to that term.}
 
 \begin{proof}
-Script E1--E2: in 1D, with the radius read from the mountain's slope,
+Checks E1--E2: in 1D, with the radius read from the mountain's slope,
 the extra term moves the mountain by $2\times10^{-3}$ of itself and
 leaves every $d_k$ unchanged. The full variation, with the sweep and
 the matter varied together, is not carried out.
@@ -349,7 +350,7 @@ select a finite closure radius.}
 
 \begin{proof}
 Envelope theorem and Jensen; checked for $0.01 \le R/r_M \le 1000$
-at host $x = 0.1, 1.5, 10$ (script F1--F2). General shapes are not
+at host $x = 0.1, 1.5, 10$ (checks F1--F2). General shapes are not
 covered.
 \end{proof}
 
@@ -424,12 +425,12 @@ radius by $\lambda$ stretches a closure radius by $\lambda^{2/3}$, and
 $a_0$ sets a scale in the law's crossover.}
 
 \begin{proof}
-(a) Lean \texttt{nested\_telescope}; 1D, $2\times10^{-16}$ (script H1).
-(b) Script H2: total $4\pi GM$; a mass $0.1R$ off-centre gives 29\% through
+(a) Lean \texttt{nested\_telescope}; 1D, $2\times10^{-16}$ (check H1).
+(b) Check H2: total $4\pi GM$; a mass $0.1R$ off-centre gives 29\% through
 the nearest face; a face-axis quadrupole gives $25.3\%$ at $0.1R$ and
 $27.4\%$ at $0.3R$; one of the other symmetry type does not show. (c)
 Lean \texttt{faces\_read\_ports} (with the unnormalised directions
-$(\pm1,\pm1,\pm1)$); script H3--H4. (d) Script H5--H6.
+$(\pm1,\pm1,\pm1)$); checks H3--H4. (d) Checks H5--H6.
 \end{proof}
 
 So Section~IX's ``each scale closes independently'' is the telescoping
@@ -484,7 +485,7 @@ $2\times10^{-14}$, the energy split holds to $10^{-13}$, and the
 interior energy is positive definite (unique minimum). (b) In 3D for
 an off-centre mass: total swept mass $M$, exterior field reproduced to
 $5\times10^{-11}$, interior equal to the image-point field to
-$7\times10^{-10}$ (script I1--I3).
+$7\times10^{-10}$ (checks I1--I3).
 \end{proof}
 
 So two of the three links the reviewers asked for are now explicit:
@@ -557,19 +558,19 @@ $4\pi G\sigma/(n\cdot An)$, so $\sigma_{\rm eff} = \sigma\,[1/(n\cdot An) -
 the Galactic field and $4.48\times10^{-14}$ across it.}
 
 \begin{proof}
-(a) Lean \texttt{dielectric\_ratio}; script J1. (b) Lean
+(a) Lean \texttt{dielectric\_ratio}; check J1. (b) Lean
 \texttt{stretch\_isotropic} (the stretched operator, and concentric
 spheres to concentric similar ellipsoids); Newton's homoeoid theorem;
-script J2: interior quadrupole $9\times10^{-9}\,GM/r_J^3$ for the
+check J2: interior quadrupole $9\times10^{-9}\,GM/r_J^3$ for the
 stretched shell, against $3\times10^{-2}$ for the same ellipsoid with
 uniform surface density, which is not a homoeoid. A second proof, by
 the Green function $K_A(r) = (\det A)^{-1/2}(r\cdot A^{-1}r)^{-1/2}$,
 holds for any constant positive-definite $A$: $K_A$ is even and falls
 off as $1/r$, so writing each shell point as seen from an interior point
 leaves $R\int_{S^2}K_A\,d\Omega$ plus a term odd in direction, which
-vanishes; script J5 (interior spread $3\times10^{-10}$). (c) Lean
-\texttt{trace\_corrector}; script J3--J4. (d) Lean
-\texttt{interface\_jump}; script J5 (outside slope against
+vanishes; check J5 (interior spread $3\times10^{-10}$). (c) Lean
+\texttt{trace\_corrector}; checks J3--J4. (d) Lean
+\texttt{interface\_jump}; check J5 (outside slope against
 $1/(n\cdot An)$ to $5\times10^{-4}$) and J6.
 \end{proof}
 
@@ -668,7 +669,7 @@ Topology}, Paper~IV (2026), packing topology.
 
 \bibitem{NelsonFace}
 S.~Nelson, \textit{Face Structure and Spin} (2026),
-\texttt{docs/01-foundations/}\linebreak\texttt{08-face-structure-and-spin.md}.
+\url{https://github.com/fielddynamics/research/blob/main/docs/01-foundations/08-face-structure-and-spin.md}.
 
 \bibitem{NelsonVII}
 S.~Nelson, \textit{Dual Tetrad Gravity and the Field Origin},
@@ -676,33 +677,33 @@ Paper~VII (2026), Section~IX.
 
 \bibitem{NelsonWalsh}
 S.~Nelson, \textit{Walsh Eigenmodes of the Cube} (2026),
-\texttt{proofs/walsh-eigenmodes-of-the-cube/}.
+\url{https://github.com/fielddynamics/research/tree/main/proofs/walsh-eigenmodes-of-the-cube}.
 
 \bibitem{NelsonTL}
 S.~Nelson,
 \textit{The SST Covariant Completion: $y$ From the Acceleration of the
-Time Leg} (2026), \texttt{proofs/sst-covariant-time-leg/}.
+Time Leg} (2026), \url{https://github.com/fielddynamics/research/tree/main/proofs/sst-covariant-time-leg}.
 
 \bibitem{NelsonKh}
 S.~Nelson,
 \textit{The SST Khronon: Preferred-Frame Effects of the Time Leg}
-(2026), \texttt{proofs/sst-khronon-preferred-frame/}.
+(2026), \url{https://github.com/fielddynamics/research/tree/main/proofs/sst-khronon-preferred-frame}.
 
 \bibitem{NelsonNFR}
 S.~Nelson,
 \textit{The Net-Field Rule: Where the Constitutive Law Acts} (2026),
-\texttt{proofs/net-field-rule/}.
+\url{https://github.com/fielddynamics/research/tree/main/proofs/net-field-rule}.
 
 \bibitem{NelsonScript}
 S.~Nelson,
-\texttt{verify\_sst\_mountain\_scale.py},
-\texttt{demo\_ownership\_3d.py} and
-\texttt{lean/MountainScale.lean} (2026),
-\texttt{proofs/sst-mountain-scale/}.
+verification script \texttt{verify\_sst\_mountain\_scale.py},
+demonstrations \texttt{demo\_mountain\_scale.py} and \texttt{demo\_ownership\_3d.py},
+and Lean source \texttt{lean/MountainScale.lean} (2026),
+\url{https://github.com/fielddynamics/research/tree/main/proofs/sst-mountain-scale}.
 
 \bibitem{NelsonCS}
 S.~Nelson, \textit{Where Closure Sits: the Field's Stagnation Surface
-and the Jacobi Surface} (2026), \texttt{proofs/closure-surface/}.
+and the Jacobi Surface} (2026), \url{https://github.com/fielddynamics/research/tree/main/proofs/closure-surface}.
 
 \bibitem{Pitjev2013}
 N.~P.~Pitjev and E.~V.~Pitjeva,

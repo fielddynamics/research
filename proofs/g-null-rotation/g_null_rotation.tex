@@ -35,7 +35,7 @@
 Gravity Field Dynamics writes Newton's constant as
 $G = \tfrac{17}{13}\,\alpha^{21}\,\hbar c/m_e^2$, read from a graded
 operator $M_s$ on blocks of size $1$, $4$ and $16$ whose traces are the
-coupling polynomial $f(K,s) = 1 + sK + K^2$. The archive draws the
+coupling polynomial $f(K,s) = 1 + sK + K^2$. An earlier diagram draws the
 blocks as Sierpi\'nski triangles, $S_m = A^{\otimes m}$ with
 $A = \bigl(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\bigr)$, on
 $m = 0, 2, 4$ bits. $G$ reads only their diagonal. Reading the two bits
@@ -51,7 +51,7 @@ $\chi=4$ occurs only for $\pm I$ and the lifts of null rotations. In binary orde
 $4$-block rotates space by $\pi$ and factors as null rotation, boost of rapidity $\ln 2$
 with a $\pi$ twist, and reverse null rotation. The Jordan chains split
 $16$ into $(5 + 3 + 1 + 1) + (3 + 3)$, the pieces of a metric and of a
-$2$-form, and the columns of the archive's frame in binary row order
+$2$-form, and the columns of the Hadamard tetrad frame in binary row order
 give a Newman--Penrose null tetrad in the spinor reading. The results identify the operator $G$ is
 read from; they do not derive $G$ or $K$.
 \end{abstract}
@@ -62,13 +62,13 @@ read from; they do not derive $G$ or $K$.
 
 \section*{Setting}
 
-The archive derives $G$ from the graded operator
+Gravity Field Dynamics derives $G$ from the graded operator
 $I_s = P_0 + sP_1 + P_2$ on blocks of size $1$, $K = 4$ and
 $K^2 = 16$, the scalar, vector and tensor parts of the tetrad
 equation~\cite{Nelson2026gmatrix}. Its traces are $f(K,s) = 21, 17,
 13$ at $s = +1, 0, -1$ (TetA, the Field Origin, TetB), and
 $\det(\alpha^{I_s}) = \alpha^{\mathrm{Tr}\,I_s}$ gives
-$G = \tfrac{17}{13}\,\alpha^{21}\,\hbar c/m_e^2$. The archive's
+$G = \tfrac{17}{13}\,\alpha^{21}\,\hbar c/m_e^2$. A
 diagram of this operator~\cite{Nelson2026gdiagram} draws the three
 blocks as Sierpi\'nski triangles, and its account of the cube says
 that the blocks ``are'' the Sylvester--Hadamard matrices $H_1$, $H_4$,
@@ -84,7 +84,7 @@ spin dyad~\cite{NewmanPenrose1962}, Lucas's theorem~\cite{Lucas1878}
 and the triangular factorisation of the Walsh--Hadamard matrix are all
 standard, and we claim no novelty for them. What is new is the
 identification of these structures with the blocks of $G$'s operator
-and with the archive's tetrad frame, and the exact form of $M_s$ at the
+and with the Hadamard tetrad frame~\cite{Nelson2026hadamard}, and the exact form of $M_s$ at the
 three states (Theorem~5). In particular, the TetB sign acts on the
 vector block as the total inversion $-1$, not as spatial parity. Write
 $A = \bigl(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\bigr)$,
@@ -95,7 +95,7 @@ index $x$.
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.8\textwidth]{g_null_rotation_figure.png}
-\caption{(a) $G$'s graded operator as drawn in the archive: the
+\caption{(a) $G$'s graded operator as drawn in~\cite{Nelson2026gdiagram}: the
 Sierpi\'nski blocks $S_0$, $S_2$, $S_4$. Their diagonals (dark) are all
 that the trace, and so $G$, reads. (b) The Walsh--Hadamard read on the
 $4$-block factors through the Sierpi\'nski block (Theorem 4).
@@ -289,7 +289,7 @@ the ranks of $(S_4 - 1)^j$. \hfill $\square$
 \medskip
 \noindent
 The chains refine the split $16=10+6$ into a symmetric tensor
-($5+3+1+1$) and a $2$-form ($3+3$). The archive calls the latter
+($5+3+1+1$) and a $2$-form ($3+3$). Earlier GFD notes call the latter
 sector torsion-type. In spacetime, torsion is a vector-valued
 $2$-form. The six components here describe the antisymmetric
 index pair alone. Identifying a torsion field would also require
@@ -300,7 +300,7 @@ specifying the vector index and the connection.
 \section*{The Tetrad Frame}
 
 \paragraph{Theorem 7 (the frame and the binary read).}
-\textit{The archive's tetrad frame~\cite{Nelson2026hadamard}, a row of
+\textit{The Hadamard tetrad frame~\cite{Nelson2026hadamard}, a row of
 ones over the four TetA corners $(1,1,1)$, $(1,-1,-1)$, $(-1,1,-1)$,
 $(-1,-1,1)$, is $H_2 \otimes H_2$ with its second and third rows
 exchanged. So it factors through the Sierpi\'nski block,}
@@ -312,7 +312,7 @@ The normalised binary operator is $R e/2=(H_2\otimes H_2)/2$.
 By Theorem 4 it factors into a null rotation, a boost of rapidity
 $\ln 2$ with a $\pi$ twist, and the reverse null rotation. Read in
 $(t, x, y, z)$, the frame is not a Lorentz structure:
-$e^T\eta\,e = 2J - 4I$, which is $J$ minus the archive's forced Gram
+$e^T\eta\,e = 2J - 4I$, which is $J$ minus the forced Gram
 matrix $4I - J$.}
 
 \paragraph{Proof.} Direct comparison, and Theorem 4 with $m = 2$.
@@ -380,7 +380,7 @@ a projection nor a Lorentz transformation. That the TetB
 sign acts on the vector block as PT, rather than as the spatial parity
 that exchanges TetA and TetB in three dimensions, is an open point for
 the framework's reading of the two chambers. The value of $G$ still rests on the
-archive's assumption that each of the $21$ coupling levels contributes
+assumption that each of the $21$ coupling levels contributes
 one factor of $\alpha$~\cite{Nelson2026gmatrix}, and on $K = 4$ from
 $D = 3$. The trace cannot tell a null rotation from the identity, so
 the content added here is what the blocks are: Sierpi\'nski triangles,
@@ -395,7 +395,7 @@ a $2$-form exactly, but naming the components ($h_{00}$, $h_{0i}$,
 not supply. The spinor--vector correspondence, null rotations and the
 factorisation of the Hadamard matrix are standard, as is the
 construction of a null tetrad from a spinor dyad; the identification
-with $G$'s blocks and with the archive's tetrad frame is new. Theorem 8
+with $G$'s blocks and with the Hadamard tetrad frame is new. Theorem 8
 gives two real null legs, not four, in the spinor reading. The
 Hadamard frame read directly in $(t, x, y, z)$ has legs of norm $-2$;
 rescaling its spatial rows by $1/\sqrt3$, as Letter~1 does, makes all
@@ -407,23 +407,23 @@ four legs real light rays.
 
 \bibitem{Nelson2026gmatrix}
 S.~Nelson,
-\textit{G as a matrix read} (2026), research archive,
-\texttt{g\_from\_topology/g\_matrix\_synthesis.md}.
+\textit{G as a matrix read}, Field Dynamics Research (2026),
+\url{https://github.com/fielddynamics/research/blob/main/research/g_from_topology/g_matrix_synthesis.md}.
 
 \bibitem{Nelson2026gdiagram}
 S.~Nelson,
-\textit{G as three Sierpi\'nski blocks} (2026), research archive,
-\texttt{g\_from\_topology/}\linebreak\texttt{g\_three\_sierpinski\_blocks.html}.
+\textit{G as three Sierpi\'nski blocks}, Field Dynamics Research (2026),
+\url{https://github.com/fielddynamics/research/blob/main/research/g_from_topology/g_three_sierpinski_blocks.html}.
 
 \bibitem{Nelson2026pixelated}
 S.~Nelson,
-\textit{The universe is pixelated} (2026), research archive,
-\texttt{universe-is-pixelated/}.
+\textit{The universe is pixelated}, Field Dynamics Research (2026),
+\url{https://github.com/fielddynamics/research/tree/main/research/universe-is-pixelated}.
 
 \bibitem{Nelson2026hadamard}
 S.~Nelson,
-\textit{The Stellated Octahedron, the Cube and the Hadamard Matrix}
-(2026).
+\textit{The Stellated Octahedron, the Cube and the Hadamard Matrix}, Field Dynamics Research
+(2026), \url{https://github.com/fielddynamics/research/tree/main/proofs/hadamard-cube-frame}.
 
 \bibitem{PenroseRindler}
 R.~Penrose and W.~Rindler,

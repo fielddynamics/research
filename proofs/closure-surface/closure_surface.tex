@@ -30,7 +30,7 @@
 \begin{abstract}
 Every field object closes, locally, at every level: an asteroid is a
 pointer in the solar system's accounting, the solar system in the
-galaxy's~\cite{NelsonMS}. This note asks where an object's closure
+galaxy's~\cite{NelsonMS}. This proof asks where an object's closure
 surface sits. In the frame turning with its orbit, the object's own
 field, the host's tide and the orbit's turning make one effective
 potential. Its field vanishes at exactly two points, the stagnation
@@ -86,7 +86,8 @@ $\kappa$ the epicyclic and $\nu$ the vertical frequency. The members
 move by $\ddot{\mathbf r} = -\nabla\Phi_{\rm eff} - 2\boldsymbol\Omega
 \times\dot{\mathbf r}$~\cite{BT2008}.
 
-Every statement is checked by script (16 checks); the algebra is
+Every statement is checked by the verification script (16 checks, labelled
+A1--F5 below); the algebra is
 machine-checked in Lean~4 (8 theorems), importing the mountain-scale
 formalisation~\cite{NelsonScript}.
 
@@ -108,7 +109,7 @@ no orbits in it.}
 \begin{proof}
 The $y$ and $z$ components are $-GMy/r^3$ and $-(\nu^2 + GM/r^3)z$,
 zero only on $y = z = 0$; there, $Tx = GM/x^2$. Lean
-\texttt{stagnation\_radius}, \texttt{critical\_level}; script A1--A2.
+\texttt{stagnation\_radius}, \texttt{critical\_level}; checks A1--A2.
 \end{proof}
 
 % ----------------------------------------------------------------------
@@ -132,7 +133,7 @@ and no boundary.}
 \begin{proof}
 (a) Lean \texttt{coriolis\_no\_work}, \texttt{held\_in\_cell}. Script
 B2: 40 orbits below $E_c$ over forty host orbits each stay in the cell
-(farthest $0.74\,r_J$; $E_J$ conserved to $10^{-5}$). (b) Script B3:
+(farthest $0.74\,r_J$; $E_J$ conserved to $10^{-5}$). (b) Check B3:
 just above $E_c$, $70\%$ of prograde and $3\%$ of retrograde orbits
 snap out in that time, as known for Hill's problem~\cite{Henon1970},
 and every one that left passed $1.05\,r_J$ within $30^\circ$ of the
@@ -163,7 +164,7 @@ streamlines around the vortex are bounded by the separatrix through the
 stagnation points, and a parcel's fate is fixed by its $\psi$.}
 
 \begin{proof}
-Script C1: the Hessian determinant at the stagnation point is $-4$;
+Check C1: the Hessian determinant at the stagnation point is $-4$;
 predicting 55 parcels' fates from $\psi$ alone agrees with integrating
 them in every case (14 inside, 41 outside).
 \end{proof}
@@ -187,7 +188,7 @@ local density $0.1\,M_\odot$\,pc$^{-3}$), $0.50\,r_J$ out of the plane.
 Its volume is that of a sphere of radius $0.64\,r_J$.}
 
 \begin{proof}
-Lean \texttt{orbit\_extent}; script D1--D2.
+Lean \texttt{orbit\_extent}; checks D1--D2.
 \end{proof}
 
 The mountain-scale proof's sphere of radius $r_J$ is therefore an outer
@@ -210,7 +211,7 @@ given ownership at $\Sigma_{\rm field}$, the dynamics hold every member
 inside it.}
 
 \begin{proof}
-Script E1--E2; the split is the mountain-scale proof's Theorem~1.
+Checks E1--E2; the split is the mountain-scale proof's Theorem~1.
 \end{proof}
 
 This is a fixed point, not a derivation from nothing: ownership at the
@@ -240,7 +241,7 @@ reaches $157$~pc along the Galactic radius and $104$~pc along its orbit,
 around a $26$~pc body: one cell.}
 
 \begin{proof}
-Lean \texttt{held\_for\_good}, \texttt{binary\_edge}; script F1--F5.
+Lean \texttt{held\_for\_good}, \texttt{binary\_edge}; checks F1--F5.
 \end{proof}
 
 The wide-binary edge is set before any velocity is inspected: it uses
@@ -286,7 +287,7 @@ group or cluster, with the law acting inside.
 
 \bibitem{NelsonMS}
 S.~Nelson, \textit{The Mountain Scale in the SST: the Net-Field Rule
-From the Action} (2026), \texttt{proofs/sst-mountain-scale/}.
+From the Action} (2026), \url{https://github.com/fielddynamics/research/tree/main/proofs/sst-mountain-scale}.
 
 \bibitem{NelsonI}
 S.~Nelson, \textit{The Gravitational Constitutive Law}, Paper~I
@@ -301,9 +302,9 @@ S.~Nelson, \textit{Dual Tetrad Gravity and the Field Origin},
 Paper~VII (2026).
 
 \bibitem{NelsonScript}
-S.~Nelson, \texttt{verify\_closure\_surface.py} and
-\texttt{lean/ClosureSurface.lean} (2026),
-\texttt{proofs/closure-surface/}.
+S.~Nelson, verification script \texttt{verify\_closure\_surface.py} and
+Lean source \texttt{lean/ClosureSurface.lean} (2026),
+\url{https://github.com/fielddynamics/research/tree/main/proofs/closure-surface}.
 
 \bibitem{BT2008}
 J.~Binney and S.~Tremaine, \textit{Galactic Dynamics}, 2nd ed.\

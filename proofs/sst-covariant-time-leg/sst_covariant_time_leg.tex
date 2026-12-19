@@ -29,7 +29,7 @@
 
 \begin{abstract}
 The quasi-static proof of the SST~\cite{NelsonPqs} left three points
-open: the covariant definition of $y$, which the archive writes as
+open: the covariant definition of $y$, which the framework writes as
 $|\nabla\Phi|^2/a_0^2$; $F$ for timelike gradients, $y<0$; and the
 metric field equations, with the status of $\Phi$'s stress--energy.
 We settle all three with one definition. Let $u = e_0$ be the time
@@ -39,7 +39,7 @@ spacetime scalar. Since $a\cdot u = 0$, the acceleration is spacelike
 or zero, so $y \ge 0$ for every configuration and $F$ needs no
 extension. In a static metric $-N^2c^2dt^2 + h_{ij}dx^idx^j$ with
 $N = e^{\Phi/c^2}$, $c^2 a_i = \partial_i\Phi$ exactly, so $y$ reduces
-to the archive's $|\nabla\Phi|^2/a_0^2$, and $\Phi$ is the lapse
+to the framework's $|\nabla\Phi|^2/a_0^2$, and $\Phi$ is the lapse
 potential of the metric, not a separate field. The curvature term
 already supplies the Newtonian part $y$ of $F$ (Lemma~1
 of~\cite{NelsonPqs}), so the SST adds $H(y) = F(y) - y$. With it, the
@@ -53,7 +53,7 @@ stress--energy is post-Newtonian; and the homogeneous background is
 exactly general relativity. We also state a limit the covariant $y$
 makes precise: $f$ does not tend to a constant at large $a$, so on
 each mass's own time leg the action leaves a TetB tail $\to a_0$. The
-archive excludes that tail in the solar system and applies $\mu$ to
+framework excludes that tail in the solar system and applies $\mu$ to
 the galaxy's net field. The covariant statement of that rule is that
 $a$ is the acceleration of the coarse-grained time leg; deriving that
 from an action is open.
@@ -84,7 +84,7 @@ lapse, the curvature term depends on $\Phi$ too, and $F$ added
 literally would give $\nabla\cdot[(1+\mu)\nabla\Phi] = 4\pi G\rho$.
 The quasi-static proof derives the field equation, $\gamma = 1$ and the
 galactic results with $H$. Its Scope listed three open points, and
-this note answers them.
+this proof answers them.
 
 \textbf{The time leg.} The tetrad's leg $e_0$ is unit timelike,
 $g(e_0,e_0) = -1$. We take it normal to GFD's time foliation (in the
@@ -94,7 +94,7 @@ $a^\mu = u^\nu\nabla_\nu u^\mu$.
 
 \textbf{Definition.} \(y \equiv c^4\, a_\mu a^\mu / a_0^2.\)
 
-Each identity below is checked exactly by the accompanying script, 16
+Each identity below is checked exactly by the verification script, 16
 checks in all, using sympy for every algebraic
 step~\cite{NelsonScript}.
 
@@ -106,17 +106,17 @@ foliation~\cite{BM2011,BM2012}. Its MOND phenomenology, and the
 conditions on $f$, are theirs. Related constructions are Sanders'
 Ho\v{r}ava-type MOND~\cite{Sanders2011}, generalized Einstein-aether
 MOND~\cite{ZFS2007} and the khronometric theory~\cite{BPS2011}. What
-this note adds:
+this proof adds:
 \begin{itemize}
 \item the identification of the SST's $y$ with the acceleration of the
 tetrad's time leg;
 \item the correspondence: the SST, with the added function $H = F - y$,
 has the field equations of that theory with
-$f = a_0^2H(y)$, which gives the archive's $\mu = x/(x+1)$
+$f = a_0^2H(y)$, which gives the constitutive law $\mu = x/(x+1)$
 exactly;
 \item the identification of $\Phi$ with the lapse;
 \item the strong-field limit of this $f$, and what it means for the
-archive's net-field rule;
+net-field rule;
 \item machine checks of every step.
 \end{itemize}
 
@@ -164,7 +164,7 @@ $h$). Substituting $N = e^{\Phi/c^2}$ gives~(\ref{eq:static}), and the
 limit $c\to\infty$ gives the weak-field form (checked).
 \end{proof}
 
-So the archive's $y$ is the static form of a covariant scalar. The
+So the SST's $y$ is the static form of a covariant scalar. The
 field strength is the acceleration of the frame's time leg: what an
 observer at rest in the foliation measures on an accelerometer. In
 the static case $\Phi \equiv c^2\ln N$ is the lapse potential of the
@@ -284,10 +284,10 @@ $\lim_{x\to\infty} a_0\mu(x) = a_0$.
 mass's own time leg, the action leaves a TetB tail
 $(1-\mu)g \to a_0$ around every star. At Saturn, $x\approx 5\times10^5$
 and the tail is $a_0$ to two parts in $10^6$ (checked). This is the
-per-mass tail that the archive records as excluded: a constant pull
+per-mass tail that the framework records as excluded: a constant pull
 $\approx a_0$ at every planet, ruled out by perihelia, and a
 Sun-centred quadrupole, ruled out by Cassini (\cite{NelsonColes},
-\S5.4; \cite{NelsonBimetric}, Part~3). The archive therefore applies
+\S5.4; \cite{NelsonBimetric}, Part~3). The framework therefore applies
 $\mu$ to the galaxy's net field, never to a star's own field. The
 covariant form makes that rule precise: $a$ is the acceleration of
 the coarse-grained time leg, the frame of the galaxy's net field, and
@@ -333,7 +333,7 @@ constant, and with the net-field rule $\alpha_1 = \alpha_2 = 0$ inside
 a star system.
 \item \emph{Signal speeds.} The action has no $(\nabla u)^2$ shear or
 expansion terms, so the curvature term carries the tensor modes. The
-scalar-sector propagation speed found in the archive assumed $\Phi$ as
+scalar-sector propagation speed found in earlier GFD notes assumed $\Phi$ as
 a covariant scalar. With $\Phi$ as the lapse the scalar degree of
 freedom is the khronon, which oscillates at the local tidal frequency
 rather than propagating (\cite{NelsonKh}, Theorem~5).
@@ -351,18 +351,18 @@ a vorticity sector not treated here.
 
 \bibitem{NelsonPqs}
 S.~Nelson,
-\textit{The SST Covariant Completion in Its Quasi-Static Limit}, revision~2 (2026),
-\texttt{proofs/sst-quasi-static-limit/}.
+\textit{The SST Covariant Completion in Its Quasi-Static Limit} (2026),
+\url{https://github.com/fielddynamics/research/tree/main/proofs/sst-quasi-static-limit}.
 
 \bibitem{NelsonMS}
 S.~Nelson,
 \textit{The Mountain Scale in the SST: the Net-Field Rule From the
-Action} (2026), \texttt{proofs/sst-mountain-scale/}.
+Action} (2026), \url{https://github.com/fielddynamics/research/tree/main/proofs/sst-mountain-scale}.
 
 \bibitem{NelsonKh}
 S.~Nelson,
 \textit{The SST Khronon: Preferred-Frame Effects of the Time Leg}
-(2026), \texttt{proofs/sst-khronon-preferred-frame/}.
+(2026), \url{https://github.com/fielddynamics/research/tree/main/proofs/sst-khronon-preferred-frame}.
 
 \bibitem{NelsonL3}
 S.~Nelson,
@@ -380,17 +380,18 @@ doi:10.5281/zenodo.18360354.
 
 \bibitem{NelsonColes}
 S.~Nelson,
-\textit{Gravity Field Dynamics --- Coles Notes} (2026), \S5.4.
+\textit{Gravity Field Dynamics --- Coles Notes} (2026), \S5.4,
+\url{https://github.com/fielddynamics/research/blob/main/GFD_COLES_NOTES.md}.
 
 \bibitem{NelsonBimetric}
 S.~Nelson,
 \textit{Bimetric projection} (2026),
-\texttt{research/bimetric-projection/}, Part~3.
+\url{https://github.com/fielddynamics/research/tree/main/research/bimetric-projection}, Part~3.
 
 \bibitem{NelsonScript}
 S.~Nelson,
-\texttt{verify\_sst\_covariant\_time\_leg.py} (2026),
-\texttt{proofs/sst-covariant-time-leg/}.
+verification script \texttt{verify\_sst\_covariant\_time\_leg.py} (2026),
+\url{https://github.com/fielddynamics/research/tree/main/proofs/sst-covariant-time-leg}.
 
 \bibitem{BM2011}
 L.~Blanchet and S.~Marsat,

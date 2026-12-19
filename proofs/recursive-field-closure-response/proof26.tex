@@ -74,8 +74,8 @@
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Proof 26, revision 4 --- fixed geometry, reversible
-accounting and vortex settlement}
+\subtitle{Proof 26, revision 4 --- fixed geometry, reversible accounting
+and vortex settlement}
 \author{Field Dynamics Research}
 \date{November 2026}
 
@@ -90,16 +90,16 @@ distinguish those states. We ask whether the geometry already
 established in Gravity Field Dynamics (GFD) offers a concrete
 realization of this requirement. We connect the fixed Triforce addresses
 of Proofs 23--25 to the earlier Sierpiński inventory model, a reversible
-three-stage Walsh transform, and the existing topological expression for
-Newton's constant. The rotation-invariant nonconstant ledger has grades
-of dimension 1, 4 and 16; completed packing blocks cancel their finer
-contrasts while preserving inventory. The signed recursive counts give
-the existing coupling-polynomial ratio 17/13, and the determinant of a
-specified invariant bridge has intensity exponents 1, 4 and 16. Together
-these reproduce the structural factors of the existing tree-level \(G\)
-expression under stated physical identifications. We exhibit a nonzero
-vortex susceptibility on an inherited fixed-geometry stationary branch
-and a conditional scalar Green-function completion. The physical
+three-stage Walsh transform, and the topological expression for Newton's
+constant proposed in Paper VI. The rotation-invariant nonconstant ledger
+has grades of dimension 1, 4 and 16; completed packing blocks cancel
+their finer contrasts while preserving inventory. The signed recursive
+counts give the coupling-polynomial ratio 17/13, and the determinant of
+a specified invariant bridge has intensity exponents 1, 4 and 16.
+Together these reproduce the structural factors of Paper VI's tree-level
+\(G\) expression under stated physical identifications. We exhibit a
+nonzero vortex susceptibility on an inherited fixed-geometry stationary
+branch and a conditional scalar Green-function completion. The physical
 selection of the collective source, its normalization, the elementary
 intensity \(|t|^2=\alpha\), and a covariant microscopic action remain
 open. Additional projective constructions are retained separately as
@@ -125,23 +125,22 @@ vortex configuration may change. The atomic packing work provides the
 motivation, while the geometric proofs supply the precise mathematical
 structures. We will follow the chain from information necessity to
 reconstruction, and only then ask what kind of source response could
-reproduce the existing expression for \(G\).
+reproduce the expression for \(G\) proposed in Paper VI.
 
-Use
 \href{https://github.com/fielddynamics/research/tree/e2b5cd41c63301abad76d9f1881c518dff9cb732/proofs/recursive-triforce-closure}{Proof
-23} for the fixed midpoint-lattice, depth-two refinement with 64 paired
-face addresses. Use
+23} supplies the fixed midpoint-lattice, depth-two refinement with 64
+paired face addresses.
 \href{https://github.com/fielddynamics/research/tree/e2b5cd41c63301abad76d9f1881c518dff9cb732/proofs/flywheel-tetrad-geometry}{Proof
-24} for the oriented cycle/row-frame equivalence and actual current
+24} supplies the oriented cycle/row-frame equivalence and actual current
 reconstruction, and
 \href{https://github.com/fielddynamics/research/tree/e2b5cd41c63301abad76d9f1881c518dff9cb732/proofs/tetrad-flywheel-convergence}{Proof
-25} for the common metric and path-independent transport. Their
-geometric premises are retained; in particular the regular frame on the
-zero-sum space has Gram \(4I-\mathbf1\mathbf1^T\). Chamber coupling is
-registered interaction, not a spatial bond between physical TetA and
-TetB. The finite address ledger is a fixed mathematical model; the
-physical choice of refinement, independent values, and mapping to the
-native vortex amplitudes are still hypotheses.
+25} the common metric and path-independent transport. Their geometric
+premises are retained; in particular the regular frame on the zero-sum
+space has Gram \(4I-\mathbf1\mathbf1^T\). Chamber coupling is registered
+interaction, not a spatial bond between physical TetA and TetB. The
+finite address ledger is a fixed mathematical model; the physical choice
+of refinement, independent values, and mapping to the native vortex
+amplitudes are still hypotheses.
 
 Let \(X=(\mathbb F_2^2)^3\) and \(V=\mathbb R^X\) with counting inner
 product. Four labels are identified with \(\mathbb F_4\), choosing zero
@@ -368,9 +367,9 @@ distinct. Binding energy must be included in the physical mass register.
 \section{5. Signed recursive counts and the inherited
 normalization}\label{signed-recursive-counts-and-the-inherited-normalization}
 
-The preceding dimension count gives the graded traces used in the
-existing coupling-polynomial calculation. We retain that structural
-result directly, without postulating another physical read.
+The preceding dimension count gives the graded traces of the coupling
+polynomial. We retain that structural result directly, without
+postulating another physical read.
 
 \textbf{Theorem 7 (graded count).} On the invariant contrast grades of
 sizes \(1,K,K^2\), \(K=4\), define the abstract depth sign
@@ -426,7 +425,7 @@ satisfies
 \(|t_j|^2\). Multiplying their eigenvalues with multiplicity gives the
 formula, including zero gains. QED.
 
-The existing topology calculation supplies the structural ratio
+The coupling polynomial supplies the structural ratio
 \(\gamma_0=f(4,0)/f(4,-1)=17/13\) (Theorem 7). If the physical source
 selects the inherited ratio times the collective determinant, its
 dimensionless response is
@@ -517,13 +516,17 @@ exchange. This algebra permits neutral mass response without a signed
 electric monopole, but physical charge, mass energy, and the exchange
 action require derivation.
 
-Use the native constrained response of the balanced Stage VII branch
-(source snapshot and verifier in this package). The fixed metric and
-stationary vector are
+We use the native constrained response of a balanced stationary branch
+of the collective vortex model (the Stage VII branch of the
+vortex-flywheel study). Its derivation and exact verifier are recorded
+at
+\url{https://github.com/fielddynamics/research/blob/main/proofs/recursive-field-closure-response/sources/FIXED_GEOMETRY_VORTEX_RESPONSE.md}.
+The theorem below can be checked from the matrices printed here. The
+fixed metric and stationary vector are
 
 \[G_m=\begin{pmatrix}3&-1&0\\-1&3&0\\0&0&1\end{pmatrix},\quad x_*=(1/3,1,-4/15)^T,\quad \lambda_*=11/10.\]
 
-The inherited matrices are
+The branch's matrices are
 
 \[M_+=\begin{pmatrix}-2&1/2&-2\\-1/2&1&-1\\-5&-1&-89/10\end{pmatrix},\quad M_C=\begin{pmatrix}0&-1/2&0\\-1/2&0&-1\\1&-3&1\end{pmatrix}.\]
 
@@ -542,7 +545,7 @@ normalization gives
 \[x'(0)=\frac{A^{-1}b_*}{1-hk},\quad u'(0)=\frac{2k}{1-hk},\quad k=f b_*^TG_mA^{-1}b_*=\frac{42815}{290521}.\]
 
 \emph{Proof.} The tangent equation is \((-A+hf b_*b_*^TG_m)x'+b_*=0\);
-apply the rank-one inverse formula. The inherited matrices give
+apply the rank-one inverse formula. These matrices give
 \(A^{-1}b_*=(-430,-296,-2960)^T/11319\) by direct rational substitution.
 The normalized overlap derivative is \(2f b_*^TG_m x'\). This proves
 nonzero response at unchanged geometry when \(1-hk\ne0\). QED.
@@ -614,8 +617,8 @@ Here \(g\) is a dimensionless source coefficient, not the acceleration
 potential is \(\Phi=(\hbar c g/m_e)\phi\), which gives
 \(\nabla^2\Phi=4\pi G_{\rm eff}\rho\). If the native work coupling and
 stiffness satisfy \(g^2/\kappa=\mathcal C(T)\), and if the common bridge
-intensity is \(\alpha\), Theorem 8 yields the existing tree-level
-formula
+intensity is \(\alpha\), Theorem 8 yields the tree-level formula of
+Paper VI
 
 \[\boxed{G_{\rm eff}=\frac{17}{13}\alpha^{21}\frac{\hbar c}{m_e^2}.}\]
 
@@ -685,8 +688,8 @@ inventory, read its contrasts, reconstruct a settled record and preserve
 completed information. The vortex is a candidate for the changing
 physical state. In the mathematical models presented here, environmental
 dependence requires sufficient information, the Walsh reconstruction is
-reversible, and a specified collective response reproduces the existing
-structural factors of \(G\).
+reversible, and a specified collective response reproduces the
+structural factors of the tree-level expression for \(G\).
 
 For a reader approaching GFD for the first time, the main result is not
 a new numerical fit to Newton's constant. It is the explicit chain of
@@ -700,7 +703,7 @@ more than the agreement of structural counts. A failure of any of them
 would identify exactly where the candidate must be revised, without
 undoing the preceding geometric theorems.
 
-This is the scope of Proof 26. The earlier numbered proofs
-are retained unchanged.
+This is the scope of Proof 26. The earlier numbered proofs are retained
+unchanged.
 
 \end{document}

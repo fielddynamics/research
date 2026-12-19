@@ -389,25 +389,31 @@ A nonlinear function of signed inputs would define another
 model class.
 
 \section*{Verification}
-The accompanying Python script runs 40 checks using rational
-arithmetic. It enumerates the basis of load functions, evaluates
-the prefix projectors and independently checks the free-$a$
-optimum at intersections of the error lines. The package
-includes all 19 mass excesses and uncertainties.
-The optional comparison with the laboratory archive checks
-these records and the six observed differences against the
-inputs and results of Test~86.
+The verification script
+\texttt{verify\_shell\_reflection\_obstruction.py} runs 40 checks
+using rational arithmetic. It enumerates the basis of load
+functions, evaluates the prefix projectors and independently
+checks the free-$a$ optimum at intersections of the error lines.
+The script and its table of all 19 mass excesses and
+uncertainties are at
+\url{https://github.com/fielddynamics/research/tree/main/proofs/shell-reflection-obstruction}.
+An optional comparison with Test~86~\cite{lab} checks these
+records and the six observed differences against that test's
+inputs and results.
 
 \begin{thebibliography}{9}
 \bibitem{lab}
 Field Dynamics Research, \textit{Three neighbors and the
-proton--neutron interaction}, Shell Closure Lab, Test 86 (2026).
+proton--neutron interaction}, Shell Closure Lab, Test 86 (2026),
+\url{https://github.com/fielddynamics/research/tree/main/research/nuclear/shell-closure-lab/test-86-three-neighbor}.
 \bibitem{closure}
 S.~Nelson, \textit{Gravity as the Response of Recursive Field
-Closure}, Field Dynamics Research, Proof 26 (2026).
+Closure}, Field Dynamics Research, Proof 26 (2026),
+\url{https://github.com/fielddynamics/research/tree/main/proofs/recursive-field-closure-response}.
 \bibitem{isobar}
 Field Dynamics Research, \textit{Isobar Error Floors for
-Mass-Only Nuclear Binding}, Proof 28 (2026).
+Mass-Only Nuclear Binding}, Proof 28 (2026),
+\url{https://github.com/fielddynamics/research/tree/main/proofs/isobar-error-floor}.
 \bibitem{ame}
 M.~Wang et al., The AME 2020 atomic mass evaluation (II),
 \textit{Chin. Phys. C} \textbf{45}, 030003 (2021),

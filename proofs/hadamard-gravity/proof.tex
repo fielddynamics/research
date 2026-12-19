@@ -65,7 +65,7 @@ Divide the circle into three grades. The first consists of index 0, the middle o
 
 For example, uniform intensity $1/8$ and grade intensities $(1/128,1/4,1/8)$ both give $\gamma_1\gamma_2^4\gamma_3^{16}=8^{-21}$. The three sums distinguish them, giving $(1/2,1/2,1/2)$ and $(1,1/2,49/128)$ respectively.
 
-\textbf{Scope.} Only constant diagonal patterns commute with $C$. The same shifts also recover patterns constant modulo three. The companion notes explain why both models work.
+\textbf{Scope.} Only constant diagonal patterns commute with $C$. The same shifts also recover patterns constant modulo three. The \href{https://github.com/fielddynamics/research/blob/main/proofs/hadamard-gravity/GFD-Proof-35-Notes.pdf}{companion notes} explain why both models work.
 The three sums use eleven distinct inputs. The reconstruction above assumes uniformity within grades. Section 5 tests this assumption. Intensities alone lose the determinant phase. Section 6 states the physical assumptions behind the proposed coupling.
 
 \newpage
@@ -204,7 +204,7 @@ Every nonzero residue occurs once. For distinct columns $i,j$ there is exactly o
 \]
 This proves invertibility. The row sums of $B$ are four, giving the equivalence.\done
 
-The notes sharpen the error bound to $\|\delta p\|_2\leq0.910\|\delta y\|_2$. Relative errors can still be large. For a projective plane of order $q$, the incidence matrix satisfies $A_q^TA_q=qI+\one\one^T$. Deleting a permutation of incidences gives the same bound with constant $\sqrt q-1$, since permutations preserve lengths. Deleting one arbitrary point per line can erase a whole column by removing the same point on every line through it.
+The \href{https://github.com/fielddynamics/research/blob/main/proofs/hadamard-gravity/GFD-Proof-35-Notes.pdf}{companion notes} sharpen the error bound to $\|\delta p\|_2\leq0.910\|\delta y\|_2$. Relative errors can still be large. For a projective plane of order $q$, the incidence matrix satisfies $A_q^TA_q=qI+\one\one^T$. Deleting a permutation of incidences gives the same bound with constant $\sqrt q-1$, since permutations preserve lengths. Deleting one arbitrary point per line can erase a whole column by removing the same point on every line through it.
 
 The three sums on page 1 alone can miss a change. Starting at $p_i=1/4$, set $p_6=1/2$ and $p_7=1/8$. Neither index is sampled there. The product is unchanged, yet shift 2 samples $3,6,16,18$ and rises from 1 to $5/4$.
 
@@ -284,9 +284,9 @@ in the same units. This is $12.13$ parts per million below the recommended value
 
 \sub{Sources and checks}
 \small
-\textbf{One-loop comparison.} J. Schwinger, \href{https://doi.org/10.1103/PhysRev.73.416}{\emph{On Quantum-Electrodynamics and the Magnetic Moment of the Electron}}, Phys.\ Rev.\ \textbf{73} (1948), 416--417. Run \texttt{verify\_one\_loop.py} to check the expansion and numerical comparison.
+\textbf{One-loop comparison.} J. Schwinger, \href{https://doi.org/10.1103/PhysRev.73.416}{\emph{On Quantum-Electrodynamics and the Magnetic Moment of the Electron}}, Phys.\ Rev.\ \textbf{73} (1948), 416--417. The script \texttt{verify\_one\_loop.py}, with the other verifiers below, checks the expansion and numerical comparison.
 
-\textbf{Repository dependencies.} \repo{hadamard-cube-frame}{Proof 4} supplies the frame, \repo{g-null-rotation}{Proof 12} the triangular factorization in the companion notes, \repo{recursive-field-closure-response}{Proof 26} (Theorems 3--8 and 11) the scalar model and \repo{hadamard-vortex-return}{Proof 31} (\S5) the wiring. For the cycle see J. Singer, \emph{A theorem in finite projective geometry and some applications to number theory}, Trans.\ Amer.\ Math.\ Soc. \textbf{43} (1938), 377--385.
+\textbf{Dependencies.} \repo{hadamard-cube-frame}{Proof 4} supplies the frame, \repo{g-null-rotation}{Proof 12} the triangular factorization used in the companion notes, \repo{recursive-field-closure-response}{Proof 26} (Theorems 3--8 and 11) the scalar model and \repo{hadamard-vortex-return}{Proof 31} (\S5) the wiring. For the cycle see J. Singer, \emph{A theorem in finite projective geometry and some applications to number theory}, Trans.\ Amer.\ Math.\ Soc. \textbf{43} (1938), 377--385.
 
-\textbf{Reproduction.} Run \texttt{verify\_gravity.py}, \texttt{verify\_referee.py} and \texttt{verify\_revision2.py}. Those 85 checks use SymPy to verify finite algebra, counterexamples and the conditional energy formula. The physical hypotheses remain open. No Lean formalization is included.
+\textbf{Reproduction.} The verification scripts at \url{https://github.com/fielddynamics/research/tree/main/proofs/hadamard-gravity} run 85 checks. They use SymPy to verify finite algebra, counterexamples and the conditional energy formula. The physical hypotheses remain open. No Lean formalization is included.
 \end{document}

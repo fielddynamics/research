@@ -12,7 +12,7 @@ Then T^T T=I_3 and TT^T=P. Use dimensionless drive x=∇Φ/a₀ and face drive z
 
 1. **Complete read.** Face/channel/subchannel values represent a consistent snapshot; a new registered state is committed only once its required read and settlement are complete. This is a proposed protocol, not a timing theorem.
 2. **Collective capacity.** There is one normalized remaining vacancy v=1-b, where b=||q||₂ is the magnitude of the joint directional response (0≤b<1). The squared norm is quadratic and invariant under relabelling of the tetrahedral faces; its normalization is inherited from T.
-3. **Degree-one settlement.** With a fixed drive, all directional components use the same available capacity: q=vz at equilibrium. This is the vector form of the existing scalar balance b=x(1-b). A possible rate model is qdot=κ[(1-||q||)z-q], κ>0; the rate is not needed for the static theorem.
+3. **Degree-one settlement.** With a fixed drive, all directional components use the same available capacity: q=vz at equilibrium. This is the vector form of the constitutive law's scalar balance b=x(1-b). A possible rate model is qdot=κ[(1-||q||)z-q], κ>0; the rate is not needed for the static theorem.
 4. **Work conjugacy.** The effective flux is x-p, p=T^Tq, or equivalently a Newtonian quadratic energy and a local work term −x·p with a cost for the internal response. The driving x is identified with the time-leg acceleration in the static regime. Neither this identification nor the physical realization of the vacancy is forced by combinatorics alone.
 
 No new static fitted constant is used. The scale a₀ and Newton's constant G are inherited inputs here.
@@ -96,4 +96,4 @@ Let r be a coherent leaf snapshot, z=P U^Tr, and define the registration record 
 - [Read–settle–register bridge (Paper VII balance and auxiliary action)](https://github.com/fielddynamics/research/blob/main/research/read-settle-register-bridge/READ_SETTLE_REGISTER_BRIDGE.md)
 - [Three-subread closure](https://github.com/fielddynamics/research/blob/main/research/hadamard-null-cone-vortex-flywheel/THREE_SUBREAD_CLOSURE.md)
 - [AQUAL energy proof](https://github.com/fielddynamics/research/tree/main/proofs/aqual-energy-functional)
-- [Proof 26 revision 4 and native vortex response](https://github.com/fielddynamics/research/tree/main/proofs/recursive-field-closure-response)
+- [Proof 26 and native vortex response](https://github.com/fielddynamics/research/tree/main/proofs/recursive-field-closure-response)

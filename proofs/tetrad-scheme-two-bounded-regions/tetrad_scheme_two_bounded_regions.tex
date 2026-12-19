@@ -120,7 +120,7 @@ The main letter derives the stellated octahedron by classifying the sixteen half
 {\footnotesize\setlength{\tabcolsep}{4pt}%
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lll@{}}
 \hline
- & Route 1 (letter) & Route 2 (this note) \\
+ & Route 1 (letter) & Route 2 (this proof) \\
 \hline
 Input & half-space inequalities & tetrad eqn.\ $g = \eta\, e\, e$ \\
 Method & recession cone test & scheme of quad.\ eqn. \\
@@ -138,8 +138,9 @@ Both routes arrive at the same stellated octahedron with the same $3+1$ face dec
 % Lean: new section.
 \section*{Formal Verification}
 
-Every statement of this note is proved in Lean~4 with the Mathlib library,
-in \texttt{lean/TetradScheme.lean}, and checked by the Lean kernel, with
+Every statement of this proof is proved in Lean~4 with the Mathlib library,
+in \texttt{lean/TetradScheme.lean} (source at
+\url{https://github.com/fielddynamics/research/tree/main/proofs/tetrad-scheme-two-bounded-regions}), and checked by the Lean kernel, with
 two exceptions that are cited rather than proved: that $SO(4,\mathbb{C})$
 is connected~\cite{Borel1991}, so that neither scheme splits further, and
 that $O(1,3)$ has exactly four connected components~\cite{Wald1984}.
