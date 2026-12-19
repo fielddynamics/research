@@ -1,4 +1,4 @@
-\documentclass[twocolumn]{iopjournal}
+\documentclass[twocolumn]{iopjournal}\providecommand{\ead}[1]{\email{#1}}
 
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{tikz}
@@ -238,13 +238,13 @@ Vertices (total) & $2^D$ & 8 \\
 Edges (total) & $K \times D$ & 12 \\
 Faces (total) & $2K$ & 8 \\
 Boundary channels & $K^2$ & 16 \\
-f-vector sum ($V\!+\!E\!+\!F$) & $K(K\!+\!D)$ & 28 \\
+f-vector sum ($V\!+\!E\!+\!F$) & $K(D\!+\!4)$ & 28 \\
 \hline
 \end{tabular*}
 \vspace{6pt}
 
 \noindent
-The f-vector of the stellated octahedron is $(8, 12, 8)$, giving a total element count of $V + E + F = 28$. The alternating sum $V - E + F = 4$ equals twice the Euler characteristic of a sphere, consistent with two simplicially disjoint closed surfaces. Every entry in the table is determined by $K$ and $D$ alone. No additional parameters or geometric inputs are required.
+The f-vector of the stellated octahedron is $(8, 12, 8)$, giving a total element count of $V + E + F = 2K + KD + 2K = K(D+4) = 28$. The alternating sum $V - E + F = 4$ equals twice the Euler characteristic of a sphere, consistent with two simplicially disjoint closed surfaces. Every entry in the table is determined by $K$ and $D$ alone. No additional parameters or geometric inputs are required.
 
 Each tetrahedron individually carries a $3+1$ face decomposition: one face whose normal has uniform sign and three faces with mixed signs, mirroring the $(-,+,+,+)$ Lorentz signature from which the construction began.
 

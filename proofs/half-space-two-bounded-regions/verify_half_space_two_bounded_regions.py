@@ -414,7 +414,7 @@ predictions = {
     "Edges total (K × D)":                     (K * D, 12),
     "Faces total (2K)":                        (2 * K, 8),
     "Boundary channels (K²)":                  (K ** 2, 16),
-    "f-vector sum V+E+F = K(K+D)":             (K * (K + D), 28),
+    "f-vector sum V+E+F = K(D+4)":             (K * (D + 4), 28),
 }
 
 all_match = True

@@ -35,7 +35,7 @@ So exactly two of the sixteen are bounded, and they are TetA and TetB.
 - **Their overlap is a regular octahedron**, $|x| + |y| + |z| \le 1$, with six corners $\pm\hat{\mathbf e}_j$ and twelve edges of length $\sqrt2$.
 - **Their union is the stellated octahedron**, Kepler's *stella octangula*.
 - **Sixteen channels.** On each face of TetA, the poking corner of TetB carves the face into four pieces: a central core inside TetB and three exposed corners. Four faces times four pieces gives sixteen boundary channels.
-- **The inventory** depends only on $K = 4$ faces and $D = 3$ dimensions: $2^D = 8$ corners, $K \times D = 12$ edges, $2K = 8$ faces, $K^2 = 16$ channels, $V + E + F = K(K + D) = 28$, and $V - E + F = 4$.
+- **The inventory** depends only on $K = 4$ faces and $D = 3$ dimensions: $2^D = 8$ corners, $K \times D = 12$ edges, $2K = 8$ faces, $K^2 = 16$ channels, $V + E + F = 2K + KD + 2K = K(D + 4) = 28$, and $V - E + F = 4$.
 
 ## Machine-checked in Lean
 
