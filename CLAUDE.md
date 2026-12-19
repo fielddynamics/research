@@ -104,7 +104,7 @@ This sentence is true (the two agree to rounding on all 3,284 SPARC points) and 
 
 - **Lean status:** the `LEAN_AUDIT.md` files are authoritative. Several manuscripts and READMEs still say "Lean build pending" (Proofs 23–25; Proof 26's referee review). All four passed CI on 26 Nov 2026. Do not copy the stale lines.
 - **Mathematics vs physics:** a Lean build verifies the encoded mathematics, not the physical premises. Say "finite theorems machine-checked". Never say "the proof is Lean-verified" when only part is. Never say "Lean-certified physics" or "Lean-certified G".
-- **Counting:** keep Python check counts separate from Lean theorem counts. Do not sum overlapping check suites, or Proof 26's 568 appendix checks into the 2,342 registered primary checks. The proofs are compatible routes, not independent confirmations: don't count them as votes.
+- **Counting:** keep Python check counts separate from Lean theorem counts. Do not sum overlapping check suites, or Proof 26's 568 appendix checks into the 2,357 registered primary checks. The proofs are compatible routes, not independent confirmations: don't count them as votes.
 - **Check counts.** Use verifier output. Exchange symmetry has 34, AQUAL 24, khronon 32 and mountain scale 36. Keep unregistered packages separate.
 
 ---
