@@ -813,7 +813,7 @@ theorem prop2_departure (e : Matrix (Fin 4) (Fin 4) ℝ) (de ω₀ K : Fin 4 →
   simp only [Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc, PP, Matrix.mul_one, PPx]
 
 lemma eta_mul_eta : eta * eta = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [etaR, Matrix.diagonal_mul_diagonal, Matrix.one_apply]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [etaR]
 
 /-- The connection of Example 1: `Γ^0_{01} = Γ^1_{00} = k`, all other components `0`. -/
 def gammaK (k : ℝ) : Idx → ℝ := fun t => if t = (0, 0, 1) ∨ t = (1, 0, 0) then k else 0
