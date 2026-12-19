@@ -151,8 +151,8 @@ The next theorems say what the off-diagonal structure is.
 
 \section*{The Lorentz Reading}
 
-Write a $4$-vector as $X = t + x\sigma_1 + y\sigma_2 + z\sigma_3$, so
-that $\det X = t^2 - x^2 - y^2 - z^2$, and index its entries by the
+This proof uses the signature $(+,-,-,-)$, $\eta = \mathrm{diag}(1,-1,-1,-1)$, which is natural for spinors. Write a $4$-vector as $X = t + x\sigma_1 + y\sigma_2 + z\sigma_3$, so
+that $\det X = t^2 - x^2 - y^2 - z^2$ is its squared interval, and index its entries by the
 two bits of the $4$-block, $X = (x_{ij})$~\cite{PenroseRindler}. The
 states $|00\rangle$ and $|11\rangle$ are $t + z$ and $t - z$, the two
 null directions along $z$.
@@ -178,8 +178,8 @@ from the $4 \times 4$ matrix of $\Lambda_A$. \hfill $\square$
 \paragraph{Remark (the one-parameter group).} $A(\tau) =
 \bigl(\begin{smallmatrix}1&0\\\tau&1\end{smallmatrix}\bigr)$ is the
 one-parameter group of null rotations about $k$. A boost along $z$
-conjugates it to itself with a new parameter, $B(\eta)A(\tau)B(\eta)^{-1}
-= A(\tau e^{-\eta})$, so every $A(\tau)$ with $\tau > 0$ is equivalent
+of rapidity $\phi$ conjugates it to itself with a new parameter, $B(\phi)A(\tau)B(\phi)^{-1}
+= A(\tau e^{-\phi})$, so every $A(\tau)$ with $\tau > 0$ is equivalent
 to the Sierpi\'nski block $A(1)$, and the entry $1$ is a convention. As
 $\tau \to \infty$, $A(\tau)$ carries every other light ray to $k$.
 
@@ -196,7 +196,7 @@ $(\hat x + \hat z)/\sqrt2$. For $m = 0, 2, 4$,}
 $\mathrm{diag}(1,-2)/\sqrt2$ is a boost of rapidity $\ln 2$ along $z$
 combined with a rotation by $\pi$ about $z$. So the rotation by $\pi$
 is a null rotation, a boost with a $\pi$ twist, and the reverse null
-rotation.}
+rotation.} Both $H_2/\sqrt2$ and $\mathrm{diag}(1,-2)/\sqrt2$ have determinant $-1$, so their lifts to $SL(2,\mathbb{C})$ are $iH_2/\sqrt2$ and $i\,\mathrm{diag}(1,-2)/\sqrt2$. A phase changes neither $X \mapsto MXM^\dagger$ nor $|\mathrm{Tr}\,M|^2$, so the statements here and in Theorem~5 hold for these lifts.
 
 \paragraph{Proof.} For one bit,
 $A\,\mathrm{diag}(1,-2)\,A^T = H_2$; tensor powers give the rest, and
@@ -313,7 +313,7 @@ By Theorem 4 it factors into a null rotation, a boost of rapidity
 $\ln 2$ with a $\pi$ twist, and the reverse null rotation. Read in
 $(t, x, y, z)$, the frame is not a Lorentz structure:
 $e^T\eta\,e = 2J - 4I$, which is $J$ minus the forced Gram
-matrix $4I - J$.}
+matrix $4I - J$. In the signature $(-,+,+,+)$ every sign reverses, giving $4I - 2J$.}
 
 \paragraph{Proof.} Direct comparison, and Theorem 4 with $m = 2$.
 \hfill $\square$
@@ -397,7 +397,7 @@ factorisation of the Hadamard matrix are standard, as is the
 construction of a null tetrad from a spinor dyad; the identification
 with $G$'s blocks and with the Hadamard tetrad frame is new. Theorem 8
 gives two real null legs, not four, in the spinor reading. The
-Hadamard frame read directly in $(t, x, y, z)$ has legs of norm $-2$;
+Hadamard frame read directly in $(t, x, y, z)$ has legs of norm $-2$ in this signature, $+2$ in $(-,+,+,+)$;
 rescaling its spatial rows by $1/\sqrt3$, as Letter~1 does, makes all
 four legs real light rays.
 

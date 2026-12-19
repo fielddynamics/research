@@ -503,7 +503,7 @@ theorem channels :
 
 open Classical in
 /-- **Structural inventory.** The two tetrahedra have `2^D = 8` distinct vertices, `K × D = 12`
-edges and `2K = 8` faces; with `K² = 16` channels, `V + E + F = K(K+D) = 28` and
+edges and `2K = 8` faces; with `K² = 16` channels, `V + E + F = 2K + KD + 2K = K(D+4) = 28` and
 `V − E + F = 4`, twice the Euler characteristic of a sphere. -/
 theorem inventory :
     let vA : Finset (Fin 3 → ℝ) := Finset.univ.image fun a => -Mcol a
@@ -512,7 +512,7 @@ theorem inventory :
       (vA.powersetCard 2 ∪ vB.powersetCard 2).card = 4 * 3 ∧
       (vA.powersetCard 3 ∪ vB.powersetCard 3).card = 2 * 4 ∧
       Fintype.card (Fin 4 × Fin 4) = 4 ^ 2 ∧
-      8 + 12 + 8 = 4 * (4 + 3) ∧ (8 : ℤ) - 12 + 8 = 2 * 2 := by
+      8 + 12 + 8 = 4 * (3 + 4) ∧ (8 : ℤ) - 12 + 8 = 2 * 2 := by
   intro vA vB
   have hinjB : Function.Injective Mcol := by
     intro a b h
