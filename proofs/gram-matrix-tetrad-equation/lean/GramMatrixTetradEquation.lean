@@ -779,6 +779,133 @@ theorem prop2 :
       rw [v1, v2, v3, v4] at this
       norm_num at this
 
+lemma PPx (X : Matrix (Fin 4) (Fin 4) ℝ) : P * (P * X) = X := by
+  rw [← Matrix.mul_assoc, PP, Matrix.one_mul]
+
+/-- **Proposition 2 (c).** Giving TetB the same `ω` gives TetA's connection with `ω ↦ PωP`. -/
+theorem prop2_same_numbers (e : Matrix (Fin 4) (Fin 4) ℝ) (de ω : Fin 4 → Matrix (Fin 4) (Fin 4) ℝ) :
+    gammaOf (P * e) (fun m => P * de m) ω = gammaOf e de (fun m => P * ω m * P) := by
+  have hPinv : P⁻¹ = P := inv_eq_left_inv PP
+  have hinv : (P * e)⁻¹ = e⁻¹ * P := by
+    rw [Matrix.mul_inv_rev, hPinv]
+  have key : ∀ m, e⁻¹ * P * (P * de m + ω m * (P * e)) = e⁻¹ * (de m + P * ω m * P * e) := by
+    intro m
+    rw [Matrix.mul_assoc, Matrix.mul_add, PPx]
+    congr 2
+    simp only [Matrix.mul_assoc]
+  funext t
+  simp only [gammaOf, hinv, key]
+
+/-- **Proposition 2 (c), entrywise.** `(PMP)_{ab} = s_a s_b M_{ab}` with `s = (1,−1,−1,−1)`: boost
+entries (exactly one index `0`) reverse, rotation entries do not. -/
+theorem P_conj_entry (M : Matrix (Fin 4) (Fin 4) ℝ) (a b : Fin 4) :
+    (P * M * P) a b = if (a = 0 ↔ b = 0) then M a b else -M a b := by
+  fin_cases a <;> fin_cases b <;> simp [P, Matrix.mul_diagonal, Matrix.diagonal_mul]
+
+/-- **Proposition 2 (d).** Handing over only the departure `K` (each root keeping its own Levi-Civita
+part `ω₀`, which follows the frame as `Pω₀P`) gives TetA's connection with `K ↦ PKP`. -/
+theorem prop2_departure (e : Matrix (Fin 4) (Fin 4) ℝ) (de ω₀ K : Fin 4 → Matrix (Fin 4) (Fin 4) ℝ) :
+    gammaOf (P * e) (fun m => P * de m) (fun m => P * ω₀ m * P + K m) =
+      gammaOf e de (fun m => ω₀ m + P * K m * P) := by
+  rw [prop2_same_numbers]
+  congr 1
+  funext m
+  simp only [Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc, PP, Matrix.mul_one, PPx]
+
+lemma eta_mul_eta : eta * eta = 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [etaR]
+
+/-- The connection of Example 1: `Γ^0_{01} = Γ^1_{00} = k`, all other components `0`. -/
+def gammaK (k : ℝ) : Idx → ℝ := fun t => if t = (0, 0, 1) ∨ t = (1, 0, 0) then k else 0
+
+/-- **Example 1 (one torsion component forces a partner).** With `g = η`, `e = I`, `∂e = 0`,
+`Γ^0_{01} = Γ^1_{00} = k` is `η`-compatible, its only torsion is `T^0_{01} = −T^0_{10} = k`,
+`Γ^0_{01} = k` alone is not compatible, and it is the only compatible connection with that torsion. -/
+theorem example1 (k : ℝ) :
+    gammaK k ∈ compat eta ∧
+      torsion (gammaK k) (0, 0, 1) = k ∧ torsion (gammaK k) (0, 1, 0) = -k ∧
+      (∀ t : Idx, t ≠ (0, 0, 1) → t ≠ (0, 1, 0) → torsion (gammaK k) t = 0) ∧
+      (k ≠ 0 → (fun t : Idx => if t = (0, 0, 1) then k else 0) ∉ compat eta) ∧
+      (∀ Γ ∈ compat eta, torsion Γ = torsion (gammaK k) → Γ = gammaK k) := by
+  have hc : gammaK k ∈ compat eta := by
+    intro l m n
+    simp only [lower, LinearMap.coe_mk, AddHom.coe_mk, Fin.sum_univ_four]
+    fin_cases l <;> fin_cases m <;> fin_cases n <;> simp [gammaK, etaR]
+  refine ⟨hc, ?_, ?_, ?_, ?_, ?_⟩
+  · simp [torsion, tau_apply, swapIdx, gammaK]
+  · simp [torsion, tau_apply, swapIdx, gammaK]
+  · rintro ⟨l, m, n⟩ h1 h2
+    fin_cases l <;> fin_cases m <;> fin_cases n <;> simp_all [torsion, tau_apply, swapIdx, gammaK]
+  · intro hk h
+    have h1 := h 0 0 1
+    simp only [lower, LinearMap.coe_mk, AddHom.coe_mk, Fin.sum_univ_four] at h1
+    norm_num [etaR] at h1
+    exact hk (by linarith)
+  · intro Γ hΓ hT
+    exact theorem3_iii eta eta eta_mul_eta eta_mul_eta Γ (gammaK k) ((compat eta).sub_mem hΓ hc) hT
+
+/-- Proposition 2 (c) for a constant frame at the point: handing `ω` to `P · 1` is handing `PωP` to `1`. -/
+lemma handover_const (ω : Fin 4 → Matrix (Fin 4) (Fin 4) ℝ) :
+    gammaOf (P * 1) (fun _ => 0) ω = gammaOf 1 (fun _ => 0) (fun m => P * ω m * P) := by
+  have h := prop2_same_numbers 1 (fun _ => 0) ω
+  simp only [Matrix.mul_zero] at h
+  exact h
+
+/-- The boost of Examples 1 and 2: `ω^0_{01} = ω^1_{00} = k` for steps along `x^0`. -/
+def omB (k : ℝ) : Fin 4 → Matrix (Fin 4) (Fin 4) ℝ := fun m =>
+  if m = 0 then !![0, k, 0, 0; k, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0] else 0
+
+/-- The rotation of Example 2: `ω^1_{02} = k`, `ω^2_{01} = −k` (the second leg turns towards the first). -/
+def omR (k : ℝ) : Fin 4 → Matrix (Fin 4) (Fin 4) ℝ := fun m =>
+  if m = 0 then !![0, 0, 0, 0; 0, 0, k, 0; 0, -k, 0, 0; 0, 0, 0, 0] else 0
+
+/-- **Example 2 (a boost and a rotation handed over).** Both are Lorentz connections; the boost is
+Example 1's connection; handed over with the same numbers its entries become `−k`, carried with the
+frame they stay `k`; the rotation has `T^1_{02} = k`, `T^2_{01} = −k` and the same connection on both
+roots. -/
+theorem example2 (k : ℝ) :
+    IsLorentzConn (omB k) ∧ IsLorentzConn (omR k) ∧
+      gammaOf 1 (fun _ => 0) (omB k) = gammaK k ∧
+      gammaOf (P * 1) (fun _ => 0) (omB k) = -gammaK k ∧
+      gammaOf (P * 1) (fun _ => 0) (fun m => P * omB k m * P) = gammaK k ∧
+      gammaOf (P * 1) (fun _ => 0) (omR k) = gammaOf 1 (fun _ => 0) (omR k) ∧
+      torsion (gammaOf 1 (fun _ => 0) (omR k)) (1, 0, 2) = k ∧
+      torsion (gammaOf 1 (fun _ => 0) (omR k)) (2, 0, 1) = -k := by
+  have h3 : gammaOf 1 (fun _ => 0) (omB k) = gammaK k := by
+    funext ⟨l, m, n⟩
+    simp only [gammaOf, inv_one, Matrix.one_mul, zero_add, Matrix.mul_one]
+    fin_cases l <;> fin_cases m <;> fin_cases n <;> simp [omB, gammaK]
+  refine ⟨fun m => ?_, fun m => ?_, h3, ?_, ?_, ?_, ?_, ?_⟩
+  · by_cases hm : m = 0
+    · simp only [omB, hm, ite_true]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [etaR, Matrix.mul_apply, Fin.sum_univ_four]
+    · simp [omB, hm]
+  · by_cases hm : m = 0
+    · simp only [omR, hm, ite_true]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [etaR, Matrix.mul_apply, Fin.sum_univ_four]
+    · simp [omR, hm]
+  · rw [handover_const]
+    funext ⟨l, m, n⟩
+    simp only [gammaOf, inv_one, Matrix.one_mul, zero_add, Matrix.mul_one, Pi.neg_apply]
+    rw [P_conj_entry]
+    fin_cases l <;> fin_cases m <;> fin_cases n <;> simp [omB, gammaK]
+  · rw [handover_const]
+    have hPP : (fun m => P * (P * omB k m * P) * P) = omB k := by
+      funext m
+      simp only [Matrix.mul_assoc, PP, Matrix.mul_one, PPx]
+    rw [hPP, h3]
+  · rw [handover_const]
+    congr 1
+    funext m
+    by_cases hm : m = 0
+    · simp only [omR, hm, ite_true]
+      ext i j
+      rw [P_conj_entry]
+      fin_cases i <;> fin_cases j <;> simp
+    · simp [omR, hm]
+  · simp [torsion, tau_apply, swapIdx, gammaOf, omR]
+  · simp [torsion, tau_apply, swapIdx, gammaOf, omR]
+
 /-- The frame torsion `T^a_{μν} = ∂_μ e^a_ν − ∂_ν e^a_μ + ω^a_{μb} e^b_ν − ω^a_{νb} e^b_μ`. -/
 def frameTorsion (e : Matrix (Fin 4) (Fin 4) ℝ) (de ω : Fin 4 → Matrix (Fin 4) (Fin 4) ℝ) :
     Idx → ℝ := fun t => (de t.2.1 + ω t.2.1 * e) t.1 t.2.2 - (de t.2.2 + ω t.2.2 * e) t.1 t.2.1
@@ -898,6 +1025,11 @@ theorem prop3 :
 #print axioms GramMatrixTetradEquation.theorem3_ii
 #print axioms GramMatrixTetradEquation.theorem3_iii
 #print axioms GramMatrixTetradEquation.prop2
+#print axioms GramMatrixTetradEquation.prop2_same_numbers
+#print axioms GramMatrixTetradEquation.P_conj_entry
+#print axioms GramMatrixTetradEquation.prop2_departure
+#print axioms GramMatrixTetradEquation.example1
+#print axioms GramMatrixTetradEquation.example2
 #print axioms GramMatrixTetradEquation.levi_spec
 #print axioms GramMatrixTetradEquation.prop3
 

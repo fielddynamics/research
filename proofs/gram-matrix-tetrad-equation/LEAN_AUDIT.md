@@ -2,12 +2,14 @@
 
 | | |
 |---|---|
-| **Formalisation** | [`lean/GramMatrixTetradEquation.lean`](lean/GramMatrixTetradEquation.lean), 904 lines, Lean 4.36.0 + Mathlib v4.36.0 |
+| **Formalisation** | [`lean/GramMatrixTetradEquation.lean`](lean/GramMatrixTetradEquation.lean), 1,036 lines, Lean 4.36.0 + Mathlib v4.36.0 |
 | **Depends on** | [`../tetrad-scheme-two-bounded-regions/lean/`](../tetrad-scheme-two-bounded-regions/lean/) (`P`, `η`, the quarter turn), [`../half-space-two-bounded-regions/lean/`](../half-space-two-bounded-regions/lean/) and [`../forced-tetrahedral-frame/lean/`](../forced-tetrahedral-frame/lean/) (`M₁`, `MᵀM`, `MMᵀ`), imported, not copied |
 | **Build** | 0 errors · 0 warnings · no `sorry` / `admit` / custom `axiom` / `native_decide` |
-| **Axioms** | All 21 `#print axioms` checks report only Lean's standard axioms (`levi_spec` uses only `propext`; the rest `propext`, `Classical.choice`, `Quot.sound`) |
+| **Axioms** | All 26 `#print axioms` checks report only Lean's standard axioms (`levi_spec` uses only `propext`; the rest `propext`, `Classical.choice`, `Quot.sound`) |
 | **Reproduce** | `cd lean && lake exe cache get && lake build` |
 | **CI** | `.github/workflows/lean-gram-matrix-tetrad-equation.yml`, on every change to this proof or any proof it imports |
+
+**Build of 19 December 2026.** CI run [50494483402](https://github.com/fielddynamics/research/actions/runs/50494483402) built Proposition 2(c)(d) and Examples 1–2 with the rest of the file: no warnings, 26 axiom reports, standard axioms only.
 
 **Verdict.** Every lemma, proposition and theorem is proved. Three statements are proved in a narrower form than the note states, listed in §3; no statement of the note was found to be wrong.
 
@@ -50,7 +52,9 @@
 | Theorem 3(i) | `theorem3_i` | `T = 0` iff in range of `Π₊`; `Π₊` not injective |
 | Theorem 3(ii) | `theorem3_ii` | Every invertible `g`: torsion map injective and onto the torsions, contorsion `½(T_{λμν} + T_{νλμ} + T_{μλν})` as inverse; `finrank = 24` |
 | Theorem 3(iii) | `theorem3_iii` | Two `g`-compatible connections with equal torsion are equal |
-| Proposition 2 | `prop2` | (a) `PωP` Lorentz and `Γ` unchanged; (b) a boost generator: both connections `η`-compatible, torsions differ |
+| Proposition 2 | `prop2`, `prop2_same_numbers`, `P_conj_entry`, `prop2_departure` | (a) `PωP` Lorentz and `Γ` unchanged; (b) a boost generator: both connections `η`-compatible, torsions differ; (c) for every invertible frame, `Γ[Pe, P∂e, ω] = Γ[e, ∂e, PωP]`, with `(PωP)_{ab} = ω_{ab}` when both or neither index is `0` and `−ω_{ab}` otherwise; (d) handing over only `K`, with `ω₀ ↦ Pω₀P`, gives `K ↦ PKP` |
+| Example 1 | `gammaK`, `example1` | `η`-compatible; torsion `T^0_{01} = −T^0_{10} = k`, all other components `0`; `Γ^0_{01} = k` alone is not compatible for `k ≠ 0`; uniqueness from `theorem3_iii` |
+| Example 2 | `omB`, `omR`, `handover_const`, `example2` | Both generators Lorentz; the boost gives Example 1's connection, `−Γ` when handed over with the same numbers, `Γ` when carried as `PωP`; the rotation gives the same connection on both roots, with `T^1_{02} = k`, `T^2_{01} = −k` |
 | Proposition 3 | `prop3` | (i) frame torsion becomes `P` times itself, coordinate form unchanged and equal to the torsion of `Γ`; (ii) `det(Pe) = −det e`, `⋆T` and `A` reverse for every `g`, `⋆T = 0 ⇒ T = 0` at `g = η`, `vol ≠ 0`; (iii) `Alt(lower g T) = 2 Alt(lower g Γ)`, `Alt(lower g (Π₊Γ)) = 0` |
 
 ## 3. Narrower than the note

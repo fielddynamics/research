@@ -151,6 +151,10 @@ Ptor = Ttor2 / 2
 kernel_rank = np.linalg.matrix_rank(np.vstack([trace @ Ptor, Alt @ Ptor, np.eye(64) - Ptor]))
 check("Theorem 3: torsion that is trace-free with no totally antisymmetric part has dimension 16 = 8 + 8",
       64 - kernel_rank == 16 and round(np.trace(Tin)) == 8 and round(np.trace(Tout)) == 8)
+check("Theorem 3: the sign pattern omega of Theorem 2 lies in T_ax, as eps_abcd w^d with w = (1,1,1,1)",
+      (Tax @ np.ones(4, dtype=int) == omega).all() and np.linalg.matrix_rank(np.hstack([Tax, omega[:, None]])) == 4)
+check("Theorem 3: so omega is totally antisymmetric (with |eta| = I)",
+      all(omega[idx(a, b, c)] == -omega[idx(b, a, c)] == -omega[idx(a, c, b)] for a, b, c in itertools.product(range(4), repeat=3)))
 check("Theorem 3: with |eta| the axial subspace is S4-invariant",
       all(np.linalg.matrix_rank(np.hstack([Tax, A[p] @ Tax])) == 4 for p in P))
 D = np.diag([(-1 if a == 0 else 1) for a in range(4) for b in range(4) for c in range(4)])   # raise index 0 with eta

@@ -23,8 +23,8 @@ For the current dependency order and individual results see [the mathematical gu
 | P-two-regions (scheme) | `tetrad-scheme-two-bounded-regions/` | 39 | yes |
 | P-forced | `forced-tetrahedral-frame/` | 36 | yes |
 | P-hadamard | `hadamard-cube-frame/` | 25 | yes |
-| P-gram | `gram-matrix-tetrad-equation/` | 76 | yes |
-| P-torsion | `torsion-regular-representation/` | 36 | yes (finite statements) |
+| P-gram | `gram-matrix-tetrad-equation/` | 89 | yes |
+| P-torsion | `torsion-regular-representation/` | 38 | yes (finite statements) |
 | P-exchange | `constitutive-law-exchange-symmetry/` | 34 | yes |
 | P-aqual | `aqual-energy-functional/` | 24 | yes |
 | P-bimond | `bimetric-two-potential-energy/` | 39 | yes |
@@ -311,7 +311,7 @@ with difference $K$ and sum $K^2$. (Counting note: the $K$ that separates 10 fro
 
 A torsion-free connection cannot distinguish TetA from TetB; the torsion sector is the necessary carrier of the two-chamber distinction. (The metric is bilinear in $e$, so parity $e^i\to-e^i$ leaves it fixed, and the Levi-Civita connection is built from the metric alone; this holds for any $K$.) Separately, the torsion count factorises as $K\cdot K(K-1)/2 = D\times2K$ (with $D = K-1$) only at $K = 4$ ($K/2 = 2$): $24 = 3\times8$, spatial dimension × coupling range.
 
-### 5.3 Torsion is the regular representation of $S_4$ [T] (B, P-torsion, 36 checks)
+### 5.3 Torsion is the regular representation of $S_4$ [T] (B, P-torsion, 38 checks)
 
 At $K = 4$, $`V\otimes\Lambda^2V^*`$ (dimension $K^2(K-1)/2 = 24 = 4!$) carries the regular representation of $S_4$ acting on the four legs. The sign representation, the unique scalar parity detector, appears once in torsion and zero times in the Christoffel sector. Only $K = 2$ and $K = 4$ allow this. P-torsion gives the explicit generator $\xi = t_{0;01} + t_{0;23}$ (its 24 permutation images are a basis), two orbits of 12 (incident / non-incident), the sign irrep spanned by $\sum_d\varepsilon_{abcd}$, and, with indices lowered by $|\eta| = I$, vector ⊂ incident, axial ⊂ non-incident, tensor = $8 + 8$. Scope: the sign irrep detects odd *permutations of the legs*; spatial parity $\mathrm{diag}(1,-1,-1,-1)$ is not a leg permutation and is not described by these theorems, so the link to TetA/TetB root-blindness is by analogy (orientation character), not identity.
 
@@ -554,14 +554,14 @@ Shell ceilings $\mathrm{CEIL} = B_{\rm Zn} + B_{\rm bdy} - \mu_b(2)[B_{\rm Zn} -
 | Two bounded regions, scheme (+ Lean) | `proofs/tetrad-scheme-two-bounded-regions/` | 39 |
 | Forced tetrahedral frame (+ Lean) | `proofs/forced-tetrahedral-frame/` | 36 |
 | Two bounded regions by half-spaces (+ Lean) | `proofs/half-space-two-bounded-regions/` | 29 |
-| Gram matrices of the two roots; the 40/24 projection (+ Lean) | `proofs/gram-matrix-tetrad-equation/` | 76 |
+| Gram matrices of the two roots; the 40/24 projection (+ Lean) | `proofs/gram-matrix-tetrad-equation/` | 89 |
 | Walsh eigenmodes of the cube; readouts; the node's $\mu$ (+ Lean) | `proofs/walsh-eigenmodes-of-the-cube/` | 47 |
 | Vortices of the stellated octahedron | `proofs/vortices-of-the-stellated-octahedron/` | 81 |
 | Hadamard cube frame (+ Lean) | `proofs/hadamard-cube-frame/` | 25 |
 | Recursive Triforce closure: medial refinement, midpoint lattice and depth two, 64 addresses, 40/24 pointing, $A_4$ dictionary and $S_4$ obstruction, invariant ranks 1/4/16 (+ Lean) | `proofs/recursive-triforce-closure/` | 214 |
 | Flywheel tetrad geometry: cycle and column frames share $G$, oriented isometry, core 3 + 2 currents, current reconstruction (+ Lean) | `proofs/flywheel-tetrad-geometry/` | 65 |
 | Convergence of the tetrad and flywheel geometries: five realizations, path-independent transport, dual tetrahedra reconstructed, metric rigidity (+ Lean) | `proofs/tetrad-flywheel-convergence/` | 297 |
-| Torsion = regular rep of $S_4$ | `proofs/torsion-regular-representation/` | 36 |
+| Torsion = regular rep of $S_4$ | `proofs/torsion-regular-representation/` | 38 |
 | Exchange symmetry → $\mu$ (+ Lean) | `proofs/constitutive-law-exchange-symmetry/` | 34 |
 | Net-field rule: drain belongs to a field; four faces ⟺ $\mu = 1$; flux involution; forced per-mass tail; sheet split (identity + rule); Jacobi edge; bare $G$ from clusters; RAR slope (+ Lean) | `proofs/net-field-rule/` (+ Lean), `research/net-field-rule/test_net_field_rule.py` | 122, 122 |
 | Tug of war: two teams on the cube; exchange ⟺ equal screening powers ⟹ odds $x^k$; $k = 1$ ⟺ accelerations ⟺ flat curves; necessity; one node; cap $\mu a_0$; decode $(g+w)/(g+a_0)$; Burgers and Lamb–Oseen | `proofs/constitutive-law-tug-of-war/` (+ Lean), `research/constitutive-law-u(x)/test_tug_of_war.py` | 42, 85 |

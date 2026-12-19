@@ -8,7 +8,7 @@
 
 ---
 
-This folder holds a five-page proof, a Lean formalisation of its results, and a script that checks every step (76 checks, exact algebra, exhaustive where the cases are finite, and exact spot checks for the rigidity converse, Theorem 3(ii) and Propositions 2 and 3). It was revised after an internal referee-style review ([`referee_review.md`](referee_review.md)). It is the revised version of the [Gram-matrix note](../../papers/gram-matrix-of-tetrad-equation/), which is unchanged in its own folder. This page explains the argument for a reader with first-year linear algebra.
+This folder holds a five-page proof, a Lean formalisation of its results, and a script that checks every step (89 checks, exact algebra, exhaustive where the cases are finite, and exact spot checks for the rigidity converse, Theorem 3(ii) and Propositions 2 and 3). It was revised after an internal referee-style review ([`referee_review.md`](referee_review.md)). It is the revised version of the [Gram-matrix note](../../papers/gram-matrix-of-tetrad-equation/), which is unchanged in its own folder. This page explains the argument for a reader with first-year linear algebra.
 
 ## The question
 

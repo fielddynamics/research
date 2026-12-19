@@ -99,7 +99,7 @@ The theorem appears in the [RAR letter's supplement](../../papers/letter-radial-
 
 ```bash
 pip install sympy numpy
-python verify_torsion_regular_representation.py      # 36/36
+python verify_torsion_regular_representation.py      # 38/38
 pdflatex -interaction=nonstopmode torsion_regular_representation.tex
 ```
 

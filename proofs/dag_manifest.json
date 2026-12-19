@@ -11,7 +11,7 @@
   ],
   "expected_totals": {
     "proof_packages": 32,
-    "primary_checks": 2342,
+    "primary_checks": 2357,
     "appendix_checks": 568,
     "lean_formalisations": 21,
     "algebraic_bridges": 8,
@@ -179,7 +179,7 @@
       "folder": "gram-matrix-tetrad-equation",
       "title": "Dual-Root Gram Matrices G = 4I - J and 64 = 40 + 24 Connection Projection",
       "status": "T+L",
-      "checks": 76,
+      "checks": 89,
       "lean": true,
       "lean_module": "GramMatrixTetradEquation",
       "lean_imports": [
@@ -201,7 +201,7 @@
       "folder": "torsion-regular-representation",
       "title": "24-Component Torsion Sector as Regular Representation R[S_4]",
       "status": "T",
-      "checks": 36,
+      "checks": 38,
       "lean": true,
       "lean_module": "TorsionRegularRepresentation",
       "lean_imports": [],

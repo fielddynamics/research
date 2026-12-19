@@ -2,6 +2,7 @@
 
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{amsthm}
+\providecommand{\ead}[1]{\email{#1}}
 
 \fancyhfoffset[L]{0mm}
 \setlength{\marginparwidth}{0pt}
@@ -25,6 +26,7 @@
 \newtheorem{corollary}{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 
@@ -386,7 +388,8 @@ Theorem~\ref{thm:proj}(iii).
 \item[(iii)] Hence, if each root is given a $g$-compatible connection,
   the two connections differ only through their torsion. A
   torsion-free metric connection is the Levi-Civita connection of
-  $g$, which by~(\ref{eq:tetrad}) is the same on both roots.
+  $g$, built from $g$ and its first derivatives, which
+  by~(\ref{eq:tetrad}) is the same on both roots.
 \end{enumerate}
 \end{theorem}
 
@@ -406,6 +409,38 @@ vanishes in the torsion-free case. The verification script checks (ii)
 exactly for $\eta$ and for a generic Lorentzian metric.
 \end{proof}
 
+Torsion cannot be added to a connection on its own. Keeping the metric
+ties each torsion component to a symmetric partner, which is how torsion
+reaches the symmetric part of the connection. The simplest case shows it.
+
+\begin{example}[One torsion component forces a partner]
+\label{ex:partner}
+Take $g = \eta$ with the frame along the coordinate axes, $e = I$ and
+$\partial e = 0$, so that the Levi-Civita connection vanishes. The
+connection
+\[
+  \Gamma^0{}_{01} = \Gamma^1{}_{00} = k, \qquad \text{all other components } 0,
+\]
+is $\eta$-compatible, its only nonzero torsion components are
+$T^0{}_{01} = -T^0{}_{10} = k$, and by Theorem~\ref{thm:proj}(ii) it is
+the only $\eta$-compatible connection with that torsion. Setting
+$\Gamma^0{}_{01} = k$ alone is not compatible. As a Lorentz connection
+it is $\omega^0{}_{0 1} = \omega^1{}_{0 0} = k$: a boost in the
+$x^0$--$x^1$ plane for steps along $x^0$.
+\end{example}
+
+\begin{proof}
+Lower the first index with $\eta$. The only nonzero components are
+$\Gamma_{001} = -k$ and $\Gamma_{100} = k$, and they satisfy
+$\Gamma_{\lambda\mu\nu} + \Gamma_{\nu\mu\lambda} = 0$ for
+$(\lambda,\mu,\nu) = (0,0,1)$; every other instance of the condition
+involves only zeros. With $\Gamma^0{}_{01} = k$ alone, that instance would
+read $-k + 0 \neq 0$. The partner $\Gamma^1{}_{00}$ has equal lower
+indices, so it adds no torsion. Uniqueness is Theorem~\ref{thm:proj}(ii).
+For $e = I$ and $\partial e = 0$, $\Gamma^\lambda{}_{\mu\nu} =
+\omega^\lambda{}_{\mu\nu}$, and $\eta\,\omega_0$ is antisymmetric.
+\end{proof}
+
 \begin{proposition}[How a connection follows the root]
 \label{prop:follow}
 Let $\omega_\mu$ be a Lorentz connection, $\eta\omega_\mu$
@@ -422,6 +457,18 @@ $g = e^T\eta e$.
   are compatible with the same $g$ and in general differ; by
   Theorem~\ref{thm:proj}(ii) they differ exactly by a contorsion,
   with nonzero torsion difference.
+\item[(c)] Precisely, giving TetB the same $\omega$ gives the connection
+  of TetA with $\omega$ replaced by $P\omega P$:
+  $\Gamma[Pe, P\partial e, \omega] = \Gamma[e, \partial e, P\omega P]$.
+  Entrywise $(P\omega_\mu P)^a{}_b = s_a s_b\,\omega^a{}_{\mu b}$ with
+  $s = (1,-1,-1,-1)$, so the boost entries (exactly one of $a, b$ equal
+  to $0$) reverse sign and the rotation entries ($a, b$ both spatial) do
+  not. The step index $\mu$ is a coordinate index and is untouched.
+\item[(d)] If instead each root keeps its own Levi-Civita part, and only
+  the departure $K = \omega - \omega_{\mathrm{LC}}(e)$ is handed over
+  with the same numbers, the connection of TetB is that of TetA with $K$
+  replaced by $PKP$: the rotation part of $K$ acts identically on both
+  roots and its boost part reverses.
 \end{enumerate}
 \end{proposition}
 
@@ -430,7 +477,40 @@ $g = e^T\eta e$.
 $(Pe)^{-1}(P\partial e + P\omega P\,Pe) = e^{-1}(\partial e + \omega e)$
 since $P^2 = 1$. (b) Both are of the stated form with the same $g$;
 the script exhibits a rational example with nonzero torsion
-difference.
+difference. (c) $(Pe)^{-1}(P\partial e + \omega\,Pe) =
+e^{-1}(\partial e + P\omega P\,e)$, again because $P^2 = 1$, and
+$P = \mathrm{diag}(s)$. (d) For each $\mu$,
+$\omega_{\mathrm{LC},\mu}(e) = e\,\Gamma_{\mathrm{LC},\mu}\,e^{-1} -
+\partial_\mu e\,e^{-1}$, where $(\Gamma_{\mathrm{LC},\mu})^\lambda{}_\nu =
+\Gamma^\lambda_{\mathrm{LC}\,\mu\nu}$ depends only on $g$. Replacing
+$e$ by $Pe$ gives $\omega_{\mathrm{LC}}(Pe) = P\,\omega_{\mathrm{LC}}(e)\,P$.
+TetB therefore carries $P\omega_{\mathrm{LC}}(e)P + K$, and by~(c) its
+connection is that of TetA with $\omega_{\mathrm{LC}}(e) + PKP$.
+\end{proof}
+
+A coordinate torsion component
+$T^\lambda{}_{\mu\nu} = \Gamma^\lambda{}_{\mu\nu} - \Gamma^\lambda{}_{\nu\mu}$
+draws on both $\omega_\mu$ and $\omega_\nu$, so it can combine a boost
+entry with a rotation entry. The clean split of (c) and (d) is for
+$\omega$ and $K$, not for each torsion component.
+
+\begin{example}[A boost and a rotation handed over]
+\label{ex:handover}
+Keep $g = \eta$, $e = I$ and $\partial e = 0$. Handed over with the same
+numbers, the boost of Example~\ref{ex:partner} gives TetB the coordinate
+connection $\Gamma^0{}_{01} = \Gamma^1{}_{00} = -k$ and torsion
+$T^0{}_{01} = -k$; carried with the frame, it keeps $T^0{}_{01} = k$.
+The rotation $\omega^1{}_{02} = k$, $\omega^2{}_{01} = -k$, which for
+steps along $x^0$ turns the second spatial leg towards the first, has
+torsion $T^1{}_{02} = k$ and $T^2{}_{01} = -k$, and the same coordinate
+connection and torsion on both roots, carried or handed over.
+\end{example}
+
+\begin{proof}
+For $e = I$ and $\partial e = 0$, TetB's coordinate connection with the
+same $\omega$ is $P\omega P$ by~(c): the boost entries reverse and the
+rotation entries do not. The torsions follow from
+$T^\lambda{}_{\mu\nu} = \omega^\lambda{}_{\mu\nu} - \omega^\lambda{}_{\nu\mu}$.
 \end{proof}
 
 \begin{proposition}[How the torsion carries the root]
@@ -532,7 +612,9 @@ Thm.\ 1 & $xyz = \pm1$; cube & Lemma 3 \\
 Thm.\ 2 & Symmetry $\times\{\pm I\}$ & Lemma 5 \\
 Lemma 6 & $64 = 40 + 24$ under $\tau$ & Indices \\
 Thm.\ 3 & Roots differ only by $T$ & Lemma 6 \\
+Ex.\ 1 & One torsion forces a partner & Thm.~3 \\
 Prop.\ 2 & Coordinate $\Gamma$ same on both & $P^2 = 1$ \\
+Ex.\ 2 & Boost reverses, rotation not & Prop.~2 \\
 Prop.\ 3 & Torsion carries the root & Prop.~1 \\
 \hline
 \end{tabular*}}
@@ -548,14 +630,17 @@ in \texttt{lean/GramMatrixTetradEquation.lean}, and checked by the Lean
 kernel. The Lean source is at \url{https://github.com/fielddynamics/research/tree/main/proofs/gram-matrix-tetrad-equation}. The file imports the formalisations of the forced tetrahedral
 frame~\cite{NelsonForced}, Letter~1's half-space regions and the tetrad
 scheme~\cite{NelsonScheme}, so these are checked as one chain. It proves
-Lemmas~1--6, Proposition~1, Theorems~1--3 and Propositions~2 and~3, with
-the following scope. Theorem~2 is proved as stated: $|\mathrm{Sym}(\mathrm{TetA})| = 24$,
+Lemmas~1--6, Proposition~1, Theorems~1--3, Propositions~2 and~3 and
+Examples~1 and~2, with the following scope. Theorem~2 is proved as stated: $|\mathrm{Sym}(\mathrm{TetA})| = 24$,
 acting as all of $S_4$; $\mathrm{Sym}(S) = \mathrm{Sym}(\mathrm{TetA})\cup
 -\mathrm{Sym}(\mathrm{TetA})$, disjointly, of order 48; and the quarter turn of~\cite{NelsonScheme}
 is an exchanging rotation. Theorem~3(ii) is proved for every invertible
 $g$, with the contorsion as explicit inverse, and both spaces shown to be
 24-dimensional. Proposition~2(b) is proved by the example of a boost
-generator, with both connections shown to be compatible with $\eta$.
+generator, with both connections shown to be compatible with $\eta$;
+parts (c) and (d) are proved for every invertible frame, with the sign
+rule for $P\omega P$ entry by entry. Example~1 is proved with its
+uniqueness taken from Theorem~3(ii), and Example~2 for both generators.
 In Proposition~3, the reversal of $\star T$ and $A$ is proved for every
 $g$, and $\star T \neq 0$ for $T \neq 0$ at $g = \eta$; part (iii) is
 proved with the first index lowered by any $g$, and its statement about
