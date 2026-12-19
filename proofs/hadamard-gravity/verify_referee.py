@@ -99,6 +99,16 @@ def run():
     signed = pencil*(1-e**2/169)**60
     check("alternative signed comparison", pencil.diff(e).subs(e, 0) == signed.diff(e).subs(e, 0)
           and curvature(signed) == sp.Rational(137, 289))
+    # The signed exponents: on the 273 points of PG(2,16), in CRT coordinates
+    # (x mod 21, x mod 13), Frobenius is (a,b)->(a,-b) and inversion (a,b)->(-a,-b).
+    pts = [(x % 21, x % 13) for x in range(273)]
+    frob = {p: (p[0], -p[1] % 13) for p in pts}
+    inv = {p: (-p[0] % 21, -p[1] % 13) for p in pts}
+    even = sum(1 for p in pts if inv[p] == p) + sum(1 for p in pts if inv[p] != p) // 2
+    tr_frob_even = (sum(frob[p] == p for p in pts) + sum(frob[inv[p]] == p for p in pts)) // 2
+    check("signed exponents 77 and 60 from Frobenius on the inversion-even register",
+          even == 137 and tr_frob_even == 17 and (even+tr_frob_even)//2 == 77
+          and (even-tr_frob_even)//2 == 60)
     altered = (1+e)**16*(1+e+b*e**2)*(1-e)**4
     check("quadratic local change preserves slope and changes curvature",
           altered.diff(e).subs(e, 0) == 13 and sp.simplify(curvature(altered)-(21-2*b)/169) == 0)

@@ -160,7 +160,7 @@ Using $T$ twice cancels a positive product and gives $0/0$ for a blocked channel
  -\frac{\ell''(0)}{\ell'(0)^2}=\frac{\tr(Y^2)}{(\tr Y)^2}
  =\begin{cases}1/17 & Y=E,\\21/169 & Y=U.\end{cases}
 \]
-At unit gain $F_E(I,e/13)$ is the pencil response of Proof 34. Its signed model $(1+e/13)^{77}(1-e/13)^{60}$ has the same slope $17/13$ and curvature $137/289$. The numerator counts the $77+60$ factors. Any link to a physical constant is speculative [E].
+At unit gain $F_E(I,e/13)$ is the \href{https://github.com/fielddynamics/research/blob/main/proofs/recursive-field-closure-response/APPENDIX_PROJECTIVE_GEOMETRY.md}{pencil response} of Proof~26's appendix. Frobenius has trace 17 on the 137 inversion-even dimensions of $\mathrm{PG}(2,16)$ (\href{https://github.com/fielddynamics/research/blob/main/research/exploratory/i-ching/FROBENIUS_RECIPROCAL_TOWER.md}{note}), giving the signed model $(1+e/13)^{77}(1-e/13)^{60}$ with slope $17/13$ and curvature $137/289$. Any link to a physical constant is speculative [E].
 
 Adding $b_i e^2$ to each local factor shifts the curvature by $-2\sum_i b_i/(\tr Y)^2$ without changing either slope. Applying the linear factors to amplitudes doubles both log derivatives and halves the curvature.
 
@@ -288,5 +288,5 @@ in the same units. This is $12.13$ parts per million below the recommended value
 
 \textbf{Dependencies.} \repo{hadamard-cube-frame}{Proof 4} supplies the frame, \repo{g-null-rotation}{Proof 12} the triangular factorization used in the companion notes, \repo{recursive-field-closure-response}{Proof 26} (Theorems 3--8 and 11) the scalar model and \repo{hadamard-vortex-return}{Proof 31} (\S5) the wiring. For the cycle see J. Singer, \emph{A theorem in finite projective geometry and some applications to number theory}, Trans.\ Amer.\ Math.\ Soc. \textbf{43} (1938), 377--385.
 
-\textbf{Reproduction.} The verification scripts at \url{https://github.com/fielddynamics/research/tree/main/proofs/hadamard-gravity} run 85 checks. They use SymPy to verify finite algebra, counterexamples and the conditional energy formula. The physical hypotheses remain open. No Lean formalization is included.
+\textbf{Reproduction.} The verification scripts at \url{https://github.com/fielddynamics/research/tree/main/proofs/hadamard-gravity} run 86 checks. They use SymPy to verify finite algebra, counterexamples and the conditional energy formula. The physical hypotheses remain open. No Lean formalization is included.
 \end{document}

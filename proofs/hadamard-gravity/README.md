@@ -1,6 +1,6 @@
 # Proof 35 · A Hadamard cycle for the gravitational coupling
 
-[Proof and conditional comparison](GFD-Proof-35.pdf) · [The Tetrix and the Walsh basis](GFD-Proof-35-Notes.pdf) · [LaTeX](proof.tex) · [Python verifier](verify_gravity.py) · [56 original checks](verification.txt) · [19 supplementary checks](referee_checks.txt) · [10 revision checks](revision2_checks.txt) · [Review and revision notes](REFEREE_REVIEW.md)
+[Proof and conditional comparison](GFD-Proof-35.pdf) · [The Tetrix and the Walsh basis](GFD-Proof-35-Notes.pdf) · [LaTeX](proof.tex) · [Python verifier](verify_gravity.py) · [56 original checks](verification.txt) · [20 supplementary checks](referee_checks.txt) · [10 revision checks](revision2_checks.txt) · [Review and revision notes](REFEREE_REVIEW.md)
 
 [Illustrated guide to the reversible transform](guide/Hadamard-Guide.pdf) · [Interactive Walsh lab](guide/Hadamard-Lab.html) · [Guide source and checks](guide/)
 
@@ -82,4 +82,4 @@ pdflatex -jobname=GFD-Proof-35-Notes notes.tex
 pdflatex -jobname=GFD-Proof-35-Notes notes.tex
 ~~~
 
-The first three scripts run **85 exact checks** in all. The [Revision 2 verifier](verify_revision2.py) imports the guide’s sign table and checks the two label conventions. The [guide](guide/README.md) also has a separate verifier and build instructions. The [supplementary verifier](verify_referee.py) imports field operations from the original script and reconstructs the mask independently from its recurrence. No Lean formalization is included. The checks concern mathematical identities and counterexamples. They contain no observational test of gravity.
+The first three scripts run **86 exact checks** in all. The [Revision 2 verifier](verify_revision2.py) imports the guide’s sign table and checks the two label conventions. The [guide](guide/README.md) also has a separate verifier and build instructions. The [supplementary verifier](verify_referee.py) imports field operations from the original script and reconstructs the mask independently from its recurrence. No Lean formalization is included. The checks concern mathematical identities and counterexamples. They contain no observational test of gravity.
