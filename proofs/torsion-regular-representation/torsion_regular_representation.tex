@@ -1,4 +1,5 @@
 \documentclass[twocolumn]{iopjournal}
+\providecommand{\ead}[1]{\email{#1}}
 
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{array}
@@ -198,8 +199,11 @@ $T_t = (T_{\mathrm{inc}} \ominus T_v) \oplus
 \end{aligned}
 \end{equation}
 \textit{and each half of $T_t$ is
-$[2,2] \oplus \std \oplus (\sgn \otimes \std)$. Lowered by $\eta$
-itself, the axial part is not $S_4$-invariant.}
+$[2,2] \oplus \std \oplus (\sgn \otimes \std)$. The sign pattern
+$\omega$ of Theorem~2 lies in $T_{ax}$: it is
+$\varepsilon_{abcd}\,w^d$ with $w = (1,1,1,1)$, so it is totally
+antisymmetric. Lowered by $\eta$ itself, the axial part is not
+$S_4$-invariant.}
 
 \paragraph{Proof.} The components of $T_v$ vanish unless
 $a \in \{b,c\}$, and those of $T_{ax}$ unless $a, b, c$ are
@@ -217,7 +221,9 @@ $\chi_{\mathrm{inc}} = (12, 2, 0, 0, 0)$ and
 $\chi_{\mathrm{non}} = (12, -2, 0, 0, 0)$; subtracting
 $\chi_V = (4, 2, 0, 1, 0)$ and $\sgn\,\chi_V$ leaves
 $(8, 0, 0, -1, 0)$ for each half, the character of
-$[2,2] \oplus \std \oplus (\sgn \otimes \std)$. With $\eta$, the
+$[2,2] \oplus \std \oplus (\sgn \otimes \std)$. By definition
+$\omega^a{}_{bc} = \sum_d \varepsilon_{abcd} = \varepsilon_{abcd}\,w^d$
+with every $w^d = 1$, and $\varepsilon$ is totally antisymmetric. With $\eta$, the
 axial tensor whose $\eta$-lowered components are
 $\varepsilon_{abc2}$ is sent by $(01)$ to one with lowered components
 $T_{013} = -1$ and $T_{301} = +1$, which is not totally

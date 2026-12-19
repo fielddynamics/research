@@ -303,6 +303,81 @@ check("Prop2(b) their difference is a metric-compatible difference (same g)",
       (Pspace * e4).T * eta * (Pspace * e4) == g4 and is_compatible_difference(diff, g4))
 check("Prop2(b) and its torsion is nonzero", any(v != 0 for v in torsion(diff).values()))
 
+# Proposition 2(c), (d): exactly how the same numbers act on the other root
+Gsame = frame_connection(Pspace * e4, [Pspace * d for d in de4], om4)
+Gconj = frame_connection(e4, de4, [Pspace * o * Pspace for o in om4])
+check("Prop2(c) same omega on TetB = TetA's connection with omega -> P omega P",
+      all(sp.simplify(Gsame[k] - Gconj[k]) == 0 for k in Gsame))
+s = [1, -1, -1, -1]
+check("Prop2(c) (P omega P)^a_b = s_a s_b omega^a_b: boost entries reverse, rotation entries do not",
+      all((Pspace * o * Pspace)[a, b] == s[a] * s[b] * o[a, b] for o in om4 for a in range(K) for b in range(K)))
+GamLC = [sp.Matrix(4, 4, lambda i, j: sp.Rational(rng.randint(-5, 5), rng.randint(1, 3))) for _ in range(K)]
+
+
+def omega_from(e, de, Gm):
+    """omega_mu = e Gamma_mu e^{-1} - d_mu e e^{-1}, the frame form of a coordinate connection."""
+    return [e * Gm[m] * e.inv() - de[m] * e.inv() for m in range(K)]
+
+
+omLC_A = omega_from(e4, de4, GamLC)
+omLC_B = omega_from(Pspace * e4, [Pspace * d for d in de4], GamLC)
+check("Prop2(d) the Levi-Civita part follows the frame: omega_LC(Pe) = P omega_LC(e) P",
+      all(sp.simplify(omLC_B[m] - Pspace * omLC_A[m] * Pspace) == sp.zeros(4, 4) for m in range(K)))
+Kdep = [lorentz_generator() for _ in range(K)]
+GdepB = frame_connection(Pspace * e4, [Pspace * d for d in de4],
+                         [Pspace * omLC_A[m] * Pspace + Kdep[m] for m in range(K)])
+GdepA = frame_connection(e4, de4, [omLC_A[m] + Pspace * Kdep[m] * Pspace for m in range(K)])
+check("Prop2(d) handing over only the departure K gives TetA's connection with K -> P K P",
+      all(sp.simplify(GdepB[k] - GdepA[k]) == 0 for k in GdepB))
+
+# Example 1: one torsion component forces a partner (g = eta, e = I, de = 0)
+kk = sp.Symbol("k")
+I4m = sp.eye(4)
+zero_de = [sp.zeros(4, 4) for _ in range(K)]
+Gk = {t: 0 for t in itertools.product(range(K), repeat=3)}
+Gk[(0, 0, 1)] = kk
+Gk[(1, 0, 0)] = kk
+check("Ex1 Gamma^0_01 = Gamma^1_00 = k is eta-compatible", is_compatible_difference(Gk, eta))
+Tk = torsion(Gk)
+check("Ex1 its only nonzero torsion components are T^0_01 = -T^0_10 = k",
+      {t: v for t, v in Tk.items() if v != 0} == {(0, 0, 1): kk, (0, 1, 0): -kk})
+Galone = dict(Gk)
+Galone[(1, 0, 0)] = 0
+check("Ex1 Gamma^0_01 = k alone is not compatible", not is_compatible_difference(Galone, eta))
+syms = sp.symbols("u0:64")
+Gu = {t: syms[vec_index(*t)] for t in itertools.product(range(K), repeat=3)}
+low = {(l, m, n): sum(eta[l, r] * Gu[(r, m, n)] for r in range(K)) for l, m, n in Gu}
+eqs = [low[(l, m, n)] + low[(n, m, l)] for l, m, n in Gu]
+eqs += [Gu[(l, m, n)] - Gu[(l, n, m)] - Tk[(l, m, n)] for l, m, n in Gu if m < n]
+sol = sp.solve(eqs, syms, dict=True)
+check("Ex1 it is the only eta-compatible connection with that torsion",
+      len(sol) == 1 and all(sp.simplify(sol[0].get(syms[vec_index(*t)], syms[vec_index(*t)]) - Gk[t]) == 0
+                            for t in Gk))
+om_boost = [sp.zeros(4, 4) for _ in range(K)]
+om_boost[0][0, 1] = kk
+om_boost[0][1, 0] = kk
+check("Ex1 as a Lorentz connection it is the boost omega^0_01 = omega^1_00 = k (eta omega antisymmetric)",
+      frame_connection(I4m, zero_de, om_boost) == Gk and
+      all(eta * o + (eta * o).T == sp.zeros(4, 4) for o in om_boost))
+
+# Example 2: the boost and a rotation, handed over with the same numbers or carried
+Gb_same = frame_connection(Pspace * I4m, zero_de, om_boost)
+check("Ex2 the boost handed over: Gamma^0_01 = Gamma^1_00 = -k and T^0_01 = -k on TetB",
+      Gb_same[(0, 0, 1)] == -kk and Gb_same[(1, 0, 0)] == -kk and torsion(Gb_same)[(0, 0, 1)] == -kk)
+Gb_carried = frame_connection(Pspace * I4m, zero_de, [Pspace * o * Pspace for o in om_boost])
+check("Ex2 the boost carried with the frame keeps T^0_01 = k", torsion(Gb_carried)[(0, 0, 1)] == kk)
+om_rot = [sp.zeros(4, 4) for _ in range(K)]
+om_rot[0][1, 2] = kk
+om_rot[0][2, 1] = -kk
+Gr = frame_connection(I4m, zero_de, om_rot)
+Tr = torsion(Gr)
+check("Ex2 the rotation omega^1_02 = k, omega^2_01 = -k is a Lorentz connection with T^1_02 = k, T^2_01 = -k",
+      all(eta * o + (eta * o).T == sp.zeros(4, 4) for o in om_rot)
+      and {t: v for t, v in Tr.items() if v != 0} == {(1, 0, 2): kk, (1, 2, 0): -kk, (2, 0, 1): -kk, (2, 1, 0): kk})
+check("Ex2 the rotation gives the same connection on both roots, carried or handed over",
+      frame_connection(Pspace * I4m, zero_de, om_rot) == Gr and
+      frame_connection(Pspace * I4m, zero_de, [Pspace * o * Pspace for o in om_rot]) == Gr)
+
 # Proposition 3: how the torsion carries the root
 def frame_torsion(e, de, om):
     """T^a_{mu nu} = d_mu e^a_nu - d_nu e^a_mu + omega^a_{mu b} e^b_nu - omega^a_{nu b} e^b_mu."""
