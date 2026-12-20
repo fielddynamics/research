@@ -59,6 +59,36 @@ theorem balance (x b : ℝ) (hx : 0 ≤ x) (h : b = (1-b)*x) :
   · apply (eq_div_iff hp.ne').2
     linarith
 
+-- Four turn averages on the normalized face sums. The first is avg a b c d.
+def viewB (a b c d : ℝ) :=
+  let t := (a+c+d)/3
+  read t b t t
+
+def viewC (a b c d : ℝ) :=
+  let t := (a+b+d)/3
+  read t t c t
+
+def viewD (a b c d : ℝ) :=
+  let t := (a+b+c)/3
+  read t t t d
+
+theorem four_views (a b c d : ℝ) :
+    (3/4 : ℝ) • (avg a b c d + viewB a b c d + viewC a b c d + viewD a b c d)
+      = read a b c d := by
+  ext <;> simp [avg, viewB, viewC, viewD, read] <;> ring
+
+theorem four_energies (a b c d : ℝ) :
+    3/4 * (sq (avg a b c d) + sq (viewB a b c d) +
+       sq (viewC a b c d) + sq (viewD a b c d)) = sq (read a b c d) := by
+  simp only [sq, avg, viewB, viewC, viewD, read]
+  ring
+
+-- Constant 64-record versus a zero-mean perturbation on faces B and C.
+theorem positive_pair :
+    avg 4 4 4 4 = avg 4 5 3 4 ∧ sq (read 4 4 4 4) = 0 ∧
+    sq (read 4 5 3 4) = 2 := by
+  norm_num [sq, read, avg]
+
 end
 end CollectiveDrive
 #print axioms CollectiveDrive.reconstruct
@@ -68,3 +98,6 @@ end CollectiveDrive
 #print axioms CollectiveDrive.loss
 #print axioms CollectiveDrive.no_recovery
 #print axioms CollectiveDrive.balance
+#print axioms CollectiveDrive.four_views
+#print axioms CollectiveDrive.four_energies
+#print axioms CollectiveDrive.positive_pair

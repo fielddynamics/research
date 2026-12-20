@@ -26,7 +26,7 @@
 \newcommand{\Tr}{\mathrm{Tr}}
 \begin{document}\color{ink}
 \titleline{Proof 42\enspace /\enspace From the Hadamard record to the collective drive}
-A turn of the cell leaves 21 independent contrasts. Can we recover a three-dimensional pull from them? We can settle the question by constructing two records that agree after the turn average. The order in which we take the magnitude and average will matter.
+Averaging over the three turns of the cell leaves 21 independent contrasts. Can we recover a three-dimensional pull from them? We can settle the question by constructing two records that agree after the turn average. The order in which we take the magnitude and average will matter.
 
 \sub{1 \quad Reading four faces}
 Give real records on $(a,b,c)\in\{0,1,2,3\}^3$ the counting inner product. The first digit selects a face. Write $e=(1,1,1,1)^T$, $V=e^\perp$, $P=I-ee^T/4$ and use the normalized columns of the Hadamard frame of Proof 4,
@@ -63,8 +63,38 @@ Let $G$ simultaneously permute all three digits by $(1\,2\,3)$, fixing 0. Let $S
 
 \textbf{A decisive pair.} Compare zero with $r=UT(1,-1,0)^T$. Both give $Qr=0$ but the latter has squared drive 2. Thus even a nonlinear function of the averaged record cannot recover the magnitude in general. By contrast $T^TST$ is orthogonal since $S$ preserves $V$. Consequently $\|LGr\|=\|Lr\|$. Reading the magnitude before averaging preserves it.
 
-\sub{4 \quad A scalar returns to the invariant contrasts}
-For the registration of Proof 27 assume $Lr=\nabla\Phi/a_0$, $a_0>0$, and set $x=\|Lr\|$. Assume a common vacancy and degree-one response $q=(1-b)z$, $b=\|q\|<1$. Taking norms gives $b=x/(1+x)$ and substitution gives the unique $q=z/(1+x)$, including $q=0$ at zero drive. In particular $z-q=bz$.
+\textbf{Positive records give the same obstruction.} Put $h=(1,-1,0)^T$ and compare $\one$ with $\one+L^Th$. Their face values are respectively $(1,1,1,1)$ and $(1,5/4,3/4,1)$. Both records have total 64 and agree after averaging. Since $L\one=0$, the squared readings remain zero and two. Dividing both records by 64 gives the same failure of recovery on probability records.
+
+\sub{4 \quad Recovering the direction from four views}
+Let $t_i$ be twice row $i$ of $T$, written as a column, and $n_i=t_i/\sqrt3$. For each digit $i$ let $Q_i$ average over the cyclic subgroup fixing $i$ and permuting the other three digits simultaneously at all depths. Thus $Q_0=Q$.
+
+\textbf{Corollary.} Four views of the same record recover the complete directional reading and its squared magnitude,
+\[
+ \boxed{ Lr=\tfrac34\sum_{i=0}^3 LQ_i r,\qquad
+ \|Lr\|^2=\tfrac34\sum_{i=0}^3\|LQ_i r\|^2 .}
+\]
+\textbf{Proof.} In Theorem 2 replace $d$ by $4e_i-e$, where $e_i$ is the coordinate vector. Its image under $T^T$ is $2t_i$, so $LQ_i=n_i n_i^T L$. Now $\sum_i n_i n_i^T=4T^TT/3$. Sum the projections, then take the inner product with $Lr$ and use orthogonality of each projection. \done
+
+Each orientation has its own invariant space. Repeating the same average gives $Q^2=Q$. The corollary presumes access to four views, without asserting that the interface implements them.
+
+\newpage
+\sub{5 \quad When do local readings form a potential?}
+The first four sections concern one cell at a time. Let $r:\Omega\to\mathbb R^{64}$ now be a $C^1$ field of records on a connected open set $\Omega\subset\mathbb R^3$. Use a fixed frame and a constant $a_0>0$. Write $u(X)=Lr(X)$.
+
+\textbf{Theorem 3 (registration compatibility).} There exists $\Phi\in C^2(\Omega)$ with $\nabla\Phi=a_0u$ exactly when
+\[
+ \oint_\gamma u\cdot d\ell=0
+\]
+for every piecewise smooth closed curve $\gamma$ in $\Omega$. Such a potential is unique up to an additive constant. On a simply connected region the condition is equivalent to $\nabla\times u=0$.
+
+\textbf{Proof.} Integrating a gradient around a closed curve gives zero. Conversely, choose a base point and integrate $a_0u$ along any polygonal path from the base point to $X$. Such paths exist by connectedness and openness. Two choices differ by a closed integral. Extend a path by a short coordinate segment and divide the increment by its length with sign. Continuity gives the corresponding component of $a_0u$, hence a $C^2$ potential. Any two differ by a function with zero gradient on a connected set. For the last assertion, mixed partials commute and the converse is the standard potential theorem for curl-free fields on simply connected domains. \done
+
+\textbf{Counterexample.} On the unit ball put $u(X,Y,Z)=(-Y,X,0)^T$ and $r=L^Tu$. Then $Lr=u$ but $\nabla\times u=(0,0,2)^T$. Even the circulation around a circle of radius $s$ in the equatorial plane is $2\pi s^2$ in the positive orientation. Adding a large constant background leaves this obstruction unchanged.
+
+Thus one may start from a potential, as in Proof 43, or impose compatibility on a field of records. A local norm alone cannot certify it.
+
+\sub{6 \quad A scalar returns to the invariant contrasts}
+For a compatible field use the registration of Proof 27, $Lr=\nabla\Phi/a_0$, $a_0>0$, and set $x=\|Lr\|$. Assume a common vacancy and degree-one response $q=(1-b)z$, $b=\|q\|<1$. Taking norms gives $b=x/(1+x)$ and substitution gives the unique $q=z/(1+x)$, including $q=0$ at zero drive. In particular $z-q=bz$.
 
 \textbf{Corollary.} On $V_{21}$ set $\mathcal R=I-2(1-b)D_2$. The middle grade has dimension four by Proof 37. Hence
 \[

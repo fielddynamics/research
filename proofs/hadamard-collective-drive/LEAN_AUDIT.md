@@ -2,7 +2,7 @@
 
 [Source](lean/CollectiveDrive.lean) · [Workflow](../../.github/workflows/lean-hadamard-collective-drive.yml)
 
-The Lean input consists of four normalized face sums. The declarations verify directional reconstruction, the energy split, rotation invariance, the axial mean, its squared loss and the impossibility of recovering the norm from that mean. The last declaration assumes scalar balance and the four-dimensional middle grade count. The 64-entry lift, classification of invariant forms, projector ranks and physical registration are outside this formalization.
+Lean starts with four normalized face sums. It proves reconstruction, the energy split, rotation invariance, axial averaging, loss, failure of recovery, the positive example and both four-view identities. The trace formula assumes scalar balance and the middle-grade count. The manuscript supplies the full 64-entry lift, projector ranks, invariant form classification and spatial compatibility theorem. The identification with acceleration is an assumption.
 
 ## Checked declarations
 
@@ -13,9 +13,12 @@ The Lean input consists of four normalized face sums. The declarations verify di
 - `CollectiveDrive.loss`
 - `CollectiveDrive.no_recovery`
 - `CollectiveDrive.balance`
+- `CollectiveDrive.four_views`
+- `CollectiveDrive.four_energies`
+- `CollectiveDrive.positive_pair`
 
 ## Verification
 
-Lean and Mathlib v4.36.0. Run the [package commands](README.md#reproduce). The workflow requires 7 axiom reports and rejects warnings, placeholders and axioms outside the standard set (`propext`, `Classical.choice`, `Quot.sound`). No empirical premise is certified by this check.
+Lean and Mathlib v4.36.0. Run the [package commands](README.md#reproduce). The workflow requires 10 axiom reports and rejects warnings, placeholders and axioms outside the standard set (`propext`, `Classical.choice`, `Quot.sound`). No empirical premise is certified by this check.
 
 Local verification passed with Lean 4.36.0. Both `lake build` and direct elaboration completed without warnings. Every declaration listed above reported exactly the three standard axioms.
