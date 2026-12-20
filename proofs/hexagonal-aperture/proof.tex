@@ -32,14 +32,16 @@ A triangle faces its inverted copy. Which part of the face can transmit by direc
 % Axial coordinate Z along [111], in-plane X along [1,-1,0], Y along [1,1,-2].
 % Orthographic screen coordinates (cos(30) Z + sin(30) X, Y), s=1.
 \begin{tikzpicture}[font=\small, line join=round,line cap=round,
-  wire/.style={ink!45,line width=.45pt},
+  wire/.style={ink!58,line width=.45pt},
   first/.style={sea,line width=1pt},second/.style={rust,dashed,line width=1pt},
-  dot/.style={circle,fill=black,inner sep=1.35pt}]
-\node[anchor=west,font=\sffamily\bfseries] at (-7.6,3.25){A\quad Selected tetrahedra in parallel cube frames};
-\draw[ink!60,dash dot,->] (-7.5,0)--(7.6,0) node[above left]{$[111]$};
+  dot/.style={circle,fill=black,inner sep=1.55pt}]
+\node[anchor=west,font=\sffamily\bfseries] at (-7.6,3.25){A\quad Cube frames and face-on aperture};
 \pgfmathsetmacro{\rad}{sqrt(24)}
+\foreach \k in {-1,1}{
+  \draw[ink!55,dash dot] (\k*7.65,0)--(\k*2.6,0);
+}
 \foreach \side/\name/\sty in {-1/A/first,1/B/second}{
- \begin{scope}[xshift=\side*4.85cm,scale=.49]
+ \begin{scope}[xshift=\side*5.36cm,scale=.48]
  \coordinate (lo) at (-4.5,0);
  \coordinate (hi) at (4.5,0);
  \foreach \i/\ang in {1/90,2/210,3/330}{
@@ -59,16 +61,19 @@ A triangle faces its inverted copy. Which part of the face can transmit by direc
  \node[below=3pt,fill=white,inner sep=1pt] at (0,0){$O_{\name}$};
  \end{scope}
 }
-\begin{scope}[xscale=.245,yscale=.49]
-\fill[ink!5] (-3.6,-5.15) rectangle (3.6,5.15);
-\draw[ink!40] (-3.6,-5.15) rectangle (3.6,5.15);
-\fill[sea!20] (0:{sqrt(8)}) \foreach \a in {60,120,...,300}{--(\a:{sqrt(8)})}--cycle;
-\draw[first] (90:\rad)--(210:\rad)--(330:\rad)--cycle;
-\draw[second] (270:\rad)--(30:\rad)--(150:\rad)--cycle;
-\node at (0,0){$H$};
-\node[anchor=west] at (4,4.5){$\Pi$};
-\end{scope}
-\node[font=\footnotesize\sffamily] at (0,-2.95){Exploded view along the port axis. The common plane is shown at the centre.};
+% Separate face-on detail. Both in-plane directions share the same unit.
+\def\Rport{2.55}
+\pgfmathsetmacro{\Hport}{\Rport/sqrt(3)}
+\fill[sea!8] (90:\Rport)--(210:\Rport)--(330:\Rport)--cycle;
+\fill[rust!9] (270:\Rport)--(30:\Rport)--(150:\Rport)--cycle;
+\fill[sea!25] (0:\Hport) \foreach \a in {60,120,...,300}{--(\a:\Hport)}--cycle;
+\draw[first] (90:\Rport)--(210:\Rport)--(330:\Rport)--cycle;
+\draw[second] (270:\Rport)--(30:\Rport)--(150:\Rport)--cycle;
+\foreach \a in {0,60,...,300}{\node[dot] at (\a:\Hport){};}
+\node[font=\Large] at (0,0){$H$};
+\node[font=\sffamily\bfseries,sea] at (-5.36,-2.98){Frame $A$};
+\node[font=\sffamily\bfseries] at (0,-2.98){Plane $\Pi$ along $[111]$};
+\node[font=\sffamily\bfseries,rust] at (5.36,-2.98){Frame $B$};
 \draw[ink!25] (-7.6,-3.35)--(7.6,-3.35);
 \foreach \shift/\id in {-3.8/0,3.8/1}{
 \begin{scope}[xshift=\shift cm,yshift=-7.25cm]
@@ -86,7 +91,7 @@ A triangle faces its inverted copy. Which part of the face can transmit by direc
 \ifnum\id=0
 \foreach \a/\lab in {60/pq,0/rq,-60/rp,-120/qp,-180/qr,-240/pr}{
  \node[dot] at (\a:\hRad){};
- \node at (\a:1.16){$\lab$};}
+ \node[font=\normalsize] at (\a:1.14){$\lab$};}
 \node at (0,0){$O$};
 \foreach \a/\lab in {90/p,210/q,330/r}{\node[sea] at (\a:2.25){$\lab$};}
 \node at (0,-3.28){$|H|/|A|=2/3$};
@@ -96,13 +101,13 @@ A triangle faces its inverted copy. Which part of the face can transmit by direc
 \draw[first,thin] (270:1.4)--(30:1.4)--(150:1.4)--cycle;
 \draw[second,thin] (90:1.4)--(210:1.4)--(330:1.4)--cycle;
 \draw[<-] (0.95,0)--(2.2,0) node[right]{$rq$};
-\node at (0,2.04){\scriptsize tip};
+\node at (0,2.04){\small tip};
 \node at (0,-3.28){$|\text{tip}|/|\text{lateral tile}|=4/9$};
 \fi
 \end{scope}}
 \end{tikzpicture}
 \end{center}
-{\small\textbf{Figure 1.} Solid teal and dashed rust mark the two selected tetrahedra. Panel A separates the frames for clarity. Panels B and C look along the common normal. Each black point in B labels a pair of lateral tiles. The dotted radii in C divide the aperture into six sectors. The shaded sector $rq$ contributes to the transmission table of Proof 41.}
+{\small\textbf{Figure 1.} Solid teal and dashed rust mark the two selected tetrahedra. Panel A separates the two frames and shows a face-on detail of the aperture between them. Panels B and C use this same face-on view. Each black point in B labels a pair of lateral tiles. The dotted radii in C divide the aperture into six sectors. The shaded sector $rq$ contributes to the transmission table of Proof 41.}
 \sub{Reading the figure}
 The cube edges set the coordinate frame. The selected face in each frame has three lateral tiles and one central tile. With the central tile first, Proof 41 integrates the six sectors and assumes that each uncovered tip returns to its own tile. Its result is
 \[
