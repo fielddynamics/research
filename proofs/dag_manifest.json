@@ -5,18 +5,16 @@
   "orcid": "0009-0008-6190-3269",
   "repository": "https://github.com/fielddynamics/research",
   "unregistered_folders": [
-    "flywheel-aqual",
-    "frobenius-closure-cost",
-    "hadamard-gravity"
+    "flywheel-aqual"
   ],
   "expected_totals": {
-    "proof_packages": 35,
-    "primary_checks": 2457,
-    "appendix_checks": 589,
-    "lean_formalisations": 21,
+    "proof_packages": 37,
+    "primary_checks": 2551,
+    "appendix_checks": 609,
+    "lean_formalisations": 23,
     "algebraic_bridges": 8,
-    "nodes": 68,
-    "edges": 132,
+    "nodes": 70,
+    "edges": 137,
     "research_results": 8
   },
   "status_hierarchy": {
@@ -931,6 +929,62 @@
       ]
     },
     {
+      "id": "P35_hadamard_gravity",
+      "tier": 5,
+      "kind": "proof",
+      "folder": "hadamard-gravity",
+      "title": "A Hadamard cycle for the gravitational coupling",
+      "status": "T+L",
+      "checks": 66,
+      "lean": true,
+      "lean_module": "HadamardGravity",
+      "lean_imports": [],
+      "depends_on": [
+        "P04_hadamard_frame",
+        "P12_g_null_rotation",
+        "P26_closure_response",
+        "P31_hadamard_vortex_return"
+      ],
+      "notes": "56 original and 10 revision checks, plus 20 supplementary referee checks. The separate one-loop comparison is uncounted. Source and calibration assumptions are outside Lean.",
+      "appendix_checks": 20,
+      "artifacts": [
+        "proofs/hadamard-gravity/proof.tex",
+        "proofs/hadamard-gravity/GFD-Proof-35.pdf",
+        "proofs/hadamard-gravity/LEAN_AUDIT.md",
+        "proofs/hadamard-gravity/lean/HadamardGravity.lean",
+        "proofs/hadamard-gravity/verification.txt",
+        "proofs/hadamard-gravity/verify_gravity.py",
+        "proofs/hadamard-gravity/verify_revision2.py",
+        "proofs/hadamard-gravity/guide/draw.py",
+        "proofs/hadamard-gravity/verify_referee.py",
+        "proofs/hadamard-gravity/verify_one_loop.py"
+      ]
+    },
+    {
+      "id": "P36_frobenius_closure_cost",
+      "tier": 5,
+      "kind": "proof",
+      "folder": "frobenius-closure-cost",
+      "title": "The Geometry of Field Closure",
+      "status": "T+L",
+      "checks": 28,
+      "lean": true,
+      "lean_module": "FrobeniusClosureCost",
+      "lean_imports": [],
+      "depends_on": [
+        "P35_hadamard_gravity"
+      ],
+      "notes": "P35 supplies the projective interpretation of the exponent labels. The uniform unit-load bound assumes independent equal costs. The electromagnetic interpretation remains exploratory.",
+      "artifacts": [
+        "proofs/frobenius-closure-cost/proof.tex",
+        "proofs/frobenius-closure-cost/GFD-Proof-36.pdf",
+        "proofs/frobenius-closure-cost/LEAN_AUDIT.md",
+        "proofs/frobenius-closure-cost/lean/FrobeniusClosureCost.lean",
+        "proofs/frobenius-closure-cost/verification.txt",
+        "proofs/frobenius-closure-cost/verify_closure.js"
+      ]
+    },
+    {
       "id": "P37_nested_hadamard_reflection",
       "tier": 3,
       "kind": "proof",
@@ -1131,7 +1185,7 @@
       ]
     }
   ],
-  "source_revision": "7033858ca7d78295929fa804adbea210b964d068",
+  "source_revision": "3ff4ec1a24d2f2ceebb38394bdeb4d589616a958",
   "evidence_scope": [
     "The manifest records declared result dependencies and proof-check metadata.",
     "The verifier resolves proof folders, direct Lean source imports, and attached research files.",

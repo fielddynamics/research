@@ -1,5 +1,7 @@
 # Proof 35 · A Hadamard cycle for the gravitational coupling
 
+[![Lean CI](https://github.com/fielddynamics/research/actions/workflows/lean-hadamard-gravity.yml/badge.svg)](https://github.com/fielddynamics/research/actions/workflows/lean-hadamard-gravity.yml) · [Lean source](lean/HadamardGravity.lean) · [Formal scope and audit](LEAN_AUDIT.md)
+
 [Proof and conditional comparison](GFD-Proof-35.pdf) · [The Tetrix and the Walsh basis](GFD-Proof-35-Notes.pdf) · [LaTeX](proof.tex) · [Python verifier](verify_gravity.py) · [56 original checks](verification.txt) · [20 supplementary checks](referee_checks.txt) · [10 revision checks](revision2_checks.txt) · [Review and revision notes](REFEREE_REVIEW.md)
 
 [Illustrated guide to the reversible transform](guide/Hadamard-Guide.pdf) · [Interactive Walsh lab](guide/Hadamard-Lab.html) · [Guide source and checks](guide/)
@@ -69,6 +71,8 @@ Section 7 tests a [separate hypothesis](../../research/g_from_topology/synthesis
 
 ## Reproduce
 
+Run `lake build` inside `lean/` with the pinned Lean 4.36.0 toolchain. GitHub Actions runs the build and checks the axiom reports on changes to that package or workflow.
+
 Use Python 3.10 or later with SymPy and a LaTeX installation with TikZ and the standard AMS packages. The single-column layout uses the same LaTeX article template as Proof 31. The separate [companion source](notes.tex) gives the cube construction, Sierpiński identities and the proof of the two cycle periods. Run the following commands from this directory.
 
 ~~~sh
@@ -82,4 +86,4 @@ pdflatex -jobname=GFD-Proof-35-Notes notes.tex
 pdflatex -jobname=GFD-Proof-35-Notes notes.tex
 ~~~
 
-The first three scripts run **86 exact checks** in all. The [Revision 2 verifier](verify_revision2.py) imports the guide’s sign table and checks the two label conventions. The [guide](guide/README.md) also has a separate verifier and build instructions. The [supplementary verifier](verify_referee.py) imports field operations from the original script and reconstructs the mask independently from its recurrence. No Lean formalization is included. The checks concern mathematical identities and counterexamples. They contain no observational test of gravity.
+The first three scripts run **86 exact checks** in all. The [Revision 2 verifier](verify_revision2.py) imports the guide’s sign table and checks the two label conventions. The [guide](guide/README.md) also has a separate verifier and build instructions. The [supplementary verifier](verify_referee.py) imports field operations from the original script and reconstructs the mask independently from its recurrence. The Lean package checks the finite statements and the lifted period used in Proof 36. The checks concern mathematical identities and counterexamples. They contain no observational test of gravity.

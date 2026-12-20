@@ -1,5 +1,7 @@
 # Proof 36 · The Geometry of Field Closure
 
+[![Lean CI](https://github.com/fielddynamics/research/actions/workflows/lean-frobenius-closure-cost.yml/badge.svg)](https://github.com/fielddynamics/research/actions/workflows/lean-frobenius-closure-cost.yml) · [Lean source](lean/FrobeniusClosureCost.lean) · [Formal scope and audit](LEAN_AUDIT.md)
+
 [Illustrated proof](GFD-Proof-36.pdf) · [LaTeX source](proof.tex) · [Figure plates](figures.pdf) · [Exact checks](verify_closure.js) · [Results](verification.txt)
 
 **Research draft · Field Dynamics Research**
@@ -31,6 +33,8 @@ Seven group totals and 21 Hadamard comparisons separate the excess into variatio
 **[O]** The proposed $137+1/28$ is about 2.08 parts per million below the [2022 CODATA inverse fine-structure constant](https://physics.nist.gov/cgi-bin/cuu/Value?alphinv). Relative to the fractional remainder above 137, the shortfall is about 0.79%.
 
 ## Reproduce
+
+Run `lake build` inside `lean/` with the pinned Lean 4.36.0 toolchain. GitHub Actions runs the build and checks the axiom reports on changes to that package or workflow.
 
 From this folder, run the verifier with Node.js 18 or later. It has no package dependencies. The linear identities are checked on all basis inputs and the quadratic identities on all 784 ordered basis pairs. Arithmetic uses integers after clearing denominators.
 

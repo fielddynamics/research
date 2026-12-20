@@ -1,6 +1,15 @@
 # GFD proof and research dependencies
 
-The [machine-readable manifest](dag_manifest.json) records 68 nodes and 132 dependencies across seven tiers. It includes 35 proof packages, eight earlier algebraic bridges and eight research results. The catalog counts 2,457 primary checks and 589 supplementary checks (568 in Proof 26 and 21 independent controls in Proof 39). Proofs 35 and 36 and the flywheel AQUAL draft remain outside the registered graph.
+The [machine-readable manifest](dag_manifest.json) records 70 nodes and 137 dependencies across seven tiers. It includes 37 proof packages, eight earlier algebraic bridges and eight research results. The catalog counts 2,551 primary checks and 609 supplementary checks (568 in Proof 26, 20 in Proof 35 and 21 in Proof 39). Only the flywheel AQUAL draft remains outside the graph.
+
+## Cycle and closure cost
+
+| Proof | Direct inputs | Counted checks | Lean scope |
+|---|---|---|---|
+| [35 · Hadamard cycle](hadamard-gravity/) | P04, P12, P26, P31 | 56 original + 10 revision + 20 supplementary | [Finite cycle, scan and clocks](hadamard-gravity/LEAN_AUDIT.md) |
+| [36 · Geometry of field closure](frobenius-closure-cost/) | P35 | 28 | [Quadratic cost, exponent labels and routing](frobenius-closure-cost/LEAN_AUDIT.md) |
+
+The P35 to P36 edge supplies the projective interpretation of the seven groups. The equal-cost bound itself is independent of the routing. Both Lean packages build separately. The one-loop comparison is excluded from the totals.
 
 ## Chapters 4–6
 
@@ -10,7 +19,7 @@ The [machine-readable manifest](dag_manifest.json) records 68 nodes and 132 depe
 | [38 · Five contrasts](five-contrast-torsion/) | P23, P37 | The centred location mask uses five signed directions. |
 | [39 · Signed Singer basis](signed-singer-basis/) | P37, P38 | The shifted probes reconstruct invariant contrasts and recover the depth trace. |
 
-These tier 3 results carry status [T]. Proof 37 derives the trace directly from prefix averages. Proofs 26 and 31 give earlier treatments. Proof 39 constructs the station order of [Proof 35](hadamard-gravity/) explicitly, so it needs no external graph node for the cycle. The edges record mathematical inputs. No physical gain law is assumed.
+These tier 3 results carry status [T]. Proof 37 derives the trace directly from prefix averages. Proofs 26 and 31 give earlier treatments. Proof 39 constructs the station order of [Proof 35](hadamard-gravity/) explicitly, so that convention is a citation rather than a prerequisite. The edges record mathematical inputs. No physical gain law is assumed.
 
 ## Research results
 
@@ -53,6 +62,11 @@ flowchart TD
     B1 --> P31
     P26 --> P32["Proof 32 · Shell reflection and forecast limits"]
     P28 --> P32
+    P04 --> P35["Proof 35 · Hadamard cycle"]
+    P12 --> P35
+    P26 --> P35
+    P31 --> P35
+    P35 --> P36["Proof 36 · Geometry of field closure"]
     P04 --> P37["Proof 37 · Nested Hadamard reflections"]
     P23 --> P38["Proof 38 · Five-contrast torsion mask"]
     P37 --> P38
