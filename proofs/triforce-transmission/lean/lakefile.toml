@@ -1,0 +1,6 @@
+name = "triforce_transmission"
+defaultTargets = ["TriforceTransmission"]
+
+# Lean core only: the finite checks need no Mathlib.
+[[lean_lib]]
+name = "TriforceTransmission"
