@@ -1,0 +1,20 @@
+Individual Gram vs tensor (0,2,3 circulating)
+Intersection ranks [[1, 0, 0], [0, 4, 0], [0, 0, 0], [0, 0, 0]]
+Overlap traces [[1, 0, 0], [680/189, 460/63, 208/189], [46/27, 32/9, 20/27], [44/63, 8/7, 10/63]]
+Grouped Gram vs tensor (0,2,3 circulating)
+Intersection ranks [[1, 0, 0], [0, 4, 0], [0, 0, 0]]
+Overlap traces [[73/27, 32/9, 20/27], [680/189, 460/63, 208/189], [44/63, 8/7, 10/63]]
+Matched rank 7 commutator rank 10
+Full compression polynomial (including ambient zeros) lambda**15*(lambda - 1)*(19683*lambda**5 - 33534*lambda**4 + 20169*lambda**3 - 5094*lambda**2 + 507*lambda - 16)/19683
+common vectors [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]
+Matched rank 12 commutator rank 16
+Full compression polynomial (including ambient zeros) lambda**9*(lambda - 1)**4*(26040609*lambda**8 - 85975344*lambda**7 + 113767740*lambda**6 - 77529150*lambda**5 + 29075760*lambda**4 - 5914260*lambda**3 + 595129*lambda**2 - 23540*lambda + 100)/26040609
+common vectors [[0, 0, 0, 1, 0, 0, -1, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0], [0, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0], [0, 0, 0, 0, -1, -1, -1, 0, -1, -1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1]]
+Matched rank 2 commutator rank 4
+Full compression polynomial (including ambient zeros) lambda**19*(7*lambda - 1)*(63*lambda - 1)/441
+common vectors []
+order 1 Gram scalar 1
+order 3 Gram scalar 16
+order 7 Gram scalar 8
+order 21 Gram scalar 2
+Period formulas, intersection ranks and projector checks passed.
