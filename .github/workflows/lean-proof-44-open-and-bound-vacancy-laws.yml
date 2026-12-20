@@ -4,8 +4,8 @@ on:
   push:
     branches: [main, lean-batch-1]
     paths:
-      - 'proofs/open-bound-vacancy/lean/**'
-      - '.github/workflows/lean-open-bound-vacancy.yml'
+      - 'proofs/proof-44-open-and-bound-vacancy-laws/lean/**'
+      - '.github/workflows/lean-proof-44-open-and-bound-vacancy-laws.yml'
   workflow_dispatch:
 
 jobs:
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: proofs/open-bound-vacancy/lean
+        working-directory: proofs/proof-44-open-and-bound-vacancy-laws/lean
     steps:
       - uses: actions/checkout@v5
 

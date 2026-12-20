@@ -1,6 +1,6 @@
 # Proof 43 · Lean coverage
 
-[Source](lean/FieldStiffness.lean) · [Workflow](../../.github/workflows/lean-vacancy-field-stiffness.yml)
+[Source](lean/FieldStiffness.lean) · [Workflow](../../.github/workflows/lean-proof-43-vacancy-energy-field-stiffness-and-the-deep-field-limit.yml)
 
 Lean checks the marginal cost, stationary substitution, radial and longitudinal derivatives, complementary eigenvalue algebra, energy growth bounds, weak-field remainder, rescaled flux error, scaling cancellation and circular identity conditional on the spherical flux. The central obstruction rules out a linear bound at sufficiently small radii given the radial balance. The vector calculus, direct method in Sobolev space, weak PDE, radial integration and limiting arguments remain manuscript proofs.
 

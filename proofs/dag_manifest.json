@@ -1102,7 +1102,7 @@
       "id": "P42_hadamard_collective_drive",
       "tier": 3,
       "kind": "proof",
-      "folder": "hadamard-collective-drive",
+      "folder": "proof-42-from-the-hadamard-record-to-the-collective-drive",
       "title": "From the Hadamard record to the collective drive",
       "status": "T+L",
       "checks": 29,
@@ -1116,19 +1116,19 @@
       ],
       "notes": "One turn average loses two directions. Four oriented averages reconstruct the drive. A field of local readings admits a scalar potential exactly when all closed-loop integrals vanish.",
       "artifacts": [
-        "proofs/hadamard-collective-drive/proof.tex",
-        "proofs/hadamard-collective-drive/proof.pdf",
-        "proofs/hadamard-collective-drive/LEAN_AUDIT.md",
-        "proofs/hadamard-collective-drive/lean/CollectiveDrive.lean",
-        "proofs/hadamard-collective-drive/verification.txt",
-        "proofs/hadamard-collective-drive/verify.py"
+        "proofs/proof-42-from-the-hadamard-record-to-the-collective-drive/proof.tex",
+        "proofs/proof-42-from-the-hadamard-record-to-the-collective-drive/proof.pdf",
+        "proofs/proof-42-from-the-hadamard-record-to-the-collective-drive/LEAN_AUDIT.md",
+        "proofs/proof-42-from-the-hadamard-record-to-the-collective-drive/lean/CollectiveDrive.lean",
+        "proofs/proof-42-from-the-hadamard-record-to-the-collective-drive/verification.txt",
+        "proofs/proof-42-from-the-hadamard-record-to-the-collective-drive/verify.py"
       ]
     },
     {
       "id": "P43_vacancy_field_stiffness",
       "tier": 4,
       "kind": "proof",
-      "folder": "vacancy-field-stiffness",
+      "folder": "proof-43-vacancy-energy-field-stiffness-and-the-deep-field-limit",
       "title": "Vacancy energy, field stiffness and the deep-field limit",
       "status": "T+L",
       "checks": 34,
@@ -1142,19 +1142,19 @@
       ],
       "notes": "Shared vacancy and unit work give a strictly convex energy. Fixed Dirichlet data admit a unique weak solution on a bounded Lipschitz domain under the stated source assumptions. A uniform ball exhibits the central cusp.",
       "artifacts": [
-        "proofs/vacancy-field-stiffness/proof.tex",
-        "proofs/vacancy-field-stiffness/proof.pdf",
-        "proofs/vacancy-field-stiffness/LEAN_AUDIT.md",
-        "proofs/vacancy-field-stiffness/lean/FieldStiffness.lean",
-        "proofs/vacancy-field-stiffness/verification.txt",
-        "proofs/vacancy-field-stiffness/verify.py"
+        "proofs/proof-43-vacancy-energy-field-stiffness-and-the-deep-field-limit/proof.tex",
+        "proofs/proof-43-vacancy-energy-field-stiffness-and-the-deep-field-limit/proof.pdf",
+        "proofs/proof-43-vacancy-energy-field-stiffness-and-the-deep-field-limit/LEAN_AUDIT.md",
+        "proofs/proof-43-vacancy-energy-field-stiffness-and-the-deep-field-limit/lean/FieldStiffness.lean",
+        "proofs/proof-43-vacancy-energy-field-stiffness-and-the-deep-field-limit/verification.txt",
+        "proofs/proof-43-vacancy-energy-field-stiffness-and-the-deep-field-limit/verify.py"
       ]
     },
     {
       "id": "P44_open_bound_vacancy",
       "tier": 4,
       "kind": "proof",
-      "folder": "open-bound-vacancy",
+      "folder": "proof-44-open-and-bound-vacancy-laws",
       "title": "Open and bound vacancy laws",
       "status": "T+L",
       "checks": 52,
@@ -1168,12 +1168,12 @@
       ],
       "notes": "The same bound occupancy admits distinct fluxes. A prescribed flux selects the correction variable at fixed bare energy. The vacancy update converges globally at every finite nonnegative drive.",
       "artifacts": [
-        "proofs/open-bound-vacancy/proof.tex",
-        "proofs/open-bound-vacancy/proof.pdf",
-        "proofs/open-bound-vacancy/LEAN_AUDIT.md",
-        "proofs/open-bound-vacancy/lean/BoundVacancy.lean",
-        "proofs/open-bound-vacancy/verification.txt",
-        "proofs/open-bound-vacancy/verify.py"
+        "proofs/proof-44-open-and-bound-vacancy-laws/proof.tex",
+        "proofs/proof-44-open-and-bound-vacancy-laws/proof.pdf",
+        "proofs/proof-44-open-and-bound-vacancy-laws/LEAN_AUDIT.md",
+        "proofs/proof-44-open-and-bound-vacancy-laws/lean/BoundVacancy.lean",
+        "proofs/proof-44-open-and-bound-vacancy-laws/verification.txt",
+        "proofs/proof-44-open-and-bound-vacancy-laws/verify.py"
       ]
     },
     {

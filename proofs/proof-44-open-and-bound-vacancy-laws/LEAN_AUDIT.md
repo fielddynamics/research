@@ -1,6 +1,6 @@
 # Proof 44 · Lean coverage
 
-[Source](lean/BoundVacancy.lean) · [Workflow](../../.github/workflows/lean-open-bound-vacancy.yml)
+[Source](lean/BoundVacancy.lean) · [Workflow](../../.github/workflows/lean-proof-44-open-and-bound-vacancy-laws.yml)
 
 Lean verifies the bound vacancy root, uniqueness and ordering, cost derivatives, alternative equilibrium, slope threshold, B1 algebra, work variable under the envelope identity and the flux ratio. The error map, inverse and global_limit prove convergence of every sequence with nonnegative starting vacancy and the stated recurrence at drive q(1+q) for any nonnegative odds q. The manuscript proves the variational selection argument, comparison at fixed normalization, asymptotics, polynomial iteration analysis and two-step bound. The physical feedback and flux prescriptions remain hypotheses.
 

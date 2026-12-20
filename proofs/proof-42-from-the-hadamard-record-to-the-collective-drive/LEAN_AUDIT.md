@@ -1,6 +1,6 @@
 # Proof 42 · Lean coverage
 
-[Source](lean/CollectiveDrive.lean) · [Workflow](../../.github/workflows/lean-hadamard-collective-drive.yml)
+[Source](lean/CollectiveDrive.lean) · [Workflow](../../.github/workflows/lean-proof-42-from-the-hadamard-record-to-the-collective-drive.yml)
 
 Lean starts with four normalized face sums. It proves reconstruction, the energy split, rotation invariance, axial averaging, loss, failure of recovery, the positive example and both four-view identities. The trace formula assumes scalar balance and the middle-grade count. The manuscript supplies the full 64-entry lift, projector ranks, invariant form classification and spatial compatibility theorem. The identification with acceleration is an assumption.
 
