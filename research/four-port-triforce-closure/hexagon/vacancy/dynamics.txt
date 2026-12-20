@@ -1,0 +1,5 @@
+Mean dipole energy after one phase-specific tilt: [v, (v + 3)/4, (v + 3)/4]
+Gaussian KL: one measured pair v - log(v) - 1 stationary active space 2*v - 2*log(v) - 2
+Optional refreshed reservoir: next variance = v*sin(a)**2 + w*cos(a)**2
+Frozen independent mask: probability of never accessing a vacancy = b**3
+All dynamics checks passed

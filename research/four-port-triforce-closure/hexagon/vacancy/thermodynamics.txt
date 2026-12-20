@@ -1,0 +1,10 @@
+Tilt Z, mean, variance: 1/(t + 1) 1/(t + 1) (t + 1)**(-2)
+Rate at mean v: v - log(v) - 1
+Vacancy cost: -b - log(1 - b)
+Finite reservoir: Var(u)=(N-1)/(N+1), exponential limit verified
+Tilted mean depletion at unit load: bath 0.5, fixed total 0.3130352855
+b and minimized energy: x/(x + 1) x**2/2 - x + log(x + 1)
+Naive minimized quadratic load extra derivative: x**2/(2*(x + 1)**2)
+Stationary full active cost: twice the cost per pair
+Small-field linear coefficient: (kappa - 1)/kappa
+All statistical and energy checks passed

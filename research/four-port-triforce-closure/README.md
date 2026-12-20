@@ -18,6 +18,7 @@ Research notes on tetrahedral quadrature, the Chapter 5 connection addresses, th
 10. [Testing the two-state constitutive law in v4](v4/constitutive/). Signed traces, transition ranks, the interval test for 17/13 and the gauge, flag and dissipation audit.
 11. [Dual-chamber wiring and the signed cycle](v4/wiring/). Two balanced measurements, the three-port recurrence, feedback tests and the obstruction in the full tensor engine.
 12. [Hexagonal boundary and chamber polarization](hexagon/). Six-sector integration, exchange symmetry, all six local references, the lossless detector test, and exact bond and Floquet checks.
+13. [Logarithmic vacancy cost and AQUAL](hexagon/vacancy/). A conditional statistical derivation, a closed-system counterexample, the angular frame and field energy, and finite-reservoir tests.
 
 Related work includes [the four-port model](../four-port-field-model/), [the Hadamard circuit](../../proofs/hadamard-gravity/), [the mountain scale](../../proofs/sst-mountain-scale/) and [the gravitational calibration](../g_from_topology/).
 
