@@ -113,3 +113,5 @@ python reservoir.py > reservoir.txt
 | Large-bath marginal, minimum work, closed counterexample, AQUAL | [thermodynamics.py](thermodynamics.py) | [output](thermodynamics.txt) |
 | Phase, stationarity and blocked trials | [dynamics.py](dynamics.py) | [output](dynamics.txt) |
 | Finite bath quadrature and Monte Carlo | [reservoir.py](reservoir.py) | [output](reservoir.txt) |
+
+[Testing the 64-address reservoir](../reservoir/) connects the dipole to the circulating tensor modes and compares the single-pair cost with a stationary Singer ensemble.
