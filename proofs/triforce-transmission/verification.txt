@@ -1,0 +1,35 @@
+PASS 01  tile double area
+PASS 02  hexagon
+PASS 03  sector 0,1
+PASS 04  sector 0,2
+PASS 05  sector 1,0
+PASS 06  sector 1,2
+PASS 07  sector 2,0
+PASS 08  sector 2,1
+PASS 09  all sixteen directly clipped joint areas
+PASS 10  raw overlap
+PASS 11  raw spectrum
+PASS 12  independent uncovered fractions
+PASS 13  closed bond
+PASS 14  closed spectrum
+PASS 15  radial eigenvector
+PASS 16  sample obstruction
+PASS 17  difference Gram
+PASS 18  circulation transfer
+PASS 19  reflections
+PASS 20  clock
+PASS 21  characteristic polynomial
+PASS 22  exchange
+PASS 23  global detector
+PASS 24  symbolic local amplitudes
+PASS 25  midpoint off the null
+PASS 26  complementary endpoints
+PASS 27  ordered B edge (0,1)
+PASS 28  ordered B edge (1,0)
+PASS 29  ordered B edge (2,3)
+PASS 30  ordered B edge (3,2)
+PASS 31  ordered B edge (4,5)
+PASS 32  ordered B edge (5,4)
+PASS 33  reverse encounter
+PASS 34  integrated signed power
+34 exact checks passed

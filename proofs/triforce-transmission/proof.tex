@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Proof 41 - Six-vertex boundary reflections and Triforce transmission},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 41}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PORT GEOMETRY}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Proof 41 \quad / \quad Triforce transmission}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\Large #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\begin{document}\color{ink}
+\titleline{Proof 41\enspace /\enspace Six-vertex boundary reflections and Triforce transmission}
+Does a shared hexagon determine a transmission law? Proof 40 gives two kinds of data. Its six vertices carry paired lateral labels. Its interior records how much of every tile meets every other tile. We calculate the two maps separately and then compare their action on lateral differences.
+
+\sub{1 \quad The six boundary samples}
+Use the ordered vertices $pq,rq,rp,qp,qr,pr$ of Proof 40. Let $A,B$ be the $6\times3$ matrices whose rows select the first and second labels, respectively. For the same real lateral signal $x=(p,q,r)^T$ on both faces, the difference is
+\[
+ D=A-B,\qquad Dx=(p-q,r-q,r-p,q-p,q-r,p-r)^T.
+\]
+Each label occurs twice on each face. Every ordered pair of distinct labels occurs once. Thus $A^TA=B^TB=2I$ and $A^TB=\one\one^T-I$, giving
+\[
+ D^TD=6I-2\one\one^T,\qquad \ker D=\mathbb R\one.
+\]
+The two independent contrasts survive. Even before differencing, sampling four tile constants on one face misses the central tile entirely.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\foreach \a/\b in {60/120,0/-60,-120/-180}
+\draw[sea,line width=2pt] (\a:1.85)--(\b:1.85);
+\foreach \a/\b in {60/0,-60/-120,180/120}
+\draw[rust,line width=2pt,dashed] (\a:1.85)--(\b:1.85);
+\foreach \a/\k/\l in {60/0/pq,0/1/rq,-60/2/rp,-120/3/qp,-180/4/qr,-240/5/pr}{
+\node[circle,fill=ink,text=white,inner sep=3pt] at (\a:1.85){\small $\k$};
+\node at (\a:2.39){$\l$};}
+\node[anchor=west,text width=6.3cm] at (3,0){
+\textcolor{sea}{\textbf{Solid edges, common first label}}\\
+$(0\,5)(1\,2)(3\,4)$\\[8pt]
+\textcolor{rust}{\textbf{Dashed edges, common second label}}\\
+$(0\,1)(2\,3)(4\,5)$\\[8pt]
+Each color pairs all six vertices. A step encounters the solid pairs first.};
+\end{tikzpicture}
+\end{center}
+\sub{2 \quad Pair reflection theorem}
+Suppose each encounter preserves the pair mean and negates the difference. These two requirements uniquely exchange the entries, since they determine their sum and difference. The averaging projectors are $P_A=AA^T/2$ and $P_B=BB^T/2$. The reflections $S_i=2P_i-I$ are therefore orthogonal swaps. Direct substitution gives
+\[
+ U=S_BS_A,\qquad Uz=(z_2,z_5,z_4,z_1,z_0,z_3)^T.
+\]
+The two disjoint three-cycles imply $U^3=I$, $U\ne I$ and $\det(\lambda I-U)=(\lambda^3-1)^2$. The half-turn $Jz=(z_{k+3\bmod6})_k$ exchanges the matchings. Hence $JUJ=S_AS_B=U^{-1}$. \done
+
+\newpage
+\sub{3 \quad Area transmission theorem}
+Assume tile values are constant and normalize joint areas by the area of one tile. Use the coordinates $t$ of Proof 40. In sector $ij$, let $t_i=u$ be maximal and $t_j=-v$ minimal. The remaining component is $v-u$. The six sectors cover the aperture with ties of area zero. In each,
+\[
+ 0\le u,v\le2,\qquad u\le2v,\quad v\le2u.
+\]
+Face $A$ uses lateral $i$ for $u>1$ and face $B$ uses lateral $j$ for $v>1$. The middle coordinate lies in $[-1,1]$ by the sector inequalities. The absolute Jacobian from $(b_i,b_j)$ to $(u,v)$ is $36$, so the face area in these units is $18$ and one tile has area $9/2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.85]
+\fill[ink!12] (0,0)--(1,.5)--(1,1)--(.5,1)--cycle;
+\fill[sea!23] (.5,1)--(1,1)--(1,2)--cycle;
+\fill[rust!22] (1,.5)--(2,1)--(1,1)--cycle;
+\fill[sea!10] (1,1) rectangle (2,2);
+\draw[->] (0,0)--(2.3,0) node[right]{$u$};
+\draw[->] (0,0)--(0,2.3) node[above]{$v$};
+\draw[thick] (0,0)--(2,1)--(2,2)--(1,2)--cycle;
+\draw[dashed] (1,0)--(1,2) (0,1)--(2,1);
+\foreach \x in {1,2}{\node[below] at (\x,0){$\x$};\node[left] at (0,\x){$\x$};}
+\node at (.67,.67){$\frac12$};\node at (.83,1.3){$\frac14$};
+\node at (1.3,.83){$\frac14$};\node at (1.5,1.5){$1$};
+\node[anchor=west,text width=7.5cm] at (2.8,1.05){The upper square has area $1$. The two side triangles each have area $1/4$. The lower region is a unit square less two triangles of area $1/4$ each. Rows follow $A$, columns follow $B$, central first.\\[5pt]
+$\displaystyle G=\frac{2}{9}\mat{1/2&1/4\\1/4&1}=\frac1{18}\mat{2&1\\1&4}.$};
+\end{tikzpicture}
+\end{center}
+
+Let $E_i$ select the central and $i$th lateral entries. The central pair occurs six times, each mixed pair twice and each ordered distinct lateral pair once. Thus
+\[
+ W=\sum_{i\ne j}E_i^T G E_j=\frac19\mat{6&1&1&1\\1&0&2&2\\1&2&0&2\\1&2&2&0}.
+\]
+On $(a,b,b,b)$ the induced matrix is $\frac19\mat{6&3\\1&4}$ with eigenvalues $7/9,1/3$. On $(0,x)$ with $\one^Tx=0$ the gain is $-2/9$. Hence $W$ has rank four. No linear map through the three sampled lateral constants can recover $W$. \done
+
+\sub{4 \quad Corollary under same-tile return}
+Return each uncovered portion to its own tile with unit weight. Proof 40 gives
+\[
+ F=W+\tfrac49\diag(0,1,1,1),\qquad F\one=\one,\qquad
+ F(3,-1,-1,-1)^T=\tfrac59(3,-1,-1,-1)^T .
+\]
+Symmetry and nonnegativity give double stochasticity. The lateral contrast gain becomes $2/9$, so $DF_{\rm lat}=(2/9)D$ for the lateral block. Equal normalized modal inputs under squared-amplitude detection give a radial to circulating ratio $(5/2)^2=25/4$. Conservation of the mean leaves the contrast amplitudes attenuated.
+
+\newpage
+\sub{5 \quad Which measurement gives the three readings?}
+Proof 37 supplies the signed trace $17+4s$ on the invariant contrasts. For a nonzero ordered pair $(a,b)$ choose the signed imbalance
+\[
+ s=\frac{a^2-b^2}{a^2+b^2},\qquad
+ \mathcal P=17+4s=\frac{21a^2+13b^2}{a^2+b^2}.
+\]
+This assigns opposite signs to two measured components. Geometry alone has not specified this measurement. In particular a zero pair has no reading.
+
+\textbf{Local theorem.} Write $Lz=(z_1,z_0)^T$ on the dashed edge with second label $q$. Section 2 yields
+\[
+ LDx=\mat{r-q\\p-q},\qquad LUDx=\mat{p-r\\r-p},\qquad
+ LU^2Dx=\mat{q-p\\q-r}.
+\]
+For $p\ne r$ the middle pair has equal nonzero magnitudes and the last pair is the negated reversal of the first. Thus
+\[
+ \boxed{\mathcal P_1=17,\quad \mathcal P_0+\mathcal P_2=34,\quad
+ \mathcal P_3=\mathcal P_0.}
+\]
+The initial reading equals $13$ exactly when $r=q\ne p$. For $p=r\ne q$ the three readings are $17$, undefined, $17$. A constant triple is dark throughout. The signed power differences sum to zero over the three steps even when a normalized reading fails. \done
+
+\textbf{Global control.} Alternatively project the full boundary state onto the two eigenspaces of $J$. Their normalized energy difference is $s=z^TJz/(z^Tz)$. Since $JD=-D$, the first reading is $13$ for every nonconstant drive. For $j=1,2$, substituting the six rows of $D$ and the permutation in Section 2 gives
+\[
+ D^T(U^j)^TJU^jD=\mat{2&-1&-1\\-1&2&-1\\-1&-1&2}
+ =\half D^TD .
+\]
+Orthogonality keeps the denominator fixed. Both intermediate readings are $19$.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Drive $(0,1,1)$ & Start & Step 1 & Step 2 & Return\\
+\midrule
+Local $(z_1,z_0)$ & 13 & 17 & 21 & 13\\
+Local $(z_0,z_1)$ & 21 & 17 & 13 & 21\\
+Local $(z_2,z_3)$ & 17 & undefined & 17 & 17\\
+Global exchange & 13 & 19 & 19 & 13\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Scope.} The return follows from ideal ordered swaps. The local sequence additionally requires the selected drive and detector. The area operator acts on four tile constants. Its iteration is a different experiment. No physical load law or preferred orientation follows from these identities.
+\end{document}

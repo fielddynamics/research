@@ -8,13 +8,13 @@
     "flywheel-aqual"
   ],
   "expected_totals": {
-    "proof_packages": 37,
-    "primary_checks": 2551,
+    "proof_packages": 39,
+    "primary_checks": 2603,
     "appendix_checks": 609,
-    "lean_formalisations": 23,
+    "lean_formalisations": 25,
     "algebraic_bridges": 8,
-    "nodes": 70,
-    "edges": 137,
+    "nodes": 72,
+    "edges": 140,
     "research_results": 8
   },
   "status_hierarchy": {
@@ -1050,6 +1050,55 @@
       ]
     },
     {
+      "id": "P40_hexagonal_aperture",
+      "tier": 3,
+      "kind": "proof",
+      "folder": "hexagonal-aperture",
+      "title": "The hexagonal aperture between dual tetrahedral faces",
+      "status": "T+L",
+      "checks": 18,
+      "lean": true,
+      "lean_module": "HexagonalAperture",
+      "lean_imports": [],
+      "depends_on": [
+        "P23_triforce_closure"
+      ],
+      "notes": "Centered congruent faces give a regular hexagon exactly at 60 degrees modulo 120. Each uncovered tip occupies four ninths of a lateral tile.",
+      "artifacts": [
+        "proofs/hexagonal-aperture/proof.tex",
+        "proofs/hexagonal-aperture/proof.pdf",
+        "proofs/hexagonal-aperture/LEAN_AUDIT.md",
+        "proofs/hexagonal-aperture/lean/HexagonalAperture.lean",
+        "proofs/hexagonal-aperture/verification.txt",
+        "proofs/hexagonal-aperture/verify.py"
+      ]
+    },
+    {
+      "id": "P41_triforce_transmission",
+      "tier": 3,
+      "kind": "proof",
+      "folder": "triforce-transmission",
+      "title": "Six-vertex boundary reflections and Triforce transmission",
+      "status": "T+L",
+      "checks": 34,
+      "lean": true,
+      "lean_module": "TriforceTransmission",
+      "lean_imports": [],
+      "depends_on": [
+        "P40_hexagonal_aperture",
+        "P37_nested_hadamard_reflection"
+      ],
+      "notes": "Ordered pair reflections give a three-step return. The local and global readings differ. Interior areas supply the full tile matrix.",
+      "artifacts": [
+        "proofs/triforce-transmission/proof.tex",
+        "proofs/triforce-transmission/proof.pdf",
+        "proofs/triforce-transmission/LEAN_AUDIT.md",
+        "proofs/triforce-transmission/lean/TriforceTransmission.lean",
+        "proofs/triforce-transmission/verification.txt",
+        "proofs/triforce-transmission/verify.py"
+      ]
+    },
+    {
       "id": "T6_exp_nuclear_bound_walk",
       "tier": 6,
       "kind": "exploratory",
@@ -1185,7 +1234,7 @@
       ]
     }
   ],
-  "source_revision": "3ff4ec1a24d2f2ceebb38394bdeb4d589616a958",
+  "source_revision": "601f050481cfdaa200c404946da492e280f246ca",
   "evidence_scope": [
     "The manifest records declared result dependencies and proof-check metadata.",
     "The verifier resolves proof folders, direct Lean source imports, and attached research files.",
