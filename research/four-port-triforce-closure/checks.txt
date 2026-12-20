@@ -1,0 +1,44 @@
+All invariant readings 22
+Invariant fine contrasts 16
+Fine to coarser leakage 6
+Invariant contrast to global mean 1
+epsilon, sphere/gs, odd[111], dual[111], dual[100] 0.00037 0.3199999980729338 -2.1706663231133393e-05 -2.843129546251756e-09 4.263460544922333e-09
+epsilon, sphere/gs, odd[111], dual[111], dual[100] 1.0 0.3019113895747649 -0.009057376667791828 -0.0029560643503374062 0.002150817683950035
+G tree, G trial 6.666476541479834e-11 6.67421905221391e-11
+Singer quartets [[4, 3, 17, 19], [1, 6, 10, 20], [0, 2, 8, 11], [16, 5, 12, 13], [14, 9, 15, 18]]
+24-address mask, mean and spectra verified
+determinant squared 2.3373698989595735e-20 geometric mean 0.1161923398416591
+21 steps from station 0, contrast intensity 3.5310691659945443e-09
+output 1 amplitude with mean removed / retained 1.6818729260019787e-05 2.70521316858194e-05
+distinct masks [(7, 12), (9, 0), (14, 12), (15, 0), (18, 0)]
+CSV round trips passed
+H^21 on e1 (2, 0, 0)
+B+omega I cycles [21]
+last nonzero outputs of station 2 [(2, 5/9)]
+last sign 1 trace step 1/3
+same-kernel weighted trace ratio 1.308275252498
+last sign -1 trace step 1/3
+same-kernel weighted trace ratio 1.286281008575
+tensor nonzero outputs of station 2 [(2, 5/9)]
+tensor sign 1 trace step 37/243
+same-kernel weighted trace ratio 1.306022328123
+tensor sign -1 trace step 37/243
+same-kernel weighted trace ratio 1.300909009044
+Closure, both spectra and resolvent verified.
+jump coefficient -504475*sqrt(10)*atan(sqrt(10)/5)/512 + 1349375/768 -0.1342495225568770
+Dirichlet {A0: 12/1187, A2: 300/1187, A4: 875/1187} coefficient 1020/1187
+Neumann {A2: 25/287, A4: 125/492} coefficient 85/287
+Q2 for jump -8.704482787182422e-40 benchmark ratio 3906033342965.0625
+All generator identities checked on 64 vectors.
+c2,c1,c0: 1 1 2
+Spectrum, dark modes, transfer and symbolic return passed.
+A local ranks from V at steps 1,2,3,4,21: [16, 12, 9, 7, 7] rho: 0.38931012048581937
+21-step mean leakage rank: 0
+global ranks from V at steps 1,2,3,4,21: [21, 21, 21, 21, 21] rho: 0.6506892127354167
+21-step mean leakage rank: 0
+B retained ranks from V at steps 1,2,3,4,21: [21, 21, 21, 21, 21] rho: 0.7177912207459135
+21-step mean leakage rank: 1
+All exact assertions passed.
+Chapter 6 local projection ranks at steps 1..6,21: [16, 12, 11, 10, 10, 10, 10]
+Grade by circulating count: [[1, 0, 0], [2, 2, 0], [4, 10, 2]]
+Intersection of stable image with all-bright contrasts: 0

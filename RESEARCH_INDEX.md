@@ -31,6 +31,7 @@ This is MOND's "simple" interpolating function, but here it is not chosen: the e
 - [Quantum Compute projective BCH study](<research/quantum compute/projective-bch/>)
 - [The value at 001 · Teleparallel torsion as the field, and TetB’s share of it](research/value-at-001/)
 - [A circular field read through four ports · The envelope, the chamber and the port ratio as an exact model](research/four-port-field-model/)
+- [Four-port closure and Triforce coupling · Quadrature, Singer contrasts, reflected tips and the solar shell](research/four-port-triforce-closure/)
 - [Spherical AQUAL boundary response](research/aqual/spherical-boundary-response/)
 - [AQUAL angular geometry and mode mixing](proofs/aqual-angular-geometry/)
 - [Orbital refinement and affine-connection slots](proofs/orbital-connection-refinement/)
