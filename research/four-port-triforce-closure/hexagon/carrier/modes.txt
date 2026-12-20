@@ -1,0 +1,7 @@
+Ring spectrum {4: 1, 3: 2, 1: 2, 0: 1} dipole eigenvalue a + b - c - d
+Four face sum Matrix([[8/3, 0, 0], [0, 8/3, 0], [0, 0, 8/3]])
+load x H_perp 1/(x + 1) H_parallel (x + 1)**(-2)
+at x=1 1/2 1/4 ratio minus 1 1
+load x*(x**3 + 3*x**2 + 2*x + 1)/(x**3 + 2*x**2 + 3*x + 1) H_perp (x**3 + 2*x**2 + 3*x + 1)/(x**4 + 4*x**3 + 4*x**2 + 4*x + 1) H_parallel (2*x**6 + 2*x**5 + 5*x**4 + 12*x**3 + 14*x**2 + 6*x + 1)/(x**4 + 4*x**3 + 4*x**2 + 4*x + 1)**2
+at x=1 1/2 3/14 ratio minus 1 4/3
+All dipole checks passed

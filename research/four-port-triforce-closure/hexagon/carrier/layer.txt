@@ -1,0 +1,31 @@
+Pure phase control passes
+ramp delta 0.2 P [0.         1.10785656 0.75710058 0.        ] Q [0.48578273 0.         0.         0.35297612]
+r0,r1,r2 0.1973753202249041 0.18588632115659118j (-0.10308407230451658+0j) R0,R2 0.038957017033883434 -0.006138779169250895
+w 0 cycle and field defect (array([13.29997019, 18.78563313, 20.38671268, 13.05259183]), np.float64(0.19746519779710092))
+w 0.1 cycle and field defect (array([13.29951549, 18.78408963, 20.38785993, 13.0522111 ]), np.float64(0.19715853803361177))
+w 1 cycle and field defect (array([13.25706101, 18.63541489, 20.49297576, 13.02361668]), np.float64(0.16855645776828693))
+cycle limit [13.29997019 18.78563313 20.38671268 13.05259183] quadratic coefficients (estimate) [-0.04549637 -0.15439137  0.11481318 -0.03817776]
+bump delta 0.2 P [0.         1.11526902 0.7423244  0.        ] Q [0.4139457 0.        0.        0.4139457]
+r0,r1,r2 0.0 (-0-0.18647231187130647j) (0.1731948693908333-0j) R0,R2 0.0 0.034771923094629786
+w 0 cycle and field defect (array([13., 17., 21., 13.]), np.float64(3.480678049342014e-27))
+w 0.1 cycle and field defect (array([13.00277678, 16.99930592, 20.99722225, 13.00278064]), np.float64(0.0006012955810382821))
+w 1 cycle and field defect (array([13.2345858 , 16.94225296, 20.75874301, 13.26373682]), np.float64(0.05150941423980889))
+cycle limit [13. 17. 21. 13.] quadratic coefficients (estimate) [ 0.27817534 -0.0695441  -0.27817534  0.27817537]
+Transfer, power, reciprocity and small-frequency tests passed
+ell_a in m 7.48962648947348e+26 rJ/ell_a 5.932706689168871e-11 c/rJ 6.746952701514026e-09 c/ell_a 4.0027691423778246e-19
+ramp solar w 0 R 3.519700865970908e-21
+ramp solar w 1.0 R 2.8732133281622614e-21
+ramp solar w 50.0 R 4.770928371820128e-27
+ramp transition w 0 R 0.5800256583858298
+ramp transition w 1.0 R 0.5611190301455077
+ramp transition w 50.0 R 2.0666171329612686e-05
+bump solar w 0 R 0.0
+bump solar w 1.0 R 3.467528359406869e-21
+bump solar w 50.0 R 6.009186901935956e-27
+bump transition w 0 R 0.0
+bump transition w 1.0 R 0.3425377510289549
+bump transition w 50.0 R 3.0985124492053464e-06
+Selected reflection amplitudes agree at tighter tolerance
+WKB w 50 absolute amplitude error 6.465012854901266e-06
+WKB w 100 absolute amplitude error 3.8357190777219644e-07
+WKB w 200 absolute amplitude error 7.669557971280407e-08
