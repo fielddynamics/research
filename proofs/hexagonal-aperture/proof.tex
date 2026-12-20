@@ -52,19 +52,19 @@ Which part of two opposing tetrahedral faces is shared? The answer depends on ho
 \pgfmathsetmacro{\spread}{1.36}
 \foreach \sign in {-1,1}{
 \begin{scope}[shift={({\sign*\spread*\dx},{\sign*\spread*\dy})}]
-\draw[ink!48,line width=.55pt] (0,0) circle(\rs);
-\pgfmathsetmacro{\eqrad}{\rs*sin(\el)}\draw[ink!24,thin] (0,0) ellipse (\rs cm and \eqrad cm);
+\draw[black!32,line width=.55pt] (0,0) circle(\rs);
+\pgfmathsetmacro{\eqrad}{\rs*sin(\el)}\draw[black!17,thin] (0,0) ellipse (\rs cm and \eqrad cm);
 \foreach \s in {-1,1}{
- \draw[ink!42,thin] (0,\s*\v) ellipse (\w cm and \h cm);
- \draw[ink!19,thin] plot[domain=0:360,samples=120,variable=\t] ({\rs*cos(\t)*cos(45)},{\rs*(sin(\t)*cos(\el)+\s*cos(\t)*sin(45)*sin(\el))});
+ \draw[black!27,thin] (0,\s*\v) ellipse (\w cm and \h cm);
+ \draw[black!17,thin] plot[domain=0:360,samples=120,variable=\t] ({\rs*cos(\t)*cos(45)},{\rs*(sin(\t)*cos(\el)+\s*cos(\t)*sin(45)*sin(\el))});
 }
 \foreach \s/\k in {-1/d,1/u}{
  \foreach \j/\x/\y in {L/-1/-1,R/1/1,T/1/-1,F/-1/1}{
    \coordinate (\k\j) at ({\px{\x}{\y}},{\py{\x}{\y}{\s}});
  }
- \draw[ink!52,thin] (\k L)--(\k T)--(\k R)--(\k F)--cycle;
+ \draw[black!38,thin] (\k L)--(\k T)--(\k R)--(\k F)--cycle;
 }
-\foreach \j in {T,L,R,F}{\draw[ink!45,thin] (u\j)--(d\j);}
+\foreach \j in {T,L,R,F}{\draw[black!35,thin] (u\j)--(d\j);}
 \fill[rust,opacity=.12] (uL)--(uR)--(dF)--cycle;
 \fill[rust,opacity=.12] (uL)--(dT)--(dF)--cycle;
 \fill[sea,opacity=.13] (uT)--(dL)--(dR)--cycle;
@@ -83,7 +83,7 @@ Which part of two opposing tetrahedral faces is shared? The answer depends on ho
  \coordinate (W\i) at (-\vx,-\vy);
 }
 \foreach \f in {V,W}{
- \filldraw[fill=portblue!16,draw=portblue,line width=.85pt]
+ \filldraw[fill=portblue!19,fill opacity=.65,draw=portblue!85,line width=.85pt]
   (\f p)--(\f q)--(\f r)--cycle;}
 \foreach \i/\j in {p/q,r/q,r/p,q/p,q/r,p/r}{
  \coordinate (H\i\j) at ($ {1/3}*(V\i) - {1/3}*(V\j) $);
