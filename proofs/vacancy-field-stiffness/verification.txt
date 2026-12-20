@@ -21,4 +21,15 @@ PASS spherical flux
 PASS finite radius
 PASS velocity limit
 PASS alternative weak slope
-23 checks passed
+PASS uniform ball flux
+PASS source divergence
+PASS central cusp
+PASS unbounded tangential second derivative
+PASS unbounded radial second derivative
+PASS coercivity identity
+PASS rescaled flux error
+PASS differentiation of small error
+PASS weak ball identity
+PASS no extra central flux
+PASS upper growth remainder
+34 checks passed

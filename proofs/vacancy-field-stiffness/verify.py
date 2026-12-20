@@ -49,4 +49,35 @@ check('spherical flux', s.simplify(r**2*root**2/(a+root)-G*m) == 0)
 check('finite radius', s.simplify((r*root)**2-G*m*(a+root)) == 0)
 check('velocity limit', s.limit((r*root)**2,r,s.oo) == G*m*a)
 check('alternative weak slope', s.limit(1/s.sqrt(1+x*x),x,0) == 1)
+
+
+def zero(expr):
+    return s.simplify(expr) == 0
+
+
+# Proof 43. Work in physical variables without taking the weak approximation.
+X = s.Symbol('X', real=True)
+a,k,r,h = s.symbols('a k r h', positive=True)
+g = (k*r+s.sqrt(k**2*r**2+4*k*a*r))/2
+check("uniform ball flux", zero(g**2/(a+g)-k*r))
+check("source divergence", zero(s.diff(r**2*g**2/(a+g),r)/r**2-3*k))
+check("central cusp", s.limit(g/s.sqrt(r), r,0) == s.sqrt(a*k))
+check("unbounded tangential second derivative", s.limit(g/r,r,0) == s.oo)
+check("unbounded radial second derivative", s.limit(g.diff(r),r,0) == s.oo)
+x = s.symbols('x', positive=True)
+E = x**2/2-x+s.log(1+x)
+check("coercivity identity", zero(E-x**2/4+1-((x-2)**2/4+s.log(1+x))))
+check("rescaled flux error", zero((h*x)**2/(1+h*x)/h**2 - x**2 + h*x**3/(1+h*x)))
+# Uniformly small gradients in 1D can have non-small divergence errors.
+# gradient = h*(2+sin(X/h^3)), evaluate derivative of error at X=0.
+z=h*(2+s.sin(X/h**3))
+check("differentiation of small error", s.limit(s.diff(z**3/(1+z),X).subs(X,0),h,0)==12)
+
+
+# A radial zero-trace test on the unit ball. Drop the common factor 4*pi.
+Htest = 1-r**2
+check("weak ball identity", zero(s.integrate(
+    (k*r*Htest.diff(r)+3*k*Htest)*r**2, (r,0,1))))
+check("no extra central flux", s.limit(k*r**3,r,0) == 0)
+check("upper growth remainder", zero((x**2/2-E).diff(x)-x/(1+x)))
 print(len(checks), 'checks passed')

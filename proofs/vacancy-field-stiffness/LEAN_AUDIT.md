@@ -2,7 +2,7 @@
 
 [Source](lean/FieldStiffness.lean) · [Workflow](../../.github/workflows/lean-vacancy-field-stiffness.yml)
 
-The declarations check the marginal cost, substitution of the stationary occupancy, radial energy derivative, longitudinal derivative, complementary eigenvalue algebra, pointwise weak-field derivative bound, scaling cancellation and circular identity conditional on spherical flux. The manuscript supplies minimization, vector differentiation, integration, PDE variation, uniqueness and the limiting argument.
+Lean checks the marginal cost, stationary substitution, radial and longitudinal derivatives, complementary eigenvalue algebra, energy growth bounds, weak-field remainder, rescaled flux error, scaling cancellation and circular identity conditional on the spherical flux. The central obstruction rules out a linear bound at sufficiently small radii given the radial balance. The vector calculus, direct method in Sobolev space, weak PDE, radial integration and limiting arguments remain manuscript proofs.
 
 ## Checked declarations
 
@@ -14,9 +14,12 @@ The declarations check the marginal cost, substitution of the stationary occupan
 - `FieldStiffness.remainder`
 - `FieldStiffness.dilation`
 - `FieldStiffness.circular`
+- `FieldStiffness.growth`
+- `FieldStiffness.centre_obstruction`
+- `FieldStiffness.scaled_error`
 
 ## Verification
 
-Lean and Mathlib v4.36.0. Run the [package commands](README.md#reproduce). The workflow requires 8 axiom reports and rejects warnings, placeholders and axioms outside the standard set (`propext`, `Classical.choice`, `Quot.sound`). No empirical premise is certified by this check.
+Lean and Mathlib v4.36.0. Run the [package commands](README.md#reproduce). The workflow requires 11 axiom reports and rejects warnings, placeholders and axioms outside the standard set (`propext`, `Classical.choice`, `Quot.sound`). No empirical premise is certified by this check.
 
 Local verification passed with Lean 4.36.0. Both `lake build` and direct elaboration completed without warnings. Every declaration listed above reported exactly the three standard axioms.

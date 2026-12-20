@@ -65,6 +65,33 @@ theorem circular (r g a m v : ℝ) (h : r^2*g^2 = m*(a+g)) (hv : v^2 = r*g) :
     v^4 = m*(a+g) := by
   rw [show v^4 = (v^2)^2 by ring, hv, mul_pow, h]
 
+theorem growth (x : ℝ) (hx : 0 ≤ x) :
+    x^2/4 - 1 ≤ energy x ∧ energy x ≤ x^2/2 := by
+  unfold energy
+  constructor
+  · nlinarith [sq_nonneg (x-2), Real.log_nonneg (show 1 ≤ 1+x by linarith)]
+  · linarith [Real.log_le_sub_one_of_pos (show 0 < 1+x by positivity)]
+
+-- A regular radial solution cannot satisfy g ≤ C*r at arbitrarily small radii.
+theorem centre_obstruction (k a r g C : ℝ) (hk : 0 < k)
+    (hr : 0 < r) (hg : 0 ≤ g) (flux_eq : g^2 = k*r*(a+g))
+    (small : C^2*r < k*a) : C*r < g := by
+  have h : (C*r)^2 < g^2 := by
+    nlinarith [mul_lt_mul_of_pos_right small hr,
+      mul_nonneg (mul_nonneg hk.le hr.le) hg]
+  by_contra! hle
+  nlinarith [mul_nonneg (sub_nonneg.mpr hle) (show 0 ≤ C*r+g by linarith)]
+
+theorem scaled_error (x ε : ℝ) (hx : 0 ≤ x) (he : 0 < ε) :
+    x^2 - (ε*x)^2/(1+ε*x)/ε^2 = ε*x^3/(1+ε*x) ∧
+    ε*x^3/(1+ε*x) ≤ ε*x^3 := by
+  have h : 0 < 1+ε*x := by positivity
+  constructor
+  · field_simp
+    ring
+  · apply (div_le_iff₀ h).2
+    nlinarith [mul_nonneg (show 0 ≤ ε*x^3 by positivity) (mul_nonneg he.le hx)]
+
 end
 end FieldStiffness
 #print axioms FieldStiffness.work
@@ -75,3 +102,6 @@ end FieldStiffness
 #print axioms FieldStiffness.remainder
 #print axioms FieldStiffness.dilation
 #print axioms FieldStiffness.circular
+#print axioms FieldStiffness.growth
+#print axioms FieldStiffness.centre_obstruction
+#print axioms FieldStiffness.scaled_error
