@@ -63,4 +63,49 @@ for i, (a, b, c) in enumerate(reverse):
     check(f"tip {i} contained in lateral tile", all(v[i] >= F(1, 2) for v in tip))
     check(f"tip {i} area", area(tip) == F(1, 9))
     check(f"tile {i} exposed fraction", area(tip)/area(tile) == F(4, 9))
+# 3D registration. Derive both faces from parity before centering them.
+def add(a, b):
+    return tuple(i+j for i, j in zip(a, b))
+
+
+def scale(k, a):
+    return tuple(k*i for i in a)
+
+
+def centroid(points):
+    return tuple(F(sum(axis), len(points)) for axis in zip(*points))
+
+
+def norm2(a):
+    return sum(x*x for x in a)
+
+
+n = (1, 1, 1)
+left = [scale(3, t) for t in corners if t not in tet]
+right = [scale(3, t) for t in tet]
+a = [t for t in left if sum(t) == max(map(sum, left))]
+b = [t for t in right if sum(t) == min(map(sum, right))]
+check("supporting triples", len(a) == len(b) == 3)
+shift = add(centroid(a), scale(-1, centroid(b)))
+check("unique centroid displacement", shift == scale(2, n) and norm2(shift) == 12)
+oa, ob = scale(-1, n), n
+A3 = [add(oa, t) for t in a]
+B3 = [add(ob, t) for t in b]
+check("registered origins", centroid(A3) == centroid(B3) == (0, 0, 0))
+check("support plane A", sorted(sum(add(oa, t)) for t in left) == [-12, 0, 0, 0])
+check("support plane B", sorted(sum(add(ob, t)) for t in right) == [0, 0, 0, 12])
+check("opposite faces", set(B3) == {scale(-1, x) for x in A3})
+check("equilateral sides", all(norm2(add(x, scale(-1, y))) == 72
+                                for tri in (A3, B3) for x, y in combinations(tri, 2)))
+check("cube intersection per axis", all((max(x-3, y-3), min(x+3, y+3)) == (-2, 2)
+                                          for x, y in zip(oa, ob)))
+check("touching cube control", centroid(a) != add(scale(6, n), centroid(b)))
+# Relate the figure's cyclic order to the 3D face geometry.
+V = [(2, 2, -4), (-4, 2, 2), (2, -4, 2)]
+check("figure vertices", set(V) == set(A3))
+H3 = [scale(F(1, 3), add(V["pqr".index(i)], scale(-1, V["pqr".index(j)]))) for i, j in order]
+check("lift of clipped polygon", H3 == [tuple(sum(u*v for u, v in zip(t, axis))
+                                              for axis in zip(*V)) for t in poly])
+check("3D aperture sides", all(norm2(add(x, scale(-1, y))) == 8
+                                for x, y in zip(H3, H3[1:]+H3[:1])))
 print(f"{checks} exact checks passed")

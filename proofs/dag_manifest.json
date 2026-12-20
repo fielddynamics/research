@@ -9,7 +9,7 @@
   ],
   "expected_totals": {
     "proof_packages": 39,
-    "primary_checks": 2603,
+    "primary_checks": 2615,
     "appendix_checks": 609,
     "lean_formalisations": 25,
     "algebraic_bridges": 8,
@@ -1056,14 +1056,14 @@
       "folder": "hexagonal-aperture",
       "title": "The hexagonal aperture between dual tetrahedral faces",
       "status": "T+L",
-      "checks": 18,
+      "checks": 30,
       "lean": true,
       "lean_module": "HexagonalAperture",
       "lean_imports": [],
       "depends_on": [
         "P23_triforce_closure"
       ],
-      "notes": "Centered congruent faces give a regular hexagon exactly at 60 degrees modulo 120. Each uncovered tip occupies four ninths of a lateral tile.",
+      "notes": "For the selected opposite parity faces in parallel cube frames, centroid registration fixes the translation. The frames overlap in volume. Centered congruent faces give a regular hexagon exactly at 60 degrees modulo 120. Each uncovered tip occupies four ninths of a lateral tile.",
       "artifacts": [
         "proofs/hexagonal-aperture/proof.tex",
         "proofs/hexagonal-aperture/proof.pdf",
@@ -1234,7 +1234,7 @@
       ]
     }
   ],
-  "source_revision": "601f050481cfdaa200c404946da492e280f246ca",
+  "source_revision": "3467bd91b636a9083bcad190c02518ec806bff75",
   "evidence_scope": [
     "The manifest records declared result dependencies and proof-check metadata.",
     "The verifier resolves proof folders, direct Lean source imports, and attached research files.",

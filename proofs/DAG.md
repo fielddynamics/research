@@ -1,6 +1,6 @@
 # GFD proof and research dependencies
 
-The [machine-readable manifest](dag_manifest.json) records 72 nodes and 140 dependencies across seven tiers. It includes 39 proof packages, eight earlier algebraic bridges and eight research results. The catalog counts 2,603 primary checks and 609 supplementary checks (568 in Proof 26, 20 in Proof 35 and 21 in Proof 39). Only the flywheel AQUAL draft remains outside the graph.
+The [machine-readable manifest](dag_manifest.json) records 72 nodes and 140 dependencies across seven tiers. It includes 39 proof packages, eight earlier algebraic bridges and eight research results. The catalog counts 2,615 primary checks and 609 supplementary checks (568 in Proof 26, 20 in Proof 35 and 21 in Proof 39). Only the flywheel AQUAL draft remains outside the graph.
 
 ## Cycle and closure cost
 
@@ -25,7 +25,7 @@ These tier 3 results carry status [T]. Proof 37 derives the trace directly from 
 
 | Proof | Direct inputs | Counted checks | Lean scope |
 |---|---|---|---|
-| [40 · Hexagonal aperture](hexagonal-aperture/) | P23 | 18 | [Coordinates, vertices and area ratios](hexagonal-aperture/LEAN_AUDIT.md) |
+| [40 · Hexagonal aperture](hexagonal-aperture/) | P23 | 30 | [Registration, coordinates, vertices and area ratios](hexagonal-aperture/LEAN_AUDIT.md) |
 | [41 · Boundary reflections and transmission](triforce-transmission/) | P40, P37 | 34 | [Pairings, sector assembly, modes and local readings](triforce-transmission/LEAN_AUDIT.md) |
 
 Proof 23 supplies the midpoint tiles. Proof 40 specifies their registration. Proof 41 uses Proof 37 only to interpret the measured imbalance as a signed trace. Both tier 3 packages have status [T+L] and independent Lean builds.

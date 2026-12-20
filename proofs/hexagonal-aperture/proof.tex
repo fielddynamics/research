@@ -28,6 +28,89 @@
 \titleline{Proof 40\enspace /\enspace The hexagonal aperture between dual tetrahedral faces}
 A triangle faces its inverted copy. Which part of the face can transmit by direct overlap? The answer depends on how the two faces meet. We first fix the plane and registration. Only then do we subdivide either face.
 
+\begin{center}
+% Axial coordinate Z along [111], in-plane X along [1,-1,0], Y along [1,1,-2].
+% Orthographic screen coordinates (cos(30) Z + sin(30) X, Y), s=1.
+\begin{tikzpicture}[font=\small, line join=round,line cap=round,
+  wire/.style={ink!45,line width=.45pt},
+  first/.style={sea,line width=1pt},second/.style={rust,dashed,line width=1pt},
+  dot/.style={circle,fill=black,inner sep=1.35pt}]
+\node[anchor=west,font=\sffamily\bfseries] at (-7.6,3.25){A\quad Selected tetrahedra in parallel cube frames};
+\draw[ink!60,dash dot,->] (-7.5,0)--(7.6,0) node[above left]{$[111]$};
+\pgfmathsetmacro{\rad}{sqrt(24)}
+\foreach \side/\name/\sty in {-1/A/first,1/B/second}{
+ \begin{scope}[xshift=\side*4.85cm,scale=.49]
+ \coordinate (lo) at (-4.5,0);
+ \coordinate (hi) at (4.5,0);
+ \foreach \i/\ang in {1/90,2/210,3/330}{
+  \coordinate (a\i) at ({1.5+.5*\rad*cos(\ang)},{\rad*sin(\ang)});
+  \coordinate (b\i) at ({-1.5-.5*\rad*cos(\ang)},{-\rad*sin(\ang)});
+ }
+ \foreach \i/\j/\k in {1/2/3,2/3/1,3/1/2}{
+  \draw[wire] (hi)--(a\i)--(b\j)--(lo) (a\i)--(b\k);
+ }
+ \ifnum\side=-1 \def\face{a}\def\apex{lo}\def\shade{sea}
+ \else \def\face{b}\def\apex{hi}\def\shade{rust}\fi
+ \fill[\shade,opacity=.11] (\face1)--(\face2)--(\face3)--cycle;
+ \foreach \i in {1,2,3}{\draw[\sty] (\apex)--(\face\i);}
+ \draw[\sty] (\face1)--(\face2)--(\face3)--cycle;
+ \foreach \pt in {lo,hi,a1,a2,a3,b1,b2,b3}{\node[dot] at (\pt){};}
+ \draw[fill=white] (0,0) circle(3pt);
+ \node[below=3pt,fill=white,inner sep=1pt] at (0,0){$O_{\name}$};
+ \end{scope}
+}
+\begin{scope}[xscale=.245,yscale=.49]
+\fill[ink!5] (-3.6,-5.15) rectangle (3.6,5.15);
+\draw[ink!40] (-3.6,-5.15) rectangle (3.6,5.15);
+\fill[sea!20] (0:{sqrt(8)}) \foreach \a in {60,120,...,300}{--(\a:{sqrt(8)})}--cycle;
+\draw[first] (90:\rad)--(210:\rad)--(330:\rad)--cycle;
+\draw[second] (270:\rad)--(30:\rad)--(150:\rad)--cycle;
+\node at (0,0){$H$};
+\node[anchor=west] at (4,4.5){$\Pi$};
+\end{scope}
+\node[font=\footnotesize\sffamily] at (0,-2.95){Exploded view along the port axis. The common plane is shown at the centre.};
+\draw[ink!25] (-7.6,-3.35)--(7.6,-3.35);
+\foreach \shift/\id in {-3.8/0,3.8/1}{
+\begin{scope}[xshift=\shift cm,yshift=-7.25cm]
+\ifnum\id=0
+\node[font=\sffamily\bfseries] at (0,3.35){B\quad Registered faces};
+\else
+\node[font=\sffamily\bfseries] at (0,3.35){C\quad Tile cuts and sectors};
+\fi
+\fill[sea!9] (90:2.8)--(210:2.8)--(330:2.8)--cycle;
+\fill[rust!10] (270:2.8)--(30:2.8)--(150:2.8)--cycle;
+\pgfmathsetmacro{\hRad}{2.8/sqrt(3)}
+\fill[sea!20] (0:\hRad) \foreach \a in {60,120,...,300}{--(\a:\hRad)}--cycle;
+\draw[first] (90:2.8)--(210:2.8)--(330:2.8)--cycle;
+\draw[second] (270:2.8)--(30:2.8)--(150:2.8)--cycle;
+\ifnum\id=0
+\foreach \a/\lab in {60/pq,0/rq,-60/rp,-120/qp,-180/qr,-240/pr}{
+ \node[dot] at (\a:\hRad){};
+ \node at (\a:1.16){$\lab$};}
+\node at (0,0){$O$};
+\foreach \a/\lab in {90/p,210/q,330/r}{\node[sea] at (\a:2.25){$\lab$};}
+\node at (0,-3.28){$|H|/|A|=2/3$};
+\else
+\fill[sea!45] (0,0)--(-30:1.4)--(0:\hRad)--(30:1.4)--cycle;
+\foreach \a in {30,90,...,330}{\draw[ink,thin,dotted] (0,0)--(\a:1.4);}
+\draw[first,thin] (270:1.4)--(30:1.4)--(150:1.4)--cycle;
+\draw[second,thin] (90:1.4)--(210:1.4)--(330:1.4)--cycle;
+\draw[<-] (0.95,0)--(2.2,0) node[right]{$rq$};
+\node at (0,2.04){\scriptsize tip};
+\node at (0,-3.28){$|\text{tip}|/|\text{lateral tile}|=4/9$};
+\fi
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 1.} Solid teal and dashed rust mark the two selected tetrahedra. Panel A separates the frames for clarity. Panels B and C look along the common normal. Each black point in B labels a pair of lateral tiles. The dotted radii in C divide the aperture into six sectors. The shaded sector $rq$ contributes to the transmission table of Proof 41.}
+\sub{Reading the figure}
+The cube edges set the coordinate frame. The selected face in each frame has three lateral tiles and one central tile. With the central tile first, Proof 41 integrates the six sectors and assumes that each uncovered tip returns to its own tile. Its result is
+\[
+ G_{\rm sector}=\frac1{18}\mat{2&1\\1&4}
+ \quad\Longrightarrow\quad
+ W_{\rm closed}=\frac19\mat{6&1&1&1\\1&4&2&2\\1&2&4&2\\1&2&2&4}.
+\]
+\newpage
 \sub{1 \quad Which intersection?}
 Take the four cube corners $t\in\{\pm1\}^3$ with coordinate product $+1$. Their tetrahedron is cut out by $t\cdot X\ge-1$ for all four $t$, since each equality contains the other three corners. Its central inverse has the opposite inequalities $t\cdot X\le1$. Together they give
 \[
@@ -35,7 +118,24 @@ Take the four cube corners $t\in\{\pm1\}^3$ with coordinate product $+1$. Their 
 \]
 This solid is an octahedron. To study a port between cells we instead identify two face planes by an isometry and specify the relative rotation within the plane.
 
-\sub{2 \quad The aperture theorem}
+\sub{2 \quad Registration lemma in three dimensions}
+Let $n=(1,1,1)$ and let two parallel cube frames have half-edge $3s$, $s>0$. Relative to each centre, take the four vertices $3s\,t$ of parity $-1$ in the first frame and $+1$ in the second. Select their faces supported in the directions $n$ and $-n$, respectively. With these choices fixed, the unique relative translation that registers the face centroids is
+\[
+ \boxed{O_B-O_A=2s\,n,\qquad \|O_B-O_A\|=2\sqrt3\,s.}
+\]
+The two selected tetrahedra then meet exactly in the planar aperture.
+
+\textbf{Proof.} In the first frame the three maximizing offsets are $3s(n-2e_i)$ for the standard basis vectors $e_i$. Their mean is $s\,n$. The minimizing offsets in the second frame are their negatives. Equating $O_A+s\,n$ and $O_B-s\,n$ proves existence and uniqueness, including the absence of lateral displacement.
+
+Put the common centroid at the origin. Now $O_A=-s\,n$, $O_B=s\,n$. The face vertices in cyclic order are
+\[
+ (V_p,V_q,V_r)=s\big((2,2,-4),(-4,2,2),(2,-4,2)\big)
+\]
+and their negatives. Both faces lie in $\Pi=\{X:n\cdot X=0\}$ with side $a=6\sqrt2\,s$. Inversion on this plane is a half-turn. The remaining apices are $-4s\,n$ and $4s\,n$. For apex weight $w$ in a convex combination, $n\cdot X$ is $-12sw$ or $12sw$ respectively. A point common to the tetrahedra must have both weights zero. Conversely every point common to the two faces belongs to both solids. \done
+
+\textbf{Scope.} The enclosing cubes intersect in $[-2s,2s]^3$. Disjoint cube interiors would exclude this placement. The result concerns selected tetrahedra within overlapping coordinate frames. A model with separated cells would require a map between their port planes.
+\newpage
+\sub{3 \quad The aperture theorem}
 Let $A$ have equilateral vertices $V_p,V_q,V_r$ of side $a>0$ and centroid $O=0$. Register $B=-A$ by a half-turn about $O$. Then
 \[
  \boxed{H=A\cap B=\operatorname{conv}\{(V_i-V_j)/3:i\ne j\},
@@ -43,29 +143,8 @@ Let $A$ have equilateral vertices $V_p,V_q,V_r$ of side $a>0$ and centroid $O=0$
 \]
 Here $|\cdot|$ denotes planar area. The six vertices form a regular hexagon of side $a/3$. Each face contributes three uncovered tips.
 
-\begin{center}
-\begin{tikzpicture}[scale=.94]
-\fill[sea!10] (90:3)--(210:3)--(330:3)--cycle;
-\fill[rust!10] (270:3)--(30:3)--(150:3)--cycle;
-\fill[sea!24] (0:1.73205) \foreach \a in {60,120,...,300}{--(\a:1.73205)}--cycle;
-\draw[sea,thick] (90:3)--(210:3)--(330:3)--cycle;
-\draw[rust,thick] (270:3)--(30:3)--(150:3)--cycle;
-\foreach \a/\l in {60/pq,0/rq,-60/rp,-120/qp,-180/qr,-240/pr}{
-\draw[white] (0,0)--(\a:1.73205);
-\fill[ink] (\a:1.73205) circle(2pt);
-\node at (\a:1.27){$\l$};}
-\node at (0,0){$O$};
-\node[sea,above] at (90:3){$V_p$};
-\node[sea,left] at (210:3){$V_q$};
-\node[sea,right] at (330:3){$V_r$};
-\node[anchor=west,text width=6.1cm] at (3.65,0){\textcolor{sea}{\textbf{Face $A$}} has its apex at the top.\\[5pt]
-\textcolor{rust}{\textbf{Face $B$}} has its apex at the bottom.\\[9pt]
-At $ij$, the weight of $V_i$ on $A$ is $2/3$ and that of $V_j$ is zero. On $B$ the roles reverse.\\[9pt]
-The six white radii divide the common area into equal triangles.};
-\end{tikzpicture}
-\end{center}
-\newpage
-\sub{3 \quad Proof by barycentric coordinates}
+
+\textbf{Proof by barycentric coordinates.}
 Write $X=\sum_i b_i V_i$ with $\sum_i b_i=1$. Since $\sum_i V_i=0$, the unique barycentric coordinates of $X$ relative to $-V_i$ are $b'_i=2/3-b_i$. Nonnegativity on both faces gives
 \[
  X\in H\iff 0\le b_i\le 2/3\quad(\text{all }i)
@@ -90,5 +169,5 @@ Join the three side midpoints as in Proof 23. A lateral tile $i$ has $b_i\ge1/2$
 \]
 Inside $H$, lateral membership on $A$ begins at $t_i=1$ and on $B$ at $t_j=-1$. These cuts determine the overlap table in Proof 41. The geometry leaves the fate of the uncovered area open.
 
-\smallskip\textcolor{sea}{\small\textsf{Verification.}} \small The companion script intersects planar half-spaces over the rationals. Lean checks the cleared coordinate, vertex, metric and area identities. The rotation argument above uses Euclidean geometry.
+\smallskip\textcolor{sea}{\small\textsf{Verification.}} \small The companion script checks the registration and intersects planar half-spaces over the rationals. Lean checks the supporting sums and cleared coordinate, vertex, metric and area identities. The rotation argument above uses Euclidean geometry.
 \end{document}
