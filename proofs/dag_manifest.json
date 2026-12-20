@@ -9,7 +9,7 @@
   ],
   "expected_totals": {
     "proof_packages": 42,
-    "primary_checks": 2696,
+    "primary_checks": 2730,
     "appendix_checks": 609,
     "lean_formalisations": 28,
     "algebraic_bridges": 8,
@@ -1105,7 +1105,7 @@
       "folder": "hadamard-collective-drive",
       "title": "From the Hadamard record to the collective drive",
       "status": "T+L",
-      "checks": 21,
+      "checks": 29,
       "lean": true,
       "lean_module": "CollectiveDrive",
       "lean_imports": [],
@@ -1114,7 +1114,7 @@
         "P27_collective_settlement",
         "P37_nested_hadamard_reflection"
       ],
-      "notes": "The four face sums recover three directions. Averaging over the common turn first retains just one. A counterexample shows why the magnitude must be read before averaging.",
+      "notes": "One turn average loses two directions. Four oriented averages reconstruct the drive. A field of local readings admits a scalar potential exactly when all closed-loop integrals vanish.",
       "artifacts": [
         "proofs/hadamard-collective-drive/proof.tex",
         "proofs/hadamard-collective-drive/proof.pdf",
@@ -1131,7 +1131,7 @@
       "folder": "vacancy-field-stiffness",
       "title": "Vacancy energy, field stiffness and the deep-field limit",
       "status": "T+L",
-      "checks": 23,
+      "checks": 34,
       "lean": true,
       "lean_module": "FieldStiffness",
       "lean_imports": [],
@@ -1140,7 +1140,7 @@
         "P27_collective_settlement",
         "P42_hadamard_collective_drive"
       ],
-      "notes": "Linear field work and shared vacancy fix the normalized AQUAL energy. Internal response and flux have complementary stiffnesses. Spherical flux gives the finite-radius velocity law.",
+      "notes": "Shared vacancy and unit work give a strictly convex energy. Fixed Dirichlet data admit a unique weak solution on a bounded Lipschitz domain under the stated source assumptions. A uniform ball exhibits the central cusp.",
       "artifacts": [
         "proofs/vacancy-field-stiffness/proof.tex",
         "proofs/vacancy-field-stiffness/proof.pdf",
@@ -1157,7 +1157,7 @@
       "folder": "open-bound-vacancy",
       "title": "Open and bound vacancy laws",
       "status": "T+L",
-      "checks": 37,
+      "checks": 52,
       "lean": true,
       "lean_module": "BoundVacancy",
       "lean_imports": [],
@@ -1166,7 +1166,7 @@
         "P43_vacancy_field_stiffness",
         "B1_regime_duality_fenchel"
       ],
-      "notes": "An extra vacancy factor changes the equilibrium and the saturation rate. The work variable determines which cost and flux accompany the same bound law.",
+      "notes": "The same bound occupancy admits distinct fluxes. A prescribed flux selects the correction variable at fixed bare energy. The vacancy update converges globally at every finite nonnegative drive.",
       "artifacts": [
         "proofs/open-bound-vacancy/proof.tex",
         "proofs/open-bound-vacancy/proof.pdf",

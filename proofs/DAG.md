@@ -1,6 +1,6 @@
 # GFD proof and research dependencies
 
-The [machine-readable manifest](dag_manifest.json) records 75 nodes and 149 dependencies across seven tiers. It includes 42 proof packages, eight earlier algebraic bridges and eight research results. The catalog counts 2,696 primary checks and 609 supplementary checks (568 in Proof 26, 20 in Proof 35 and 21 in Proof 39). Only the flywheel AQUAL draft remains outside the graph.
+The [machine-readable manifest](dag_manifest.json) records 75 nodes and 149 dependencies across seven tiers. It includes 42 proof packages, eight earlier algebraic bridges and eight research results. The catalog counts 2,730 primary checks and 609 supplementary checks (568 in Proof 26, 20 in Proof 35 and 21 in Proof 39). Only the flywheel AQUAL draft remains outside the graph.
 
 ## Cycle and closure cost
 
@@ -34,9 +34,9 @@ Proof 23 supplies the midpoint tiles. Proof 40 specifies their registration. Pro
 
 | Proof | Direct inputs | Counted checks | Lean scope |
 |---|---|---|---|
-| [42 · Directional registration](hadamard-collective-drive/) | P04, P27, P37 | 21 | [CollectiveDrive](hadamard-collective-drive/LEAN_AUDIT.md) |
-| [43 · Field stiffness](vacancy-field-stiffness/) | P08, P27, P42 | 23 | [FieldStiffness](vacancy-field-stiffness/LEAN_AUDIT.md) |
-| [44 · Vacancy laws](open-bound-vacancy/) | P42, P43, B1 | 37 | [BoundVacancy](open-bound-vacancy/LEAN_AUDIT.md) |
+| [42 · Directional registration](hadamard-collective-drive/) | P04, P27, P37 | 29 | [CollectiveDrive](hadamard-collective-drive/LEAN_AUDIT.md) |
+| [43 · Field stiffness](vacancy-field-stiffness/) | P08, P27, P42 | 34 | [FieldStiffness](vacancy-field-stiffness/LEAN_AUDIT.md) |
+| [44 · Vacancy laws](open-bound-vacancy/) | P42, P43, B1 | 52 | [BoundVacancy](open-bound-vacancy/LEAN_AUDIT.md) |
 
 The dependencies describe mathematical inputs. The three Lean modules build independently. Proof 42 takes the scalar magnitude before averaging. Proof 43 assumes unit field work. Proof 44 compares occupancy work with the B1 correction convention. The second vacancy factor from Paper XIII is a hypothesis. Its nuclear applications remain exploratory.
 
