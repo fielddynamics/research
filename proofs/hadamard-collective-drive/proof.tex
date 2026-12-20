@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Proof 42 - From the Hadamard record to the collective drive},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 42}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad FIELD RESPONSE}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Proof 42 \quad / \quad Directional registration}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\Large #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\begin{document}\color{ink}
+\titleline{Proof 42\enspace /\enspace From the Hadamard record to the collective drive}
+A turn of the cell leaves 21 independent contrasts. Can we recover a three-dimensional pull from them? We can settle the question by constructing two records that agree after the turn average. The order in which we take the magnitude and average will matter.
+
+\sub{1 \quad Reading four faces}
+Give real records on $(a,b,c)\in\{0,1,2,3\}^3$ the counting inner product. The first digit selects a face. Write $e=(1,1,1,1)^T$, $V=e^\perp$, $P=I-ee^T/4$ and use the normalized columns of the Hadamard frame of Proof 4,
+\[
+ T=\half\mat{1&1&1\\1&-1&-1\\-1&1&-1\\-1&-1&1},
+ \qquad (Uz)_{abc}=z_a/4 .
+\]
+Each face has sixteen entries. Hence $U^TU=I_4$. Taking column products and row products gives $T^TT=I_3$ and $TT^T=P$. Define the read and its lift by
+\[
+ L=T^TU^T,\qquad L^T=UT,\qquad z=PU^Tr=TLr .
+\]
+The coordinates of $U^Tr$ are four times the face means. This factor makes a unit face vector lift to a unit record.
+
+\sub{2 \quad Which part of the record supplies direction?}
+\textbf{Theorem 1.} With the depth convention of Proof 37, $LL^T=I_3$ and $L^TL=D_1=P_1-P_0$. For every record,
+\[
+ \boxed{\ \|Lr\|^2=\|z\|^2=\|D_1r\|^2,\qquad
+ \|r\|^2=\|Lr\|^2+\|(I-D_1)r\|^2.\ }
+\]
+\textbf{Proof.} $UU^T$ replaces every entry by its face mean, and $Uee^TU^T/4$ replaces it by the global mean. Their difference is $UPU^T=L^TL$. The identity $LL^T=I_3$ follows by cancellation. Apply the orthogonal splitting into the image and kernel of $L^TL$. In particular the kernel has dimension 61. \done
+
+\textbf{Corollary.} A normalized quadratic reading invariant under every face permutation on $V$ is $\|z\|^2$. Indeed, extend the form to four coordinates by composing with $P$. Permutations force equal diagonal entries and equal off-diagonal entries in its symmetric matrix. On $V$ only the coefficient of $I$ survives. Unit value on one unit vector fixes it. This argument assumes a quadratic form. For instance $\sum z_i^4$ also respects every permutation.
+
+\newpage
+\sub{3 \quad The two directions lost in averaging}
+Let $G$ simultaneously permute all three digits by $(1\,2\,3)$, fixing 0. Let $S$ be the same permutation on four coordinates. Put $Q=(I+G+G^2)/3$ and $V_{21}=\im Q\cap\one^\perp$. There is one fixed address and 21 orbits of length three, so removing the constant leaves dimension 21.
+
+\textbf{Theorem 2.} Put $n=(1,1,1)^T/\sqrt3$. Then
+\[
+ LQ=nn^TL,\qquad \operatorname{rank}(L|_{V_{21}})=1,\qquad
+ \|Lr\|^2-\|LQr\|^2=\|(I-nn^T)Lr\|^2 .
+\]
+\textbf{Proof.} Summing the last two digits gives $U^TG=SU^T$. The turn average on the faces fixes exactly the span of $e$ and $d=(3,-1,-1,-1)^T$. Its matrix is $ee^T/4+dd^T/12$. Since $T^Te=0$ and $T^Td=2(1,1,1)^T$, multiplication gives the identity. The record $UTn$ is invariant, centred and reads as $n$. Orthogonality gives the loss formula. \done
+
+\textbf{A decisive pair.} Compare zero with $r=UT(1,-1,0)^T$. Both give $Qr=0$ but the latter has squared drive 2. Thus even a nonlinear function of the averaged record cannot recover the magnitude in general. By contrast $T^TST$ is orthogonal since $S$ preserves $V$. Consequently $\|LGr\|=\|Lr\|$. Reading the magnitude before averaging preserves it.
+
+\sub{4 \quad A scalar returns to the invariant contrasts}
+For the registration of Proof 27 assume $Lr=\nabla\Phi/a_0$, $a_0>0$, and set $x=\|Lr\|$. Assume a common vacancy and degree-one response $q=(1-b)z$, $b=\|q\|<1$. Taking norms gives $b=x/(1+x)$ and substitution gives the unique $q=z/(1+x)$, including $q=0$ at zero drive. In particular $z-q=bz$.
+
+\textbf{Corollary.} On $V_{21}$ set $\mathcal R=I-2(1-b)D_2$. The middle grade has dimension four by Proof 37. Hence
+\[
+ \tr\mathcal R=21-8(1-b)=13+8b=\frac{13+21x}{1+x}.
+\]
+The trace takes the scalar as input. It cannot supply the discarded directions. Neither the physical calibration of $L$ nor the vacancy law follows from the turn symmetry.
+
+\textbf{Sources.} Proofs 4 (Hadamard frame), 27 (collective settlement) and 37 (depth projectors). The rank comparison specifies how their domains fit together.
+\end{document}
