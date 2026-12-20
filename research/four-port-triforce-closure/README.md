@@ -12,6 +12,7 @@ Research notes on tetrahedral quadrature, the Chapter 5 connection addresses, th
 4. [Receivers and gravitational calibration](03-receivers.md). This compares the rank sequences, the two decompositions of 21 and the physical assumptions behind the proposed gravitational constant.
 5. [Reflection, finite-field routing, resolvent and solar interface](04-closure.md). This gives both tensor spectra, the repaired generator, the signed trace and the exact anisotropic quadrupole coefficient.
 6. [The signed torsion line and its cyclic basis](torsion-line/README.md). This extends the five-contrast identity to every cyclic $(21,5,1)$ support with two plus signs, checks all 420 signed vectors and gives the two exact Gram matrices and Green functions.
+7. [Physical response and two-stage Hadamard reflections](response-law/README.md). Four diagrams, the passive junction model, all 21 gains, the signed circuit tests and a separate comparison with hexagram coordinates.
 
 Related work includes [the four-port model](../four-port-field-model/), [the Hadamard circuit](../../proofs/hadamard-gravity/), [the mountain scale](../../proofs/sst-mountain-scale/) and [the gravitational calibration](../g_from_topology/).
 
