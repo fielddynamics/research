@@ -1,0 +1,12 @@
+Exact trace obstruction 0 74/243
+Finite mean vs Schur Frobenius distance 6.602456890116691e-06
+{'signs': '++++++', 'rank': np.int64(42), 'eta': np.float64(0.07009315436047833), 'residual': np.float64(0.01360624028423572), 'b1': np.float64(0.46768260239477), 'gap': np.float64(0.03231739760522887), 'Hparallel': np.float64(0.23077656016980033), 'wmin': np.float64(0.0019857350580116504), 'wmax': np.float64(0.1244334001098709)}
+{'signs': '+---++', 'rank': np.int64(42), 'eta': np.float64(0.09203959327104783), 'residual': np.float64(0.009447821655965928), 'b1': np.float64(0.48635619959795684), 'gap': np.float64(0.013643800402042855), 'Hparallel': np.float64(0.24074825528583035), 'wmin': np.float64(5.47198287405644e-07), 'wmax': np.float64(0.11873182489729756)}
+{'signs': '+-----', 'rank': np.int64(42), 'eta': np.float64(0.08254451363166206), 'residual': np.float64(0.02249935208314329), 'b1': np.float64(0.45196716989031704), 'gap': np.float64(0.04803283010968242), 'Hparallel': np.float64(0.22134916635460292), 'wmin': np.float64(0.002352541725876379), 'wmax': np.float64(0.15157679927007614)}
+minimum residual 0.007088880676941254
+0 [13, 17, 21, 13]
+1 [21, 13, 17, 21]
+2 [17, 'dark', 17, 17]
+3 [13, 21, 17, 13]
+4 [21, 17, 13, 21]
+5 [17, 17, 'dark', 17]

@@ -2,6 +2,8 @@
 
 [Singer redistribution and equilibrium](singer.md) · [Geometric coupling and feedback memory](duality.md) · [One-cell reservoir](../)
 
+[Chamber exchange and the full-rank obstruction](exchange.md) · Run `python exchange.py` for the reversible completion, sign search and chapter checks.
+
 The cluster calculations below compare prescribed equilibrium measures and driven networks. The geometric completion constructs a closed pair of chambers. The Singer study tests whether feedback in that pair can supply the stationary AQUAL law.
 
 Run `python check.py`, `python relax.py`, `python dilation.py`, `python singer.py` and finally `python audit.py` from this folder with Python 3, SymPy, SciPy and NumPy. The accompanying model.py is the [repository model](https://github.com/fielddynamics/research/blob/ced25c5a6abaaab6fc0a54751cb1b08398b74df2/research/four-port-triforce-closure/v4/model.py). All computations use deterministic enumeration, formulas or linear algebra. The distribution of scalar energy, the covariance of amplitudes and the damping of their means are distinct tests.
