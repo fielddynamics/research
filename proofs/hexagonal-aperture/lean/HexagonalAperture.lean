@@ -48,6 +48,37 @@ theorem oriented_sectors : ∀ i : Fin 6, cross i = -1 := by decide +kernel
 theorem area : 3 * (9 - 3 * 1) = 2 * 9 := by decide
 theorem exposed : 4 * (36 / 4) = 9 * (36 / 9) := by decide
 
+-- Half-edge 3*s. The selected face offsets have one negative component.
+def off (i k : Fin 3) : Int := if i = k then -3 else 3
+def faceA (i k : Fin 3) : Int := off i k - 1
+def faceB (i k : Fin 3) : Int := 1 - off i k
+
+theorem registration (a b s : Int) : a + s = b - s ↔ b - a = 2*s := by omega
+
+theorem centroidOffset : ∀ k : Fin 3, off 0 k + off 1 k + off 2 k = 3 := by decide +kernel
+
+theorem plane_and_inversion : ∀ i : Fin 3,
+    faceA i 0 + faceA i 1 + faceA i 2 = 0 ∧
+    ∀ k : Fin 3, faceB i k = -faceA i k := by decide +kernel
+
+theorem corners3 : ∀ i k : Fin 3, (faceA i k + 1)^2 = 9 ∧
+    (faceB i k - 1)^2 = 9 := by decide +kernel
+
+def sqSide (i j : Fin 3) : Int :=
+  (faceA i 0 - faceA j 0)^2 + (faceA i 1 - faceA j 1)^2 + (faceA i 2 - faceA j 2)^2
+
+theorem face_metric : ∀ i j : Fin 3, i ≠ j → sqSide i j = 72 := by decide +kernel
+
+-- d is the signed coordinate sum of an offset, w the apex weight,
+-- s positive. The opposite sum is -d.
+theorem support (s w d : Int) (hs : 0 < s) (hw : 0 ≤ w)
+    (h : d = -12*s*w) : d ≤ 0 ∧ -d ≥ 0 ∧ (d = 0 ↔ w = 0) := by
+  grind
+
+theorem cube_interval (s x : Int) :
+    ((-4*s ≤ x ∧ x ≤ 2*s) ∧ (-2*s ≤ x ∧ x ≤ 4*s)) ↔
+    (-2*s ≤ x ∧ x ≤ 2*s) := by omega
+
 end HexagonalAperture
 
 #print axioms HexagonalAperture.overlap
@@ -61,3 +92,10 @@ end HexagonalAperture
 #print axioms HexagonalAperture.oriented_sectors
 #print axioms HexagonalAperture.area
 #print axioms HexagonalAperture.exposed
+#print axioms HexagonalAperture.registration
+#print axioms HexagonalAperture.centroidOffset
+#print axioms HexagonalAperture.plane_and_inversion
+#print axioms HexagonalAperture.corners3
+#print axioms HexagonalAperture.face_metric
+#print axioms HexagonalAperture.support
+#print axioms HexagonalAperture.cube_interval
