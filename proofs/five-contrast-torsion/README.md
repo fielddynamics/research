@@ -1,6 +1,6 @@
-# Five contrasts locate the torsion addresses
+# Proof 38 · Five contrasts locate the torsion addresses
 
-*Unnumbered proof draft · Gravity Field Dynamics · Chapter 5*
+*Gravity Field Dynamics · Chapter 5*
 
 [PDF](proof.pdf) · [LaTeX](proof.tex) · [Standalone verifier](verify.py) · [31 exact checks](verification.txt) · [Chapter plan](https://github.com/fielddynamics/gfd-monograph/blob/558f682247a9cc1937e28a54f05c78d6694121a5/books/field-closure-of-the-tetrad/editorial/plan.md)
 

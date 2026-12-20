@@ -1,6 +1,6 @@
-# A signed Singer basis from the torsion mask
+# Proof 39 · A signed Singer basis from the torsion mask
 
-*Unnumbered proof draft · Gravity Field Dynamics · Chapter 6*
+*Gravity Field Dynamics · Chapter 6*
 
 [PDF](proof.pdf) · [LaTeX](proof.tex) · [Standalone verifier](verify.py) · [46 exact checks](verification.txt) · [21 independent controls](verification_referee.txt) · [Chapter plan](https://github.com/fielddynamics/gfd-monograph/blob/558f682247a9cc1937e28a54f05c78d6694121a5/books/field-closure-of-the-tetrad/editorial/plan.md)
 

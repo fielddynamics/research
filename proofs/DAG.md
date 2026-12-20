@@ -1,6 +1,18 @@
 # GFD proof and research dependencies
 
-The [machine-readable manifest](dag_manifest.json) records 65 nodes and 127 dependencies across seven tiers. It includes 32 proof packages, eight earlier algebraic bridges, and eight research results added in December 2026. The verifier also checks the separate unregistered_folders list against disk. The index also includes Proofs 35 and 36, the flywheel AQUAL draft and the following unnumbered work outside the graph. [From channel averages to the coupling polynomial](nested-hadamard-reflection/) · [Five contrasts locate the torsion addresses](five-contrast-torsion/) · [A signed Singer basis from the torsion mask](signed-singer-basis/). Registration requires removing the folder from that list and reviewing its node and dependencies. The proof totals of 2,357 primary and 568 appendix checks are catalog metadata.
+The [machine-readable manifest](dag_manifest.json) records 68 nodes and 132 dependencies across seven tiers. It includes 35 proof packages, eight earlier algebraic bridges and eight research results. The catalog counts 2,457 primary checks and 589 supplementary checks (568 in Proof 26 and 21 independent controls in Proof 39). Proofs 35 and 36 and the flywheel AQUAL draft remain outside the registered graph.
+
+## Chapters 4–6
+
+| Proof | Direct inputs | Result |
+|---|---|---|
+| [37 · Nested Hadamard reflections](nested-hadamard-reflection/) | P04 | The invariant depth trace is $17+4s$. |
+| [38 · Five contrasts](five-contrast-torsion/) | P23, P37 | The centred location mask uses five signed directions. |
+| [39 · Signed Singer basis](signed-singer-basis/) | P37, P38 | The shifted probes reconstruct invariant contrasts and recover the depth trace. |
+
+These tier 3 results carry status [T]. Proof 37 derives the trace directly from prefix averages. Proofs 26 and 31 give earlier treatments. Proof 39 constructs the station order of [Proof 35](hadamard-gravity/) explicitly, so it needs no external graph node for the cycle. The edges record mathematical inputs. No physical gain law is assumed.
+
+## Research results
 
 | Research result | Evidence |
 | --- | --- |
@@ -41,6 +53,11 @@ flowchart TD
     B1 --> P31
     P26 --> P32["Proof 32 · Shell reflection and forecast limits"]
     P28 --> P32
+    P04 --> P37["Proof 37 · Nested Hadamard reflections"]
+    P23 --> P38["Proof 38 · Five-contrast torsion mask"]
+    P37 --> P38
+    P37 --> P39["Proof 39 · Signed Singer basis"]
+    P38 --> P39
 ~~~
 
 From the repository root, run:

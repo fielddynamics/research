@@ -1,6 +1,6 @@
-# From channel averages to the coupling polynomial
+# Proof 37 · From channel averages to the coupling polynomial
 
-*Unnumbered lemma draft · Gravity Field Dynamics · Chapter 4*
+*Gravity Field Dynamics · Chapter 4*
 
 [PDF](proof.pdf) · [LaTeX](proof.tex) · [Standalone verifier](verify.py) · [23 exact checks](verification.txt) · [Chapter plan](https://github.com/fielddynamics/gfd-monograph/blob/558f682247a9cc1937e28a54f05c78d6694121a5/books/field-closure-of-the-tetrad/editorial/plan.md)
 

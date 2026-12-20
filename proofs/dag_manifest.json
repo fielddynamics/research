@@ -5,21 +5,18 @@
   "orcid": "0009-0008-6190-3269",
   "repository": "https://github.com/fielddynamics/research",
   "unregistered_folders": [
-    "five-contrast-torsion",
     "flywheel-aqual",
     "frobenius-closure-cost",
-    "hadamard-gravity",
-    "nested-hadamard-reflection",
-    "signed-singer-basis"
+    "hadamard-gravity"
   ],
   "expected_totals": {
-    "proof_packages": 32,
-    "primary_checks": 2357,
-    "appendix_checks": 568,
+    "proof_packages": 35,
+    "primary_checks": 2457,
+    "appendix_checks": 589,
     "lean_formalisations": 21,
     "algebraic_bridges": 8,
-    "nodes": 65,
-    "edges": 127,
+    "nodes": 68,
+    "edges": 132,
     "research_results": 8
   },
   "status_hierarchy": {
@@ -934,6 +931,71 @@
       ]
     },
     {
+      "id": "P37_nested_hadamard_reflection",
+      "tier": 3,
+      "kind": "proof",
+      "folder": "nested-hadamard-reflection",
+      "title": "From channel averages to the coupling polynomial",
+      "status": "T",
+      "checks": 23,
+      "lean": false,
+      "depends_on": [
+        "P04_hadamard_frame"
+      ],
+      "notes": "Independent prefix proof of the K=4 trace. P26 and P31 are antecedents.",
+      "artifacts": [
+        "proofs/nested-hadamard-reflection/proof.tex",
+        "proofs/nested-hadamard-reflection/proof.pdf",
+        "proofs/nested-hadamard-reflection/verify.py",
+        "proofs/nested-hadamard-reflection/verification.txt"
+      ]
+    },
+    {
+      "id": "P38_five_contrast_torsion",
+      "tier": 3,
+      "kind": "proof",
+      "folder": "five-contrast-torsion",
+      "title": "Five contrasts locate the torsion addresses",
+      "status": "T",
+      "checks": 31,
+      "lean": false,
+      "depends_on": [
+        "P23_triforce_closure",
+        "P37_nested_hadamard_reflection"
+      ],
+      "notes": "Uses the proper-rotation dictionary and the detail projections. The mask specifies locations only.",
+      "artifacts": [
+        "proofs/five-contrast-torsion/proof.tex",
+        "proofs/five-contrast-torsion/proof.pdf",
+        "proofs/five-contrast-torsion/verify.py",
+        "proofs/five-contrast-torsion/verification.txt"
+      ]
+    },
+    {
+      "id": "P39_signed_singer_basis",
+      "tier": 3,
+      "kind": "proof",
+      "folder": "signed-singer-basis",
+      "title": "A signed Singer basis from the torsion mask",
+      "status": "T",
+      "checks": 46,
+      "lean": false,
+      "depends_on": [
+        "P37_nested_hadamard_reflection",
+        "P38_five_contrast_torsion"
+      ],
+      "appendix_checks": 21,
+      "notes": "Reconstructs the P35 station convention directly. The 21 independent referee controls are counted separately.",
+      "artifacts": [
+        "proofs/signed-singer-basis/proof.tex",
+        "proofs/signed-singer-basis/proof.pdf",
+        "proofs/signed-singer-basis/verify.py",
+        "proofs/signed-singer-basis/verification.txt",
+        "proofs/signed-singer-basis/verify_referee.py",
+        "proofs/signed-singer-basis/verification_referee.txt"
+      ]
+    },
+    {
       "id": "T6_exp_nuclear_bound_walk",
       "tier": 6,
       "kind": "exploratory",
@@ -1069,7 +1131,7 @@
       ]
     }
   ],
-  "source_revision": "f5f13cef538128ebfcf5a11158127a017b57f153",
+  "source_revision": "7033858ca7d78295929fa804adbea210b964d068",
   "evidence_scope": [
     "The manifest records declared result dependencies and proof-check metadata.",
     "The verifier resolves proof folders, direct Lean source imports, and attached research files.",
