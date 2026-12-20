@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Tactic
 
 public section
@@ -82,6 +83,70 @@ theorem correction_flux (x b q : ℝ) (hb : b < 1) (eq : b = x*(1-b)^2)
   · apply (eq_div_iff (by linarith : 1-b ≠ 0)).2
     linarith
 
+theorem select_work (x b h : ℝ) (hb : b < 1) (eq : b = x*(1-b)^2)
+    (flux : x-h = x*b) : h = b/(1-b) := by
+  apply (eq_div_iff (by linarith : 1-b ≠ 0)).2
+  have he : h = x*(1-b) := by linarith
+  rw [he, mul_assoc, ← sq, ← eq]
+
+theorem ratio (q : ℝ) (hq : 0 < q) :
+    (q*(1+q)-q/(1+q))/q^2 = 2-q/(1+q) := by
+  field_simp
+  ring
+
+open Filter Topology
+def err (q t : ℝ) := (t-1/(1+q))/(1+q*t)
+def recover (q e : ℝ) := (1/(1+q)+e)/(1-q*e)
+
+theorem error_step (q t : ℝ) (hq : 0 ≤ q) (ht : 0 ≤ t) :
+    err q (1/(1+q*(1+q)*t)) = (-q/(1+q))*err q t := by
+  unfold err
+  field_simp
+  ring
+
+theorem recover_error (q t : ℝ) (hq : 0 ≤ q) (ht : 0 ≤ t) :
+    recover q (err q t) = t := by
+  have h : 1-q*err q t = (1+q/(1+q))/(1+q*t) := by
+    unfold err
+    field_simp
+    ring
+  unfold recover
+  rw [h]
+  unfold err
+  field_simp
+  ring
+
+-- q ranges over all nonnegative odds. The corresponding drive is q*(1+q).
+theorem global_limit (q : ℝ) (hq : 0 ≤ q) (t : ℕ → ℝ) (ht : 0 ≤ t 0)
+    (step : ∀ n, t (n+1) = 1/(1+q*(1+q)*t n)) :
+    Tendsto t atTop (𝓝 (1/(1+q))) := by
+  have pos : ∀ n, 0 ≤ t n := by
+    intro n
+    induction n with
+    | zero => exact ht
+    | succ n ih => rw [step]; positivity
+  have formula : ∀ n, err q (t n) = (-q/(1+q))^n*err q (t 0) := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [step, error_step q (t n) hq (pos n), ih, pow_succ]
+      ring
+  have bound : |-q/(1+q)| < 1 := by
+    rw [abs_div, abs_neg, abs_of_nonneg hq, abs_of_pos (by positivity : 0 < 1+q)]
+    exact (div_lt_one (by positivity : 0 < 1+q)).2 (by linarith)
+  have lim : Tendsto (fun n => err q (t n)) atTop (𝓝 0) := by
+    rw [show (fun n => err q (t n)) = (fun n => (-q/(1+q))^n * err q (t 0)) from funext formula]
+    simpa using (tendsto_pow_atTop_nhds_zero_of_abs_lt_one bound).mul_const (err q (t 0))
+  have hrec : ContinuousAt (recover q) 0 := by
+    unfold recover
+    fun_prop (disch := norm_num)
+  have eq : (recover q) ∘ (fun n => err q (t n)) = t :=
+    funext (fun n => recover_error q (t n) hq (pos n))
+  have result := hrec.tendsto.comp lim
+  rw [eq] at result
+  simpa [recover] using result
+
 end
 end BoundVacancy
 #print axioms BoundVacancy.solution
@@ -93,3 +158,8 @@ end BoundVacancy
 #print axioms BoundVacancy.threshold
 #print axioms BoundVacancy.correction_cost
 #print axioms BoundVacancy.correction_flux
+#print axioms BoundVacancy.select_work
+#print axioms BoundVacancy.ratio
+#print axioms BoundVacancy.error_step
+#print axioms BoundVacancy.recover_error
+#print axioms BoundVacancy.global_limit

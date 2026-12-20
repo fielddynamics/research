@@ -35,4 +35,19 @@ PASS B1 cost slope
 PASS B1 inverse
 PASS B1 flux
 PASS flux difference
-37 checks passed
+PASS occupancy work flux
+PASS correction work flux
+PASS relative flux bias
+PASS different weak coefficients
+PASS drive-only offset at x=2
+PASS global two-step derivative
+PASS neutral slope, attracting second iterate
+PASS work selector
+PASS unique correction primitive
+PASS half occupancy slopes
+PASS two-step bound below one
+PASS exact error multiplier
+PASS inverse error map
+PASS zero drive
+PASS unit vacancy orbit
+52 checks passed

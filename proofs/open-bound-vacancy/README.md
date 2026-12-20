@@ -2,13 +2,13 @@
 
 *Gravity Field Dynamics · Field response*
 
-[PDF](proof.pdf) · [LaTeX](proof.tex) · [Standalone verifier](verify.py) · [37 exact checks](verification.txt) · [Lean](lean/BoundVacancy.lean) · [Audit](LEAN_AUDIT.md)
+[PDF](proof.pdf) · [LaTeX](proof.tex) · [Standalone verifier](verify.py) · [52 exact checks](verification.txt) · [Lean](lean/BoundVacancy.lean) · [Audit](LEAN_AUDIT.md)
 
-An extra vacancy factor changes the equilibrium and the saturation rate. The work variable determines which cost and flux accompany the same bound law.
+The same bound occupancy admits distinct fluxes. A prescribed flux selects the correction variable at fixed bare energy. The vacancy update converges globally at every finite nonnegative drive.
 
 [Paper XIII](../../papers/13-nuclear-binding-bidirectional-sst/letter.tex) motivates the second vacancy factor. [Proof 42](../hadamard-collective-drive/) supplies the open law. Extending the linear work convention of [Proof 43](../vacancy-field-stiffness/) to occupancy gives a logarithmic term. [Bridge B1](../../research/unified-closure-action/algebraic-bridges/) couples to the correction amplitude and gives a cubic cost. The paper explains the difference and compares two possible updates. A nuclear calibration remains independent.
 
-The verifier checks both solution branches, inverse slopes, costs, limiting behaviour, local iteration thresholds and the B1 flux comparison.
+The verifier compares common and shifted energy references, recovers the B1 selector and checks the ratio 2 − b. It also checks the two-step derivative, exact transformed error, Fibonacci orbit and the polynomial iteration at its threshold.
 
 ## Reproduce
 

@@ -50,7 +50,7 @@ For $b>0$, $f_2(b)>f_1(b)$, so their inverses are ordered oppositely. The open b
 
 \newpage
 \sub{2 \quad The price of one more occupied fraction}
-Use the unit linear work convention of Proof 43. Suppose the internal objective is $W_m(b)-xb$, with $W_m(0)=0$, continuous at zero and differentiable in the interior. A term depending only on $x$ may be added without changing the minimizer.
+Use the unit linear work convention of Proof 43. Suppose the internal objective is $W_m(b)-xb$, with $W_m(0)=0$, continuous at zero and differentiable in the interior. For comparisons of full energies and their derivatives we use the same drive units and add the same bare field energy $x^2/2$ to each internal objective.
 
 \textbf{Theorem 2.} Requiring the above equilibria for every drive selects the strictly convex costs
 \[
@@ -62,6 +62,8 @@ Use the unit linear work convention of Proof 43. Suppose the internal objective 
  (W_2-W_1)'=\frac{b^2}{(1-b)^2}>0,\qquad W_2(0)=W_1(0).
 \]
 At fixed positive drive the minimum of the bound objective is also strictly higher. Evaluate the open objective at the bound minimizer and then minimize it. \done
+
+\textbf{Why the reference matters.} Adding $C_m(x)$ leaves the minimizer fixed but shifts the minimum by $C_m(x)$ and its slope by $C_m'(x)$. At $x=2$ the full minima are $\ln3$ (open) and $2-\ln2$ (bound). Subtracting $x^2/2$ only on the bound branch reverses their order, even though the offset and its derivative vanish at zero.
 
 \textbf{Why the work convention matters.} Keep the open cost and replace the work $xb$ by $x(b-b^2/2)$. Its marginal drive is $x(1-b)$. Now
 \[
@@ -83,6 +85,23 @@ At zero this is a right derivative. The minimizer is smooth there by $q=(\sqrt{1
 
 \textbf{Example.} At half occupancy the bound drive is two and $q=1$. The two fluxes are $3/2$ and $1$. Merely changing coordinates in the B1 functional would change its work to $-xb/(1-b)$ and keep its flux fixed. The logarithmic occupancy cost and cubic correction cost answer distinct questions.
 
+\textbf{Theorem 3 (selection by flux).} Consider all objectives
+\[
+ H(x,b)=x^2/2-xh(b)+W(b)
+\]
+with $h,W$ continuous on $[0,1)$, differentiable inside, $W(0)=0$, and the bound minimizer $b=b_2(x)$ for every drive. Requiring $d\min_b H/dx=xb$ for all $x>0$ selects exactly
+\[
+ h(b)=\frac{b}{1-b}=q,\qquad W(b)=K(q).
+\]
+\textbf{Proof.} Differentiate along the smooth minimizing branch. Stationarity cancels the term in $b_2'$, so $x-h(b)=xb$. Therefore $h(b)=x(1-b)=b/(1-b)$ and $W'(b)=xh'(b)$. All interior occupancies occur. In the coordinate $q$ we obtain $dW/dq=q(1+q)$, fixing the cost by continuity and normalization. The corollary above supplies the converse. \done
+
+\textbf{A measurable distinction.} For $x>0$ denote the two slopes by $j_b=x-b$ and $j_q=x-q$. With $x=q(1+q)$ and $b=q/(1+q)$ their ratio is
+\[
+ \boxed{\frac{j_b}{j_q}=1+\frac{1}{1+q}=2-b.}
+\]
+It tends to two at weak drive and to one at strong drive. Both slopes vanish at zero. The flux condition is an independent physical input.
+
+\newpage
 \sub{4 \quad Response slopes}
 Inverting $f_m'$ gives
 \[
@@ -92,7 +111,6 @@ Inverting $f_m'$ gives
 \]
 Each ordinary slope decreases strictly from one. This proves concavity of both responses, even though their costs are convex.
 
-\newpage
 \sub{5 \quad Weak drive and strong drive}
 The explicit solutions are analytic near zero. Inserting $b_m=c_1x+c_2x^2+O(x^3)$ in the balance gives $c_1=1$, $c_2=-m$. The two responses agree to first order. At strong drive $b_m\to1$, hence $x^{1/m}(1-b_m)=b_m^{1/m}\to1$. The distinction grows more visible when measuring what remains.
 \begin{center}
@@ -117,7 +135,41 @@ It is locally attracting for $x<(m+1)^{m-1}/m^m$ and repelling above that thresh
 
 \textbf{Proof.} Differentiate and substitute the balance. The absolute slope is below one exactly for $b_m<1/(m+1)$. Apply the increasing $f_m$ and the mean value theorem in a small interval about the interior fixed point. At equality the derivative test alone is silent. The thresholds are $1$ and $3/4$ respectively. Direct substitution can even leave the admissible range, for example $B(0)=2$ at $x=2$. \done
 
-At unit drive the bound branch therefore has a well-defined energy minimum while this particular iteration repels nearby points. A different update can share its equilibrium. For example $D(b)=x(1-b)/(1+x(1-b))$ has the bound fixed point and derivative $-b_2$ there, by $1+x(1-b_2)=1/(1-b_2)$. It is locally attracting for every finite positive drive.
+\textbf{At the thresholds.} For $m=1$, $x=1$, two steps give the identity. For $m=2$, $x=3/4$ the fixed point is $1/3$. Writing the displacement as $e$, direct expansion gives
+\[
+ B(B(1/3+e))-1/3=e\bigl(1-\tfrac98 e^2+\tfrac{27}{64}e^3\bigr).
+\]
+For $0<|e|<1/4$ the factor lies strictly between zero and one. Even displacements thus retain their sign and decrease in magnitude to zero, the only possible fixed limit in that interval. Continuity gives the odd limit too.
+
+At unit drive the bound branch has a well-defined energy minimum while this particular iteration repels nearby points. The next update uses the same equilibrium and converges even from the endpoints.
+
+\newpage
+\sub{7 \quad Global convergence of the vacancy update}
+Write $t=1-b$ and hold $x\ge0$ fixed. Applying the open law to the remaining drive $xt$ leaves the new vacancy
+\[
+ t_{n+1}=D(t_n),\qquad D(t)=\frac1{1+xt}.
+\]
+In occupancy coordinates this is $b_{\rm new}=x(1-b)/(1+x(1-b))$. Its fixed point satisfies $b=x(1-b)^2$. Starting at $t_0=1$ gives $t_1=1/(1+x)$, exactly the open vacancy.
+
+\textbf{Theorem 4.} For every finite $x\ge0$ and $t_0\in[0,1]$, the iteration converges to $v=1-b_2(x)$. In fact,
+\[
+ |t_{2n}-v|\le\biggl(\frac{x}{1+x}\biggr)^{2n}|t_0-v|\qquad(n\ge1).
+\]
+\textbf{Proof.} The interval is invariant. While $|D'(0)|=x$ may exceed one, two steps give
+\[
+ D(D(t))=\frac{1+xt}{1+x+xt},\qquad
+ (D\circ D)'(t)=\frac{x^2}{(1+x+xt)^2}\le\biggl(\frac{x}{1+x}\biggr)^2<1 .
+\]
+The mean value theorem applied to $t$ and $v$ gives the bound by induction. Continuity and $D(v)=v$ give the odd subsequence limit. \done
+
+\textbf{Exact error law.} Put $q=b_2/(1-b_2)$, so $v=1/(1+q)$ and $x=q(1+q)$. In the coordinate $e(t)=(t-v)/(1+qt)$ the nonlinear step becomes linear.
+\[
+ e(D(t))=-\frac{q}{1+q}e(t)=-b_2 e(t),\qquad
+ t_n=\frac{v+(-b_2)^n e(t_0)}{1-q(-b_2)^n e(t_0)}.
+\]
+Indeed $D(t)-v=-q(t-v)/(1+xt)$ and $1+qD(t)=(1+q)(1+qt)/(1+xt)$. Divide, iterate and invert. For an error arising from an admissible $t$, $1-qe(t)=(1+qv)/(1+qt)>0$. At zero drive the iteration reaches one in a single step.
+
+For example, at $x=1$ and $t_0=1$ the first vacancies are $1,1/2,2/3,3/5,5/8$. The alternating error multiplier is $-1/\varphi^2$. This behavior belongs to the specified update. The static feedback law alone leaves the choice of iteration open.
 
 \textbf{Scope.} The extra vacancy factor, the choice of work and a time evolution are distinct inputs. These results alone predict neither a nuclear filling order nor binding energy in MeV.
 
