@@ -2,9 +2,11 @@
 
 *Unnumbered lemma draft · Gravity Field Dynamics · Chapter 4*
 
-[PDF](proof.pdf) · [LaTeX](proof.tex) · [Standalone verifier](verify.py) · [20 exact checks](verification.txt) · [Chapter plan](https://github.com/fielddynamics/gfd-monograph/blob/558f682247a9cc1937e28a54f05c78d6694121a5/books/field-closure-of-the-tetrad/editorial/plan.md)
+[PDF](proof.pdf) · [LaTeX](proof.tex) · [Standalone verifier](verify.py) · [23 exact checks](verification.txt) · [Chapter plan](https://github.com/fielddynamics/gfd-monograph/blob/558f682247a9cc1937e28a54f05c78d6694121a5/books/field-closure-of-the-tetrad/editorial/plan.md)
 
 ## What changes when four channel means are reflected?
+
+[Proof 31, §5](../hadamard-vortex-return/proof.tex) gives the reversal and signed trace. This proof starts from the means and factors the operation into two nested reflections.
 
 Start with means $(4,2,1,1)$. Reversing their deviations about the common mean gives $(0,2,3,3)$. Adding one offset per channel preserves every within-channel difference. In the common-turn invariant contrast space, exactly four directions change sign. All 21 dimensions survive.
 
@@ -17,9 +19,19 @@ $$
 
 The manuscript derives the rule from the means, proves the rank counts, and separates signed trace, rank and squared norm. The assumptions specify which readings change. They do not determine a physical value of $s$.
 
+## Which trace?
+
+| Space | Dimension | Middle rank | Trace |
+|---|---:|---:|---:|
+| All readings | 64 | 12 | $52+12s$ |
+| Common-turn invariants | 22 | 4 | $18+4s$ |
+| Invariant contrasts | 21 | 4 | $17+4s$ |
+
+Removing the constant leaves one face contrast. At reversal the trace is 13 and the rank is 21. The face pointing count gives the same polynomial under a separate weighting. [Chapter 5](../five-contrast-torsion/) exhibits a field on which pointing and depth reversal disagree.
+
 ## Prior results and scope
 
-[Proof 31](../hadamard-vortex-return/proof.tex) already realizes the middle reversal and gives the graded trace. This short alternative argument factors it into nested reflections. [Proof 23](../recursive-triforce-closure/) gives the separate pointing check.
+[Proof 23](../recursive-triforce-closure/) gives the separate pointing check.
 
 [Proof 26](../recursive-field-closure-response/lean/RecursiveFieldClosureResponse.lean) supplies `grade_counts`, `invariant_directions` and `graded_traces`. This note uses detail labels 1–3 in place of the Lean grade codes 0–2. Its projection factorization and real parameter calculation are checked separately below.
 

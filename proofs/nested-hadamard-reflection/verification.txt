@@ -12,10 +12,13 @@ PASS two orthogonal involutions
 PASS product reverses the middle
 PASS all face means and fine details retained
 PASS middle scaled
+PASS full address trace
+PASS fixed trace including the constant
+PASS constant is retained for every setting
 PASS signed trace
 PASS energy trace
 PASS ranks at the three settings
 PASS mean of endpoints
 PASS worked example with within-channel variation
 PASS independent trace checks
-20/20 checks passed.
+23/23 checks passed.

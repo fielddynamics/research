@@ -4,9 +4,13 @@ PASS product law on all 16 pairs
 PASS one-centre count by face
 PASS selected and complement
 PASS common-turn symmetry
+PASS proper rotation characters agree
+PASS transposition obstructs the full action
 PASS worked address pair
 PASS exclusive-or expansion
 PASS 21 projective directions
+PASS every nonzero form is onto
+PASS all 64 additive characters are distinct
 PASS all Walsh orbit sums
 PASS orthogonal Gram
 PASS full projective line
@@ -20,4 +24,9 @@ PASS middle projection
 PASS grade counts
 PASS squared grade norms
 PASS centred norm
-22/22 checks passed.
+PASS normalized single-mask reading
+PASS reversal reads three fifths
+PASS pointing introduces a constant component
+PASS compressed pointing on the centred mask
+PASS pointing differs from the depth reversal
+31/31 checks passed.

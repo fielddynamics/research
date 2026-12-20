@@ -1,3 +1,4 @@
+PASS sixth power of L
 PASS return up to the scalar omega
 PASS all 63 nonzero frequencies exactly once
 PASS channel stations
@@ -21,7 +22,26 @@ PASS determinant by root products
 PASS Gram characteristic polynomial
 PASS all three grades visible
 PASS signed mask grades
-PASS dual detector reconstruction
+PASS lifted probes from direct address shifts
+PASS all 64 impulses recover their invariant projection
+PASS only invariant contrasts are observed
+PASS eight full torsion triples
+PASS torsion rank eight and nullity sixteen
+PASS within-triple differences span the restricted kernel
+PASS 001 minus 002 is invisible
+PASS all sixteen fine contrasts remain visible
+PASS sharp lower bound
+PASS sharp upper bound
+PASS condition number from the verified Gram spectrum
+PASS dual Gram trace formula on every matrix unit
+PASS unweighted normalized sum fails for a general operator
+PASS normalized diagonal sum for every diagonal operator
+PASS single reading and total trace
+PASS involutive shear fixes the line and preserves all grades
+PASS alternative orbit and period
+PASS fixed physical mask with changed sign locations
+PASS alternative determinant
+PASS all ten signings are cyclic with the stated determinant counts
 PASS exact inverse denominators
 PASS positive intensities cannot distinguish a global sign
-26/26 checks passed.
+46/46 checks passed.

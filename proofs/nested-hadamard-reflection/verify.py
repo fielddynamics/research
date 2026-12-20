@@ -51,6 +51,11 @@ A = lambda k: I + (k-1)*D[1]
 # Check the coefficients of 1 and (s-1) separately.
 check("all face means and fine details retained", P[1]*D[1] == Z and D[2]*D[1] == Z)
 check("middle scaled", D[1]*D[1] == D[1] and D[1].T == D[1])
+check("full address trace", sp.expand(A(s).trace()) == 52 + 12*s)
+check("fixed trace including the constant",
+      sp.expand(Q.trace() + (s-1)*(Q*D[1]).trace()) == 18 + 4*s)
+check("constant is retained for every setting",
+      D[1]*P[0] == Z and Q*P[0] == P[0] and P[0].trace() == 1)
 t0, t1 = V.trace(), (V*D[1]).trace()
 check("signed trace", sp.expand(t0+(s-1)*t1) == 17+4*s)
 check("energy trace", sp.expand(t0+(2*(s-1)+(s-1)**2)*t1) == 17+4*s**2)

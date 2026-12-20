@@ -12,7 +12,7 @@
 \fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad CHAPTER 4}
 \fancyfoot[L]{\sffamily\footnotesize\color{ink} Research draft \quad / \quad Nested Hadamard reflections}
 \fancyfoot[R]{\sffamily\small\color{sea}\thepage}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
 \newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
 \newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
 \newcommand{\one}{\mathbf 1}
@@ -24,11 +24,12 @@
 \newcommand{\done}{\hfill$\square$}
 \newcommand{\F}{\mathbb F}
 \newcommand{\Tr}{\mathrm{Tr}}
-\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/38d8079e659d58b92762ea480e9368f907b175aa/proofs/#1}{#2}}
+\newcommand{\sources}{\par\smallskip{\footnotesize\color{sea}\sffamily Source links refer to Field Dynamics Research, revision \texttt{38d8079}.\par}}
 \begin{document}
 \color{ink}
 \titleline{From channel averages to the coupling polynomial}
-A face has four channels. Suppose their means are $4,2,1,1$. Can we reverse the differences between the channels while keeping the mean of the face and every difference within a channel? This question determines an operation before we count its trace.
+A face has four channels. Suppose their means are $4,2,1,1$. Can we reverse the differences between the channels while keeping the mean of the face and every difference within a channel? \repo{hadamard-vortex-return}{Proof 31, \S5} obtains the reversal and trace by a recursive lift. Here we derive the rule from the means and factor the reversal into two reflections.
 
 \sub{1 \quad What the operator does}
 Let $f$ be a real reading on each of the 64 addresses $(a,b,c)$ in $\{0,1,2,3\}^3$, with the counting inner product. Write $P_j f$ for the mean over all addresses agreeing in the first $j$ digits, copied back to every entry of that group. Thus $P_0$ takes the overall mean and $P_3=I$. The three detail projections are $D_j=P_j-P_{j-1}$ for $1\le j\le3$.
@@ -55,7 +56,7 @@ $-1$ & $2m-m_b$ & $(0,2,3,3)$ & 8\\
 \end{center}
 
 \sub{2 \quad The nested reflection lemma}
-Let $g$ cycle $1,2,3$ and fix 0, acting simultaneously on the three digits. Let $V$ consist of the $g$-invariant readings with total zero. All operators below restrict to $V$.
+Let $g$ cycle $1,2,3$ and fix 0, acting simultaneously on the three digits. Set $V=V_{21}=\mathrm{Fix}(g)\cap\one^\perp$. The prefix projections and their linear combinations preserve $V$.
 
 \textbf{Lemma.} Put $R_j=2P_j-I$ for $j=1,2$. Both are orthogonal involutions. On the full address space
 \[
@@ -73,9 +74,14 @@ On $V$ the three detail ranks are $1,4,16$, respectively, and
  R_1R_2=4P_1P_2-2P_1-2P_2+I=I-2(P_2-P_1).
 \]
 
-The common turn permutes whole prefix blocks of each size, hence commutes with every $P_j$. The dimension of the invariant prefix space at depth $j$ is the number of orbits of prefixes. Only the all-zero prefix is fixed. Each other orbit has three members, giving $1+(4^j-1)/3$ dimensions. For $j=0,1,2,3$ these are $1,2,6,22$. Consecutive differences give $1,4,16$. The first dimension removed is the overall mean. On the remaining space $W_s$ is scalar on each grade with factors $1,s,1$. Summing those factors with multiplicities gives the formula.\done
+The common turn permutes whole prefix blocks of each size, hence commutes with every $P_j$. The dimension of the invariant prefix space at depth $j$ is the number of orbits of prefixes. Only the all-zero prefix is fixed. Each other orbit has three members, giving $1+(4^j-1)/3$ dimensions. For $j=0,1,2,3$ these are $1,2,6,22$. Consecutive differences give $1,4,16$. The first dimension removed is the overall mean. On the remaining space $W_s$ is scalar on each grade with factors $1,s,1$. Summing with these multiplicities proves the stated trace. On the full space $D_2$ has rank $16-4=12$. Keeping track of the constant gives
+\[
+ \tr_{\mathbb R^{64}}W_s=52+12s,\qquad
+ \tr_{\mathrm{Fix}(g)}W_s=18+4s,\qquad
+ \tr_V W_s=17+4s.
+\]\done
 
-\textbf{Where the Hadamard transform enters.} In the orthonormal Walsh basis on the three digits, averaging a suffix kills precisely the patterns with a nonconstant factor in that suffix. Thus $D_j$ selects patterns whose last nonconstant digit is $j$. This identifies the three spaces in the proof with the comparisons of Proof 26. The face contrast of rank one survives removal of the constant.
+\textbf{Where the Hadamard transform enters.} In the orthonormal Walsh basis on the three digits, averaging a suffix kills precisely the patterns with a nonconstant factor in that suffix. Thus $D_j$ selects patterns whose last nonconstant digit is $j$. This identifies the three spaces in the proof with the comparisons of \repo{recursive-field-closure-response}{Proof 26, Theorems 5 and 7}. The face contrast of rank one survives removal of the constant.
 
 \begin{center}
 \begin{tabular}{lccc}
@@ -91,7 +97,8 @@ Keep, $s=1$ &21&21&21\\
 At the midpoint $W_0=(I+R_1R_2)/2$. Only $s=\pm1$ preserves all lengths. These are choices of readout, with no time sequence assumed.
 
 \sub{4 \quad Why the same four occurs on a face}
-One subdivision reverses one child and preserves three. Two cuts preserve $1+9=10$ and reverse $3+3=6$. Count the face once and each final tile with weight one plus $s$ times its pointing sign. This gives $1+10(1+s)+6(1-s)=17+4s$. The equality concerns traces. For $K$ labels, transposition $X$ on a square table fixes $K$ diagonal positions, giving $1+\tr(I_{K^2}+sX)=1+K^2+sK$. One reversed child among $K$ instead gives signed excess $(K-2)^2$ after two cuts. The two coefficients need not agree for arbitrary $K$.
+In \repo{recursive-triforce-closure}{Proof 23, \emph{Addresses and pointing}}, one subdivision reverses one child and preserves three. Two cuts preserve $1+9=10$ and reverse $3+3=6$. Count the face once and each final tile with weight one plus $s$ times its pointing sign. This gives $1+10(1+s)+6(1-s)=17+4s$. This weighted count agrees with the trace. It does not identify pointing with depth reversal. For $K$ labels, transposition $X$ on a square table fixes $K$ diagonal positions, giving $1+\tr(I_{K^2}+sX)=1+K^2+sK$. One reversed child among $K$ instead gives signed excess $(K-2)^2$ after two cuts. The two coefficients need not agree for arbitrary $K$.
 
-\small\textbf{Scope and antecedents.} \repo{recursive-triforce-closure}{Proof 23} counts pointing. \repo{recursive-field-closure-response}{Proof 26} grades the Walsh contrasts. \repo{hadamard-vortex-return}{Proof 31} already obtains $I-2D_2$ and the signed trace. This lemma supplies a direct derivation from the channel means and two nested reflections. The scalar rule is an assumption about how we choose to read the field.
+\small\textbf{Scope.} The scalar $s$ specifies the readout. The pointing sign acts on addresses and can move a zero-mean signal out of $V$ (Proof 23, \emph{Closure accounting}). Chapter 5 gives an explicit witness.
+\sources
 \end{document}

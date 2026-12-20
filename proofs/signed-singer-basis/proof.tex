@@ -12,7 +12,7 @@
 \fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad CHAPTER 6}
 \fancyfoot[L]{\sffamily\footnotesize\color{ink} Research draft \quad / \quad Cyclic generation on 21 stations}
 \fancyfoot[R]{\sffamily\small\color{sea}\thepage}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
 \newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
 \newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
 \newcommand{\one}{\mathbf 1}
@@ -24,18 +24,19 @@
 \newcommand{\done}{\hfill$\square$}
 \newcommand{\F}{\mathbb F}
 \newcommand{\Tr}{\mathrm{Tr}}
-\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/38d8079e659d58b92762ea480e9368f907b175aa/proofs/#1}{#2}}
+\newcommand{\sources}{\par\smallskip{\footnotesize\color{sea}\sffamily Source links refer to Field Dynamics Research, revision \texttt{38d8079}.\par}}
 \begin{document}
 \color{ink}
 \titleline{A signed Singer basis from the torsion mask}
-Five comparisons locate the twenty-four opposite-pointing slots. If we shift that signed pattern round the twenty-one stations, can a field difference escape every reading?
+Five comparisons locate the twenty-four opposite-pointing slots. Can 21 signed readings of this shifted mask distinguish every pair of invariant, zero-mean fields? What remains visible in an unrestricted field?
 
 \sub{1 \quad Fix the station order}
 Use the convention of \repo{hadamard-gravity}{Proof 35, Lemmas 1 and 2}. In $\F_4$ let $\omega^2=\omega+1$ with $1+1=0$. A frequency $p$ defines $h_p(x)=4\one_{p^Tx=0}-1$ on the 64 addresses. Multiplying $p$ by a nonzero scalar preserves $h_p$. Set
 \[
  L(a,b,c)=(\omega c,a+c,b+c),\quad p_j=L^j(1,0,0)^T,\quad h_j=h_{p_j}.
 \]
-The station index starts at zero. To check the period, the first three vectors are the coordinate basis and $L^3=L^2+L+\omega I$. Reduction gives
+The station index starts at zero. To check the period, the first three vectors are the coordinate basis and $L^3=L^2+L+\omega I$. Reduction gives $L^6=I+\omega^2L+L^2$ and
 \[
  L^4=\omega^2L+\omega I,\qquad L^7=\omega(I+L^2),\qquad
  L^{21}=(I+L^2)^3=I+L^2+L^4+L^6=\omega I .
@@ -43,7 +44,7 @@ The station index starts at zero. To check the period, the first three vectors a
 Neither $L^3$ nor $L^7$ preserves the starting line, excluding every proper divisor of 21. Thus these are all 21 projective directions. On functions the pullback $f(x)\mapsto f(L^Tx)$ sends $h_j$ to $h_{j+1}$. Write $Ce_j=e_{j+1\bmod21}$ for its action on station coordinates.
 
 \sub{2 \quad Locate the signed pattern}
-With $x=(a,b,c)$ put $u=b+a$, $v=c+a$. Let $m$ indicate that exactly one of $u,v$ is zero. The \repo{five-contrast-torsion}{five-contrast theorem} gives two positive forms $u,v$ and three negative forms $u+\lambda v$ for $\lambda\ne0$. Iterating $L$ gives the following representatives. The last column ignores an overall nonzero field multiplier.
+With $x=(a,b,c)$ put $u=b+a$, $v=c+a$. Let $m$ indicate that exactly one of $u,v$ is zero. The \repo{five-contrast-torsion}{five-contrast theorem} gives two positive forms $u,v$ and three negative forms $u+\lambda v$ for $\lambda\ne0$. Iterating $L$ gives the following representatives. The third column suppresses a common nonzero field factor within each form.
 \begin{center}
 \begin{tabular}{rclc}
 \toprule
@@ -62,7 +63,7 @@ Write $U=[h_0,\ldots,h_{20}]$ and $q=e_7+e_{14}-e_9-e_{15}-e_{18}$. Then
  8m-3\one=Uq,\qquad U^TU=192I,\qquad
  m-\tfrac38\one=\frac{U}{\sqrt{192}}\,(\sqrt3\,q).
 \]
-The integer column $q$ fixes the normalization for the determinant. The last equality gives the coordinates of the actual centred mask in the orthonormal basis.
+The integer column $q$ fixes the normalization for the determinant. Put $N=U/\sqrt{192}$. Its orthonormal columns span $V_{21}$, the common-turn invariant contrasts. The last equality gives the coordinates of the actual centred mask in the orthonormal basis.
 \newpage
 \sub{3 \quad The signed Singer basis theorem}
 \textbf{Theorem.} In the stated order and integer coordinates, the 21 columns
@@ -70,7 +71,7 @@ $\mathcal B=[q,Cq,\ldots,C^{20}q]$ satisfy
 \[
  \boxed{\det\mathcal B=-2^{19}.}
 \]
-Consequently the translates span the invariant contrast space and the squared singular values are $1,16,8,2$ with multiplicities $1,2,6,12$ respectively.
+The translates therefore span the invariant contrast space. The squared singular values are $1,16,8,2$ with multiplicities $1,2,6,12$ respectively.
 
 \textit{Proof.} Since $C^je_0=e_j$ we have $\mathcal B=p(C)$, where
 \[
@@ -95,8 +96,74 @@ Pair each $w$ with $\overline w$ at fixed real $A$. The product is $|A-B|^2=A^2+
 \]
 The first three factors give squared magnitudes $1,16,16$. The six other $w$ each give $8,2,2$, as claimed.\done
 
-\sub{4 \quad What the detector distinguishes}
-For signed linear readings $y_j=\langle C^jq,x\rangle$ on a real station vector, $y=\mathcal B^Tx$ and $x=(\mathcal B^T)^{-1}y$. The adjugate formula gives dyadic coefficients. Squaring the readings would lose at least the distinction between $x$ and $-x$. The four-mark intensity scan of Proof 35 uses a different mask and observable.
+\sub{4 \quad The measurement model}
+For a real station vector $x$, signed linear readings give $y_j=\langle C^jq,x\rangle$ and $y=\mathcal B^Tx$. The inverse has dyadic entries by the adjugate formula. Squared readings lose at least the distinction between $x$ and $-x$. Proof 35, \S5 uses a separate four-mark intensity scan.
 
-The five positions have all 20 nonzero ordered differences modulo 21 exactly once. That unsigned fact alone does not perform the signed determinant calculation. The theorem concerns controlled shifts of one probe. It requires no gains, equilibrium law or gravitational identification.
+The five positions have all 20 nonzero ordered differences modulo 21 exactly once. This unsigned property leaves the signs unspecified. The signed calculation above assumes controlled shifts of one probe. It requires no station gains or gravitational identification.
+\newpage
+\titleline{What the readings determine}
+\sub{5 \quad Reconstruction and its kernel}
+\textbf{Corollary 1.} For arbitrary address readings $a\in\mathbb R^{64}$ use the probes $NC^jq$. Then
+\[
+ y=\mathcal B^TN^Ta,\qquad
+ \boxed{N(\mathcal B^T)^{-1}y=NN^Ta=\Pi_{V_{21}}a.}
+\]
+On fields supported on the 24 torsion slots the measurement has rank eight and nullity sixteen.
+
+\textit{Proof.} The identity follows from invertibility and $N^TN=I$. Two fields give identical data exactly when their difference is orthogonal to $V_{21}$. For the actual centred masks, first divide each reading by $\sqrt3$.
+
+Projection averages over the common turn and subtracts the global mean. The selected slots form eight whole triples, since $000$ is the only fixed point and is unselected. Averaging on this support has rank eight. Subtracting the mean is injective on its image since a constant supported on a proper subset must vanish. The kernel consists precisely of the two independent differences in each triple.\done
+
+For example, $\delta_{001}-\delta_{002}$ is invisible because $001,002,003$ share a triple. This kernel is orthogonal to the observable space. The sixteen fine directions inside $V_{21}$ are all observable.
+
+\sub{6 \quad Stability and trace recovery}
+\textbf{Corollary 2.} In the integer probe convention,
+\[
+ \|x\|_2\le\|\mathcal B^Tx\|_2\le4\|x\|_2,\qquad \kappa_2(\mathcal B)=4.
+\]
+The extreme singular values prove the bounds. The constant station vector attains the lower bound and the repeating pattern $(1,-1,0)$ attains the upper one, by the $w=1$ factors. Both represent zero-mean address fields. Using the centred mask multiplies both bounds by $\sqrt3$ and preserves the condition number.
+
+\textbf{Corollary 3.} Let $A$ act in station coordinates and let $M=\mathcal B^TA\mathcal B$ record all signed input-output pairings. Then
+\[
+ \tr A=\tr\big((\mathcal B^T\mathcal B)^{-1}M\big).
+\]
+Indeed the product is $\mathcal B^{-1}A\mathcal B$. For a diagonal $A$ the diagonal readings alone suffice since every row of $\mathcal B$ has squared length five. Thus for $A=N^TW_sN$,
+\[
+ \boxed{\sum_{j=0}^{20}\frac{\langle C^jq,A C^jq\rangle}{5}
+ =\sum_i A_{ii}\frac{\sum_j\mathcal B_{ij}^2}{5}=17+4s.}
+\]
+Each term is one normalized mask reading. The unshifted term is $(4+s)/5$. Each column of $N$ lies in the grade of its last nonzero frequency digit, so $A$ is diagonal. The sum rule requires no time evolution.
+
+\textbf{Limit.} The shortcut cannot hold for every $A$. Otherwise $\tr(A\mathcal B\mathcal B^T/5)=\tr A$ for every matrix unit, forcing $\mathcal B\mathcal B^T=5I$, contrary to the spectrum above. For a general operator the full pairing matrix gives the trace through the inverse Gram weight.
+
+\newpage
+\titleline{Technical note on the chosen transport}
+\sub{7 \quad What survives a change of signs?}
+Keep the five positions $S=\{7,9,14,15,18\}$ and the forward cyclic order. The signed determinant depends on which two positions carry the positive signs.
+
+\textbf{Proposition.} Every choice of two positive signs and three negative signs on $S$ gives a basis.
+
+\textit{Proof.} Write its polynomial as $z^7r(z)$. Here $\deg r=11$ and $r(1)=-1$. A 21st root of unity has order $1,3,7$ or $21$. The value at one excludes the first case. A primitive 21st root has minimal polynomial of degree $\varphi(21)=12$ over $\mathbb Q$, so cannot annihilate $r$. A root of order $p=3$ or $7$ would force the monic cyclotomic polynomial $\Phi_p$ to divide $r$ in $\mathbb Z[z]$. Then $\Phi_p(1)=p$ would divide $-1$. This excludes the remaining cases.\done
+
+Exact integer elimination in the accompanying verifier gives the following counts.
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+Determinant & Positive pairs on $S$\\
+\midrule
+$-524288$ & 1\\
+$-260096$ & 6\\
+$-88064$ & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+This finite enumeration makes no assumption about which sign choices admit a physical realization.
+
+\sub{8 \quad One alternative shift with the same depth grades}
+On frequency columns over $\F_4$ set $H(a,b,c)=(a+c,b+c,c)$. Then $H^2=I$. It fixes the entire line $c=0$ pointwise and preserves its complement. In particular it fixes the initial vector and preserves all three grades. Choose $L'=HLH$ while holding the physical mask fixed. The transported frequencies now satisfy $p'_j=Hp_j$.
+
+On the five positions $H$ fixes station 14, interchanges 7 with 15 and interchanges 9 with 18 up to scale. Thus the new positive pair is $\{14,15\}$. With the same forward-column convention the determinant is $-260096$. The grade flag alone cannot select the dyadic determinant. Simultaneously relabelling transport and mask would leave their relative placement unchanged.
+
+\small\textbf{Context.} For the projective cycle and difference sets see J.~Singer, \emph{Trans.\ Amer.\ Math.\ Soc.} \textbf{43} (1938), 377--385. For Fourier diagonalization see R.~M.~Gray, \emph{Toeplitz and Circulant Matrices\textup{:} A Review} (2006), \S3.1. The mask, relative ordering and reconstruction domain specify the calculation here.
+\sources
 \end{document}

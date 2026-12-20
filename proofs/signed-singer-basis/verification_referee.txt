@@ -1,0 +1,22 @@
+PASS invariant prefix dimensions
+PASS invariant pointing dimensions
+PASS compressed pointing sends centred mask to -1/4 times itself
+PASS mask returns under pull
+PASS orthogonal contrasts under pull
+PASS invariant probe rank
+PASS torsion-supported observation rank 8 and nullity 16
+PASS 001 minus 002 is invisible
+PASS all 21 null-mean probes are turn invariant
+PASS determinant in the specified station convention
+PASS Gram trace and squared Frobenius norm
+PASS sharp lower norm bound attained on the constant station vector
+PASS upper norm bound attained on a period-three station vector
+PASS shear is involutive and commutes with the turn
+PASS dual shear preserves every prefix algebra
+PASS mask returns under alt_pull
+PASS orthogonal contrasts under alt_pull
+PASS same initial physical probe
+PASS same five positions, different positive pair
+PASS alternative determinant
+PASS ten two-positive sign choices on fixed support
+All referee controls passed.

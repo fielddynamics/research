@@ -2,7 +2,7 @@
 
 *Unnumbered proof draft · Gravity Field Dynamics · Chapter 5*
 
-[PDF](proof.pdf) · [LaTeX](proof.tex) · [Standalone verifier](verify.py) · [22 exact checks](verification.txt) · [Chapter plan](https://github.com/fielddynamics/gfd-monograph/blob/558f682247a9cc1937e28a54f05c78d6694121a5/books/field-closure-of-the-tetrad/editorial/plan.md)
+[PDF](proof.pdf) · [LaTeX](proof.tex) · [Standalone verifier](verify.py) · [31 exact checks](verification.txt) · [Chapter plan](https://github.com/fielddynamics/gfd-monograph/blob/558f682247a9cc1937e28a54f05c78d6694121a5/books/field-closure-of-the-tetrad/editorial/plan.md)
 
 ## What do the 24 slots have in common?
 
@@ -16,6 +16,12 @@ $$
 
 The key calculation replaces a product by a sum over three slopes. There are only three cases to check. Both forms vanish, one vanishes, or neither vanishes. The five kernels share the four diagonal addresses. Their punctured parts give $24$ selected and $36$ unselected positions. The resulting grade counts are $(0,1,4)$ and the squared grade norms are $(0,3,12)$.
 
+## What does a single probe measure?
+
+For $f=m-\tfrac38\mathbf1$ the normalized reading is $\langle f,W_s f\rangle/\|f\|^2=(4+s)/5$. Reversal gives $3/5$. Multiplying by the pointing sign and projecting onto invariant contrasts instead gives $-f/4$. [Chapter 6](../signed-singer-basis/) recovers the trace using all 21 shifted readings.
+
+The labels $0,1,2,3$ encode $0,1,\omega,\omega^2$. We use the graded connection dictionary of Proof 23 under proper tetrahedral rotations. A transposition fixes four selected positions and has trace zero on the torsion representation. This rules out the same dictionary under the unmodified full permutation action.
+
 ## Prior results and scope
 
 Start with [the prefix averages](../nested-hadamard-reflection/). [Proof 23](../recursive-triforce-closure/lean/RecursiveTriforceClosure.lean) defines `evenPoint` and proves `pointing_counts`. [Proof 26](../recursive-field-closure-response/lean/RecursiveFieldClosureResponse.lean) gives `orbit_sum_values` and `orbit_sum_plane`. [Proof 35](../hadamard-gravity/lean/HadamardGravity.lean) gives `lemma1_triple_sums` and `lemma1_orthogonal` with squared norm 192. This paper derives the signed mask before choosing any station order.
@@ -24,7 +30,7 @@ The verifier constructs the character table, takes all 21 inner products and com
 
 ## Reproduce
 
-Use Python 3 with SymPy and a LaTeX distribution with pdfLaTeX, Latin Modern and TikZ. Run from this directory.
+Use the Python 3 standard library and a LaTeX distribution with pdfLaTeX, Latin Modern and TikZ. Run from this directory.
 
 ```sh
 python verify.py

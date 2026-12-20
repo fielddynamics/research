@@ -12,7 +12,7 @@
 \fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad CHAPTER 5}
 \fancyfoot[L]{\sffamily\footnotesize\color{ink} Research draft \quad / \quad The five-contrast location mask}
 \fancyfoot[R]{\sffamily\small\color{sea}\thepage}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
 \newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
 \newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
 \newcommand{\one}{\mathbf 1}
@@ -24,22 +24,25 @@
 \newcommand{\done}{\hfill$\square$}
 \newcommand{\F}{\mathbb F}
 \newcommand{\Tr}{\mathrm{Tr}}
-\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/38d8079e659d58b92762ea480e9368f907b175aa/proofs/#1}{#2}}
+\newcommand{\sources}{\par\smallskip{\footnotesize\color{sea}\sffamily Source links refer to Field Dynamics Research, revision \texttt{38d8079}.\par}}
 \begin{document}
 \color{ink}
 \titleline{Five contrasts locate the torsion addresses}
 On face $a$ a child labelled $a$ is central and reverses the pointing of its parent. The address $001$ visits the centre once. Its neighbour $023$ never does. Can the same simple test be written in the invariant Hadamard comparisons of Chapter 4?
 
 \sub{1 \quad Which addresses are selected?}
-Use $X=\F_4^3$ and real functions on $X$ with the counting inner product. In the four-element field $1+1=0$ and $\omega^2=\omega+1$. For an address $x=(a,b,c)$ put
+Use $X=\F_4^3$ and real functions on $X$ with the counting inner product. In the four-element field $1+1=0$ and $\omega^2=\omega+1$. The labels $0,1,2,3$ encode $0,1,\omega,\omega^2$. Sums inside field arguments use characteristic two. Indicator values and inner products use real arithmetic. For an address $x=(a,b,c)$ put
 \[
  u=b+a,\qquad v=c+a,\qquad m(x)=\one_{\{\text{exactly one of }u,v\text{ is zero}\}} .
 \]
-For each $a$, choose which digit agrees with $a$ and choose the other from three labels. Thus $m$ selects $4\cdot2\cdot3=24$ slots and has mean $3/8$. Multiplying all three digits by $\omega$ preserves the selection. In the dictionary of \repo{recursive-triforce-closure}{Proof 23} the opposite-pointing slots carry the torsion differences. This theorem concerns their locations. The values placed in those slots remain free.
+For each $a$, choose which digit agrees with $a$ and choose the other from three labels. Thus $m$ selects $4\cdot2\cdot3=24$ slots and has mean $3/8$. Multiplying all three digits by $\omega$ preserves the selection. We adopt the $A_4$-equivariant assignment of opposite-pointing slots to torsion differences from \repo{recursive-triforce-closure}{Proof 23, \emph{The connection dictionary}}. Proper rotations preserve the assignment. The unmodified $S_4$ action admits no such graded isomorphism. The 24 slot values remain free.
+
+For example, a transposition fixes two labels and hence four selected addresses. Its permutation matrix $T$ on $\mathbb R^4$ has trace two. On the torsion factor $\bigwedge^2\mathbb R^4$ the trace is $((\tr T)^2-\tr(T^2))/2=0$, hence the trace on $\mathbb R^4\otimes\bigwedge^2\mathbb R^4$ is zero too. The unequal traces obstruct the full permutation correspondence.
 
 For a nonzero linear form $\ell$ set $h_\ell(x)=4\one_{\ell(x)=0}-1$. Multiplying $\ell$ by a nonzero field scalar leaves $h_\ell$ unchanged. We use the raw comparisons before division by their lengths.
 
-\textbf{Five-contrast theorem.} The centred location mask has the following exact expansion:
+\textbf{Five-contrast theorem.} The centred location mask satisfies
 \[
 \boxed{\quad 8\big(m-\tfrac38\one\big)
  =h_u+h_v-\sum_{\lambda\in\F_4^\times}h_{u+\lambda v}.\quad}
@@ -59,6 +62,8 @@ $b\ne a$ & One, namely $a$ & $1/4$ & $-1/8$\\
 \end{tabular}
 \end{center}
 Every face has the same mean, so $P_1m=P_0m=3/8$ and $D_1m=0$. The last column gives $D_2m=h_u/8$. In particular the reflection $I-2D_2$ changes just this component of the centred mask. We still have to identify the remaining detail.
+
+\textbf{Pointing test.} Put $f=m-\tfrac38\one$. Let $J$ multiply by $1-2m$ and $\Pi$ project onto the invariant contrasts. Since $m^2=m$, $Jf=-m/4-3\one/8$. Hence $\Pi Jf=-f/4$. This eigenvalue rules out equality with the depth involution, whose eigenvalues are $\pm1$ (\repo{recursive-field-closure-response}{Proof 26, \emph{Inherited obstruction}}).
 \newpage
 \sub{3 \quad From two centre tests to five comparisons}
 Write $d(t)=4\one_{t=0}-1$. For two indicators $A,B$ the exactly-one rule is $A+B-2AB$. Substitution of $(1+d(u))/4$ and $(1+d(v))/4$ gives, in real arithmetic,
@@ -75,7 +80,7 @@ To check the basis, let $\chi(t)=(-1)^{\Tr_{\F_4/\F_2}(t)}$, where the field tra
 \[
 \sum_{k\in\F_4^\times}\chi(k\ell(x))=h_\ell(x).
 \]
-At zero all three terms are one. Otherwise multiplication permutes the nonzero letters, whose signs are $1,-1,-1$. Distinct scalar classes have disjoint sets of characters. Distinct characters are orthogonal since translating a nontrivial character by a point where it is negative reverses its sum. Each raw comparison therefore has squared norm $3\cdot64=192$. The 21 such sums span the 21-dimensional invariant contrast space of \repo{recursive-field-closure-response}{Proof 26}.
+At zero all three terms are one. Otherwise multiplication permutes the nonzero letters, whose signs are $1,-1,-1$. Two different linear forms differ by a surjection onto $\F_4$, hence attain a difference of trace one. Their characters differ there. Thus scalar classes give disjoint character triples. Distinct characters are orthogonal since translating a nontrivial character by a point where it is negative reverses its sum. Each raw comparison therefore has squared norm $3\cdot64=192$. The 21 such sums span the 21-dimensional invariant contrast space of \repo{recursive-field-closure-response}{Proof 26, Theorem 5}.
 
 The forms $u,v$ are independent. Every nonzero linear combination up to scale is one of $u,v,u+\lambda v$ for $\lambda\ne0$. Hence we have a full line in the projective plane of forms. Only $u$ ignores $c$, and it involves $b$. The other four involve $c$. Orthogonality now gives squared grade norms $0,192/64,4\cdot192/64$, whose sum $15$ agrees with $64(3/8)(5/8)$.\done
 
@@ -89,4 +94,14 @@ Removing the core leaves five disjoint sets of size 12. Together with the core t
  \boxed{64=4+2\cdot12+3\cdot12=4+24+36.}
 \]
 The two positive planes encode the locations with one centre visit. A cyclic ordering is unnecessary for this conclusion.
+\sub{5 \quad What one mask measures}
+\textbf{Corollary.} For $W_s=I+(s-1)D_2$ the grade norms of $f$ give the normalized signed reading
+\[
+ \frac{\langle f,W_s f\rangle}{\langle f,f\rangle}
+ =\frac{3s+12}{15}=\frac{s+4}{5}.
+\]
+Reversal gives $3/5$. The trace $17+4s$ uses a complete orthonormal basis. Chapter 6 asks which data a shifted mask can recover.
+
+\small\textbf{Context.} Character orthogonality is standard (A.~Terras, \emph{Fourier Analysis on Finite Groups and Applications}, 1999). The calculation here identifies the five terms and their signs for the specified centre rule.
+\sources
 \end{document}
