@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A signed Singer basis from the torsion mask},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Research draft}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad CHAPTER 6}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Research draft \quad / \quad Cyclic generation on 21 stations}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\titleline{A signed Singer basis from the torsion mask}
+Five comparisons locate the twenty-four opposite-pointing slots. If we shift that signed pattern round the twenty-one stations, can a field difference escape every reading?
+
+\sub{1 \quad Fix the station order}
+Use the convention of \repo{hadamard-gravity}{Proof 35, Lemmas 1 and 2}. In $\F_4$ let $\omega^2=\omega+1$ with $1+1=0$. A frequency $p$ defines $h_p(x)=4\one_{p^Tx=0}-1$ on the 64 addresses. Multiplying $p$ by a nonzero scalar preserves $h_p$. Set
+\[
+ L(a,b,c)=(\omega c,a+c,b+c),\quad p_j=L^j(1,0,0)^T,\quad h_j=h_{p_j}.
+\]
+The station index starts at zero. To check the period, the first three vectors are the coordinate basis and $L^3=L^2+L+\omega I$. Reduction gives
+\[
+ L^4=\omega^2L+\omega I,\qquad L^7=\omega(I+L^2),\qquad
+ L^{21}=(I+L^2)^3=I+L^2+L^4+L^6=\omega I .
+\]
+Neither $L^3$ nor $L^7$ preserves the starting line, excluding every proper divisor of 21. Thus these are all 21 projective directions. On functions the pullback $f(x)\mapsto f(L^Tx)$ sends $h_j$ to $h_{j+1}$. Write $Ce_j=e_{j+1\bmod21}$ for its action on station coordinates.
+
+\sub{2 \quad Locate the signed pattern}
+With $x=(a,b,c)$ put $u=b+a$, $v=c+a$. Let $m$ indicate that exactly one of $u,v$ is zero. The \repo{five-contrast-torsion}{five-contrast theorem} gives two positive forms $u,v$ and three negative forms $u+\lambda v$ for $\lambda\ne0$. Iterating $L$ gives the following representatives. The last column ignores an overall nonzero field multiplier.
+\begin{center}
+\begin{tabular}{rclc}
+\toprule
+Station & Frequency $p_j$ & Form up to scale & Sign\\
+\midrule
+7 & $(\omega,0,\omega)$ & $v$ & $+$\\
+14 & $(\omega,\omega,0)$ & $u$ & $+$\\
+9 & $(\omega^2,1,\omega)$ & $u+\omega v$ & $-$\\
+15 & $(0,\omega,\omega)$ & $u+v$ & $-$\\
+18 & $(\omega^2,\omega,1)$ & $u+\omega^2 v$ & $-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $U=[h_0,\ldots,h_{20}]$ and $q=e_7+e_{14}-e_9-e_{15}-e_{18}$. Then
+\[
+ 8m-3\one=Uq,\qquad U^TU=192I,\qquad
+ m-\tfrac38\one=\frac{U}{\sqrt{192}}\,(\sqrt3\,q).
+\]
+The integer column $q$ fixes the normalization for the determinant. The last equality gives the coordinates of the actual centred mask in the orthonormal basis.
+\newpage
+\sub{3 \quad The signed Singer basis theorem}
+\textbf{Theorem.} In the stated order and integer coordinates, the 21 columns
+$\mathcal B=[q,Cq,\ldots,C^{20}q]$ satisfy
+\[
+ \boxed{\det\mathcal B=-2^{19}.}
+\]
+Consequently the translates span the invariant contrast space and the squared singular values are $1,16,8,2$ with multiplicities $1,2,6,12$ respectively.
+
+\textit{Proof.} Since $C^je_0=e_j$ we have $\mathcal B=p(C)$, where
+\[
+ p(z)=z^7+z^{14}-z^9-z^{15}-z^{18}.
+\]
+For $z^{21}=1$ the vector with entries $z^{-j}$ is an eigenvector of $C$ with eigenvalue $z$. The 21 vectors are orthogonal by the finite geometric sum. Thus the determinant is the product of $p(z)$, and the squared singular values are $|p(z)|^2$.
+
+Write $t=z^7$, $w=z^3$. The map $z\mapsto(t,w)$ is injective since 7 and 3 are coprime. Counting shows that every cube root and seventh root occur together exactly once. Now
+\[
+ p(z)=A-B,\qquad A=t+t^2,\qquad B=w^3+w^5+w^6 .
+\]
+For each $w$, the three values of $A$ are $2,-1,-1$. At $w=1$, $B=3$, giving the three factors $-1,-4,-4$ and product $-16$.
+
+Take $w\ne1$. Negating $3,5,6$ modulo seven gives $4,2,1$. The two sets together cover every nonzero residue once. The six ordered differences between distinct members of $3,5,6$ also cover every nonzero residue once. Hence
+\[
+ B+\overline B=\sum_{j=1}^6 w^j=-1,\qquad
+ B\overline B=3+\sum_{j=1}^6 w^j=2 .
+\]
+Pair each $w$ with $\overline w$ at fixed real $A$. The product is $|A-B|^2=A^2+A+2$, giving $8,2,2$ for the three choices of $t$. Each of the three pairs of nontrivial seventh roots contributes $8\cdot2^2$. Multiplying by the first product gives
+\[
+ \det\mathcal B=-16(8\cdot2^2)^3=-2^{19}.
+\]
+The first three factors give squared magnitudes $1,16,16$. The six other $w$ each give $8,2,2$, as claimed.\done
+
+\sub{4 \quad What the detector distinguishes}
+For signed linear readings $y_j=\langle C^jq,x\rangle$ on a real station vector, $y=\mathcal B^Tx$ and $x=(\mathcal B^T)^{-1}y$. The adjugate formula gives dyadic coefficients. Squaring the readings would lose at least the distinction between $x$ and $-x$. The four-mark intensity scan of Proof 35 uses a different mask and observable.
+
+The five positions have all 20 nonzero ordered differences modulo 21 exactly once. That unsigned fact alone does not perform the signed determinant calculation. The theorem concerns controlled shifts of one probe. It requires no gains, equilibrium law or gravitational identification.
+\end{document}
