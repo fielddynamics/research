@@ -6,7 +6,7 @@
 
 ## When is a port hexagonal?
 
-The opening three-panel TikZ figure shows the two overlapping cube frames in registered position with the shared port marked in gold, the registered faces and the six sectors. For parallel frames of half-edge $3s$ with the selected opposite parities, the unique centre displacement is $2s(1,1,1)$. The tetrahedra meet at the aperture while the cube frames overlap in volume.
+The opening three-panel TikZ figure shows two complete dual-tetrahedral cells in a schematic exploded view with the shared port marked in gold, the registered faces and the six sectors. For parallel frames of half-edge $3s$ with the selected opposite parities, the unique centre displacement is $2s(1,1,1)$. The tetrahedra meet at the aperture while the cube frames overlap in volume.
 
 Two coplanar congruent equilateral faces sharing a centroid have a regular hexagonal intersection precisely at a relative rotation of 60 degrees modulo 120. The half-turn in Figure 1 of [Four-Port Field Closure and Triforce Coupling](../../research/four-port-triforce-closure/) meets this condition. The common solid of two concentric dual tetrahedra is an octahedron.
 

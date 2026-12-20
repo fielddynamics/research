@@ -29,62 +29,60 @@
 Which part of two opposing tetrahedral faces is shared? The answer depends on how the two cells meet along the $[111]$ axis.
 
 \begin{center}
-% Parallel oblique projection. The common face plane has one origin.
+% Exploded cell schematic. Each frame contains both parity tetrahedra.
 \definecolor{gold}{HTML}{A76303}
 \definecolor{honey}{HTML}{FFDB81}
+\definecolor{portblue}{HTML}{40689F}
 \begin{tikzpicture}[font=\small,line join=round,line cap=round,
- wire/.style={ink!32,line width=.5pt},
  first/.style={sea,line width=1.05pt},second/.style={rust,dashed,line width=1.05pt},
  dot/.style={circle,fill=black,inner sep=1.35pt}]
-\node[anchor=west,font=\sffamily\bfseries] at (-7.6,4.48){A\quad Two tetrahedra at the shared port};
-\begin{scope}[rotate=21,scale=.60]
-% Z is the signed [111] component. Project (X,Y,Z) to (.78 X + 1.55 Z,Y).
-\pgfmathsetmacro{\dax}{1.55*sqrt(3)}
-\pgfmathsetmacro{\rad}{sqrt(24)}
-\foreach \i/\ang in {1/90,2/210,3/330}{
- \coordinate (a\i) at ({.78*\rad*cos(\ang)},{\rad*sin(\ang)});
- \coordinate (b\i) at ({-.78*\rad*cos(\ang)},{-\rad*sin(\ang)});
+\node[anchor=west,font=\sffamily\bfseries] at (-7.65,4.8){A\quad The shared port};
+\foreach \sign in {-1,1}{
+\begin{scope}[shift={(\sign*3.45,\sign*1.76)}]
+\draw[ink!36,thin] (0,0) circle(3.46);
+\foreach \b in {1.25,2.65}{\draw[ink!15,very thin] (0,0) ellipse (\b cm and 3.46cm);}
+\draw[ink!18,thin] (0,0) ellipse (3.46cm and 1.06cm);
+\foreach \b in {-1,1}{\draw[ink!14,very thin] (0,\b*1.67) ellipse (2.98cm and .81cm);}
+% Orthographic cube, vertical third axis, viewing elevation 27 degrees.
+\pgfmathsetmacro{\w}{sqrt(2)*1.82}
+\pgfmathsetmacro{\v}{cos(27)*1.82}
+\pgfmathsetmacro{\h}{sin(27)*\w}
+\foreach \s/\k in {-1/d,1/u}{
+ \coordinate (\k L) at (-\w,\s*\v);
+ \coordinate (\k R) at (\w,\s*\v);
+ \coordinate (\k T) at (0,{\s*\v+\h});
+ \coordinate (\k F) at (0,{\s*\v-\h});
+ \draw[ink!52,thin] (\k L)--(\k T)--(\k R)--(\k F)--cycle;
 }
-\foreach \sign/\letter in {-1/A,1/B}{
- \begin{scope}[xshift=\sign*\dax cm]
- \coordinate (lo) at ({-3*\dax},0);
- \coordinate (hi) at ({3*\dax},0);
- \foreach \i/\ang in {1/90,2/210,3/330}{
-  \coordinate (m\i) at ({\dax+.78*\rad*cos(\ang)},{\rad*sin(\ang)});
-  \coordinate (n\i) at ({-\dax-.78*\rad*cos(\ang)},{-\rad*sin(\ang)});
- }
- \foreach \i/\j/\k in {1/2/3,2/3/1,3/1/2}{
-  \draw[wire] (hi)--(m\i)--(n\j)--(lo) (m\i)--(n\k);
- }
- \foreach \pt in {lo,hi,m1,m2,m3,n1,n2,n3}{\fill[ink!52] (\pt) circle(1.3pt);}
- \end{scope}
-}
-\coordinate (A) at ({-4*\dax},0);
-\coordinate (B) at ({4*\dax},0);
-\fill[sea,opacity=.08] (A)--(a1)--(a3)--cycle;
-\fill[rust,opacity=.08] (B)--(b1)--(b3)--cycle;
-\foreach \i in {1,2,3}{\draw[first] (A)--(a\i);\draw[second] (B)--(b\i);}
-\fill[sea!12] (a1)--(a2)--(a3)--cycle;
-\fill[rust!12] (b1)--(b2)--(b3)--cycle;
-\draw[first] (a1)--(a2)--(a3)--cycle;
-\draw[second] (b1)--(b2)--(b3)--cycle;
-\begin{scope}[xscale=.78]
-\filldraw[draw=gold,fill=honey,line width=1.35pt] (0:{sqrt(8)}) \foreach \a in {60,120,...,300}{--(\a:{sqrt(8)})}--cycle;
-\foreach \a in {0,60,...,300}{\fill[gold] (\a:{sqrt(8)}) circle(2.3pt);}
+\foreach \j in {T,L,R,F}{\draw[ink!45,thin] (u\j)--(d\j);}
+\fill[rust,opacity=.12] (uL)--(uR)--(dF)--cycle;
+\fill[rust,opacity=.12] (uL)--(dT)--(dF)--cycle;
+\fill[sea,opacity=.13] (uT)--(dL)--(dR)--cycle;
+\fill[sea,opacity=.13] (uT)--(uF)--(dR)--cycle;
+\draw[rust!78,densely dashed,thin] (uL)--(dT)--(uR) (dT)--(dF);
+\draw[rust,line width=1pt] (uL)--(uR)--(dF)--cycle;
+\draw[first] (uT)--(dL)--(dR)--cycle (uT)--(uF)--(dL) (uF)--(dR);
+\foreach \pt in {uT,uL,uR,uF,dT,dL,dR,dF}{\node[dot] at (\pt){};}
+\end{scope}}
+% The port is at the midpoint, with the same six intersections as panel B.
+\begin{scope}[rotate=27.03]
+\begin{scope}[xscale=.70]
+\pgfmathsetmacro{\rr}{2.22}
+\pgfmathsetmacro{\rh}{\rr/sqrt(3)}
+\foreach \a in {0,180}{
+\filldraw[fill=portblue!16,draw=portblue,line width=.8pt] (\a:\rr)--({\a+120}:\rr)--({\a+240}:\rr)--cycle;}
+\filldraw[draw=gold,fill=honey,line width=1.3pt] (30:\rh) \foreach \a in {90,150,...,330}{--(\a:\rh)}--cycle;
+\foreach \a in {30,90,...,330}{\fill[ink] (\a:\rh) circle(2pt);}
 \end{scope}
-\draw[ink,dash dot,->] (-12.0,0)--(12.0,0) node[right]{$[111]$};
-\foreach \pt in {A,B,a1,a2,a3,b1,b2,b3}{\node[dot] at (\pt){};}
-\fill[ink] (0,0) circle(2.6pt);
-\draw[ink,fill=white,line width=1pt] (-\dax,0) circle (4pt) node[below=3pt,xshift=-5pt]{$O_A$};
-\draw[ink,fill=white,line width=1pt] (\dax,0) circle (4pt) node[above=3pt,xshift=5pt]{$O_B$};
-\node at (0,1){\large $H$};
+\draw[ink,dash dot,thin,->] (-8.15,0)--(8.15,0) node[right]{$[111]$};
+\foreach \x in {-3.873,0,3.873}{\draw[fill=white,ink] (\x,0) circle(2pt);}
 \end{scope}
-\draw[gold,thick] (-.57,1.19)--(-2.55,2.98)--(-3.1,2.98) node[left,font=\sffamily\bfseries]{Port interface $H$};
-\node[sea,font=\sffamily\bfseries] at (-5.45,-3.8){Tetrahedron $A$};
-\node[rust,font=\sffamily\bfseries] at (5.45,3.8){Tetrahedron $B$};
-\draw[ink!25] (-7.6,-4.48)--(7.6,-4.48);
+\draw[gold,thick] (-.48,.88)--(-1.98,3.13)--(-2.6,3.13) node[left,font=\sffamily\bfseries]{Port interface $H$};
+\node[anchor=east,font=\sffamily\bfseries] at (-5.95,-4.66){Cell 1};
+\node[anchor=west,font=\sffamily\bfseries] at (5.95,4.66){Cell 2};
+\draw[ink!25] (-7.6,-5.51)--(7.6,-5.51);
 \foreach \shift/\id in {-3.8/0,3.8/1}{
-\begin{scope}[xshift=\shift cm,yshift=-8.38cm]
+\begin{scope}[xshift=\shift cm,yshift=-9.12cm,scale=.90]
 \ifnum\id=0
 \node[font=\sffamily\bfseries] at (0,3.35){B\quad Registered faces};
 \else
@@ -115,9 +113,7 @@ Which part of two opposing tetrahedral faces is shared? The answer depends on ho
 \end{scope}}
 \end{tikzpicture}
 \end{center}
-{\small\textbf{Figure 1.} The two tetrahedra meet on the gold hexagon $H$. Panel A shows the registered solids in oblique projection. The pale cube frames overlap. Panels B and C look straight down the port axis. The darker sector $rq$ contributes to the table in Proof 41.}
-\sub{Reading the figure}
-Proof 41 integrates the six sectors of the aperture. Returning each tip to its own tile gives the following matrices, with the central tile listed first.
+{\small\textbf{Figure 1.} Each cell contains both tetrahedra. A face from each cell contributes to the gold aperture $H$. Panel A separates the cells for clarity. The actual cube frames overlap as proved in Section 2. Panels B and C show the port face-on. Proof 41 integrates sectors such as $rq$ and returns each tip to its own tile.}
 \[
  G_{\rm sector}=\frac1{18}\mat{2&1\\1&4}
  \quad\Longrightarrow\quad
