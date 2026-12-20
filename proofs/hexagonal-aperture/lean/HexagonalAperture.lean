@@ -72,8 +72,13 @@ theorem face_metric : ∀ i j : Fin 3, i ≠ j → sqSide i j = 72 := by decide 
 -- d is the signed coordinate sum of an offset, w the apex weight,
 -- s positive. The opposite sum is -d.
 theorem support (s w d : Int) (hs : 0 < s) (hw : 0 ≤ w)
-    (h : d = -12*s*w) : d ≤ 0 ∧ -d ≥ 0 ∧ (d = 0 ↔ w = 0) := by
-  grind
+    (h : d = -(12*s*w)) : d ≤ 0 ∧ -d ≥ 0 ∧ (d = 0 ↔ w = 0) := by
+  by_cases hz : w = 0
+  · subst w
+    simp at h
+    omega
+  · have ht : 0 < 12*s*w := Int.mul_pos (by omega) (by omega)
+    omega
 
 theorem cube_interval (s x : Int) :
     ((-4*s ≤ x ∧ x ≤ 2*s) ∧ (-2*s ≤ x ∧ x ≤ 4*s)) ↔
