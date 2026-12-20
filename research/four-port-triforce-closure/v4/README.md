@@ -79,3 +79,5 @@ $$
 $$
 
 The ratio of circulating to central decay rates is $\ln(9/2)/\ln(9/5)\approx2.558883$. This is the real symmetric logarithm of the positive bond with the relaxation sign convention. It does not define a continuous evolution of the full signed, routed step.
+
+[Testing the dual-chamber wiring](wiring/) derives two candidate edge measurements and checks the signed cycle against the full tensor dynamics.

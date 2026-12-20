@@ -1,0 +1,10 @@
+Stations [0, 7, 14] compressed M and K Matrix([[5/9, 0, 0], [0, 11/81, 0], [0, 0, 11/81]]) Matrix([[0, 0, 0], [0, 0, 0], [0, 0, 2/3]])
+Balanced rows Matrix([[0, -1, 1], [1, -1, 0]])
+External coupling [(4, [0, 0, 7/81]), (8, [0, 7/81, 0]), (11, [0, 7/81, 0]), (16, [0, 0, 7/81])]
+External coupling [(4, [0, 0, -1/9]), (16, [0, 0, -1/9])]
+M common, K difference [13, 17, 21, 13] reverse [21, 17, 13, 21]
+Unequal amplitude ratio [13, 17 + (4*g**2 - 4)/(g**2 + 1), 21, 13]
+Unit port 0 [0, 1]
+Unit port 7 [-1, -1]
+Unit port 14 [1, 0]
+All geometry assertions passed

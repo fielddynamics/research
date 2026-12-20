@@ -1,0 +1,19 @@
+port 0 [0, -1] 13
+port 1 [2/9, 2/9] 17
+port 2 [-4/81, 0] 21
+port 3 [0, -8/729] 13
+port 4 [16/6561, 16/6561] 17
+port 5 [-32/59049, 0] 21
+port 6 [0, -64/531441] 13
+numerator, denominator, reference 0 1 2 [21, 13, 17]
+numerator, denominator, reference 0 2 1 [21, 17, 13]
+numerator, denominator, reference 1 0 2 [13, 21, 17]
+numerator, denominator, reference 1 2 0 [17, 21, 13]
+numerator, denominator, reference 2 0 1 [13, 17, 21]
+numerator, denominator, reference 2 1 0 [17, 13, 21]
+ideal signed [13.0, 17.0, 21.0, 13.0]
+seven common [13.0, 17.195073905802676, 18.616065721493282, 16.462603846182958]
+seven difference [13.0, 16.990221316782367, 17.315976711921923, 17.216564900820522]
+one coarse signed [13.0, 17.0, 17.117264985657975, 13.363736054840661]
+seven same side [13.0, 16.718677286960556, 16.983171854508075, 13.366775191874662]
+degree and gcd degree 42 0
