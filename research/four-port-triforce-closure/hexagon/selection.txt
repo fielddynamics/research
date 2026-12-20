@@ -1,0 +1,26 @@
+Orbit [0, 7, 14] M-balanced vertices [1, 4] K-balanced vertices [0, 3]
+Balanced references [0, 3] common label q on opposite faces
+Face factors 0 1 -1 signed read 13
+Face factors 1 -1 0 signed read 17
+Face factors 2 0 1 signed read 17
+Face factors 3 1 -1 signed read 13
+Seed [0, 1, 1] face signal [-1, 1/2, 1/2]
+edge 0 endpoint Gram [1, 0, 0, 1]
+edge 1 endpoint Gram [1, -1, -1, 2]
+edge 2 endpoint Gram [2, -2, -2, 2]
+edge 3 endpoint Gram [1, -1, -1, 2]
+edge 4 endpoint Gram [1, 0, 0, 1]
+edge 5 endpoint Gram [2, 0, 0, 0]
+edge 0 endpoint Gram [1, -1, -1, 2]
+edge 1 endpoint Gram [1, 0, 0, 1]
+edge 2 endpoint Gram [2, 0, 0, 0]
+edge 3 endpoint Gram [1, 0, 0, 1]
+edge 4 endpoint Gram [1, -1, -1, 2]
+edge 5 endpoint Gram [2, -2, -2, 2]
+Lossless candidates forward/reverse [0, 4] [1, 3]
+Conditional intersection with balanced pairs [0] [3]
+pair swap [17, 13, 17, 17]
+directed bias [13, 17, 21, 13]
+Local normalized biases -c -d c
+Calibrated endpoint, in-phase and quadrature biases c -c d -g
+All selection checks passed
