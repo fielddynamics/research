@@ -39,14 +39,18 @@ Which part of two opposing tetrahedral faces is shared? The answer depends on ho
 \node[anchor=west,font=\sffamily\bfseries] at (-7.65,4.8){A\quad The shared port};
 \foreach \sign in {-1,1}{
 \begin{scope}[shift={(\sign*3.45,\sign*1.76)}]
-\draw[ink!36,thin] (0,0) circle(3.46);
-\foreach \b in {1.25,2.65}{\draw[ink!15,very thin] (0,0) ellipse (\b cm and 3.46cm);}
-\draw[ink!18,thin] (0,0) ellipse (3.46cm and 1.06cm);
-\foreach \b in {-1,1}{\draw[ink!14,very thin] (0,\b*1.67) ellipse (2.98cm and .81cm);}
-% Orthographic cube, vertical third axis, viewing elevation 27 degrees.
-\pgfmathsetmacro{\w}{sqrt(2)*1.82}
-\pgfmathsetmacro{\v}{cos(27)*1.82}
+% Half-edge c. Circumradius sqrt(3)c, latitude radii sqrt(2)c at +/-c.
+\pgfmathsetmacro{\cc}{1.82}
+\pgfmathsetmacro{\rs}{sqrt(3)*\cc}
+\pgfmathsetmacro{\w}{sqrt(2)*\cc}
+\pgfmathsetmacro{\v}{cos(27)*\cc}
 \pgfmathsetmacro{\h}{sin(27)*\w}
+\draw[ink!48,line width=.55pt] (0,0) circle(\rs);
+\pgfmathsetmacro{\eqrad}{\rs*sin(27)}\draw[ink!24,thin] (0,0) ellipse (\rs cm and \eqrad cm);
+\foreach \s in {-1,1}{
+ \draw[ink!42,thin] (0,\s*\v) ellipse (\w cm and \h cm);
+ \draw[ink!19,thin] plot[domain=0:360,samples=120,variable=\t] ({\rs*cos(\t)*cos(45)},{\rs*(sin(\t)*cos(27)+\s*cos(\t)*sin(45)*sin(27))});
+}
 \foreach \s/\k in {-1/d,1/u}{
  \coordinate (\k L) at (-\w,\s*\v);
  \coordinate (\k R) at (\w,\s*\v);
@@ -66,18 +70,18 @@ Which part of two opposing tetrahedral faces is shared? The answer depends on ho
 \end{scope}}
 % The port is at the midpoint, with the same six intersections as panel B.
 \begin{scope}[rotate=27.03]
-\begin{scope}[xscale=.70]
-\pgfmathsetmacro{\rr}{2.22}
+\begin{scope}[rotate=-27.03]
+\pgfmathsetmacro{\rr}{2.12}
 \pgfmathsetmacro{\rh}{\rr/sqrt(3)}
-\foreach \a in {0,180}{
+\foreach \a in {90,270}{
 \filldraw[fill=portblue!16,draw=portblue,line width=.8pt] (\a:\rr)--({\a+120}:\rr)--({\a+240}:\rr)--cycle;}
-\filldraw[draw=gold,fill=honey,line width=1.3pt] (30:\rh) \foreach \a in {90,150,...,330}{--(\a:\rh)}--cycle;
-\foreach \a in {30,90,...,330}{\fill[ink] (\a:\rh) circle(2pt);}
+\filldraw[draw=gold,fill=honey,line width=1.3pt] (0:\rh) \foreach \a in {60,120,...,300}{--(\a:\rh)}--cycle;
+\foreach \a in {0,60,...,300}{\fill[ink] (\a:\rh) circle(2pt);}
 \end{scope}
 \draw[ink,dash dot,thin,->] (-8.15,0)--(8.15,0) node[right]{$[111]$};
 \foreach \x in {-3.873,0,3.873}{\draw[fill=white,ink] (\x,0) circle(2pt);}
 \end{scope}
-\draw[gold,thick] (-.48,.88)--(-1.98,3.13)--(-2.6,3.13) node[left,font=\sffamily\bfseries]{Port interface $H$};
+\draw[gold,thick] (-.25,1.05)--(-1.98,3.13)--(-2.6,3.13) node[left,font=\sffamily\bfseries]{Port interface $H$};
 \node[anchor=east,font=\sffamily\bfseries] at (-5.95,-4.66){Cell 1};
 \node[anchor=west,font=\sffamily\bfseries] at (5.95,4.66){Cell 2};
 \draw[ink!25] (-7.6,-5.51)--(7.6,-5.51);
@@ -113,7 +117,7 @@ Which part of two opposing tetrahedral faces is shared? The answer depends on ho
 \end{scope}}
 \end{tikzpicture}
 \end{center}
-{\small\textbf{Figure 1.} Each cell contains both tetrahedra. A face from each cell contributes to the gold aperture $H$. Panel A separates the cells for clarity. The actual cube frames overlap as proved in Section 2. Panels B and C show the port face-on. Proof 41 integrates sectors such as $rq$ and returns each tip to its own tile.}
+{\small\textbf{Figure 1.} Each cell contains both tetrahedra. A face from each cell contributes to the gold aperture $H$. Panel A separates the cells and turns the port face-on. Each field sphere passes through all eight cube corners. The actual cube frames overlap as proved in Section 2. Panels B and C show the port face-on. Proof 41 integrates sectors such as $rq$ and returns each tip to its own tile.}
 \[
  G_{\rm sector}=\frac1{18}\mat{2&1\\1&4}
  \quad\Longrightarrow\quad
