@@ -18,6 +18,10 @@ python v4.py > results.txt
 
 Use zero-based Chapter 6 indices, the central-zero tensor bond and the forward shift $Ce_i=e_{i+1}$. Frequencies are ordered by the chapter's map $L$, and the columns of the address matrix have squared norm 192. Dividing their Gram products by 192 gives the unit station convention.
 
+## Constitutive extension
+
+[The two-state response test](constitutive/) derives the signed trace, identifies the rank losses at equal occupancy and tests Green-function balance throughout the full bias interval. The [companion audit](constitutive/audit.md) covers the signed loops, projective flag and continuous exchange rates.
+
 ## Exact spectrum
 
 Let $T=C(I-2D_2)M$, $M=F^{\otimes 3}|_V$. The output gives the integer polynomial $p(z)=\det(zI-729T)$ in descending powers. Its 21 distinct roots divided by 729 are the exact step spectrum. Raise each to power 21 for the full circuit. The polynomial is irreducible over the rationals. The circuit characteristic polynomial is also square-free and the circuit matrix is nonsymmetric.

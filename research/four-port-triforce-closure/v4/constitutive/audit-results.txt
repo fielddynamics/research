@@ -1,0 +1,18 @@
+Gauge signs: [1, 1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, -1, 1, 1, 1, 1]
+Negative gauge stations: [2, 3, 4, 15, 16]
+Unsigned and signed two-step traces: 46463/531441 -19309/531441
+Negative two-step loops: [(5, 16), (15, 16), (16, 17)]
+Step count 1 characteristic gcd: 1 traces: 0.152263374486 0.152263374486
+Step count 21 characteristic gcd: 1 traces: 5.73704165309e-12 -3.68752184575e-13
+Loop magnitude on each edge for general a,b: 2*a*b + b**2
+Flag intersection: [[], [14], [7, 9, 15, 18]]
+Original, reflected, rebased counts: Counter({0: 40, 1: 24}) Counter({1/4: 48, 5/4: 12, -3/4: 4}) Counter({0: 48, 1: 12, -1: 4})
+Central, circulating, multiplicity: [(0, 2, 6), (0, 3, 2), (1, 0, 3), (1, 2, 6), (2, 0, 3), (3, 0, 1)]
+mean amplitude rate 2.652499136739351
+q(1) 0.004966706803555499
+inverse 201.3406547944673
+tau* 0.9274731876207872
+unit-duration reduction (%) 7.252681237921278
+relative excess vs target (%) 7.819828470218438
+Unsigned minus signed two-step trace: 4*b*(2*a + b)*(2*a**2 + 2*a*b + 5*b**2)
+All checks passed.

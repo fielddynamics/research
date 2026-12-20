@@ -15,6 +15,7 @@ Research notes on tetrahedral quadrature, the Chapter 5 connection addresses, th
 7. [Physical response and two-stage Hadamard reflections](response-law/README.md). Four diagrams, the passive junction model, all 21 gains, the signed circuit tests and a separate comparison with hexagram coordinates.
 8. [v4 spectrum, reconstruction and Gram versus tensor sectors](v4/README.md). Exact period projectors, sector intersections, damped modes, bond generators and both detector inverses.
 9. [Chapter 6 highlight equation and v4 test](highlight/README.md). The diagonal return identity, the condition for a 17/13 trace ratio and the response to each of the 21 shifted torsion masks.
+10. [Testing the two-state constitutive law in v4](v4/constitutive/). Signed traces, transition ranks, the interval test for 17/13 and the gauge, flag and dissipation audit.
 
 Related work includes [the four-port model](../four-port-field-model/), [the Hadamard circuit](../../proofs/hadamard-gravity/), [the mountain scale](../../proofs/sst-mountain-scale/) and [the gravitational calibration](../g_from_topology/).
 
