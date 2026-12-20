@@ -1,0 +1,6 @@
+name = "frobenius_closure_cost"
+defaultTargets = ["FrobeniusClosureCost"]
+
+# Lean core only: the finite checks need no Mathlib.
+[[lean_lib]]
+name = "FrobeniusClosureCost"

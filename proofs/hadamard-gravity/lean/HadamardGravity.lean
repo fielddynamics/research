@@ -522,6 +522,18 @@ theorem one_loop_order (a b : Int) :
     (Dual.mul (Dual.mul ⟨1, a⟩ ⟨1, a⟩) ⟨1, -b⟩) = ⟨1, 2 * a - b⟩ := by
   simp only [Dual.mul, Dual.mk.injEq]; constructor <;> omega
 
+/-- Proof 36 uses the lift before quotienting by the three scalars. -/
+theorem liftedPeriod :
+    Lpow 63 v0 = v0 ∧ (∀ i : Fin 62, Lpow (i.val+1) v0 ≠ v0) := by
+  decide +kernel
+
+/-- In the projective cycle every norm bucket contains three stations.
+    The scalar copies i, i+21 and i+42 have the same ninth power. -/
+theorem normBuckets :
+    (∀ g : Fin 7, ((List.finRange 21).filter (fun i => i.val % 7 == g.val)).length = 3) ∧
+    (∀ i : Fin 21, ∀ k : Fin 3, (9 * (i.val + 21*k.val)) % 63 = 9*i.val % 63) := by
+  decide +kernel
+
 end HadamardGravity
 
 #print axioms HadamardGravity.intensity_of_return
@@ -583,3 +595,6 @@ end HadamardGravity
 #print axioms HadamardGravity.scan_invertible
 #print axioms HadamardGravity.missed_change
 #print axioms HadamardGravity.one_loop_order
+
+#print axioms HadamardGravity.liftedPeriod
+#print axioms HadamardGravity.normBuckets
