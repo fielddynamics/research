@@ -1,6 +1,6 @@
 # GFD proof and research dependencies
 
-The [machine-readable manifest](dag_manifest.json) records 72 nodes and 140 dependencies across seven tiers. It includes 39 proof packages, eight earlier algebraic bridges and eight research results. The catalog counts 2,615 primary checks and 609 supplementary checks (568 in Proof 26, 20 in Proof 35 and 21 in Proof 39). Only the flywheel AQUAL draft remains outside the graph.
+The [machine-readable manifest](dag_manifest.json) records 75 nodes and 149 dependencies across seven tiers. It includes 42 proof packages, eight earlier algebraic bridges and eight research results. The catalog counts 2,696 primary checks and 609 supplementary checks (568 in Proof 26, 20 in Proof 35 and 21 in Proof 39). Only the flywheel AQUAL draft remains outside the graph.
 
 ## Cycle and closure cost
 
@@ -29,6 +29,16 @@ These tier 3 results carry status [T]. Proof 37 derives the trace directly from 
 | [41 · Boundary reflections and transmission](triforce-transmission/) | P40, P37 | 34 | [Pairings, sector assembly, modes and local readings](triforce-transmission/LEAN_AUDIT.md) |
 
 Proof 23 supplies the midpoint tiles. Proof 40 specifies their registration. Proof 41 uses Proof 37 only to interpret the measured imbalance as a signed trace. Both tier 3 packages have status [T+L] and independent Lean builds.
+
+## From the record to the response
+
+| Proof | Direct inputs | Counted checks | Lean scope |
+|---|---|---|---|
+| [42 · Directional registration](hadamard-collective-drive/) | P04, P27, P37 | 21 | [CollectiveDrive](hadamard-collective-drive/LEAN_AUDIT.md) |
+| [43 · Field stiffness](vacancy-field-stiffness/) | P08, P27, P42 | 23 | [FieldStiffness](vacancy-field-stiffness/LEAN_AUDIT.md) |
+| [44 · Vacancy laws](open-bound-vacancy/) | P42, P43, B1 | 37 | [BoundVacancy](open-bound-vacancy/LEAN_AUDIT.md) |
+
+The dependencies describe mathematical inputs. The three Lean modules build independently. Proof 42 takes the scalar magnitude before averaging. Proof 43 assumes unit field work. Proof 44 compares occupancy work with the B1 correction convention. The second vacancy factor from Paper XIII is a hypothesis. Its nuclear applications remain exploratory.
 
 ## Research results
 
@@ -84,6 +94,15 @@ flowchart TD
     P23 --> P40["Proof 40 · Hexagonal aperture"]
     P40 --> P41["Proof 41 · Boundary reflections and transmission"]
     P37 --> P41
+    P04 --> P42["Proof 42 · Directional registration"]
+    P27 --> P42
+    P37 --> P42
+    P08 --> P43["Proof 43 · Field stiffness"]
+    P27 --> P43
+    P42 --> P43
+    P42 --> P44["Proof 44 · Vacancy laws"]
+    P43 --> P44
+    B1 --> P44
 ~~~
 
 From the repository root, run:

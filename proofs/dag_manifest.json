@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.3.0",
+  "schema_version": "1.4.0",
   "framework": "Gravity Field Dynamics (GFD)",
   "author": "Stephen Nelson",
   "orcid": "0009-0008-6190-3269",
@@ -8,13 +8,13 @@
     "flywheel-aqual"
   ],
   "expected_totals": {
-    "proof_packages": 39,
-    "primary_checks": 2615,
+    "proof_packages": 42,
+    "primary_checks": 2696,
     "appendix_checks": 609,
-    "lean_formalisations": 25,
+    "lean_formalisations": 28,
     "algebraic_bridges": 8,
-    "nodes": 72,
-    "edges": 140,
+    "nodes": 75,
+    "edges": 149,
     "research_results": 8
   },
   "status_hierarchy": {
@@ -1096,6 +1096,84 @@
         "proofs/triforce-transmission/lean/TriforceTransmission.lean",
         "proofs/triforce-transmission/verification.txt",
         "proofs/triforce-transmission/verify.py"
+      ]
+    },
+    {
+      "id": "P42_hadamard_collective_drive",
+      "tier": 3,
+      "kind": "proof",
+      "folder": "hadamard-collective-drive",
+      "title": "From the Hadamard record to the collective drive",
+      "status": "T+L",
+      "checks": 21,
+      "lean": true,
+      "lean_module": "CollectiveDrive",
+      "lean_imports": [],
+      "depends_on": [
+        "P04_hadamard_frame",
+        "P27_collective_settlement",
+        "P37_nested_hadamard_reflection"
+      ],
+      "notes": "The four face sums recover three directions. Averaging over the common turn first retains just one. A counterexample shows why the magnitude must be read before averaging.",
+      "artifacts": [
+        "proofs/hadamard-collective-drive/proof.tex",
+        "proofs/hadamard-collective-drive/proof.pdf",
+        "proofs/hadamard-collective-drive/LEAN_AUDIT.md",
+        "proofs/hadamard-collective-drive/lean/CollectiveDrive.lean",
+        "proofs/hadamard-collective-drive/verification.txt",
+        "proofs/hadamard-collective-drive/verify.py"
+      ]
+    },
+    {
+      "id": "P43_vacancy_field_stiffness",
+      "tier": 4,
+      "kind": "proof",
+      "folder": "vacancy-field-stiffness",
+      "title": "Vacancy energy, field stiffness and the deep-field limit",
+      "status": "T+L",
+      "checks": 23,
+      "lean": true,
+      "lean_module": "FieldStiffness",
+      "lean_imports": [],
+      "depends_on": [
+        "P08_aqual_functional",
+        "P27_collective_settlement",
+        "P42_hadamard_collective_drive"
+      ],
+      "notes": "Linear field work and shared vacancy fix the normalized AQUAL energy. Internal response and flux have complementary stiffnesses. Spherical flux gives the finite-radius velocity law.",
+      "artifacts": [
+        "proofs/vacancy-field-stiffness/proof.tex",
+        "proofs/vacancy-field-stiffness/proof.pdf",
+        "proofs/vacancy-field-stiffness/LEAN_AUDIT.md",
+        "proofs/vacancy-field-stiffness/lean/FieldStiffness.lean",
+        "proofs/vacancy-field-stiffness/verification.txt",
+        "proofs/vacancy-field-stiffness/verify.py"
+      ]
+    },
+    {
+      "id": "P44_open_bound_vacancy",
+      "tier": 4,
+      "kind": "proof",
+      "folder": "open-bound-vacancy",
+      "title": "Open and bound vacancy laws",
+      "status": "T+L",
+      "checks": 37,
+      "lean": true,
+      "lean_module": "BoundVacancy",
+      "lean_imports": [],
+      "depends_on": [
+        "P42_hadamard_collective_drive",
+        "P43_vacancy_field_stiffness",
+        "B1_regime_duality_fenchel"
+      ],
+      "notes": "An extra vacancy factor changes the equilibrium and the saturation rate. The work variable determines which cost and flux accompany the same bound law.",
+      "artifacts": [
+        "proofs/open-bound-vacancy/proof.tex",
+        "proofs/open-bound-vacancy/proof.pdf",
+        "proofs/open-bound-vacancy/LEAN_AUDIT.md",
+        "proofs/open-bound-vacancy/lean/BoundVacancy.lean",
+        "proofs/open-bound-vacancy/verification.txt",
+        "proofs/open-bound-vacancy/verify.py"
       ]
     },
     {
