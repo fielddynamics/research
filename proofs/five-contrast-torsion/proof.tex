@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Five contrasts locate the torsion addresses},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Research draft}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad CHAPTER 5}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Research draft \quad / \quad The five-contrast location mask}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\titleline{Five contrasts locate the torsion addresses}
+On face $a$ a child labelled $a$ is central and reverses the pointing of its parent. The address $001$ visits the centre once. Its neighbour $023$ never does. Can the same simple test be written in the invariant Hadamard comparisons of Chapter 4?
+
+\sub{1 \quad Which addresses are selected?}
+Use $X=\F_4^3$ and real functions on $X$ with the counting inner product. In the four-element field $1+1=0$ and $\omega^2=\omega+1$. For an address $x=(a,b,c)$ put
+\[
+ u=b+a,\qquad v=c+a,\qquad m(x)=\one_{\{\text{exactly one of }u,v\text{ is zero}\}} .
+\]
+For each $a$, choose which digit agrees with $a$ and choose the other from three labels. Thus $m$ selects $4\cdot2\cdot3=24$ slots and has mean $3/8$. Multiplying all three digits by $\omega$ preserves the selection. In the dictionary of \repo{recursive-triforce-closure}{Proof 23} the opposite-pointing slots carry the torsion differences. This theorem concerns their locations. The values placed in those slots remain free.
+
+For a nonzero linear form $\ell$ set $h_\ell(x)=4\one_{\ell(x)=0}-1$. Multiplying $\ell$ by a nonzero field scalar leaves $h_\ell$ unchanged. We use the raw comparisons before division by their lengths.
+
+\textbf{Five-contrast theorem.} The centred location mask has the following exact expansion:
+\[
+\boxed{\quad 8\big(m-\tfrac38\one\big)
+ =h_u+h_v-\sum_{\lambda\in\F_4^\times}h_{u+\lambda v}.\quad}
+\]
+These five directions form one projective line. Their signed support has zero face, one channel and four subchannel comparisons. In counting measure the squared norms of the three detail projections of $m$ are $0,3,12$.
+
+\sub{2 \quad First find the single channel comparison}
+\textit{Proof.} Use the prefix averages $P_j$ and their differences $D_j=P_j-P_{j-1}$ from the \repo{nested-hadamard-reflection}{nested reflection lemma}. Fix $a$ and $b$ and let the last digit vary.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Prefix & Selected values of $c$ & $P_2m$ & $D_2m=P_2m-3/8$\\
+\midrule
+$b=a$ & Three, all except $a$ & $3/4$ & $3/8$\\
+$b\ne a$ & One, namely $a$ & $1/4$ & $-1/8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every face has the same mean, so $P_1m=P_0m=3/8$ and $D_1m=0$. The last column gives $D_2m=h_u/8$. In particular the reflection $I-2D_2$ changes just this component of the centred mask. We still have to identify the remaining detail.
+\newpage
+\sub{3 \quad From two centre tests to five comparisons}
+Write $d(t)=4\one_{t=0}-1$. For two indicators $A,B$ the exactly-one rule is $A+B-2AB$. Substitution of $(1+d(u))/4$ and $(1+d(v))/4$ gives, in real arithmetic,
+\[
+8m-3=d(u)+d(v)-d(u)d(v).
+\]
+The product has an unexpectedly short expansion:
+\[
+d(u)d(v)=\sum_{\lambda\in\F_4^\times}d(u+\lambda v).
+\]
+If $u=v=0$ both sides are 9. If exactly one vanishes both are $-3$. Otherwise exactly one nonzero $\lambda$ makes $u+\lambda v=0$, so the sum is $3-1-1=1$, as required. This proves the displayed mask identity.
+
+To check the basis, let $\chi(t)=(-1)^{\Tr_{\F_4/\F_2}(t)}$, where the field trace is $t+t^2$. The three nonzero scalar multiples of $\ell$ give
+\[
+\sum_{k\in\F_4^\times}\chi(k\ell(x))=h_\ell(x).
+\]
+At zero all three terms are one. Otherwise multiplication permutes the nonzero letters, whose signs are $1,-1,-1$. Distinct scalar classes have disjoint sets of characters. Distinct characters are orthogonal since translating a nontrivial character by a point where it is negative reverses its sum. Each raw comparison therefore has squared norm $3\cdot64=192$. The 21 such sums span the 21-dimensional invariant contrast space of \repo{recursive-field-closure-response}{Proof 26}.
+
+The forms $u,v$ are independent. Every nonzero linear combination up to scale is one of $u,v,u+\lambda v$ for $\lambda\ne0$. Hence we have a full line in the projective plane of forms. Only $u$ ignores $c$, and it involves $b$. The other four involve $c$. Orthogonality now gives squared grade norms $0,192/64,4\cdot192/64$, whose sum $15$ agrees with $64(3/8)(5/8)$.\done
+
+\sub{4 \quad A second count from the common core}
+The five kernels each have 16 addresses. Any two distinct forms on this line span the same plane of forms, so the corresponding kernels intersect exactly at
+\[
+ u=v=0,\qquad \ell_{\rm core}=\{000,111,222,333\}.
+\]
+Removing the core leaves five disjoint sets of size 12. Together with the core they exhaust $X$. On the core the mask vanishes. On either of the two positive punctured planes it is one. On each negative punctured plane it is zero. Thus
+\[
+ \boxed{64=4+2\cdot12+3\cdot12=4+24+36.}
+\]
+The two positive planes encode the locations with one centre visit. A cyclic ordering is unnecessary for this conclusion.
+\end{document}
