@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Proof 43 - Vacancy energy, field stiffness and the deep-field limit},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 43}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad FIELD RESPONSE}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Proof 43 \quad / \quad Field stiffness}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\Large #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\begin{document}\color{ink}
+\titleline{Proof 43\enspace /\enspace Vacancy energy, field stiffness and the deep-field limit}
+A local reading fixes a fraction. To weigh matter inside a surface we need a flux. We derive that flux by first accounting for the work of the internal response, then varying the potential. Two different derivatives appear along the way.
+
+\sub{1 \quad Work and the cost of occupancy}
+Let $a_0,G>0$. Use the registration of Proof 42 with $u=\nabla\Phi/a_0$, $x=|u|$, and $z=Tu$. In the zero-sum face space write $q=Tp$ and $b=|p|=|q|<1$. Assume the collective law $q=(1-b)z$ of Proof 27 for every drive. Make a further work assumption. The dimensionless density before settlement is
+\[
+ H(u,p)=\half |u|^2-u\cdot p+W(|p|),\qquad W(0)=0 .
+\]
+Assume $W$ continuous at zero and differentiable on $(0,1)$. We require the specified response to minimize $H$. This convention fixes the unit coefficient of field work.
+
+\textbf{Theorem 1.} The only such cost is $W(b)=-b-\ln(1-b)$. The minimizer and reduced energy are
+\[
+ p_*=\frac{u}{1+x},\qquad
+ E(x)=\min_p H(u,p)=\frac{x^2}{2}-x+\ln(1+x).
+\]
+\textbf{Proof.} At fixed positive $x,b$, Cauchy--Schwarz selects $p=bu/x$. Differentiation along this ray gives $W'(b)=x$ at the specified balance $b=x/(1+x)$. Every interior occupancy occurs, hence
+\[
+ W'(b)=\frac{b}{1-b},\qquad W''(b)=\frac{1}{(1-b)^2}>0.
+\]
+Integration and normalization give the stated $W$. It diverges at the upper endpoint. Strict convexity along the ray gives the unique minimum. At $x=0$ the increasing cost selects $p=0$. Substitution uses $(1+x)b=x$ and gives $E$. \done
+
+\sub{2 \quad The normalization of AQUAL}
+Set $y=x^2$. With $\mu(x)=x/(1+x)$ we obtain the kinetic function of Proof 8,
+\[
+ F(y)=2E(\sqrt y)=y-2\sqrt y+2\ln(1+\sqrt y),\qquad
+ F'(y)=\mu(\sqrt y).
+\]
+Indeed $E'(x)=x^2/(1+x)$, and $0\le E(x)\le x^3/3$ gives the right derivative zero for $F$ at zero. In physical units the two conventions agree exactly,
+\[
+ \boxed{\frac{a_0^2}{4\pi G} E(x)=\frac{a_0^2}{8\pi G} F(x^2).}
+\]
+This calculation fixes the relative factor of two given the field normalization. It does not determine $G$ or $a_0$.
+
+\newpage
+\sub{3 \quad Which response is stiff?}
+\textbf{Theorem 2.} The gradient in $u$ of $E(|u|)$ is the dimensionless flux $j=u-p_*=\mu(x)u$. At $x>0$ its derivative and that of the internal response have the following eigenvalues.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Derivative & Transverse (twice) & Longitudinal (once)\\
+\midrule
+$D p_*$ & $1/(1+x)$ & $1/(1+x)^2$\\[3pt]
+$D j$ & $x/(1+x)$ & $x(x+2)/(1+x)^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Proof.} For $n=u/x$ differentiation gives $D(f(x)u)=fI+xf'nn^T$. Insert $f=(1+x)^{-1}$ and subtract from $I$ for the flux. At the origin $|j|\le x^2$, so $Dj(0)=0$ and $Dp_*(0)=I$. The table extends continuously. At unit drive both transverse entries equal $1/2$, while the longitudinal entries are $1/4$ and $3/4$. \done
+
+\textbf{Corollary.} The energy is strictly convex in the gradient. Along a line of nonzero velocity its second derivative is positive except possibly at one crossing of zero. Integrating gives a strictly increasing first derivative. The smallest flux eigenvalue tends to zero at weak drive, so no global positive lower ellipticity bound holds.
+
+\sub{4 \quad Varying the potential}
+On a bounded connected smooth domain $\Omega\subset\mathbb R^3$, fix the boundary potential and take smooth density $\rho$. For smooth trial fields define
+\[
+ I[\Phi]=\int_\Omega\left[\frac{a_0^2}{4\pi G}E(|\nabla\Phi|/a_0)+\rho\Phi\right]d^3r .
+\]
+The source convention corresponds to acceleration $-\nabla\Phi$. For smooth variations $h$ vanishing on the boundary the chain rule gives
+\[
+ \delta I[h]=\int_\Omega
+ \left[\frac{\mu(x)}{4\pi G}\nabla\Phi\cdot\nabla h+\rho h\right]d^3r .
+\]
+Integration by parts and arbitrary compactly supported tests imply
+\[
+ \boxed{\nabla\cdot(\mu(|\nabla\Phi|/a_0)\nabla\Phi)=4\pi G\rho .}
+\]
+Conversely a smooth solution is stationary. Strict convexity gives at most one such solution since equal gradients differ by a constant fixed by the trace. Existence and regularity are separate questions. The quadratic term already occurs once in $H$.
+
+\newpage
+\sub{5 \quad The weak-field equation in three dimensions}
+\textbf{Theorem 3.} In the deep-field limit the leading gradient energy is cubic and scale invariant in three dimensions. For the full law an isolated spherical exterior of finite positive mass $M$ has asymptotic circular speed satisfying $v_\infty^4=GMa_0$.
+
+\textbf{Proof.} The identity $E'(t)=t^2-t^3/(1+t)$ yields explicit control,
+\[
+ 0\le x^3/3-E(x)=\int_0^x \frac{t^3}{1+t}\,dt\le x^4/4 .
+\]
+Also $|j-xu|=x^3/(1+x)$. The leading physical density and its stationary equation are therefore
+\[
+ \frac{|\nabla\Phi|^3}{12\pi Ga_0},\qquad
+ \nabla\cdot(|\nabla\Phi|\nabla\Phi)=4\pi Ga_0\rho .
+\]
+This is the $p=3$ Laplacian. Under $\Phi_\lambda(r)=\Phi(r/\lambda)$ on $\lambda\Omega$, $\lambda>0$, the gradient cube contributes $\lambda^{-3}$ and the volume contributes $\lambda^3$. The source integral also agrees if $\rho_\lambda(r)=\lambda^{-3}\rho(r/\lambda)$. This is a statement about the leading functional on rescaled domains. It requires no finite total energy at infinity.
+
+For the full equation assume spherical symmetry, no external field, and a compact source enclosed inside radius $R$. Integrate over the ball of radius $r>R$. Its outward flux is positive, so $g=\partial_r\Phi>0$ and
+\[
+ r^2\mu(g/a_0)g=GM,\qquad
+ g^2=\frac{GM}{r^2}(a_0+g).
+\]
+The positive root $g=(g_N+\sqrt{g_N^2+4a_0g_N})/2$, $g_N=GM/r^2$, tends to zero. In the circular-orbit prescription $v^2=rg$ this gives the exact finite-radius identity
+\[
+ \boxed{v^4=GM(a_0+g)\ \longrightarrow\ GMa_0.}
+\]
+No substitution of an asymptotic equation into the finite-radius flux was needed. \done
+
+\textbf{Scope.} A flat asymptote alone does not select the entire interpolation. For example $x/\sqrt{1+x^2}$ has the same leading weak-field term and the same high-field limit. Disc geometry, a background field and the range of applicability of a scalar potential require independent analysis.
+
+\textbf{Sources.} Proofs 8, 27 and 42. The variational framework is that of Bekenstein and Milgrom, \emph{Astrophysical Journal} 286 (1984), 7--14, doi:10.1086/162570.
+\end{document}
