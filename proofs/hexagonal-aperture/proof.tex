@@ -26,57 +26,65 @@
 \newcommand{\Tr}{\mathrm{Tr}}
 \begin{document}\color{ink}
 \titleline{Proof 40\enspace /\enspace The hexagonal aperture between dual tetrahedral faces}
-A triangle faces its inverted copy. Which part of the face can transmit by direct overlap? The answer depends on how the two faces meet. We first fix the plane and registration. Only then do we subdivide either face.
+Which part of two opposing tetrahedral faces is shared? The answer depends on how the two cells meet along the $[111]$ axis.
 
 \begin{center}
-% Axial coordinate Z along [111], in-plane X along [1,-1,0], Y along [1,1,-2].
-% Orthographic screen coordinates (cos(30) Z + sin(30) X, Y), s=1.
-\begin{tikzpicture}[font=\small, line join=round,line cap=round,
-  wire/.style={ink!58,line width=.45pt},
-  first/.style={sea,line width=1pt},second/.style={rust,dashed,line width=1pt},
-  dot/.style={circle,fill=black,inner sep=1.55pt}]
-\node[anchor=west,font=\sffamily\bfseries] at (-7.6,3.25){A\quad Cube frames and face-on aperture};
+% Parallel oblique projection. The common face plane has one origin.
+\definecolor{gold}{HTML}{A76303}
+\definecolor{honey}{HTML}{FFDB81}
+\begin{tikzpicture}[font=\small,line join=round,line cap=round,
+ wire/.style={ink!32,line width=.5pt},
+ first/.style={sea,line width=1.05pt},second/.style={rust,dashed,line width=1.05pt},
+ dot/.style={circle,fill=black,inner sep=1.35pt}]
+\node[anchor=west,font=\sffamily\bfseries] at (-7.6,4.48){A\quad Two tetrahedra at the shared port};
+\begin{scope}[rotate=21,scale=.60]
+% Z is the signed [111] component. Project (X,Y,Z) to (.78 X + 1.55 Z,Y).
+\pgfmathsetmacro{\dax}{1.55*sqrt(3)}
 \pgfmathsetmacro{\rad}{sqrt(24)}
-\foreach \k in {-1,1}{
-  \draw[ink!55,dash dot] (\k*7.65,0)--(\k*2.6,0);
+\foreach \i/\ang in {1/90,2/210,3/330}{
+ \coordinate (a\i) at ({.78*\rad*cos(\ang)},{\rad*sin(\ang)});
+ \coordinate (b\i) at ({-.78*\rad*cos(\ang)},{-\rad*sin(\ang)});
 }
-\foreach \side/\name/\sty in {-1/A/first,1/B/second}{
- \begin{scope}[xshift=\side*5.36cm,scale=.48]
- \coordinate (lo) at (-4.5,0);
- \coordinate (hi) at (4.5,0);
+\foreach \sign/\letter in {-1/A,1/B}{
+ \begin{scope}[xshift=\sign*\dax cm]
+ \coordinate (lo) at ({-3*\dax},0);
+ \coordinate (hi) at ({3*\dax},0);
  \foreach \i/\ang in {1/90,2/210,3/330}{
-  \coordinate (a\i) at ({1.5+.5*\rad*cos(\ang)},{\rad*sin(\ang)});
-  \coordinate (b\i) at ({-1.5-.5*\rad*cos(\ang)},{-\rad*sin(\ang)});
+  \coordinate (m\i) at ({\dax+.78*\rad*cos(\ang)},{\rad*sin(\ang)});
+  \coordinate (n\i) at ({-\dax-.78*\rad*cos(\ang)},{-\rad*sin(\ang)});
  }
  \foreach \i/\j/\k in {1/2/3,2/3/1,3/1/2}{
-  \draw[wire] (hi)--(a\i)--(b\j)--(lo) (a\i)--(b\k);
+  \draw[wire] (hi)--(m\i)--(n\j)--(lo) (m\i)--(n\k);
  }
- \ifnum\side=-1 \def\face{a}\def\apex{lo}\def\shade{sea}
- \else \def\face{b}\def\apex{hi}\def\shade{rust}\fi
- \fill[\shade,opacity=.11] (\face1)--(\face2)--(\face3)--cycle;
- \foreach \i in {1,2,3}{\draw[\sty] (\apex)--(\face\i);}
- \draw[\sty] (\face1)--(\face2)--(\face3)--cycle;
- \foreach \pt in {lo,hi,a1,a2,a3,b1,b2,b3}{\node[dot] at (\pt){};}
- \draw[fill=white] (0,0) circle(3pt);
- \node[below=3pt,fill=white,inner sep=1pt] at (0,0){$O_{\name}$};
+ \foreach \pt in {lo,hi,m1,m2,m3,n1,n2,n3}{\fill[ink!52] (\pt) circle(1.3pt);}
  \end{scope}
 }
-% Separate face-on detail. Both in-plane directions share the same unit.
-\def\Rport{2.55}
-\pgfmathsetmacro{\Hport}{\Rport/sqrt(3)}
-\fill[sea!8] (90:\Rport)--(210:\Rport)--(330:\Rport)--cycle;
-\fill[rust!9] (270:\Rport)--(30:\Rport)--(150:\Rport)--cycle;
-\fill[sea!25] (0:\Hport) \foreach \a in {60,120,...,300}{--(\a:\Hport)}--cycle;
-\draw[first] (90:\Rport)--(210:\Rport)--(330:\Rport)--cycle;
-\draw[second] (270:\Rport)--(30:\Rport)--(150:\Rport)--cycle;
-\foreach \a in {0,60,...,300}{\node[dot] at (\a:\Hport){};}
-\node[font=\Large] at (0,0){$H$};
-\node[font=\sffamily\bfseries,sea] at (-5.36,-2.98){Frame $A$};
-\node[font=\sffamily\bfseries] at (0,-2.98){Plane $\Pi$ along $[111]$};
-\node[font=\sffamily\bfseries,rust] at (5.36,-2.98){Frame $B$};
-\draw[ink!25] (-7.6,-3.35)--(7.6,-3.35);
+\coordinate (A) at ({-4*\dax},0);
+\coordinate (B) at ({4*\dax},0);
+\fill[sea,opacity=.08] (A)--(a1)--(a3)--cycle;
+\fill[rust,opacity=.08] (B)--(b1)--(b3)--cycle;
+\foreach \i in {1,2,3}{\draw[first] (A)--(a\i);\draw[second] (B)--(b\i);}
+\fill[sea!12] (a1)--(a2)--(a3)--cycle;
+\fill[rust!12] (b1)--(b2)--(b3)--cycle;
+\draw[first] (a1)--(a2)--(a3)--cycle;
+\draw[second] (b1)--(b2)--(b3)--cycle;
+\begin{scope}[xscale=.78]
+\filldraw[draw=gold,fill=honey,line width=1.35pt] (0:{sqrt(8)}) \foreach \a in {60,120,...,300}{--(\a:{sqrt(8)})}--cycle;
+\foreach \a in {0,60,...,300}{\fill[gold] (\a:{sqrt(8)}) circle(2.3pt);}
+\end{scope}
+\draw[ink,dash dot,->] (-12.0,0)--(12.0,0) node[right]{$[111]$};
+\foreach \pt in {A,B,a1,a2,a3,b1,b2,b3}{\node[dot] at (\pt){};}
+\fill[ink] (0,0) circle(2.6pt);
+\draw[ink,fill=white,line width=1pt] (-\dax,0) circle (4pt) node[below=3pt,xshift=-5pt]{$O_A$};
+\draw[ink,fill=white,line width=1pt] (\dax,0) circle (4pt) node[above=3pt,xshift=5pt]{$O_B$};
+\node at (0,1){\large $H$};
+\end{scope}
+\draw[gold,thick] (-.57,1.19)--(-2.55,2.98)--(-3.1,2.98) node[left,font=\sffamily\bfseries]{Port interface $H$};
+\node[sea,font=\sffamily\bfseries] at (-5.45,-3.8){Tetrahedron $A$};
+\node[rust,font=\sffamily\bfseries] at (5.45,3.8){Tetrahedron $B$};
+\draw[ink!25] (-7.6,-4.48)--(7.6,-4.48);
 \foreach \shift/\id in {-3.8/0,3.8/1}{
-\begin{scope}[xshift=\shift cm,yshift=-7.25cm]
+\begin{scope}[xshift=\shift cm,yshift=-8.38cm]
 \ifnum\id=0
 \node[font=\sffamily\bfseries] at (0,3.35){B\quad Registered faces};
 \else
@@ -85,7 +93,7 @@ A triangle faces its inverted copy. Which part of the face can transmit by direc
 \fill[sea!9] (90:2.8)--(210:2.8)--(330:2.8)--cycle;
 \fill[rust!10] (270:2.8)--(30:2.8)--(150:2.8)--cycle;
 \pgfmathsetmacro{\hRad}{2.8/sqrt(3)}
-\fill[sea!20] (0:\hRad) \foreach \a in {60,120,...,300}{--(\a:\hRad)}--cycle;
+\fill[honey!70] (0:\hRad) \foreach \a in {60,120,...,300}{--(\a:\hRad)}--cycle;
 \draw[first] (90:2.8)--(210:2.8)--(330:2.8)--cycle;
 \draw[second] (270:2.8)--(30:2.8)--(150:2.8)--cycle;
 \ifnum\id=0
@@ -96,20 +104,20 @@ A triangle faces its inverted copy. Which part of the face can transmit by direc
 \foreach \a/\lab in {90/p,210/q,330/r}{\node[sea] at (\a:2.25){$\lab$};}
 \node at (0,-3.28){$|H|/|A|=2/3$};
 \else
-\fill[sea!45] (0,0)--(-30:1.4)--(0:\hRad)--(30:1.4)--cycle;
+\fill[gold!55] (0,0)--(-30:1.4)--(0:\hRad)--(30:1.4)--cycle;
 \foreach \a in {30,90,...,330}{\draw[ink,thin,dotted] (0,0)--(\a:1.4);}
 \draw[first,thin] (270:1.4)--(30:1.4)--(150:1.4)--cycle;
 \draw[second,thin] (90:1.4)--(210:1.4)--(330:1.4)--cycle;
 \draw[<-] (0.95,0)--(2.2,0) node[right]{$rq$};
-\node at (0,2.04){\small tip};
+\node at (0,2.04){\scriptsize tip};
 \node at (0,-3.28){$|\text{tip}|/|\text{lateral tile}|=4/9$};
 \fi
 \end{scope}}
 \end{tikzpicture}
 \end{center}
-{\small\textbf{Figure 1.} Solid teal and dashed rust mark the two selected tetrahedra. Panel A separates the two frames and shows a face-on detail of the aperture between them. Panels B and C use this same face-on view. Each black point in B labels a pair of lateral tiles. The dotted radii in C divide the aperture into six sectors. The shaded sector $rq$ contributes to the transmission table of Proof 41.}
+{\small\textbf{Figure 1.} The two tetrahedra meet on the gold hexagon $H$. Panel A shows the registered solids in oblique projection. The pale cube frames overlap. Panels B and C look straight down the port axis. The darker sector $rq$ contributes to the table in Proof 41.}
 \sub{Reading the figure}
-The cube edges set the coordinate frame. The selected face in each frame has three lateral tiles and one central tile. With the central tile first, Proof 41 integrates the six sectors and assumes that each uncovered tip returns to its own tile. Its result is
+Proof 41 integrates the six sectors of the aperture. Returning each tip to its own tile gives the following matrices, with the central tile listed first.
 \[
  G_{\rm sector}=\frac1{18}\mat{2&1\\1&4}
  \quad\Longrightarrow\quad
