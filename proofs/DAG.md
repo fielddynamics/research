@@ -1,6 +1,6 @@
 # GFD proof and research dependencies
 
-The [machine-readable manifest](dag_manifest.json) records 65 nodes and 127 dependencies across seven tiers. It includes 32 proof packages, eight earlier algebraic bridges, and eight research results added in December 2026. The verifier also checks the separate unregistered_folders list against disk. The index includes Proofs 35 and 36 and the unnumbered flywheel AQUAL draft outside this graph. Registration requires removing the folder from that list and reviewing its node and dependencies. The proof totals of 2,357 primary and 568 appendix checks are catalog metadata.
+The [machine-readable manifest](dag_manifest.json) records 65 nodes and 127 dependencies across seven tiers. It includes 32 proof packages, eight earlier algebraic bridges, and eight research results added in December 2026. The verifier also checks the separate unregistered_folders list against disk. The index also includes Proofs 35 and 36, the flywheel AQUAL draft and the following unnumbered work outside the graph. [From channel averages to the coupling polynomial](nested-hadamard-reflection/). Registration requires removing the folder from that list and reviewing its node and dependencies. The proof totals of 2,357 primary and 568 appendix checks are catalog metadata.
 
 | Research result | Evidence |
 | --- | --- |
