@@ -94,3 +94,7 @@ python drive.py
 ```
 
 Compare [exact output](exact.txt) and [numerical output](numerical.txt). The scripts import the repository model and six-port differences. The [ensemble calculations](ensembles.md) give the controls and their assumptions.
+
+## Follow-up experiments
+
+[Cluster controls](cluster/) · [Dual-chamber coupling and memory](cluster/duality.md) · [Singer redistribution and the stationary AQUAL criterion](cluster/singer.md)

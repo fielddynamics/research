@@ -20,6 +20,7 @@ Research notes on tetrahedral quadrature, the Chapter 5 connection addresses, th
 12. [Hexagonal boundary and chamber polarization](hexagon/). Six-sector integration, exchange symmetry, all six local references, the lossless detector test, and exact bond and Floquet checks.
 13. [Logarithmic vacancy cost and AQUAL](hexagon/vacancy/). A conditional statistical derivation, a closed-system counterexample, the angular frame and field energy, and finite-reservoir tests.
 14. [Does the 64-address field supply the reservoir?](hexagon/reservoir/). Exact dipole overlaps, seven-pair stationarity, Gaussian drive, fixed-energy controls and AQUAL normalization.
+15. [Cluster, dual-chamber and Singer equilibrium tests](hexagon/reservoir/cluster/). Microscopic swaps, complementary coupling, memory and the stationary AQUAL criterion.
 
 Related work includes [the four-port model](../four-port-field-model/), [the Hadamard circuit](../../proofs/hadamard-gravity/), [the mountain scale](../../proofs/sst-mountain-scale/) and [the gravitational calibration](../g_from_topology/).
 

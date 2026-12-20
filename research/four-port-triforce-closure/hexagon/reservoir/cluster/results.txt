@@ -1,0 +1,16 @@
+sphere 4 0.3068528194400547 0.31303528549933146 0.2759383390336896
+sphere 21 0.005179699337754307 0.4743645133480926 0.26205255486227047
+sphere 42 0.0012098358305680026 0.4876546096507387 0.2560085956568265
+sphere 63 0.0005260230276802058 0.4918699723744844 0.2539956154326393
+sphere 126 0.00012869091162338517 0.49598393890182857 0.2519915085246129
+sphere 189 5.678896071964652e-05 0.49733333394497015 0.2513261072378375
+swap orbit [(Fraction(0, 1), 1536), (Fraction(1, 27), 8568), (Fraction(1, 9), 2592), (Fraction(7, 27), 288), (Fraction(1, 3), 408), (Fraction(13, 27), 432)]
+{'step': 'CM', 'cells': 1, 'mixing': 0, 'drive': 'white', 'N_PR': np.float64(10.340703180657677), 'small': np.float64(1.0004765801411968), 'large': np.float64(1.0007681670165745), 'KL': 5.633535899682748e-17, 'b1': np.float64(0.5000000026536616), 'Hparallel1': np.float64(0.24999999867316924)}
+{'step': 'CM', 'cells': 1, 'mixing': 0, 'drive': 'circulation', 'N_PR': np.float64(7.0031410054296135), 'small': np.float64(0.22269424863765194), 'large': np.float64(0.6674201516602399), 'KL': 0.006427811537435943, 'b1': np.float64(0.533280423725494), 'Hparallel1': np.float64(0.23557496134394987)}
+{'step': 'CM', 'cells': 1, 'mixing': 0, 'drive': 'balanced', 'N_PR': np.float64(10.5), 'small': np.float64(0.9999999999999977), 'large': np.float64(0.9999999999999993), 'KL': 0.0, 'b1': np.float64(0.5), 'Hparallel1': np.float64(0.25)}
+{'step': 'CM', 'cells': 2, 'mixing': 0.5, 'drive': 'white', 'N_PR': np.float64(20.808734374231967), 'small': np.float64(1.000297412505499), 'large': np.float64(1.0004786023510845), 'KL': 8.407202927007794e-18, 'b1': np.float64(0.5000000010251343), 'Hparallel1': np.float64(0.24999999948743284)}
+{'step': 'CM', 'cells': 2, 'mixing': 0.5, 'drive': 'circulation', 'N_PR': np.float64(14.003863674733102), 'small': np.float64(0.22251720562488447), 'large': np.float64(0.667137518342314), 'KL': 0.006434706103540982, 'b1': np.float64(0.5333002437243021), 'Hparallel1': np.float64(0.2355676906020448)}
+{'step': 'CM', 'cells': 2, 'mixing': 0.5, 'drive': 'balanced', 'N_PR': np.float64(21.000000000000004), 'small': np.float64(0.9999999999999998), 'large': np.float64(1.0000000000000013), 'KL': 0.0, 'b1': np.float64(0.5), 'Hparallel1': np.float64(0.25)}
+{'step': 'CM', 'cells': 3, 'mixing': 0.5, 'drive': 'white', 'N_PR': np.float64(31.292086466079763), 'small': np.float64(1.0002376870046905), 'large': np.float64(1.0003820837514943), 'KL': 3.3921998874822303e-18, 'b1': np.float64(0.500000000651172), 'Hparallel1': np.float64(0.24999999967441405)}
+{'step': 'CM', 'cells': 3, 'mixing': 0.5, 'drive': 'circulation', 'N_PR': np.float64(21.004587563240158), 'small': np.float64(0.22245819128729352), 'large': np.float64(0.6670433072363378), 'KL': 0.0064370071197912115, 'b1': np.float64(0.5333068565009265), 'Hparallel1': np.float64(0.23556526512948345)}
+{'step': 'CM', 'cells': 3, 'mixing': 0.5, 'drive': 'balanced', 'N_PR': np.float64(31.499999999999993), 'small': np.float64(0.9999999999999981), 'large': np.float64(1.000000000000001), 'KL': 0.0, 'b1': np.float64(0.5), 'Hparallel1': np.float64(0.24999999999999997)}
