@@ -1,0 +1,35 @@
+test_01_regular_hexagon (test_port.Geometry.test_01_regular_hexagon) ... ok
+test_02_uniform_offset_is_invisible (test_port.Geometry.test_02_uniform_offset_is_invisible) ... ok
+test_03_pairing_involutions (test_port.Geometry.test_03_pairing_involutions) ... ok
+test_04_two_opposite_three_cycles (test_port.Geometry.test_04_two_opposite_three_cycles) ... ok
+test_05_midcycle_escape_from_initial_plane (test_port.Geometry.test_05_midcycle_escape_from_initial_plane) ... ok
+test_06_face_exchange_reverses_time (test_port.Geometry.test_06_face_exchange_reverses_time) ... ok
+test_07_face_averages (test_port.Geometry.test_07_face_averages) ... ok
+test_08_global_exchange_readout (test_port.Geometry.test_08_global_exchange_readout) ... ok
+test_21_phase_only_reciprocal_pairs (test_port.PhysicalPerturbations.test_21_phase_only_reciprocal_pairs) ... ok
+test_22_phase_delays_preserve_power_sequence (test_port.PhysicalPerturbations.test_22_phase_delays_preserve_power_sequence) ... ok
+test_23_loss_before_receiver (test_port.PhysicalPerturbations.test_23_loss_before_receiver) ... ok
+test_24_loss_at_receiver (test_port.PhysicalPerturbations.test_24_loss_at_receiver) ... ok
+test_25_nonreciprocal_phase_splits_return (test_port.PhysicalPerturbations.test_25_nonreciprocal_phase_splits_return) ... ok
+test_26_spring_is_unitary_for_real_frequency (test_port.PhysicalPerturbations.test_26_spring_is_unitary_for_real_frequency) ... ok
+test_27_spring_modal_scattering (test_port.PhysicalPerturbations.test_27_spring_modal_scattering) ... ok
+test_28_frequency_detunes_first_two_readings (test_port.PhysicalPerturbations.test_28_frequency_detunes_first_two_readings) ... ok
+test_29_half_power_frequency_breaks_closure (test_port.PhysicalPerturbations.test_29_half_power_frequency_breaks_closure) ... ok
+test_30_no_finite_positive_frequency_full_state_identity (test_port.PhysicalPerturbations.test_30_no_finite_positive_frequency_full_state_identity) ... ok
+test_09_incident_wave_is_the_partner_output (test_port.TravelingWaves.test_09_incident_wave_is_the_partner_output) ... ok
+test_10_all_six_physical_sites (test_port.TravelingWaves.test_10_all_six_physical_sites) ... ok
+test_11_changing_last_face (test_port.TravelingWaves.test_11_changing_last_face) ... ok
+test_12_balanced_port_candidates_without_cycle_fit (test_port.TravelingWaves.test_12_balanced_port_candidates_without_cycle_fit) ... ok
+test_13_symbolic_middle_balance_and_endpoints (test_port.TravelingWaves.test_13_symbolic_middle_balance_and_endpoints) ... ok
+test_14_dark_before_cancellation (test_port.TravelingWaves.test_14_dark_before_cancellation) ... ok
+test_15_complex_power_and_direction_reversal (test_port.TravelingWaves.test_15_complex_power_and_direction_reversal) ... ok
+test_16_complex_pressure_flow_identity (test_port.TravelingWaves.test_16_complex_pressure_flow_identity) ... ok
+test_17_chamber_wave_basis_matters (test_port.TravelingWaves.test_17_chamber_wave_basis_matters) ... ok
+test_18_opposite_signed_flux_at_partner_site (test_port.TravelingWaves.test_18_opposite_signed_flux_at_partner_site) ... ok
+test_19_energy_per_site_over_cycle (test_port.TravelingWaves.test_19_energy_per_site_over_cycle) ... ok
+test_20_alternate_seed_orientation (test_port.TravelingWaves.test_20_alternate_seed_orientation) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 3.731s
+
+OK

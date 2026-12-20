@@ -6,6 +6,8 @@ The [balanced measurement criterion](../v4/wiring/) does identify station 7 as a
 
 [Geometry and six-sector integration](hex-boundary/) · [All six readings, bond rates, Floquet polynomials and dual filter](verification.md) · [Selection checks](selection.py) · [Exact output](selection.txt)
 
+[Directional power and 30 tests](flux/) · [Can the power ratio determine acceleration?](flux/acceleration.md)
+
 ## 1. Boundary and symmetry
 
 Use the two concentric, coplanar, half-turned congruent triangular faces of the [original proposal](../). The shared hexagon has area $2/3$ of a face. In three dimensions, literal face contact of two regular tetrahedra of circumradius $\rho$ requires centre spacing $2\rho/3$ along their common face normal and the assumed relative twist. A projected aperture requires its own propagation model. In cube coordinates with tetrahedral vertices at alternating $(\pm1,\pm1,\pm1)$, the recentered face along a body diagonal has vertices given by permutations of $(-4/3,2/3,2/3)$. Intersecting with its negative gives the six permutations of $(2/3,0,-2/3)$.

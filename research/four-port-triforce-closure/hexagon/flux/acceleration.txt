@@ -1,0 +1,13 @@
+gradient to incident/outgoing, up to common factor Matrix([[1/2, sqrt(3)/2], [1, 0]])
+fixed g, unit direction [1, 0] power ratio 1/4
+fixed g, unit direction [1/2, sqrt(3)/2] power ratio 4
+fixed g, unit direction [sqrt(3)/2, -1/2] power ratio 0
+Arbitrary positive ratio at fixed gradient magnitude verified
+Cycle energies equal at all six sites, each Gram matrix is D.T D / 2
+n 1 share at twice a0 2/3 d(mu) / d(log g) at balance 1/4
+n 2 share at twice a0 4/5 d(mu) / d(log g) at balance 1/2
+Conditional ensemble, step 0 ratio c*g/V0 signed response (13*V0 + 21*c*g)/(V0 + c*g)
+Conditional ensemble, step 1 ratio 1 signed response 17
+Conditional ensemble, step 2 ratio V0/(c*g) signed response (21*V0 + 13*c*g)/(V0 + c*g)
+Required coefficients for linear odds [-c, a - d, b]
+Acceleration audit passed
