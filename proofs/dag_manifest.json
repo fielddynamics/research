@@ -10,7 +10,7 @@
   "expected_totals": {
     "proof_packages": 42,
     "primary_checks": 2730,
-    "appendix_checks": 609,
+    "appendix_checks": 618,
     "lean_formalisations": 28,
     "algebraic_bridges": 8,
     "nodes": 75,
@@ -1012,6 +1012,7 @@
       "title": "Five contrasts locate the torsion addresses",
       "status": "T",
       "checks": 31,
+      "appendix_checks": 9,
       "lean": false,
       "depends_on": [
         "P23_triforce_closure",
@@ -1022,7 +1023,9 @@
         "proofs/five-contrast-torsion/proof.tex",
         "proofs/five-contrast-torsion/proof.pdf",
         "proofs/five-contrast-torsion/verify.py",
-        "proofs/five-contrast-torsion/verification.txt"
+        "proofs/five-contrast-torsion/verification.txt",
+        "proofs/five-contrast-torsion/verify_masks.py",
+        "proofs/five-contrast-torsion/verification-masks.txt"
       ]
     },
     {

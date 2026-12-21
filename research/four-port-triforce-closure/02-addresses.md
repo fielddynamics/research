@@ -85,3 +85,13 @@ The determinant gives $|\det T|^2=2.33737\times10^{-20}$. Its 21st root is $0.11
 One could route the orthogonal eigenmodes to recover a serial product, but that changes which patterns the switch visits. A physical proposal would have to explain that routing and rederive the response weights. A direct test in the original basis is to excite station 0 and measure stations 2, 8 and 11 before switching. This model predicts amplitude $1/9$ at each.
 
 **Sources.** Chapter 5 dictionary, [Proof 35 at the reviewed revision](https://github.com/fielddynamics/research/blob/38152b2225cb14138971237a96acc20c3f2b0544/proofs/hadamard-gravity/proof.tex), and the supplied *Four-Port Field Closure* summary, pp. 8–9.
+
+## 4. A reflected example on the same five stations
+
+Keep the face-relative order of Section 2, but reflect each uncovered tip into its own tile. Call this last-digit operation $B$. The constant survives and the mean no longer exchanges amplitude with station 7. There is still mixing within a quartet.
+
+Set $u=a+b$, $v=a+c$. At fixed $a,b$, the three fine patterns $h_9,h_{15},h_{18}$ are $d(u+\lambda v)$ as $\lambda$ runs through the nonzero field elements, with $d(t)=4[t=0]-1$. Each has zero mean over $v$. Its value at $v=0$ is $d(u)$, so its projection onto the central contrast $d(v)$ is $d(u)d(v)/3$. By the five-mark identity this is $(h_9+h_{15}+h_{18})/3$. The [reflected eigenvalues](04-closure.md) are $5/9$ on that direction and $2/9$ on its lateral complement. Hence
+$$
+ B h_9=\frac29 h_9+\frac19(h_9+h_{15}+h_{18}).
+$$
+By contrast $B h_{14}=h_{14}$ and $B h_7=5h_7/9$. The [direct calculation](verify_reflected_station.py) constructs the stations independently and compares all 64 entries. This example assumes one reflected bond per prefix, with no switch or mixing between prefixes. It does not address every possible three-level interface.

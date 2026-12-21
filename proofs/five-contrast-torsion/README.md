@@ -22,6 +22,12 @@ For $f=m-\tfrac38\mathbf1$ the normalized reading is $\langle f,W_s f\rangle/\|f
 
 The labels $0,1,2,3$ encode $0,1,\omega,\omega^2$. We use the graded connection dictionary of Proof 23 under proper tetrahedral rotations. A transposition fixes four selected positions and has trace zero on the torsion representation. This rules out the same dictionary under the unmodified full permutation action.
 
+## Why the same fraction survives a change of places
+
+Section 6 proves that every binary mask of 24 addresses invariant under simultaneous proper rotations has the same three squared grade norms. The ten possible supports all give $3/5$. Their values can still differ. Setting only the centre-first family to one and centring the record gives $-5/13$ at reversal.
+
+[The orbit verifier](verify_masks.py) enumerates the invariant sets and applies the prefix projections directly. Its [nine supplementary checks](verification-masks.txt) include a counterexample with only a single axis fixed. No new Lean formalisation is claimed.
+
 ## Prior results and scope
 
 Start with [the prefix averages](../nested-hadamard-reflection/). [Proof 23](../recursive-triforce-closure/lean/RecursiveTriforceClosure.lean) defines `evenPoint` and proves `pointing_counts`. [Proof 26](../recursive-field-closure-response/lean/RecursiveFieldClosureResponse.lean) gives `orbit_sum_values` and `orbit_sum_plane`. [Proof 35](../hadamard-gravity/lean/HadamardGravity.lean) gives `lemma1_triple_sums` and `lemma1_orthogonal` with squared norm 192. This paper derives the signed mask before choosing any station order.
@@ -34,6 +40,7 @@ Use the Python 3 standard library and a LaTeX distribution with pdfLaTeX, Latin 
 
 ```sh
 python verify.py
+python verify_masks.py
 latexmk -pdf -interaction=nonstopmode -halt-on-error proof.tex
 ```
 

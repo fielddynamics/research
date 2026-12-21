@@ -272,7 +272,7 @@ For formal verification, select a proof marked **+ Lean** in the [proof index](p
 |---|---:|
 | Registered proof packages | 42 |
 | Primary checks in those packages | 2,730 |
-| Supplementary checks in those packages | 609 |
+| Supplementary checks in those packages | 618 |
 | Lean 4 formalisations | 28 |
 
 [All verification commands and validation suites](RESEARCH_INDEX.md#verification) · [Companion computational model](https://github.com/fielddynamics/dfp-gravity-field-model)

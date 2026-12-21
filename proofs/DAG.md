@@ -1,6 +1,6 @@
 # GFD proof and research dependencies
 
-The [machine-readable manifest](dag_manifest.json) records 75 nodes and 149 dependencies across seven tiers. It includes 42 proof packages, eight earlier algebraic bridges and eight research results. The catalog counts 2,730 primary checks and 609 supplementary checks (568 in Proof 26, 20 in Proof 35 and 21 in Proof 39). Only the flywheel AQUAL draft remains outside the graph.
+The [machine-readable manifest](dag_manifest.json) records 75 nodes and 149 dependencies across seven tiers. It includes 42 proof packages, eight earlier algebraic bridges and eight research results. The catalog counts 2,730 primary checks and 618 supplementary checks (568 in Proof 26, 20 in Proof 35, 9 in Proof 38 and 21 in Proof 39). Only the flywheel AQUAL draft remains outside the graph.
 
 ## Cycle and closure cost
 

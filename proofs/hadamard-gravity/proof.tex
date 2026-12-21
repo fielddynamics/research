@@ -288,5 +288,5 @@ in the same units. This is $12.13$ parts per million below the recommended value
 
 \textbf{Dependencies.} \repo{hadamard-cube-frame}{Proof 4} supplies the frame, \repo{g-null-rotation}{Proof 12} the triangular factorization used in the companion notes, \repo{recursive-field-closure-response}{Proof 26} (Theorems 3--8 and 11) the scalar model and \repo{hadamard-vortex-return}{Proof 31} (\S5) the wiring. For the cycle see J. Singer, \emph{A theorem in finite projective geometry and some applications to number theory}, Trans.\ Amer.\ Math.\ Soc. \textbf{43} (1938), 377--385.
 
-\textbf{Reproduction.} The verification scripts at \url{https://github.com/fielddynamics/research/tree/main/proofs/hadamard-gravity} run 86 checks. They use SymPy to verify finite algebra, counterexamples and the conditional energy formula. The physical hypotheses remain open. No Lean formalization is included.
+\textbf{Reproduction.} The verification scripts at \url{https://github.com/fielddynamics/research/tree/main/proofs/hadamard-gravity} run 86 checks. They use SymPy to verify finite algebra, counterexamples and the conditional energy formula. The physical hypotheses remain open. Lean verifies the finite circuit, slope and scan identities and the first-order expansion. The variational argument in Theorem 4 and the numerical comparison lie outside that formalisation.
 \end{document}

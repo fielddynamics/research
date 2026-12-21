@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr,needspace}
 \usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Proof 38 - Five contrasts locate the torsion addresses},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 38}}
@@ -14,7 +14,7 @@
 \fancyfoot[R]{\sffamily\small\color{sea}\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
 \newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\Large #1\par}\smallskip}
-\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\sub}[1]{\par\Needspace{5\baselineskip}\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
 \newcommand{\one}{\mathbf 1}
 \newcommand{\diag}{\operatorname{diag}}
 \newcommand{\tr}{\operatorname{tr}}
@@ -101,6 +101,26 @@ The two positive planes encode the locations with one centre visit. A cyclic ord
  =\frac{3s+12}{15}=\frac{s+4}{5}.
 \]
 Reversal gives $3/5$. The trace $17+4s$ uses a complete orthonormal basis. Chapter 6 asks which data a shifted mask can recover.
+
+\sub{6 \quad How much depends on the choice of places?}
+\textbf{Corollary (rotation-invariant masks).}
+Let $M\subset X$ have 24 elements and be invariant under every even permutation of the four labels applied simultaneously to all three digits. Put $f_M=\one_M-\tfrac38\one$. For the same prefix grades and counting inner product,
+\[
+ (\|D_1 f_M\|^2,\|D_2 f_M\|^2,\|D_3 f_M\|^2)=(0,3,12).
+\]
+Thus every such mask gives $(4+s)/5$ under the normalised reading of Section 5, and $3/5$ at reversal.
+
+\textbf{Proof.} The four constant triples form one orbit. Any other triple contains two distinct labels. An even permutation fixing both must fix the remaining two as well. Hence the other 60 addresses form five orbits of size 12. An invariant set of size 24 must be the union of two of these five orbits. There are ten choices.
+
+Each orbit of size 12 contributes three addresses to each face by transitivity. Every face therefore has mean $6/16=3/8$, so $D_1f_M=0$. On face $a$, the orbit $b=a\ne c$ fills three places in the central channel. Each of the other four orbits contributes one place to each outer channel, since a third-turn fixing $a$ cycles the three outer labels.
+
+With the central channel first, the channel means are therefore
+\[
+ (3/4,1/4,1/4,1/4)\quad\text{or}\quad(0,1/2,1/2,1/2).
+\]
+Subtracting the face mean gives opposite vectors, $\pm(3,-1,-1,-1)/8$. Each entry repeats four times on each of four faces. Thus $\|D_2f_M\|^2=4\cdot4\cdot12/64=3$. Since $\|f_M\|^2=64(3/8)(5/8)=15$, orthogonality leaves 12 for $D_3$. Section 5 now gives the reading.\done
+
+\textbf{Scope.} Reassigning the differences within the original graded dictionary leaves the mask unchanged. The count above even allows other supports that need not preserve pointing. It applies to unit occupancy. For example, write ones only at the twelve centre-first positions $b=a\ne c$ and zero elsewhere. The face means are $3/16$ and the channel means are $(3/4,0,0,0)$. After centring, the total squared length is $39/4$ and the channel part contributes $27/4$. Reversal then reads $1-2(27/39)=-5/13$.
 
 \small\textbf{Context.} Character orthogonality is standard (A.~Terras, \emph{Fourier Analysis on Finite Groups and Applications}, 1999). The calculation here identifies the five terms and their signs for the specified centre rule.
 \sources
