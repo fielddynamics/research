@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.4.0",
+  "schema_version": "1.5.0",
   "framework": "Gravity Field Dynamics (GFD)",
   "author": "Stephen Nelson",
   "orcid": "0009-0008-6190-3269",
@@ -8,13 +8,13 @@
     "flywheel-aqual"
   ],
   "expected_totals": {
-    "proof_packages": 42,
-    "primary_checks": 2730,
-    "appendix_checks": 618,
-    "lean_formalisations": 28,
+    "proof_packages": 46,
+    "primary_checks": 2865,
+    "appendix_checks": 625,
+    "lean_formalisations": 32,
     "algebraic_bridges": 8,
-    "nodes": 75,
-    "edges": 149,
+    "nodes": 79,
+    "edges": 158,
     "research_results": 8
   },
   "status_hierarchy": {
@@ -925,8 +925,14 @@
         "proofs/shell-reflection-obstruction/verify_shell_reflection_obstruction.py",
         "proofs/shell-reflection-obstruction/iopjournal.cls",
         "proofs/shell-reflection-obstruction/masses.csv",
-        "proofs/shell-reflection-obstruction/verify_output.txt"
-      ]
+        "proofs/shell-reflection-obstruction/verify_output.txt",
+        "proofs/shell-reflection-obstruction/reconstruction.pdf",
+        "proofs/shell-reflection-obstruction/reconstruction.tex",
+        "proofs/shell-reflection-obstruction/verify_reconstruction.py",
+        "proofs/shell-reflection-obstruction/reconstruction-checks.txt",
+        "proofs/shell-reflection-obstruction/lean/GridInverse.lean"
+      ],
+      "appendix_checks": 7
     },
     {
       "id": "P35_hadamard_gravity",
@@ -1177,6 +1183,107 @@
         "proofs/proof-44-open-and-bound-vacancy-laws/lean/BoundVacancy.lean",
         "proofs/proof-44-open-and-bound-vacancy-laws/verification.txt",
         "proofs/proof-44-open-and-bound-vacancy-laws/verify.py"
+      ]
+    },
+    {
+      "id": "P45_angular_information",
+      "tier": 5,
+      "kind": "proof",
+      "folder": "proof-45-angular-information-in-the-triforce-subdivision",
+      "title": "Angular information in the Triforce subdivision",
+      "status": "T+L",
+      "checks": 31,
+      "lean": true,
+      "lean_module": "AngularInformation",
+      "lean_imports": [],
+      "depends_on": [
+        "P04_hadamard_frame",
+        "P23_triforce_closure",
+        "P41_triforce_transmission"
+      ],
+      "notes": "Sixteen solid-angle means determine the spherical harmonics through degree three. Pooling the lateral readings of each face reduces the cumulative rank to eight.",
+      "artifacts": [
+        "proofs/proof-45-angular-information-in-the-triforce-subdivision/proof.tex",
+        "proofs/proof-45-angular-information-in-the-triforce-subdivision/proof.pdf",
+        "proofs/proof-45-angular-information-in-the-triforce-subdivision/LEAN_AUDIT.md",
+        "proofs/proof-45-angular-information-in-the-triforce-subdivision/lean/AngularInformation.lean",
+        "proofs/proof-45-angular-information-in-the-triforce-subdivision/verification.txt",
+        "proofs/proof-45-angular-information-in-the-triforce-subdivision/verify.py"
+      ]
+    },
+    {
+      "id": "P46_angular_port",
+      "tier": 5,
+      "kind": "proof",
+      "folder": "proof-46-conservation-across-the-hexagonal-port",
+      "title": "Conservation across the hexagonal port",
+      "status": "T+L",
+      "checks": 29,
+      "lean": true,
+      "lean_module": "AngularPort",
+      "lean_imports": [],
+      "depends_on": [
+        "P41_triforce_transmission",
+        "P45_angular_information"
+      ],
+      "notes": "Matching the planar output differences and conserving the angular mean uniquely determine a reciprocal transfer. Its two circulating gains are 2/9.",
+      "artifacts": [
+        "proofs/proof-46-conservation-across-the-hexagonal-port/proof.tex",
+        "proofs/proof-46-conservation-across-the-hexagonal-port/proof.pdf",
+        "proofs/proof-46-conservation-across-the-hexagonal-port/LEAN_AUDIT.md",
+        "proofs/proof-46-conservation-across-the-hexagonal-port/lean/AngularPort.lean",
+        "proofs/proof-46-conservation-across-the-hexagonal-port/verification.txt",
+        "proofs/proof-46-conservation-across-the-hexagonal-port/verify.py"
+      ]
+    },
+    {
+      "id": "P47_dual_chamber",
+      "tier": 5,
+      "kind": "proof",
+      "folder": "proof-47-dual-chamber-equilibrium-and-the-squared-vacancy-law",
+      "title": "Dual-chamber equilibrium and the squared vacancy law",
+      "status": "T+L",
+      "checks": 46,
+      "lean": true,
+      "lean_module": "DualChamber",
+      "lean_imports": [],
+      "depends_on": [
+        "P44_open_bound_vacancy",
+        "P46_angular_port"
+      ],
+      "notes": "At a common drive the reciprocal update equalizes both vacancy patterns. The remaining contrast term vanishes and the serial share becomes the squared vacancy. The update is a hypothesis.",
+      "artifacts": [
+        "proofs/proof-47-dual-chamber-equilibrium-and-the-squared-vacancy-law/proof.tex",
+        "proofs/proof-47-dual-chamber-equilibrium-and-the-squared-vacancy-law/proof.pdf",
+        "proofs/proof-47-dual-chamber-equilibrium-and-the-squared-vacancy-law/LEAN_AUDIT.md",
+        "proofs/proof-47-dual-chamber-equilibrium-and-the-squared-vacancy-law/lean/DualChamber.lean",
+        "proofs/proof-47-dual-chamber-equilibrium-and-the-squared-vacancy-law/verification.txt",
+        "proofs/proof-47-dual-chamber-equilibrium-and-the-squared-vacancy-law/verify.py"
+      ]
+    },
+    {
+      "id": "P48_recursive_registration",
+      "tier": 5,
+      "kind": "proof",
+      "folder": "proof-48-recursive-field-closure-and-conservation-of-the-source",
+      "title": "Recursive field closure and conservation of the source",
+      "status": "T+L",
+      "checks": 29,
+      "lean": true,
+      "lean_module": "RecursiveRegistration",
+      "lean_imports": [],
+      "depends_on": [
+        "P26_closure_response",
+        "P43_vacancy_field_stiffness"
+      ],
+      "notes": "On a bounded partition, compatible traces give the same static AQUAL minimum in either order. The weak fluxes balance and a constant boundary shift counts each source once.",
+      "artifacts": [
+        "proofs/proof-48-recursive-field-closure-and-conservation-of-the-source/proof.tex",
+        "proofs/proof-48-recursive-field-closure-and-conservation-of-the-source/proof.pdf",
+        "proofs/proof-48-recursive-field-closure-and-conservation-of-the-source/LEAN_AUDIT.md",
+        "proofs/proof-48-recursive-field-closure-and-conservation-of-the-source/lean/RecursiveRegistration.lean",
+        "proofs/proof-48-recursive-field-closure-and-conservation-of-the-source/verification.txt",
+        "proofs/proof-48-recursive-field-closure-and-conservation-of-the-source/verify.py"
       ]
     },
     {

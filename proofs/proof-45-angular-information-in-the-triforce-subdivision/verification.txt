@@ -1,0 +1,45 @@
+PASS Walsh orthogonality
+PASS octant moment rank
+exact Walsh orthogonality and octant rank 8
+PASS 8 point ranks
+exact point ranks through degrees 0,1,2,3: 8 (1, 4, 7, 8)
+PASS 14 point ranks
+exact point ranks through degrees 0,1,2,3: 14 (1, 4, 9, 13)
+PASS planar operator rank and stationary mean
+PASS angular weight mismatch
+PASS lateral contrast gain
+exact angular weights before and after planar transfer: Matrix([[1/2, 1/6, 1/6, 1/6]]) Matrix([[7/18, 11/54, 11/54, 11/54]])
+PASS residual rank
+exact rank on eight remaining modes after column rescaling: 8
+PASS 24 orthogonal actions
+PASS tile permutation character
+PASS irreducible character inner products
+exact tetrahedral character checks over all 24 symmetries
+PASS tile areas at order 48
+PASS tile areas at order 72
+PASS quadrature refinement
+PASS 256 analytical entries vs both quadratures
+PASS eight recovered Walsh columns
+PASS full analytical left inverse
+PASS octant moments
+PASS eight functions invisible to octants
+tile areas and octant moments, quadrature orders 48 and 72
+PASS 16 patches ranks
+numerical ranks through degrees 0,1,2,3: 16 patches (1, 4, 9, 16)
+PASS central and lateral mean per face ranks
+numerical ranks through degrees 0,1,2,3: central and lateral mean per face (1, 4, 7, 8)
+PASS four planar W blocks ranks
+numerical ranks through degrees 0,1,2,3: four planar W blocks (1, 4, 9, 16)
+PASS one global threefold average ranks
+numerical ranks through degrees 0,1,2,3: one global threefold average (1, 2, 3, 6)
+PASS quadrupole gain
+PASS pooled quadrupoles
+PASS turn-averaged quadrupoles
+PASS uncompressed potential difference
+PASS pooled rod reading
+PASS turn-averaged rod reading
+PASS pointwise gain on rod differences
+PASS transmitted potential difference
+rod, peak absolute tile-mean change at R=3b in Gm/b: 0.04275645900313796
+rod, peak change after planar transfer: 0.00950143533403084
+PASS 13 exact and 18 numerical check groups

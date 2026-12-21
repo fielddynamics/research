@@ -24,7 +24,7 @@ This joins three research directions: the geometry of the tetrad, a constitutive
 
 ![Framework overview: geometry, constitutive response, and distributed closure](diagrams/gfd-readme-architecture.svg)
 
-> **Research status:** An open research framework. The [registered graph](proofs/DAG.md) covers 42 packages with 2,730 primary checks and 28 Lean 4 formalisations. See the [mathematical guide](GFD_BOOTSTRAP.md) for scope and additional material. Lean checks the encoded statements. The physical participation of the second root, TetB, remains a premise. The papers are preprints, and Tetrad Letters 1–3 are under review at *Classical and Quantum Gravity*.
+> **Research status:** An open research framework. The [registered graph](proofs/DAG.md) covers 46 packages with 2,865 primary checks and 32 Lean 4 formalisations. See the [mathematical guide](GFD_BOOTSTRAP.md) for scope and additional material. Lean checks the encoded statements. The physical participation of the second root, TetB, remains a premise. The papers are preprints, and Tetrad Letters 1–3 are under review at *Classical and Quantum Gravity*.
 
 ## Results on SPARC
 
@@ -270,10 +270,10 @@ For formal verification, select a proof marked **+ Lean** in the [proof index](p
 
 | Repository-reported coverage | Count |
 |---|---:|
-| Registered proof packages | 42 |
-| Primary checks in those packages | 2,730 |
-| Supplementary checks in those packages | 618 |
-| Lean 4 formalisations | 28 |
+| Registered proof packages | 46 |
+| Primary checks in those packages | 2,865 |
+| Supplementary checks in those packages | 625 |
+| Lean 4 formalisations | 32 |
 
 [All verification commands and validation suites](RESEARCH_INDEX.md#verification) · [Companion computational model](https://github.com/fielddynamics/dfp-gravity-field-model)
 

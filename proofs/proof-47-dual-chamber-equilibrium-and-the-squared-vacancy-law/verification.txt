@@ -1,0 +1,47 @@
+01 PASS  normalized positive weights
+02 PASS  positive stochastic transfer
+03 PASS  stationary angular measure
+04 PASS  reciprocity
+05 PASS  orthogonal basis
+06 PASS  weighted modes
+07 PASS  universal product matrix
+08 PASS  product collapses contrasts
+09 PASS  exchange
+10 PASS  residual decomposition
+11 PASS  lateral component
+12 PASS  lower gap identity
+13 PASS  upper gap identity
+14 PASS  sharpness at 2/9
+15 PASS  sharpness at 5/9
+16 PASS  same means
+17 PASS  flat share
+18 PASS  aligned share
+19 PASS  opposed share
+20 PASS  fixed point
+21 PASS  second iterate displacement
+22 PASS  second iterate slope
+23 PASS  uniform rate below one
+24 PASS  zero drive
+25 PASS  unit drive
+26 PASS  local scalar slope
+27 PASS  port envelope, x=0, 6 steps
+28 PASS  port envelope, x=1/10, 6 steps
+29 PASS  port envelope, x=1, 6 steps
+30 PASS  port envelope, x=100, 6 steps
+31 PASS  identity envelope, x=0, 6 steps
+32 PASS  identity envelope, x=1/10, 6 steps
+33 PASS  identity envelope, x=1, 6 steps
+34 PASS  identity envelope, x=100, 6 steps
+35 PASS  uniform Jacobian
+36 PASS  chamber sign 1, mode [1, 1, 1, 1]
+37 PASS  chamber sign -1, mode [1, 1, 1, 1]
+38 PASS  chamber sign 1, mode [1, -1, -1, -1]
+39 PASS  chamber sign -1, mode [1, -1, -1, -1]
+40 PASS  chamber sign 1, mode [0, 1, -1, 0]
+41 PASS  chamber sign -1, mode [0, 1, -1, 0]
+42 PASS  chamber sign 1, mode [0, 1, 1, -2]
+43 PASS  chamber sign -1, mode [0, 1, 1, -2]
+44 PASS  local balance to mean
+45 PASS  equilibrium residual vanishes
+46 PASS  squared vacancy law
+All 46 checks passed.

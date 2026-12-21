@@ -98,7 +98,7 @@ def audit_files(manifest, proof_nodes, repo_root):
             raise ValueError(f"Missing canonical Lean source for {name} in {lean_dir}")
         imported = set()
         for path in lean_dir.glob("*.lean"):
-            imported.update(re.findall(r"(?m)^\s*import\s+([\w.]+)", path.read_text(encoding="utf-8")))
+            imported.update(re.findall(r"(?m)^[ \t]*(?:public[ \t]+)?import[ \t]+([\w.]+)", path.read_text(encoding="utf-8")))
         direct = ({module.split(".")[0] for module in imported} & modules.keys()) - {name}
         declared = node["lean_imports"]
         if len(declared) != len(set(declared)) or direct != set(declared):

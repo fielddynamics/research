@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Proof 46 - Conservation across the hexagonal port},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 46}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PORT GEOMETRY}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Proof 46 \quad / \quad Angular conservation}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\Large #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\begin{document}\color{ink}
+\titleline{Proof 46\enspace /\enspace Conservation across the hexagonal port}
+Imagine that the central tile alone lights up. It occupies a quarter of a flat face, yet it fills half the view of that face from the centre of the tetrahedron. Which average should the receiving face inherit? The answer matters even when two transfer rules agree on every difference between output readings.
+
+\sub{1 \quad A single face, two measures}
+Use the registered faces of Proofs 40 and 41, with the same ordering of the lateral tiles on both sides. The central tile comes first. In Proof 41, the flat overlap matrix with same-tile return of the uncovered tips is
+\[
+ F=\frac19\mat{6&1&1&1\\1&4&2&2\\1&2&4&2\\1&2&2&4}.
+\]
+Both row and column sums are one. Thus $F$ preserves constants and the equally weighted mean of the four tile values.
+
+Now take $u\in\mathbb R^4$ to contain the four angular means of Proof 45. Each central patch is a spherical octant. Each lateral patch takes one third of an octant. Their solid angles sum to $\pi$ on a face. Write $e=(1,1,1,1)^T$ and let $\bar u=a^Tu$ be the angular mean, with
+\[
+ a=\frac1{6}\mat{3\\1\\1\\1},\qquad D_a=\diag(a),\qquad
+ \langle u,v\rangle_a=u^TD_a v .
+\]
+The flat operator applied to these data gives
+\[
+ a^TF=\frac1{54}(21,11,11,11),\qquad
+ a^T(u-Fu)=\frac{3u_0-u_1-u_2-u_3}{27}.
+\]
+With only the centre lit, $u=(1,0,0,0)^T$, the mean falls from $1/2$ to $7/18$. The missing $1/9$ can be restored by adding it to each output. This adjustment leaves every pairwise difference intact.
+
+\sub{2 \quad The unique common correction}
+\textbf{Theorem 1.} Suppose the receiver must conserve the angular mean and reproduce all the output differences of the planar port. For each $u$, these requirements
+\[
+ a^Ty=a^Tu,\qquad y_i-y_j=(Fu)_i-(Fu)_j\quad (0\le i,j\le3)
+\]
+determine exactly one output $y=Ku$. In particular, linearity follows from the requirements.
+
+\newpage
+\textbf{Proof.} Taking $j=0$ shows that $y-Fu$ has one common value $d$ in all four entries. Since $a^Te=1$, the first requirement gives $d=a^T(u-Fu)$. Substitution yields
+\[
+ \boxed{K=F+e(a^T-a^TF)
+       =\frac1{27}\mat{21&2&2&2\\6&11&5&5\\6&5&11&5\\6&5&5&11}.}
+\]
+Conversely, this output has the prescribed mean and differences. Every entry is positive and $Ke=e$ since $Fe=e$. Each output is a convex combination of the inputs. \done
+
+\textbf{Choice of registration.} This theorem takes the contrast rule as an input. Conservation and positivity alone leave many choices. For instance, $(1-t)I+t ea^T$ for $0<t<1$ preserves the same mean and constants, with all contrasts reduced by the single factor $1-t$. No such factor reproduces both gains of the planar port.
+
+\sub{3 \quad Why the transfer is reciprocal}
+\textbf{Theorem 2.} The corrected port satisfies detailed balance,
+\[
+ \boxed{D_aK=K^TD_a},\qquad
+ \langle u,Kv\rangle_a=\langle Ku,v\rangle_a .
+\]
+The same conclusion holds for any row-stochastic matrix with stationary weights $a$ that commutes with all permutations of the three lateral tiles.
+
+\textbf{Proof.} The group $C_{3v}$ acts by the six lateral permutations. Both $F$ and the correction have this symmetry. In a general matrix with this symmetry, the three entries from the centre to a lateral tile coincide. So do the three reverse entries. The lateral block has constant diagonal and constant off-diagonal, since reflections interchange any two lateral tiles. This proves balance within the lateral block, where the three weights are equal.
+
+Pool the three lateral states into one. In the row convention, let $p$ be the total transition weight from the centre to that pool and $q$ the transition weight back from any lateral state. The reduced matrix and its stationary weights are
+\[
+ \mat{1-p&p\\q&1-q},\qquad (\half,\half).
+\]
+Stationarity gives $(1-p)/2+q/2=1/2$, hence $p=q$. For each lateral index $i$ the two weighted entries are therefore $a_0 K_{0i}=p/6=q/6=a_iK_{i0}$, using $K$ here for the matrix under consideration. For our port $p=q=2/9$. \done
+
+Rotation alone would allow a directed cycle around the lateral tiles. For instance, fixing the centre and cycling the three other tiles preserves $a$ but violates detailed balance. Reflection symmetry excludes this circulation of transition weights.
+
+\newpage
+\sub{4 \quad What the receiving face can recover}
+\textbf{Theorem 3.} In the weighted inner product the port has an orthogonal eigenbasis. Its inverse amplifies errors by at most $9/2$ in the associated norm, and this bound is attained.
+
+\textbf{Proof.} Use the following four columns. Their weighted squared lengths and their gains under $K$ follow by multiplication.
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Mode & Vector & Squared length & Gain \\
+\midrule
+Mean & $e=(1,1,1,1)^T$ & $1$ & $1$\\
+Central against lateral & $r=(1,-1,-1,-1)^T$ & $1$ & $5/9$\\
+First lateral difference & $h=(0,1,-1,0)^T$ & $1/3$ & $2/9$\\
+Second lateral difference & $k=(0,1,1,-2)^T$ & $1$ & $2/9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All six pairwise weighted inner products vanish. The radial vector of the flat port, $(3,-1,-1,-1)^T$, becomes $r$ after subtracting its angular mean and dividing by two. The two lateral differences span the same circulating plane in both measures.
+
+To see the inverse directly, decompose a received vector $y$ as
+\[
+ y=se+tr+bh+ck,\quad
+ s=a^Ty,\quad t=y_0-s,\quad b=\frac{y_1-y_2}{2},\quad
+ c=\frac{y_1+y_2-2y_3}{6}.
+\]
+Divide each coefficient by its gain to obtain
+\[
+ K^{-1}y=se+\frac95tr+\frac92(bh+ck).
+\]
+Orthogonality gives the norm bound by squaring and summing. Every nonzero lateral difference attains equality. \done
+
+\textbf{Corollary.} Let $\mathcal A$ be the sixteen angular means of Proof 45 in face order. Four independently registered copies of $K$ preserve all sixteen degrees of freedom of the angular field through harmonic degree three.
+\[
+ \ker\big((I_4\otimes K)\mathcal A\big)=\ker\mathcal A=\{0\}.
+\]
+Indeed, one can undo each transfer before applying the reconstruction of Proof 45. The inverse bound above concerns only transmission. Angular reconstruction has its own conditioning.
+
+\textbf{Scope.} The weights refer to means of a scalar field on a common sphere. A conservation statement for physical power or enclosed mass would require identifying the relevant flux, its surface measure and the law carrying it to the registered faces.
+
+\textbf{Sources.} Proof 40, registered faces. Proof 41, \S4, same-tile return. Proof 45, spherical patches and angular reconstruction.
+\end{document}

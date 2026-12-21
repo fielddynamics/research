@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Proof 47 - Dual-chamber equilibrium and the squared vacancy law},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 47}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad FIELD RESPONSE}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Proof 47 \quad / \quad Dual-chamber equilibrium}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\Large #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\begin{document}\color{ink}
+\titleline{Proof 47\enspace /\enspace Dual-chamber equilibrium and the squared vacancy law}
+Suppose that each chamber reports half its capacity available. Will a signal passing through both retain a quarter of its original strength? The answer depends on where each chamber has room. We first measure that effect, then show how a specific exchange rule removes it.
+
+\sub{1 \quad Two passages through a registered port}
+Use the angular weights and conservative transfer of Proof 46, with the central tile first. Both chambers use the same registered coordinates. Put
+\[
+ a=\frac16\mat{3\\1\\1\\1},\qquad D_a=\diag(a),\qquad
+ K=\frac1{27}\mat{21&2&2&2\\6&11&5&5\\6&5&11&5\\6&5&5&11}.
+\]
+Write $\langle u,v\rangle_a=u^\top D_a v$, $\|u\|_a^2=\langle u,u\rangle_a$ and
+$\bar u=\langle\one,u\rangle_a$. We have $K\one=\one$, $a^\top K=a^\top$ and $D_aK=K^\top D_a$.
+
+\textbf{Serial passage assumption.} Each tile multiplies its incoming load by its available fraction. Give chamber A unit load on every tile. Its vacancy vector $u\in[0,1]^4$ passes through the port as $Ku$. Chamber B has vacancy $v\in[0,1]^4$ and passes the fractions $v_i(Ku)_i$. Their angular mean is
+\[
+ \boxed{S(u,v)=\langle v,Ku\rangle_a.}
+\]
+Every term lies between zero and one. Reciprocity gives $S(u,v)=S(v,u)$. Exchange symmetry alone also allows $(\bar u+\bar v)/2$, so it cannot select the multiplication rule.
+
+\textbf{Theorem 1 (exact residual).} Set $u'=u-\bar u\one$ and $v'=v-\bar v\one$. Then
+\[
+ S(u,v)=\bar u\bar v+\langle v',Ku'\rangle_a.
+\]
+The product of means is exact precisely when the last term vanishes.
+
+\textbf{Proof.} Expand the pairing. The constant part is $\bar u\bar v$ since $\|\one\|_a=1$. The mixed terms vanish by $K\one=\one$, $a^\top K=a^\top$ and centring. \done
+
+\textbf{Corollary (universal factorization).} If a fixed linear transfer $L$ gives
+$v^\top D_aLu=\bar v\bar u$ for \emph{all} admissible pairs, testing the coordinate vectors gives $D_aL=aa^\top$. Hence $L=\one a^\top$. Conversely this rank-one map works. It erases all spatial contrasts. Retaining directional information therefore rules out a universal product of means in this model.
+
+\newpage
+\sub{2 \quad Where the vacancy sits}
+Two identical vacancy patterns always reinforce one another through this particular port. To see how much, separate the central contrast from the two independent lateral contrasts. The weighted orthogonal decomposition is
+\[
+ u' = d\,r+w,\qquad r=(1,-1,-1,-1)^\top,\qquad
+ d=u_0-\bar u,\quad w_0=0,\quad w_1+w_2+w_3=0.
+\]
+Indeed $\|r\|_a=1$ and $\langle u',r\rangle_a=d$. Direct multiplication gives
+$Kr=(5/9)r$ and $Kw=(2/9)w$.
+
+\textbf{Theorem 2 (sharp bounds).} For identical registered vacancies,
+\[
+ \boxed{\frac29\|u'\|_a^2\ \le\ S(u,u)-\bar u^2\
+ \le\ \frac59\|u'\|_a^2.}
+\]
+In particular $S(u,u)=\bar u^2$ if and only if all four entries are equal.
+
+\textbf{Proof.} The residual of Theorem 1 is
+\[
+ \langle u',Ku'\rangle_a=\frac59 d^2+\frac29\|w\|_a^2,
+ \qquad \|u'\|_a^2=d^2+\|w\|_a^2.
+\]
+A small perturbation of $\one/2$ in the direction $(0,1,-1,0)^\top$ attains the lower coefficient. A small perturbation along $r$ attains the upper one. Strict positivity on the entire contrast space proves the last assertion. \done
+
+\textbf{Two readings of one half.} Move a quarter of the available fraction from each lateral tile to the centre, which carries the same weight as all three together. The average stays fixed.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Vacancy in both chambers & Mean & Residual & $S(u,u)$\\
+\midrule
+$(1/2,1/2,1/2,1/2)$ & $1/2$ & $0$ & $36/144$\\
+$(3/4,1/4,1/4,1/4)$ & $1/2$ & $5/144$ & $41/144$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the second row $u'=r/4$. If only chamber B reverses that contrast, the correction changes sign and the share falls to $31/144$. For arbitrary pairs, the operator norm on the centred subspace and Cauchy--Schwarz give
+\[
+ |S(u,v)-\bar u\bar v|\le \frac59\|u'\|_a\|v'\|_a .
+\]
+Thus the product law can emerge through equilibration while the port retains both kinds of contrast at each individual passage.
+
+\newpage
+\sub{3 \quad How the chambers can settle}
+Proof 44 gives the open vacancy $1/(1+y)$ under dimensionless drive $y$. We now specify how each chamber sets the other's drive.
+
+\textbf{Feedback assumption.} Fix a common finite drive $x\ge0$. Each chamber applies the open law to the partner's transmitted vacancy multiplied by $x$. Both update simultaneously, with $f(t)=(1+xt)^{-1}$ applied componentwise:
+\[
+ \boxed{u_{n+1}=f(Kv_n),\qquad v_{n+1}=f(Ku_n).}
+\]
+This prescription supplies dynamics beyond the definition of $S$.
+
+\textbf{Theorem 3 (global settlement).} For any finite number of tiles and any nonnegative row-stochastic $K$, every pair of finite nonnegative initial vectors converges to the same unique fixed pair
+\[
+ (v_*\one, v_*\one),\qquad
+ v_*=\frac{2}{1+\sqrt{1+4x}}.
+\]
+Here $v_*$ denotes the scalar limiting vacancy. After one step all entries are in $(0,1]$.
+
+\textbf{Proof.} At $x=0$ both outputs are immediately $\one$. For $x>0$, let $m,M$ bound all initial entries from below and above, with $0\le m\le M$. Every row of $K$ computes a convex combination. The decreasing function $f$ therefore puts all next entries in $[f(M),f(m)]$. Two steps place them in $[g(m),g(M)]$, where
+\[
+ g(t)=f(f(t))=\frac{1+xt}{1+x+xt},\qquad
+ g(t)-t=\frac{1-t-xt^2}{1+x+xt}.
+\]
+The map $g$ is increasing and fixes $v_*$, the unique nonnegative root of $1-t-xt^2=0$. Below that root iterates rise without passing it. Above it they fall without crossing it. Continuity makes both limits fixed points. Hence $g^n(m)$ and $g^n(M)$ squeeze every even iterate to $v_*$. Since $f(v_*)=v_*$, the odd iterates have the same limit. The constant pair is fixed, and every fixed pair must equal its own limit. \done
+
+\textbf{Uniform bound.} Write $E_n$ for the largest absolute deviation of any entry from $v_*$. Since $g'(t)=x^2/(1+x+xt)^2\le(x/(1+x))^2$ on $t\ge0$, the same argument with the actual initial minimum and maximum gives
+\[
+ E_{2n}\le\left(\frac{x}{1+x}\right)^{2n}E_0\qquad(n\ge1).
+\]
+Even $K=I$ suffices. The geometry influences how quickly spatial differences fade near the fixed pair.
+
+\newpage
+\sub{4 \quad What the hexagonal port adds}
+At equilibrium $1-v_*=xv_*^2$. Write $b_*=1-v_*$ for occupancy. Since $1+xv_*=1/v_*$, the scalar slope is
+\[
+ f'(v_*)=-xv_*^2=-b_*,\qquad 0\le b_*<1.
+\]
+\textbf{Theorem 4 (local contrast decay).} Return to the four-tile matrix of Section 1. If $Kw=\lambda w$, the linearized update has multipliers $-b_*\lambda$ on $(w,w)$ and $+b_*\lambda$ on $(w,-w)$.
+
+\textbf{Proof.} The derivative at the constant pair is
+\[
+ -b_*\mat{0&K\\K&0}.
+\]
+Multiplication gives the stated signs. The constant, central and lateral eigenvectors span the tile space, so these two chamber combinations account for all eight dimensions. \done
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Tile pattern & Tile dimension & Port gain & Local magnitude per step\\
+\midrule
+Uniform & $1$ & $1$ & $b_*$\\
+Centre against sides & $1$ & $5/9$ & $5b_*/9$\\
+Lateral contrast & $2$ & $2/9$ & $2b_*/9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The extra factors describe small perturbations. A finite nonlinear step can mix these patterns.
+
+\sub{5 \quad From the local update to the measured share}
+At any fixed pair $(u,v)$ each component satisfies $1-v_i=xv_i(Ku)_i$. Taking its angular mean gives $1-\bar v=xS(u,v)$. Exchanging chambers and using reciprocity gives $1-\bar u=xS(u,v)$ as well.
+
+By Theorem 3 both centred vectors tend to zero. Section 2 bounds the entire residual by their product times $5/9$, so $S(u_n,v_n)\to v_*^2$. Thus the limiting measured share and the local feedback give exactly the same balance:
+\[
+ \boxed{S(v_*\one,v_*\one)=v_*^2,\qquad b_*=x(1-b_*)^2.}
+\]
+At unit drive $b_*=(3-\sqrt5)/2$. The extra vacancy factor follows here from the prescribed feedback under a common drive. A physical model must still select that rule, identify the drive and specify the work and energy calibration before predicting nuclear binding.
+
+\textbf{Sources.} Proof 44, \emph{Open and bound vacancy laws}, Sections 1 and 7. Proof 46, \emph{Conservation across the hexagonal port}. The accompanying verification and Lean audit distinguish the finite algebra from the physical assumptions.
+\end{document}

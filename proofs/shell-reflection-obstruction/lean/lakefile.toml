@@ -1,6 +1,9 @@
 name = "shell_reflection_obstruction"
-defaultTargets = ["ShellReflectionObstruction"]
+defaultTargets = ["ShellReflectionObstruction", "GridInverse"]
 
 # Lean core only: the finite checks need no Mathlib.
 [[lean_lib]]
 name = "ShellReflectionObstruction"
+
+[[lean_lib]]
+name = "GridInverse"

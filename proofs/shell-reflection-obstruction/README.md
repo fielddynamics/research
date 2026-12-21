@@ -12,6 +12,14 @@ This folder holds a three-page proof ([PDF](shell_reflection_obstruction.pdf), [
 
 [**Latest follow-up**](#two-shell-follow-up) · Test 93 checks the occupied-background model against a second shell, from titanium-44 to nickel-56.
 
+## Reconstructing the binding table
+
+[Chapter 9 corollary](reconstruction.pdf) · [Source](reconstruction.tex) · [Seven symbolic checks](reconstruction-checks.txt) · [Python](verify_reconstruction.py) · [Lean scope](LEAN_AUDIT.md)
+
+A single mixed difference is four times the mean-normalized Walsh product coefficient. Given every difference on a complete rectangular grid, the first row and first column recover the entire table. Without those edges, arbitrary additive row and column terms remain invisible. The six reflected targets alone do not furnish a complete grid.
+
+Run `python3 verify_reconstruction.py` and `pdflatex -halt-on-error reconstruction.tex` in this directory. Run `lake build GridInverse` in [lean/](lean/) to check the supplement independently.
+
 ## How close is the binding-energy curve?
 
 [**Test 86**](../../research/nuclear/shell-closure-lab/test-86-three-neighbor/) forecasts one missing binding energy at a time from three measured neighbors. On **1,732 nuclei across 96 elements**, the shell-sharing forecast has a mean absolute error of **0.311 MeV per nucleus**. It places **1,639 of 1,732 nuclei (94.6%)** within 1 MeV of AME2020.

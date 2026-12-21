@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Proof 45 - Angular information in the Triforce subdivision},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 45}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PORT GEOMETRY}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Proof 45 \quad / \quad Angular information}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\Large #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\begin{document}\color{ink}
+\titleline{Proof 45\enspace /\enspace Angular information in the Triforce subdivision}
+Turn a pair of equal masses from the $x$ axis to the $y$ axis. An observer at any corner of a centred cube measures exactly the same gravitational potential after the turn. What would it take to see the change? We show how a first subdivision of four triangular faces recovers the two quadrupoles that all eight corners miss. It also recovers the entire next degree.
+
+\sub{1 \quad Sixteen readings on one sphere}
+Let $S$ be the four sign triples with product $+1$. Inscribe the tetrahedron with vertices $S$ in the cube $[-1,1]^3$. Join the edge midpoints of each face, leaving one central triangle and three lateral triangles. Project each triangle radially from the origin onto $S^2$. On each resulting patch $\Omega_i$ record the mean of a scalar field at a common radius,
+\[
+ (\mathcal A f)_i=\frac{1}{|\Omega_i|}\int_{\Omega_i} f(n)\,d\Omega,\qquad n=(x,y,z).
+\]
+We weight directions by solid angle. A value at a tile centre or a mean with respect to planar area would define a different measurement.
+
+\textbf{Theorem 1 (angular recovery).} On the real spherical harmonics of degrees zero through three, the sixteen labelled means give a linear isomorphism
+\[
+ \boxed{\mathcal A:\mathcal H_{\le 3}\longrightarrow \mathbb R^{16}.}
+\]
+The space has dimension $1+3+5+7=16$. To show the readings are independent, first locate the patches, then recover two sets of eight coefficients.
+
+\begin{center}
+\begin{tikzpicture}[x=1.22cm,y=1.22cm,ink,font=\small]
+\begin{scope}[shift={(-3.65,0)}]
+\node[font=\small\sffamily\bfseries] at (0,2.96) {One tetrahedral face};
+\coordinate (a) at (0,2.5);\coordinate (b) at (-1.7,-.445);\coordinate (c) at (1.7,-.445);
+\coordinate (d) at (-.85,1.0275);\coordinate (e) at (.85,1.0275);\coordinate (f) at (0,-.445);
+\fill[sea!10] (a)--(b)--(c)--cycle;
+\fill[rust!24] (d)--(e)--(f)--cycle;
+\draw[thick] (a)--(b)--(c)--cycle (d)--(e)--(f)--cycle;
+\node at (0,.66) {$xyz<0$};
+\node[above left] at (d) {$-e_y$}; \node[above right] at (e) {$-e_z$}; \node[below] at (f) {$-e_x$};
+\end{scope}
+\begin{scope}[shift={(3.65,0)}]
+\node[font=\small\sffamily\bfseries] at (0,2.96) {One positive octant};
+\coordinate (a) at (0,2.2);\coordinate (b) at (-1.7,-.745);\coordinate (c) at (1.7,-.745);
+\coordinate (o) at (0,.237);
+\fill[sea!9] (a)--(b)--(c)--cycle;
+\fill[sea!24] (o)--(b)--(c)--cycle;
+\draw[thick] (a)--(b)--(c)--cycle (a)--(o)--(b) (o)--(c);
+\fill (o) circle (1.8pt);
+\node[above] at (a) {$e_x$}; \node[left] at (b) {$e_y$}; \node[right] at (c) {$e_z$};
+\node at (-.42,.55) {$z$}; \node at (.42,.55) {$y$}; \node at (0,-.36) {$x$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 1.} Left, the face opposite $(1,1,1)$. Right, directions in the positive octant rescaled to $x+y+z=1$. The dot represents $(1,1,1)$. Each sector on the right names its least coordinate. The three sectors come from three different faces.}
+
+Every edge midpoint is a signed unit axis. The face opposite $s\in S$ has central triangle with vertices $-s_i e_i$, so its patch is an octant of sign product $-1$. At $(1,1,1)$ the lateral triangle with other vertices $e_y,e_z$ spans the cone
+\[
+ (x,y,z)=x(1,1,1)+(y-x)e_y+(z-x)e_z,\qquad 0\le x\le y,\quad x\le z.
+\]
+Permute coordinates and flip an even number of signs. In each octant of positive product, the least absolute coordinate selects a lateral patch. Boundaries have zero area. The four central patches have area $\pi/2$ each and the twelve lateral patches have area $\pi/6$ each by permutation symmetry.
+
+\newpage
+\sub{2 \quad What the eight octants tell us}
+\textbf{Proof of Theorem 1, continued.} In each split octant, simply average its three lateral readings. Together with the central readings we now know all eight octant means. This grouping by octant will matter later when we compare it with averaging within a face.
+
+The restrictions of polynomials of degree at most three to the sphere constitute $\mathcal H_{\le 3}$. Indeed the trace of a quadratic contributes a constant on the sphere and the trace part of a cubic contributes a linear term. Consider first
+\[
+ 1,\quad x,\quad y,\quad z,\quad yz,\quad zx,\quad xy,\quad xyz.
+\]
+Their means across octants have the eight distinct Walsh sign patterns. On the positive octant the respective magnitudes are
+\[
+ 1,\quad \tfrac12,\quad\tfrac12,\quad\tfrac12,\quad
+ \tfrac{2}{3\pi},\quad\tfrac{2}{3\pi},\quad\tfrac{2}{3\pi},\quad\tfrac{1}{4\pi}.
+\]
+For example, set $x=t$, $y=\sqrt{1-t^2}\cos\theta$, $z=\sqrt{1-t^2}\sin\theta$. Then $d\Omega=dt\,d\theta$ for $0<t<1$, $0<\theta<\pi/2$. The integrals of $yz$ and $xyz$ are respectively $1/3$ and $1/8$ before division by the octant area.
+
+Write $m_\sigma$ for the octant mean at sign triple $\sigma$. If $\chi$ is a product of coordinate signs and $d_\chi$ the corresponding magnitude above, the matching coefficient is
+\[
+ \boxed{c_\chi=\frac{1}{8d_\chi}
+  \sum_{\sigma\in\{\pm1\}^3}\chi(\sigma)m_\sigma.}
+\]
+Indeed the product of distinct sign patterns sums to zero by flipping a sign in which they differ. The square of any one sums to eight.
+
+\textbf{The eight remaining directions.} To justify this inverse for the entire space, complete the basis by the two-dimensional family
+\[
+ q(n)=a_xx^2+a_yy^2+a_zz^2,\qquad a_x+a_y+a_z=0
+\]
+and the six functions obtained by cycling $x,y,z$ in
+\[
+ p_x=x(x^2-\half),\qquad r_x=x(y^2-z^2).
+\]
+The $p_i$ mix degrees one and three. Every added function has zero mean in every octant. Permutation symmetry of the magnitudes handles $q$ and $r_i$, and for $p_x$ use $\int_0^1(t^3-t/2)\,dt=0$.
+
+The diagonal family is independent in its two free coefficients by evaluation on the axes. The three pairs $(p_i,r_i)$ have distinct single-sign patterns and each pair splits into even and odd parts on exchanging the other coordinates. Both functions in each pair are nonzero. Thus these eight functions are independent. They also have zero intersection in span with the first eight, by the octant inverse. This accounts for all sixteen dimensions.
+
+\newpage
+\sub{3 \quad Recovering the lateral differences}
+Subtract the patch means of the eight recovered monomials from the original readings. The remainder comes from
+\[
+ q+\sum_{i=x,y,z}(\alpha_i p_i+\beta_i r_i).
+\]
+For each choice of least coordinate, collect the four readings indexed by $s\in S$. Apply the four-point Hadamard transform with rows $1,s_x,s_y,s_z$, dividing by four. These rows are orthogonal since $s_xs_y=s_z$ and its cyclic partners sum to zero.
+
+Let $\langle\cdot\rangle_i$ denote a mean on the positive octant patch where $i$ is smallest. The appendix evaluates the three calibration constants
+\[
+ d=\langle x^2-y^2\rangle_x<0,\qquad
+ p=\half\langle p_x\rangle_x<0,\qquad
+ r=\langle r_x\rangle_y<0.
+\]
+For the first inequality $x<y$ in the interior. For the second, $x^2\le1/3$ there. For the third, $y<z$ inside its patch. In particular the proof needs no decimal estimates.
+
+Put $A_i=d a_i$, $X_i=p\alpha_i$, $U_i=r\beta_i$. The four transformed entries for each choice of least coordinate are
+\[
+\begin{array}{c|rrrr}
+ \text{least}&1&s_x&s_y&s_z\\\hline
+ x&A_x&2X_x&-X_y-U_y&-X_z+U_z\\
+ y&A_y&-X_x+U_x&2X_y&-X_z-U_z\\
+ z&A_z&-X_x-U_x&-X_y+U_y&2X_z
+\end{array}
+\]
+To check the first column on the $x$ patch, the means of $y^2$ and $z^2$ agree there and the diagonal coefficients sum to zero. For the second column, $\langle r_x\rangle_x=0$ by exchange of $y,z$. The other two means of $r_x$ are opposite. The other two means of $p_x$ agree and each equals $-p$, since the whole octant mean vanishes. Cycle the coordinates for the remaining columns.
+
+The first column gives every $A_i$. The matching entries give $2X_i$, and the difference of the other two entries in the same column gives $2U_i$ in cyclic order. Divide by the nonzero calibration factors. This completes the inverse and proves Theorem 1. \done
+
+\textbf{Symmetry check.} The full tetrahedral group $T_d$ acts by coordinate permutations and even sign flips. With $T_2$ the polar vector and $T_1$ its determinant twist, the space splits as
+\[
+ \mathcal H_{\le3}\cong 2A_1\oplus E\oplus T_1\oplus3T_2.
+\]
+Indeed $1,xyz$ are invariant. Traceless diagonal coefficients form the standard two-dimensional permutation summand $E$ of $S_3$. The coordinates, complementary products and $p_i$ give three polar triples. The $r_i$ acquire an extra sign under odd permutations. Each triple is irreducible since even sign flips isolate three distinct character lines permuted transitively. The dimension count alone would leave the coupling among equivalent copies undecided.
+
+\newpage
+\sub{4 \quad Which readings can we afford to combine?}
+\textbf{Theorem 2.} The ranks below are cumulative through degree $L$. The last three rows apply separate operations to the same sixteen means.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Measurement & $L=0$ & $1$ & $2$ & $3$\\\midrule
+Eight normalized cube corners & 1&4&7&8\\
+Corners and six signed axes &1&4&9&13\\
+Sixteen angular tile means &1&4&9&16\\
+Centre and one pooled lateral mean per face &1&4&7&8\\
+Proof 41 reflected matrix on each face &1&4&9&16\\
+One global threefold average &1&2&3&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Proof.} At cube corners $x^2=y^2=z^2=1/3$. Thus $q$ and all $r_i$ vanish, while $p_i$ reduce to linear terms. The eight Walsh patterns give the first row. On the six axes the $r_i$ still vanish. To see that the kernel contains nothing else, suppose all fourteen readings vanish. After using the corner rows, only $q$, the three $r_i$, and the three functions $x(x^2-1/3)$ and cyclic partners remain. At each pair of opposite axes their sum tests the diagonal coefficient and their difference tests the axial cubic. This proves the second row. The third follows from Theorem 1.
+
+\textbf{Pooling by face.} Retain the centre and the arithmetic mean of the three laterals on each face. Every $q$ disappears by cyclic symmetry, so the quadratic rank is at most seven. To prove exactness, group the four faces by even sign flips of the face opposite $(1,1,1)$ and apply the four-point sign transform separately to central and pooled readings. In the constant row $1$ and $xyz$ separate because $xyz$ changes sign between centre and laterals. In the $s_x$ row we need to separate $x$ from $yz$. Their central means on the reference face are $-1/2$ and $2/(3\pi)$. Thus the only possible cancellation up to scale is $f=x+k yz$, with $k=3\pi/4$.
+
+Sort the coordinates of a uniform positive octant point as $l\le u\le v$. In the three lateral patches of the reference face, the least coordinate carries the only positive sign. Conditional on the sorted values the two other coordinates are exchangeable, so
+\[
+ 3\langle f\rangle_{\rm pooled}
+ =2\mathbb E[l+k uv]-\mathbb E[l+u+v+k(uv+lu+lv)]
+ =2\mathbb E[l+k uv]-3.
+\]
+Each of the two sums in the second expectation has mean $3/2$ after weighting. Now $2(l+k uv)\le 2l+k(1-l^2)\le k+1/k<3$. Hence the pooled reading is strictly negative. The other two sign rows follow by cycling. This gives the stated ranks through degree two, and adding $xyz$ fills all eight outputs.
+
+\newpage
+\textbf{Transmission.} Apply the reflected planar matrix from Proof 41 to each vector of four recorded means, centre first,
+\[
+ F=\frac19\mat{6&1&1&1\\1&4&2&2\\1&2&4&2\\1&2&2&4}.
+\]
+Its eigenvalues $1,5/9,2/9,2/9$ are all nonzero. Applying four copies preserves every rank. A diagonal quadrupole has zero central value and zero lateral sum on each face, so its recorded signal is multiplied by $2/9$.
+
+\textbf{A spatial turn.} Rotate the entire labelled array by $120^\circ$ about $(1,1,1)$ and average over the three positions. Since rotations of the tetrahedron permute the tiles and preserve solid angle, taking this average commutes with taking the means. With that axis as pole only azimuthal orders divisible by three survive. The invariant dimension in degree $j$ is $1+2\lfloor j/3\rfloor$. Summing and using injectivity gives the final row. \done
+
+\textbf{A conservation distinction.} The four weights on one face are $a^\top=(3,1,1,1)/6$. Even though $F$ preserves constants, $a^\top F=(21,11,11,11)/54$. Recoverability and preservation of the angular mean are separate requirements.
+
+\sub{5 \quad Two masses seen from the same sphere}
+\textbf{Corollary.} Place equal point masses $m$ at $\pm b e_x$ and turn the pair to $\pm b e_y$. On a sphere of radius $R>b>0$ the two magnitudes of Newtonian potential divided by $Gm$ are $P(|x|)$ and $P(|y|)$, with
+\[
+ P(t)=(R^2+b^2-2Rbt)^{-1/2}+(R^2+b^2+2Rbt)^{-1/2}.
+\]
+At every cube corner the two readings agree. On an $x$-smallest lateral patch the first mean is strictly smaller. Indeed $P'(t)>0$ for $t>0$ since the term with smaller denominator contributes the larger derivative magnitude. This test uses the full potential.
+
+On a central patch the difference averages to zero by exchange of absolute coordinates. On the three laterals of a face it sums to zero since the three cyclic differences telescope after taking absolute coordinates. It therefore survives $F$ with gain $2/9$ and vanishes after either pooling or the global threefold average. At $R=3b$ the largest absolute difference among the sixteen means is approximately $0.04275646\,Gm/b$ before transmission and $0.00950144\,Gm/b$ afterwards. \done
+
+\textbf{Scope.} The example distinguishes two specified sources. Exact reconstruction in Theorem 1 assumes an angular cutoff. Higher harmonics can contaminate the recovered coefficients. Neither a physical detector selection nor a law of gravitational propagation is assumed to follow from these ranks.
+
+\textbf{Sources and checks.} Proof 41 supplies the planar comparison. See also Proof 21, Theorem 7(c), for scalar quadrature and \href{https://github.com/fielddynamics/research/tree/5ef3d3bb74b2246839a0cf21f8ee1b36f25de1f9/research/lattice/09-orbitals-radial-scf}{Lattice 09} for angular sampling. The companion script checks the finite algebra exactly and integrates the triangles numerically. The Lean audit separates the finite kernel argument from the continuous moments.
+
+\newpage
+\sub{Appendix \quad Exact calibration of the sixteen readings}
+The signs in Section 3 already prove uniqueness. To reconstruct an actual set of coefficients, we need the sizes of the moments as well. It suffices to integrate on the positive octant patch where $x$ is smallest. Write
+\[
+ h=1/\sqrt3,\qquad \delta=\arcsin\sqrt{2/3},\qquad
+ \omega=\pi/6,\qquad B(t)=\sqrt{1-2t^2}.
+\]
+At $x=t\in[0,h]$, the coordinates of Section 2 put both $y$ and $z$ above $t$ when $\alpha(t)\le\theta\le\pi/2-\alpha(t)$, with $\alpha(t)=\arcsin(t/\sqrt{1-t^2})$. The interval has length $L(t)=\pi/2-2\alpha(t)$. In particular
+\[
+ L(h)=0,\qquad L'(t)=-\frac{2}{(1-t^2)B(t)}.
+\]
+For an integrand $H(t)$ with primitive $J(t)=\int_0^t H(s)\,ds$, integration by parts gives the unnormalized moment $\int_0^h 2J(t)/[(1-t^2)B(t)]\,dt$.
+
+\textbf{The first eight columns.} For $H(t)=t$ this gives
+\[
+ \omega\langle x\rangle_x=\int_0^h\frac{t^2\,dt}{(1-t^2)B(t)}
+ =\left[\arctan\frac{t}{B(t)}-\frac{\arcsin(\sqrt2 t)}{\sqrt2}\right]_0^h
+ =\frac{\pi}{4}-\frac{\delta}{\sqrt2}.
+\]
+At fixed $t$, $dz=y\,d\theta$. Integrating $yz$ over the angle gives
+$\int_t^{B(t)}z\,dz=(1-3t^2)/2$. Thus $\omega\langle yz\rangle_x=1/(3\sqrt3)$ and $\omega\langle xyz\rangle_x=1/24$ after integration with weights $1,t$, respectively. For each of $x$ and $yz$ the other two patch means agree, and the three means sum to three times the octant mean. Permutations and signs supply the remaining entries.
+
+\textbf{The residual columns.} At fixed $t$ the conditional mean of $y^2$ is $(1-t^2)/2$. Use $H(t)=(3t^2-1)/2$ for $d$ and $H(t)=t(t^2-1/2)/2$ for $p$. The same integration by parts gives
+\[
+ \omega d=-\int_0^h\frac{t}{B(t)}\,dt=-\frac{1-h}{2},
+ \qquad
+ \omega p=-\frac14\int_0^h\frac{t^2}{B(t)}\,dt
+ =\frac{1/3-\delta/\sqrt2}{16}.
+\]
+For $r$ take $y=t$ smallest and use $dz=x\,d\theta$ instead. Then
+\[
+ \omega r=\int_0^h\int_t^{B(t)}(t^2-z^2)\,dz\,dt
+ =\frac13\int_0^h\big[(5t^2-1)B(t)-2t^3\big]\,dt
+ =-\frac{1+\delta/\sqrt2}{16}.
+\]
+The last two evaluations use $\sqrt2 t=\sin s$ with $0\le s\le\delta$. These values fix every entry of the residual table. The verifier applies the resulting inverse to all sixteen basis columns and compares all 256 analytical entries with direct integration on the original triangles.
+\end{document}

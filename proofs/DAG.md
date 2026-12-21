@@ -1,6 +1,6 @@
 # GFD proof and research dependencies
 
-The [machine-readable manifest](dag_manifest.json) records 75 nodes and 149 dependencies across seven tiers. It includes 42 proof packages, eight earlier algebraic bridges and eight research results. The catalog counts 2,730 primary checks and 618 supplementary checks (568 in Proof 26, 20 in Proof 35, 9 in Proof 38 and 21 in Proof 39). Only the flywheel AQUAL draft remains outside the graph.
+The [machine-readable manifest](dag_manifest.json) records 79 nodes and 158 dependencies across seven tiers. It includes 46 proof packages, eight earlier algebraic bridges and eight research results. The catalog counts 2,865 primary checks and 625 supplementary checks (568 in Proof 26, 7 in Proof 32, 20 in Proof 35, 9 in Proof 38 and 21 in Proof 39). Only the flywheel AQUAL draft remains outside the graph.
 
 ## Cycle and closure cost
 
@@ -39,6 +39,19 @@ Proof 23 supplies the midpoint tiles. Proof 40 specifies their registration. Pro
 | [44 · Vacancy laws](proof-44-open-and-bound-vacancy-laws/) | P42, P43, B1 | 52 | [BoundVacancy](proof-44-open-and-bound-vacancy-laws/LEAN_AUDIT.md) |
 
 The dependencies describe mathematical inputs. The three Lean modules build independently. Proof 42 takes the scalar magnitude before averaging. Proof 43 assumes unit field work. Proof 44 compares occupancy work with the B1 correction convention. The second vacancy factor from Paper XIII is a hypothesis. Its nuclear applications remain exploratory.
+
+## Directional information and recursive closure
+
+| Proof | Direct inputs | Counted checks | Lean scope |
+|---|---|---:|---|
+| [45 · Angular reconstruction](proof-45-angular-information-in-the-triforce-subdivision/) | P04, P23, P41 | 31 | [AngularInformation](proof-45-angular-information-in-the-triforce-subdivision/LEAN_AUDIT.md) |
+| [46 · Angular conservation](proof-46-conservation-across-the-hexagonal-port/) | P41, P45 | 29 | [AngularPort](proof-46-conservation-across-the-hexagonal-port/LEAN_AUDIT.md) |
+| [47 · Two-chamber equilibrium](proof-47-dual-chamber-equilibrium-and-the-squared-vacancy-law/) | P44, P46 | 46 | [DualChamber](proof-47-dual-chamber-equilibrium-and-the-squared-vacancy-law/LEAN_AUDIT.md) |
+| [48 · Static registration](proof-48-recursive-field-closure-and-conservation-of-the-source/) | P26, P43 | 29 | [RecursiveRegistration](proof-48-recursive-field-closure-and-conservation-of-the-source/LEAN_AUDIT.md) |
+
+Proof 45 uses the Hadamard signs and midpoint tiles, with the planar operator of Proof 41 for comparison. Proof 46 changes the averaging measure while keeping the transmitted differences. Proof 47 uses its spectrum for the rates. Global convergence needs only a stochastic average and the stated feedback. Proof 48 develops the independent static argument of Proof 26, Theorem 10, using the field energy of Proof 43. All four Lean packages build independently.
+
+The [Proof 32 supplement](shell-reflection-obstruction/reconstruction.pdf) gives the inverse of the four-corner difference on a complete grid with two boundary traces. It adds seven supplementary checks to P32.
 
 ## Research results
 
@@ -103,6 +116,15 @@ flowchart TD
     P42 --> P44["Proof 44 · Vacancy laws"]
     P43 --> P44
     B1 --> P44
+    P04 --> P45["Proof 45 · Angular reconstruction"]
+    P23 --> P45
+    P41 --> P45
+    P41 --> P46["Proof 46 · Angular conservation"]
+    P45 --> P46
+    P44 --> P47["Proof 47 · Two-chamber equilibrium"]
+    P46 --> P47
+    P26 --> P48["Proof 48 · Static registration"]
+    P43 --> P48
 ~~~
 
 From the repository root, run:

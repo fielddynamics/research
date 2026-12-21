@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Proof 48 - Recursive field closure and conservation of the source},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 48}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad FIELD RESPONSE}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Proof 48 \quad / \quad Recursive field closure}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\Large #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\begin{document}\color{ink}
+\newcommand{\R}{\mathbb R}
+\newcommand{\grad}{\nabla}
+\titleline{Proof 48\enspace /\enspace Recursive field closure and conservation of the source}
+Imagine drawing a surface around a group of rocks. If we know how the interior responds to every potential imposed on that surface, can we put the group inside a larger calculation and still recover the same field? What if we group the rocks in a different order?
+
+We answer both questions for the static energy of Proof 43. We make the registration rule of Proof 26, Theorem 10, precise for a finite partition, including the case where several interfaces meet. The object we carry forward is a function of boundary data. One particular change in those data measures the entire source.
+
+\sub{1 \quad What a region presents to its neighbours}
+Let $D\subset\R^3$ be a bounded, connected Lipschitz domain, with $G,a_0>0$ and prescribed real density $\rho\in L^{6/5}(D)$. Use the aquadratic Lagrangian (AQUAL) energy
+\[
+ E(x)=\frac{x^2}{2}-x+\ln(1+x),\qquad
+ \Psi(p)=\frac{a_0^2}{4\pi G} E(|p|/a_0),\qquad
+ I_D[\Phi]=\int_D\bigl(\Psi(\grad\Phi)+\rho\Phi\bigr)\,dV.
+\]
+For $f\in H^{1/2}(\partial D)$ define the boundary response
+\[
+ \boxed{W_D[f]=\min_{\Phi\in H^1(D),\ \Tr\Phi=f} I_D[\Phi].}
+\]
+Here $H^1$ requires a square-integrable potential and first weak derivatives. Its boundary values, or traces, fill $H^{1/2}(\partial D)$. The Lipschitz trace theorem supplies a bounded linear lift into $H^1(D)$. Its trace map has kernel $H^1_0(D)$.
+
+\textbf{Theorem 1.} Each $W_D[f]$ is finite and attained by a unique potential $\Phi_f$. With
+\[
+ \mu(x)=\frac{x}{1+x},\qquad A(p)=\mu(|p|/a_0)p,
+\]
+this potential is the unique weak solution at trace $f$ of
+\[
+ \boxed{\grad\cdot A(\grad\Phi_f)=4\pi G\rho.}
+\]
+
+\textbf{Proof.} For $x\ge0$, completing the square and using $\ln(1+x)\le x$ give
+\[
+ E(x)-x^2/4+1=(x-2)^2/4+\ln(1+x)\ge0,\qquad E(x)\le x^2/2.
+\]
+At zero, $E(x)=x^3/3+O(x^4)$. At infinity, $E(x)/x^2\to1/2$. Thus weak fields can have very small stiffness while the large-gradient cost still controls the square norm.
+
+Write $\Phi=w+u$ with $w$ a fixed lift and $u\in H^1_0(D)$. By H\"older, Sobolev embedding and Poincar\'e,
+\[
+ \left|\int_D\rho\Phi\,dV\right|\le\|\rho\|_{6/5}\|\Phi\|_6
+ \le C\|\rho\|_{6/5}\bigl(\|\grad\Phi\|_2+\|w\|_{H^1}\bigr).
+\]
+This proves coercivity on the fixed-trace class and bounds a minimizing sequence in $H^1$.
+
+\newpage
+\sub{2 \quad How the boundary records a change}
+\textbf{Proof of Theorem 1, continued.} Since $E'(x)=x^2/(1+x)$ and $E''(x)=1-(1+x)^{-2}$, $E$ is strictly increasing and strictly convex on $[0,\infty)$. The triangle inequality, strict scalar convexity and the equality case for the Euclidean norm give strict convexity of $\Psi$ in $p$. In particular, for two distinct vectors of equal length, their proper convex combinations have smaller length.
+
+The derivative is $D\Psi(p)=A(p)/(4\pi G)$. The radial and transverse eigenvalues of $DA$ at $p\ne0$ are $E''(x)$ and $\mu(x)$ respectively, with $x=|p|/a_0$. Both approach zero at the origin, where $DA(0)=0$, and both lie in $[0,1]$. Integration along a segment gives
+\[
+ 0\le \Psi(p+q)-\Psi(p)-\frac{A(p)\cdot q}{4\pi G}
+ \le\frac{|q|^2}{8\pi G}. \tag{1}
+\]
+Thus $I_D$ is continuous and convex on $H^1$, hence weakly lower semicontinuous. A weakly convergent subsequence has its limit in the closed affine trace class. The limit minimizes. Equal gradients would make the difference constant and equal traces would force that constant to vanish. Strict convexity in the gradient therefore gives uniqueness.
+
+Vanishing first variation for $\eta\in H^1_0(D)$ reads
+\[
+ \int_D A(\grad\Phi_f)\cdot\grad\eta\,dV=-4\pi G\int_D\rho\eta\,dV .
+\]
+This gives the displayed divergence sign. Conversely (1) makes every such stationary point a minimizer. \done
+
+\textbf{Theorem 2.} $W_D$ is Fr\'echet differentiable. For $k\in H^{1/2}(\partial D)$ and any lift $z$ of $k$,
+\[
+ \boxed{\langle DW_D[f],k\rangle=
+ \int_D\left(\frac{A(\grad\Phi_f)\cdot\grad z}{4\pi G}+\rho z\right)dV.}
+\]
+This functional in $H^{-1/2}(\partial D)$ is the weak outward flux divided by $4\pi G$. For a smooth solution, integration by parts gives $A(\grad\Phi_f)\cdot n/(4\pi G)$ on the boundary. The acceleration uses the opposite gradient sign, $-\grad\Phi_f$.
+
+\textbf{Proof.} Two lifts differ by a zero-trace variation, so the expression is independent of the lift. A bounded lift makes it continuous in $k$. Call it $L_f(k)$. In (1) use $\Phi_{f+k}-\Phi_f$ as the increment for the lower bound. For the upper bound use the trial potential $\Phi_f+z$ with a bounded linear lift $z$. Then
+\[
+ 0\le W_D[f+k]-W_D[f]-L_f(k)
+ \le \|\grad z\|_2^2/(8\pi G)\le C\|k\|_{H^{1/2}}^2.
+\]
+This proves the formula even where the field vanishes. \done
+
+\textbf{Why this source class?} A bare element of $H^{-1}(D)=(H^1_0(D))^*$ acts on zero-trace variations. It need not specify work on a general lift or on the constant one. Our density specifies both and restricts unambiguously to every subdomain.
+
+\newpage
+\sub{3 \quad Joining regions along a shared boundary}
+Take a finite conforming partition of $D$ into bounded Lipschitz cells $D_i$ with disjoint interiors. Their closures cover $\overline D$. Assume the internal boundaries consist of paired Lipschitz faces up to edges and vertices of surface measure zero. Each cell owns $\rho|_{D_i}$. There is no surface source.
+
+For fixed $f$ let $\mathcal T_f$ be the collection of tuples $\tau=(\tau_i)$ with
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item $\tau_i\in H^{1/2}(\partial D_i)$ on the \emph{whole} boundary of each cell,
+\item $\tau_i=f$ on its exterior part, and $\tau_i=\tau_j$ almost everywhere on each paired face.
+\end{itemize}
+These are precisely the trace tuples of restrictions of global $H^1$ fields with exterior trace $f$. Indeed, restriction gives compatible traces by smooth approximation. Conversely lift each $\tau_i$ inside its cell. In the distributional derivative of the piecewise field, integration by parts against a smooth compactly supported test function cancels the two trace terms on each internal face. The remaining piecewise gradient belongs to $L^2$. This proves the gluing assertion and the local exterior traces give $f$. A global lift of $f$ shows $\mathcal T_f$ is nonempty.
+
+\textbf{A junction matters.} Data on adjacent faces can each be perfectly regular yet fail to come from one lift. On a Lipschitz cell the fractional seminorm includes cross terms such as
+\[
+ \int_{\Gamma_1}\!\int_{\Gamma_2}
+ \frac{|\tau(x)-\tau(y)|^2}{|x-y|^3}\,dS_y\,dS_x .
+\]
+For two flat faces meeting along an edge, constant values differing by one make this integral infinite. At each small dyadic scale $r$, take both distances to the edge in $[r,2r)$ and the difference of the along-edge coordinates less than $r$. Away from the endpoints, this set has measure comparable to $r^3$, with $|x-y|\le C r$. Each scale contributes a positive lower bound. At this critical exponent a general face trace has no canonical pointwise restriction to the edge. Whole-boundary membership enforces the required compatibility.
+
+\textbf{Theorem 3 (registration).} With $W_i=W_{D_i}$,
+\[
+ \boxed{ W_D[f]=\min_{\tau\in\mathcal T_f}\sum_i W_i[\tau_i]. }
+\]
+The minimizing tuple is unique and the cell minimizers reproduce $\Phi_f$.
+
+\textbf{Proof.} Restrict $\Phi_f$. The sum of the separate minima at its traces cannot exceed its energy. For any compatible tuple, glue the cell minimizers. The resulting global competitor has energy exactly the sum of their energies because the cell interiors are disjoint and the omitted sets have zero volume. The two inequalities give equality and attainment at the traces of $\Phi_f$. Every minimizing tuple must glue to this same field by Theorem 1. \done
+
+\textbf{Two cells.} Writing $h$ for their common interface trace and $f_A,f_B$ for the exterior pieces gives $W_D[f]=\min_h(W_A[f_A,h]+W_B[f_B,h])$, over precisely the admissible completions.
+
+\newpage
+\sub{4 \quad When do the two sides agree?}
+\textbf{Theorem 4 (balance).} A tuple in $\mathcal T_f$ gives the global solution if and only if
+\[
+ \boxed{\sum_i\langle DW_i[\tau_i],\kappa_i\rangle=0\qquad
+   \text{for every }\kappa\in\mathcal T_0.}
+\]
+\textbf{Proof.} Every such perturbation preserves compatibility and exterior data. Differentiate the sum in Theorem 3 along this line to get necessity. Conversely the lower bound in Theorem 2 applied cell by cell makes this stationarity condition sufficient. \done
+
+On a face $\Gamma$ shared by $A$ and $B$, perturb both traces there by the same function and extend by zero elsewhere. Let $X_\Gamma$ consist of functions whose zero extensions lie in $H^{1/2}$ on both cell boundaries, with the sum of their extension norms. Then the weak outward fluxes satisfy
+\[
+ A(\grad\Phi_A)\cdot n_A+A(\grad\Phi_B)\cdot n_B=0
+ \quad\text{in } X_\Gamma^* .
+\]
+For an open Lipschitz face this is the dual of the zero-extension space $H^{1/2}_{00}(\Gamma)$, often written $H^{-1/2}(\Gamma)$ with that convention. At a junction the full tuple test above avoids any assumption that arbitrary face perturbations extend separately by zero.
+
+\textbf{Example.} Split a box along the plane $X_1=0$. Prescribe the exterior values of $\Phi=sX_1$ with zero density. The constant gradient solves the equation. The left and right outward fluxes at the cut are $\mu(|s|/a_0)s$ and $-\mu(|s|/a_0)s$. A change of sign on one side would produce a spurious interface source.
+
+\sub{5 \quad Why grouping does not change the result}
+\textbf{Theorem 5 (associativity).} For a fixed partition, eliminating the internal traces in any grouping leaves the same boundary response. When the intermediate unions are Lipschitz domains with the preceding partition properties, registration gives
+\[
+ (A\star B)\star C=A\star(B\star C)
+\]
+as functionals of the exterior data. Here a union includes its internal faces and $\star$ retains all exposed trace variables and their compatibility constraints.
+
+\textbf{Proof.} For three cells label two blocks of internal variables $h,j$ and denote the sum of cell responses by $L(h,j)$. Let $P$ be the set of compatible pairs at fixed exterior data. For $P_h=\{j:(h,j)\in P\}$ and $P^j=\{h:(h,j)\in P\}$,
+\[
+ \inf_{h\in\pi_1 P}\ \inf_{j\in P_h} L(h,j)
+ =\min_{(h,j)\in P}L(h,j)
+ =\inf_{j\in\pi_2 P}\ \inf_{h\in P^j}L(h,j).
+\]
+Every value in every fibre is at least the joint minimum. A minimizing pair from Theorem 3 belongs to both relevant fibres and attains that bound. Iteration proves the finite case. For a Lipschitz intermediate region Theorem 3 identifies its inner elimination with its own boundary response. \done
+
+\newpage
+\sub{6 \quad Counting a source once}
+\textbf{Theorem 6 (constant shift).} Write $M_D=\int_D\rho\,dV$. For any constant $c$,
+\[
+ \boxed{W_D[f+c]-W_D[f]=cM_D,\qquad
+ \langle DW_D[f],\one\rangle=M_D.}
+\]
+\textbf{Proof.} Translation $\Phi\mapsto\Phi+c$ is a bijection between the two trace classes. The gradient term is unchanged and the source term gains $cM_D$. Taking minima and differentiating in $c$ gives both claims. \done
+
+Translate every internal trace by the same constant. This maps $\mathcal T_f$ onto $\mathcal T_{f+c}$ and changes the sum in Theorem 3 by $c\sum_i M_{D_i}$. It follows that
+\[
+ M_D=\sum_i M_{D_i},\qquad
+ \langle A(\grad\Phi_f)\cdot n,\one\rangle_{\partial D}=4\pi G M_D .
+\]
+The second identity uses the weak boundary work in Theorem 2. The same total emerges at every stage, however often we group the regions. Giving one piece of matter to two cells would violate the source hypothesis.
+
+\textbf{What else must survive?} Consider a source-free region. Both a constant potential and an affine potential $\Phi=p\cdot X$ with $p\ne0$ solve their respective boundary problems. Both give zero total outward flux. Their local boundary responses differ. The first has zero derivative in every direction. For the second, a variation by its own trace gives
+\[
+ \langle DW_D[f],f\rangle
+ =\frac{|D|}{4\pi G}\mu(|p|/a_0)|p|^2>0.
+\]
+The shift response records a total. The full functional carries the directional response needed to join that region to another.
+
+\sub{7 \quad Scope and checks}
+A surrounding static problem can retain $W_D$ in place of all interior variables. This is an exact variational reduction, potentially infinite dimensional. A finite set of angular readings alone requires its own approximation or restriction theorem. The argument takes the source as given. It leaves open the choice of a physical surface, the gravitational role of binding energy and how a change propagates through a moving system.
+
+\textbf{Verification.} The accompanying Python checks test the constitutive algebra, manufactured solutions, constrained elimination and shift response. The Lean file proves the scalar estimates and the abstract lower-bound arguments for gluing, order independence and translation. The Sobolev and weak-flux arguments are given in the text.
+
+\textbf{Sources.} Proof 26, Theorem 10, gives the recursive principle. Proof 43, Sections 2--5, gives the AQUAL normalization and the fixed-boundary argument for square-integrable sources. For Lipschitz traces and lifting see W.~McLean, \emph{Strongly Elliptic Systems and Boundary Integral Equations} (2000), Chapter 3. For Sobolev embedding and the direct method see L.~C.~Evans, \emph{Partial Differential Equations}, 2nd ed. (2010), Chapters 5 and 8.
+\end{document}

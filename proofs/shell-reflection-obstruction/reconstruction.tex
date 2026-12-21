@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Proof 32 - The four-corner inverse},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Proof 32}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad NUCLEAR BINDING}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Proof 32 \quad / \quad Four-corner inverse}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\Large #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\begin{document}\color{ink}
+\titleline{Proof 32 supplement\enspace /\enspace The four-corner inverse}
+Suppose we know the binding energy at three corners of a square on the nuclear chart. What must we learn to fill the fourth corner? The same answer tells us how to rebuild a whole rectangle, provided we keep two of its edges.
+
+\sub{One square}
+Let $F(i,j)=B(Z_0+hi,N_0+kj)$ on a complete grid $0\le i\le m$, $0\le j\le n$ with fixed positive integer steps. In Proof 32 both steps are two, so work within one parity class at a time. On each elementary square put
+\[
+ D_{ij}=F(i,j)-F(i-1,j)-F(i,j-1)+F(i-1,j-1),\qquad i,j\ge1.
+\]
+In the mean convention, the Walsh coefficient for the product of the two signs is $D_{ij}/4$. Indeed, assign each coordinate the sign $-1$ at its lower value and $+1$ at its upper value. The product puts a plus on both diagonal corners. This fixes both the sign and the factor of four.
+
+\sub{From a square to a rectangle}
+\textbf{Corollary.} The first column, the first row and all mixed differences uniquely determine the grid. At any upper corner $(m,n)$,
+\[
+ \boxed{F(m,n)=F(m,0)+F(0,n)-F(0,0)
+          +\sum_{i=1}^m\sum_{j=1}^n D_{ij}.}
+\]
+\textbf{Proof.} For fixed $i$, summing over $j$ leaves just the change between the two ends of that strip,
+\[
+ \sum_{j=1}^n D_{ij}
+ =F(i,n)-F(i-1,n)-F(i,0)+F(i-1,0).
+\]
+Sum over $i$ to get the formula. Conversely, taking a mixed difference of the displayed reconstruction cancels the boundary terms and leaves only $D_{mn}$ on a nonempty square. Empty sums recover the prescribed edges, whose values at the origin must agree.\done
+
+\sub{What the differences leave out}
+If every difference vanishes, the formula gives $F(i,j)=u_i+v_j$ with $u_i=F(i,0)$ and $v_j=F(0,j)-F(0,0)$. Conversely every such sum cancels on each square. This kernel has dimension $m+n+1$ since a constant can pass from $u$ to $v$. Exactly that many distinct entries lie on the two starting edges.
+
+For instance, $F(i,j)=10+2i+3j+ij$ gives $D_{ij}=1$ throughout. At $(2,3)$ the six squares contribute $6$ and the edges give $14+19-10=23$, recovering $29$. Change the coefficient of $i$ and all six differences stay the same.
+
+A measured difference detects a departure from additivity. Its microscopic origin and the estimation of missing differences remain separate questions. The six diagonal targets of Proof 32 alone do not supply the full rectangle.
+\end{document}
