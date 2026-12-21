@@ -45,7 +45,7 @@
 
 ## 3. Not formalised
 
-- **Theorem 1 (iii), vacuum divergence for general configurations.** Proved for the sum of two point fields with sympy, and checked numerically for the drained field at random points.
+- **Theorem 1 (iii), vacuum divergence for general configurations.** The manuscript gives the pointwise identity away from sources and zeros of the field. Symbolic examples and random probes check particular cases. The all-positive-exponent endpoint argument is also a manuscript result.
 - **Theorem 2 (a).** The pointer projection's idempotence, nesting and mass conservation are checked on explicit point sets, and the multipole expansion with sympy; the exterior residual of a non-spherical sheet is checked to fall as r⁻⁴.
 - **Proposition 3, the scales.** The single dimensionless group and the elimination of r_M and a₀/Ω² are checked numerically; the coarse-graining scale ℓ = r_J itself is a premise.
 - **Proposition 2 (c).** The Cassini quadrupole is a numerical integral of the phantom density.

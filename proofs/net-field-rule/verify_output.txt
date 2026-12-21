@@ -1,4 +1,4 @@
-  [PASS] TestEnclosure :: test_exterior_field_depends_only_on_total_mass
+  [PASS] TestEnclosure :: test_spherical_exterior_field_depends_only_on_total_mass
   [PASS] TestEnclosure :: test_split_between_teams_is_invisible
   [PASS] TestEnclosure :: test_kepler_measures_only_GM_total
   [PASS] TestPerMassReadingForced :: test_simple_law_tail_tends_to_a0
@@ -120,5 +120,6 @@
   [PASS] TestWideBinaryEdgeDependence :: test_signature_is_s_cubed
   [PASS] TestWideBinaryEdgeDependence :: test_table
   [PASS] TestWideBinaryEdgeDependence :: test_prediction_at_the_tidal_edge
+  [PASS] test_flux_endpoint_all_positive_powers
 
-122 passed, 0 failed
+123 passed, 0 failed

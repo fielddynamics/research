@@ -32,13 +32,12 @@
 \email{stephen@fielddynamics.org}
 
 \begin{abstract}
-Gravity Field Dynamics writes Newton's constant as
-$G = \tfrac{17}{13}\,\alpha^{21}\,\hbar c/m_e^2$, read from a graded
+A proposed value of Newton's constant uses three traces of a graded
 operator $M_s$ on blocks of size $1$, $4$ and $16$ whose traces are the
 coupling polynomial $f(K,s) = 1 + sK + K^2$. An earlier diagram draws the
 blocks as Sierpi\'nski triangles, $S_m = A^{\otimes m}$ with
 $A = \bigl(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\bigr)$, on
-$m = 0, 2, 4$ bits. $G$ reads only their diagonal. Reading the two bits
+$m = 0, 2, 4$ bits. The trace reads only their diagonal. Reading the two bits
 of the $4$-block as spinor indices, $A$ acts on $4$-vectors as a null
 rotation, and we show exactly what $M_s$ is at each state: at
 $s = +1$ (TetA) it is the null rotation acting on scalar, vector and
@@ -67,8 +66,10 @@ $I_s = P_0 + sP_1 + P_2$ on blocks of size $1$, $K = 4$ and
 $K^2 = 16$, the scalar, vector and tensor parts of the tetrad
 equation~\cite{Nelson2026gmatrix}. Its traces are $f(K,s) = 21, 17,
 13$ at $s = +1, 0, -1$ (TetA, the Field Origin, TetB), and
-$\det(\alpha^{I_s}) = \alpha^{\mathrm{Tr}\,I_s}$ gives
-$G = \tfrac{17}{13}\,\alpha^{21}\,\hbar c/m_e^2$. A
+$\det(\alpha^{I_s})=\alpha^{\mathrm{Tr}\,I_s}$ gives the powers
+of $\alpha$ for positive $\alpha$. The slope ratio $17/13$ needs
+a separate choice of reference and a physical identification,
+as in the conditional proposal of Proof~35. A
 diagram of this operator~\cite{Nelson2026gdiagram} draws the three
 blocks as Sierpi\'nski triangles, and its account of the cube says
 that the blocks ``are'' the Sylvester--Hadamard matrices $H_1$, $H_4$,
@@ -133,8 +134,8 @@ tensor product of $A$'s and Lucas's theorem. Each tensor factor multiplies the t
 $M_s = S_0 \oplus s\,S_2 \oplus S_4$. Then $\mathrm{Tr}\,M_s =
 1 + 4s + 16 = f(K,s)$, the spectra of $M_s$ and $I_s$ coincide (rank
 $17$ at $s = 0$; $17$ eigenvalues $+1$ and $4$ eigenvalues $-1$ at
-$s = -1$), and $\det(\alpha^{M_s}) = \alpha^{f(K,s)}$. So $G$ is the
-same whether the blocks are identities or Sierpi\'nski blocks.}
+$s = -1$), and $\det(\alpha^{M_s}) = \alpha^{f(K,s)}$. These determinants agree for identity and
+Sierpi\'nski blocks.}
 
 \paragraph{Proof.} Each $S_m$ is lower triangular with unit
 diagonal, so its eigenvalues are all $1$. $\det e^{X} =
@@ -142,9 +143,8 @@ e^{\mathrm{Tr}\,X}$. \hfill $\square$
 
 \medskip
 \noindent
-So the Sierpi\'nski structure off the diagonal is invisible to $G$.
-For comparison only: reading the filled cells instead,
-$1 + 9 + 81 = 91$, would change $G$ by $\alpha^{70} \approx 10^{-150}$.
+Off-diagonal entries do not affect these traces. Counting filled
+cells would give $1+9+81=91$, changing the proposed power by $70$.
 The next theorems say what the off-diagonal structure is.
 
 % ----------------------------------------------------------------------
@@ -379,7 +379,7 @@ induced null rotation. This composite is singular and is neither
 a projection nor a Lorentz transformation. That the TetB
 sign acts on the vector block as PT, rather than as the spatial parity
 that exchanges TetA and TetB in three dimensions, is an open point for
-the framework's reading of the two chambers. The value of $G$ still rests on the
+the framework's reading of the two chambers. The proposed value of $G$ also requires the slope calibration and the
 assumption that each of the $21$ coupling levels contributes
 one factor of $\alpha$~\cite{Nelson2026gmatrix}, and on $K = 4$ from
 $D = 3$. The trace cannot tell a null rotation from the identity, so

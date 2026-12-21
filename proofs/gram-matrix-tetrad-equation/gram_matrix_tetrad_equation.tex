@@ -409,9 +409,11 @@ vanishes in the torsion-free case. The verification script checks (ii)
 exactly for $\eta$ and for a generic Lorentzian metric.
 \end{proof}
 
-Torsion cannot be added to a connection on its own. Keeping the metric
-ties each torsion component to a symmetric partner, which is how torsion
-reaches the symmetric part of the connection. The simplest case shows it.
+Changing torsion at fixed metric can also change the symmetric part of
+a compatible connection. The next example shows how. There is a useful
+exception. If the lowered torsion is a three-form, both cyclic permutations
+preserve its sign. The contorsion formula gives $K=T/2$, antisymmetric
+in the last two indices. The symmetric part then stays fixed.
 
 \begin{example}[One torsion component forces a partner]
 \label{ex:partner}
@@ -551,26 +553,15 @@ rational example.
 \end{proof}
 
 \begin{remark}
-Parts I and IV say the same thing at two levels. The metric, and
-every Gram product, cannot tell the roots apart, as $y = x^2$ cannot
-tell $x$ from $-x$; neither can any torsion-free metric connection,
-since it is built from the metric. The frame can: it is the root, and
-its orientation is the absolute invariant
-(Proposition~\ref{prop:orient}). At the connection level the only room
-for the distinction is the 24 torsion components that general
-relativity sets to zero~\cite{LeviCivita1917} and Einstein--Cartan
-theory keeps~\cite{Cartan1922,Hehl1976}, and
-Proposition~\ref{prop:carry} shows that the torsion carries it: in
-frame form it reverses with the root, and in coordinate form its dual,
-taken with the frame's orientation, reverses sign. So the torsion is
-the necessary carrier of the TetA/TetB distinction at the connection
-level and, whenever it is nonzero, an actual one, as
-Letter~2~\cite{NelsonLetter2,NelsonTorsion} states.
-Proposition~\ref{prop:follow}(a) says only that the coordinate torsion
-tensor alone, read without the orientation, is the same on both roots,
-as $y$ is the same for $x$ and $-x$. Duals of the curvature taken with
-the orientation also reverse; the statement here is at the connection
-level, where Letter~2 makes it.
+Compare the same transport in two frames. Under a simultaneous
+change of frame and connection the coordinate torsion stays fixed.
+Reversing the frame orientation reverses the volume form, hence the
+oriented dual of that fixed tensor. The sign then records the convention
+used in taking the dual. An independent orientation standard and a
+coupling sensitive to the dual, or a law changing the transport itself,
+would be needed for an observable distinction. Copying the numerical
+boost coefficients in Example~2 changes the connection. Metric
+compatibility alone does not prescribe that experiment.
 \end{remark}
 
 % ======================================================================

@@ -85,7 +85,7 @@ w_T = 8\delta_{ST}$. We use the names of~\cite{NelsonCoupling}: the
 \emph{bivector modes} $yz, xz, xy$, which correspond to the Clifford
 bivectors, the rotation generators; and the \emph{chamber sign} $xyz$. On
 TetA, $yz = x$, $xz = y$, $xy = z$, and the Walsh matrix is $H_2 \otimes
-\hat H$, with $H_2$ spatial parity and $\hat H$ the bordered
+\hat H$, with $H_2$ separating even and odd components under inversion and $\hat H$ the bordered
 frame~\cite{NelsonHadamard}. As functions of direction the grades have the
 angular characters s, p, d($t_{2g}$) and f($xyz$).
 
@@ -376,12 +376,17 @@ both modes.
 
 \section{$\mu$ and the mixing angle}
 
+A detector that adds positive amplitudes assigns the first component
+the fraction $\cos\theta/(\cos\theta+\sin\theta)$. A detector adding
+their squared magnitudes assigns it $\cos^2\theta$. Choose the
+observable before inferring the angle. A signed quotient requires
+a nonzero denominator.
+
 \begin{proposition}
 \label{prop:mu}
 Let $(\cos\theta, \sin\theta)$, $0 < \theta < \pi/2$, be the bonding mode
 of the $A_1$ block (\ref{eq:blocks}). Its TetA share of amplitude is $1/(1
-+ \tan\theta)$; the antibonding mode's, $1/(1 - \cot\theta)$, lies outside
-$[0, 1]$. With $x = g_t/a_0$:
++ \tan\theta)$; the antibonding mode's, $1/(1 - \cot\theta)$, lies outside $[0,1]$ when defined. With $x = g_t/a_0$:
 \begin{enumerate}
 \item[(i)] \emph{Linear reading} (corner values are field values): $\mu =
   x/(1+x)$ if and only if $\tan\theta = a_0/g_t$, the mode proportional to

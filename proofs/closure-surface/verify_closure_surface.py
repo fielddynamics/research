@@ -27,9 +27,15 @@ import numpy as np
 import sympy as sp
 from scipy.integrate import solve_ivp
 
+import argparse
+parser = argparse.ArgumentParser(description="Verify the circular Hill calculations.")
+parser.add_argument("--quick", action="store_true", help="Omit B2, B3 and C1 trajectory integrations")
+quick = parser.parse_args().quick if __name__ == "__main__" else False
+if quick:
+    print("Quick run. The B2, B3 and C1 trajectory checks are omitted.")
 ok = []
 def check(name, cond):
-    ok.append(bool(cond)); print(("PASS " if cond else "FAIL ") + name)
+    ok.append(bool(cond)); print(("PASS " if cond else "FAIL ") + name, flush=True)
 
 # ------------------------------------------------------------------ Part A: the stagnation surface (field only)
 x, y, z = sp.symbols("x y z", real=True)
@@ -99,58 +105,61 @@ cross = lambda t, s: s[0] ** 2 + s[1] ** 2 + s[2] ** 2 - 1.1     # just past r_J
 def run(s0):
     return solve_ivp(rhs, [0, Tend], s0, events=[esc, cross], rtol=1e-10, atol=1e-12, method="DOP853")
 below = sample(-3.0, ECn - 1e-3, 40)
-res_b = [run(s0) for s0 in below]
-maxr = max(np.max(np.linalg.norm(sol.y[:3], axis=0)) for sol in res_b)
-drift = max(abs(EJ(sol.y[:, -1]) - EJ(sol.y[:, 0])) for sol in res_b)
-check(f"B2 matter with E_J below E_c, started inside Sigma_field, stays in the cell: 40 orbits over forty host orbits "
-      f"each, the farthest reaching {maxr:.3f} r_J (the surface reaches r_J only at the saddles); E_J conserved to "
-      f"{drift:.0e}. None snaps to a neighbouring cell. So Sigma_Jacobi = Sigma_field: one surface, read by the field or "
-      "by the orbits",
-      maxr < 1.0 and drift < 1e-4 and all(sol.status == 0 for sol in res_b))
-above_p = [run(s0) for s0 in sample(ECn + 0.02, ECn + 0.3, 30, retro=False)]
-above_r = [run(s0) for s0 in sample(ECn + 0.02, ECn + 0.3, 30, retro=True)]
-fp = sum(sol.status == 1 for sol in above_p) / 30
-fr = sum(sol.status == 1 for sol in above_r) / 30
-exits = [sol.y_events[1][0] for sol in above_p + above_r if sol.status == 1]
-ang = [math.degrees(math.acos(min(1.0, abs(p_[0]) / np.linalg.norm(p_[:3])))) for p_ in exits]
-check(f"B3 above E_c matter can snap to a neighbouring cell, and only through the necks that open at the two "
-      f"stagnation points: every one of the {len(exits)} that left passed 1.05 r_J within {max(ang):.0f} degrees of the host's "
-      f"radius. The energy condition is sufficient, not necessary: just above E_c, {fp:.0%} of prograde and {fr:.0%} of "
-      "retrograde orbits snap out within forty host orbits; retrograde ones stay longer, as known for Hill's problem",
-      fp > fr and fr < 1.0 and len(exits) > 0 and max(ang) < 45)
+if quick:
+    # Consume the same draws so D2 still samples the same points.
+    sample(ECn + 0.02, ECn + 0.3, 30, retro=False)
+    sample(ECn + 0.02, ECn + 0.3, 30, retro=True)
+    rng.uniform(-1.2, 1.2, (60, 2))
+else:
+    res_b = [run(s0) for s0 in below]
+    maxr = max(np.max(np.linalg.norm(sol.y[:3], axis=0)) for sol in res_b)
+    drift = max(abs(EJ(sol.y[:, -1]) - EJ(sol.y[:, 0])) for sol in res_b)
+    check(f"B2 matter with E_J below E_c, started inside Sigma_field, stays in the cell: 40 orbits over forty host orbits "
+          f"each, the farthest reaching {maxr:.3f} r_J (the surface reaches r_J only at the saddles); E_J conserved to "
+          f"{drift:.0e} in this finite sample",
+          maxr < 1.0 and drift < 1e-4 and all(sol.status == 0 for sol in res_b))
+    above_p = [run(s0) for s0 in sample(ECn + 0.02, ECn + 0.3, 30, retro=False)]
+    above_r = [run(s0) for s0 in sample(ECn + 0.02, ECn + 0.3, 30, retro=True)]
+    fp = sum(sol.status == 1 for sol in above_p) / 30
+    fr = sum(sol.status == 1 for sol in above_r) / 30
+    exits = [sol.y_events[1][0] for sol in above_p + above_r if sol.status == 1]
+    ang = [math.degrees(math.acos(min(1.0, abs(p_[0]) / np.linalg.norm(p_[:3])))) for p_ in exits]
+    check(f"B3 {len(exits)} sampled exits. Largest crossing angle {max(ang):.1f} degrees. "
+          f"Exit fractions within forty host periods were {fp:.0%} prograde and {fr:.0%} retrograde.",
+          fp > fr and fr < 1.0 and len(exits) > 0 and max(ang) < 45)
 
-# ------------------------------------------------------------------ Part C: the vortex
-# A point vortex of circulation G in a pure strain of rate S: streamfunction psi = -(G/2 pi) ln r + S x y
-# (u = d psi/dy, v = -d psi/dx). Fluid moves along psi = const: psi plays Phi_eff's role exactly.
-Gc, Sc = 2 * math.pi, 1.0
-psi = lambda X, Y: -(Gc / (2 * math.pi)) * 0.5 * math.log(X * X + Y * Y) + Sc * X * Y
-def vel(t, p):
-    X, Y = p; r2 = X * X + Y * Y
-    return [-Gc * Y / (2 * math.pi * r2) + Sc * X, Gc * X / (2 * math.pi * r2) - Sc * Y]
-# stagnation points: on the diagonal X = Y = a, u = v = 0 gives a^2 = G/(4 pi S)
-a_s = math.sqrt(Gc / (4 * math.pi * Sc))
-stag = np.array([a_s, a_s])
-psi_c = psi(*stag)
-e = 1e-4
-H2 = np.array([[(psi(stag[0] + e, stag[1]) - 2 * psi_c + psi(stag[0] - e, stag[1])) / e ** 2,
-                (psi(stag[0] + e, stag[1] + e) - psi(stag[0] + e, stag[1] - e) - psi(stag[0] - e, stag[1] + e)
-                 + psi(stag[0] - e, stag[1] - e)) / (4 * e * e)],
-               [0, (psi(stag[0], stag[1] + e) - 2 * psi_c + psi(stag[0], stag[1] - e)) / e ** 2]])
-H2[1, 0] = H2[0, 1]
-pred_in, outcome = [], []
-for p0 in rng.uniform(-1.2, 1.2, (60, 2)):
-    if np.linalg.norm(p0) < 0.05: continue
-    if abs(psi(*p0) - psi_c) < 0.02: continue                   # too close to the separatrix to settle in finite time
-    inside = all(psi(*(f_ * p0)) > psi_c for f_ in np.linspace(0.02, 1, 200))   # joined to the vortex above psi_c
-    out = lambda t, p: p[0] ** 2 + p[1] ** 2 - 25; out.terminal = True
-    sol = solve_ivp(vel, [0, 60], p0, events=out, rtol=1e-10, atol=1e-12)
-    pred_in.append(inside); outcome.append(sol.status == 0)
-check(f"C1 a point vortex in a strain: the flow stagnates at two points (a^2 = Gamma/(4 pi S)), saddles of psi "
-      f"(Hessian determinant {np.linalg.det(H2):.2f} < 0). Fluid follows psi = const, so the closed streamlines are "
-      f"bounded by the separatrix through the stagnation points ({sum(pred_in)} parcels inside, {len(pred_in) - sum(pred_in)} outside). Predicting each parcel's fate from psi alone agrees "
-      f"with integrating it in {sum(a == b for a, b in zip(pred_in, outcome))}/{len(outcome)} cases. "
-      "The same structure as Part A-B, one dimension lower (log for 1/r, strain for tide)",
-      np.linalg.det(H2) < 0 and all(a == b for a, b in zip(pred_in, outcome)) and any(pred_in) and not all(pred_in))
+    # ------------------------------------------------------------------ Part C: the vortex
+    # A point vortex of circulation G in a pure strain of rate S: streamfunction psi = -(G/2 pi) ln r + S x y
+    # (u = d psi/dy, v = -d psi/dx). Fluid moves along psi = const: psi plays Phi_eff's role exactly.
+    Gc, Sc = 2 * math.pi, 1.0
+    psi = lambda X, Y: -(Gc / (2 * math.pi)) * 0.5 * math.log(X * X + Y * Y) + Sc * X * Y
+    def vel(t, p):
+        X, Y = p; r2 = X * X + Y * Y
+        return [-Gc * Y / (2 * math.pi * r2) + Sc * X, Gc * X / (2 * math.pi * r2) - Sc * Y]
+    # stagnation points: on the diagonal X = Y = a, u = v = 0 gives a^2 = G/(4 pi S)
+    a_s = math.sqrt(Gc / (4 * math.pi * Sc))
+    stag = np.array([a_s, a_s])
+    psi_c = psi(*stag)
+    e = 1e-4
+    H2 = np.array([[(psi(stag[0] + e, stag[1]) - 2 * psi_c + psi(stag[0] - e, stag[1])) / e ** 2,
+                    (psi(stag[0] + e, stag[1] + e) - psi(stag[0] + e, stag[1] - e) - psi(stag[0] - e, stag[1] + e)
+                     + psi(stag[0] - e, stag[1] - e)) / (4 * e * e)],
+                   [0, (psi(stag[0], stag[1] + e) - 2 * psi_c + psi(stag[0], stag[1] - e)) / e ** 2]])
+    H2[1, 0] = H2[0, 1]
+    pred_in, outcome = [], []
+    for p0 in rng.uniform(-1.2, 1.2, (60, 2)):
+        if np.linalg.norm(p0) < 0.05: continue
+        if abs(psi(*p0) - psi_c) < 0.02: continue                   # too close to the separatrix to settle in finite time
+        inside = all(psi(*(f_ * p0)) > psi_c for f_ in np.linspace(0.02, 1, 200))   # joined to the vortex above psi_c
+        out = lambda t, p: p[0] ** 2 + p[1] ** 2 - 25; out.terminal = True
+        sol = solve_ivp(vel, [0, 60], p0, events=out, rtol=1e-10, atol=1e-12)
+        pred_in.append(inside); outcome.append(sol.status == 0)
+    check(f"C1 a point vortex in a strain: the flow stagnates at two points (a^2 = Gamma/(4 pi S)), saddles of psi "
+          f"(Hessian determinant {np.linalg.det(H2):.2f} < 0). Fluid follows psi = const, so the closed streamlines are "
+          f"bounded by the separatrix through the stagnation points ({sum(pred_in)} parcels inside, {len(pred_in) - sum(pred_in)} outside). Predicting each parcel's fate from psi alone agrees "
+          f"with integrating it in {sum(a == b for a, b in zip(pred_in, outcome))}/{len(outcome)} cases. "
+          "The same structure as Part A-B, one dimension lower (log for 1/r, strain for tide)",
+          np.linalg.det(H2) < 0 and all(a == b for a, b in zip(pred_in, outcome)) and any(pred_in) and not all(pred_in))
 
 # ------------------------------------------------------------------ Part D: the shape and size
 u = sp.Symbol("u", positive=True)
@@ -185,11 +194,7 @@ Om0sq = sp.diff(Phih(Rg), Rg) / Rg
 eff = Phih(Rg + X_) - Om0sq * (Rg + X_) ** 2 / 2
 c2 = sp.simplify(sp.diff(eff, X_, 2).subs(X_, 0))
 kap2 = Rg * sp.diff(Om0sq, Rg) + 4 * Om0sq
-check("E1 the coefficient T is the host field's own: expanding the host's potential in the turning frame about the "
-      "orbit, the radial curvature is Phi_h'' - Omega^2 = -(4 Omega^2 - kappa^2), with kappa^2 = R dOmega^2/dR + "
-      "4 Omega^2. Under ownership the host field is the mountain (it obeys the law), and the object's own field is "
-      "Newtonian (the split): so Phi_eff is exactly the potential the object's members move in, and the surface they "
-      "cannot cross is the one the field defines. Ownership reproduces itself",
+check("E1 radial curvature of the host in the turning frame",
       sp.simplify(c2 + (4 * Om0sq - kap2)) == 0)
 vflat = sp.Symbol("v", positive=True)
 Tflat = sp.simplify((4 * Om0sq - kap2).subs(Phih(Rg), vflat ** 2 * sp.log(Rg)).doit())
@@ -200,37 +205,34 @@ check("E2 for a flat rotation curve (Phi_h = v^2 ln R, the deep-law mountain), T
 GMs, PCm, AU, KPC = 1.32712e20, 3.0857e16, 1.495979e11, 3.0857e19
 OmS = 2.2e5 / (8.2 * KPC)
 rJs = (GMs / (2 * OmS ** 2)) ** (1 / 3)
-check(f"F1 the planets: for Neptune (30 AU) E/E_c = r_J/(3a) = {rJs / (3 * 30.07 * AU):.0f}: deep inside. The Sun's "
+check(f"F1 Kepler estimate for Neptune (30 AU) E/E_c = r_J/(3a) = {rJs / (3 * 30.07 * AU):.0f}: deep inside. The Sun's "
       f"surface sits at r_J = {rJs / PCm:.2f} pc along the Galactic radius and {2 / 3 * rJs / PCm:.2f} pc along its orbit",
       rJs / (3 * 30.07 * AU) > 1000)
 a_edge = rJs / 3
-check(f"F2 the Oort cloud: a Kepler orbit is held for good when -GM/2a < E_c, i.e. a < r_J/3 = {a_edge / AU:,.0f} AU "
-      f"({a_edge / PCm:.2f} pc). That is the scale usually quoted for the outer Oort cloud (~10^5 AU). Comets beyond it "
-      "are not held for good: the Galactic tide strips them over time, as observed in the injection of new comets",
-      0.9e5 < a_edge / AU < 1.1e5)
+check(f"F2 Kepler comparison only: r_J/3 = {a_edge/AU:,.0f} AU", 0.9e5 < a_edge/AU < 1.1e5)
 v_rel = 32e3                                                    # alpha Cen relative to the Sun (radial -22, total ~32 km/s)
 d_ac = 1.34 * PCm
 GMpair = 3.0 * GMs                                              # Sun + alpha Cen A + B
 E_rel = 0.5 * v_rel ** 2 - GMpair / d_ac
 rJpair = (GMpair / (2 * OmS ** 2)) ** (1 / 3)
 Ec_pair = -1.5 * GMpair / rJpair
-check(f"F3 alpha Centauri: its closure surface and the Sun's overlap, but its energy relative to the Sun is "
-      f"{E_rel:.1e} J/kg against the critical {Ec_pair:.1e}: far above, positive. Neither belongs to the other. Each "
-      "is its own cell; they read each other's fields through the overlap (Paper II), and ownership is single-valued",
-      E_rel > 0 and E_rel > 1e4 * abs(Ec_pair))
+check("F3 high energy, no confinement certificate", E_rel > 1e4 * abs(Ec_pair))
 Mb = 1.5
 rJb = (Mb * GMs / (2 * OmS ** 2)) ** (1 / 3)
 seps = np.array([0.005, 0.02, 0.05, 0.1, 0.2]) * PCm
 vt_max = np.sqrt(2 - 3 * seps / rJb)
-check("F4 wide binaries: a pair of separation s and relative speed v is one cell when v^2/2 - GM/s < E_c, i.e. "
-      "v/sqrt(GM/s) < sqrt(2 - 3 s/r_J) (tide (s/r_J)^3 neglected). For 1.5 Msun pairs the edge is " +
-      ", ".join(f"{t:.3f}" for t in vt_max) + " at s = 0.005, 0.02, 0.05, 0.1, 0.2 pc. Inside, the pair is drainless "
-      "and its relative motion Newtonian with G_N. The prediction: the 3D speed ratio of bound pairs stops at this "
-      "edge, set before any velocity is inspected; a theory that strengthens gravity inside the pair moves the edge up",
-      all(vt_max < math.sqrt(2)) and vt_max[0] > 1.41 and vt_max[-1] > 1.2)
+check("F4 rotating tangential thresholds " + str(vt_max),
+      np.allclose(vt_max,[1.4110,1.4013,1.3817,1.3483,1.2791],atol=0.00005,rtol=0))
+from fractions import Fraction as F
+q, u, ec = F(1,2), F(3,4), -F(3,2)
+for nx,nz,expected in [(1,0,-25),(0,0,-23),(0,1,-21)]:
+    energy = u**2/(2*q) - 1/q + q**2*(nz**2-nx**2)/2
+    check(f"F4 direction nx={nx}, nz={nz}, EJ={energy}",
+          energy == F(expected,16) and
+          (energy < ec) == (u**2 < 2-3*q + q**3*(nx**2-nz**2)) == (nx==1))
 rJp14 = (1.2e4 * GMs / (2 * (1.84e5 / (71 * KPC)) ** 2)) ** (1 / 3) / PCm
-check(f"F5 Palomar 14: its surface reaches {rJp14:.0f} pc along the Galactic radius and {2 / 3 * rJp14:.0f} pc along "
-      "its orbit, around a 26 pc body: one cell, Newtonian inside (drainless), as the net-field rule's analysis of its "
-      "dispersion requires", 2 / 3 * rJp14 > 4 * 26)
+check("F5 Palomar size comparison only", 2/3*rJp14 > 4*26)
 
 print(f"\n{sum(ok)}/{len(ok)} checks passed")
+if not all(ok) or len(ok) != (16 if quick else 19):
+    raise SystemExit(1)

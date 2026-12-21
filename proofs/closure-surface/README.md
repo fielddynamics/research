@@ -2,7 +2,7 @@
 
 Every field object closes, locally, at every level: an asteroid is a pointer in the solar system's accounting, the solar system in the galaxy's ([mountain-scale proof](../sst-mountain-scale/)). This proof asks **where** an object's closure surface sits.
 
-This folder holds a three-page proof, a script that checks it (16 checks), and a Lean 4 formalisation (8 theorems) that imports the mountain-scale formalisation.
+This folder holds a three-page proof, a script that checks it (19 checks), and a Lean 4 formalisation (9 theorems) that imports the mountain-scale formalisation.
 
 ## The picture
 
@@ -22,13 +22,13 @@ So the surface the field registers and the surface matter cannot leave are one s
 2. **The surface matter cannot leave (Theorem 2).** 40 orbits below E_c, over forty host orbits each, stay in the cell (farthest 0.74 r_J). Above E_c, matter snaps to a neighbouring cell only through the necks: every one that left passed 1.05 r_J within 30° of the host's radius. The condition is sufficient, not necessary: just above E_c, 70% of prograde and 3% of retrograde orbits snap out in that time. Without the host's tide (T → 0) the boundary recedes to infinity: the surroundings anchor the cell.
 3. **The vortex (Theorem 3).** Predicting 55 parcels' fates from the streamfunction alone agrees with integrating them in every case.
 4. **Not a sphere (Theorem 4).** It reaches r_J along the host's radius, 2/3 r_J along the orbit and, for the Sun, 0.50 r_J out of the plane; its volume is that of a sphere of 0.64 r_J. The mountain-scale proof's sphere of radius r_J is an outer bound.
-5. **The rule reproduces itself (Theorem 5).** T is the host field's own curvature in the turning frame (2Ω² for a flat curve, the deep law's mountain). Under ownership the members move in exactly Φ_eff, so ownership at the stagnation surface holds every member inside it.
+5. **The rule reproduces itself (Theorem 5).** T is the host field's own curvature in the turning frame (2Ω² for a flat curve, the deep law's mountain). In the circular Hill model the Jacobi test confines members starting inside the central lobe below the saddle energy. The energy test alone cannot select a registration rule.
 6. **Tests (Proposition 6).**
    - **Planets:** Neptune is 3,300 times deeper than the stagnation level.
-   - **Oort cloud:** Kepler orbits are held for good when a < r_J/3 = 99,000 AU, the scale usually quoted for the outer Oort cloud.
-   - **α Centauri:** the surfaces overlap, but its energy relative to the Sun is far above the pair's stagnation level: each is its own cell.
-   - **Wide binaries:** a pair is one cell when v/√(GM/s) < √(2 − 3s/r_J), an edge set before any velocity is inspected. Inside, its motion is Newtonian with G_N. A theory that strengthens gravity inside the pair moves the edge up.
-   - **Palomar 14:** its surface (157 pc by 104 pc) holds its 26 pc body.
+   - **Oort cloud.** Comparing the Kepler energy alone gives a scale near 99,000 AU. Check the frame and tides before inferring confinement.
+   - **α Centauri:** the surfaces overlap, but the estimated relative energy exceeds the saddle. The sufficient test is inconclusive.
+   - **Wide binaries.** For a pair initially in the central lobe, compare its rotating-frame Jacobi energy with the saddle. Only tangential separation removes both tidal terms. A failed test leaves confinement undecided.
+   - **Palomar 14:** a 26 pc body fits within the quoted dimensions (157 pc by 104 pc). Size alone does not test the members’ Jacobi energies.
 
 ## What it leaves open
 
@@ -39,12 +39,16 @@ So the surface the field registers and the surface matter cannot leave are one s
 - **Orbits above E_c,** which the energy condition does not cover.
 - **The drained level:** a galaxy's own closure surface in its group or cluster.
 
+For a shorter verification, run `python3 verify_closure_surface.py --quick`. This executes 16 checks, including every directional case. It omits orbit integrations B2, B3 and C1 and preserves the random draws used for D2. Run without the flag for all 19 checks.
+
+The full run passed all 19 checks. All 40 sampled subcritical orbits remained confined for forty host periods. The 22 observed exits in the higher-energy sample crossed 1.05 Jacobi radii within 29 degrees of the radial axis. The streamline classification agreed with all 55 parcel trajectories. The recorded output in `verify_output.txt` is from the subsequent 16-check quick run.
+
 ## Contents
 
 | File | What it is |
 |---|---|
 | [`closure_surface.pdf`](closure_surface.pdf) | The proof (3 pages) |
 | [`closure_surface.tex`](closure_surface.tex) | Its source |
-| [`verify_closure_surface.py`](verify_closure_surface.py), [`verify_output.txt`](verify_output.txt) | 16 checks: the stagnation surface, anchoring, staying in the cell and snapping out, the vortex, the shape, self-consistency, five tests |
-| [`lean/ClosureSurface.lean`](lean/ClosureSurface.lean) | Lean 4, 8 theorems, importing the [mountain-scale](../sst-mountain-scale/lean/) formalisation |
+| [`verify_closure_surface.py`](verify_closure_surface.py), [`verify_output.txt`](verify_output.txt) | 19 checks: the stagnation surface, anchoring, staying in the cell and snapping out, the vortex, the shape, self-consistency, five tests |
+| [`lean/ClosureSurface.lean`](lean/ClosureSurface.lean) | Lean 4, 9 theorems, importing the [mountain-scale](../sst-mountain-scale/lean/) formalisation |
 | [`LEAN_AUDIT.md`](LEAN_AUDIT.md) | What the Lean file proves and what it does not |

@@ -17,8 +17,9 @@ restoring term combine into `Φ_eff = −GM/r − ½ T x² + ½ ν² z²`.
 * `anchored`: as the host's tide `T → 0⁺`, `r_J³ = GM/T → ∞`: without its surroundings a cell has
   no boundary; the surrounding flow anchors it;
 * `orbit_extent`: along the orbit the surface reaches `2/3` of `r_J`;
-* `held_for_good`: a Kepler orbit is held when `a < r_J/3` (the outer Oort cloud scale);
-* `binary_edge`: a pair is one cell when `v² < (GM/s)(2 − 3s/r_J)`.
+* `held_for_good`: the Kepler energy estimate lies below the saddle when `a < r_J/3` (the outer Oort cloud scale);
+* `binary_directional`: the rotating-frame comparison includes the radial and vertical tides.
+* `binary_edge`: the tangential comparison is `v² < (GM/s)(2 − 3s/r_J)`.
 -/
 
 namespace ClosureSurface
@@ -67,14 +68,25 @@ theorem orbit_extent (GM rJ : ℝ) (hGM : 0 < GM) (hr : 0 < rJ) :
   have hr0 : rJ ≠ 0 := hr.ne'
   field_simp
 
-/-- A Kepler orbit of semi-major axis `a` (energy `−GM/2a`) is held for good when `a < r_J/3`. -/
+/-- The Kepler estimate for semi-major axis `a` (energy `−GM/2a`) is below the saddle when `a < r_J/3`. -/
 theorem held_for_good (GM a rJ : ℝ) (hGM : 0 < GM) (ha : 0 < a) (hr : 0 < rJ) :
     -GM / (2 * a) < -(3 / 2) * GM / rJ ↔ a < rJ / 3 := by
   rw [div_lt_div_iff₀ (by positivity) hr]
   constructor <;> intro h <;> nlinarith
 
-/-- A pair with separation `s` and relative speed `v` is one cell when its energy is below the
-stagnation level: `v²/2 − GM/s < −(3/2) GM/r_J ↔ v² < (GM/s)(2 − 3s/r_J)`. -/
+/-- The rotating-frame energy comparison after substituting T = GM/rJ³.
+The initial position in the central lobe is a separate geometric hypothesis. -/
+theorem binary_directional (GM s rJ v nx nz nu2 : ℝ)
+    (hm : 0 < GM) (hs : 0 < s) (hr : 0 < rJ) :
+    v^2/2 - GM/s - GM/rJ^3 * (s*nx)^2/2 + nu2*(s*nz)^2/2 < -(3/2)*GM/rJ ↔
+    v^2*s/GM < 2 - 3*s/rJ + (s/rJ)^3 * (nx^2 - nu2/(GM/rJ^3)*nz^2) := by
+  have h : 0 < 2*s/GM := by positivity
+  rw [← mul_lt_mul_iff_right₀ h]
+  rw [← sub_lt_zero, ← sub_lt_zero (a := v^2*s/GM)]
+  field_simp
+  ring_nf
+
+/-- Tangential separation only. -/
 theorem binary_edge (GM s rJ v : ℝ) (hs : 0 < s) (hr : 0 < rJ) :
     v ^ 2 / 2 - GM / s < -(3 / 2) * GM / rJ ↔ v ^ 2 < GM / s * (2 - 3 * s / rJ) := by
   have hs0 : s ≠ 0 := hs.ne'
@@ -101,4 +113,5 @@ end ClosureSurface
 #print axioms ClosureSurface.anchored
 #print axioms ClosureSurface.orbit_extent
 #print axioms ClosureSurface.held_for_good
+#print axioms ClosureSurface.binary_directional
 #print axioms ClosureSurface.binary_edge

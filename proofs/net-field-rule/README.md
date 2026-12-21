@@ -8,7 +8,7 @@
 
 ---
 
-This folder holds a four-page proof, a script that checks every statement in it (122 checks), and a Lean formalisation of its algebraic core. The working tests it grew from are in [`research/net-field-rule/`](../../research/net-field-rule/). The [tug-of-war proof](../constitutive-law-tug-of-war/) showed why the law has the form it does. This one answers the question that proof left open: which field the law acts on.
+This folder holds a five-page proof, a script with 123 checks of its algebra and examples, and a Lean formalisation of its algebraic core. The working tests it grew from are in [`research/net-field-rule/`](../../research/net-field-rule/). The [tug-of-war proof](../constitutive-law-tug-of-war/) showed why the law has the form it does. This one answers the question that proof left open: which field the law acts on.
 
 ## The short version
 
@@ -72,7 +72,7 @@ The Cassini quadrupole integral and the data tests are checked by the script. [`
 |---|---|
 | [`net_field_rule.pdf`](net_field_rule.pdf) | The proof (four pages, including references) |
 | [`net_field_rule.tex`](net_field_rule.tex) | LaTeX source |
-| [`verify_net_field_rule.py`](verify_net_field_rule.py) | 122 checks of every statement (numpy, scipy, sympy, pytest) |
+| [`verify_net_field_rule.py`](verify_net_field_rule.py) | 123 checks of expressions and examples (numpy, scipy, sympy, pytest) |
 | [`verify_output.txt`](verify_output.txt) | The script's output |
 | [`lean/NetFieldRule.lean`](lean/NetFieldRule.lean) | The Lean 4 formalisation |
 | [`lean/lakefile.toml`](lean/lakefile.toml), [`lean/lean-toolchain`](lean/lean-toolchain), [`lean/lake-manifest.json`](lean/lake-manifest.json) | Project files: Lean 4.36.0, Mathlib v4.36.0, and the seven formalisations it imports |

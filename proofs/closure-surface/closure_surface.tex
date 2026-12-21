@@ -37,10 +37,9 @@ potential. Its field vanishes at exactly two points, the stagnation
 points on the host's radius at the Jacobi radius, and the level through
 them defines a surface from the field alone. Because the Coriolis force
 does no work, the same surface is the one that matter below the
-critical Jacobi energy can never leave: it stays in its cell. Matter
-above it can snap to a neighbouring cell, and only through the necks
-that open at the two stagnation points. So the surface the field defines
-and the surface matter cannot leave are one surface. Without the host's
+critical Jacobi energy can never leave: it stays in its cell. For energies just above the saddle, the allowed region opens
+near the two stagnation points. A trajectory may pass through an
+opening, but the energy alone cannot predict whether it will. Without the host's
 tide there are no stagnation points and no boundary: the surrounding
 flow anchors the cell. A vortex in a strain
 has the same structure: its closed streamlines are bounded by the
@@ -48,12 +47,10 @@ separatrix through its stagnation points. Under ownership the host's
 tide is the mountain's and the object's own field is Newtonian, so the
 rule reproduces itself. The surface is not a sphere: for the Sun it
 reaches $1.44$~pc along the Galactic radius, $0.96$~pc along the orbit
-and $0.73$~pc out of the plane. It holds Kepler orbits with $a < r_J/3
-\approx 10^5$~AU, the outer Oort cloud's scale; it does not hold
-$\alpha$~Centauri, though the two surfaces overlap; it predicts an edge
-in the speeds of bound wide binaries at $\sqrt{2 - 3s/r_J}$ times the
-circular speed. What remains a premise narrows to one geometric
-statement: registration happens at the field's stagnation surface.
+and $0.73$~pc out of the plane. For the Sun the Kepler energy estimate gives a scale near $10^5$~AU.
+The confinement test depends on the direction of a binary's separation
+and its relative velocity in the rotating frame. It gives no population
+cutoff. Registration at this surface remains a physical premise.
 \end{abstract}
 
 \keywords{GFD, closure surface, field object, Jacobi surface, Hill problem, separatrix, vortex, Oort cloud, wide binaries, proof}
@@ -86,10 +83,10 @@ $\kappa$ the epicyclic and $\nu$ the vertical frequency. The members
 move by $\ddot{\mathbf r} = -\nabla\Phi_{\rm eff} - 2\boldsymbol\Omega
 \times\dot{\mathbf r}$~\cite{BT2008}.
 
-Every statement is checked by the verification script (16 checks, labelled
-A1--F5 below); the algebra is
-machine-checked in Lean~4 (8 theorems), importing the mountain-scale
-formalisation~\cite{NelsonScript}.
+Assume a circular orbit in a stationary Hill model, $T>0$ and
+$\nu^2\geq0$. The orbit integrations test finite samples. Lean checks
+the algebra indicated below, including the directional energy comparison.
+The geometric arguments are given here~\cite{NelsonScript}.
 
 % ----------------------------------------------------------------------
 
@@ -108,7 +105,8 @@ no orbits in it.}
 
 \begin{proof}
 The $y$ and $z$ components are $-GMy/r^3$ and $-(\nu^2 + GM/r^3)z$,
-zero only on $y = z = 0$; there, $Tx = GM/x^2$. Lean
+zero only on $y = z = 0$; there, $Tx=GMx/|x|^3$. Thus $|x|=r_J$ at either saddle.
+Differentiation gives the three stated curvatures. Lean
 \texttt{stagnation\_radius}, \texttt{critical\_level}; checks A1--A2.
 \end{proof}
 
@@ -121,11 +119,9 @@ zero only on $y = z = 0$; there, $Tx = GM/x^2$. Lean
 inside $\Sigma_{\rm field}$ keeps $\Phi_{\rm eff} \le E_J < E_c$ and
 never reaches the stagnation level: it stays in its cell and cannot snap
 to a neighbouring one. The surface it cannot leave,
-$\Sigma_{\rm Jacobi}$, is $\Sigma_{\rm field}$. (b) Above $E_c$ the
-level opens in two necks around the stagnation points, and matter can
-snap to a neighbouring cell only through them. The condition is
-sufficient, not necessary: some matter above $E_c$ stays a long time,
-retrograde orbits especially. (c) The cell is anchored by its
+$\Sigma_{\rm Jacobi}$, is $\Sigma_{\rm field}$. (b) At energies just above $E_c$, passage
+from the inner region to $r>r_J$ is possible only through two
+neighbourhoods of the saddles. (c) The cell is anchored by its
 surroundings: as the host's tide $T \to 0$, $r_J = (GM/T)^{1/3} \to
 \infty$, and with no surrounding flow there are no stagnation points
 and no boundary.}
@@ -133,19 +129,32 @@ and no boundary.}
 \begin{proof}
 (a) Lean \texttt{coriolis\_no\_work}, \texttt{held\_in\_cell}. Check
 B2: 40 orbits below $E_c$ over forty host orbits each stay in the cell
-(farthest $0.74\,r_J$; $E_J$ conserved to $10^{-5}$). (b) Check B3:
-just above $E_c$, $70\%$ of prograde and $3\%$ of retrograde orbits
-snap out in that time, as known for Hill's problem~\cite{Henon1970},
-and every one that left passed $1.05\,r_J$ within $30^\circ$ of the
-host's radius, through the necks. (c) Lean \texttt{anchored}; check
+(farthest $0.74\,r_J$; $E_J$ conserved to $10^{-5}$).
+
+(b) On the sphere $r=r_J$, substitute $x^2=r_J^2-y^2-z^2$
+and $GM=T r_J^3$ to obtain
+\[
+\Phi_{\rm eff}-E_c=\tfrac12 T y^2+
+\tfrac12(T+\nu^2)z^2.
+\]
+At $E_J=E_c+\delta$ a crossing requires the right side to be at
+most $\delta$. For $0<2\delta<T r_J^2$ this cuts out two caps,
+one for each sign of $x$. They shrink to the saddles as $\delta$
+decreases to zero. The negative radial curvature at either saddle
+allows passage along the axis in configuration space. Actual
+trajectories also depend on their velocities. In the finite sample
+of Check B3, $70\%$ of the prograde and $3\%$ of the retrograde
+orbits crossed the exit threshold in forty host periods~\cite{Henon1970}.
+Survival for that time does not establish permanent confinement.
+
+(c) Lean \texttt{anchored}; check
 A3.
 \end{proof}
 
-So the question whether registration and orbital binding
-select the same surface has a direct answer: they are the same level
-set of the same potential, one read from the field, the other from the
-matter. Part~(c) says the boundary is not the object's alone: it exists
-only because of the field around it. In Paper~VII's picture the
+The critical level is determined by the field. Conservation of
+Jacobi energy explains why a member of the central lobe below that
+level stays there. A rule assigning a field record to this surface
+would require a further physical assumption. In Paper~VII's picture the
 unbound envelopes, their TetB chambers empty, form the mesh, and bound
 envelopes, the matter, move through it~\cite{NelsonVII}; the mesh,
 vorticing into TetB, is the surrounding flow that anchors a bound cell.
@@ -205,66 +214,69 @@ orbit, the radial curvature is $\Phi_h'' - \Omega^2 = -(4\Omega^2 -
 \kappa^2)$, with $\kappa^2 = R\,d\Omega^2/dR + 4\Omega^2$; for a flat
 rotation curve, the deep law's mountain, $T = 2\Omega^2$. Under
 ownership the host's field is the mountain and the object's own field is
-Newtonian. So $\Phi_{\rm eff}$ is exactly the potential the members move
-in, and the surface they cannot cross is the one the field defines:
-given ownership at $\Sigma_{\rm field}$, the dynamics hold every member
-inside it.}
+Newtonian. To quadratic order in the host expansion the
+members then move in the Hill potential $\Phi_{\rm eff}$. Thus
+a member that starts inside the central lobe with $E_J<E_c$
+remains there for as long as the Hill solution exists.}
 
 \begin{proof}
-Checks E1--E2; the split is the mountain-scale proof's Theorem~1.
+Use $\Phi_h'=R\Omega^2$, differentiate and subtract $\Omega^2$.
+A flat rotation curve has $\Omega^2\propto R^{-2}$. The assumed split
+gives the internal potential of Theorem~2(a), which now applies to
+each such member. Checks E1--E2 illustrate the curvature calculation.
 \end{proof}
 
-This is a fixed point, not a derivation from nothing: ownership at the
-stagnation surface gives Newtonian internal motion, and Newtonian
-internal motion respects exactly that surface. A different law inside
-would move the surface, which is what makes the tests below
-discriminate.
+This is a consistency check on the proposed split. It provides
+a candidate surface under the stated assumptions. It leaves open
+both the physical selection of that surface and the fate of any
+particular member above the saddle.
 
 % ----------------------------------------------------------------------
 
 \section*{Proposition 6 (tests)}
 
-\emph{(a) The planets: for Neptune $E/E_c = r_J/3a = 3300$. (b) The
-Oort cloud: a Kepler orbit is held for good when $-GM/2a < E_c$, i.e.
-$a < r_J/3 = 99{,}000$~AU ($0.48$~pc), the scale usually quoted for the
-outer Oort cloud; beyond it the Galactic tide strips comets over
-time~\cite{Heisler1986}. (c) $\alpha$~Centauri: its surface and the
-Sun's overlap, but its energy relative to the Sun, $+5\times10^8$~J/kg,
-is far above the pair's $E_c = -9\times10^3$~J/kg. Neither belongs to
-the other; each is its own cell, and they read each other's fields
-through the overlap. (d) Wide binaries: a pair of separation $s$ is one
-cell when $v/\sqrt{GM/s} < \sqrt{2 - 3s/r_J}$, an edge at $1.41$,
-$1.40$, $1.38$, $1.35$, $1.28$ for $1.5\,M_\odot$ pairs at $s = 0.005$,
-$0.02$, $0.05$, $0.1$, $0.2$~pc. Inside, the pair is drainless and its
-relative motion Newtonian with $G_{\rm N}$. (e) Palomar~14: its surface
-reaches $157$~pc along the Galactic radius and $104$~pc along its orbit,
-around a $26$~pc body: one cell.}
+\emph{(a) For Neptune the ratio of the Kepler estimate to $E_c$ is
+about 3300. (b) The comparison $-GM/(2a)<E_c$ gives $a<r_J/3$,
+about $99{,}000$~AU for the Sun. Rotating-frame and tidal terms
+are missing from this estimate~\cite{Heisler1986}. (c) The estimated
+relative energy of $\alpha$~Centauri is positive, far above the
+saddle. The confinement test gives no conclusion.
+(d) Let $s$ be true separation, $\mathbf n$ its unit direction,
+$q=s/r_J$ and $u=v/\sqrt{GM/s}$ for relative speed in the rotating
+frame. For a pair initially inside the central lobe a sufficient
+condition for confinement is}
+\[
+u^2 < 2-3q+q^3(n_x^2-(\nu^2/T)n_z^2).
+\]
+\emph{(e) For Palomar~14 the radial and tangential extents are about
+157 and 104~pc, compared with the quoted 26~pc size. Size alone
+does not certify membership.}
 
 \begin{proof}
-Lean \texttt{held\_for\_good}, \texttt{binary\_edge}; checks F1--F5.
+Substitute $x=sn_x$, $z=sn_z$ in the Jacobi integral. Multiply
+$E_J<E_c$ by $2s/(GM)>0$ and use $T=GM/r_J^3$. Theorem~2(a)
+gives confinement. For tangential separation the tide term vanishes.
+For $1.5\,M_\odot$ in the adopted solar tide ($r_J=1.64867$~pc)
+the tangential thresholds are $1.4110,1.4013,1.3817,1.3483,1.2791$
+at $0.005,0.02,0.05,0.1,0.2$~pc respectively.
+The algebra is checked by \texttt{binary\_directional} and its
+tangential counterpart \texttt{binary\_edge}. The Kepler comparison
+is \texttt{held\_for\_good}. See checks F1--F5.
 \end{proof}
 
-The wide-binary edge is set before any velocity is inspected: it uses
-only the masses, the separation and the Galactic tide. GFD predicts that
-the three-dimensional speed ratio of bound pairs stops there; a theory
-that strengthens gravity inside the pair, such as MOND applied pointwise
-with the external-field effect, moves the edge up. Gaia analyses are
-divided on whether such a strengthening is seen~\cite{Chae2023,
-Banik2024}; this proof does not adjudicate them, and observed speeds are
-projected, which spreads the edge.
-
-% ----------------------------------------------------------------------
+Take $GM=T=r_J=1$, $s=1/2$, $u=3/4$. The two positions
+are inside the lobe by the radial and tangential extents. Both have
+kinetic energy $9/16$. Radially the potential is $-17/8$ and the
+energy $-25/16$ lies below $E_c=-24/16$. Tangentially the potential
+is $-2$ and the energy $-23/16$ lies above it. Only the first
+placement is certified. Failure of the test does not establish escape.
 
 \section*{Scope}
 
-Proved here: the field's stagnation surface and the surface matter
-cannot leave are one surface; matter snaps to a neighbouring cell only
-through the necks at the stagnation points; the cell is anchored by its
-surroundings; for a drainless object on a near-circular orbit
-in Hill's limit; its shape and size; its vortex counterpart; that
-ownership at it reproduces itself; and five tests.
-
-Not proved here:
+The conserved energy gives a sufficient test in the circular Hill
+model. A speed distribution requires a population model and a treatment
+of projected observations~\cite{Chae2023,Banik2024}. The following
+questions remain open.
 \begin{enumerate}
 \item \emph{That registration happens at the stagnation surface.} This
 is now the single geometric premise: the closure surface is the field's

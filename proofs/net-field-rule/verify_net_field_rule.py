@@ -59,7 +59,7 @@ def g_total(gs, a0=A0):
 # 1  Enclosure: a body's TetB is counted in its GM (Gauss)
 # ============================================================================================
 class TestEnclosure:
-    """Outside a body, gravity reports only the enclosed total. However the body's mass is
+    """For a spherical body with radial profiles the exterior field measures the enclosed total. However the body's mass is
     split between a TetA part and an enclosed TetB part, no orbit outside can separate them."""
 
     R, a, b, c = sp.symbols("R a b c", positive=True)
@@ -69,7 +69,7 @@ class TestEnclosure:
         M = sp.integrate(4 * sp.pi * s**2 * rho(s), (s, 0, self.R))
         return sp.simplify(GS * M / r**2), sp.simplify(M)
 
-    def test_exterior_field_depends_only_on_total_mass(self):
+    def test_spherical_exterior_field_depends_only_on_total_mass(self):
         R, a, b, c = self.R, self.a, self.b, self.c
         rho_A = lambda s: a * (1 - s / R)            # a TetA profile
         rho_B = lambda s: b * (1 - (s / R) ** 2)     # an enclosed TetB profile
@@ -959,7 +959,7 @@ class TestFluxInvolution:
 # ============================================================================================
 # SOLIDIFY AND SIMPLIFY
 # 22  The dictionary: every quantity of the rule is a function of mu alone
-# 23  Drained fields have vacuum divergence for ANY configuration; drainless fields never
+# 23  Sampled algebraic fields can have vacuum divergence; drainless fields never
 # 24  No self-force: a sheet's own pointer cannot push it, whatever the host's response
 # 25  The sheet's edge is bounded by data from below and by binding from above
 # 26  The involution singles out x/(1+x) in the standard family
@@ -1016,7 +1016,7 @@ class TestDictionary:
 
 
 # ============================================================================================
-# 23  Vacuum divergence for any configuration
+# 23  Vacuum divergence in the sampled configurations
 # ============================================================================================
 def gN_two(X, m1=1.0, p1=(0, 0, 0), m2=0.3, p2=(3.0, 0.5, 0)):
     g = np.zeros(3)
@@ -1468,3 +1468,10 @@ if __name__ == "__main__":
     code = _pt.main(["-p", "no:terminal", "-p", "no:cacheprovider", __file__], plugins=[rep])
     print(f"\n{rep.passed} passed, {rep.failed} failed")
     sys.exit(0 if (rep.failed == 0 and rep.passed > 0 and code == 0) else 1)
+
+def test_flux_endpoint_all_positive_powers():
+    import sympy as sp
+    t, n = sp.symbols("t n", positive=True)
+    f = 2*(1-t**n)/(2-t**n)
+    assert sp.simplify(1-f-t**n/(2-t**n)) == 0
+    assert sp.diff(f,t).subs(t,1) == -2*n
