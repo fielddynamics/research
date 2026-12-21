@@ -38,10 +38,10 @@ is a Hadamard matrix, and conversely; that this is the forced Gram
 matrix of the tetrad frame, $M^TM = (D+1)I - J$; and that the
 Hadamard rows encode closure and an isotropic second moment. A cube
 simplex therefore exists only if $D + 1$ is $2$ or divisible by $4$.
-A cube simplex and its parity image are disjoint, and together they
-fill the cube only for $D = 3$, where they are the two parity
-classes $x_1x_2x_3 = \pm1$ and their compound is the stellated
-octahedron. This is the content of the equation $2(D+1) = 2^D$. In a
+For $D \ge 2$, a cube simplex and its negative are disjoint.
+Together they cover all the vertices exactly when $D = 3$.
+Then they are the two parity classes $x_1x_2x_3 = \pm1$ and their
+compound is the stellated octahedron. In a
 stated ordering, the $8 \times 8$ Walsh matrix of the cube is exactly
 $H_2 \otimes \hat H$, with $H_2$ resolving the two parities and
 $\hat H$ the bordered frame. Only for $K = 2$ and $K = 4$ do the rows
@@ -242,11 +242,11 @@ axioms (\texttt{propext}, \texttt{Classical.choice},
 On the cube, the regular simplex of the tetrad frame and the
 normalised Hadamard matrix are one object: its columns satisfy the
 forced Gram matrix, and its rows satisfy closure and isotropy.
-Hadamard's condition limits such simplices to $D = 1$ and
-$D + 1 \equiv 0 \pmod 4$. A simplex and its parity image fill the
-cube only in three dimensions, where they are the two parity
-classes and form the stellated octahedron; this is what
-$2(D+1) = 2^D$ counts. The Walsh matrix of the three-cube factorises
+Hadamard's condition requires $D = 1$ or $D + 1 \equiv 0 \pmod 4$.
+For $D \ge 2$, a cube simplex and its negative are disjoint.
+Their $2(D+1)$ vertices exhaust the $2^D$ corners exactly when
+$D = 3$. In that case the two parity classes form the stellated
+octahedron. The Walsh matrix of the three-cube factorises
 as the parity-resolving transform times the frame.
 
 % ----------------------------------------------------------------------

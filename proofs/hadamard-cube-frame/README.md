@@ -35,9 +35,9 @@ So "the tetrad's frame is a regular tetrahedron", "its directions are balanced a
 
 A classical argument due to Hadamard shows that a Hadamard matrix bigger than $2 \times 2$ must have a size divisible by 4. The proof includes it in three lines. So a regular simplex can sit on the corners of a cube only when $D + 1$ is 2 or a multiple of 4. The first interesting case is $D = 3$.
 
-## Result 3: only three dimensions fill the cube
+## Result 3: when two disjoint simplices fill the cube
 
-Spatial parity sends every point to its opposite, $x \to -x$. It maps a cube simplex to a second one, and the two never share a corner. Together they have $2(D+1)$ corners, and the cube has $2^D$. They fill the cube exactly when
+Spatial parity sends every point to its opposite, $x \to -x$. In one dimension this just exchanges the endpoints of a segment. For $D \ge 2$, a cube simplex and its negative have no corner in common. Together they have $2(D+1)$ corners, and the cube has $2^D$. They fill the cube exactly when
 
 $$2(D+1) = 2^D ,$$
 
