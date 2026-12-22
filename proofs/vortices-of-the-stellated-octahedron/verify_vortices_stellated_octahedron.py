@@ -1,4 +1,4 @@
-"""Verification for 'Vortices of the Stellated Octahedron' (proofs/vortices-of-the-stellated-octahedron).
+"""Verification for 'Phase Winding and Bond Currents on the Stellated Octahedron' (proofs/vortices-of-the-stellated-octahedron).
 
 Self-contained. Two independent parts:
 

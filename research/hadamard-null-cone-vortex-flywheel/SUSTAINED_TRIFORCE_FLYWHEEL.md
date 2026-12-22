@@ -9,11 +9,11 @@
 
 *Field Dynamics Research · Stage VII · [T] exact finite algebra and conditional linear Hamiltonian theorems; [E] physical selection and nonlinear stability open.*
 
-The eight constituent vortices, one per face of the central octahedron, are the eight stellations of the Hadamard null cone. This proof starts from their existing Triforce tiles and derives actual current between the eight central triangles. It does not prescribe a separate core oscillator. The input relative phases determine the collective chirality; it is not spontaneously generated from a real state. SST means only the full four-term covariant action, not the constitutive law.
+Each of the eight tips of the stellated octahedron has a ring of three outer tiles. We ask whether one state can sustain directed currents on all eight rings while also driving current between the central tiles. This calculation uses the existing 33 sites. The input phases select the chirality. Throughout, SST denotes the full four-term covariant action.
 
 ![Actual model generation, maintained outer currents and stationary configuration](figures/10_sustained_flywheel.svg)
 
-Sources: [Triforce synthesis](https://github.com/fielddynamics/research/blob/main/research/faces/enterprise_triforce_synthesis.md), [Triforce vortex proof](https://github.com/fielddynamics/research/tree/main/research/diamond-tetrad-lattice/triforce-vortex), [consolidated vortex proof](https://github.com/fielddynamics/research/tree/main/proofs/vortices-of-the-stellated-octahedron), [Hadamard](https://github.com/fielddynamics/research/tree/main/proofs/hadamard-cube-frame), [Walsh eigenmodes](https://github.com/fielddynamics/research/tree/main/proofs/walsh-eigenmodes-of-the-cube), [llms.txt](https://github.com/fielddynamics/research/blob/main/llms.txt), and the preceding [row-column proof](archive/stages-I-VI/TRIFORCE_FLYWHEEL.md).
+Sources: [Triforce synthesis](https://github.com/fielddynamics/research/blob/main/research/faces/enterprise_triforce_synthesis.md), [Triforce vortex proof](https://github.com/fielddynamics/research/tree/main/research/diamond-tetrad-lattice/triforce-vortex), [Proof 16 on bond currents](https://github.com/fielddynamics/research/tree/main/proofs/vortices-of-the-stellated-octahedron), [Hadamard](https://github.com/fielddynamics/research/tree/main/proofs/hadamard-cube-frame), [Walsh eigenmodes](https://github.com/fielddynamics/research/tree/main/proofs/walsh-eigenmodes-of-the-cube), [llms.txt](https://github.com/fielddynamics/research/blob/main/llms.txt), and the preceding [row-column proof](archive/stages-I-VI/TRIFORCE_FLYWHEEL.md).
 
 ## 1. [T] Exact bond dictionary and collective phase coordinates
 
@@ -57,7 +57,7 @@ $$|v(t)|\ge 73/77,\qquad |u(t)-v(t)/3|\le 2\sqrt{22}/99.$$
 
 If w(t)=0, equality in the complex triangle inequality requires both positive-frequency terms to have exactly the same phase as the negative coefficient term. This implies (λ₀−λ₋)t and (λ₀−λ₊)t both integer multiples of 2π. Their ratio `(33/5+√22)/(33/5−√22)` is irrational. Consequently w(t)≠0 at every finite t>0. At t=0, i ẇ=−8/3, so the inner occupation starts as `(8/3)t²+O(t⁴)` (inner norm is 3|w|²/8; real M and real initial coefficients imply even intensity). Recurrence permits w to get arbitrarily close to zero; no uniform positive inner-current lower bound or irreversible attractor is claimed.
 
-## 4. [T] Actual ring currents and actual core currents in the same trajectory
+## 4. [T] Eight outer rings and the core in one state
 
 Define C=−i conjugate(z)×z, a real chirality vector determined by the input q. Current convention is J_ij=2 Im(ψ_i H_ji conjugate(ψ_j)), positive i→j. Each ring is oriented outward about its own face normal s. Its mean of three directed edge currents is j_s. The three corresponding corner cross products sum to 4s, and common row shifts cancel in the cyclic current sum. For r=−1,
 
@@ -67,7 +67,9 @@ This holds for all eight s∈{±1}³, including the inversion-related rings. Thu
 
 $$\min_s |s\cdot C| > \frac{3\sqrt{24}}2\frac{2\sqrt{22}/99}{73/77}\approx 0.734465.$$
 
-This condition is satisfied by open sets of circular input orientations, not just exact coordinate axes. The verifier uses twelve non-axis orientations. All eight rings are physically circulating in this graph sense, from t=0 onward. They do not require that each local wave be a pure C3 eigenstate.
+This condition is satisfied by open sets of circular input orientations, not just exact coordinate axes. The verifier uses twelve non-axis orientations. For these inputs all eight rings circulate from $t=0$ onward. Each of the 24 exchanges has the required sign even when the local triple mixes both winding modes.
+
+**From a ring to an interior eye.** Each bond gives the signed exchange between two tile amplitudes. The graph leaves the spatial path open. Join the three tile centroids at tip $s$ to form a section in the plane $s\cdot\mathbf r=5/3$. If we extend their amplitudes affinely across this triangle, [Proof 49, Theorem II](../../proofs/proof-49-hadamard-quadratures-and-face-vortices/proof.pdf) applies at every instant covered by the strict sign bound. The common ring hopping and the three individual currents determine a circular planar current and a unique eye. At $u=v/3$ the eye is at the centroid $5s/9$. As the three currents become unequal it can move within the section. A three-dimensional funnel or flow along the leg would require a further model.
 
 Now read only the 12 **actual** central-to-central bonds, oriented from y⁺_i to y⁻_j, i≠j. No projected outer-ring current is included:
 
@@ -93,7 +95,7 @@ for all time. For normalized states each bond-current deviation is at most 4|H_i
 
 ## 6. Scope and remaining research
 
-- [T] Geometry: one stellation vortex per face, eight in total; 24 lateral triangles, eight central triangles, one centre. All 104 graph bonds present in the witness.
+- [T] The geometry provides eight candidate rings, 24 lateral tiles, eight medial tiles and one centre. The phase and coupling conditions above establish simultaneous circulation. All 104 graph bonds present in the witness.
 - [T] The row/column algebra, exact restriction, spectral formula, nonvanishing currents, time means and stationary stability are mathematical results for the stipulated conservative linear model.
 - [E] Why the physical Field Origin selects these coefficients, which initial phase configurations are occupied, and a nonlinear stability theorem for its actual nonlinear interaction are open. A real conservative graph cannot attract arbitrary initial states to one stationary vortex or produce chirality from a purely real stationary state. The counterexample in Stage VI shows eight pure phase-locked local vortices need not excite the core. No claim that the geometry alone forces a core current for every phase pattern.
 - [E] No derivation of through-flow, TetB drainage, constitutive law, full SST, G or the spacetime continuum. All Field Objects close in GFD; drain status determines the interior law, not whether they register.

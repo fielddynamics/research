@@ -1,0 +1,49 @@
+\titleline{Where the ratio enters}
+\subt{Count the inputs, then measure the gain}
+The circles below are original sites. Each square represents a single intermediate site. Entries on its links are hopping magnitudes. The first two rows receive a common input $u$ on every incident tile.
+\begin{center}
+\begin{tikzpicture}[font=\small,site/.style={draw=teal,fill=teal!10,circle,minimum size=6mm,inner sep=0pt},channel/.style={draw=gold,fill=gold!12,rectangle,minimum size=7mm}]
+\foreach \y/\txt/\g/\out in {0/{Tip segment}/\alpha/{2\sqrt\alpha\,u},-2/{Octahedral segment}/\beta/{4\sqrt\beta\,u},-4/{Origin link}/\gamma/{\sqrt\gamma\,(v_O+v_Y)}}{
+\node[anchor=west,font=\sffamily\bfseries,navy] at (0,\y) {\txt};
+\node[channel] (q) at (7.8,\y) {$q$};
+\node[anchor=west] at (9.2,\y) {$\out$};
+\ifnum\y=-2
+\foreach \i/\v in {1/.75,2/.25,3/-.25,4/-.75}{
+\node[site,minimum size=4.5mm] (s) at (4.6,\y+\v) {\scriptsize$u$};
+\draw[navy] (s)--(q);}
+\else
+\foreach \v/\lbl in {.42/O,-.42/Y}{
+\node[site] (s) at (4.6,\y+\v) {\ifnum\y=0 $u$\else $v_{\lbl}$\fi};
+\draw[navy] (s)--(q);}
+\fi
+\node[fill=white,inner sep=2pt] at (6.2,\y) {$\sqrt{\g}$};
+}
+\node[gold,anchor=west,font=\sffamily\small] at (12.25,-1) {Match};
+\draw[gold,thick] (11.8,0)--(12,0)--(12,-2)--(11.8,-2);
+\node[navy,anchor=west,font=\sffamily\small] at (12.25,-4) {Free};
+\end{tikzpicture}
+\end{center}
+Equal input gain fixes $r=\beta/\alpha=1/4$. The origin is outside that comparison. Requiring a directed unit winding on the carrier supplies the second equation, $z=\gamma/\alpha=(1-2r)^2$.
+
+\subt{Two choices on the same graph}
+\begin{center}
+\begin{tikzpicture}[x=10cm,y=4.5cm,>=stealth,font=\small]
+\foreach \y in {.25,.5,.75,1}{\draw[navy!12] (0,\y)--(1,\y);}
+\draw[navy,->] (0,0)--(1.05,0) node[right] {$r$};
+\draw[navy,->] (0,0)--(0,1.12) node[above] {$z$};
+\foreach \x/\txt in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}{
+\draw[navy] (\x,0)--(\x,-.02) node[below] {$\txt$};}
+\foreach \y/\txt in {.25/{1/4},.5/{1/2},.75/{3/4},1/1}{
+\node[left] at (0,\y) {$\txt$};}
+\draw[teal,very thick,domain=0:1,samples=101] plot (\x,{(1-2*\x)^2});
+\draw[gold,dashed,thick] (.25,0)--(.25,1.04);
+\foreach \x/\y in {0/1,.5/0,1/1}{\draw[teal,fill=white] (\x,\y) circle (2.4pt);}
+\fill[gold] (.25,.25) circle (2.8pt);
+\fill[navy] ({1/3},{1/9}) circle (2.8pt);
+\draw[gold] (.25,.25)--(.34,.65) node[right] {$4:1:1$ \quad equal gain};
+\draw[navy] ({1/3},{1/9})--(.42,.39) node[right] {$9:3:1$ \quad unequal gain};
+\end{tikzpicture}
+\end{center}
+The curve shows the constructed family $0<r<1$ with $r\ne1/2$. Open circles mark excluded points of this construction. Both marked states pass the 64 directed steps. Only the ochre point passes the common-input test.
+
+{\small\color{navy}Run \texttt{verify.py} for the incidence, Walsh and full-state checks. The \texttt{TriforceRatio} Lean module verifies the scalar reductions and signs listed in \texttt{LEAN\_AUDIT.md}.}

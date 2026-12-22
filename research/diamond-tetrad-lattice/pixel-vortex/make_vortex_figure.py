@@ -1,9 +1,9 @@
 """Figure for PROOF.md and ../triforce-vortex/PROOF.md: the pixel's vortices, drawn from the proofs' own models.
 
-Every arrow is a bond current J_{i->j} = 2 Im(psi_j* H_ji psi_i), the physical flow from i to j under i dpsi/dt = H psi, of an actual vortex eigenstate:
+Every arrow is a bond current J_{i->j} = 2 Im(psi_j* H_ji psi_i), the signed exchange from i to j under i dpsi/dt = H psi, of an actual vortex eigenstate:
  - panels a, b: the 15-site pixel of pixel-vortex/PROOF.md (Field Origin, octahedron, corners),
    a vortex about the octahedron axis z, at one parameter set with TetA != TetB;
- - panel c: the 33-tile Triforce model of triforce-vortex/PROOF.md, a vortex about the leg (1,1,1).
+ - panel c: the 33-site Triforce model of triforce-vortex/PROOF.md, a vortex about the leg (1,1,1).
 The models are built by running the setup parts of the two verification scripts, so the figure uses
 exactly the Hamiltonians that were proved about.
 Run: python make_vortex_figure.py   (writes vortex_figure.png here and in ../triforce-vortex/)
@@ -60,7 +60,7 @@ J15 = currents(Hn, psi)
 amp15 = np.abs(psi)
 kind15 = P["kind"]
 
-# ---------------- the 33-tile Triforce model: vortex about the leg (1,1,1) ----------------
+# ---------------- the 33-site Triforce model: vortex about the leg (1,1,1) ----------------
 T = run_setup(os.path.join(HERE, "..", "triforce-vortex", "verify_triforce_vortex.py"), "# Theorem: stationary vortices")
 tsyms = list(T["site_orb"].values()) + list(T["bond_orb"].values())
 rng = np.random.default_rng(5)
@@ -137,10 +137,10 @@ for idx, s in enumerate(sites):
     else:
         ax.scatter(*s, s=40 + 260 * amp15[idx] / amp15.max(), color=BLUE if kd == "A" else ORANGE,
                    edgecolors="white", linewidths=0.8, depthshade=False)
-ax.text(0.08, 0.05, 1.32, "axis: empty core", color=MUTED, fontsize=8.5)
+ax.text(0.08, 0.05, 1.32, "axis", color=MUTED, fontsize=9.5)
 style3d(ax, 22, 35)
-ax.set_title("a  Vortex about an octahedron axis\ncorners and the octahedron ring carry the current together",
-             loc="left", fontsize=10.5, color=INK)
+ax.set_title("a   Cube graph\nCorner and equatorial sites",
+             loc="left", fontsize=12.5, color=INK)
 
 # ---- panel b: top view of the same vortex ----
 ax2 = fig.add_subplot(1, 2, 2)
@@ -166,18 +166,18 @@ for idx, s in enumerate(sites):
     elif kd == "F" and abs(s[0]) + abs(s[1]) > 1e-9:
         ax2.scatter(s[0], s[1], s=40 + 260 * amp15[idx] / amp15.max(), color=AQUA, edgecolors="white", zorder=3)
 ax2.scatter(0, 0, s=70, facecolors="white", edgecolors=INK, linewidths=1.2, zorder=4)
-ax2.text(0.0, -0.2, "axis and Field Origin:\nzero amplitude", color=MUTED, fontsize=8, ha="center", va="top")
+ax2.text(0.0, -0.2, "zero amplitude\nat axial sites", color=MUTED, fontsize=9, ha="center", va="top")
 th = np.linspace(0.15 * np.pi, 0.85 * np.pi, 60)
 Lsign = np.sign(sum(v * np.cross(sites[i], sites[j])[2] for i, j, v in J15))
 ax2.plot(1.33 * np.cos(th), 1.33 * np.sin(th), color=INK, lw=1.0)
 end = (th[-1], th[-2]) if Lsign > 0 else (th[0], th[1])
 ax2.annotate("", xy=(1.33 * np.cos(end[0]), 1.33 * np.sin(end[0])), xytext=(1.33 * np.cos(end[1]), 1.33 * np.sin(end[1])),
              arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.0, mutation_scale=12))
-ax2.text(0, 1.42, "net circulation about the axis", ha="center", color=INK, fontsize=8.5)
-ax2.text(1.12, -0.12, "octahedron\nring", color=INK, fontsize=8, ha="left", va="top")
+ax2.text(0, 1.42, "net circulation about the axis", ha="center", color=INK, fontsize=9.5)
+ax2.text(1.12, -0.12, "octahedron\nring", color=INK, fontsize=9, ha="left", va="top")
 ax2.set_xlim(-1.5, 1.6); ax2.set_ylim(-1.5, 1.6); ax2.axis("off")
-ax2.set_title("b  The same vortex from above\nring and corners turn together; dark rim = upper corners",
-              loc="left", fontsize=10.5, color=INK)
+ax2.set_title("b   View from above\nDark rims mark the upper corners",
+              loc="left", fontsize=12.5, color=INK)
 
 # ---- panel c: Triforce vortex about the leg, seen down the leg ----
 leg = np.array([1, 1, 1.0]) / np.sqrt(3)
@@ -215,21 +215,21 @@ for q in starA:
     u = proj(tpos[q]); u = u / np.linalg.norm(u)
     ax3.plot([0.12 * u[0], Rarc * u[0]], [0.12 * u[1], Rarc * u[1]], color="white", lw=0.8, alpha=0.8)
 ax3.scatter(0, 0, s=80, facecolors="white", edgecolors=INK, linewidths=1.3, zorder=5)
-ax3.annotate("the leg: zero amplitude", xy=(0, 0), xytext=(0.62, 0.05), color=INK, fontsize=8, va="center",
+ax3.annotate("axial sites", xy=(0, 0), xytext=(0.62, 0.05), color=INK, fontsize=9, va="center",
              arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
-ax3.text(0.62, 0.62, "3 outer tiles of the\nTetA star point (1,1,1)", color=INK, fontsize=8.5)
+ax3.text(0.62, 0.62, "3 outer tiles of the\nTetA star point (1,1,1)", color=INK, fontsize=9.5)
 ax3.text(-0.95, -0.72, "central tile beneath\n(dashed, zero amplitude)", color=AQUA, fontsize=8)
 ax3.set_xlim(-1.05, 1.15); ax3.set_ylim(-0.95, 0.95); ax3.axis("off")
-ax3.set_title("c  Triforce vortex about a leg, looking down the leg\nthe star point's three outer tiles circulate around an empty core",
-              loc="left", fontsize=10.5, color=INK)
+ax3.set_title("c   View along a Triforce leg\nOne cycle of three exchanges",
+              loc="left", fontsize=12.5, color=INK)
 # side strip: the whole leg
 axs = fig.add_axes([0.70, 0.10, 0.26, 0.08]); axs.axis("off"); axs.set_xlim(-1.15, 1.15); axs.set_ylim(-0.6, 0.6)
 axs.plot([-1.1, 1.1], [0, 0], color=MUTED, lw=1.1, ls=(0, (4, 3)))
-for xx, lab, col in ((1.0, "TetA point", BLUE), (0.33, "central tile", AQUA), (0.0, "Field Origin", INK),
-                     (-0.33, "central tile", AQUA), (-1.0, "TetB point", ORANGE)):
+for xx, lab, col in ((1.0, "TetA point", BLUE), (0.33, "medial", AQUA), (0.0, "O", INK),
+                     (-0.33, "medial", AQUA), (-1.0, "TetB point", ORANGE)):
     face = "white" if col != BLUE and col != ORANGE else col
     axs.scatter(xx, 0, s=40, facecolors=face, edgecolors=col, linewidths=1.3, zorder=3)
-    axs.text(xx, -0.28, lab, ha="center", va="top", fontsize=7.5, color=INK)
+    axs.text(xx, -0.28, lab, ha="center", va="top", fontsize=9, color=INK)
 for xx, cc, col in ((1.0, cA_, BLUE), (-1.0, cB_, ORANGE)):
     th = np.linspace(0, 2 * np.pi, 80)
     axs.plot(xx + 0.07 * np.cos(th), 0.32 * np.sin(th), color=col, lw=1.2)
@@ -237,8 +237,8 @@ for xx, cc, col in ((1.0, cA_, BLUE), (-1.0, cB_, ORANGE)):
     axs.annotate("", xy=(xx + 0.07 * np.cos(sgn * 0.6), 0.32 * np.sin(sgn * 0.6)),
                  xytext=(xx + 0.07 * np.cos(0.0), 0.32 * np.sin(0.0)),
                  arrowprops=dict(arrowstyle="-|>", color=col, lw=1.0, mutation_scale=8))
-axs.text(0, 0.42, "along the leg: both star points turn, the core between them is empty", ha="center", fontsize=7.5, color=MUTED)
-print(f"circulation at the TetA end {cA_:+.4f}, at the TetB end {cB_:+.4f}")
+axs.text(0, 0.42, "Two tip cycles and three axial sites of zero amplitude", ha="center", fontsize=9, color=MUTED)
+print(f"circulation at the TetA end {cA_:+.4e}, at the TetB end {cB_:+.4e}")
 
 # legend
 from matplotlib.lines import Line2D
@@ -246,11 +246,11 @@ handles = [Line2D([], [], color=BLUE, marker="o", ls="-", lw=1, label="TetA"),
            Line2D([], [], color=ORANGE, marker="o", ls="-", lw=1, label="TetB"),
            Line2D([], [], color=AQUA, marker="o", ls="-", lw=1, label="octahedron (core)"),
            Line2D([], [], color=INK, lw=2, label="bond current J (width = size)"),
-           Line2D([], [], color=MUTED, lw=1.2, ls=(0, (4, 3)), label="axis: zero amplitude")]
-fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=9, labelcolor=INK)
-fig.text(0.5, 0.005, "Arrows are the currents of exact vortex eigenstates of the proofs' models (marker size: amplitude). "
-         "a, b: 15-site pixel, TetA and TetB parameters unequal. c: 33-tile Triforce model, ring currents of the two star points shown.",
-         ha="center", fontsize=8, color=MUTED)
+           Line2D([], [], color=MUTED, lw=1.2, ls=(0, (4, 3)), label="zero at axial sites")]
+fig.legend(handles=handles, loc="lower center", ncol=5, bbox_to_anchor=(0.5, 0.027), frameon=False, fontsize=11, labelcolor=INK)
+fig.text(0.5, 0.005, "Arrows show bond currents in stationary states. Marker size indicates amplitude. "
+         "Panels a and b show the 15-site cube graph. Panel c shows one leg of the 33-site Triforce graph.",
+         ha="center", fontsize=9, color=MUTED)
 fig.subplots_adjust(left=0.01, right=0.66, top=0.86, bottom=0.1, wspace=0.05)
 out = os.path.join(HERE, "vortex_figure.png")
 fig.savefig(out, facecolor="white")

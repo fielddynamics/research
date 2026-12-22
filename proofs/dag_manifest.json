@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.5.0",
+  "schema_version": "1.6.0",
   "framework": "Gravity Field Dynamics (GFD)",
   "author": "Stephen Nelson",
   "orcid": "0009-0008-6190-3269",
@@ -8,13 +8,13 @@
     "flywheel-aqual"
   ],
   "expected_totals": {
-    "proof_packages": 46,
-    "primary_checks": 2865,
+    "proof_packages": 48,
+    "primary_checks": 2901,
     "appendix_checks": 625,
-    "lean_formalisations": 32,
+    "lean_formalisations": 35,
     "algebraic_bridges": 8,
-    "nodes": 79,
-    "edges": 158,
+    "nodes": 81,
+    "edges": 169,
     "research_results": 8
   },
   "status_hierarchy": {
@@ -226,13 +226,26 @@
       "tier": 2,
       "kind": "proof",
       "folder": "vortices-of-the-stellated-octahedron",
-      "title": "Vortices and Antivortices on the Stellated Octahedron Core Graph",
-      "status": "T",
+      "title": "Phase Winding and Bond Currents on the Stellated Octahedron",
+      "status": "T+L",
       "checks": 81,
-      "lean": false,
+      "lean": true,
+      "lean_module": "BondCurrents",
+      "lean_imports": [],
       "depends_on": [
         "P01_half_space",
         "P04_hadamard_frame"
+      ],
+      "notes": "Phase winding and signed bond currents on the 15-site cube and 33-site tile graphs. A cycle at one tip measures exchange between three tiles. The graph leaves the field between sites open.",
+      "artifacts": [
+        "proofs/vortices-of-the-stellated-octahedron/vortices_of_the_stellated_octahedron.tex",
+        "proofs/vortices-of-the-stellated-octahedron/vortices_of_the_stellated_octahedron.pdf",
+        "proofs/vortices-of-the-stellated-octahedron/LEAN_AUDIT.md",
+        "proofs/vortices-of-the-stellated-octahedron/lean/BondCurrents.lean",
+        "proofs/vortices-of-the-stellated-octahedron/verify_output.txt",
+        "proofs/vortices-of-the-stellated-octahedron/verify_vortices_stellated_octahedron.py",
+        "proofs/vortices-of-the-stellated-octahedron/vortex_figure.png",
+        ".github/workflows/lean-vortices-of-the-stellated-octahedron.yml"
       ]
     },
     {
@@ -1284,6 +1297,77 @@
         "proofs/proof-48-recursive-field-closure-and-conservation-of-the-source/lean/RecursiveRegistration.lean",
         "proofs/proof-48-recursive-field-closure-and-conservation-of-the-source/verification.txt",
         "proofs/proof-48-recursive-field-closure-and-conservation-of-the-source/verify.py"
+      ]
+    },
+    {
+      "id": "P49_hadamard_vortices",
+      "tier": 5,
+      "kind": "proof",
+      "folder": "proof-49-hadamard-quadratures-and-face-vortices",
+      "title": "Hadamard quadratures, face vortices and the shared-edge obstruction",
+      "status": "T+L",
+      "checks": 25,
+      "lean": true,
+      "lean_module": "HadamardVortices",
+      "lean_imports": [],
+      "depends_on": [
+        "P16_vortices",
+        "P17_walsh_eigenmodes",
+        "P40_hexagonal_aperture",
+        "P41_triforce_transmission",
+        "P45_angular_information",
+        "P46_angular_port"
+      ],
+      "notes": "Affine interpolation locates the eye. Eight strict face vortices force alternating equator signs on six sites. The addendum treats the 31-site hybrid and the full 77-site carrier.",
+      "artifacts": [
+        "proofs/proof-49-hadamard-quadratures-and-face-vortices/proof.tex",
+        "proofs/proof-49-hadamard-quadratures-and-face-vortices/proof.pdf",
+        "proofs/proof-49-hadamard-quadratures-and-face-vortices/LEAN_AUDIT.md",
+        "proofs/proof-49-hadamard-quadratures-and-face-vortices/lean/HadamardVortices.lean",
+        "proofs/proof-49-hadamard-quadratures-and-face-vortices/verification.txt",
+        "proofs/proof-49-hadamard-quadratures-and-face-vortices/checks.py",
+        "proofs/proof-49-hadamard-quadratures-and-face-vortices/verify.py",
+        "proofs/proof-49-hadamard-quadratures-and-face-vortices/verify_affine_eye.py",
+        "proofs/proof-49-hadamard-quadratures-and-face-vortices/verify_all.py",
+        "proofs/proof-49-hadamard-quadratures-and-face-vortices/verify_diagrams.py",
+        "proofs/proof-49-hadamard-quadratures-and-face-vortices/verify_extension.py",
+        "proofs/proof-49-hadamard-quadratures-and-face-vortices/verify_minimum.py",
+        "proofs/proof-49-hadamard-quadratures-and-face-vortices/diagram.tex",
+        "proofs/proof-49-hadamard-quadratures-and-face-vortices/make_plate.mjs",
+        "proofs/proof-49-hadamard-quadratures-and-face-vortices/circulation.pdf",
+        "proofs/proof-49-hadamard-quadratures-and-face-vortices/circulation.png",
+        "proofs/proof-49-hadamard-quadratures-and-face-vortices/addendum.tex",
+        ".github/workflows/lean-proof-49-hadamard-quadratures-and-face-vortices.yml"
+      ]
+    },
+    {
+      "id": "P50_triforce_ratio",
+      "tier": 5,
+      "kind": "proof",
+      "folder": "proof-50-triforce-coupling-ratio",
+      "title": "When does the Triforce select 4:1:1?",
+      "status": "T+L",
+      "checks": 11,
+      "lean": true,
+      "lean_module": "TriforceRatio",
+      "lean_imports": [],
+      "depends_on": [
+        "P49_hadamard_vortices",
+        "P40_hexagonal_aperture",
+        "P41_triforce_transmission",
+        "P45_angular_information",
+        "P46_angular_port"
+      ],
+      "notes": "Equal common-input gain on tile segments and directed unit winding on the full carrier select 4:1:1 in strengths. The same geometry also admits 9:3:1 without calibration.",
+      "artifacts": [
+        "proofs/proof-50-triforce-coupling-ratio/proof.tex",
+        "proofs/proof-50-triforce-coupling-ratio/proof.pdf",
+        "proofs/proof-50-triforce-coupling-ratio/LEAN_AUDIT.md",
+        "proofs/proof-50-triforce-coupling-ratio/lean/TriforceRatio.lean",
+        "proofs/proof-50-triforce-coupling-ratio/verification.txt",
+        "proofs/proof-50-triforce-coupling-ratio/verify.py",
+        "proofs/proof-50-triforce-coupling-ratio/diagram.tex",
+        ".github/workflows/lean-proof-50-triforce-coupling-ratio.yml"
       ]
     },
     {

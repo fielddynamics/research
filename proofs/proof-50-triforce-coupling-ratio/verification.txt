@@ -1,0 +1,12 @@
+PASS  48 symmetries, channel orbits of sizes 24, 12 and 8. 104 pair bonds, 112 incidences.
+PASS  Sector assembly, same-tile return, constant preservation and angular conservation.
+PASS  Normalization tests. Common amplitude gives r=1/4. Unit norm gives r=1/2.
+PASS  Full symbolic Walsh restriction and the two possible origin strengths.
+PASS  r=1/4, z=1: all 12 four-tile sums vanish on the full 12-dimensional eigenvalue-1 space.
+PASS  r=1/3, z=1: all 12 four-tile sums vanish on the full 12-dimensional eigenvalue-1 space.
+PASS  Exceptional r=12/55 has identical contact sums. Changes of amplitude do not restore a ring.
+PASS  Symbolic second-branch eigenstate and sign identities for the entire open family.
+PASS  r=1/4, z=1/4: 77 eigen-equations, 77 site balances, 64 positive directed steps.
+PASS  r=1/3, z=1/9: 77 eigen-equations, 77 site balances, 64 positive directed steps.
+PASS  r=3/4, z=1/4: 77 eigen-equations, 77 site balances, 64 positive directed steps.
+ALL CHECKS PASSED

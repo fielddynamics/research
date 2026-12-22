@@ -1,0 +1,141 @@
+\fancyfoot[L]{\sffamily\small\color{navy}Proof 49 \quad / \quad Chamber winding and carrier currents}
+\titleline{Chamber winding and explicit carrier currents}
+{\sffamily\color{teal}Addendum to \emph{Hadamard quadratures, face vortices and the shared-edge obstruction}}\\[3pt]
+{\small Proof 49, addendum \hfill Gravity Field Dynamics}
+
+\subt{Theorem XIII \quad Thirty-one sites suffice for the chamber pattern}
+Use $s=(a,b,c)\in\{\pm1\}^3$, $p_s=abc$, and write $[z,w]=\im(\bar z w)$. On a bond with real hopping $-t_{jk}<0$ use the unnormalized current $J_{jk}=2t_{jk}[\psi_j,\psi_k]$. Set $\hbar=1$. A strictly directed cycle has all signs equal along its traversal. A triple of positive determinants in fixed $x,y,z$ order has unit phase winding in that order, since its three principal phase increments lie in $(0,\pi)$ and sum to $2\pi$.
+
+At each tip $s$ use three outer sites $X_{si}$ at the centroids of the triangles with corners $s,s_j\mathbf e_j,s_k\mathbf e_k$, where $\{i,j,k\}=\{x,y,z\}$. Their ordered cross product in fixed coordinate order is $p_s s/9$. Outward winding is therefore $p_s$ when the three determinants are positive. Add six core sites at $\pm\mathbf e_i$ and one origin.
+
+Connect the three sites at each tip in a cycle. Pair $X_{si}$ with $X_{s^i i}$, where $s^i$ flips coordinate $i$. Connect each tile to its two incident axis vertices, the origin to all six axes and every pair of orthogonal axis vertices. The counts are $24+12+48+6+12=102$. Use hopping $-g$ on tile-to-axis bonds and $-1$ elsewhere, with $g>0$. Put the on-site energy $2-4g^2$ on the six axes and zero elsewhere. All 48 signed coordinate permutations preserve this Hamiltonian.
+
+\textbf{Witness.} Let $m=\sqrt3/2$, $\omega=-1/2+\ii m$, $D=(1,\omega,\omega^2)$ and $0<\eta<1/2$. Set $z=(1,\ii,0)$ and
+\begin{align*}
+ X_s&=p_s D+\eta(-2a+\ii b,\ a-2\ii b,\ a+\ii b),\\
+ Y_{\pm i}&=\mp(2\eta/g)z_i,\qquad \psi_O=0.
+\end{align*}
+The first term sums to zero at each tip and changes sign on the paired tile. It cancels at each axis by sign summation, giving eigenvalue $2$. For the perturbation write $X_{si}=A s_i z_i+B\sum_{j\ne i}s_jz_j$ and $Y_{\pm i}=\pm C z_i$, suppressing $\eta$. Summing neighbours gives the coefficient matrix
+\[
+ \begin{pmatrix}1&-2&0\\-1&-2&-g\\0&-8g&2-4g^2\end{pmatrix}.
+\]
+Indeed the two tip mates contribute $2B$ and $A+B$ before the hopping sign, the paired tile flips only $s_i$, and the eight incident tiles at an axis give $8B$. Orthogonal axes cancel in pairs. Acting on $(-2,1,-2/g)^\top$ gives twice that vector. The origin balances since opposite axis amplitudes sum to zero.
+
+\newpage
+\titleline{A sharp minimum with separate sites}
+Each tip triple sums to zero. All three fixed-order determinants therefore equal
+\[
+ [X_{sx},X_{sy}]=(1-2\eta p_s a)(m-\tfrac32\eta p_s b)>0.
+\]
+Each eye lies at its centroid. The equatorial amplitudes in the order $+x,+y,-x,-y,+x$ are $-2\eta(1,\ii,-1,-\ii,1)/g$, so \emph{each} forward current is $8\eta^2/g^2$. The eight winding signs and a directed equator coexist in a single eigenstate. \proofend
+
+\key{At $g=1$ all bonds have the same hopping and the core energy is $-2$. At $g=1/\sqrt2$ every on-site energy vanishes. These two realizations make different choices. Neither claims uniform hopping with zero on-site energy on this hybrid graph.}
+
+\subt{Corollary \quad The minimum under stated geometric hypotheses}
+Assume distinct embedded scalar sites with a separate origin, eight mutually vertex-disjoint simple tip cycles, and a disjoint symmetry-invariant core supporting a planar cycle in a plane through the origin. Require the full tetrahedral group $T_d$ acting by coordinate permutations and even sign flips. The Hamiltonian respects this group. The state can choose an axis.
+
+At least 24 tip sites are necessary. The orbit of a nonzero point with a single nonzero coordinate contains six axial sites. With exactly two nonzero coordinates there are at least twelve images, since both signs are free and there are three positions for the zero. With three nonzero coordinates the sign subgroup gives four choices, and unequal absolute values give at least three permutations of the magnitudes. The only nonzero orbit of fewer than six points therefore has four points with equal absolute coordinates and fixed sign product.
+
+A four-point orbit is a regular tetrahedron centred at the origin. Any three of its radius vectors are linearly independent (their determinant has magnitude $4R^3$ when the absolute coordinate is $R$). Thus no three lie in a plane through the origin. A core containing a simple planar equatorial cycle needs at least six sites. The lower bound is attained by Theorem XIII.
+\[
+ \boxed{N_{\min}=8\cdot3+6+1=31.}
+\]
+This result allows a mixture of vertex and tile sites. A conforming triangular subdivision with one site per tile on both original tetrahedra and direct shared-edge coupling still needs 33 by Theorem V. The count also changes if one drops the origin or allows shared sites or internal vector degrees of freedom.
+
+\newpage
+\titleline{Can the intermediate sites carry the current?}
+\subt{Theorem XIV \quad A coherent state on the enlarged graph}
+Replace the six axes by the eight medial sites $Y_s$ at $s/3$, keeping $O$ and the 24 outer sites. Define the $44\times33$ incidence matrix $B$ by the following contacts. Each row has entries one on its listed sites and zero elsewhere.
+\begin{center}
+\begin{tabular}{@{}lcll@{}}
+\toprule
+Class & Count & Sites in a row & Strength\\ \midrule
+Tip & 24 & $X_{si},X_{sj}$ for $i<j$ & $1$\\
+Octahedral & 12 & $X_{si},X_{s^i i},Y_s,Y_{s^i}$ & $r$\\
+Origin & 8 & $Y_s,O$ & $(1-2r)^2$\\\bottomrule
+\end{tabular}
+\end{center}
+Each unordered octahedral contact occurs once. Use $0<r<1$, $r\ne1/2$. These are positive strengths on the second branch of Theorem XI in units with $\alpha=1$. Let $W$ contain the strengths on its diagonal and put
+\[
+ C=W^{1/2} B,\qquad G=C^\top C,\qquad
+ H_{77}=-\begin{pmatrix}0&C^\top\\ C&0\end{pmatrix}.
+\]
+There are 112 incidence bonds. A direct bond in the reduced Hamiltonian $-G$ corresponds to two steps through a contact. Within a four-site contact the current of one such step need not equal any single effective pair current.
+
+\textbf{Explicit state.} Set $w=2-r$, $f=1-2r$, $U=w-2\ii$, $V=-2+\ii w$ and $\lambda=1+2r$. On the 33 sites take
+\[
+ v_O=0,\qquad Y_s=a+\ii b,\qquad
+ X_s=(-a+Vb,\ Ua-\ii b,\ (f-U)a+(f\ii-V)b).
+\]
+Then $Gv=\lambda v$. To check this, separate the degree-one Walsh characters $a,b$. For either character let $y$ be its coefficient in $Y$, and $j$ its axis. The outer coefficients satisfy $x_j=-y$ and $S=\sum_i x_i=-2ry$. The tip contacts contribute $x_i+S$. The octahedral contacts contribute zero for $i=j$ and $2r(x_i+y)$ otherwise. Their sum is $\lambda x_i$ in both cases. At the medial site the coefficient is
+\[
+ 2r(2y+S-x_j)+(1-2r)^2y=(1+2r)y.
+\]
+The origin sum vanishes. Consequently the explicit carrier state
+\[
+ \boxed{\Phi=(\sqrt\lambda\,v,Cv),\qquad H_{77}\Phi=-\sqrt\lambda\,\Phi}
+\]
+is stationary up to global phase. This identity alone does not establish directed motion. The individual incidence signs are checked next.
+
+\newpage
+\titleline{Eight six-step loops and two eight-step rings}
+\subt{The outer paths}
+For each tip the fixed-order determinants are obtained by direct substitution.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & $[X_x,X_y]$ & $[X_y,X_z]=[X_z,X_x]$\\\midrule
+$ab=1$ & $9-w^2$ & $(3+w)(3-w-2r)$\\
+$ab=-1$ & $w^2-1$ & $(w-1)(w+1+2r)$\\\bottomrule
+\end{tabular}
+\end{center}
+All are strictly positive because $1<w<2$ and $3-w-2r=1-r$. A tip contact has amplitude $X_i+X_j$. Both forward currents through it are $2\sqrt\lambda[X_i,X_j]$. The phase of a positive sum lies between the endpoint phases on the shorter arc. The three inserted phases preserve unit winding. In outward order each six-step loop therefore has winding $p_s$.
+
+\subt{The core paths}
+Fix $c$. The counterclockwise step $s=(a,b,c)\to s'=(-b,a,c)$ multiplies $Y_s$ by $\ii$. Let $Q$ denote the sum on the intervening four-site contact before weighting. When $ab=1$ it flips $x$, and when $ab=-1$ it flips $y$. In the two cases, respectively,
+\[
+ Q=2b[-2+\ii(w+1)]\qquad\text{or}\qquad Q=2a[(w+1)-2\ii].
+\]
+The forward currents from $Y_s$ to the intermediate site and onward to $Y_{s'}$ equal $2r\sqrt\lambda$ times the two determinants below.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & $[Y_s,Q]$ & $[Q,Y_{s'}]$\\\midrule
+$ab=1$ & $2(w+3)$ & $2(w-1)$\\
+$ab=-1$ & $2(w-1)$ & $2(w+3)$\\\bottomrule
+\end{tabular}
+\end{center}
+Both are positive. Each pair of phase increments belongs to $(0,\pi)$ individually and sums to $\pi/2$ modulo $2\pi$, hence to exactly $\pi/2$. All eight steps on each square are directed, with winding $+1$. This proves the claim. \proofend
+
+\key{At $r=1/4$ the strength ratio is $4:1:1$. The two positive core step magnitudes in the displayed normalization are $\tfrac{19}{4}\sqrt{3/2}$ and $\tfrac34\sqrt{3/2}$. The contact has four incident bonds, so current can split there. All 77 sites balance.}
+
+The earlier zero-current control used a different state on the first branch. This result establishes existence on the second branch. It does not identify which carrier model is physically realized or derive its coupling constants.
+
+\newpage
+\titleline{Preparation and the continuum limit}
+\subt{Proposition XV \quad An empty carrier cannot sustain a mean current}
+For $H_{77}$ above, start from $(v_0,0)$ with \emph{arbitrary complex} $v_0$. Write the real singular value decomposition $C=U\Sigma V^\top$. In each positive singular pair the amplitudes evolve as
+\[
+ a_j(\tau)=a_j(0)\cos(\sigma_j\tau),\qquad
+ b_j(\tau)=\ii a_j(0)\sin(\sigma_j\tau).
+\]
+Null components on the original sites remain constant. Each incidence current is a finite sum of products $\cos(\sigma_j\tau)\sin(\sigma_k\tau)$, including possible constant cosine factors. Every product has zero long-time mean by the sum and difference identity, even for equal singular values. Hence the long-time mean vanishes separately on all 112 bonds. \proofend
+
+For any finite real symmetric Hamiltonian, real initial data also give zero long-time mean current. Its real orthogonal spectral projectors take real data to real vectors. Long-time averaging removes pairs of unequal energies, while every remaining real projection has zero current. These statements allow transient motion.
+
+An exact controlled preparation of the state of Theorem XIV is to load the magnitudes $|\Phi_j|$ on \emph{both} classes of site, then apply the diagonal phase operation $\exp(\ii\arg\Phi_j)$, using any phase at a zero. Releasing this normalized state under $H_{77}$ gives the verified currents. Conjugate phase preparation reverses them. This is an imposed control, leaving spontaneous axis and chirality selection open.
+
+\subt{Proposition XVI \quad What survives shrinking the kernel?}
+Fix paths $\ell_e$ of finite length for the oriented bonds, and define measures
+\[
+ \rho=\sum_j|\psi_j|^2\delta_{\x_j},\qquad
+ \langle q,F\rangle=\sum_e J_e\int_{\ell_e}F\cdot\dd\x .
+\]
+For $K_h=h^{-3}K(\cdot/h)$ with $K\ge0$, unit integral and first moment $m_1=\int|x|K(x)\dd x<\infty$, convolution gives Theorem X. Averaging the inequality $|F(x+hy)-F(x)|\le h|y|\operatorname{Lip}(F)$ over $K$ gives
+\begin{align*}
+ |\langle K_h*\rho-\rho,f\rangle|&\le h m_1\operatorname{Lip}(f)\|\psi\|^2,\\
+ |\langle K_h*q-q,F\rangle|&\le h m_1\operatorname{Lip}(F)\sum_e |J_e|\,|\ell_e|.
+\end{align*}
+Thus the shrinking-width limit on a fixed graph is a point-mass and line-current measure. On a refining family the same bounds are uniform under bounded total mass and bounded length-weighted current. A smooth density, path independence or convergence to a specific gravitational PDE needs separate assumptions. \proofend
+
+{\small\color{navy}\texttt{verify\_extension.py} verifies the finite constructions. Propositions XV and XVI follow from the analytic arguments on this page.}

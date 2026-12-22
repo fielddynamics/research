@@ -1,6 +1,6 @@
 # GFD proof and research dependencies
 
-The [machine-readable manifest](dag_manifest.json) records 79 nodes and 158 dependencies across seven tiers. It includes 46 proof packages, eight earlier algebraic bridges and eight research results. The catalog counts 2,865 primary checks and 625 supplementary checks (568 in Proof 26, 7 in Proof 32, 20 in Proof 35, 9 in Proof 38 and 21 in Proof 39). Only the flywheel AQUAL draft remains outside the graph.
+The [machine-readable manifest](dag_manifest.json) records 81 nodes and 169 dependencies across seven tiers. It includes 48 proof packages, eight earlier algebraic bridges and eight research results. The catalog counts 2,901 primary checks and 625 supplementary checks (568 in Proof 26, 7 in Proof 32, 20 in Proof 35, 9 in Proof 38 and 21 in Proof 39). Only the flywheel AQUAL draft remains outside the graph.
 
 ## Cycle and closure cost
 
@@ -53,6 +53,16 @@ Proof 45 uses the Hadamard signs and midpoint tiles, with the planar operator of
 
 The [Proof 32 supplement](shell-reflection-obstruction/reconstruction.pdf) gives the inverse of the four-corner difference on a complete grid with two boundary traces. It adds seven supplementary checks to P32.
 
+## From bond currents to the Triforce ratio
+
+| Proof | Direct inputs | Counted checks | Lean scope |
+|---|---|---:|---|
+| [16 · Phase Winding and Bond Currents on the Stellated Octahedron](vortices-of-the-stellated-octahedron/) | P01, P04 | 81 | [BondCurrents](vortices-of-the-stellated-octahedron/LEAN_AUDIT.md) |
+| [49 · Hadamard quadratures, face vortices and the shared-edge obstruction](proof-49-hadamard-quadratures-and-face-vortices/) | P16, P17, P40, P41, P45, P46 | 25 | [HadamardVortices](proof-49-hadamard-quadratures-and-face-vortices/LEAN_AUDIT.md) |
+| [50 · When does the Triforce select 4:1:1?](proof-50-triforce-coupling-ratio/) | P49, P40, P41, P45, P46 | 11 | [TriforceRatio](proof-50-triforce-coupling-ratio/LEAN_AUDIT.md) |
+
+Proof 16 supplies the graph conventions. Proof 49 uses Walsh modes and separates the six-site obstruction from the expanded carrier. Proof 50 tests the carrier itself. In both new papers the links from Proofs 40, 41, 45 and 46 supply the port comparison. Those measurements leave the contact calibration free. Each Lean module builds independently.
+
 ## Research results
 
 | Research result | Evidence |
@@ -88,7 +98,7 @@ flowchart TD
     P29 --> P30
     P04 --> P31["Proof 31 · Hadamard return on the vortex graph"]
     P12["Proof 12 · Graded null rotation"] --> P31
-    P16["Proof 16 · Vortices"] --> P31
+    P16["Proof 16 · Bond currents"] --> P31
     P23 --> P31
     P26 --> P31
     B1 --> P31
@@ -125,6 +135,11 @@ flowchart TD
     P46 --> P47
     P26 --> P48["Proof 48 · Static registration"]
     P43 --> P48
+    P16 --> P49["Proof 49 · Affine vortices and carriers"]
+    P17["Proof 17 · Walsh eigenmodes"] --> P49
+    P49 --> P50["Proof 50 · Conditional 4:1:1 ratio"]
+    P40 & P41 & P45 & P46 --> P49
+    P40 & P41 & P45 & P46 --> P50
 ~~~
 
 From the repository root, run:

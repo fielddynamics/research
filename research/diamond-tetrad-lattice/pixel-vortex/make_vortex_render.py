@@ -1,15 +1,9 @@
 """Particle render of the pixel's vortices, in the style of research/universe-is-pixelated/convergent_vortex.png.
 
-What comes from the proofs (computed here from the same models):
- - the axes: the 8 legs (Triforce vortices, triforce-vortex/PROOF.md) and the octahedron axis z
-   (core vortex, pixel-vortex/PROOF.md);
- - empty cores: no particle is placed on an axis (the proven zero-amplitude line);
- - the swirl sense at each end of a leg, and the relative swirl strength of the TetA and TetB ends,
-   from the bond currents of an exact vortex eigenstate of the 33-tile model;
- - the core: the octahedron's equatorial ring turning, locked to the corner strands (TetA, TetB),
-   which zigzag above and below the equator as the rotoreflection requires.
-What is drawn for display only (not fixed by the proofs): the funnel shapes, the particle density,
-and the direction of the through-flow along an axis (drawn TetA -> Field Origin -> TetB).
+The computed inputs are two end currents about one Triforce leg and the
+angular current sense of a separate cube state. The drawing repeats the leg
+at four orientations and imposes the strand shapes, densities, axial gaps
+and through-flow. It does not propagate particles or solve a joint state.
 Run: python make_vortex_render.py
 """
 import contextlib
@@ -65,8 +59,8 @@ cA, cB = circ(starA), circ(starB)
 # sense about each end's own outward axis (TetA end points along +n, TetB end along -n)
 senseA, senseB = np.sign(cA), -np.sign(cB)
 strengthB = abs(cB) / abs(cA)
-print(f"leg (1,1,1): circulation TetA end {cA:+.4f}, TetB end {cB:+.4f}; "
-      f"about their own outward axes: TetA {senseA:+.0f}, TetB {senseB:+.0f}; TetB/TetA strength {strengthB:.3f}")
+print(f"leg (1,1,1): circulation TetA end {cA:+.4e}, TetB end {cB:+.4e}; "
+      f"about their own outward axes: TetA {senseA:+.0f}, TetB {senseB:+.0f}; TetB/TetA strength {strengthB:.3e}")
 
 # ---- the 15-site pixel: sense of the core-ring rotation about z ----
 P = run_setup(os.path.join(HERE, "verify_pixel_vortex.py"), "# --- Theorem 2")
@@ -172,7 +166,7 @@ def finish(ax, elev, azim, title):
     for f in (ax.set_xlim, ax.set_ylim, ax.set_zlim):
         f(-1.15, 1.15)
     ax.set_axis_off()
-    ax.set_title(title, color="#e6e6e6", fontsize=10.5, loc="left", pad=2)
+    ax.set_title(title, color="#e6e6e6", fontsize=13, loc="left", pad=2)
 
 
 TAc = np.array([(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)], float)
@@ -186,7 +180,7 @@ for v in TAc:
     Pp, f = funnel(-v, np.sqrt(3) * 0.97, senseB, max(strengthB, 0.25), n_lines=150, ax=ax, col=ORANGE)
     draw_points(ax, Pp, f, ORANGE, alpha=0.45)
 wire(ax)
-finish(ax, 18, 35, "Eight Triforce vortices, one along each leg,\nconverging on the Field Origin (empty cores)")
+finish(ax, 18, 35, "Eight tips of the Triforce graph\nOne leg pattern repeated on four axes")
 
 # panel 2: the core vortex about an octahedron axis, with the corner strands locked to the ring
 ax = fig.add_subplot(1, 3, 2, projection="3d")
@@ -197,7 +191,7 @@ for sgn in (1, -1):
     Pp, f = funnel(np.array([0, 0, sgn * 1.0]), 1.05, sense_core * sgn, 0.8, n_lines=170, r_mouth=0.3, r_throat=0.03, ax=ax, col=YELLOW)
     draw_points(ax, Pp, f, YELLOW, size=0.4, alpha=0.55)
 wire(ax)
-finish(ax, 24, 30, "Core vortex about an octahedron axis:\nTetA, TetB corner strands locked to the turning octahedron ring,\naxial pair along the empty axis")
+finish(ax, 24, 30, "Cube graph\nCirculation about the equator")
 
 # panel 3: together
 ax = fig.add_subplot(1, 3, 3, projection="3d")
@@ -211,13 +205,12 @@ for sgn in (1, -1):
     Pp, f = funnel(np.array([0, 0, sgn * 1.0]), 1.05, sense_core * sgn, 0.8, n_lines=150, r_mouth=0.3, r_throat=0.03)
     draw_points(ax, Pp, f, YELLOW, size=0.4, alpha=0.55)
 wire(ax)
-finish(ax, 8, 55, "Together: the leg vortices and the core vortex\n(ten funnels with the axial pair)")
+finish(ax, 8, 55, "Two models overlaid\nIllustrative particle paths")
 
 fig.text(0.5, 0.035,
-         "Axes, empty cores, the turning octahedron ring, the corner strands, and each end's swirl sense and relative strength come from "
-         "exact vortex states of the proofs' models.\nFunnel shapes, particle density and the through-flow direction are drawn for display; "
-         "the proofs do not fix them. Blue: TetA; orange: TetB; aqua: octahedron core; yellow: axial pair.",
-         ha="center", color="#bdbdbd", fontsize=8.5)
+         "Bond currents set the sense of circulation. The funnels, particle densities and axial motion are illustrative.\n"
+         "Blue and orange mark TetA and TetB. Aqua marks the equator. Yellow shows a possible axial flow.",
+         ha="center", color="#bdbdbd", fontsize=11)
 fig.subplots_adjust(left=0.0, right=1.0, top=0.9, bottom=0.1, wspace=0.0)
 out = os.path.join(HERE, "vortex_render.png")
 fig.savefig(out, facecolor=BG)

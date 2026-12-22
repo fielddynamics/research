@@ -1,0 +1,522 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,tikz,fancyhdr,microtype,hyperref}
+\definecolor{navy}{HTML}{17344A}
+\definecolor{teal}{HTML}{007573}
+\definecolor{gold}{HTML}{AE5915}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={Proof 49 - Hadamard quadratures, face vortices and the shared-edge obstruction}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\sffamily\small\color{navy}FIELD DYNAMICS RESEARCH}\fancyhead[R]{\sffamily\small\color{teal}FINITE GEOMETRY \quad / \quad CIRCULATION}
+\fancyfoot[L]{\sffamily\small\color{navy}Proof 49 \quad / \quad Face vortices and core currents}\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\LARGE\color{navy}#1\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{teal}#1\par}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rot}{\operatorname{curl}}
+\newcommand{\V}{\mathbf v}
+\newcommand{\x}{\mathbf r}
+\newcommand{\n}{\hat{\mathbf n}}
+\newcommand{\jj}{\mathbf j}
+\newcommand{\proofend}{\hfill$\square$}
+\newcommand{\key}[1]{\par\smallskip\noindent{\color{teal}\vrule width 2pt}\hspace{.7em}\begin{minipage}{.94\linewidth}#1\end{minipage}\par\smallskip}
+\definecolor{tipA}{HTML}{904407}
+\definecolor{tipB}{HTML}{96113F}
+\definecolor{medial}{HTML}{006780}
+\begin{document}
+\titleline{Hadamard quadratures, face vortices\\and the shared-edge obstruction}
+{\sffamily\color{teal}Stephen Nelson \quad / \quad ORCID 0009-0008-6190-3269 \quad / \quad GFD}\\[4pt]
+{\small Proof 49 with addendum \hfill Stellated octahedron}
+
+\subt{What can an edge current tell us about a face?}
+Imagine following four bonds around the equator of an octahedron. The total current can be positive even when two of those bonds carry current against the walk. This distinction decides whether the equator and all eight triangular faces can circulate together.
+
+For affine interpolation three strictly cyclic currents on a face locate its zero and determine the entire tangential current field. If every face contains a simple interior zero, the eight windings must alternate. Every equator then has two bonds in each direction. A signed circulation can survive. A consistently directed ring requires a change in the graph or in the requirements.
+
+We examine one such change. The Triforce graph places its outer cycles on triples of tile centroids and its core cycles on a separate graph of medial tiles. Its Hamiltonian still couples them. Walsh analysis gives a sharp test for a single eigenstate carrying the chamber pattern and a directed core ring.
+
+\key{\textbf{Stationary resonance.} On the 104-bond graph with common hopping $-t$, zero outer and origin energies, and a common medial energy $\delta t$, such an eigenstate exists exactly when $\delta=-1$. An equal-response contact model produces that offset. A difference energy on the same graph gives the opposite sign.}
+
+\subt{Conventions and scope}
+Let $t>0$, $H=H^\top$ real, with off-diagonal entries $-t$ on edges and zero elsewhere. For $i\hbar\dot\psi=H\psi$ use energy-scaled currents
+\[
+ [a,b]=\im(\overline a b),\qquad
+ J_{jk}=2\im(\overline{\psi_k}H_{kj}\psi_j)=2t[\psi_j,\psi_k]
+ \quad(j\sim k).
+\]
+Then $J_{kj}=-J_{jk}$ and $\hbar\,\dd|\psi_j|^2/\dd\tau=-\sum_{k\sim j}J_{jk}$. In an eigenstate every vertex balances. A probability rate uses $J/\hbar$ with a normalized state. We keep unnormalized amplitudes throughout. Normalization divides all currents by $\|\psi\|^2$.
+
+Pages 2--4 prove the local and six-site results. Page 5 classifies interior zeros. Pages 6--9 establish the stationary and dynamical results. Pages 10--12 test the energy models and prove graph transport balance. Pages 13--15 classify three independent contact strengths and test whether the port geometry determines them. Page 16 gives a smaller comparison graph.
+
+\subt{Main result for unequal strengths}
+Write $\alpha,\beta,\gamma$ for the positive strengths of tip segments, octahedral segments and origin links. In the static contact model a single eigenstate carries all eight chamber windings and two consistently directed core rings exactly when $\gamma=\alpha$ or $\alpha\gamma=(\alpha-2\beta)^2$. The port transfer data leave the origin response undetermined.
+
+\newpage
+\titleline{From two real channels to a face vortex}
+\subt{Theorem I \quad Which quadratures can circulate?}
+For $\psi=f+\ii g$ with $f,g$ real, expansion of the product gives
+\[
+ J_{jk}=2t(f_jg_k-g_jf_k)=2t\det\begin{pmatrix}f_j&g_j\\ f_k&g_k\end{pmatrix}.
+\]
+Thus an active edge carries current exactly when its two real amplitude pairs are independent. A real state, even after a common phase change, carries none. Two sign columns in unit quadrature give $J\in\{-4t,0,4t\}$. This last set depends on the amplitude convention.
+
+\textbf{A sharp Walsh restriction.} On sign addresses $s$, Walsh characters are products $\chi_D(s)=\prod_{j\in D}s_j$, including the constant for the empty set. Two such characters with \emph{arbitrary complex coefficients} cannot produce a strict three-edge vortex. Indeed the possible values are $\pm(a+b),\pm(a-b)$. They lie on two real lines through zero in the complex plane. Two of any three values therefore have zero determinant. Three characters suffice on a suitable triple of Boolean addresses. On $(+,+),(+,-),(-,+)$ the columns $1,s_1,s_2$ have determinant $-4$, so one can prescribe $1,\omega,\omega^2$ with $\omega=e^{2\pi\ii/3}$. This is an interpolation result. Stationarity is a separate condition. \proofend
+
+\subt{Theorem II \quad The eye of an affine triangle}
+Orient a nondegenerate triangle by $\V_1,\V_2,\V_3$ and unit normal $\n$. Write $A$ for its area and $S=J_{12}+J_{23}+J_{31}$. Use the unique affine interpolation $\Psi=\sum_i\lambda_i\psi_i$ in barycentric coordinates. A \emph{strict vortex} means a unique simple zero in the open triangle, with no boundary zeros.
+
+The following are equivalent for this interpolation.
+\begin{enumerate}\setlength\itemsep{0pt}
+\item The cyclic currents are all positive or all negative.
+\item The boundary avoids zero and has winding $+1$ or $-1$.
+\item The face contains a strict vortex.
+\end{enumerate}
+Their common sign is the winding. The zero is
+\[
+ \boxed{\displaystyle
+ \x_*=\frac{J_{23}\V_1+J_{31}\V_2+J_{12}\V_3}{S}.}
+\]
+
+\textbf{Proof.} With strict positive signs, each edge segment in the complex plane has argument increment in $(0,\pi)$. The sum is a multiple of $2\pi$ between $0$ and $3\pi$, hence $2\pi$. Conversely if one increment were nonpositive the other two could not reach $2\pi$. Reversing orientation treats negative winding. The image triangle has oriented area $S/(4t)$. Its boundary winds precisely when it encloses zero strictly. The affine map is then invertible on its plane. The identity
+$[b,c]a+[c,a]b+[a,b]c=0$ follows by expansion. It gives the stated positive barycentric weights. A simple interior zero conversely maps to zero inside a nondegenerate image triangle. \proofend
+
+\newpage
+\titleline{What the interpolation recovers}
+\setlength{\parskip}{3pt}\subt{Theorem II continued \quad Local circulation}
+Let $\jj=\im(\overline\Psi\nabla_{\!\Delta}\Psi)$, using the in-plane gradient. At a strict vortex,
+\[
+ \boxed{\quad \jj(\x)=\frac{S}{4tA}\,\n\times(\x-\x_*),\qquad
+ \rot_{\Delta}\jj=\frac{S}{2tA}.\quad}
+\]
+For each edge, even when the face has no vortex,
+\[
+ 2t\int_{\V_j}^{\V_k}\jj\cdot\dd\x=J_{jk}.
+\]
+\textbf{Proof.} Use oriented orthonormal coordinates $x,y$ about the zero. Let $(\Re\Psi,\im\Psi)^\top=M(x,y)^\top$. Taking the area ratio gives $\det M=S/(4tA)$. Expanding the current gives $\jj=(\det M)(-y,x)$, whose scalar curl is $2\det M$.
+
+For the edge parameter $s\in[0,1]$, the integrand is
+$[(1-s)\psi_j+s\psi_k,\psi_k-\psi_j]=[\psi_j,\psi_k]$.
+Integrating and summing over the boundary gives Stokes' identity $\oint\jj\cdot\dd\x=S/(2t)$. \proofend
+
+\subt{An exact reconstruction from the three bonds}
+In fact expansion in barycentric coordinates gives a formula that never divides by $S$,
+\[
+ \boxed{\displaystyle
+ \jj=\sum_{j<k}\frac{J_{jk}}{2t}
+ (\lambda_j\nabla_{\!\Delta}\lambda_k-\lambda_k\nabla_{\!\Delta}\lambda_j).}
+\]
+This is the vector form of Whitney interpolation of an edge 1-form. It works at a disappearing eye as well as at a regular one. Its three edge integrals recover the coefficients individually. Two neighbouring faces agree on the tangential component along their common edge. Their outward conormal fluxes need not cancel.
+
+\textbf{Example.} Take two coplanar triangles sharing $(0,0)$ to $(1,0)$, with opposite vertices $(0,1)$ and $(0,-1)$. Assign $\Psi=1+\ii|y|$. The upper current is $(0,1)$ and the lower current is $(0,-1)$. Both tangential traces vanish on the seam, but each outward conormal flux equals $-1$. Local interpolation alone cannot ensure global transport balance.
+
+\key{The graph measures a bond rate. The reconstructed field matches a \emph{line integral} after scaling. Flux across an edge would use a conormal integral. The current has the algebraic form of rigid rotation. Where $\Psi\ne0$, the phase gradient is $\jj/|\Psi|^2$ and generally has a different speed profile. Only circles contained in the triangle are complete local streamlines.}
+
+\subt{A conservation law on the closed octahedron}
+Let $\lambda_j$ be the continuous piecewise-linear hat function equal to one at vertex $j$ and zero at the others. On an equilateral face its integrated gradient products $K_{jk}=\int_\Delta\nabla\lambda_j\cdot\nabla\lambda_k$ equal $1/\sqrt3$ on the diagonal and $-1/(2\sqrt3)$ off it, by the altitude formula. Since $\int_\Delta\lambda_l=A/3$, the face integral of $\nabla\lambda_j\cdot\jj$ equals $\sum_{l,k}[\psi_l,\psi_k]K_{jk}/3$. Antisymmetry reduces this to $-\sum_{k\in\Delta}[\psi_j,\psi_k]/(2\sqrt3)$. Each edge belongs to two faces. Thus for every continuous piecewise-linear test function $f$ on the closed surface $\Sigma$,
+\[
+ \boxed{\displaystyle
+ \hbar\frac{\dd}{\dd\tau}\sum_j f(\V_j)|\psi_j|^2
+ =2t\sqrt3\int_\Sigma \nabla_\Sigma f\cdot\jj\,\dd A.}
+\]
+This uses nodal mass and the isolated uniform graph. It proves weak balance on that test space. Pointwise continuity with density $|\Psi|^2$ would be stronger. Indeed $\jj$ has zero divergence inside each face even when $|\Psi|^2$ changes.
+\newpage
+\setlength{\parskip}{5pt}\titleline{Two exact thresholds on the octahedron}
+\subt{Theorem III \quad What the antipodal transform separates}
+Use sites $\pm\mathbf e_i$ for $i=x,y,z$, all non-antipodal bonds, and zero diagonal. Set $e_i=(\psi_{+i}+\psi_{-i})/2$ and $o_i=(\psi_{+i}-\psi_{-i})/2$. These are half-sums and half-differences. The orthonormal convention multiplies both by $\sqrt2$. Antisymmetry on the second and fourth edges of the walk $+x,+y,-x,-y,+x$ gives
+\[
+ I_{xy}=2t[\psi_{+x}-\psi_{-x},\psi_{+y}-\psi_{-y}]
+ =8t[o_x,o_y],\qquad
+ (I_{yz},I_{zx},I_{xy})=4t\im(\overline{\mathbf o}\times\mathbf o).
+\]
+Let $T_d$ be the signed coordinate permutations preserving the sign product. The even pair averages transform as a permutation of the three axes, splitting into $A_1$ and the sum-zero plane $E$. The odd amplitudes transform as the polar vector $T_2$. Their cross product is axial ($T_1$). Schur's lemma forbids coupling between the inequivalent sectors. Coincident eigenvalues can still admit mixed eigenvectors. Here $(H\psi)_{\pm i}=-2t\sum_{j\ne i}e_j$, giving distinct energies $-4t,2t,0$ respectively. A simple eigenvalue of any real symmetric matrix has a real eigenvector up to phase and gives zero current.
+
+\subt{The coexistence window}
+Choose even amplitudes $(1,\omega,\omega^2)$ and odd amplitudes $\eps e^{\ii\theta}(1,\ii,0)$, $\eps>0$. Free evolution gives $\theta=2t\tau/\hbar$ up to initial phase, after removing the common even phase. Thus $I_{xy}=8t\eps^2$ throughout. Put $m=\sqrt3/2$. The face with signs $s=(a,b,c)$ has vertices $a\mathbf e_x,b\mathbf e_y,c\mathbf e_z$. Their order is outward when $p_s=abc=1$ and reversed otherwise, since the cross product of its two sides from the first vertex is $p_s s$. Write $d_{ij}=[\psi_{s_i i},\psi_{s_j j}]$. For winding $p_s$ all three cyclic determinants in fixed coordinate order must be positive. Expansion gives
+\begin{align*}
+ d_{zx}&=m+a\eps\sin(\theta+2\pi/3),&
+ d_{yz}&=m+b\eps\cos(\theta-\pi/3),\\
+ d_{xy}&=m+ab\eps^2+\eps\big((b+am)\cos\theta+\tfrac a2\sin\theta\big).&&
+\end{align*}
+At $\theta=0$, $d_{xy}=(1+a\eps)(m+b\eps)$, $d_{yz}=m+b\eps/2$ and $d_{zx}=m(1+a\eps)$. Taking $a=1,b=-1$ forces $\eps<m$. All signs work throughout the exact window $0<\eps<m$. This is a snapshot. Over a full period the first two minima are $m-\eps$. For $q=ab$, the remaining minimum is
+\[
+ m+q\eps^2-\eps\sqrt{2+q\sqrt3}
+ =q(\eps-1/\sqrt2)(\eps-q\sqrt{3/2}).
+\]
+Both branches stay positive exactly for $\boxed{0<\eps<1/\sqrt2}$. Equality destroys strictness. These thresholds use the amplitudes above. For a normalized state the ring sum is $8t\eps^2/(6+4\eps^2)$. \proofend
+
+\newpage
+\titleline{What eight eyes force in three dimensions}
+\subt{Theorem IV \quad Shared edges force alternation}
+Suppose every octahedral face has a strict affine vortex. Adjacent outward-oriented faces traverse their common edge oppositely. Theorem II forces their windings to be opposite. Face adjacency is the connected cube graph on sign triples, in which one coordinate flips at each step. Its only two alternating colourings are therefore
+\[
+ \nu_s=\sigma p_s,\qquad \sigma\in\{-1,1\}.
+\]
+In fixed $x,y,z$ order, all three determinants on every face have the same sign $\sigma$. The equator alternates between $x$-to-$y$ and $y$-to-$x$ steps. Its four signs are $\sigma(+,-,+,-)$, and cyclic permutation gives the other two equators. This proves the obstruction without prescribing any chamber pattern or assuming stationarity. The sum of the eight windings vanishes. \proofend
+
+\subt{Corollary \quad Exact classification inside the core}
+Cone each face to $O$ and interpolate affinely on each resulting tetrahedron. Write $C=\psi_O$. In one tetrahedron the real and imaginary constraints have rank two since the outer face already maps invertibly. Thus the zero set is a line clipped to a segment. One endpoint is its outer eye.
+
+\textbf{Zero centre.} For $C=0$, the segment runs from $O$ to that actual eye, by homogeneity along every ray. It follows the face normal precisely when the eye is its centroid, equivalently when the three cyclic currents are equal. In the perturbed state on page 4, the sum of the face amplitudes is $\eps e^{\ii\theta}(a+\ii b)\ne0$, so none of its eyes is a centroid.
+
+\textbf{Generic nonzero centre.} Exclude $-C$ on a positive ray through any of the six amplitudes. In each outer amplitude triangle, the ray through $-C$ leaves through one open edge $jk$. Write $-C=\alpha\psi_j+\beta\psi_k$ with $\alpha,\beta>0$, unique by the strict determinant. The other endpoint is
+\[
+ \x_{\rm seam}=\frac{\alpha\V_j+\beta\V_k}{1+\alpha+\beta}.
+\]
+The adjacent tetrahedron has the same seam point, hence pairs the two opposite windings. Every outer face participates exactly once. The eight segments form four disjoint polygonal arcs. They need not be smooth. With even data $(1,\omega,\omega^2)$ and $C=-(2+\omega)$ the two eyes $(1/3,1/3,\pm1/3)$ meet through $(1/2,1/4,0)$, a genuine bend.
+
+\textbf{Exceptional centre.} If $-C$ lies on a vertex ray, all four incident segments meet on that radial edge. For the same even field and $C=-1$ there are four-way junctions at $\pm\mathbf e_x/2$. Thus $C\ne0$ alone cannot guarantee four disjoint arcs. These are zero sets of a complex scalar. Finite-width tubes require additional structure.
+
+\newpage
+\titleline{Which geometry forces four tiles per face?}
+\subt{Theorem V \quad A conditional minimum}
+Inscribe two tetrahedra on alternating vertices of $[-1,1]^3$. Subdivide each of their eight \emph{original tetrahedral faces} by a conforming straight triangulation invariant under $T_d$. Count one distinct site per tile and one at $O$. Require at least one edge of positive length common to tiles of opposite chambers. Then the least count is 33. At equality the subdivision is uniquely the midpoint Triforce.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.03,draw=navy,line join=round]
+\foreach \i in {0,1,2}{
+\begin{scope}[shift={(\i*5.0,0)}]
+\coordinate (a) at (-1.73,0);\coordinate (b) at (1.73,0);\coordinate (c) at (0,3);
+\coordinate (d) at (0,0);\coordinate (e) at (.865,1.5);\coordinate (f) at (-.865,1.5);
+\path[fill=teal!7] (a)--(b)--(c)--cycle;
+\ifnum\i=1
+\foreach \x in {a,b,c}\draw[line width=.9pt] (\x)--(0,1);
+\fill[navy] (0,1) circle (1.8pt);
+\fi
+\ifnum\i=2
+\path[fill=teal!22] (d)--(e)--(f)--cycle;
+\draw[teal,line width=1pt] (d)--(e)--(f)--cycle;
+\fi
+\draw[line width=1pt] (a)--(b)--(c)--cycle;
+\draw[gold,line width=1.4pt,dashed] (e)--(f);
+\foreach \x in {e,f}\fill[gold] (\x) circle(1.7pt);
+\node[navy, font=\sffamily\bfseries] at (0,-.4) {\ifnum\i=0 One tile\else\ifnum\i=1 Three tiles\else Four tiles\fi\fi};
+\end{scope}}
+\end{tikzpicture}\par
+{\small\color{gold}The dashed midline is the trace of an opposing face. Only the last layout shares an edge.}
+\end{center}
+\textbf{Proof.} Opposing planes are parallel or intersect within the faces along a midline. For example $x+y+z=1$ and $x+y-z=1$ share the segment from $\mathbf e_x$ to $\mathbf e_y$. The other cases follow by signed permutations of coordinates.
+
+A threefold rotation fixes each face as a set and gives equal numbers $m$ of new vertices per side. With $k$ interior vertices, Euler's formula and counting edge incidences give $F=1+3m+2k$ triangles. Below four, only the undivided face and a fan from a single interior point occur. Rotation fixes that point at the centroid. Neither has an edge along the midline. The two incident faces need at least four triangles each. Transitivity within each tetrahedron gives $8\cdot4+1=33$ sites.
+
+Equality gives $m=1,k=0$. Face reflections fix the side midpoints. Of four triangles at least one must be rotation-fixed. Its vertices are either the three old corners or the three midpoints. The former would occupy the entire face. The latter forces the three remaining corner tiles. This layout realizes the required contact. \proofend
+
+\key{The six-site obstruction alone gives no site minimum. A mixed vertex--tile model can use $24+6+1=31$ sites for eight local cycles and a directed ring when the chamber signs are free. Page 16 constructs this example. The 33-site theorem uses the additional tile and contact assumptions above.}
+
+\newpage
+\titleline{The 33-site Walsh calculation}
+\subt{The graph of actual edge contacts}
+Write $s^i$ for $s$ with sign $i$ flipped. For $\{i,j,k\}=\{x,y,z\}$, let $X_{si}$ denote a tile with vertices $s,s_j\mathbf e_j,s_k\mathbf e_k$. Let $Y_s$ denote the medial tile with vertices $s_i\mathbf e_i$ for all three $i$. Represent these tiles by their centroids. Write $X_s=(X_{sx},X_{sy},X_{sz})$ and use site labels also for amplitudes. A tip at $s$ belongs to the tetrahedron of parity $p_s$, and the medial tile $Y_s$ lies on the original face of the opposite tetrahedron.
+
+Join tiles sharing an entire edge and join $O$ to the eight $Y_s$. Every $X_{si}$ sees its two tip mates, $X_{s^i i}$, $Y_s$ and $Y_{s^i}$. Each $Y_s$ sees three other medial tiles, six outer tiles and $O$. Thus the graph has $24+12+48+12+8=104$ bonds. The eight tip loops and the core loops have disjoint sites and still exchange amplitude through 48 bonds.
+
+\textbf{Which triangle carries the interpolated eye?} The three centroids at tip $s$ lie on $s\cdot\x=5/3$ and their ordered cross product has outward sign $p_s$. They form an interior section of the corner tetrahedron. The medial centroids are $s/3$, the vertices of a cube. The two core rings below are the horizontal squares of that cube. Neither construction should be identified with the original six-site face interpolation.
+
+\subt{Theorem VI \quad Exactly one medial detuning}
+Use common hopping $-t$, diagonal energy $\delta t$ on the $Y$ sites and zero elsewhere. A single eigenstate with tip windings $\nu_s=p_s$ and both medial squares strictly directed about the same axis exists if and only if $\delta=-1$. Conjugation gives the reverse pattern.
+
+\textbf{Walsh reduction.} Use $H/t$ with dimensionless eigenvalue $L$. Expand each tile family in $\chi_D(s)=\prod_{i\in D}s_i$. In one coefficient let $k=|D|$, $d_i=\mathbf{1}_{i\in D}$, $x_i$ denote the three outer coefficients, $y$ the medial one and $S=\sum_i x_i$. Since a sign flip contributes $1-2d_i$, the eigenvalue equations are
+\begin{align*}
+ Lx_i&=2d_ix_i-S-2(1-d_i)y,\\
+ Ly&=(\delta-3+2k)y-2\sum_{i\notin D}x_i-\mathbf{1}_{k=0}C,\qquad
+ LC=-8y_{\varnothing}.
+\end{align*}
+Here $C$ is the origin amplitude. The last equation belongs to the constant block. The eight characters are orthogonal because the product of distinct characters changes sign on flipping a coordinate in their symmetric difference. Each squared norm is eight. Thus the coefficients are signed averages over $s$.
+
+\textbf{The energy restriction.} If $L\notin\{0,2\}$, two indices of equal membership in each $D$ must have equal $x_i$. Hence $[x_x,x_y]+[x_y,x_z]+[x_z,x_x]=0$ in each block. By Walsh orthogonality the sum of these three determinants over the eight tips is eight times the sum over blocks, hence zero. But $\nu_s=p_s$ makes every one of the 24 fixed-order determinants positive. The only possible energies are $L=0$ and $L=2$.
+
+\newpage
+\titleline{A stationary solution with eight centred eyes}
+\subt{Proof of Theorem VI continued}
+For a medial coefficient $y\ne0$ the equations of page 7 give precisely the following possible values. A dash means no such coefficient.
+\begin{center}
+\setlength{\tabcolsep}{13pt}\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Energy & $k=0$ & $k=1$ & $k=2$ & $k=3$\\ \midrule
+$L=0$ & --- & $-1$ & $-1$ & $-3$\\
+$L=2$ & $-7/5$ & $-1$ & $-1$ & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $L=0$, the origin forces $y_\varnothing=0$. For $k=1,2$, $S=-2y$ and $x_i=-y$ on $D$, so $\sum_{i\notin D}x_i=(k-2)y$. Substitution forces $\delta=-1$. For $k=3$ the medial equation gives $\delta=-3$.
+
+At $L=2$ with $k>0$, $S=0$ and $x_i=-y$ outside $D$, giving $\delta=-1$. For $k=0$, $x_i=-2y/5$ and $C=-4y$, giving $\delta=-7/5$. At either exceptional value only one real Walsh character can occur on the core, times one complex scalar. Every medial bond current then vanishes. This proves necessity.
+
+\subt{An explicit witness}
+Take $\delta=-1$, $L=2$ and $0<\eta<1/2$. With $s=(a,b,c)$, set $D_0=(1,\omega,\omega^2)$ and
+\begin{align*}
+ Z_s&=(2a-\ii b,\,-a+2\ii b,\,-a-\ii b),\\
+ X_s&=p_s(D_0+\eta Z_s),\qquad
+ Y_s=-2\eta p_s(a+\ii b),\qquad C=0.
+\end{align*}
+The $p_sD_0$ term has $k=3$ and zero sum. The $p_sa,p_sb$ terms have $k=2$, zero sum and $x_i=-y$ on the missing index. Each solves the displayed equations. The state mixes inversion parities at a common energy, consistent with Schur's lemma.
+
+Since $\sum_i X_{si}=0$, the three cyclic determinants coincide. Expanding the first gives, in fixed order,
+\[
+ [X_{sx},X_{sy}]=(1+2\eta a)(\sqrt3/2+3\eta b/2)>0.
+\]
+Each eye is therefore exactly the centroid of its three sites. On either horizontal square a counterclockwise step viewed from $+z$ sends $(a,b,c)$ to $(-b,a,c)$. The parity changes sign and $a+\ii b$ gains a factor $\ii$. Hence
+\[
+ Y_{-b,a,c}=-\ii Y_{a,b,c},\qquad
+ J_{\rm ccw}=-2t|Y_{a,b,c}|^2=-16t\eta^2 .
+\]
+The current runs clockwise. The vertical currents vanish. This proves sufficiency. \proofend
+
+\key{Pages 10 and 11 test how the energy could arise. Preparing this state and selecting its handedness remain separate questions.}
+
+\newpage
+\titleline{A sharp alternative without detuning}
+\subt{Theorem VII \quad Two frequencies on the uniform graph}
+Keep $\delta=0$. Take the outer triple $D_0$ on every tip and zero on all other sites to form a state $D$. Its eigenvalue is zero. Let $L$ be the unique root of $L^3-7L+2=0$ in $(2,3)$, set $u=(L-1)/(L+1)\in(1/3,1/2)$, $A=1+u$, $B=u-1$ and $w=-(L+2)u$. Define $V$ by
+\begin{align*}
+ V_{X_s}&=p_s(Aa+\ii Bb,\ Ba+\ii Ab,\ B(a+\ii b)),\\
+ V_{Y_s}&=wp_s(a+\ii b),\qquad V_O=0.
+\end{align*}
+Indeed the $k=2$ equations reduce to $LA=-A-2B-2w$, $LB=-A$ and $Lw=w-2A$. The first two give the stated ratios and the last reduces to the cubic. The polynomial increases on $(2,3)$ and changes sign. Thus $\psi=D+r e^{-\ii Lt\tau/\hbar}V$ solves the uniform problem. Every core square edge carries $-4tr^2w^2$ in counterclockwise order for $r>0$.
+
+\textbf{Sharp bound.} Put $P=6u^2-6u+4$, $Q=2\sqrt3(1-u)$. All eight tip windings remain $p_s$ for all time, with core circulation, exactly when
+\[
+ \boxed{\displaystyle 0<r<\frac{\sqrt3}{\sqrt{P+Q}+\sqrt{P-Q}}
+ \ \simeq\ 0.6045991464.}
+\]
+\textbf{Proof.} On a fixed-order edge $i\to j$, put $v=V_{X_{si}},\,z=V_{X_{sj}}$. The unperturbed entries satisfy $D_j=\omega D_i$. Minimizing the determinant over the common phase gives $m-rC+r^2[v,z]$ where $m=\sqrt3/2$, $C=|z-\bar\omega v|$. With $F=|z-\omega v|$ one has $C^2-F^2=4m[v,z]$. The minimum factors as
+\[
+ m\big(1-r(C+F)/(2m)\big)\big(1-r(C-F)/(2m)\big).
+\]
+Direct expansion gives $C^2=P_e+abQ_e$, $F^2=P_e-abQ_e$. For $xy$ take $(P_e,Q_e)=(6u^2+2,4\sqrt3 u)$, for $yz,zx$ use $(P,Q)$. Both signs of $ab$ occur. Thus the sharp upper bound on each edge type is $2m/(C+F)$, since the branch with $C<F$ fails at and beyond it.
+
+For $xy$, $C+F=2\sqrt2$. For the other edges $P<4$ and $8P-16-Q^2=4(3u-1)^2>0$, so $P+\sqrt{P^2-Q^2}>4$. These give the stricter bound above. \proofend
+
+{\small\color{navy}The amplitudes use the scale displayed here. Neither the threshold nor the resonance is universal across other couplings. Real Hamiltonians admit the opposite circulation by conjugation of eigenstates or time reversal of trajectories.}
+\newpage
+\titleline{What a difference energy predicts}
+\subt{Proposition VIII \quad A test of three geometric prescriptions}
+Write $A$ for the adjacency matrix on page 7 and $D_{\rm deg}$ for the degree matrix. An outer site has five neighbours, a medial site ten and the origin eight. The energy $t\sum_{i\sim j}|\psi_i-\psi_j|^2$ (each bond counted once) gives $t(D_{\rm deg}-A)$. Subtracting $5tI$ leaves the following on-site energies:
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Outer & Medial & Origin\\\midrule
+Difference energy & $0$ & $+5t$ & $+3t$\\
+Theorem VI witness model & $0$ & $-t$ & $0$\\
+Contact energy on page 11 & $0$ & $-t$ & $-5t$\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Why the origin cannot fix the sign.} Allow arbitrary origin energy $\gamma t$. Only the constant block changes, to $(L-\gamma)C=-8y_\varnothing$. Away from the pole, eliminating $O$ adds $\mathbf{1}\mathbf{1}^\top/(L-\gamma)$ on the eight medial sites. This annihilates every nonconstant Walsh mode. At the pole the original equation forces $y_\varnothing=0$.
+
+The energy restriction on page 7 still holds. For $L=0,2$, a nonzero coefficient with $k=1$ or $2$ still requires $\delta=-1$. With only $k=0,3$ the medial values have form $a+b p_s$. They alternate between two values on each square, so a strictly directed ring is impossible. The page 8 witness has $C=y_\varnothing=0$ and works for every $\gamma$. Thus Theorem VI extends to arbitrary origin energy. In particular the difference energy fails the stationary test.
+
+\subt{What if the sites carry unequal masses?}
+Consider $(D_{\rm deg}-A)\psi=\ell M\psi$, with mass $1$ on outer sites, $\mu>0$ on medial sites and arbitrary positive origin mass. This is a different generalized eigenproblem. In the tile equations, $L=\ell-5$ and $\delta_{\rm eff}=5+\ell(1-\mu)$. Applying the preceding argument forces
+\[
+ (\ell,\mu)=(5,11/5)\quad\text{or}\quad(7,13/7).
+\]
+Both work. For $\ell=7$ take the page 8 state. For $\ell=5$ take the page 9 state $D+rV$ with $L=0,u=-1,w=2$ in its amplitude formulas, where $0<r$ is sufficiently small. Substitution gives the $k=2$ equations with $\delta_{\rm eff}=-1$. The unperturbed tip inequalities are strict, so continuity preserves them, and the two squares carry $-16tr^2$ per forward edge. Both states have zero origin amplitude. \proofend
+
+Equal tile areas give $\mu=1$. Weighting by the medial-to-lateral solid-angle ratio gives $\mu=3$. Neither implements this stationary solution. These tests do not exclude other metrics, other edge weights or time-dependent solutions.
+
+\newpage
+\titleline{Counting shared contacts instead of neighbours}
+\subt{Theorem IX \quad A contact model yields the resonance}
+Give each distinct tile-edge segment one scalar channel. Add one channel for each of the eight links from $O$ to a medial tile. Let $B_{ci}=1$ when site $i$ belongs to channel $c$, and zero otherwise. The three channel types are determined directly from the vertices on page 7.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Contact & Channels & Sites per channel & Pairs\\ \midrule
+Tip to axis vertex & 24 & 2 & 24\\
+Octahedral segment & 12 & 4 & 72\\
+Origin link & 8 & 2 & 8\\ \midrule
+Total & 44 & & 104\\ \bottomrule
+\end{tabular}
+\end{center}
+Each tip has three segments to its incident axis vertices. On each octahedral segment two medial and two outer tiles meet. Distinct sites share at most one channel. Hence $B^\top B$ has off-diagonal part $A$. Its diagonal counts channels, giving three per outer tile, four per medial tile (including the origin link) and eight at $O$.
+
+\textbf{Constitutive assumption.} Suppose each channel responds statically to the sum of the incident amplitudes with the same positive susceptibility. In rescaled units take
+\[
+ \mathcal Q(\psi,q)=\kappa\|q\|^2-2g\,\Re(q^\dagger B\psi),\qquad
+ \kappa>0,\quad t=g^2/\kappa>0 .
+\]
+Completing the square gives $q_*=(g/\kappa)B\psi$ and $\min_q\mathcal Q=-t\|B\psi\|^2$. A common site energy changes only the global phase. With reference $3t$ this gives
+\[
+ \boxed{H_{\rm contact}/t=3I-B^\top B=-A-P_Y-5P_O,}
+\]
+where $P_Y,P_O$ project onto the medial sites and origin. Page 10 now proves stationary coexistence. In fact the page 8 vector satisfies $B^\top B\psi=\psi$. \proofend
+
+\textbf{What selects the sign?} The minus sign comes from relaxing a positive quadratic channel energy. The difference of one contact fixes the relative offset. Equal channel strength, the choice of one channel per segment and the origin links remain hypotheses. Counting one channel per pair instead gives a different diagonal.
+
+\key{\textbf{Control.} If channels become independent dynamical sites, the enlarged 77-site Hamiltonian $-t\left(\begin{smallmatrix}0&B^\top\\ B&0\end{smallmatrix}\right)$ has eigenvector $(\psi,B\psi)$ at $-t$ for this witness. Its four-tile sums vanish as shown on page 14, and each origin-link sum equals its medial amplitude. Hence every medial-to-channel current is zero. The effective pair currents describe the reduced Hamiltonian. Through-flow in the enlarged system requires a separate test.}
+
+\newpage
+\titleline{Conservation for the embedded tile graph}
+\subt{Theorem X \quad A local balance law in three dimensions}
+The graph of tile centroids does not triangulate the surface on page 3. There is a direct conservation law which applies to all 104 bonds, including the origin links. Fix positions $\x_i$ at the centroids and at $O$. Choose an orientation $i\to j$ once per undirected bond. For any time-independent site values $f_i$, antisymmetry gives
+\[
+ \hbar\frac{\dd}{\dd\tau}\sum_i f_i|\psi_i|^2
+ =\sum_{i\to j}J_{ij}(f_j-f_i).
+\]
+This identity uses the ordinary Schrödinger equation. With diagonal mass $M$ on page 10 use $M_{ii}|\psi_i|^2$ on the left.
+
+\textbf{A conservative spatial reconstruction.} Let $K$ be any nonnegative $C^1$ kernel of compact support on $\R^3$ with integral one. With $d_{ij}=\x_j-\x_i$, define
+\begin{align*}
+ \rho_K(x,\tau)&=\sum_i|\psi_i(\tau)|^2 K(x-\x_i),\\
+ \mathbf q_K(x,\tau)&=\frac1{\hbar}\sum_{i\to j}J_{ij}(\tau)d_{ij}
+ \int_0^1 K(x-\x_i-s d_{ij})\,\dd s.
+\end{align*}
+Reversing a bond reverses both $J_{ij}$ and $d_{ij}$ and leaves the integral unchanged. The reconstruction has total mass $\|\psi\|^2$ and satisfies pointwise
+\[
+ \boxed{\partial_\tau\rho_K+\nabla\cdot\mathbf q_K=0.}
+\]
+\textbf{Proof.} Since $d_{ij}\cdot\nabla_x K(x-\x_i-s d_{ij})=-\partial_s K(x-\x_i-s d_{ij})$, a bond contributes $J_{ij}(K(x-\x_i)-K(x-\x_j))/\hbar$ to the divergence. Use the preceding graph identity at fixed $x$ with $f_i=K(x-\x_i)$ to cancel it exactly. \proofend
+
+\subt{How to read the two reconstructions}
+The affine triangle answers a phase question. It locates a zero and shows how current turns around it. Its tangential line integrals recover the bonds after scaling. The graph reconstruction above answers a transport question. It spreads each site's mass and each bond's flow with the same kernel. Integrating over any fixed region equates its rate of mass change to the negative outward flux.
+
+The two densities generally differ. In particular $\rho_K$ need not vanish at an affine vortex eye. Kernel width and paths are choices. Replacing each straight segment by a fixed piecewise-smooth curve with the same endpoints and integrating against its tangent leaves the proof intact. Conservation alone cannot select a unique physical flow.
+
+{\small\color{navy}Verification materials include the full Walsh blocks, the 44-channel incidence matrix, the enlarged-graph control and an independent check of the 104-bond balance identity. The general kernel result follows from the chain rule above.}
+\newpage
+\titleline{How much equality does resonance require?}
+\subt{Theorem XI \quad Three contact strengths}
+The equal response in Theorem IX is sufficient. We can now determine precisely how much freedom remains. Give each tip segment strength $\alpha$, each octahedral segment strength $\beta$ and each origin link strength $\gamma$, all strictly positive. These are the three squared coupling strengths divided by their respective stiffnesses. Let $W$ be diagonal on the 44 channels with these entries, and set
+\[
+ G=B^\top W B,\qquad H=-G
+\]
+up to a common energy shift. Each tip bond has hopping $-\alpha$, each medial square bond $-\beta$. Use $J_{ij}=2G_{ij}[\psi_i,\psi_j]$ on each bond.
+
+\key{There exists a single eigenstate with outward tip windings $\nu_s=p_s$ and both horizontal medial squares strictly directed in the same sense if and only if
+\[
+ \boxed{\gamma=\alpha \quad\text{or}\quad
+        \alpha\gamma=(\alpha-2\beta)^2.}
+\]
+The energies of $H$ before a common shift are $-\alpha$ and $-(\alpha+2\beta)$, respectively, for the witnesses below.}
+
+\subt{Necessity}
+Work with $G\psi=\lambda\psi$. Use the Walsh coefficients of page 7 and set $R=\sum_{i\notin D}x_i$. At $X_{si}$ the two tip contacts sum to its own value plus the sum of the three tip values. Its remaining contact collects the $i$th outer tile and the medial tile at both $s$ and $s^i$. The latter pair of addresses gives a factor of two when $i\notin D$ and zero otherwise. Summing the three such contacts at $Y_s$ and adding the origin link yields
+\begin{align*}
+ \lambda x_i&=\alpha(x_i+S)+2\beta(1-d_i)(x_i+y),\\
+ \lambda y&=2\beta\big((3-k)y+R\big)+\gamma(y+\mathbf{1}_{k=0}C),\\
+ \lambda C&=8\gamma(C+y_\varnothing).
+\end{align*}
+For indices $i,j$ of equal membership, subtraction gives
+\[
+ (\lambda-\alpha-2\beta(1-d_i))(x_i-x_j)=0.
+\]
+If $\lambda$ is neither $\alpha$ nor $\alpha+2\beta$, the Walsh sum argument on page 7 rules out the requested tip signs. And some $k=1$ or $2$ must have $y\ne0$, since degrees zero and three alone give alternating values around the square. Fix such a block. Then both membership classes occur and the origin drops out.
+
+\newpage
+\titleline{Two ways to obtain a stationary ring}
+\textbf{First branch.} If $\lambda=\alpha$, an index in $D$ gives $S=0$. Outside $D$ we have $x_i=-y$, hence $R=-(3-k)y$. The medial equation reduces to $\alpha y=\gamma y$, proving $\gamma=\alpha$.
+
+\textbf{Second branch.} If $\lambda=\alpha+2\beta$, an index outside $D$ gives $\alpha S=-2\beta y$. Inside $D$ we obtain $x_i=-y$. Hence $R=(k-2\beta/\alpha)y$, and division by $y$ in the medial equation gives
+\[
+ \alpha+2\beta=2\beta(3-2\beta/\alpha)+\gamma.
+\]
+Rearranging proves the second condition. If $2\beta=\alpha$, it would require $\gamma=0$ and is excluded by positivity.
+
+\subt{Sufficiency on the full graph}
+For $\gamma=\alpha$ take the page 8 state. Each four-tile contact has zero sum. Indeed, on the contact labelled by $s,i$ the sum is $X_{si}+X_{s^i i}+Y_s+Y_{s^i}$. For $i=x,y,z$ the two outer terms sum respectively to $4\eta p_s a$, $4\eta p_s\ii b$, and $0$. The medial terms cancel them. Each tip sum vanishes, so the two tip contacts contribute exactly $\alpha X_{si}$. The origin links give $\gamma Y_s$ and zero at the origin. This proves the eigenvalue for every $\beta>0$.
+
+For $\alpha\gamma=(\alpha-2\beta)^2$, put $h=2-2\beta/\alpha$ and use
+\begin{align*}
+ X_s&=D_0+\eta p_s(ha-\ii b,\,-a+\ii hb,\,-a-\ii b),\\
+ Y_s&=\eta p_s(a+\ii b),\qquad C=0 .
+\end{align*}
+The constant triple $D_0=(1,\omega,\omega^2)$ has sum zero and satisfies the $k=0$ equations at $\lambda=\alpha+2\beta$. Each remaining character has degree two. On it the two indices in $D$ have $x_i=-y$ and the third has $x_i=hy$. Thus $S=(h-2)y$ and the displayed Walsh equations hold. No other modes occur.
+
+At $\eta=0$ each fixed-order tip determinant equals $m=\sqrt3/2$. More explicitly, for $d=\eta(2+|h|)$ each perturbed determinant is at least $m-2d-d^2$. Taking $0<d\le1/4$ ensures strict positivity. A counterclockwise step multiplies $Y$ by $-\ii$, giving current $-4\beta\eta^2$ on each square bond. This proves sufficiency. \proofend
+
+\key{On the first branch the four-tile channel sums cancel exactly. Changing $\beta$ leaves the eigenstate intact while scaling the effective square currents. The distinction between a reduced pair current and a channel amplitude matters here.}
+
+\newpage
+\titleline{What the hexagonal port determines}
+\subt{Proposition XII \quad A test of identifiability}
+Two geometries enter this question. In one cube, the dual tetrahedra overlap in an octahedron. In the face registration of Proof 40, selected faces from two cells lie in a common plane and overlap in a regular hexagon. The midpoint cuts appear in both constructions. The planar overlap experiment does not sample the links from an interior tile to its origin.
+
+For clarity, order a registered face as central, then the three laterals. In units of one tile, the six ordered sectors of Proof 41 each contribute $\frac1{18}\left(\begin{smallmatrix}2&1\\1&4\end{smallmatrix}\right)$ on the central and indicated lateral indices. Each lateral occurs twice on either side. Returning the exposed fraction $4/9$ to its own lateral gives
+\[
+ F=\frac19\begin{pmatrix}
+ 6&1&1&1\\1&4&2&2\\1&2&4&2\\1&2&2&4
+ \end{pmatrix}.
+\]
+These sector areas and the angular weights below are the inputs from the earlier proofs. They serve only to test what those measurements identify.
+
+For the solid-angle weights $a=(3,1,1,1)^\top/6$ of Proof 45, preserving every output difference implies $K-F=\mathbf{1} d^\top$. The mean constraint $a^\top K=a^\top$ fixes $d^\top=a^\top(I-F)$ as in Proof 46. Hence
+\[
+ K=F+\mathbf{1} a^\top(I-F)
+ =\frac1{27}\begin{pmatrix}21&2&2&2\\6&11&5&5\\6&5&11&5\\6&5&5&11\end{pmatrix}.
+\]
+\textbf{Claim.} Within the contact model, knowledge of this registration, $F$, $a$ and $K$ does not imply stationary resonance without a law connecting these data to the contact strengths.
+
+\textbf{Proof.} In common units choose $(\alpha,\beta,\gamma)=(1,1,1)$ and $(1,1,2)$. The two constructions have identical faces, identical segment responses, identical planar return and identical angular means. They differ only at the origin links, which occur in none of the port formulas. By Theorem XI the first admits the target state and the second does not. \proofend
+
+\textbf{A measurable target.} Both types of tile segment have length $\sqrt2$ in the coordinates of $[-1,1]^3$. A straight origin-to-medial-centroid link has length $1/\sqrt3$. A law proportional to these lengths gives $\alpha=\beta$ and $\gamma/\alpha=1/\sqrt6$, failing both branches. A common response per contact succeeds. With equal segment strengths the remaining test is exactly $\gamma/\alpha=1$. This is an independent scalar prediction to check in any proposed carrier model.
+
+\newpage
+\titleline{A 31-site counterexample with uniform hopping}
+Write $s=(s_x,s_y,s_z)\in\{\pm1\}^3$. The lateral tile $X_{si}$ has vertices $s,s_j e_j,s_k e_k$ where $\{i,j,k\}=\{x,y,z\}$. Its site is the centroid. The three tiles with a given $s$ form one local cycle. Keep the six octahedral vertices $Y_{\pm i}$ as core sites and add the origin $O$.
+
+\subt{One geometric rule per type of contact}
+Join lateral tiles sharing an edge, each lateral tile to its two octahedral vertices, adjacent octahedral vertices to each other, and $O$ to the six core vertices. This gives $24+12+48+12+6=102$ bonds. Put $H_{ij}=-1$ on every bond and zero elsewhere, including the diagonal. The rule commutes with all 48 signed coordinate permutations.
+
+\subt{Solving the full graph by symmetry}
+For $z\in\mathbb C^3$ set $p_i=s_i z_i$. Consider the inversion-odd amplitudes
+\[
+ X_{si}=a p_i+b\sum_{j\ne i}p_j,\qquad Y_{\pm i}=\pm c z_i,\qquad \psi_O=0 .
+\]
+The two same-tip neighbours contribute $2b$ on $p_i$ and $a+b$ on each other component before the hopping sign. The opposite tile flips $s_i$. The two incident axis sites each contribute $c$ on their own component. At an axis site the eight incident tiles contribute $8b$ on that axis, while the four octahedral neighbours cancel in pairs. Thus $H$ acts on $(a,b,c)^T$ by
+\[
+ M_{31}=\begin{pmatrix}1&-2&0\\-1&-2&-1\\0&-8&0\end{pmatrix},
+ \qquad\det(\lambda I-M_{31})=\lambda^3+\lambda^2-12\lambda+8 .
+\]
+The polynomial changes sign from $-4$ to $8$ on $(2,3)$ and is increasing there. At its unique root in that interval use
+\[
+ b=1,\qquad a=-2/(\lambda-1),\qquad c=-8/\lambda,\qquad z=(1,\ii,0).
+\]
+These coordinates solve all 31 equations up to a common normalization. The triplet follows from the three spatial components. No equality of unrelated energy levels is needed.
+
+\subt{Reading all nine cycles}
+For each tip, the three complex values in $x,y,z$ order are $a s_x+\ii b s_y$, $b s_x+\ii a s_y$, $b s_x+\ii b s_y$. The outward traversal reverses this ordering for $s_xs_ys_z=-1$. Thus the three currents, up to their order, are
+\[
+ 2s_z\big(a^2-b^2,\ b(b-a),\ b(b-a)\big).
+\]
+Since $-2<a<-1$, all three have the same strict sign on every tip. With negative hopping these signs force phase winding $+1$ or $-1$. The core equator reads $c(1,\ii,-1,-\ii)$, giving $2c^2>0$ on \emph{each} directed link and ring sum $8c^2$. All currents scale by the same positive factor on normalization. This hybrid model uses vertex--tile incidence, so the face-only theorem does not apply.
+
+\key{The 31-site example answers the question with unrestricted tip signs. Its signs follow $s_z$, whereas the target of Theorems VI and XI follows $p_s$. Theorem XIII in the addendum achieves the latter pattern with modified parameters.}
+
+\newpage
+\titleline{Scope, sources and reproducibility}
+\subt{Which conclusions travel between models?}
+The six-site obstruction is geometric. The two coexistence thresholds on page 4 refer to a specific coherent superposition. The 33-site count follows from the triangular contact assumptions of Theorem V. A preferred axis, handedness or initial state does not follow from any of these counts. Conjugating an eigenstate reverses all its bond currents.
+
+Theorem XI tests every positive triple of strengths within the three-class static channel model, with no extra site terms except a common energy shift. The physically relevant strength of a relaxed channel is $g_c^2/\kappa_c$. A dynamical carrier, a different coupling within a channel or additional on-site terms require a new calculation. None of these results establishes a gravitational constitutive law.
+
+\subt{Verification}
+The accompanying scripts use Python and SymPy. The proofs in this text establish the claims. Symbolic checks guard against sign, multiplicity and indexing mistakes.
+\begin{itemize}\setlength\itemsep{2pt}
+\item \texttt{verify.py} checks the face identities, weak nodal conservation, sign colourings, six-site thresholds, the uniform 33-site Walsh equations and both eigenstate constructions.
+\item \texttt{checks.py} constructs the 44 incidence rows from the actual tile vertices. It verifies the weighted equations, both resonance branches, the two mass ratios, the 77-site control, the port matrices and the graph balance identity.
+\item \texttt{verify\_minimum.py} checks the hybrid example and the full uniform graph with exact characteristic polynomials and all 48 signed coordinate permutations.
+\end{itemize}
+The kernel identity for arbitrary smooth $K$ uses the chain rule. The corresponding script tests a polynomial instance. The Lean module \texttt{HadamardVortices} verifies the local algebra, the shared-edge sign argument and selected reductions. See \texttt{LEAN\_AUDIT.md} for scope.
+
+\subt{Related mathematical sources}
+The triangle interpolation uses the classical edge forms of H. Whitney, \emph{Geometric Integration Theory}, Princeton University Press, 1957. Its special formula here follows by direct expansion on page 3.
+
+The underlying graph is that of Proof 16. The reference revision is \texttt{095f6fe}. The following are links to the underlying geometry and contact conventions.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \href{https://github.com/fielddynamics/research/tree/095f6fed42fb4ed49ae43abc30ef7c96611bd096/proofs/hexagonal-aperture}{Proof 40, hexagonal aperture} and
+\href{https://github.com/fielddynamics/research/tree/095f6fed42fb4ed49ae43abc30ef7c96611bd096/proofs/triforce-transmission}{Proof 41, Triforce transmission}.
+\item \href{https://github.com/fielddynamics/research/tree/095f6fed42fb4ed49ae43abc30ef7c96611bd096/proofs/proof-45-angular-information-in-the-triforce-subdivision}{Proof 45, angular information} and
+\href{https://github.com/fielddynamics/research/tree/095f6fed42fb4ed49ae43abc30ef7c96611bd096/proofs/proof-46-conservation-across-the-hexagonal-port}{Proof 46, conservation across the port}.
+\item \href{https://github.com/fielddynamics/research/blob/095f6fed42fb4ed49ae43abc30ef7c96611bd096/research/hadamard-null-cone-vortex-flywheel/SUSTAINED_TRIFORCE_FLYWHEEL.md}{Stage VII, the 104-bond dictionary for the stellated octahedron}.
+\end{itemize}
+\newpage
+\input{addendum}
+\newpage
+\input{diagram}
+\end{document}

@@ -24,7 +24,7 @@ This joins three research directions: the geometry of the tetrad, a constitutive
 
 ![Framework overview: geometry, constitutive response, and distributed closure](diagrams/gfd-readme-architecture.svg)
 
-> **Research status:** An open research framework. The [registered graph](proofs/DAG.md) covers 46 packages with 2,865 primary checks and 32 Lean 4 formalisations. See the [mathematical guide](GFD_BOOTSTRAP.md) for scope and additional material. Lean checks the encoded statements. The physical participation of the second root, TetB, remains a premise. The papers are preprints, and Tetrad Letters 1–3 are under review at *Classical and Quantum Gravity*.
+> **Research status:** An open research framework. The [registered graph](proofs/DAG.md) covers 48 packages with 2,901 primary checks and 35 Lean 4 formalisations. See the [mathematical guide](GFD_BOOTSTRAP.md) for scope and additional material. Lean checks the encoded statements. The physical participation of the second root, TetB, remains a premise. The papers are preprints, and Tetrad Letters 1–3 are under review at *Classical and Quantum Gravity*.
 
 ## Results on SPARC
 
@@ -183,7 +183,7 @@ The [proof index](proofs/README.md) links each theorem to its LaTeX source, PDF,
 
 | Reading order | Geometry branch | Circulation branch |
 |---|---|---|
-| 1. Foundations | [Letter 1](papers/letter-1-tetrad-frame-geometry/) · [Forced frame](proofs/forced-tetrahedral-frame/) | [Vortex proof](proofs/vortices-of-the-stellated-octahedron/) |
+| 1. Foundations | [Letter 1](papers/letter-1-tetrad-frame-geometry/) · [Forced frame](proofs/forced-tetrahedral-frame/) | [Bond currents](proofs/vortices-of-the-stellated-octahedron/) |
 | 2. Construction | [Half-spaces](proofs/half-space-two-bounded-regions/) · [Tetrad scheme](proofs/tetrad-scheme-two-bounded-regions/) | [Sustained eight-ring flywheel](research/hadamard-null-cone-vortex-flywheel/SUSTAINED_TRIFORCE_FLYWHEEL.md) |
 | 3. Common metric | [Gram matrix](proofs/gram-matrix-tetrad-equation/) · [Hadamard frame](proofs/hadamard-cube-frame/) | [Proof 24: Intrinsic flywheel geometry](proofs/flywheel-tetrad-geometry/) |
 | 4. Convergence | [Proof 25: exact transport and intrinsic solids](proofs/tetrad-flywheel-convergence/) | [Proof 25: core incidence and current reconstruction](proofs/tetrad-flywheel-convergence/#theorem-5--core-geometry-incidence-and-collective-current) |
@@ -213,7 +213,7 @@ What it leaves open is stated just as plainly: why the native action reads the w
 | Tetrad geometry | [Forced frame](proofs/forced-tetrahedral-frame/), [Half-spaces](proofs/half-space-two-bounded-regions/), [Scheme](proofs/tetrad-scheme-two-bounded-regions/), [Hadamard frame](proofs/hadamard-cube-frame/) | [T+L] under stated spatial-realisation premises |
 | Connection & orientation | [Gram matrix](proofs/gram-matrix-tetrad-equation/), [Torsion representation](proofs/torsion-regular-representation/), [Chiral holonomy](proofs/chiral-holonomy-closed-frame/) | [T] (Gram: + Lean) the 24 torsion components are the only place a metric connection can tell the roots apart: TetB's carrier (Letter 2) |
 | Constitutive response | [Exchange](proofs/constitutive-law-exchange-symmetry/), [Tug of war](proofs/constitutive-law-tug-of-war/), [AQUAL energy](proofs/aqual-energy-functional/) | [T+L] within specified classes |
-| Local state readout | [Walsh modes](proofs/walsh-eigenmodes-of-the-cube/), [Vortices](proofs/vortices-of-the-stellated-octahedron/), [Proof 24](proofs/flywheel-tetrad-geometry/), [Proof 25](proofs/tetrad-flywheel-convergence/) | [T] finite-dimensional symmetric models and exact finite geometry; physical realization open |
+| Local state readout | [Walsh modes](proofs/walsh-eigenmodes-of-the-cube/), [Bond currents](proofs/vortices-of-the-stellated-octahedron/), [Face vortices and carrier currents](proofs/proof-49-hadamard-quadratures-and-face-vortices/), [Triforce ratio](proofs/proof-50-triforce-coupling-ratio/), [Proof 24](proofs/flywheel-tetrad-geometry/), [Proof 25](proofs/tetrad-flywheel-convergence/) | [T] finite-dimensional symmetric models and exact finite geometry; physical realization open |
 | Field equations | [Quasi-static SST](proofs/sst-quasi-static-limit/), [Time leg](proofs/sst-covariant-time-leg/), [Preferred frame](proofs/sst-khronon-preferred-frame/) | [T/D] specified effective action and approximations |
 | Distributed closure | [Net field](proofs/net-field-rule/), [Mountain scale](proofs/sst-mountain-scale/), [Closure surface](proofs/closure-surface/), [Proof 26](proofs/recursive-field-closure-response/) | [T+L/D] static ownership, nesting and Hill-model results; Proof 26 [T/D]: necessity of the read, the 21-direction Walsh read and conditional G response; general dynamics open |
 | Extensions & structural algebra | [Bimetric energy](proofs/bimetric-two-potential-energy/), [Bimetric lock](proofs/bimetric-lock-constitutive-law/), [BBP ladder](proofs/bbp-coupling-polynomial-ladder/), [Null rotation](proofs/g-null-rotation/) | [T] scoped algebra; broader physical interpretations vary in status |
@@ -270,10 +270,10 @@ For formal verification, select a proof marked **+ Lean** in the [proof index](p
 
 | Repository-reported coverage | Count |
 |---|---:|
-| Registered proof packages | 46 |
-| Primary checks in those packages | 2,865 |
+| Registered proof packages | 48 |
+| Primary checks in those packages | 2,901 |
 | Supplementary checks in those packages | 625 |
-| Lean 4 formalisations | 32 |
+| Lean 4 formalisations | 35 |
 
 [All verification commands and validation suites](RESEARCH_INDEX.md#verification) · [Companion computational model](https://github.com/fielddynamics/dfp-gravity-field-model)
 

@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz,fancyhdr,microtype,hyperref}
+\definecolor{navy}{HTML}{17344A}
+\definecolor{teal}{HTML}{007573}
+\definecolor{gold}{HTML}{AE5915}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={Proof 50 - When does the Triforce select 4 to 1 to 1?}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\sffamily\small\color{navy}FIELD DYNAMICS RESEARCH}\fancyhead[R]{\sffamily\small\color{teal}FINITE GEOMETRY \quad / \quad CIRCULATION}
+\fancyfoot[L]{\sffamily\small\color{navy}Proof 50 \quad / \quad Triforce geometry}\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\LARGE\color{navy}#1\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{teal}#1\par}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rot}{\operatorname{curl}}
+\newcommand{\V}{\mathbf v}
+\newcommand{\x}{\mathbf r}
+\newcommand{\n}{\hat{\mathbf n}}
+\newcommand{\jj}{\mathbf j}
+\newcommand{\proofend}{\hfill$\square$}
+\newcommand{\key}[1]{\par\smallskip\noindent{\color{teal}\vrule width 2pt}\hspace{.7em}\begin{minipage}{.94\linewidth}#1\end{minipage}\par\smallskip}
+\begin{document}
+\titleline{When does the Triforce select $4:1:1$?}
+{\sffamily\color{teal}Stephen Nelson \quad / \quad Proof 50 \quad / \quad Companion to Proof 49 \hfill GFD}
+
+\subt{The answer in two parts}
+The same triangular subdivision and the same hexagonal overlap matrices admit different circulating solutions. For example, $4:1:1$ and $9:3:1$ both work on the full graph with intermediate sites. Thus geometry, symmetry and those overlap matrices do not uniquely determine the coupling strengths.
+
+A single additional requirement on the \emph{tile segments} does select $4:1:1$. Drive every tile incident on a segment with the same complex amplitude. Ask that the coupling to its intermediate site have the same amplitude gain on a two-tile and a four-tile segment. This calibration can be checked independently of any vortex. It fixes the ratio of the two segment strengths. Requiring a stationary directed vortex through the intermediate sites then fixes the origin strength.
+
+\key{\textbf{Selection theorem.} In the positive three-class incidence model on page 2, impose equal gain for a common tile input on the two classes of tile segment. There exists a single eigenstate with the eight prescribed tip windings and two directed core paths of unit winding if and only if
+\[
+ \boxed{\alpha:\beta:\gamma=4:1:1.}
+\]
+No origin strength is specified in the calibration. If one instead applies the same averaging law indiscriminately to all contacts, including the two-site origin links, the ratio becomes $4:1:4$ and the directed core paths fail.}
+
+\subt{A distinction between amplitudes and strengths}
+The three letters stand for positive \emph{squared} incidence coefficients. In a common system of units the actual hopping magnitudes between a site and a contact are $\sqrt\alpha,\sqrt\beta,\sqrt\gamma$. The selected ratio for these amplitudes is $2:1:1$. A common rescaling changes only the time and energy units.
+
+For an $m$-tile segment the coupling is $g_m\sum_{i=1}^m v_i$. It is the coefficient entering the contact equation, before the system evolves. With all $v_i=u$, its value is $m g_m u$. The calibration therefore gives
+\[
+ 2\sqrt\alpha=4\sqrt\beta,\qquad
+ r:=\beta/\alpha=\tfrac14 .
+\]
+The same rule follows if the coupling on a tile segment reads the arithmetic mean, up to one common gain. Equal incident weights and preservation of constants characterize that mean. Whether a carrier implements this read remains an independent physical assumption.
+
+\newpage
+\titleline{What is actually being counted?}
+\subt{The geometry and its contact graph}
+Let $s=(a,b,c)$ run through the eight corners of $[-1,1]^3$, $p_s=abc$, and $s^i$ flip sign $i$. The $p_s=\pm1$ corners form the dual tetrahedra. For $\{i,j,k\}=\{x,y,z\}$ write $X_{si}$ for the lateral tile with vertices $s,s_j\mathbf e_j,s_k\mathbf e_k$. The medial triangle $Y_s$ has vertices $s_i\mathbf e_i$ for all three indices. The 32 tile centroids and origin $O$ are the original sites.
+
+Use one incidence row for each distinct tile-edge segment and one per origin link. The row is one on the listed sites and zero elsewhere. Unordered contacts occur once.
+\begin{center}
+\begin{tabular}{@{}llrrc@{}}
+\toprule
+Class & Participating sites & Rows & Sites per row & Strength\\\midrule
+Tip & $X_{si},X_{sj}$, $i<j$ & 24 & 2 & $\alpha$\\
+Octahedral & $X_{si},X_{s^i i},Y_s,Y_{s^i}$ & 12 & 4 & $\beta$\\
+Origin & $O,Y_s$ & 8 & 2 & $\gamma$\\\bottomrule
+\end{tabular}
+\end{center}
+For each tip there are three edges to the coordinate axes. The remaining 12 segments join pairs of axes, each shared by four tiles. The origin links are a separate modelling choice. The 48 signed coordinate permutations preserve these three classes. No such symmetry exchanges two classes. Even the equal entry within a row is part of the incidence model.
+
+Let $B$ be the $44\times33$ incidence matrix. Set $\alpha=1$, $r=\beta/\alpha$, $z=\gamma/\alpha$, $W=\operatorname{diag}(1,r,z)$ repeated by class, $C=W^{1/2}B$ and
+\[
+ H=-\begin{pmatrix}0&C^\top\\ C&0\end{pmatrix},\qquad G=C^\top C .
+\]
+There are 112 incidence bonds in $H$ and 104 distinct pairs in $G$. For a bond of hopping $-g<0$ use $J_{jk}=2g[v_j,v_k]$, with $[u,v]=\im(\bar u v)$. We leave states unnormalized since normalization preserves current signs.
+
+\subt{The test is on the full 77 sites}
+Each tip follows the order $x,y,z$ through the three intermediate contacts. We ask for six strictly positive steps and phase winding $+1$ in that order. In outward orientation the winding is $p_s$, since the ordered cross product of the two centroid differences is $p_s s/9$. For each fixed $c$, walk around the horizontal square $s\mapsto(-b,a,c)$ through the four octahedral contacts. Require all eight steps in one direction with unit winding. Simultaneous reversal follows by complex conjugation. Winding is the sum of principal phase increments divided by $2\pi$.
+
+\newpage
+\titleline{Why one resonance branch is silent}
+\subt{Necessity on the full carrier}
+Write an eigenstate of $H$ as $(v,q)$ at energy $E$. If $E=0$, then $Cv=0$. The three pair sums at each tip force all its entries to vanish. For $E\ne0$,
+\[
+ Gv=\lambda v,\quad \lambda=E^2,\qquad q=-Cv/E .
+\]
+At each two-site tip contact, $q$ is a common real multiple of the endpoint sum. Thus all 24 endpoint determinants in fixed cyclic order have the same strict sign, regardless of the sign of $E$.
+
+Expand in Walsh characters $\chi_D(s)=\prod_{i\in D}s_i$. Write $d_i=\mathbf1_{i\in D}$, $k=|D|$, outer coefficients $x_i$, medial coefficient $y$, $S=\sum_i x_i$, $R=\sum_{i\notin D}x_i$ and origin amplitude $o$. Each tip pair contributes its endpoint sum. The four-tile sum has coefficient $2(1-d_i)(x_i+y)$ because the flip $s\mapsto s^i$ contributes $(-1)^{d_i}$. Hence
+\begin{align*}
+\lambda x_i&=x_i+S+2r(1-d_i)(x_i+y),\\
+\lambda y&=2r((3-k)y+R)+z(y+\mathbf1_{k=0}o),\qquad
+\lambda o=8z(o+y_\varnothing).
+\end{align*}
+If $\lambda\notin\{1,1+2r\}$ then subtraction forces $x_i=x_j$ for two indices of equal membership in every block. Each block has zero cyclic determinant sum. Orthogonality of the eight characters makes the sum over all tips eight times the sum over blocks, contradicting the strict signs.
+
+\textbf{At $\lambda=1$}, each nonempty $D$ gives $S=0$ and $x_i=-y$ outside $D$. Every four-tile coefficient vanishes there. In the empty block all $x_i$ agree. Consequently every four-tile contact has the same complex amplitude, possibly zero. Each medial site then sees identical amplitudes on its entering and leaving contacts. Its two forward currents have opposite signs or vanish. A directed core path is impossible for \emph{any} eigenvector in this branch.
+
+\textbf{At $\lambda=1+2r$}, some medial coefficient of degree one or two must be nonzero. Otherwise $Y_s=A+B p_s$ takes alternating values around each square. A strictly directed eight-step path between two alternating values would complete a full turn in four steps, hence two turns overall. Indeed four strict increments of the same sign sum to a nonzero multiple of $2\pi$ of magnitude less than $4\pi$.
+
+Fix such a degree-one or degree-two block with $y\ne0$. An index outside $D$ gives $S=-2ry$. Inside $D$, $x_i=-y$, hence $R=(k-2r)y$. Division of the medial equation by $y$ gives
+\[
+ 1+2r=2r(3-2r)+z,\qquad\boxed{z=(1-2r)^2}.
+\]
+At the calibrated $r=1/4$, this forces $z=1/4$.
+
+\newpage
+\titleline{A construction and a counterexample}
+\subt{Sufficiency for a family of strengths}
+Take $0<r<1$ with $r\ne1/2$, and $z=(1-2r)^2$. Define $w=2-r$, $f=1-2r$, $U=w-2\ii$, $V=-2+\ii w$. Write the 33 components of $v$ as
+\[
+ o=0,\qquad Y_s=a+\ii b,\qquad
+ X_s=(-a+Vb,\ Ua-\ii b,\ (f-U)a+(f\ii-V)b).
+\]
+Only the two singleton characters $a,b$ occur. For each, $S=-2ry$ and $x_i=-y$ on its own index. Substitution in the three equations on page 3 gives $Gv=(1+2r)v$. With $\lambda=1+2r$ the full state $\Phi=(\sqrt\lambda v,Cv)$ has energy $-\sqrt\lambda$.
+
+The three outer determinants at a tip follow by direct expansion.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & $[X_x,X_y]$ & $[X_y,X_z]=[X_z,X_x]$\\\midrule
+$ab=1$ & $9-w^2$ & $(w+3)(3-w-2r)$\\
+$ab=-1$ & $w^2-1$ & $(w-1)(w+1+2r)$\\\bottomrule
+\end{tabular}
+\end{center}
+All are positive since $1<w<2$ and $3-w-2r=1-r$. The two currents along each pair path are both $2\sqrt\lambda$ times the corresponding determinant. The inserted sum has phase strictly between its endpoint phases on the shorter arc. The three positive endpoint increments are each below $\pi$ and sum to $2\pi$, giving one turn.
+
+For a core step let $s'=(-b,a,c)$, so $Y_{s'}=\ii Y_s$. The four-tile sum $Q$ is $2b[-2+\ii(w+1)]$ if $ab=1$ and $2a[(w+1)-2\ii]$ otherwise. The two forward currents are $2r\sqrt\lambda$ times
+\[
+ ([Y_s,Q],[Q,Y_{s'}])=
+ \begin{cases}
+  (2(w+3),2(w-1))&ab=1,\\
+  (2(w-1),2(w+3))&ab=-1 .
+ \end{cases}
+\]
+Both are positive. Each pair of phase increments sums to $\pi/2$ modulo $2\pi$ and lies in $(0,2\pi)$, hence sums to $\pi/2$. Both core paths wind once. Taking $r=1/4$ proves sufficiency for the calibrated theorem. \proofend
+
+\subt{Why geometry by itself is insufficient}
+Choose instead $r=1/3$, $z=1/9$. The same construction on the same 44 contacts has all 64 strictly directed steps with the same prescribed windings. It gives $9:3:1$. Only the relative response law has changed. Its common-input amplitude gain on a four-tile segment relative to a two-tile segment is $2/\sqrt3$, whereas $4:1:1$ gives unity.
+
+\newpage
+\titleline{What the overlap measurements constrain}
+\subt{Test against the four-tile transfer}
+The registered planar hexagon between two cells and the shared segments within a single stellated octahedron are different objects. For the planar aperture of Proof 40, Proof 41 assigns to each ordered lateral pair $i\ne j$ the overlap block $\frac1{18}\left(\begin{smallmatrix}2&1\\1&4\end{smallmatrix}\right)$ on rows $(0,i)$ and columns $(0,j)$. Adding the six blocks and $4/9$ to each lateral diagonal for same-tile tip return gives $F$ below. With $a=(3,1,1,1)^\top/6$ from Proof 45, Proof 46 fixes $K=F+\mathbf1 a^\top(I-F)$ by preserving differences and the angular mean:
+\[
+ F=\frac19\begin{pmatrix}6&1&1&1\\1&4&2&2\\1&2&4&2\\1&2&2&4\end{pmatrix},\quad
+ K=\frac1{27}\begin{pmatrix}21&2&2&2\\6&11&5&5\\6&5&11&5\\6&5&5&11\end{pmatrix}.
+\]
+The observed identities $F\mathbf1=K\mathbf1=\mathbf1$ motivate testing a constant-preserving segment read. They do not equate a planar transfer coefficient to a site-to-contact hopping amplitude. Both examples on page 4 have the same $F,a,K$. The origin link does not enter those equations. The area of a midpoint tile is one quarter of its parent face for \emph{every} tile, so that area fact alone cannot distinguish the contact classes.
+
+\subt{Competing normalization rules}
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Rule & $r=\beta/\alpha$ & $z=\gamma/\alpha$\\\midrule
+Equal strength per contact & $1$ & $1$\\
+Unit Euclidean norm for each row & $1/2$ & $1$\\
+Arithmetic mean at every contact & $1/4$ & $1$\\
+Equal common-input gain on segments, origin free & $1/4$ & undetermined\\
+Same segment test and full directed paths & $1/4$ & $1/4$\\\bottomrule
+\end{tabular}
+\end{center}
+For instance a row of unit norm has entries $1/\sqrt m$, while a row computing the mean has entries $1/m$. Every prescription based solely on the number of sites in a row assigns equal strength to a tip segment and an origin link. Neither that count nor a choice of amplitude units can produce $\gamma/\alpha=1/4$ alone.
+
+\key{\textbf{Independent test.} At fixed common input, measure the ratio $R$ of four-tile to two-tile coupling amplitudes. This model predicts $r=R^2/4$. The directed unit-winding state requires $z=(1-R^2/2)^2$. The origin coefficient can be measured independently. A measured $R=1$ would require an origin hopping magnitude half that of a tip contact.}
+
+{\small\color{navy}The attached SymPy script reconstructs the geometry and the two transfer matrices, checks the Walsh equations symbolically, and tests the full 77-site Hamiltonian at three positive strength triples. These are mathematical tests of a proposed model.}
+\newpage
+\input{diagram}
+\end{document}

@@ -17,7 +17,7 @@
 \fancyhead[L]{}
 \fancyhead[R]{}
 
-\hypersetup{pdftitle={Vortices of the Stellated Octahedron}, pdfauthor={Stephen Nelson}, pdfsubject={Gravity Field Dynamics (GFD)}, pdfkeywords={stellated octahedron, vortex, standing wave, tetrahedral symmetry, Field Origin, proof}}
+\hypersetup{pdftitle={Phase Winding and Bond Currents on the Stellated Octahedron}, pdfauthor={Stephen Nelson}, pdfsubject={Gravity Field Dynamics (GFD)}, pdfkeywords={stellated octahedron, vortex, standing wave, tetrahedral symmetry, Field Origin, proof}}
 
 \newtheorem{lemma}{Lemma}
 \newtheorem{theorem}{Theorem}
@@ -30,48 +30,44 @@
 
 \begin{document}
 
-\articletype{Proof}
+\articletype{Proof 16}
 
-\title{Vortices of the Stellated Octahedron}
+\title{Phase Winding and Bond Currents on the Stellated Octahedron}
 
 \author{Stephen Nelson}
 
 \affil{Field Dynamics Research}
 
-\ead{stephen@fielddynamics.org}
+\email{stephen@fielddynamics.org}
 
 \begin{abstract}
-Gravity Field Dynamics works with a cube holding a stellated
-octahedron: two tetrahedra, TetA and TetB, whose overlap, the central
-octahedron, is the Field Origin. We study real symmetric Hamiltonians
-with the tetrahedral symmetry $T_d$ on two graphs built from the cube,
-with TetA and TetB free to differ: one on its points (the corners, and
-the Field Origin's octahedron and centre), and one on its faces (the
-Triforce sub-channels and the centre). We prove that they carry vortices: stationary states
-that wind about an axis and carry a circulating current around an
-axis on which they vanish. On the cube's points, about each axis of the
+Two tetrahedra, TetA and TetB, occupy alternate corners of a cube.
+Their intersection is the central octahedron, called the Field
+Origin in Gravity Field Dynamics. We study two graphs with real
+symmetric Hamiltonians invariant under $T_d$. The first assigns
+amplitudes to cube and octahedron vertices and the centre. The
+second assigns them to Triforce tiles and the centre. A graph vortex
+is a stationary state with phase winding, circulating bond current
+and zero amplitude at the sites on its axis. On the cube graph, about each axis of the
 Field Origin's octahedron,
 there are exactly three vortices and three antivortices, with distinct
 energies interlacing the corner energies, outside an explicit
 exceptional set. Their current through any half-plane bounded by the
 axis is $I = (E - \Delta_f - 2h)\lvert\rho\rvert^2$, where $\rho$ is
-the amplitude on each vertex of the Field Origin's equatorial ring and
-$h$ the hopping along the octahedron's edges, and the corners are
-locked to that ring: the circulation runs through the Field Origin
-around its empty centre. Read as modes of a network of coupled
-oscillators, each vortex is a rotating wave, and a vortex plus its
-antivortex is a standing wave. On the Triforce faces the winding space
+the amplitude at one equatorial site and $h$ the hopping along
+octahedron edges. The corners are phase locked to the ring. In
+the oscillator reading each vortex is a rotating wave. Adding
+its conjugate gives a standing wave. On the Triforce faces the winding space
 about a leg splits as $W \oplus W'$ by representation theory. On $W$
-every energy is doubled, with the two energies in closed form; on $W'$
-there are generically six vortices, each turning a star point's outer
-sub-channel around the leg, whose empty core is the gravitational
-coupling line through the Field Origin. Hand proofs are given throughout;
-the all-parameter statements are also checked symbolically, and the
-generic statements are certified exactly over $\mathbb Q(i)$ and
-$\mathbb Q(\omega)$ in code that uses no computer algebra.
+a two-dimensional block occurs twice. On $W'$ there are generically
+six vortices. Each carries equal directed currents on the three bonds
+at the selected star point. The results determine exchange between sites.
+A field between those sites requires a separate spatial model.
+Exact certificates over $\mathbb Q(i)$
+and $\mathbb Q(\omega)$ support the generic results.
 \end{abstract}
 
-\keywords{stellated octahedron, vortex, ring current, standing wave,
+\vspace{2mm}\noindent\keywords{stellated octahedron, vortex, ring current, standing wave,
 tetrahedral symmetry, Field Origin, Triforce, proof}
 
 % ======================================================================
@@ -88,8 +84,7 @@ $xyz = -1$~\cite{NelsonGram,Coxeter1973}. Bonds: $O$ to every other
 site; each octahedron vertex to the four corners of its face; and the
 twelve edges of the octahedron.
 
-\textbf{The Triforce graph $\mathcal T$} ($1 + 8 + 24 = 33$ sites, the
-cube's faces): $O$; the eight central
+\textbf{The Triforce graph $\mathcal T$} ($1 + 8 + 24 = 33$ sites): $O$; the eight central
 tiles, the medial triangles of the eight tetrahedron faces (these are
 the octahedron's faces); the 24 outer tiles, three per face, which
 are the exposed faces of the eight star points. Bonds: two tiles
@@ -105,11 +100,11 @@ $\to$ centroid $\to O \to$ partner centroid $\to$ partner penetrator
 \textbf{The bond sets.} These graphs are not nearest-neighbour graphs of
 the point set: $\mathcal C$ contains the $O$--corner bonds (length
 $\sqrt3$) and leaves out the cube's twelve edges (length 2, each joining
-a TetA corner to a TetB corner). In both graphs TetA and TetB are
-coupled only through the Field Origin, its octahedron and its centre,
-which is GFD's position that TetB is reached only through the Field
-Origin~\cite{NelsonColes}; by symmetry alone the cube's edges would also
-be allowed~\cite{NelsonCoupling}. Every result below is a result about
+a TetA corner to a TetB corner). In $\mathcal C$ all paths between chambers pass
+through the Field Origin. In $\mathcal T$ a shared edge also couples
+a TetA outer tile directly to a TetB outer tile. There are twelve such contacts,
+distinct from the cube edges allowed by symmetry~\cite{NelsonCoupling}.
+Every result below is a result about
 these graphs. The remark \emph{Other bonds} (Section~5) records what changes with the cube's edges.
 
 \textbf{Hamiltonians.} $H$ is real symmetric, supported on the diagonal
@@ -127,7 +122,9 @@ the rotation $C:(x,y,z)\mapsto(z,x,y)$, of order 3. Both lie in $T_d$.
 The symmetry acts on states by $(S\psi)_{\sigma(i)} = \psi_i$, with
 $\sigma$ the induced permutation of sites.
 
-\textbf{Half-planes.} Bonds are straight segments. A half-plane $\Pi$
+\textbf{Half-planes.} For counting crossings we draw each bond as a
+straight segment between its sites. The current measures exchange
+between those sites. Its spatial path is unspecified. A half-plane $\Pi$
 bounded by the axis is taken in general position: no site off the axis
 lies on it. In both graphs no bond joining two off-axis sites meets the
 axis (checked), so each such bond sweeps an angle less than $\pi$ about
@@ -142,7 +139,7 @@ $J_{i\to j} = 2\,\mathrm{Im}(\bar\psi_jH_{ji}\psi_i) = -J_{j\to i}$.
 The \emph{circulating current} $I(\psi)$ of a stationary state,
 $H\psi = E\psi$, is the total current through a half-plane bounded by
 the axis, counted in the right-handed sense about the axis. A
-\emph{vortex} is a stationary winding state with $I(\psi) \neq 0$; its
+\emph{graph vortex} (hereafter vortex) is a stationary winding state with $I(\psi) \neq 0$; its
 complex conjugate is its \emph{antivortex}.
 \end{definition}
 
@@ -228,7 +225,7 @@ $\pm\hat x,\pm\hat y$; TetA corners; TetB corners) of $V_{+i}$, every
 $H$ in the class acts as
 \begin{equation}
 H_+ = \begin{pmatrix}\Delta_f & a & b\\ \bar a & \epsilon_A & 0\\
-\bar b & 0 & \epsilon_B\end{pmatrix},\quad
+\bar b & 0 & \epsilon_B\end{pmatrix},\;
 \lvert a\rvert^2 = 2c_A^2,\ \lvert b\rvert^2 = 2c_B^2,
 \label{eq:block}
 \end{equation}
@@ -242,7 +239,7 @@ likewise for $b$. The octahedron edges add $-h(\lambda + \bar\lambda) =
 winding states vanish; the energy and hoppings of the Field Origin's
 centre $O$ drop out for the same reason. No bond joins a TetA corner to a TetB corner.
 
-\begin{theorem}[Vortices of the cube]
+\begin{theorem}[Winding states on the cube graph]
 \label{thm:cube}
 Let $c_Ac_B \neq 0$ and $\epsilon_A \neq \epsilon_B$. Then:
 \begin{enumerate}
@@ -312,8 +309,7 @@ currents $\pm1/\sqrt5$ (normalised, exact).
 \label{prop:standing}
 Read a vortex $\psi$ at energy $E > 0$ as the complex amplitude of a
 real field $u(t) = \mathrm{Re}(e^{-iEt}\psi)$, a mode of frequency $E$
-of a network of coupled oscillators ($J_{i\to j}$ is then the rate at
-which amplitude moves along the bond). Then:
+of a network of coupled oscillators. Then:
 \begin{enumerate}
 \item[(i)] $Su(t) = u(t - \tfrac{\pi}{2E})$: a quarter turn of the
   pattern (with the top--bottom flip) equals a fixed delay, so the
@@ -340,7 +336,7 @@ $\mathrm{Re}(e^{-iEt}\phi) = \cos(Et)\phi$.
 
 \section{The Triforce faces}
 
-\begin{theorem}[Vortices of the Triforce faces]
+\begin{theorem}[Three-tile cycles on the Triforce graph]
 \label{thm:triforce}
 In $\mathcal T$, with $\lambda = \omega$ about a leg:
 \begin{enumerate}
@@ -374,7 +370,7 @@ In $\mathcal T$, with $\lambda = \omega$ about a leg:
 \begin{proof}
 (i) is Lemmas~\ref{lem:axis} and~4.
 
-(ii) The 33 tiles carry $5A_1 \oplus 2E \oplus 2T_1 \oplus 6T_2$; $O$
+(ii) The 33 sites carry $5A_1 \oplus 2E \oplus 2T_1 \oplus 6T_2$; $O$
 carries $A_1$ and each chamber's four central tiles carry $A_1 \oplus
 T_2$. By Schur's lemma~\cite{Serre1977} every $H$ maps each isotypic
 component into itself, and the $E \oplus T_1$ component $X$ has no
@@ -406,10 +402,10 @@ with eigenvector $y$,
 $\mathrm{adj}(EG - A') = p'(E)\,yy^\dagger/y^\dagger Gy$, so
 $I(y)/\lVert y\rVert^2 = f(E)/p'(E)$ and the weight is $g(E)/p'(E)$.
 The claims hold wherever
-$\mathrm{Res}(p, p')\,\mathrm{Res}(p, f)\,\mathrm{Res}(p, g) \neq 0$;
-since $p$ has the constant leading coefficient $\det G$, this is a
+$t_A\,\mathrm{Res}(p, p')\,\mathrm{Res}(p, f)\,\mathrm{Res}(p, g) \ne 0$.
+Since $p$ has the constant leading coefficient $\det G$, this is a
 polynomial in the parameters. Exact gcd computations in
-$\mathbb Q(\omega)$ show it is nonzero at three rational points, so its
+$\mathbb Q(\omega)$ show it is nonzero at three rational points with $t_A\ne0$, so its
 zero set is a proper algebraic subset of measure zero~\cite{CLO}. The
 star point's three outer tiles form one orbit, so a winding state with
 amplitude $r\omega^{-j}$ there carries, from each tile to the next,
@@ -419,44 +415,41 @@ r\rvert^2$, nonzero for $t_A \neq 0$.
 
 % ======================================================================
 
-\section{Figures}
+\subsection*{What circulates at a star point?}
 
-Figure~\ref{fig:currents} draws the bond currents of exact vortex
-eigenstates of the two models; figure~\ref{fig:render} renders the
-same vortices as particle funnels. Both use the physical current
-$J_{i\to j}$, for parameter points with $h = 0$.
+Follow the three outer tiles around one tip. Each arrow records
+how much one tile exchanges with the next. The tiles stay in place.
+Theorem~\ref{thm:triforce}(iv) gives a directed cycle on the chosen
+leg. To establish eight such cycles in one state, one must check the
+three signs at each tip in that same state. The separate eight-ring
+study~\cite{EightRings} does this for an explicit family.
 
-\begin{figure*}[h]
+The word \emph{empty} refers to the amplitudes at the axial sites.
+The graph does not assign values to the space between them.
+Proof~49 takes the next step by prescribing an affine field on
+the triangle joining three tile centroids. Its Theorem~II explains
+when that field has an interior zero.
+
+\section{Reading the bond diagram}
+
+Figure~\ref{fig:currents} shows the direction and magnitude of
+exchange. In the cube example $h=0$. The equatorial sites
+communicate through the corners. On the Triforce graph a curved
+arrow indicates which tile receives current from which neighbour.
+Its shape carries no information about a particle path.
+
+\begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{vortex_figure.png}
-\caption{Bond currents $J_{i\to j}$ of exact vortex eigenstates (arrow
-width: size; marker size: amplitude). (a) A vortex of the cube graph
-$\mathcal C$ about an octahedron axis, with TetA and TetB parameters
-unequal: the corners and the Field Origin's equatorial ring carry the
-current together, and the axis carries zero amplitude (Lemma~2,
-Theorem~\ref{thm:cube}). (b) The same state from above. (c) A
-Triforce vortex on the cube's faces ($\mathcal T$), looking down a leg: the star
-point's three outer tiles, its outer sub-channel, circulate around
-the empty leg (Theorem~\ref{thm:triforce}).}
+\caption{Bond currents of stationary states. Arrow width indicates
+current magnitude and marker size indicates amplitude. (a,b) Two
+views of the same cube state. Current passes between corners and
+equatorial sites, with zero current on direct octahedron edges.
+(c) Looking down a Triforce leg, the arcs mark the directions of
+the three tile exchanges. The two axial central tiles and $O$
+have zero amplitude.}
 \label{fig:currents}
 \end{figure*}
-
-\begin{figure*}[h]
-\centering
-\includegraphics[width=\textwidth]{vortex_render.png}
-\caption{Particle render of the vortices. Left: the eight leg
-(Triforce) vortices. Centre: the core vortex about an octahedron
-axis, with the Field Origin's turning equatorial ring (aqua), the TetA and TetB
-corner strands locked to it, and the empty axis. Right: both together.
-The axes, the empty cores, the turning ring, the corner strands and
-each end's swirl sense and relative strength come from exact vortex
-states of the models. The funnel shapes, particle density and the
-direction of flow along an axis are drawn for display only; the
-theorems do not fix them.}
-\label{fig:render}
-\end{figure*}
-
-% ======================================================================
 
 \section{Remarks}
 
@@ -481,21 +474,18 @@ order 4 and 3.
 Adding the cube's edges gives the block (\ref{eq:block}) a TetA--TetB
 entry and changes the secular equation; vortices still exist at random
 parameter points, but Theorem~\ref{thm:cube} is not claimed for that
-graph, and the corollary fails.
+graph, and Corollary~1 fails.
 \end{remark}
 
 \begin{remark}[GFD reading]
-The following is interpretation, not part of the theorems. GFD
-describes the Field Origin as the octahedral core where angular momentum
-transfers, and as the eye of a self-sustaining vortex~\cite{NelsonColes}.
-On the cube's points the circulation runs through the Field Origin, around its
-equator, with its centre empty, and the eight corners turn with it, as a
-flywheel locked to the ring. About a leg, the star point's outer
-sub-channel (spatial coupling) turns around a core that is exactly the
-gravitational coupling line, through the central tiles and the Field
-Origin to the opposite star point~\cite{NelsonTriforce}. The theorems fix
-the swirl, not any flow along the axis, which in the hourglass picture
-of GFD is the through-flow at the throat~\cite{NelsonHourglass}. GFD takes TetA and TetB to
+GFD interprets the octahedral core as a site of angular
+momentum transfer~\cite{NelsonColes} and the line through opposite
+central tiles as a gravitational coupling line~\cite{NelsonTriforce}.
+In the graph calculation the corners are phase locked to the
+equatorial sites. On a Triforce leg the axial sites are dark.
+Whether a physical field also flows along that leg, as envisaged
+in the hourglass picture~\cite{NelsonHourglass}, remains open.
+GFD takes TetA and TetB to
 differ away from its transition $g/a_0 = 1$. If all TetA and TetB
 parameters are equal, a plain quarter turn about an octahedron axis
 becomes a symmetry, and Theorem~\ref{thm:cube}'s hypothesis
@@ -533,9 +523,18 @@ all parameters: the current convention, the block (\ref{eq:block}),
 half-planes, Corollary~1 and its dependence on the bond set,
 Proposition~\ref{prop:standing}, and Theorem~\ref{thm:triforce}(ii)--(iv),
 including the representation-theoretic decomposition and the closed
-form (\ref{eq:M}).
+form (\ref{eq:M}). The accompanying Lean module \texttt{BondCurrents}
+checks the current convention, reversal, site balance and phase
+steps, and combines the two contributions to the cut given the
+locking identity. The spectral arguments remain in the text.
 
 \begin{thebibliography}{99}
+
+\bibitem{EightRings}
+Field Dynamics Research,
+\textit{Generation and sustained circulation of the eight-vortex
+Triforce flywheel}, Stage VII, sec.~4,
+\href{https://github.com/fielddynamics/research/blob/main/research/hadamard-null-cone-vortex-flywheel/SUSTAINED_TRIFORCE_FLYWHEEL.md}{research repository}.
 
 \bibitem{NelsonColes}
 S.~Nelson,
