@@ -32,7 +32,7 @@ This is literally an equation of the form $y^2 = \kappa$, with $\kappa$ a positi
 
 A change of frame moves a tetrad to the other root exactly when it flips the frame's orientation, its handedness. Spatial parity, which turns all three spatial legs around, does this because three is odd. In two dimensions, turning both legs around is just a half turn and would stay on the same root.
 
-Hold one observer and the direction of time fixed, as Letter 1 does. The remaining changes of frame are the rotations and reflections of that observer's space. Rotations keep the root. They turn the four tetrahedral directions rigidly and produce nothing new. Reflections cross to the other root, and among them parity is the canonical one: it is the only reflection that treats every direction of space alike, commuting with every rotation and reflection. Parity sends each of the four directions to its opposite, which turns TetA into exactly the region Letter 1 calls TetB. No rotation can do that leg by leg.
+Hold one observer and the direction of time fixed, as Letter 1 does. The remaining changes of frame are the rotations and reflections of that observer's space. Rotations keep the root. They turn the four tetrahedral directions rigidly and produce nothing new. Reflections cross to the other root, and among them parity is the canonical one: it is the only reflection that treats every direction of space alike, commuting with every rotation and reflection. Parity sends each of the four directions to its opposite, which turns TetA, the upright tetrahedron, into TetB, the inverted one. No rotation can do that leg by leg.
 
 ## The metric cannot choose
 
@@ -46,7 +46,7 @@ The metric fixes $(\det e)^2 = \kappa$ and never the sign of $\det e$, just as $
 
 ## The 3 + 1 pattern
 
-In Letter 1's coordinates, whose axes are the frame's own spatial legs, one face normal of TetA has all signs equal, $(+,+,+)$, and three have mixed signs. Letter 1 reads this as one temporal face and three spatial ones. Parity sends the uniform normal to $(-,-,-)$, so TetB carries the same pattern. The note now says precisely what fixes the pattern: the frame's spatial legs. The tetrahedron's own rotations make all four faces equivalent, so the pattern belongs to the tetrahedron relative to the frame, not to the tetrahedron alone.
+In Letter 1's coordinates, whose axes are the frame's own spatial legs, one inward face normal of TetA has all signs equal, $(+,+,+)$, and three have mixed signs. Letter 1 reads this as one temporal face and three spatial ones. Parity sends the uniform normal to $(-,-,-)$, so TetB carries the same pattern. The note now says precisely what fixes the pattern: the frame's spatial legs. The tetrahedron's own rotations make all four faces equivalent, so the pattern belongs to the tetrahedron relative to the frame, not to the tetrahedron alone.
 
 ## What changed from the original
 
@@ -60,7 +60,7 @@ The original note is [`supplementary_scheme_proof.tex`](../../papers/letter-1-te
 - Adds the determinant equation $(\det e)^2 = \kappa$, which makes the scheme do the work: it is two schemes, one per root, and neither splits further over the complex numbers.
 - Replaces the step from four Lorentz components to two. The original reduced them by saying time reversal acts trivially on the spatial legs, which is true but does not by itself define a restriction of the Lorentz group to the spatial sector, since boosts mix time and space. The revision counts the components by the determinant, and recovers the original's two spatial components, $SO(3)$ and $P \cdot SO(3)$, exactly, as the frame changes of one observer with the time leg held fixed.
 - Adds why parity is the canonical member of its component, why no rotation can replace it, and why this needs an odd number of spatial dimensions.
-- Adds the exact link to Route 1: parity maps TetA onto the all-flipped region, the second bounded region of the letter.
+- Adds the exact link to Route 1: parity maps TetA, the upright region $\max(-v_i)\le1$, onto TetB, the second bounded region $\max v_i\le1$. TetA is always the upright one.
 - Adds the two caveats above: same shape, and future-pointing frames.
 - Tightens "four points with constant pairwise inner product" to "four unit vectors with common pairwise inner product $-1/3$", the hypothesis the regular-tetrahedron result actually needs.
 

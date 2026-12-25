@@ -71,9 +71,9 @@ v_3 &= -x + y - z, \nonumber \\
 v_4 &= -x - y + z.
 \end{align}
 
-Each projection $v_i$ defines a half-space: the set of all points on one side of the corresponding plane $v_i = \mathrm{const}$. The four planes together close to form a tetrahedron, the unique bounded solid that four planes can enclose. The region where all four projections are simultaneously bounded defines the primary tetrahedral frame, which we label TetA:
+Each projection $v_i$ defines a half-space: the set of all points on one side of the corresponding plane $v_i = \mathrm{const}$. The four planes together close to form a tetrahedron, the unique bounded solid that four planes can enclose. The region where all four projections are simultaneously bounded, $v_i \geq -1$ for every $i$, defines the primary tetrahedral frame, which we label TetA. Its four tips are the points $(1,1,1)$, $(1,-1,-1)$, $(-1,1,-1)$ and $(-1,-1,1)$, along the four directions themselves, so it stands upright with its apex at $(1,1,1)$:
 \begin{equation}
-\textbf{TetA}: \quad \max(v_1,\, v_2,\, v_3,\, v_4) \leq 1.
+\textbf{TetA}: \quad \max(-v_1,\, -v_2,\, -v_3,\, -v_4) \leq 1.
 \end{equation}
 
 Each $v_i$ is the dot product of the position vector with one of the four directions derived above; it measures the displacement of a point along that direction. These projections encode the tetrad's spatial sector in its unique isotropic four-direction basis, playing the role of spatial one-forms projected along the tetrahedral normals rather than the three orthogonal legs. Bounding them as half-space inequalities makes the tetrad's spatial geometry directly computable.
@@ -117,21 +117,21 @@ infinity. For TetA, the four inward normals are the derived tetrahedral
 directions; they sum to zero, so TetA is bounded. This is unsurprising;
 TetA was defined by bounding all four projections.
 % Lean: explicit bound.
-Explicitly, each $v_i = -\sum_{j\neq i} v_j \geq -3$ on TetA, and the
+Explicitly, each $v_i \geq -1$ on TetA, so $v_i = -\sum_{j\neq i} v_j \leq 3$, and the
 coordinates are recovered as $x = (v_1+v_2)/2$, $y = (v_1+v_3)/2$,
 $z = (v_1+v_4)/2$, so every point of TetA has $|x|,|y|,|z| \leq 3$.
 
 But the same argument applies to the four negated directions: they also sum to
 zero, placing the origin at their centroid. A second bounded region
-exists, one that was never defined or constructed. This is TetB:
+exists, one that was never defined or constructed. This is TetB, inverted, with its apex at $(-1,-1,-1)$:
 \begin{equation}
-\textbf{TetB}: \quad \max(-v_1,\, -v_2,\, -v_3,\, -v_4) \leq 1.
+\textbf{TetB}: \quad \max(v_1,\, v_2,\, v_3,\, v_4) \leq 1.
 \end{equation}
 % Lean: the two regions as tetrahedra.
 Writing $\mathbf{n}_a$ for the four directions, so that $v_a = \mathbf{n}_a\cdot\mathbf{p}$,
-TetA is the convex hull of the four points $-\mathbf{n}_a$, with barycentric
-weights $(1-v_a)/4$, and TetB is the convex hull of the four points
-$\mathbf{n}_a$, with weights $(1+v_a)/4$: TetB is the image of TetA under
+TetA is the convex hull of the four points $\mathbf{n}_a$, with barycentric
+weights $(1+v_a)/4$, and TetB is the convex hull of the four points
+$-\mathbf{n}_a$, with weights $(1-v_a)/4$: TetB is the image of TetA under
 spatial parity $\mathbf{p}\to-\mathbf{p}$.
 
 No other region can be bounded. Consider any mixed selection, say three
@@ -143,7 +143,7 @@ hull, and the region escapes to infinity. The same reasoning applies to
 every other mixed selection: flipping any strict subset of the directions breaks
 the surrounding property, and the intersection is unbounded.
 % Lean: an explicit escape ray for each of the fourteen mixed selections.
-Explicitly, let $S$ be the set of directions that keep their orientation,
+Explicitly, let $S$ be the set of directions whose half-space is $v_b \leq 1$,
 $1 \leq |S| \leq 3$, and set $\mathbf{d} = -\sum_{b\in S}\mathbf{n}_b$.
 Since $\mathbf{n}_a\cdot\mathbf{n}_b = 3$ for $a=b$ and $-1$ otherwise,
 $v_c(\mathbf{d}) = |S| - 4 \leq -1$ for $c\in S$ and
@@ -185,11 +185,13 @@ across the four coupled faces follows immediately:
 Each channel is a distinct connected region of the boundary surface,
 separated from its neighbours by the edges where TetA and TetB intersect.
 % Lean: the channels as sets.
-Precisely, on the face $v_a = 1$ of TetA the core is the part inside TetB,
+Precisely, on the face $v_a = 1$ of TetB the core is the part inside TetA,
 and the corner $b \neq a$ is the part where $-v_b > 1$; at most one
 $-v_b$ can exceed $1$ on the face, so the four pieces are disjoint, they
 cover the face, and each is convex and non-empty (the core contains the
 face centroid $\mathbf{n}_a/3$, the corner $b$ the vertex $-\mathbf{n}_b$).
+Parity carries the four pieces to the face $v_a = -1$ of TetA, with the core
+the part inside TetB.
 Figure~\ref{fig2} illustrates the subdivision for a single face; the
 numerical rendering at four million sample points confirms the full count.
 Whether deeper levels of the Sierpinski recursion carry geometric
@@ -260,8 +262,9 @@ Mathlib's \texttt{Bornology.IsBounded}. The file proves: the sole linear
 relation (\texttt{proj\_relations}); the classification, a region is bounded
 if and only if all four signs agree (\texttt{classification}), so exactly two
 of the sixteen are bounded (\texttt{exactly\_two\_bounded}); TetA and TetB as
-the tetrahedra with vertices $-\mathbf{n}_a$ and $\mathbf{n}_a$
-(\texttt{TetA\_eq\_hull}, \texttt{TetB\_eq\_hull}, \texttt{TetB\_eq\_neg\_TetA});
+the tetrahedra with vertices $\mathbf{n}_a$ and $-\mathbf{n}_a$
+(\texttt{TetA\_eq\_hull}, \texttt{TetB\_eq\_hull}, \texttt{TetB\_eq\_neg\_TetA}), with TetA the
+upright one (\texttt{TetA\_on\_top});
 the interpenetration; the intersection as the regular octahedron
 (\texttt{inter\_eq\_octahedron}, \texttt{inter\_eq\_hull\_octVert},
 \texttt{octahedron\_regular}); the sixteen channels (\texttt{channels}); the

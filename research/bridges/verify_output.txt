@@ -16,7 +16,7 @@
 [PASS] B1 GFD's eight half-spaces +-v_i <= 1 are the eight facets of the octahedron |x|+|y|+|z| <= 1
 [PASS] B2 the six single-qubit stabilizer states (+-x,+-y,+-z) are its vertices: core octahedron = stabilizer polytope
 [PASS] B3 the eight T-type magic states (+-1,+-1,+-1)/sqrt3 are the cube corners; each lies above exactly one face
-[PASS] B4 TetA = {max v_i <= 1} holds the four even-corner magic states, TetB the four odd ones
+[PASS] B4 TetA = {max(-v_i) <= 1}, upright, holds the four magic states with xyz = +1, TetB the four with xyz = -1
 [PASS] B5 each tetrahedron is a qubit SIC-POVM: |<a|b>|^2 = 1/3, sum E_a = I, informationally complete
 [PASS] B6 the SIC overlap 1/3 is the forced frame's Gram entry: (1 + n_a.n_b)/2 with n_a.n_b = -1/3
 [PASS] B7 r -> -r is rho -> sigma_y rho^T sigma_y (antiunitary spin flip; det -1, no unitary does it)

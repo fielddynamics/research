@@ -211,10 +211,10 @@ def vertices(N):
         v = A_.inv() * sp.ones(3, 1)
         if all((N[:, a].T * v)[0] <= 1 for a in range(4)): out.add(tuple(v))
     return out
-VA, VB = vertices(M), vertices(-M)
-check("Two components (Route 1): the regions {max n.x <= 1} and {max(-n.x) <= 1} have vertex sets V and -V",
-      len(VA) == 4 and VB == {tuple(-sp.Matrix(v)) for v in VA})
-good = all((np.max(Mn.T @ (-p)) <= 1) == (np.max(-Mn.T @ p) <= 1) for p in rng.uniform(-3, 3, size=(2000, 3)))
+VA, VB = vertices(-M), vertices(M)   # TetA = {max(-n.x) <= 1}, upright; TetB = {max n.x <= 1}
+check("Two components (Route 1): the regions {max(-n.x) <= 1} and {max n.x <= 1} have vertex sets V and -V, TetA upright with apex (1,1,1)",
+      len(VA) == 4 and VA == {tuple(M[:, a]) for a in range(4)} and (1, 1, 1) in VA and VB == {tuple(-sp.Matrix(v)) for v in VA})
+good = all((np.max(-Mn.T @ (-p)) <= 1) == (np.max(Mn.T @ p) <= 1) for p in rng.uniform(-3, 3, size=(2000, 3)))
 check("Two components (Route 1): x is in TetB iff -x is in TetA (2000 random points)", good)
 check("Summary: the eight vertices are the cube {-1,+1}^3, the stellated octahedron",
       VA | VB == set(itertools.product([-1, 1], repeat=3)) and not (VA & VB))
@@ -243,7 +243,7 @@ check("Both present: flipping the signature convention (eta -> -eta) leaves the 
 patterns_A = [tuple(int(v) for v in M[:, a]) for a in range(4)]
 patterns_B = [tuple(-v for v in p) for p in patterns_A]
 uni = lambda ps: [p for p in ps if len(set(p)) == 1]
-check("3+1: TetA's normals have one uniform-sign pattern (+,+,+) and three mixed; TetB's have (-,-,-) and three mixed",
+check("3+1: TetA's inward normals have one uniform-sign pattern (+,+,+) and three mixed; TetB's have (-,-,-) and three mixed",
       uni(patterns_A) == [(1, 1, 1)] and uni(patterns_B) == [(-1, -1, -1)] and sum(len(set(p)) > 1 for p in patterns_A + patterns_B) == 6)
 check("3+1: parity exchanges the uniform-sign normals (+,+,+) and (-,-,-)",
       tuple(-v for v in uni(patterns_A)[0]) == uni(patterns_B)[0])

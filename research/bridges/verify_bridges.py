@@ -149,11 +149,11 @@ check("B3 the eight T-type magic states (+-1,+-1,+-1)/sqrt3 are the cube corners
 
 even = [s for s in Tstates if s[0] * s[1] * s[2] == -1]
 odd = [s for s in Tstates if s[0] * s[1] * s[2] == 1]
-inA = lambda r: all(np.dot(n, r) <= 1 + 1e-12 for n in normals)
-inB = lambda r: all(-np.dot(n, r) <= 1 + 1e-12 for n in normals)
-check("B4 TetA = {max v_i <= 1} holds the four even-corner magic states, TetB the four odd ones",
-      all(inA(Tstates[s]) and not inB(Tstates[s]) for s in even) and
-      all(inB(Tstates[s]) and not inA(Tstates[s]) for s in odd))
+inB = lambda r: all(np.dot(n, r) <= 1 + 1e-12 for n in normals)
+inA = lambda r: all(-np.dot(n, r) <= 1 + 1e-12 for n in normals)
+check("B4 TetA = {max(-v_i) <= 1}, upright, holds the four magic states with xyz = +1, TetB the four with xyz = -1",
+      all(inB(Tstates[s]) and not inA(Tstates[s]) for s in even) and
+      all(inA(Tstates[s]) and not inB(Tstates[s]) for s in odd))
 
 def sic_ok(cls):
     rs = [rho(Tstates[s]) for s in cls]

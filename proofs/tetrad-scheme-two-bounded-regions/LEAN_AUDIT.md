@@ -23,7 +23,7 @@
 | `P = diag(1, −1, −1, −1)`, `T = diag(−1, 1, 1, 1)` | spatial parity, time reversal |
 | `obs Q`: the 4×4 matrix `diag(1, Q)` | a frame change of one observer |
 | `Rq`: the quarter turn about the third axis | "a 90° rotation about one axis" |
-| `TetA`, `TetB`, `proj` (imported) | Route 1's regions and the projections `v_i` |
+| `TetA`, `TetB`, `proj` (imported) | Route 1's regions, TetA upright (tips `n_i`, apex `(1,1,1)`) and TetB inverted, and the projections `v_i` |
 
 ## 2. Statements
 
@@ -43,7 +43,7 @@
 | Parity is not a rotation | `parity_not_rotation`, `no_rotation_is_parity` | Via `MMᵀ = 4I` (the directions span `ℝ³`) |
 | Odd dimension: `det(−I) = (−1)^D` | `parity_odd_dimension` | Every `D` |
 | `P` sends `v_i → −v_i`, maps TetA onto TetB; `−n_i` keep inner product `−1/3` | `parity_TetA_TetB` | Uses Route 1's `TetB_eq_neg_TetA` |
-| Caution 1: congruent, not the same frame | `same_shape` | `Rq ∈ SO(3)` maps TetA onto TetB and `{−n_a}` onto `{n_a}`, but not leg by leg |
+| Caution 1: congruent, not the same frame | `same_shape` | `Rq ∈ SO(3)` maps TetA onto TetB and TetB's tips `{−n_a}` onto TetA's tips `{n_a}`, but not leg by leg |
 | Caution 2: `−e = PT e` keeps `det e` | `all_legs_reversed` | Spatial legs of `−e` are those of `P e`; its time leg is reversed |
 | Both schemes present | `both_present` | `e ∈ X₊ ⇒ P e ∈ X₋` |
 | Metric is root-blind | `metric_blind` | Any function `F` of the metric, any type of value |

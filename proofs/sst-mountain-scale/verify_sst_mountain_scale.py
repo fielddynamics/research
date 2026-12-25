@@ -297,7 +297,7 @@ def read(S):
     return sp.expand(sum(Ph(v_) for v_ in S)), sp.expand(sum((Ph(v_) * v_ for v_ in S), sp.zeros(3, 1)))
 (sA, vA), (sB, vB), (sC, vC) = read(TA), read(TB), read(TA + TB)
 leak = sp.Matrix([t23, t13, t12])
-check("H3 sampling a host field c0 + b.x + (1/2) x.T.x (any symmetric T) at an envelope's four face directions "
+check("H3 sampling a host field c0 + b.x + (1/2) x.T.x (any symmetric T) at the four tips of an envelope's tetrahedron "
       "(+-1, +-1, +-1): the sum is 4 c0 + 2 tr T for either tetrahedron (the temporal port, the clock rate, plus the mean "
       "density inside: tr T = 4 pi G (rho_diffuse + rho_TetB), zero only where the mountain is harmonic); the face-weighted "
       "sum is 4b + 4(T23, T13, T12) for TetA and 4b - 4(T23, T13, T12) for TetB (the three spatial ports, with a chiral leak "

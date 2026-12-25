@@ -7,7 +7,7 @@ import Mathlib.Topology.Instances.Matrix
 #   (Route 2 of Letter 1, "The Coordinate-Space Geometry of the Tetrad Frame")
 
 Builds on `ForcedTetrahedralFrame` (the four directions, columns of `M`) and on
-`HalfSpaceTwoBoundedRegions` (Route 1: TetA, TetB, the projections `v_a`).
+`HalfSpaceTwoBoundedRegions` (Route 1: TetA, upright, TetB, inverted, the projections `v_a`).
 
 ## How to referee this file
 A Lean proof can only be wrong in its *statements*. Check these definitions against the paper:
@@ -417,7 +417,7 @@ theorem parity_odd_dimension (D : ℕ) :
 /-! ## Parity maps TetA onto TetB, Route 1's second bounded region -/
 
 /-- **The bridge to Route 1.** Parity's spatial block `−I` sends every `v_a → −v_a` and maps TetA
-onto TetB, the all-flipped region; the parity directions `−n_a` keep the pairwise inner product
+onto TetB, the inverted region; the parity directions `−n_a` keep the pairwise inner product
 `−1/3` after normalisation. -/
 theorem parity_TetA_TetB :
     (∀ a p, proj a (-p) = -proj a p) ∧
@@ -436,8 +436,8 @@ theorem parity_TetA_TetB :
   · rw [neg_dotProduct, dotProduct_neg, neg_neg, hdot, ite_eq_left_of_eq_true _ _ (eq_true rfl)]; norm_num
 
 /-- **Caution 1: same shape.** The quarter turn `R` about the third axis is a rotation that maps
-TetA onto TetB as point sets, and the vertex set `{−n_a}` onto `{n_a}`; yet it is not parity, so it
-does not carry the frame leg by leg. -/
+TetA onto TetB as point sets, and TetB's vertex set `{−n_a}` onto TetA's `{n_a}`; yet it is not
+parity, so it does not carry the frame leg by leg. -/
 def Rq : Matrix (Fin 3) (Fin 3) ℝ := !![0, -1, 0; 1, 0, 0; 0, 0, 1]
 
 theorem same_shape :
@@ -536,7 +536,7 @@ theorem one_root_is_a_restriction {g e : Matrix (Fin 4) (Fin 4) ℝ} (hg : g.det
 
 /-! ## Each scheme carries a 3 + 1 decomposition, relative to the frame -/
 
-/-- **The 3 + 1 pattern, relative to the legs.** TetA's normals: one `(+,+,+)`, three mixed;
+/-- **The 3 + 1 pattern, relative to the legs.** TetA's inward normals: one `(+,+,+)`, three mixed;
 TetB's: `(−,−,−)`. The tetrahedron's own rotations `diag(n_a)` (in `SO(3)`) permute the four
 normals and send `n_0` to any `n_a`, so the pattern belongs to the tetrahedron relative to the
 frame's axes, not to the tetrahedron alone. -/

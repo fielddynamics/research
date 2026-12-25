@@ -5,7 +5,8 @@ Computational verification of every claim in:
 "The Sixteen Half-Space Regions of the Tetrad Frame"
 (Route 1 of Letter 1, "The Coordinate-Space Geometry of the Tetrad Frame").
 
-Copied unchanged from Letter 1's run_all_validations.py apart from this header.
+Copied from Letter 1's run_all_validations.py. TetA is labelled here as the
+upright tetrahedron, apex (1,1,1), and Section 14 checks that it is.
 
 Each section header corresponds to a claim made in the paper.
 Every claim is tested independently. The final summary reports
@@ -107,10 +108,11 @@ record("Number of sign choices = 16", len(sign_choices) == 16)
 
 
 # ============================================================
-# 4. EXACTLY TWO BOUNDED REGIONS (TetA AND TetB)
+# 4. EXACTLY TWO BOUNDED REGIONS (TetB AND TetA)
 # ============================================================
 # Claim: Of the 16 intersections, exactly 2 are bounded.
-# The bounded cases are all-positive (TetA) and all-negative (TetB).
+# The bounded cases are all-negative (TetA, upright) and all-positive
+# (TetB, inverted).
 # Verified by two independent methods:
 #   (a) Linear programming: attempt to maximise in multiple directions
 #   (b) Convex hull interior: check if origin is inside conv(normals)
@@ -157,8 +159,8 @@ print(f"  {'─' * 20}  {'─' * 10}  {'─' * 10}  {'─' * 6}  {'─' * 8}")
 
 bounded_count = 0
 all_consistent = True
-teta_bounded = False
 tetb_bounded = False
+teta_bounded = False
 
 for signs in sign_choices:
     selected = [s * legs[i] for i, s in enumerate(signs)]
@@ -168,11 +170,11 @@ for signs in sign_choices:
         all_consistent = False
 
     if signs == (+1, +1, +1, +1):
-        label = "TetA"
-        teta_bounded = lp_b
-    elif signs == (-1, -1, -1, -1):
         label = "TetB"
         tetb_bounded = lp_b
+    elif signs == (-1, -1, -1, -1):
+        label = "TetA"
+        teta_bounded = lp_b
     else:
         label = "mixed"
 
@@ -184,8 +186,8 @@ for signs in sign_choices:
 
 print()
 record("Exactly 2 of 16 intersections are bounded", bounded_count == 2)
-record("TetA (all +) is bounded", teta_bounded)
-record("TetB (all −) is bounded", tetb_bounded)
+record("TetB (all +) is bounded", tetb_bounded)
+record("TetA (all −) is bounded", teta_bounded)
 record("All 14 mixed selections are unbounded", bounded_count == 2)
 record("LP and hull methods agree on all 16", all_consistent)
 
@@ -193,12 +195,12 @@ record("LP and hull methods agree on all 16", all_consistent)
 # ============================================================
 # 5. CENTROID ARGUMENT: ORIGIN IS CENTROID OF SELECTED NORMALS
 # ============================================================
-# Claim: For TetA and TetB, the origin is the centroid of the
+# Claim: For TetB and TetA, the origin is the centroid of the
 # selected normals (because they sum to zero).
 
 section("5. CENTROID ARGUMENT FOR BOUNDED CASES")
 
-for label, signs in [("TetA", (+1,)*4), ("TetB", (-1,)*4)]:
+for label, signs in [("TetB", (+1,)*4), ("TetA", (-1,)*4)]:
     selected = np.array([s * legs[i] for i, s in enumerate(signs)])
     centroid = selected.mean(axis=0)
     print(f"  {label} centroid of selected normals: {centroid}")
@@ -246,14 +248,14 @@ record("All 14 mixed cases: origin outside convex hull", all_mixed_coplanar)
 
 
 # ============================================================
-# 7. TetA ∩ TetB IS A REGULAR OCTAHEDRON
+# 7. TetB ∩ TetA IS A REGULAR OCTAHEDRON
 # ============================================================
 # Claim: The intersection has 6 vertices, 12 edges, 8 faces,
 # and all edge lengths are equal (regular octahedron).
 
-section("7. INTERSECTION TetA ∩ TetB IS A REGULAR OCTAHEDRON")
+section("7. INTERSECTION TetB ∩ TetA IS A REGULAR OCTAHEDRON")
 
-# TetA ∩ TetB = { x : |v_i| ≤ 1 for all i }
+# TetB ∩ TetA = { x : |v_i| ≤ 1 for all i }
 # The 8 bounding half-spaces:
 A_full = np.vstack([legs, -legs])
 b_full = np.ones(8)
@@ -304,40 +306,40 @@ record("Octahedron f-vector: 6 vertices, 12 edges, 8 faces",
 # ============================================================
 # 8. FACE SUBDIVISION: SIERPINSKI FIRST ITERATION
 # ============================================================
-# Claim: Each face of TetA is carved by the opposing vertex of
-# TetB into 3 exposed corners + 1 central inverted core = 4
+# Claim: Each face of TetB is carved by the opposing vertex of
+# TetA into 3 exposed corners + 1 central inverted core = 4
 # sub-regions. This is the first Sierpinski iteration.
 
 section("8. FACE SUBDIVISION (SIERPINSKI FIRST ITERATION)")
 
-# TetA vertices: where three of the four v_i = 1 and the fourth is -3
+# TetB vertices: where three of the four v_i = 1 and the fourth is -3
 # (from the constraint v1+v2+v3+v4 = 0)
-# TetA face i: the face opposite vertex i, defined by v_i = 1
+# TetB face i: the face opposite vertex i, defined by v_i = 1
 
-# TetB vertices: where three of the four v_i = -1 and the fourth is +3
-# TetB vertex opposite to face i of TetA has v_i = +3 (penetrates through face)
+# TetA vertices: where three of the four v_i = -1 and the fourth is +3
+# TetA vertex opposite to face i of TetB has v_i = +3 (penetrates through face)
 
-# For each face of TetA, count how many sub-regions the opposing TetB
+# For each face of TetB, count how many sub-regions the opposing TetA
 # vertex creates. We do this by sampling.
 
 np.random.seed(42)  # Fixed seed for run-to-run reproducibility of sub-region counts
 n_samples = 500000
 
-# Generate points uniformly in TetA by rejection sampling in a cube
+# Generate points uniformly in TetB by rejection sampling in a cube
 cube_points = np.random.uniform(-3.5, 3.5, size=(n_samples * 6, 3))
 v_all = (legs @ cube_points.T).T  # shape (N, 4) — projections
 
-# Points in TetA: all v_i <= 1
-in_teta = np.all(v_all <= 1 + 1e-10, axis=1)
-teta_points = cube_points[in_teta]
-teta_v = v_all[in_teta]
+# Points in TetB: all v_i <= 1
+in_tetb = np.all(v_all <= 1 + 1e-10, axis=1)
+tetb_points = cube_points[in_tetb]
+tetb_v = v_all[in_tetb]
 
-print(f"  Points sampled in TetA: {len(teta_points)}")
+print(f"  Points sampled in TetB: {len(tetb_points)}")
 
-# For each face of TetA (face i is the set of points near v_i = 1),
-# check how TetB's boundary (v_i = -1) subdivides it.
-# A point on face i of TetA is INSIDE the central inverted core if it
-# is also inside TetB (all -v_j <= 1, i.e., all v_j >= -1).
+# For each face of TetB (face i is the set of points near v_i = 1),
+# check how TetA's boundary (v_i = -1) subdivides it.
+# A point on face i of TetB is INSIDE the central inverted core if it
+# is also inside TetA (all -v_j <= 1, i.e., all v_j >= -1).
 # It is in an exposed corner if it violates at least one -v_j <= 1.
 
 face_tolerance = 0.15  # how close to v_i = 1 counts as "on the face"
@@ -345,23 +347,23 @@ all_faces_have_4_regions = True
 
 for face_idx in range(4):
     # Points near face i
-    on_face = np.abs(teta_v[:, face_idx] - 1.0) < face_tolerance
-    face_points_v = teta_v[on_face]
+    on_face = np.abs(tetb_v[:, face_idx] - 1.0) < face_tolerance
+    face_points_v = tetb_v[on_face]
 
     if len(face_points_v) < 100:
         print(f"  Face {face_idx}: too few samples ({len(face_points_v)})")
         all_faces_have_4_regions = False
         continue
 
-    # Check which of these are also in TetB (v_j >= -1 for all j)
-    in_tetb = np.all(face_points_v >= -1 - 1e-10, axis=1)
-    in_core = np.sum(in_tetb)
+    # Check which of these are also in TetA (v_j >= -1 for all j)
+    in_teta = np.all(face_points_v >= -1 - 1e-10, axis=1)
+    in_core = np.sum(in_teta)
 
-    # For exposed corners: which other faces' TetB constraint is violated?
+    # For exposed corners: which other faces' TetA constraint is violated?
     # A corner is defined by which v_j < -1
     other_faces = [j for j in range(4) if j != face_idx]
     corner_counts = {}
-    for pt_v in face_points_v[~in_tetb]:
+    for pt_v in face_points_v[~in_teta]:
         violated = tuple(sorted(j for j in other_faces if pt_v[j] < -1))
         corner_counts[violated] = corner_counts.get(violated, 0) + 1
 
@@ -435,30 +437,30 @@ record("K = D + 1 (faces = spatial dimension + 1)", K == D + 1)
 # ============================================================
 # 11. STELLATED OCTAHEDRON VERTEX AND EDGE COUNTS
 # ============================================================
-# Claim: The union TetA ∪ TetB has 8 vertices and 12 edges.
+# Claim: The union TetB ∪ TetA has 8 vertices and 12 edges.
 
 section("11. STELLATED OCTAHEDRON VERTEX AND EDGE COUNTS")
 
-# TetA vertices: for each leg i, the vertex is where v_i = -3 and v_j = 1 for j ≠ i
+# TetB vertices: for each leg i, the vertex is where v_i = -3 and v_j = 1 for j ≠ i
 # (from v_i = -(v_j + v_k + v_l) = -3 when the others are at their max)
-# TetB vertices: v_i = +3 and v_j = -1 for j ≠ i
+# TetA vertices: v_i = +3 and v_j = -1 for j ≠ i
 
-teta_verts = []
 tetb_verts = []
+teta_verts = []
 for i in range(4):
-    # TetA vertex: solve n · x = b where b_j = 1 for j ≠ i and we find v_i = -3
+    # TetB vertex: solve n · x = b where b_j = 1 for j ≠ i and we find v_i = -3
     b_a = np.ones(4)
     b_a[i] = -3  # forced by constraint
     # Solve legs @ x = b using least squares (overdetermined with constraint)
     x_a, _, _, _ = np.linalg.lstsq(legs, b_a, rcond=None)
-    teta_verts.append(x_a)
+    tetb_verts.append(x_a)
 
     b_b = -np.ones(4)
     b_b[i] = 3
     x_b, _, _, _ = np.linalg.lstsq(legs, b_b, rcond=None)
-    tetb_verts.append(x_b)
+    teta_verts.append(x_b)
 
-all_verts = np.array(teta_verts + tetb_verts)
+all_verts = np.array(tetb_verts + teta_verts)
 
 # Remove duplicates
 unique_verts = [all_verts[0]]
@@ -466,14 +468,14 @@ for v in all_verts[1:]:
     if all(not np.allclose(v, u, atol=1e-8) for u in unique_verts):
         unique_verts.append(v)
 
-print(f"  TetA vertices: {len(teta_verts)}")
 print(f"  TetB vertices: {len(tetb_verts)}")
+print(f"  TetA vertices: {len(teta_verts)}")
 print(f"  Total unique vertices: {len(unique_verts)}")
 record("Stellated octahedron has 8 vertices (4 + 4, none shared)",
        len(unique_verts) == 8)
 
 # Edge count: each tetrahedron has 6 edges = K(K-1)/2
-# The stellated octahedron edges are the 6 from TetA + 6 from TetB = 12
+# The stellated octahedron edges are the 6 from TetB + 6 from TetA = 12
 # (they share no edges — only intersection edges are internal)
 print(f"  Edges per tetrahedron: {K * (K - 1) // 2}")
 print(f"  Total edges: {2 * K * (K - 1) // 2}")
@@ -488,12 +490,12 @@ record("Stellated octahedron has 12 edges (2 × 6)", 2 * K * (K - 1) // 2 == 12)
 
 section("12. OCTAHEDRAL CORE VERTICES ON TETRAHEDRAL EDGE MIDPOINTS")
 
-# Compute midpoints of TetA edges
-teta_verts_arr = np.array(teta_verts)
+# Compute midpoints of TetB edges
+tetb_verts_arr = np.array(tetb_verts)
 midpoints = []
 for i in range(4):
     for j in range(i + 1, 4):
-        midpoints.append((teta_verts_arr[i] + teta_verts_arr[j]) / 2)
+        midpoints.append((tetb_verts_arr[i] + tetb_verts_arr[j]) / 2)
 midpoints = np.array(midpoints)
 
 # Check that each octahedral vertex matches a midpoint
@@ -505,15 +507,15 @@ for ov in oct_verts:
         all_matched = False
 
 print(f"  Octahedral vertices: {len(oct_verts)}")
-print(f"  TetA edge midpoints: {len(midpoints)}")
-record("All octahedral vertices are TetA edge midpoints", all_matched)
+print(f"  TetB edge midpoints: {len(midpoints)}")
+record("All octahedral vertices are TetB edge midpoints", all_matched)
 
-# Same check for TetB
-tetb_verts_arr = np.array(tetb_verts)
+# Same check for TetA
+teta_verts_arr = np.array(teta_verts)
 midpoints_b = []
 for i in range(4):
     for j in range(i + 1, 4):
-        midpoints_b.append((tetb_verts_arr[i] + tetb_verts_arr[j]) / 2)
+        midpoints_b.append((teta_verts_arr[i] + teta_verts_arr[j]) / 2)
 midpoints_b = np.array(midpoints_b)
 
 all_matched_b = True
@@ -522,7 +524,7 @@ for ov in oct_verts:
     if not found:
         all_matched_b = False
 
-record("All octahedral vertices are also TetB edge midpoints", all_matched_b)
+record("All octahedral vertices are also TetA edge midpoints", all_matched_b)
 
 
 # ============================================================
@@ -542,45 +544,63 @@ def is_uniform(pattern):
     """True if all signs are the same."""
     return len(set(pattern)) == 1
 
-# TetA face normals
-teta_patterns = [sign_pattern(n) for n in legs]
-teta_uniform = sum(1 for p in teta_patterns if is_uniform(p))
-teta_mixed = sum(1 for p in teta_patterns if not is_uniform(p))
-
-print(f"  TetA face normal sign patterns:")
-for i, p in enumerate(teta_patterns):
-    label = "uniform" if is_uniform(p) else "mixed"
-    print(f"    v_{i+1}: {p}  ({label})")
-print(f"  Uniform: {teta_uniform}, Mixed: {teta_mixed}")
-print()
-
-record("TetA: 1 uniform-sign + 3 mixed-sign face normals",
-       teta_uniform == 1 and teta_mixed == 3)
-
-# TetB face normals (negated)
-tetb_normals = -legs
-tetb_patterns = [sign_pattern(n) for n in tetb_normals]
+# TetB outward face normals
+tetb_patterns = [sign_pattern(n) for n in legs]
 tetb_uniform = sum(1 for p in tetb_patterns if is_uniform(p))
 tetb_mixed = sum(1 for p in tetb_patterns if not is_uniform(p))
 
 print(f"  TetB face normal sign patterns:")
 for i, p in enumerate(tetb_patterns):
     label = "uniform" if is_uniform(p) else "mixed"
-    print(f"    -v_{i+1}: {p}  ({label})")
+    print(f"    v_{i+1}: {p}  ({label})")
 print(f"  Uniform: {tetb_uniform}, Mixed: {tetb_mixed}")
 print()
 
 record("TetB: 1 uniform-sign + 3 mixed-sign face normals",
        tetb_uniform == 1 and tetb_mixed == 3)
 
-# Verify the two uniform normals are antipodal
-teta_temporal = [legs[i] for i, p in enumerate(teta_patterns) if is_uniform(p)][0]
-tetb_temporal = [tetb_normals[i] for i, p in enumerate(tetb_patterns) if is_uniform(p)][0]
-dot = np.dot(teta_temporal / np.linalg.norm(teta_temporal),
-             tetb_temporal / np.linalg.norm(tetb_temporal))
+# TetA outward face normals (negated: its tips are the legs themselves)
+teta_normals = -legs
+teta_patterns = [sign_pattern(n) for n in teta_normals]
+teta_uniform = sum(1 for p in teta_patterns if is_uniform(p))
+teta_mixed = sum(1 for p in teta_patterns if not is_uniform(p))
 
-record("Uniform-sign normals of TetA and TetB are antipodal",
+print(f"  TetA face normal sign patterns:")
+for i, p in enumerate(teta_patterns):
+    label = "uniform" if is_uniform(p) else "mixed"
+    print(f"    -v_{i+1}: {p}  ({label})")
+print(f"  Uniform: {teta_uniform}, Mixed: {teta_mixed}")
+print()
+
+record("TetA: 1 uniform-sign + 3 mixed-sign face normals",
+       teta_uniform == 1 and teta_mixed == 3)
+
+# Verify the two uniform normals are antipodal
+tetb_temporal = [legs[i] for i, p in enumerate(tetb_patterns) if is_uniform(p)][0]
+teta_temporal = [teta_normals[i] for i, p in enumerate(teta_patterns) if is_uniform(p)][0]
+dot = np.dot(tetb_temporal / np.linalg.norm(tetb_temporal),
+             teta_temporal / np.linalg.norm(teta_temporal))
+
+record("Uniform-sign normals of TetB and TetA are antipodal",
        np.isclose(dot, -1.0))
+
+
+# ============================================================
+# 14. TetA IS THE UPRIGHT TETRAHEDRON
+# ============================================================
+# The label is fixed: TetA has its tips along the four derived
+# directions, apex (1,1,1); TetB is its inversion. Exchanging the
+# two labels above stops the script here.
+
+section("14. TetA IS ON TOP")
+
+tip = lambda vs: {tuple(int(round(c)) for c in v * np.sqrt(3) / np.linalg.norm(v)) for v in vs}
+assert tip(teta_verts) == {tuple(int(c) for c in n) for n in legs_raw} and (1, 1, 1) in tip(teta_verts), \
+    "TetA must be the upright tetrahedron, apex (1,1,1)"
+assert tip(tetb_verts) == {tuple(-int(c) for c in n) for n in legs_raw}, \
+    "TetB must be the inverted tetrahedron, apex (-1,-1,-1)"
+assert np.all(tetb_v <= 1 + 1e-10), "TetB must be the region max v_i <= 1"
+print("  TetA is upright, apex (1,1,1); TetB is inverted, apex (-1,-1,-1)")
 
 
 # ============================================================

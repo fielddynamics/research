@@ -19,7 +19,7 @@
 | Theorem 1, the same for every law | `ownership_blind_to_law` | two laws, same matter: both mountains solve their laws on `s̄`, and `d` is shared |
 | Theorem 2 | `four_ports` | point masses with centre of mass at the origin in `c₀ + b ⬝ x + q(x)`: interaction `(Σm) c₀ + Σ m q(pᵢ)`; the dipole term vanishes |
 | Theorem 7 (a) | `nested_telescope` | `Bₖ(Bⱼρ) = Bₖρ` ⇒ `ρ − Bₖρ = (ρ − Bⱼρ) + (Bⱼρ − Bₖ(Bⱼρ))` |
-| Theorem 7 (c) | `faces_read_ports` | the host field read at TetA's, TetB's and both tetrahedra's face directions: `4c₀`; `4b ± 4(T₂₃, T₁₃, T₁₂)`; `8b` |
+| Theorem 7 (c) | `faces_read_ports` | the host field read at TetA's, TetB's and both tetrahedra's tips, one opposite each face: `4c₀`; `4b ± 4(T₂₃, T₁₃, T₁₂)`; `8b` |
 | Theorem 8 | `least_energy` | `β ≥ 0`, `β h v = β v h = 0` ⇒ `β(h+v)(h+v) = β h h + β v v ≥ β h h`: the registered (harmonic) completion has the least energy, and the energy splits exactly |
 | Theorem 9 (a) | `dielectric_ratio` | `μ = x/(1+x)`: `(μ + xμ')/μ = 1 + 1/(1+x)` |
 | Theorem 9 (b) | `stretch_isotropic` | `λ∥ = λ⊥e²` ⇒ `λ∥/e² = λ⊥`; the sphere `x²+y²+(ez')² = r²` is the ellipsoid `x²+y²+e²z'² = r²`, and scaling by `t` carries radius `r` to `t r` (concentric similar ellipsoids) |

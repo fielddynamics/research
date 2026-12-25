@@ -16,7 +16,7 @@ This document proves that the Sierpiński closure walk on the stellated octahedr
 
 The coupling polynomial f(K, s) = 1 + Ks + K² at K = 4 is assumed as established. The stellated octahedron — two interlocking tetrahedra of opposite orientation, inscribed in a cube with vertices labelled by 3-bit binary addresses — is the structure on which the walk operates.
 
-The four face normals of TetA, expressed as sign patterns on three spatial axes (x, y, z), are:
+The four inward face normals of TetA, expressed as sign patterns on three spatial axes (x, y, z), are:
 
 | Face normal | x | y | z | Binary vertex |
 |---|---|---|---|---|
@@ -25,7 +25,7 @@ The four face normals of TetA, expressed as sign patterns on three spatial axes 
 | v₂ = (−,+,−) | − | + | − | 010 |
 | v₁ = (−,−,+) | − | − | + | 001 |
 
-These are the four vertices of TetA. Each face of TetA is opposite one vertex. The face normals are determined by the tetrahedral geometry and carry no freedom.
+These are the four vertices of TetA, the upright tetrahedron. Each face of TetA is opposite one vertex, and its inward normal points at that vertex. The face normals are determined by the tetrahedral geometry and carry no freedom.
 
 ---
 
@@ -212,7 +212,7 @@ The BBP formula was discovered in 1995 as a computational tool. The closure walk
 
 > Uniqueness equation 2(D+1) = 2^D → D = 3, K = 4
 > → stellated octahedron (binary parity partition of the cube)
-> → four face normals of TetA (tetrahedral geometry)
+> → four inward face normals of TetA (tetrahedral geometry)
 > → three axis vectors [D,D,1,1] (column-wise decomposition)
 > → six constraints (base, terms, sectors, magnitudes, signs, closure)
 > → unique series: Σ (1/16^k)[4/(8k+1) − 2/(8k+4) − 1/(8k+5) − 1/(8k+6)]

@@ -77,6 +77,8 @@ Known limitations (README.md, "Status and known limitations"):
 - The tetrad equation g_{mu nu} = eta_{ab} e^a_mu e^b_nu (the metric) is quadratic in the frame e:
   (det e)^2 = det g_{mu nu} / det eta, so it has two roots, e and its parity image Pe. Drawn in space they are two interlocking tetrahedra, TetA and
   TetB: the stellated octahedron inside a cube, meeting at its centre, the Field Origin.
+  TetA is always the upright one: tips (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1), apex (1,1,1), region
+  max(-v_i) <= 1. TetB is its inversion, apex (-1,-1,-1), region max(v_i) <= 1. Never exchange the labels.
 - General relativity keeps one root (TetA) by an added orientation condition the equations do not
   supply (the metric cannot tell the roots apart); in GFD's reading it discards TetB with the 24
   torsion components that the torsion-free condition sets to zero.
@@ -461,7 +463,7 @@ Topology -> Eq(1-2) -> D=3, K=4 -> Tetrad Eq(3-4) -> Coupling polynomial Eq(5-6)
   and free fall (3 spatial); tide suppressed by (s/r_J)^3. Overlap is generic (alpha Cen), so ownership, not
   regions. No tail in 1D/3D. The action does not choose the edge; every object closes locally, a pointer above its own level.
   Paper VII Section IX made exact: nested envelopes telescope (B_k B_j = B_k), each level Poisson with one
-  constant; total flux 4 pi G M, pi G M per face up to the object's dipole and quadrupole; a host field read at the 4 face directions gives 4 c0 + 2 trT (clock + mean density) and
+  constant; total flux 4 pi G M, pi G M per face up to the object's dipole and quadrupole; a host field read at the tetrahedron's 4 tips gives 4 c0 + 2 trT (clock + mean density) and
   4b +- 4(T23,T13,T12) (free fall + chiral tide leak, + TetA / - TetB); the stellated octahedron reads 8c0, 8b exactly.
   Registration implies the sweep: with Paper I's registered state held fixed, least-energy settlement fills the
   interior harmonically, which is exactly balayage (Dirichlet's principle). Open: why closure selects least energy.

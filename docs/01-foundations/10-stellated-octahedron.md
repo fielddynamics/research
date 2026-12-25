@@ -19,7 +19,9 @@ Write the four tetrahedral projections of the local frame coordinates:
 
 $$v_1=x+y+z,\quad v_2=x-y-z,\quad v_3=-x+y-z,\quad v_4=-x-y+z,\qquad \textstyle\sum_a v_a=0.$$
 
-$$\text{TetA}:\ \max_a v_a\le1,\qquad \text{TetB}:\ \max_a(-v_a)\le1 .$$
+$$\text{TetA}:\ \max_a(-v_a)\le1,\qquad \text{TetB}:\ \max_a v_a\le1 .$$
+
+TetA is always the upright tetrahedron, with tips $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$ and its apex at $(1,1,1)$. TetB is its inversion, apex $(-1,-1,-1)$. (The preserved original below prints the two inequalities the other way round.)
 
 Then:
 

@@ -143,7 +143,7 @@ noncomputable def hostField (c₀ b₁ b₂ b₃ t₁₁ t₁₂ t₁₃ t₂₂
     (t₁₁ * v₁ ^ 2 + t₂₂ * v₂ ^ 2 + t₃₃ * v₃ ^ 2 +
       2 * t₁₂ * v₁ * v₂ + 2 * t₁₃ * v₁ * v₃ + 2 * t₂₃ * v₂ * v₃) / 2
 
-/-- Read at TetA's four face directions `(1,1,1), (1,−1,−1), (−1,1,−1), (−1,−1,1)`, the host
+/-- Read at TetA's four tips `(1,1,1), (1,−1,−1), (−1,1,−1), (−1,−1,1)`, one opposite each face, the host
 field's sum is `4c₀ + 2 tr T` (the temporal port, plus the mean density inside; the trace vanishes
 only where the mountain is harmonic), and its face-weighted sum is `4b + 4(T₂₃, T₁₃, T₁₂)` (the three
 spatial ports, with a chiral leak of the tide; the trace does not enter). TetB's directions are the

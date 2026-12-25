@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "test-01-independent-pairs"))
 from verify_isotope_benchmark import links, table
 
-S = np.array([[1,1,1], [1,-1,-1], [-1,1,-1], [-1,-1,1]], dtype=int)
+S = -np.array([[1,1,1], [1,-1,-1], [-1,1,-1], [-1,-1,1]], dtype=int)  # TetB's tips, xyz = -1
 I = np.eye(4,dtype=int)
 
 
@@ -170,7 +170,7 @@ def draw(cells,edges,inside,results):
     fig.text(.052,.94,'Can the exterior see every contact?',size=23,color=navy,weight='bold')
     fig.text(.052,.897,'TetB   /   Three recursive corner choices   /   One model cell per address',
              color=slate,size=12)
-    up=S[0]/np.sqrt(3)
+    up=-S[0]/np.sqrt(3)  # TetB hangs apex down; TetA is the one on top
     side=np.array([1.,-1.,0.])/np.sqrt(2)
     front=np.cross(up,side)
     r=.4
@@ -178,9 +178,9 @@ def draw(cells,edges,inside,results):
     v=-.19
     up,front=up*np.cos(v)-front*np.sin(v),front*np.cos(v)+up*np.sin(v)
     R=np.array([side,up,front]).T
-    def panel(left,title,caption):
+    def panel(left,title,caption,below=False):
         ax=fig.add_axes([left,.515,.286,.30])
-        ax.set(aspect='equal',xlim=(-1.83,1.83),ylim=(-1.39,1.93))
+        ax.set(aspect='equal',xlim=(-1.83,1.83),ylim=(-1.93,1.39) if below else (-1.39,1.93))
         ax.axis('off')
         fig.text(left+.143,.842,title,ha='center',weight='bold',color=navy,size=12)
         fig.text(left+.143,.49,caption,ha='center',color=slate,size=10)
@@ -194,8 +194,8 @@ def draw(cells,edges,inside,results):
         if len(tri)==3:
             face.add_patch(Polygon(tri@xy/8,fc=colors[np.argmax(cell.min(axis=0))],ec='white',lw=.5))
 
-    for depth,ax in [(1,panel(.356,'02    First chamber split','Four corners around an octahedral gap')),
-                     (3,panel(.674,'03    Three chamber splits','64 cells and 12 interior junctions'))]:
+    for depth,ax in [(1,panel(.356,'02    First chamber split','Four corners around an octahedral gap',True)),
+                     (3,panel(.674,'03    Three chamber splits','64 cells and 12 interior junctions',True))]:
         data=geometry(depth)[0]@S@R/(2**depth)
         for i,j in combinations(range(4),2):
             xy=(S@R)[[i,j],:2]

@@ -22,8 +22,8 @@ abbrev Address := Label × Label × Label
 
 /-- The sign vertices come from the existing half-space theorem, not a new axiom. -/
 theorem inherited_hull :
-    TetB = {p | ∃ w : Fin 4 → ℝ, (∀ a, 0 ≤ w a) ∧
-      ∑ a, w a = 1 ∧ p = ∑ a, w a • Mcol a} := TetB_eq_hull
+    TetA = {p | ∃ w : Fin 4 → ℝ, (∀ a, 0 ≤ w a) ∧
+      ∑ a, w a = 1 ∧ p = ∑ a, w a • Mcol a} := TetA_eq_hull
 
 /-- Closed medial children cover a barycentric triangle; interiors do not overlap. -/
 theorem medial_cover (a b c : ℝ) :

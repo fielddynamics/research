@@ -635,16 +635,16 @@ theorem physical_current_identity (rho v2 w2 a b c : ℝ) (e : Edge) :
 /-! ## 6. The inherited spatial realization -/
 
 theorem positive_hull :
-    HalfSpaceTwoBoundedRegions.TetB = {p | ∃ w : Fin 4 → ℝ,
-      (∀ a, 0 ≤ w a) ∧ ∑ a, w a = 1 ∧
-      p = ∑ a, w a • ForcedTetrahedralFrame.Mcol a} :=
-  HalfSpaceTwoBoundedRegions.TetB_eq_hull
-
-theorem negative_hull :
     HalfSpaceTwoBoundedRegions.TetA = {p | ∃ w : Fin 4 → ℝ,
       (∀ a, 0 ≤ w a) ∧ ∑ a, w a = 1 ∧
-      p = ∑ a, w a • (-ForcedTetrahedralFrame.Mcol a)} :=
+      p = ∑ a, w a • ForcedTetrahedralFrame.Mcol a} :=
   HalfSpaceTwoBoundedRegions.TetA_eq_hull
+
+theorem negative_hull :
+    HalfSpaceTwoBoundedRegions.TetB = {p | ∃ w : Fin 4 → ℝ,
+      (∀ a, 0 ≤ w a) ∧ ∑ a, w a = 1 ∧
+      p = ∑ a, w a • (-ForcedTetrahedralFrame.Mcol a)} :=
+  HalfSpaceTwoBoundedRegions.TetB_eq_hull
 
 theorem shared_octahedron :
     HalfSpaceTwoBoundedRegions.TetA ∩ HalfSpaceTwoBoundedRegions.TetB =

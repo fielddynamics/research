@@ -14,7 +14,7 @@ The faces could be traces of a single recursively occupied chamber. The familiar
 
 ## Geometry · A reason to start with the chamber
 
-Let $v_i$ be the four sign triples of product +1, with TetB their convex hull and TetA its inversion. The naming convention can be reversed. Write $x=\sum_i\lambda_i v_i$ with nonnegative coordinates summing to one. Since $\sum_i v_i=0$, the barycentric coordinates of $x$ in the inverted tetrahedron are $1/2-\lambda_i$. Thus
+Let $v_i$ be the four sign triples of product −1, the tips of TetB, with TetB their convex hull and TetA, the upright tetrahedron, its inversion. Write $x=\sum_i\lambda_i v_i$ with nonnegative coordinates summing to one. Since $\sum_i v_i=0$, the barycentric coordinates of $x$ in the inverted tetrahedron are $1/2-\lambda_i$. Thus
 
 $$x\in B\cap A\quad\Longleftrightarrow\quad\max_i \lambda_i\le1/2\quad (x\in B).$$
 

@@ -37,7 +37,7 @@ def test(name, condition, detail=""):
 # FACE NORMALS — the geometric source
 # ============================================================
 
-# TetA face normals as ±1 sign patterns on (x, y, z)
+# TetA inward face normals (its tips) as ±1 sign patterns on (x, y, z)
 face_normals = [
     (+1, +1, +1),  # vertex 7: Heaven (temporal)
     (+1, -1, -1),  # vertex 4: Thunder (spatial)

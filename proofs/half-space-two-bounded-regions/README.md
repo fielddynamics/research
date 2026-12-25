@@ -22,15 +22,15 @@ Each $v_a$ defines a plane, and each plane offers two sides: $v_a \le 1$ or $-v_
 
 The four numbers always add to zero: $v_1 + v_2 + v_3 + v_4 = 0$, at every point, and this is the only relation among them.
 
-**All four kept, or all four flipped: bounded.** If every $v_a \le 1$, then each $v_a$, being minus the sum of the other three, is at least $-3$, and the coordinates, $x = (v_1 + v_2)/2$ and so on, stay between $-3$ and $1$. The region is a closed solid: TetA. Flipping all four gives the second solid, TetB, which nobody defined. It is the mirror image of TetA through the origin.
+**All four the same way: bounded.** If every $-v_a \le 1$, then each $v_a$, being minus the sum of the other three, is at most $3$, and the coordinates, $x = (v_1 + v_2)/2$ and so on, stay between $-1$ and $3$. The region is a closed solid: TetA, upright, with its apex at $(1,1,1)$. Taking $v_a \le 1$ for all four gives the second solid, TetB, which nobody defined. It is the mirror image of TetA through the origin, apex down at $(-1,-1,-1)$.
 
-**Anything mixed: unbounded.** Keep the directions in a set $S$ and flip the rest, with $S$ neither empty nor everything. Walk along $\mathbf d = -\sum_{b \in S} \mathbf n_b$. Every constraint gets *easier* the further you go, so the walk never leaves the region and the region reaches infinity. This works for all fourteen mixed choices with one formula.
+**Anything mixed: unbounded.** Take $v_a \le 1$ for the directions in a set $S$ and $-v_a \le 1$ for the rest, with $S$ neither empty nor everything. Walk along $\mathbf d = -\sum_{b \in S} \mathbf n_b$. Every constraint gets *easier* the further you go, so the walk never leaves the region and the region reaches infinity. This works for all fourteen mixed choices with one formula.
 
 So exactly two of the sixteen are bounded, and they are TetA and TetB.
 
 ## What the two solids make
 
-- **They are tetrahedra.** TetA has corners $-\mathbf n_a$, TetB has corners $\mathbf n_a$, the forced frame itself.
+- **They are tetrahedra.** TetA has corners $\mathbf n_a$, the forced frame itself: $(1,1,1)$, $(1,-1,-1)$, $(-1,1,-1)$, $(-1,-1,1)$. TetB has corners $-\mathbf n_a$. **TetA is always the upright one**, and Lean proves it (`TetA_on_top`).
 - **They pass through each other.** Each corner of one pokes through exactly one face of the other.
 - **Their overlap is a regular octahedron**, $|x| + |y| + |z| \le 1$, with six corners $\pm\hat{\mathbf e}_j$ and twelve edges of length $\sqrt2$.
 - **Their union is the stellated octahedron**, Kepler's *stella octangula*.
@@ -66,7 +66,7 @@ The note keeps Letter 1's sections *Four Planes*, *The Emergent Geometry* and *S
 - an abstract and title for the standalone note, and a *Formal Verification* section;
 - the explicit bound on TetA, $|x|, |y|, |z| \le 3$;
 - the explicit escape ray for every mixed selection, which makes the letter's "the same reasoning applies" exact;
-- TetA and TetB as the tetrahedra on $-\mathbf n_a$ and $\mathbf n_a$, related by parity;
+- TetA and TetB as the tetrahedra on $\mathbf n_a$ and $-\mathbf n_a$, related by parity. The letter prints the two inequalities the other way round, $\max v_i \le 1$ for TetA; its figure and its phrase "inward normals" already have TetA upright, and this note follows them;
 - the octahedron in coordinates, $|x| + |y| + |z| \le 1$, as the hull of $\pm\hat{\mathbf e}_j$;
 - the channels defined as sets, with why they are disjoint and cover each face;
 - the reference for the frame updated to the forced tetrahedral frame;
@@ -79,7 +79,7 @@ The note keeps Letter 1's sections *Four Planes*, *The Emergent Geometry* and *S
 | [`half_space_two_bounded_regions.pdf`](half_space_two_bounded_regions.pdf) | The proof, three pages |
 | [`half_space_two_bounded_regions.tex`](half_space_two_bounded_regions.tex) | LaTeX source (IOP journal class, included) |
 | [`fig1_tetrad_frame.png`](fig1_tetrad_frame.png) | Letter 1's Figure 1: the rendering at four million points |
-| [`verify_half_space_two_bounded_regions.py`](verify_half_space_two_bounded_regions.py) | Letter 1's validation script, unchanged apart from its header: the sum rule, all sixteen regions by linear programming and by convex hulls, all fourteen mixed cases, the octahedron, the face subdivision, the channels and the inventory |
+| [`verify_half_space_two_bounded_regions.py`](verify_half_space_two_bounded_regions.py) | Letter 1's validation script, with TetA labelled as the upright tetrahedron and a check that it is: the sum rule, all sixteen regions by linear programming and by convex hulls, all fourteen mixed cases, the octahedron, the face subdivision, the channels and the inventory |
 | [`iopjournal.cls`](iopjournal.cls) | Document class, so the source builds here |
 | [`lean/HalfSpaceTwoBoundedRegions.lean`](lean/HalfSpaceTwoBoundedRegions.lean) | The Lean 4 formalisation of every mathematical statement |
 | [`lean/lakefile.toml`](lean/lakefile.toml), [`lean/lean-toolchain`](lean/lean-toolchain), [`lean/lake-manifest.json`](lean/lake-manifest.json) | Project files: Lean 4.36.0, Mathlib v4.36.0, and the forced tetrahedral frame's formalisation as a dependency |

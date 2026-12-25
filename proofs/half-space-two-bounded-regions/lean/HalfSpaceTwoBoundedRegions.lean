@@ -18,12 +18,15 @@ A Lean proof can only be wrong in its *statements*. Check these definitions agai
   `v₁ = x+y+z`, `v₂ = x−y−z`, `v₃ = −x+y−z`, `v₄ = −x−y+z`.
 * `region s = {p | ∀ a, σ_a v_a(p) ≤ 1}` with `σ_a = +1` if `s a = true`, `−1` if `false`:
   one half-space per projection, `2⁴ = 16` selections.
-* `TetA = region (all true) = {max v_a ≤ 1}`, `TetB = region (all false) = {max (−v_a) ≤ 1}`.
+* `TetA = region (all false) = {max (−v_a) ≤ 1}`, the upright tetrahedron, tips `n_a`, apex
+  `(1,1,1)`; `TetB = region (all true) = {max v_a ≤ 1}`, the inverted one. `TetA_on_top` proves it.
 * *Bounded* is Mathlib's `Bornology.IsBounded` (for the sup norm on `ℝ³`, equivalently any norm).
-* `face a`, `core a`, `corner a b`, `channel a b`: the faces of TetA and their four pieces.
+* `face a`, `core a`, `corner a b`, `channel a b`: the faces of TetB and their four pieces; parity
+  gives TetA's.
 
 Headline results: `proj_sum`, `proj_relations` (the sole relation), `classification`
 (bounded iff all signs agree), `exactly_two_bounded`, `TetA_eq_hull`, `TetB_eq_hull`,
+`TetA_on_top` (TetA is the upright one),
 `inter_eq_octahedron`, `octahedron_regular`, `inter_eq_hull_octVert`, `interpenetration`, `channels`, `inventory`,
 `three_plus_one`.
 -/
@@ -101,14 +104,16 @@ def sgn (s : Fin 4 → Bool) (a : Fin 4) : ℝ := if s a then 1 else -1
 /-- The region selected by `s`: one half-space per projection. -/
 def region (s : Fin 4 → Bool) : Set (Fin 3 → ℝ) := {p | ∀ a, sgn s a * proj a p ≤ 1}
 
-def TetA : Set (Fin 3 → ℝ) := region fun _ => true
-def TetB : Set (Fin 3 → ℝ) := region fun _ => false
+/-- **TetA**, upright: tips `n_a`, apex `(1,1,1)`. The label is fixed; see `TetA_on_top`. -/
+def TetA : Set (Fin 3 → ℝ) := region fun _ => false
+/-- **TetB**, inverted: tips `−n_a`, apex `(−1,−1,−1)`. -/
+def TetB : Set (Fin 3 → ℝ) := region fun _ => true
 
-lemma mem_TetA (p : Fin 3 → ℝ) : p ∈ TetA ↔ ∀ a, proj a p ≤ 1 := by
-  simp [TetA, region, sgn]
-
-lemma mem_TetB (p : Fin 3 → ℝ) : p ∈ TetB ↔ ∀ a, -proj a p ≤ 1 := by
+lemma mem_TetB (p : Fin 3 → ℝ) : p ∈ TetB ↔ ∀ a, proj a p ≤ 1 := by
   simp [TetB, region, sgn]
+
+lemma mem_TetA (p : Fin 3 → ℝ) : p ∈ TetA ↔ ∀ a, -proj a p ≤ 1 := by
+  simp [TetA, region, sgn]
 
 lemma sixteen : Fintype.card (Fin 4 → Bool) = 16 := by simp
 
@@ -127,10 +132,11 @@ lemma coord_of_isBounded {S : Set (Fin 3 → ℝ)} (h : IsBounded S) :
     rw [Real.norm_eq_abs] at this
     exact this.trans (hC p hp)⟩
 
-/-- TetA and TetB are bounded: the inward normals close (`Σ v_a = 0`), so each `v_a ≥ −3`. -/
-theorem TetA_bounded : IsBounded TetA := by
+/-- TetA and TetB are bounded: the inward normals close (`Σ v_a = 0`), so on TetB each
+`v_a ≥ −3`, and on TetA each `v_a ≤ 3`. -/
+theorem TetB_bounded : IsBounded TetB := by
   refine isBounded_of_coord 3 (by norm_num) fun p hp => ?_
-  rw [mem_TetA] at hp
+  rw [mem_TetB] at hp
   have hs := proj_sum p
   rw [Fin.sum_univ_four] at hs
   have h0 := hp 0; have h1 := hp 1; have h2 := hp 2; have h3 := hp 3
@@ -139,9 +145,9 @@ theorem TetA_bounded : IsBounded TetA := by
   fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, c0, c1, c2] <;>
     constructor <;> linarith
 
-theorem TetB_bounded : IsBounded TetB := by
+theorem TetA_bounded : IsBounded TetA := by
   refine isBounded_of_coord 3 (by norm_num) fun p hp => ?_
-  rw [mem_TetB] at hp
+  rw [mem_TetA] at hp
   have hs := proj_sum p
   rw [Fin.sum_univ_four] at hs
   have h0 := hp 0; have h1 := hp 1; have h2 := hp 2; have h3 := hp 3
@@ -207,7 +213,8 @@ theorem mixed_unbounded (s : Fin 4 → Bool) (hT : ∃ a, s a = true) (hF : ∃ 
   have : 1 ≤ |proj a d| := by rw [abs_of_neg (by linarith)]; linarith
   nlinarith [le_abs_self C]
 
-/-- **Classification.** A region is bounded iff all four signs agree: TetA or TetB. -/
+/-- **Classification.** A region is bounded iff all four signs agree: TetB (all kept) or TetA (all
+flipped). -/
 theorem classification (s : Fin 4 → Bool) :
     IsBounded (region s) ↔ (∀ a, s a = true) ∨ (∀ a, s a = false) := by
   constructor
@@ -218,9 +225,9 @@ theorem classification (s : Fin 4 → Bool) :
     exact mixed_unbounded s ⟨b, by simpa using hb⟩ ⟨a, by simpa using ha⟩ hB
   · rintro (h | h)
     · have : s = fun _ => true := funext h
-      rw [this]; exact TetA_bounded
-    · have : s = fun _ => false := funext h
       rw [this]; exact TetB_bounded
+    · have : s = fun _ => false := funext h
+      rw [this]; exact TetA_bounded
 
 open Classical in
 /-- **Exactly two of the sixteen regions are bounded**, and they are TetA and TetB. -/
@@ -248,7 +255,7 @@ theorem exactly_two_bounded :
 
 /-! ## TetA and TetB as tetrahedra -/
 
-lemma reconstruct (p : Fin 3 → ℝ) :
+lemma reconstructB (p : Fin 3 → ℝ) :
     p = ∑ a, ((1 - proj a p) / 4) • (-Mcol a) := by
   obtain ⟨h0, h1, h2, h3⟩ := proj_formulas p
   funext i
@@ -256,7 +263,7 @@ lemma reconstruct (p : Fin 3 → ℝ) :
     h1, h2, h3]
   fin_cases i <;> simp [Mcol, Mmat] <;> ring
 
-lemma reconstructB (p : Fin 3 → ℝ) :
+lemma reconstruct (p : Fin 3 → ℝ) :
     p = ∑ a, ((1 + proj a p) / 4) • Mcol a := by
   obtain ⟨h0, h1, h2, h3⟩ := proj_formulas p
   funext i
@@ -267,15 +274,15 @@ lemma proj_sum_smul (b : Fin 4) (w : Fin 4 → ℝ) (u : Fin 4 → Fin 3 → ℝ
     proj b (∑ a, w a • u a) = ∑ a, w a * proj b (u a) := by
   simp only [proj, dotProduct_sum, dotProduct_smul, smul_eq_mul]
 
-/-- **TetA is the tetrahedron with vertices `−n_a`** (the parity image of the forced frame):
+/-- **TetB is the tetrahedron with vertices `−n_a`** (the parity image of the forced frame):
 its points are exactly the convex combinations of the four vertices. -/
-theorem TetA_eq_hull :
-    TetA = {p | ∃ w : Fin 4 → ℝ, (∀ a, 0 ≤ w a) ∧ ∑ a, w a = 1 ∧ p = ∑ a, w a • (-Mcol a)} := by
+theorem TetB_eq_hull :
+    TetB = {p | ∃ w : Fin 4 → ℝ, (∀ a, 0 ≤ w a) ∧ ∑ a, w a = 1 ∧ p = ∑ a, w a • (-Mcol a)} := by
   ext p
-  rw [mem_TetA]
+  rw [mem_TetB]
   constructor
   · intro hp
-    refine ⟨fun a => (1 - proj a p) / 4, fun a => by linarith [hp a], ?_, reconstruct p⟩
+    refine ⟨fun a => (1 - proj a p) / 4, fun a => by linarith [hp a], ?_, reconstructB p⟩
     have hs := proj_sum p
     rw [Fin.sum_univ_four] at hs ⊢; linarith
   · rintro ⟨w, hw, hsum, rfl⟩ b
@@ -285,14 +292,14 @@ theorem TetA_eq_hull :
     have := hw 0; have := hw 1; have := hw 2; have := hw 3
     fin_cases b <;> simp <;> linarith
 
-/-- **TetB is the tetrahedron with vertices `n_a`**, the columns of the forced frame `M`. -/
-theorem TetB_eq_hull :
-    TetB = {p | ∃ w : Fin 4 → ℝ, (∀ a, 0 ≤ w a) ∧ ∑ a, w a = 1 ∧ p = ∑ a, w a • Mcol a} := by
+/-- **TetA is the tetrahedron with vertices `n_a`**, the columns of the forced frame `M`. -/
+theorem TetA_eq_hull :
+    TetA = {p | ∃ w : Fin 4 → ℝ, (∀ a, 0 ≤ w a) ∧ ∑ a, w a = 1 ∧ p = ∑ a, w a • Mcol a} := by
   ext p
-  rw [mem_TetB]
+  rw [mem_TetA]
   constructor
   · intro hp
-    refine ⟨fun a => (1 + proj a p) / 4, fun a => by linarith [hp a], ?_, reconstructB p⟩
+    refine ⟨fun a => (1 + proj a p) / 4, fun a => by linarith [hp a], ?_, reconstruct p⟩
     have hs := proj_sum p
     rw [Fin.sum_univ_four] at hs ⊢; linarith
   · rintro ⟨w, hw, hsum, rfl⟩ b
@@ -302,14 +309,24 @@ theorem TetB_eq_hull :
     have := hw 0; have := hw 1; have := hw 2; have := hw 3
     fin_cases b <;> simp <;> linarith
 
+/-- **TetA is on top.** The apex `n₁ = (1,1,1)` lies in TetA and not in TetB. Exchanging the two
+labels makes this false, so the build fails. -/
+theorem TetA_on_top : (∀ i, Mcol 0 i = 1) ∧ Mcol 0 ∈ TetA ∧ Mcol 0 ∉ TetB := by
+  refine ⟨fun i => ?_, (mem_TetA _).mpr fun a => ?_, fun h => ?_⟩
+  · fin_cases i <;> simp [Mcol, Mmat]
+  · rw [proj_Mcol]; split_ifs <;> norm_num
+  · have h0 := (mem_TetB _).mp h 0
+    rw [proj_Mcol] at h0
+    norm_num at h0
+
 /-- TetB is the image of TetA under spatial parity `p → −p`. -/
 theorem TetB_eq_neg_TetA : TetB = {p | -p ∈ TetA} := by
-  ext p; simp [mem_TetA, mem_TetB, proj_neg]
+  ext p; simp [mem_TetB, mem_TetA, proj_neg]
 
 /-! ## Interpenetration and the octahedral core -/
 
-/-- **Interpenetration.** Each vertex `n_a` of TetB lies beyond exactly one face of TetA, the face
-`v_a = 1`, and each vertex `−n_a` of TetA beyond exactly one face of TetB. -/
+/-- **Interpenetration.** Each vertex `n_a` of TetA lies beyond exactly one face of TetB, the face
+`v_a = 1`, and each vertex `−n_a` of TetB beyond exactly one face of TetA. -/
 theorem interpenetration (a b : Fin 4) :
     (1 < proj b (Mcol a) ↔ b = a) ∧ (1 < -proj b (-Mcol a) ↔ b = a) := by
   rw [proj_neg, neg_neg, proj_Mcol]
@@ -321,10 +338,10 @@ theorem inter_eq_octahedron :
       TetA ∩ TetB = {p | |p 0| + |p 1| + |p 2| ≤ 1} := by
   have h1 : TetA ∩ TetB = {p | ∀ a, |proj a p| ≤ 1} := by
     ext p
-    simp only [Set.mem_inter_iff, mem_TetA, mem_TetB, Set.mem_ofPred_eq, abs_le]
+    simp only [Set.mem_inter_iff, mem_TetB, mem_TetA, Set.mem_ofPred_eq, abs_le]
     constructor
-    · rintro ⟨hA, hB⟩ a; exact ⟨by linarith [hB a], hA a⟩
-    · intro h; exact ⟨fun a => (h a).2, fun a => by linarith [(h a).1]⟩
+    · rintro ⟨hA, hB⟩ a; exact ⟨by linarith [hA a], hB a⟩
+    · intro h; exact ⟨fun a => by linarith [(h a).1], fun a => (h a).2⟩
   refine ⟨h1, ?_⟩
   rw [h1]
   ext p
@@ -403,13 +420,13 @@ theorem inter_eq_hull_octVert :
 
 /-! ## The sixteen boundary channels -/
 
-/-- Face `a` of TetA: the points of TetA with `v_a = 1`. -/
-def face (a : Fin 4) : Set (Fin 3 → ℝ) := {p | p ∈ TetA ∧ proj a p = 1}
+/-- Face `a` of TetB: the points of TetB with `v_a = 1`. -/
+def face (a : Fin 4) : Set (Fin 3 → ℝ) := {p | p ∈ TetB ∧ proj a p = 1}
 
-/-- The central core of face `a`: the part inside TetB. -/
-def core (a : Fin 4) : Set (Fin 3 → ℝ) := face a ∩ TetB
+/-- The central core of face `a`: the part inside TetA. -/
+def core (a : Fin 4) : Set (Fin 3 → ℝ) := face a ∩ TetA
 
-/-- Corner `b` of face `a`: the part beyond TetB's face `−v_b = 1`. -/
+/-- Corner `b` of face `a`: the part beyond TetA's face `−v_b = 1`. -/
 def corner (a b : Fin 4) : Set (Fin 3 → ℝ) := {p | p ∈ face a ∧ 1 < -proj b p}
 
 /-- Channel `(a, b)`: the core of face `a` if `b = a`, otherwise its corner `b`. -/
@@ -422,11 +439,11 @@ lemma convex_halfspace_le (a : Fin 4) (σ : ℝ) : Convex ℝ {p : Fin 3 → ℝ
 
 lemma convex_face (a : Fin 4) : Convex ℝ (face a) := by
   intro x hx y hy s t hs ht hst
-  simp only [face, Set.mem_ofPred_eq, mem_TetA, proj_add, proj_smul] at hx hy ⊢
+  simp only [face, Set.mem_ofPred_eq, mem_TetB, proj_add, proj_smul] at hx hy ⊢
   refine ⟨fun c => ?_, by rw [hx.2, hy.2]; linarith⟩
   nlinarith [hx.1 c, hy.1 c]
 
-/-- **The sixteen channels.** For each face `a` of TetA: the face is the union of its four
+/-- **The sixteen channels.** For each face `a` of TetB: the face is the union of its four
 channels (one core, three corners), the channels are pairwise disjoint, each is non-empty, and
 each is convex. With four faces this gives `4 × 4 = 16` channels. -/
 theorem channels :
@@ -440,9 +457,9 @@ theorem channels :
     simp only [Set.mem_iUnion]
     constructor
     · intro hp
-      by_cases hB : p ∈ TetB
+      by_cases hB : p ∈ TetA
       · exact ⟨a, by simp [channel, core, hp, hB]⟩
-      · rw [mem_TetB] at hB; push Not at hB
+      · rw [mem_TetA] at hB; push Not at hB
         obtain ⟨b, hb⟩ := hB
         have hba : b ≠ a := by
           intro h; rw [h, hp.2] at hb; norm_num at hb
@@ -457,15 +474,15 @@ theorem channels :
       unfold channel at hpb; split_ifs at hpb
       · exact hpb.1
       · exact hpb.1
-    have hA := (mem_TetA p).mp hface.1
+    have hA := (mem_TetB p).mp hface.1
     have hs := proj_sum p
     rw [Fin.sum_univ_four] at hs
     have ha := hface.2
     unfold channel at hpb hpc
     split_ifs at hpb hpc with h1 h2 h2
     · exact hbc (h1.trans h2.symm)
-    · have := (mem_TetB p).mp hpb.2 c; linarith [hpc.2]
-    · have := (mem_TetB p).mp hpc.2 b; linarith [hpb.2]
+    · have := (mem_TetA p).mp hpb.2 c; linarith [hpc.2]
+    · have := (mem_TetA p).mp hpc.2 b; linarith [hpb.2]
     · have hb := hpb.2; have hc := hpc.2
       have a0 := hA 0; have a1 := hA 1; have a2 := hA 2; have a3 := hA 3
       clear hpb hpc hface
@@ -473,17 +490,17 @@ theorem channels :
   · by_cases h : b = a
     · refine ⟨(1 / 3 : ℝ) • Mcol a, ?_⟩
       simp only [channel, h, ite_true, core, face, Set.mem_inter_iff, Set.mem_ofPred_eq,
-        mem_TetA, mem_TetB, proj_smul, proj_Mcol]
+        mem_TetB, mem_TetA, proj_smul, proj_Mcol]
       refine ⟨⟨fun c => ?_, by simp⟩, fun c => ?_⟩ <;> split_ifs <;> norm_num
     · refine ⟨-Mcol b, ?_⟩
-      simp only [channel, h, ite_false, corner, face, Set.mem_ofPred_eq, mem_TetA, proj_neg,
+      simp only [channel, h, ite_false, corner, face, Set.mem_ofPred_eq, mem_TetB, proj_neg,
         proj_Mcol]
       refine ⟨⟨fun c => ?_, by simp [Ne.symm h]⟩, by simp⟩
       split_ifs <;> norm_num
   · unfold channel
     split_ifs
-    · have hB : TetB = ⋂ c, {p : Fin 3 → ℝ | (-1) * proj c p ≤ 1} := by
-        ext p; simp [mem_TetB]
+    · have hB : TetA = ⋂ c, {p : Fin 3 → ℝ | (-1) * proj c p ≤ 1} := by
+        ext p; simp [mem_TetA]
       rw [core, hB]
       exact (convex_face a).inter (convex_iInter fun c => convex_halfspace_le c (-1))
     · intro x hx y hy s t hs ht hst
@@ -506,56 +523,57 @@ open Classical in
 edges and `2K = 8` faces; with `K² = 16` channels, `V + E + F = 2K + KD + 2K = K(D+4) = 28` and
 `V − E + F = 4`, twice the Euler characteristic of a sphere. -/
 theorem inventory :
-    let vA : Finset (Fin 3 → ℝ) := Finset.univ.image fun a => -Mcol a
-    let vB : Finset (Fin 3 → ℝ) := Finset.univ.image Mcol
-    vA.card = 4 ∧ vB.card = 4 ∧ Disjoint vA vB ∧ (vA ∪ vB).card = 2 ^ 3 ∧
-      (vA.powersetCard 2 ∪ vB.powersetCard 2).card = 4 * 3 ∧
-      (vA.powersetCard 3 ∪ vB.powersetCard 3).card = 2 * 4 ∧
+    let vB : Finset (Fin 3 → ℝ) := Finset.univ.image fun a => -Mcol a
+    let vA : Finset (Fin 3 → ℝ) := Finset.univ.image Mcol
+    vB.card = 4 ∧ vA.card = 4 ∧ Disjoint vB vA ∧ (vB ∪ vA).card = 2 ^ 3 ∧
+      (vB.powersetCard 2 ∪ vA.powersetCard 2).card = 4 * 3 ∧
+      (vB.powersetCard 3 ∪ vA.powersetCard 3).card = 2 * 4 ∧
       Fintype.card (Fin 4 × Fin 4) = 4 ^ 2 ∧
       8 + 12 + 8 = 4 * (3 + 4) ∧ (8 : ℤ) - 12 + 8 = 2 * 2 := by
-  intro vA vB
-  have hinjB : Function.Injective Mcol := by
+  intro vB vA
+  have hinjA : Function.Injective Mcol := by
     intro a b h
     have := proj_Mcol a b
     rw [h, proj_Mcol] at this
     by_contra hne
     simp [Ne.symm hne] at this; norm_num at this
-  have hinjA : Function.Injective fun a => -Mcol a := fun a b h => hinjB (neg_injective h)
-  have hcA : vA.card = 4 := by
-    simp only [vA]; rw [Finset.card_image_of_injective _ hinjA]; simp
+  have hinjB : Function.Injective fun a => -Mcol a := fun a b h => hinjA (neg_injective h)
   have hcB : vB.card = 4 := by
     simp only [vB]; rw [Finset.card_image_of_injective _ hinjB]; simp
-  have hdisj : Disjoint vA vB := by
+  have hcA : vA.card = 4 := by
+    simp only [vA]; rw [Finset.card_image_of_injective _ hinjA]; simp
+  have hdisj : Disjoint vB vA := by
     rw [Finset.disjoint_left]
     intro x hx hx'
-    simp only [vA, vB, Finset.mem_image, Finset.mem_univ, true_and] at hx hx'
+    simp only [vB, vA, Finset.mem_image, Finset.mem_univ, true_and] at hx hx'
     obtain ⟨a, rfl⟩ := hx; obtain ⟨b, hb⟩ := hx'
     have := proj_Mcol b a
     rw [hb, proj_neg, proj_Mcol] at this
     split_ifs at this <;> norm_num at this
-  have hpow : ∀ k, Disjoint (vA.powersetCard k) (vB.powersetCard k) ∨ k = 0 := by
+  have hpow : ∀ k, Disjoint (vB.powersetCard k) (vA.powersetCard k) ∨ k = 0 := by
     intro k
     by_cases hk : k = 0
     · right; exact hk
     · left
       rw [Finset.disjoint_left]
-      intro S hSA hSB
-      rw [Finset.mem_powersetCard] at hSA hSB
+      intro S hSB hSA
+      rw [Finset.mem_powersetCard] at hSB hSA
       obtain ⟨x, hx⟩ : S.Nonempty := Finset.card_pos.mp (by omega)
-      exact Finset.disjoint_left.mp hdisj (hSA.1 hx) (hSB.1 hx)
-  refine ⟨hcA, hcB, hdisj, ?_, ?_, ?_, by simp, by norm_num, by norm_num⟩
-  · rw [Finset.card_union_of_disjoint hdisj, hcA, hcB]; norm_num
+      exact Finset.disjoint_left.mp hdisj (hSB.1 hx) (hSA.1 hx)
+  refine ⟨hcB, hcA, hdisj, ?_, ?_, ?_, by simp, by norm_num, by norm_num⟩
+  · rw [Finset.card_union_of_disjoint hdisj, hcB, hcA]; norm_num
   · rcases hpow 2 with h | h
     · rw [Finset.card_union_of_disjoint h, Finset.card_powersetCard, Finset.card_powersetCard,
-        hcA, hcB]; rfl
+        hcB, hcA]; rfl
     · norm_num at h
   · rcases hpow 3 with h | h
     · rw [Finset.card_union_of_disjoint h, Finset.card_powersetCard, Finset.card_powersetCard,
-        hcA, hcB]; rfl
+        hcB, hcA]; rfl
     · norm_num at h
 
-/-- **The 3 + 1 pattern.** Of TetA's four face normals `n_a`, one has uniform signs `(+,+,+)` and
-three have mixed signs; TetB's normals `−n_a` carry the same pattern with `(−,−,−)`. -/
+/-- **The 3 + 1 pattern.** Of TetA's four inward face normals `n_a`, one has uniform signs
+`(+,+,+)` and three have mixed signs; TetB's inward normals `−n_a` carry the same pattern with
+`(−,−,−)`. -/
 theorem three_plus_one :
     (∀ i, Mcol 0 i = 1) ∧ (∀ a, a ≠ 0 → ∃ i j, Mcol a i ≠ Mcol a j) ∧
       (∀ i, (-Mcol 0) i = -1) := by
@@ -572,9 +590,10 @@ theorem three_plus_one :
 #print axioms HalfSpaceTwoBoundedRegions.proj_relations
 #print axioms HalfSpaceTwoBoundedRegions.classification
 #print axioms HalfSpaceTwoBoundedRegions.exactly_two_bounded
-#print axioms HalfSpaceTwoBoundedRegions.TetA_eq_hull
 #print axioms HalfSpaceTwoBoundedRegions.TetB_eq_hull
+#print axioms HalfSpaceTwoBoundedRegions.TetA_eq_hull
 #print axioms HalfSpaceTwoBoundedRegions.TetB_eq_neg_TetA
+#print axioms HalfSpaceTwoBoundedRegions.TetA_on_top
 #print axioms HalfSpaceTwoBoundedRegions.interpenetration
 #print axioms HalfSpaceTwoBoundedRegions.inter_eq_octahedron
 #print axioms HalfSpaceTwoBoundedRegions.octahedron_regular

@@ -161,7 +161,7 @@ The Naming section, glossary and usage rules in `llms.txt` (loaded above) govern
 
 Conventions the sources do not settle in one place:
 
-- **TetA/TetB convention.** Always state it: "TetA (outward normals (+++), ...)" or "TetA (vertices (+++), ...)". Letters 1–2 use outward normals; Paper IX, GRAM and Paper C use vertices. The pair is the same; the label is flipped. Proofs 24–25 use ± for the two solids to avoid this.
+- **TetA is always on top.** TetA is the upright tetrahedron: tips (1,1,1), (1,−1,−1), (−1,1,−1), (−1,−1,1), xyz = +1, apex (1,1,1), region max(−vᵢ) ≤ 1. TetB is its inversion: xyz = −1, apex (−1,−1,−1), region max(vᵢ) ≤ 1. The directions vᵢ are TetA's tips and its *inward* face normals. There is no second labelling: never define, plot or prove it the other way. `python3 scripts/check_tetrad_labels.py` rejects a reversed label and CI runs it; Lean proves it (`TetA_on_top` in the half-space proof). Letter 1 (with the copy of it kept in Letter 3's `research/` folder) and Papers VIII and IX print the two inequalities reversed; do not copy them, and do not edit them without the author's instruction.
 - **Three spatial legs, not four.** A tetrad has one time leg and three spatial legs. The four tetrahedral directions vᵢ are derived from them; they are not legs.
 - **Frame operations stay distinct:** P (spatial parity) ≠ τ (index exchange) ≠ odd permutations of legs (sgn) ≠ total inversion PT. The G-null-rotation proof uses PT for TetB on the vector block; `llms.txt` and the scheme proof use P. This is **open**: do not resolve it either way.
 - **Closure has three meanings:** frame closure Σvᵢ = 0; field closure (both roots active); the node's closure rule.

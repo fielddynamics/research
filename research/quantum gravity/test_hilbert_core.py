@@ -34,7 +34,7 @@ def record(claim, passed):
 # SETUP: Face normals from Letter 1 / Scheme Proof
 # ============================================================
 
-# TetA face normals (from the scheme proof Eq. 2)
+# TetA inward face normals, its tips (from the scheme proof Eq. 2)
 tetA = np.array([
     [+1, +1, +1],   # temporal face (uniform sign)
     [+1, -1, -1],   # spatial face 1
@@ -42,7 +42,7 @@ tetA = np.array([
     [-1, -1, +1],   # spatial face 3
 ], dtype=float)
 
-# TetB face normals (from the scheme proof Eq. 3)
+# TetB inward face normals, its tips (from the scheme proof Eq. 3)
 tetB = np.array([
     [-1, -1, -1],   # temporal face (uniform sign)
     [-1, +1, +1],   # spatial face 1

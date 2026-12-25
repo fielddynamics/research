@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Formalisation** | [`lean/HalfSpaceTwoBoundedRegions.lean`](lean/HalfSpaceTwoBoundedRegions.lean), 586 lines, Lean 4.36.0 + Mathlib v4.36.0 |
+| **Formalisation** | [`lean/HalfSpaceTwoBoundedRegions.lean`](lean/HalfSpaceTwoBoundedRegions.lean), 605 lines, Lean 4.36.0 + Mathlib v4.36.0 |
 | **Depends on** | [`../forced-tetrahedral-frame/lean/`](../forced-tetrahedral-frame/lean/) (imported, not copied): the four directions are the columns `Mcol a` of its matrix `M` |
 | **Build** | 0 errors · 0 warnings · no `sorry` / `admit` / custom `axiom` / `native_decide` |
-| **Axioms** | All 14 `#print axioms` checks report only `propext`, `Classical.choice`, `Quot.sound` |
+| **Axioms** | All 15 `#print axioms` checks should report only `propext`, `Classical.choice`, `Quot.sound` |
 | **Reproduce** | `cd lean && lake exe cache get && lake build` |
 | **CI** | `.github/workflows/lean-half-space-two-bounded-regions.yml`, on every change to this proof or the one it imports |
 
@@ -19,10 +19,11 @@ A Lean proof can only be wrong in its statements, so these are what a referee sh
 |---|---|
 | `proj a p = Mcol a ⬝ᵥ p`; `proj_formulas` | `v_a`; the four formulas `x+y+z`, `x−y−z`, `−x+y−z`, `−x−y+z` |
 | `sgn s a` (`+1` if `s a`, else `−1`); `region s = {p ∣ ∀ a, sgn s a · v_a(p) ≤ 1}`, `s : Fin 4 → Bool` | one half-space per projection; the `2⁴ = 16` selections (`sixteen`) |
-| `TetA = region (all true)`, `TetB = region (all false)`; `mem_TetA`, `mem_TetB` | `max v_a ≤ 1`, `max (−v_a) ≤ 1` |
+| `TetA = region (all false)`; `mem_TetA` | `max (−v_a) ≤ 1`, upright, apex `(1,1,1)` |
+| `TetB = region (all true)`; `mem_TetB` | `max v_a ≤ 1`, inverted, apex `(−1,−1,−1)` |
 | `Bornology.IsBounded` (Mathlib) | bounded |
 | `octVert (j, b) = ±ê_j` | the octahedron's six vertices |
-| `face a = TetA ∩ {v_a = 1}`; `core a = face a ∩ TetB`; `corner a b = face a ∩ {−v_b > 1}`; `channel a b` (core if `b = a`, else corner) | the faces of TetA and their `3 + 1` pieces |
+| `face a = TetB ∩ {v_a = 1}`; `core a = face a ∩ TetA`; `corner a b = face a ∩ {−v_b > 1}`; `channel a b` (core if `b = a`, else corner) | the faces of TetB and their `3 + 1` pieces; parity gives TetA's |
 
 ## 2. Statements
 
@@ -33,12 +34,13 @@ A Lean proof can only be wrong in its statements, so these are what a referee sh
 | TetA and TetB are bounded | `TetA_bounded`, `TetB_bounded` | Explicit bound `|x|, |y|, |z| ≤ 3` |
 | Every mixed selection is unbounded | `mixed_direction`, `mixed_unbounded` | All 14 cases, ray `t·d`, `d = −Σ_{b∈S} n_b` |
 | Exactly two of sixteen are bounded | `classification`, `exactly_two_bounded` | Bounded ⇔ all signs agree; the bounded set is `{TetA, TetB}`, of size 2 |
-| TetA, TetB are tetrahedra; TetB is TetA reversed | `TetA_eq_hull`, `TetB_eq_hull`, `TetB_eq_neg_TetA` | Vertices `−n_a` and `n_a`, weights `(1 ∓ v_a)/4` |
+| TetA, TetB are tetrahedra; TetB is TetA reversed | `TetA_eq_hull`, `TetB_eq_hull`, `TetB_eq_neg_TetA` | Vertices `n_a` and `−n_a`, weights `(1 ± v_a)/4` |
+| TetA is the upright one | `TetA_on_top` | The apex `n_1 = (1,1,1)` lies in TetA and not in TetB, so exchanging the two labels breaks the build |
 | Each vertex passes through a face of the other | `interpenetration` | Through exactly one face, the opposite one |
 | Intersection `{|v_i| ≤ 1}` is a regular octahedron | `inter_eq_octahedron`, `inter_eq_hull_octVert`, `octahedron_regular` | `= {|x|+|y|+|z| ≤ 1}` `=` hull of `±ê_j`; edges between non-opposite vertices have squared length 2, and there are 12 of them (24 ordered pairs) |
 | `4 × 4 = 16` channels | `channels` | Per face: the four channels cover it, are pairwise disjoint, non-empty and convex |
 | Structural inventory | `inventory` | 8 distinct vertices `= 2³`, `12 = 4·3` edges, `8 = 2·4` faces, `16 = 4²`, `28 = 4(4+3)`, `V − E + F = 4` |
-| `3 + 1` face-normal pattern | `three_plus_one` | One normal `(+,+,+)`, three mixed; TetB's uniform normal is `(−,−,−)` |
+| `3 + 1` face-normal pattern | `three_plus_one` | Inward normals of TetA: one `(+,+,+)`, three mixed; TetB's uniform inward normal is `(−,−,−)` |
 
 ## 3. Notes for a referee
 

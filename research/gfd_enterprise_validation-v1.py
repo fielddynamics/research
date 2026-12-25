@@ -1722,7 +1722,7 @@ def validate_complete_derivation_chain():
     assert K == D + 1 == 4
     assert len(TET_A) == len(TET_B) == K
 
-    # Step 3: The tetrahedron face normals are the TetA vertices
+    # Step 3: The tetrahedron's inward face normals are the TetA vertices
     normals = [(+1, +1, +1), (+1, -1, -1), (-1, +1, -1), (-1, -1, +1)]
     computed_A = set()
     for sx, sy, sz in normals:

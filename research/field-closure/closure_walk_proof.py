@@ -47,7 +47,7 @@ BACKGROUND:
     octahedron. Their intersection (the region inside both) is the Field
     Origin at the center of the cube.
 
-    The four face normals of TetA, expressed as sign patterns on the three
+    The four inward face normals of TetA, expressed as sign patterns on the three
     spatial axes (x, y, z), are:
 
         v1 = +x + y + z = (+,+,+) = 111 = vertex 7 (Heaven)

@@ -22,8 +22,8 @@ Take the eight cube corners $\mathbf s\in\{-1,+1\}^3$ with 3-bit addresses $000$
 
 | Chamber | Addresses | Corners |
 |---|---|---|
-| TetA | 1, 2, 4, 7 (odd popcount) | one parity class |
-| TetB | 0, 3, 5, 6 (even popcount) | the other |
+| TetA, upright | 1, 2, 4, 7 (odd popcount) | $s_xs_ys_z=+1$, apex $(1,1,1)$ |
+| TetB, inverted | 0, 3, 5, 6 (even popcount) | $s_xs_ys_z=-1$, apex $(-1,-1,-1)$ |
 
 Within each set every pair of corners differs in exactly two bits, so every pair has dot product $-1$ and separation $2\sqrt2$. Both tetrahedra are regular, they share no corner, edge or face, and inversion $\mathbf s\mapsto-\mathbf s$ (address $v\mapsto7-v$) exchanges them. The Gram proof sharpens this. The two roots differ by a unique orthogonal map, $-I$, so the symmetry of the compound is $\mathrm{Sym}(\mathrm{TetA})\times\{\pm I\}$. Self-coupling data are root-blind, while cross-coupling reverses every sign.
 

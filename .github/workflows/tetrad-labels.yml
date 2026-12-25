@@ -1,0 +1,18 @@
+name: TetA is on top
+
+# Fails if any text, script or Lean source labels the two tetrahedra the wrong way up.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Reject a reversed TetA or TetB label
+        run: python3 scripts/check_tetrad_labels.py

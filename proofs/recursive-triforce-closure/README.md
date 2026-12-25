@@ -17,7 +17,7 @@ The preceding geometric proofs establish that the spatial realization of the tet
 
 ## Setting and conventions
 
-Let I={0,1,2,3} and s_i be the four sign vectors (1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1). The two solids are conv(S) and conv(-S). We work with either chamber, naming a face by its omitted vertex i, and pair it with the inverted face in the other chamber. The half-space proof uses the opposite convention for the name TetA; the results below are invariant under exchanging those names. Pairing two surfaces is an address quotient, not a claim that their field values agree. The overlap is the octahedron conv(±e_1,±e_2,±e_3). These inputs should be imported from the existing formal geometry, rather than reintroduced as independent axioms.
+Let I={0,1,2,3} and s_i be the four sign vectors (1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1). The two solids are conv(S) and conv(-S). We work with either chamber, naming a face by its omitted vertex i, and pair it with the inverted face in the other chamber. As in the half-space proof, conv(S) is TetA, the upright tetrahedron, and conv(-S) is TetB. Pairing two surfaces is an address quotient, not a claim that their field values agree. The overlap is the octahedron conv(±e_1,±e_2,±e_3). These inputs should be imported from the existing formal geometry, rather than reintroduced as independent axioms.
 
 The label i on a child denotes the central child; each label j≠i denotes the corner child at parent vertex j. Every child's corner labels are transported from the parent by its own affine similarity. This is important: the actual geometric action on the third index must be proved, not stipulated.
 

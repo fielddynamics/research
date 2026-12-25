@@ -24,7 +24,7 @@ How many channels connect a field object to the field around it? The [mountain-s
 - **one temporal channel:** its clock rate, the lapse;
 - **three spatial channels:** its free fall, the host field's three components.
 
-These are the tetrad's four ports, one time leg and three space legs. Every finer coupling, starting with the tide, is suppressed by $(s/r_J)^3$. The 1 + 3 count holds for any smooth host field. The tetrahedral content is in how the ports are read: sampling the host at the envelope's four face directions gives the clock port and the free-fall port, with a small chiral tidal leak of opposite sign for TetA and TetB. The stellated octahedron, both chambers together, cancels that leak. The original page's "$k=4$ organisation" is therefore more than a count: it is the number of leading boundary channels, derived from the action.
+These are the tetrad's four ports, one time leg and three space legs. Every finer coupling, starting with the tide, is suppressed by $(s/r_J)^3$. The 1 + 3 count holds for any smooth host field. The tetrahedral content is in how the ports are read: sampling the host at the four tips of the envelope's tetrahedron gives the clock port and the free-fall port, with a small chiral tidal leak of opposite sign for TetA and TetB. The stellated octahedron, both chambers together, cancels that leak. The original page's "$k=4$ organisation" is therefore more than a count: it is the number of leading boundary channels, derived from the action.
 
 ## A four-bond mesh and its continuum limit
 

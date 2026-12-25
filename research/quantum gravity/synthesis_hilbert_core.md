@@ -47,8 +47,8 @@ and four to TetB. The scheme proof (supplementary to Letter 1)
 establishes that each tetrahedron carries a 3+1 decomposition:
 one face normal has uniform sign and three have mixed signs.
 
-The face normals, expressed as sign patterns on the three
-spatial axes, are:
+The inward face normals, which point at each tetrahedron's
+own tips, expressed as sign patterns on the three spatial axes, are:
 
 **TetA:**
 - Temporal: (+, +, +) — all three components positive
