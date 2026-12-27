@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr,xcolor,graphicx}
+\usepackage[paperwidth=7.25in,paperheight=10in,left=.65in,right=.65in,top=.78in,bottom=.76in,headheight=22pt,headsep=12pt,footskip=25pt]{geometry}
+\definecolor{sea}{HTML}{006560}
+\definecolor{ink}{HTML}{12344A}
+\definecolor{rust}{HTML}{9B4628}
+\definecolor{stone}{HTML}{435F6C}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={One vortex, two outlet readings},pdfauthor={GFD research review}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea}GRAVITY FIELD DYNAMICS}
+\fancyhead[R]{\sffamily\small\color{ink}Research note \quad / \quad Throat dynamics}
+\fancyfoot[L]{\sffamily\footnotesize\color{stone}FIELD ORIGIN AND TRANSPORT \quad / \quad 17 DECEMBER 2026}
+\fancyfoot[R]{\sffamily\footnotesize\color{ink}\thepage\ / 6}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hero}[2]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\sectional}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\edit}[1]{\par\smallskip{\sffamily\bfseries\color{rust}#1\par}\nopagebreak}
+\newcommand{\repl}[1]{\par\begingroup\leftskip=12pt\rightskip=9pt\color{ink}\emph{#1}\par\endgroup}
+\newcommand{\source}[1]{\par\smallskip{\small\sffamily\color{stone}#1\par}}
+\newcommand{\gA}{g_{\mathrm A}}
+\newcommand{\gB}{g_{\mathrm B}}
+\raggedbottom
+\emergencystretch=1em
+\begin{document}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\byline}[1]{{\sffamily\bfseries\small\color{rust}#1\par}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/blob/28fdf13f0e628c083af5ab0177cfa37f6b267841/#1}{#2}}
+\newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{results/#1.pdf}\par}
+\newcommand{\pol}{\boldsymbol o}
+\newcommand{\pa}{\boldsymbol p_A}
+\newcommand{\pb}{\boldsymbol p_B}
+\newcommand{\orig}[1]{\repo{research/hadamard-null-cone-vortex-flywheel/OPEN_THROAT.md}{#1}}
+\newcommand{\cell}[1]{\repo{research/gravity/paired-core/native_cell.py}{#1}}
+\newcommand{\study}[1]{\repo{research/gravity/native-transfer/README.md}{#1}}
+\newcommand{\tr}{\mathcal T}
+\hero{1}{Can we tell which way the vortex flows?}
+\byline{FIELD ORIGIN \quad / \quad AN EXACT COUNTEREXAMPLE}
+
+Imagine being able to watch both outlets of the hourglass. You know the fraction leaving on each side, the total throughput, and even the phase of each outgoing wave. Could you tell which way the two sides exchange flow through the centre?
+
+\textbf{In the repository's 36-coordinate model, two opposite internal currents can produce exactly the same readings.} I changed the relative phase of two inputs, keeping their magnitudes, frequency and outlet couplings fixed. Both solutions obey the same conservation law.
+\fig{direction}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Input phase & Outlet A & Outlet B & Total supplied & Origin into A\\
+\midrule
+$+90^\circ$ & $2/15$ & $2/15$ & $4/15$ & $+2/15$\\
+$-90^\circ$ & $2/15$ & $2/15$ & $4/15$ & $-2/15$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The red curve measures transfer through the three directional coordinates at the Field Origin. The two green readings coincide. In the first case the Origin feeds side A. In the second, side A feeds the Origin. Other bonds complete the balance. The two complex outlet amplitudes are unchanged between the cases.
+
+\edit{What this means for drive and brake}
+A quiet-looking partition is compatible with continuing exchange. Reading its direction requires more information than the two outgoing signals. These currents carry the graph's conserved occupation, the squared amplitude of a wave. Connecting that quantity to gravitational acceleration or mechanical torque remains a physical hypothesis.
+\vfill
+\source{Based on \orig{Open Throat}, the \cell{H36 cell} and \study{Gravity Study 19}. The phase comparison and unequal outlet rates are extensions tested here. All 30 Python tests passed.}
+\newpage
+\hero{2}{What the Field Origin contributes}
+\byline{THE MATCHING CONDITION \quad / \quad TESTS 3--12 AND 18}
+
+The model has 24 lateral tiles grouped into eight rings, eight central triangles, one scalar centre and three directional coordinates. These last three let us ask what crosses the centre when the four signed face readings sum to zero.
+
+Let $Y_A,Y_B$ each read one quartet of central triangles with the tetrahedral matrix $T$. On the respective quartet,
+\[
+ T=\frac12
+ \begin{pmatrix}1&1&1\\1&-1&-1\\-1&1&-1\\-1&-1&1\end{pmatrix},
+ \qquad T^TT=I,\qquad {\bf1}^TT=0 .
+\]
+Call the complex output amplitudes $\pa=Y_A^T\psi$ and $\pb=Y_B^T\psi$. The letters follow the position of the port, as in the repository code. A triangle on one side was constructed from the opposite tetrahedron's face. This convention matters for the sign.
+
+\sectional{The equal amplitudes follow from three rows}
+For the real symmetric H36 matrix $H$, define $P_j=Y_jY_j^T$. Drive only the lateral tiles at graph frequency $\nu$. Give each output a positive rate $\gamma_j$. The stationary wave satisfies
+\[
+ (\nu I-H+i\gamma_A P_A+i\gamma_B P_B)\psi=f.
+\]
+If $\pol$ is the polar part of the Origin, its rows read
+\[
+  (\nu-\nu_O)\pol=-2(\pa-\pb).
+\]
+Thus at $\nu=\nu_O$ the two complex amplitudes agree for any compatible solution. The original cell has $\nu_O=0$. Both can vanish. When the total is positive the outgoing occupation currents give
+\[
+ \boxed{J_j=2\gamma_j\|\boldsymbol p_j\|^2,\qquad
+ \frac{J_A}{J_A+J_B}=\frac{\gamma_A}{\gamma_A+\gamma_B}.}
+\]
+A common invertible change of the three couplings preserves the equality. Removing a direction, forcing the Origin directly or changing just one side's coupling can break it. The scalar centre alone misses this constraint.
+
+\edit{An example with unequal flows}
+With equal-phase inputs and rates $(2,1/2)$, the 36-coordinate model sends 80\% out of A at zero frequency. The earlier 33-site version sends 50\%. In the larger cell the Origin supplies $8/41$ to A and receives $8/41$ from B. Its own occupation stays constant.
+\vfill
+\source{The zero is a frequency measured relative to the polar on-site term. It has no identification here with zero galactic acceleration, the deep-MOND limit or a particular orbit.}
+\newpage
+\hero{3}{Where the missing information lives}
+\byline{PHASE AND CONSERVATION \quad / \quad TESTS 1--2 AND 17--23}
+
+Use the repository's row-winding input on each side. On a lateral tile $(i,j)$ it is proportional to $(s_i/3+s_j)\cdot z$, with $s_i$ the tetrahedral signs and $\|z\|=1$. Choose input phases $-\phi/2$ and $+\phi/2$ and normalize the combined forcing to unit norm. The circular example uses $z=(1,i,0)^T/\sqrt2$.
+
+At $\nu=\nu_O=0$, write $\bar\gamma=(\gamma_A+\gamma_B)/2$ and $\Delta=\gamma_A-\gamma_B$. Solving the H36 equations on their invariant seven-dimensional span per spatial direction gives
+\[
+ p=\pa=\pb=-\frac{\cos(\phi/2)}{\sqrt3(1-i\bar\gamma)}z,\qquad
+ \pol=\frac{i\sin(\phi/2)}{4\sqrt3}z-\frac{i\Delta}{4}p .
+\]
+Test 18 substitutes this solution back into all 36 equations using exact arithmetic. The common amplitude contains the cosine. A separate sine term in the Origin changes sign when the relative phase reverses.
+
+\sectional{The signed current}
+For a bond from $j$ into $i$, the occupation current is $2\,\mathrm{Im}(\psi_i^*H_{ij}\psi_j)$. Summing the appropriate bonds gives
+\[
+ \boxed{\tr_{O\to A}=-4\,\mathrm{Im}(p^\dagger\pol)
+   =\frac{J_A-J_B}{2}+\frac{\sin\phi}{6(1+\bar\gamma^2)} .}
+\]
+The transfer into B is the negative of this expression. For equal phases the first term alone gives the result. At equal rates the second term can remain. At $\gamma_A=\gamma_B=1/2$, the two outputs each carry $(4/15)\cos^2(\phi/2)$ and the transfer is $(2/15)\sin\phi$.
+
+\edit{Why angular momentum does not settle the question}
+For a torque-free parcel in an inviscid axisymmetric flow, $r^2\omega$ is conserved. The repository's rolling construction equates $R\omega$ at contact. If the radii were identical in the two pictures and $r_A/r_B=4$, they would predict rate ratios 16 and 4. An extra torque or a different meaning for the radii is required.
+
+In the graph, the quadratic axial quantity $-i\,\bar z\times z$ is distinct from occupation. Tests 19 and 22 check its balance in the rotationally invariant sector. A linearly polarized state can transmit occupation with zero axial charge. This charge has no established calibration as mechanical angular momentum.
+\vfill
+\source{\repo{research/vortex-hourglass/ROLL_RATIO.md}{Rolling premise} \quad / \quad \href{https://weather.ou.edu/~ashapiro/METR5123/7.CentrifugalInstability.pdf}{Axisymmetric flow} \quad / \quad \href{https://web.mit.edu/16.unified/www/SPRING/propulsion/notes/node91.html}{MIT angular momentum and work}.}
+\newpage
+\hero{4}{One fixed pair of outlet rates}
+\byline{A FREQUENCY TEST \quad / \quad TESTS 13--16 AND 20--22}
+
+For identical inputs and fixed rates $(2,1/2)$, vary only the frequency. In the shaded interval, B carries more flow even though A couples four times as strongly.
+\fig{resonance}
+\sectional{Why the fraction reverses}
+Eliminating the other graph coordinates gives the response of the part of the wave that changes sign under chamber exchange,
+\[
+ G_-(\nu)=\frac{\nu(\nu^2+\nu-4)}
+ {\nu^4+2\nu^3-19\nu^2-4\nu+32}.
+\]
+For equal-phase, equal-magnitude inputs and nonzero output, the forced solution satisfies $(1+i\gamma_A G_-)\pa=(1+i\gamma_B G_-)\pb$. Hence
+\[
+ \frac{J_A}{J_B}=\frac{\gamma_A}{\gamma_B}
+ \frac{1+\gamma_B^2 G_-^2}{1+\gamma_A^2 G_-^2}.
+\]
+At a zero of $G_-$ the current ratio equals the rate ratio. At a pole of the undamped response it equals the reciprocal, by continuity in the loaded solution. All four real poles give the 20\% result. The nearest positive reversal band extends from 1.32041 to 1.38428 in model units. At 1.4 the A share is already 64.38\%.
+
+\edit{Give the outgoing wave somewhere to go}
+Six chains can carry the outgoing waves away. For hopping $t$ and contact $k$, the outgoing solution at $\nu=-2t\cos\theta$ contributes $-k^2 e^{i\theta}/t$ to the effective Hamiltonian. At zero frequency $\gamma=k^2/t$. The reversals at the four poles persist with a common bandwidth and the same contact ratio squared.
+
+Finite receiving chains conserved occupation, Hamiltonian energy and axial charge. Reflections returned part of the signal. Sustained outflow requires a continuing supply.
+\vfill
+\source{Graph frequencies are dimensionless. Reversing the outlet fractions has no established identification with a Milky Way rotation-curve residual.}
+\newpage
+\hero{5}{Can the graph recover the GFD law?}
+\byline{TWO SEPARATE CALCULATIONS \quad / \quad TESTS 23--28 AND 30}
+
+\sectional{The flowing model fixes a ratio of rates}
+At the matching frequency the A fraction equals $\gamma_A/(\gamma_A+\gamma_B)$. This recovers $\mu=x/(1+x)$ if $\gamma_A/\gamma_B=x=g/a_0$. Multiplying both input amplitudes by a common factor changes the currents by its square and leaves the fractions unchanged. The linear wave calculation cannot supply this acceleration dependence on its own.
+
+A way to test the missing premise is to prepare two independently set strengths $a,b$ and measure output odds $R(a,b)$. If each side has its own common rate law, $R(a,b)=h(a)/h(b)$, then
+\[
+ R(a,b)=\frac{R(\epsilon,b)}{R(\epsilon,a)} .
+\]
+If $R(\epsilon,a)\sim\epsilon/a$ for \emph{every} independent reference, taking the limit fixes $R(a,b)=a/b$. A single fixed reference cannot establish this assumption. Test 24 constructs a positive rival with reciprocal exchange and both correct endpoint slopes.
+
+\sectional{A static calculation finds a specific response}
+Now use the repository's weighted face contacts $C$ instead of its directional outlets. Set $F=C^T\operatorname{diag}(T,T)/\sqrt{39}$. As a separate hypothesis place the H36 cell under a passive static load with $M=sI+H>0$ and minimize
+\[
+ \tfrac12 z^TMz+\tfrac{k}{2}\|y-F^Tz\|^2,\qquad y=(n,0),\quad \|n\|=1.
+\]
+The stiffness $k$ is varied on both sets of contacts while only one side is driven. The two eigenvalues of $F^TM^{-1}F$ correspond to equal and opposite inputs. Only the opposite combination reaches the polar Origin. For $s=8$ the exact values are
+\[
+ \lambda_+=\frac{1205}{8853},\qquad \lambda_-=\frac{157}{585}.
+\]
+Normalize the polar signal by its slope at zero load. Solving the linear equations gives $q(k)=k/(1+k\lambda_-)$. The reaction measured on A alone is the average of the two responses $k/(1+k\lambda_\pm)$. These differ for every admissible shift. The tests verify the separation symbolically.
+
+\edit{What the static result buys}
+With $x=k\lambda_-$ the complement $1-q/k=x/(1+x)$ follows exactly. This gives a concrete choice of which signal to read. The choice of static loading, conversion of $k$ to $g$ and identification of $1/\lambda_-$ with $a_0$ in physical units remain open. Changing $s$ changes the scale.
+\vfill
+\source{\repo{proofs/constitutive-law-tug-of-war/constitutive_law_tug_of_war.tex}{Proof 18, Field Origin and the cap} \quad / \quad \repo{research/hadamard-null-cone-vortex-flywheel/closure-audit/drain-mechanism/REPORT.md}{Boundary impedance} \quad / \quad \cell{Contact weights}.}
+\newpage
+\hero{6}{What must match across four ports?}
+\byline{A CONDITIONAL THEOREM \quad / \quad TESTS 29--30}
+
+The static calculation suggests a general question. If each chamber separately responds equally in every measured direction, must their connection produce the simple law?
+
+Let $E$ embed the three measured directions into a larger space. Let $A,B$ be positive-definite symmetric response matrices, calibrated so $E^TAE=E^TBE=I$. For unit direction $n$ and $x>0$, let the interface variable $u$ minimize
+\[
+ x(En-u)^TA(En-u)+u^TBu .
+\]
+Write $K(x)n=E^TBu$ at the minimum, $\mu=x/(1+x)$ and $D=(A-B)E$. Then
+\[
+ \boxed{\mu I-K(x)=\mu^2D^T(xA+B)^{-1}D.}
+\]
+\textbf{Proof.} The minimum value is $n^TK(x)n$ by the stationarity condition $(xA+B)u=xAEn$. At the uniform trial $u_0=\mu En$ the value is $\mu$. Its residual is $(xA+B)u_0-xAEn=-\mu Dn$. Completing the square proves the formula for all $n$.
+
+\sectional{One test can settle the entire curve in this class}
+The right side is positive semidefinite. Equality in three independent directions at any one positive $x$ implies $D=0$, hence equality at every $x$. There is another test at the weak end,
+\[
+ \lim_{x\to0^+}\frac{xI-K(x)}{x^2}=I+D^TB^{-1}D .
+\]
+If the same calibrated scale fixes the deep coefficient and the high-field capacity, then $D=0$ in this model. This conclusion depends on the assumed linear factors $xA,B$ and the quadratic interface law.
+
+\edit{A four-port counterexample}
+Use the 64 addresses of Proof 27 with $E_{ijk}=T_i/4$, $V_{ijk}=T_j/4$. Put $L=(EV^T+VE^T)/3$ and $A=I+L$, $B=I-L$. Both isolated tests give $I$. All 24 simultaneous relabellings preserve the model. Yet $K(1)=4I/9$. When $K$ represents the TetB correction in units of $a_0$, this leaves $5/9$ for TetA at $x=1$. One must verify the response to each applied direction across the full interface.
+
+\sectional{The remaining gravitational step}
+With the force identification on page 5, integrating $g-q(g)$ gives $g^2/2-a_0g+a_0^2\ln(1+g/a_0)$. Test 30 recovers the AQUAL tangent by independent numerical differentiation. The minimized contact energy itself has a different derivative. A physical theory must supply that work coupling.
+\vfill
+\source{\repo{proofs/collective-tetrad-settlement/PROOF.md}{Proof 27} \quad / \quad \repo{research/aqual/chapters/07_settlement_bridge.md}{AQUAL settlement bridge}. Revision 28fdf13. The accompanying code includes the exact reductions, failure cases and five numerical tables.}
+\end{document}

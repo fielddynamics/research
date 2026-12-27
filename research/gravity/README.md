@@ -25,15 +25,16 @@ This folder collects exploratory calculations following [Proof 35](../../proofs/
 | [17 · How the I Ching routes 28 channels](trigram-routes/) | Can Walsh and the marked gates balance an uneven input? | On skew channels they act by reciprocal and XOR. A minimal schedule of 56 equally weighted settings balances every input. Heaven alone leaves six orbits. |
 | [18 · What crosses from TetB to TetA?](tetb-transfer/) | Which inner-cell signals reach the detector? | Twelve contact Hadamards realize the torsion basis. With a stated input map, four exchange sums can be recovered and a signed signal transfers completely while the ports stay silent. |
 | [19 · Eight vortices, one core, one throat](native-transfer/) | Does changing TetA occupation measure throat flow? | The single-vertex example changes occupation at fixed outlet flux. Removing lateral contact stops the isolated pattern. |
+| [20 · One vortex and two measured outlets](throat-transport/) | Can both outlet signals determine the direction of transfer through the Field Origin? | At equal rates and zero graph frequency, opposite relative phases give the same complex outlet signals and opposite internal occupation currents. |
 
 The distinction between **energy**, **bond current** and **normalized power share** is essential. For a unit load the excess above $1/28$ is exactly the squared distance from equal shares. Physical identification of this cost with the correction to the inverse electromagnetic coupling remains open. Neither a sign switch nor a binary shear is selected by Proof 35. The results here leave its conditional gravity conclusion unchanged.
 
 ## Reproduce
 
-Each directory has a README and its own test output. Keep all nineteen directories together. From this directory run
+Each directory has a README and its own test output. Keep all twenty directories together. From this directory run
 
     python -B verify_all.py
 
-This runs 552 unit tests across the nineteen studies, the supplied script unchanged and the independent 50-item audit. The overlapping checks are reported separately. The long numerical schedules and figures can be regenerated as described in [study 04](frobenius-balance/). Python 3.10 or later is required with NumPy, SciPy, SymPy and mpmath. Use Matplotlib for the figures.
+This runs [582 unit tests across the twenty studies](verification.txt), the supplied script unchanged and the independent 50-item audit. The overlapping checks are reported separately. See [Study 04](frobenius-balance/) for the long numerical schedules and [Study 20](throat-transport/) for the Field Origin tables and figures. Python 3.10 or later is required with NumPy, SciPy, SymPy and mpmath. Use Matplotlib for the figures.
 
-15 December 2026 · Based on fielddynamics/research revision 953376f.
+Studies 01–19 were assembled on 15 December 2026 at revision 953376f. Study 20 uses the H36 geometry from revision 28fdf13 and was added on 17 December 2026.
