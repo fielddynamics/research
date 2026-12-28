@@ -1,0 +1,16 @@
+Inner words 24 shared words 40
+Walsh leakage rank 20 with direct load 23
+Full trilinear map rank 27 on repeated rows 26
+Volume relative to chi 4
+Frame parity compressed to alternating space Matrix([[0, 1/3, 1/3, 1/3], [1/3, 0, 0, 0], [1/3, 0, 0, 0], [1/3, 0, 0, 0]])
+Smallest definite-parity leakage fraction 3/8 - sqrt(3)/8
+Response torsion Gram Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]])
+Response load Gram Matrix([[2, 0, 0], [0, 2, 0], [0, 0, 2]])
+Response leakage Gram Matrix([[5/8, 1/16, 1/16], [1/16, 5/8, 1/16], [1/16, 1/16, 5/8]])
+Restricted third derivative: norm, direct, leakage (squared) 3/2 1 9/8
+Joint observation rank 18
+chi norm, load, Walsh load, leakage (squared) 24 0 24 0
+eta norm, load, Walsh load, leakage (squared) 24 0 24 12
+Successive curvature nullities [12, 4, 1]
+Sum of three curvatures (half second derivatives) {0: 1, 1: 6, 3: 4, 4: 6, 13: 6, 24: 1}
+Sum of three signed Hamiltonian forms {-12: 1, -3: 6, 0: 4, 1: 6, 3: 4, 4: 3}

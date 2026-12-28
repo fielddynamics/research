@@ -34,6 +34,10 @@ Study 18 tests the two probes from the [TetB atlas](tetb-coordinates/). Under an
 
 Study 19 finds all five independent silent patterns in the native cell. The oriented trigram contrast of Study 18 occupies one of them. On a driven eight-vortex background this contrast changes the recorded TetA occupation with exactly zero extra outlet flux. The model gives no evidence of a second physical passage.
 
+**[Does the dual tetrad select the Pascal pattern?](../../gravity/pascal-selection/)** · [Seven-page report](../../gravity/pascal-selection/study.pdf) · [All 64 words](../../gravity/pascal-selection/words.csv)
+
+Study 20 finds the 24 inner addresses at multinomial coefficient 105. The oriented volume gives their signs, stays on the inner shell after Walsh and cancels on every direct contact. A stationary field read through Study 18 fails both tests. Three separate chamber preparations can distinguish the volume from a second pattern that the fixed read misses.
+
 **[Tetrix synthesis](tetrix-synthesis/)** · [Eight layers, 21 gates and the test at 192](tetrix-synthesis/Tetrix-synthesis.pdf) · [38 study summaries](tetrix-synthesis/trials.csv)
 
 **[The 21 gates of the hexagram register](tetrix-gates/)** · [Illustrated study](tetrix-gates/Hexagrams-and-MeV.pdf) · [Python checks](tetrix-gates/gates.py)

@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Does the dual tetrad select the Pascal pattern?},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Study 20, signed volume and the dual tetrad}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad RESEARCH 20}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Gravity research \quad / \quad Oriented volume and the I Ching}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\emphline}[1]{\textcolor{rust}{\sffamily\bfseries #1}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\src}[2]{\href{https://github.com/fielddynamics/research/tree/f275ed5f9491839dddbd1237b5ec752c5ec62ffd/#1}{\textcolor{sea}{#2}}}
+\newcommand{\filelink}[2]{\href{https://github.com/fielddynamics/research/blob/f275ed5f9491839dddbd1237b5ec752c5ec62ffd/#1}{\textcolor{sea}{#2}}}
+\newcommand{\checkline}[1]{\par\vfill{\footnotesize\sffamily\color{sea}#1\par}}
+\newcommand{\heading}[2]{\pdfbookmark[0]{#1}{#2}\titleline{#1}}
+\heading{Does the dual tetrad select the Pascal pattern?}{start}
+Take Water below Mountain. Exchange the two trigrams. Both hexagrams have two solid lines, and both occupy the same shell in the TetB atlas. What could give them opposite signs? The oriented volume of the frame does exactly that. The question is whether the equations of motion require the field to carry this volume.
+
+\sub{From six lines to four corners}
+Each line is a binary choice, read bottom first. The coefficients of $(1+t)^6$ count the 64 hexagrams by their number of solid lines. Pairing lines $(1,4),(2,5),(3,6)$ gives a second description. Write each pair as a digit $2a+b$. The three successive digits receive weights $4,2,1$. If $e_d$ sums the weights assigned to digit $d$, the address has monomial $x_0^{e_0}\cdots x_3^{e_3}$.
+\[
+ (x_0+x_1+x_2+x_3)^7\equiv
+ \left(\sum_d x_d^4\right)\left(\sum_d x_d^2\right)\left(\sum_d x_d\right)\pmod 2 .
+\]
+Each bit goes to one corner, so the 64 terms are distinct. Restore the integer coefficients $7!/\prod e_d!$. The frame Gram matrix $4I-J$, with $J$ all ones, gives the radius of a cell centre as $64r^2=4\sum e_d^2-49$.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Sorted weights & $7000$ & $6100$ & $5200$ & $4300$ & $4210$\\
+\midrule
+Coefficient & 1&7&21&35&\textcolor{rust}{105}\\
+$64r^2$ &147&99&67&51&\textcolor{rust}{35}\\
+Number of cells&4&12&12&12&\textcolor{rust}{24}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last class has three distinct digits $i,j,k$. Append the missing digit $\ell$ and take $\chi_{ijk}=\varepsilon_{ijk\ell}$ with $\varepsilon_{0123}=+1$. Set $\chi=0$ on the other 40 words. Now $021$ and $012$ have opposite signs. They belong to the two Study 16 orientation masks. The coefficient 105 identifies the support. Ordering supplies the sign.
+
+\sub{Two tests, one distinction}
+We ask if a signal on the inner 24 stays there after the Walsh read and if its direct load into the chamber vanishes. The frame's oriented volume satisfies both tests. The registered static response fails both whenever it is nonzero. Even a complete observation of the loaded cell can miss the difference between two preparations.
+
+\emphline{Conclusion.} The geometry provides an exact candidate. Selecting it dynamically requires an additional physical coupling or preparation rule.
+
+\checkline{Tests 01--03 \quad \filelink{proofs/hadamard-gravity/notes.tex}{Proof 35, companion} \quad
+\src{research/exploratory/i-ching/tetb-coordinates}{TetB atlas} \quad
+\src{research/gravity/hexagram-controls}{Study 16}}
+\newpage
+\heading{What the volume term gives for free}{volume}
+Let $V=[v_0\,v_1\,v_2\,v_3]$ be the three spatial rows of the sign matrix
+\[
+ F=\mat{1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1},
+ \qquad W=(F/2)^{\otimes3}.
+\]
+The columns of $V$ point to the tips of TetA. The opposite frame is $-V$. The symplectic Walsh read uses the digit order of Study 18. Let $Q$ retain repeated words and let $L$ load the off-diagonal array $(Lb)_{ij}=\sum_k b_{ijk}$, $i\ne j$, onto the twelve TetB lateral tiles. This embedding preserves the array norm. The tests are $QWb=0$ and $Lb=0$ on inner inputs.
+
+\sub{A mixed derivative of the oriented density}
+Hold the temporal column fixed in an adapted frame with lapse $N$. Vary the three spatial columns independently along $v_i,v_j,v_k$. For spatial block $D$,
+\[
+ \partial_t\partial_u\partial_v\,
+ N\det\big(D+[t v_i,\ u v_j,\ v v_k]\big)
+ = N\det(v_i,v_j,v_k)=4N\chi_{ijk}.
+\]
+This is the pure volume factor in the oriented tetrad density. If the remaining scalar factor is held fixed, it multiplies this derivative. Varying curvature, sources and boundary terms contributes other terms. A mixed derivative in three distinct columns is different from the first variation giving the field equations.
+
+Reversing the spatial tips changes the sign of the volume. Its sum over the last slot vanishes by $\sum_k v_k=0$. Alternation survives applying the same matrix to all three slots, so $Wb$ still vanishes at every repeated word. Neither test has been imposed. More generally, for a frame of rank three the load of its determinant vanishes exactly when its columns sum to zero, since the pairwise cross products span space.
+
+\sub{A conditional converse for the entire response}
+Let $b_{ijk}=T(v_i,v_j,v_k)$ for \emph{any} trilinear form, with all 64 entries retained. Suppose its repeated entries vanish before any projection. Every slot sum vanishes by centring. Fixing two distinct digits leaves just two completions. Their amplitudes must be opposites. Swapping the missing digit with any of the other three thus reverses sign. These swaps generate $S_4$, forcing $b=c\chi$.
+
+The trilinear space has dimension 27. Evaluation on the 40 repeated words has rank 26. Its one-dimensional kernel is the volume just calculated. This gives a diagnostic for a candidate action. Calculate all 64 responses first. Discarding 40 of them can destroy the cancellation, as the next page shows.
+
+\checkline{Tests 06--10 \quad \src{proofs/gram-matrix-tetrad-equation}{Proof 6, spatial frame} \quad
+\src{proofs/bimetric-two-potential-energy}{Proof 9, oriented coupling}}
+\newpage
+\heading{What the stationary equations actually select}{action}
+The covariant SST uses the acceleration of the time leg. Its variational fields do not include 24 independent word amplitudes. We therefore test two reduced descriptions and identify the additional map needed to turn a field into a word signal. Set $a_0=c=1$ on this page.
+
+\sub{Two independent potentials}
+Put $p=\nabla\phi$, $\hat p=\nabla\hat\phi$ and $z=|p-\hat p|^2$. The opposite-root kinetic signs in Proof 9 give the vacuum density up to an overall factor,
+\[
+ \tfrac12\big(|p|^2-|\hat p|^2-\mathcal M(z)\big),\qquad
+ \mathcal M'(z)=\tfrac12\big(\sqrt{1+4/\sqrt z}-1\big).
+\]
+Both fluxes $p-\mathcal M'(z)(p-\hat p)$ and $-\hat p+\mathcal M'(z)(p-\hat p)$ have zero divergence, with the derivative evaluated at $z$. On a bounded vacuum patch take affine potentials with $p=e_1,\ \hat p=e_1/2$ and fix their boundary traces. The two fluxes are $e_1/2$ and zero. These equations admit a nonzero static field but provide no word equation.
+
+\sub{A stationary response with a specified tensor}
+For a direct test use the separate read--settle--register proposal. Its static energy for $p=\nabla\Phi$ and auxiliary $q$, $r=|q|<1$, gives
+\[
+ \mathcal E=\tfrac12|p|^2-p\cdot q-r-\log(1-r),\qquad
+ \partial_q\mathcal E=\frac{q}{1-r}-p,\qquad
+ \nabla\cdot(p-q)=0
+\]
+in vacuum. The affine field $p=e_1$ has stationary $q=e_1/2$. The $q$ Hessian is $\diag(4,2,2)$. Here $q$ is an auxiliary response determined locally by $p$.
+
+The proposal registers $T^\lambda{}_{\mu\nu}=u^\lambda(u_\mu q_\nu-u_\nu q_\mu)$. In the rest frame only independent components $T^0{}_{0j}=-q_j$ occur. Use the inverse of Study 18's contact isometry as an explicit comparison map. Each $j$ has two equal completions $b_{0jk}=-q_j/\sqrt2$. Substitution gives
+\[
+ \norm b^2=\norm q^2,\quad \norm{Lb}^2=2\norm q^2,\quad
+ \norm{QWb}^2=\frac{9\norm q^2+|\sum_j q_j|^2}{16}.
+\]
+Both tests fail for every nonzero registered response. The read puts $5/8$ of the example's squared norm outside the shell. This tests one stated torsion dictionary. Proof 23's pointing labels use a different map.
+
+\sub{What happens if we use the cubic response instead?}
+Eliminating $q$ gives $f(p)=|p|^2/2-|p|+\ln(1+|p|)$. At $p=e_1$ the only nonzero third derivatives are $f_{111}, f_{122}, f_{133}$ and permutations, each $1/4$. Evaluate this form on the tips. All full slot sums vanish. On distinct triples the value is $-V_{1\ell}/4$ (first spatial row). Keeping only these entries gives $\norm b^2=3/2,\ \norm{Lb}^2=1,\ \norm{QWb}^2=9/8$.
+
+\checkline{Tests 11--15 \quad \src{proofs/sst-covariant-time-leg}{Time-leg action} \quad
+\src{research/read-settle-register-bridge}{Static response, sections 4--6} \quad \src{research/value-at-001}{The value at 001}}
+\newpage
+\heading{A quantitative obstruction from frame parity}{parity}
+On inner words write $b_{ijk}=\chi_{ijk}g_\ell$ when $b$ alternates under swapping slots. These four amplitudes form the range of the orthogonal alternating projector $A$. This page proves
+\[
+ \boxed{\norm{QWb}^2=\tfrac34\norm{(I-A)b}^2},\qquad
+ \norm{Lb}^2=2\sum_{k<\ell}|g_k-g_\ell|^2\quad(b\in\im A).
+\]
+The first identity applies to every inner input. The second follows by pairing the two possible final digits of each ordered prefix. Together they prove uniqueness up to scale and show why a Walsh-confined word can still have a direct signal.
+
+\sub{Counting repeated outputs exactly}
+For the event that the first two output digits coincide, use $F_{ui}F_{uj}=F_{u,i\oplus j}$. Orthogonality in the two remaining output coordinates gives the squared norm on that event as
+\[
+ \frac14\sum_{d,k}\left|\sum_{i\oplus j=d} b_{ijk}\right|^2
+ =\frac14\langle b,(I+S_{12})b\rangle .
+\]
+Here $S_{12}$ swaps slots. For $d\ne0$ the two unordered pairs with that XOR partition the four digits, and only one avoids $k$. For $d=0$ the input vanishes. On the triple equality event the norm squared is $\sum_\ell|\sum_{\text{missing }\ell} b_{ijk}|^2/16=3\norm{S b}^2/8$, where $S$ symmetrizes all slots. Add the three pair events and subtract twice the triple event. The identity $S_{12}+S_{13}+S_{23}=3(S-A)$ gives the boxed formula.
+
+\sub{A physical parity label changes the answer}
+With time label zero, Study 18 pulls frame parity back to
+$(Pb)_{ijk}=\sigma_j b_{ij\ell}$, $\sigma=(1,-1,-1,-1)$. This sends $\chi$ to $-\sigma_j\chi$. Its even and odd components have squared norms 18 and 6. In particular $\chi$ has no definite frame parity.
+
+In the normalized basis $\chi\,\one_{\text{missing }\ell}/\sqrt6$ the matrix of $APA$ is the star shown below. For $k\ne\ell$ its entry is $-\sum_{j\notin\{k,\ell\}}\sigma_j/6$.
+\[
+ APA\big|_{\im A}=\tfrac13\mat{0&1&1&1\\1&0&0&0\\1&0&0&0\\1&0&0&0},
+ \qquad \operatorname{spec}=\{1/\sqrt3,-1/\sqrt3,0,0\}.
+\]
+For either parity projector $P_\pm$, the largest squared projection onto $\im A$ is the largest eigenvalue of $AP_\pm A$, namely $(1+1/\sqrt3)/2$. Thus every nonzero input of definite frame parity obeys the sharp bound
+\[
+ \frac{\norm{QWb}^2}{\norm b^2}\ \ge\ \frac{3-\sqrt3}{8}\ \simeq\ 15.85\%.
+\]
+A quadratic operator commuting with $P$ cannot have $\chi$ as a simple eigenvector. A degenerate eigenspace, a parity-breaking background or an independent source requires separate analysis.
+\checkline{Tests 04--05, 17--18, 24 \quad \src{research/gravity/tetb-transfer}{Study 18, contact and frame parity}}
+\newpage
+\heading{Two preparations the chamber cannot tell apart}{ambiguity}
+What if a single read into the native 36-site cell could select the orientation? To give the cell every advantage, compare the entire state immediately after each of two preparations. We use the fixed first and second slots of Study 18 and give the observer both $Lb$ and $LWb$.
+\[
+ \eta_{ijk}=(-1)^{[i=0]}\chi_{ijk}.
+\]
+Six inner amplitudes reverse. Neither the magnitudes nor the behaviour under the threefold turn, trigram exchange and contact swap distinguish the inputs. Both cancel on direct loading. Summing the last Walsh output digit gives
+\[
+ (LWb)_{ij}=\tfrac12\sum_{a,b'}F_{ia}F_{jb'}\,b_{ab'0}\qquad (i\ne j).
+\]
+The difference is supported on $i=0$ at the input, where a third digit zero would repeat a digit. Hence the second preparation is identical too. The combined linear map has rank 18. The six unseen directions are the contact differences at prefixes containing zero.
+
+\begin{center}
+\begin{tikzpicture}[x=1.55cm,y=.095cm,font=\sffamily\small]
+\foreach \y in {0,12,24}{\draw[ink!15](-.6,\y)--(7.1,\y);\node[left] at (-.6,\y){\y};}
+\foreach \x/\a/\b/\lab in {0/24/24/Input,2/0/0/Direct load,4/24/24/Walsh load,6/0/12/Outside shell}{
+\fill[sea](\x-.33,0) rectangle (\x-.02,\a);
+\fill[rust](\x+.02,0) rectangle (\x+.33,\b);
+\node[below] at (\x,-1){\lab};
+\ifnum\a=0 \node[above,sea] at (\x-.18,0){0};\fi
+\ifnum\b=0 \node[above,rust] at (\x+.18,0){0};\fi}
+\draw[ink](-.6,0)--(7.1,0);
+\node[anchor=west,sea] at (1.25,26){$\blacksquare$ \ $\chi$};
+\node[anchor=west,rust] at (3.18,26){$\blacksquare$ \ $\eta$};
+\end{tikzpicture}
+
+{\small\sffamily Squared amplitudes in four separate comparisons. Only the last one separates the inputs.}
+\end{center}
+
+\sub{Where the signed signal goes}
+The permutation expansion gives $8(W\chi)_{ijk}=\det F[(i,j,k,0),:]$. The last row is all ones. Since $\det F=-16$, the six permutations of $123$ carry $-2\chi$, with zero elsewhere. Averaging across buried contacts produces precisely Study 18's $Y$ with values $(1,-1,1,-1)$ on the triples represented by $120,130,123,132$. Thus $LW\chi=LY=LW\eta$.
+
+Set $v=LY$, $w=Hv-v$ for the unchanged Stage IX Hamiltonian $H$. Then $Hv=Hw=v+w$, $\norm v^2=\norm w^2=24$, and the ports kill both. The evolution $e^{-it}(\cos t\,v-i\sin t\,w)$ is the same in both cases.
+
+Any deterministic dynamics fed solely by these two loads, with the same other initial conditions and forcing, inherits this ambiguity. Even an additional nonlinear interaction downstream cannot reconstruct the missing sign. Changing the preparation can.
+
+\checkline{Tests 20--23 \quad \filelink{research/gravity/tetb-transfer/transfer.py}{Study 18 loader} \quad
+\src{research/gravity/native-transfer}{Study 19, native cell and driven throat}}
+\newpage
+\heading{A measurable test using the same Hamiltonian}{curvature}
+Repeat the direct preparation while retaining, in turn, slots $(1,2),(2,3),(3,1)$. The omitted digit is summed out. These are independent preparations with the same input. They are different from the three factors in one Walsh transform.
+
+Let $B$ insert a twelve-entry off-diagonal array $x$ into TetB's lateral tiles, and let $P_A$ select TetA sites 1 through 16. At $t=0$ the receiving chamber is empty. The first nonzero term in its occupation gives
+\[
+ \left.\frac12\frac{d^2}{dt^2}\norm{P_A e^{-itH} Bx}^2\right|_{t=0}
+   =\norm{P_AHBx}^2=\norm x^2+\norm{\operatorname{row}(x)}^2.
+\]
+In the last expression $\operatorname{row}$ takes the four row sums. The lateral part of the initial velocity has entries from the negative transpose, and the central part contains the negative row sums. The formula follows from the two disjoint site sets.
+
+\sub{What a minimum of this observable would select}
+For each retained pair define $K_{ij}=L_{ij}^* H P_A H L_{ij}$, with the insertion included in $L_{ij}$. For positive weights the kernel of their weighted sum is the intersection of the kernels. A zero reading forces cancellation between each pair of completions. With all three preparations, the swaps involving the missing symbol generate $S_4$. This derives the volume line without a Walsh penalty.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Pairs retained so far & $12$ & $12,23$ & $12,23,31$\\
+\midrule
+Dimension still invisible & 12 & 4 & 1\\
+Reading for $\chi/\sqrt{24}$, latest pair & 0 & 0 & 0\\
+Reading for $\eta/\sqrt{24}$, latest pair & 0 & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+With equal unit weights the summed curvature matrix has eigenvalues $0,1,3,4,13,24$ with multiplicities $1,6,4,6,6,1$. In particular, for unit $b$,
+\[
+ 1-\frac{|\langle\chi,b\rangle|^2}{24}
+ \ \le\ \sum_{ij}\norm{P_AHL_{ij}b}^2 .
+\]
+The gap gives a stability estimate for imperfect preparation. A zero result from a single setting has no such implication.
+
+\sub{Does ordinary energy minimization do it?}
+For the same lateral insertion $B^*HB=I-\operatorname{row}^*\operatorname{row}$. Replacing curvature by the signed Hamiltonian expectation yields $\sum L_{ij}^*HL_{ij}$ with minimum $-12$ on the uniform input. The volume has eigenvalue zero in a four-dimensional eigenspace. The two objectives make distinguishable predictions. Dynamics supplies the curvature. An independent argument would have to explain why the field compares all three slot choices and minimizes it at fixed nonzero norm.
+\checkline{Tests 25--30 \quad \filelink{research/gravity/paired-core/native_cell.py}{36-site generator} \quad
+\filelink{research/gravity/native-transfer/native.py}{Lateral insertion and site ownership}}
+\newpage
+\heading{What kind of source could select the volume?}{source}
+A separate route starts with the symmetry of a drive. Identify each of the 24 inner words with a permutation of four symbols by appending the missing digit. Let $\rho(\pi)$ relabel the symbols simultaneously. This is the regular representation. Its sign projector is
+\[
+ \frac1{24}\sum_{\pi\in S_4}\operatorname{sgn}(\pi)\rho(\pi)
+       =\frac{\chi\chi^*}{24}.
+\]
+For the two sets of tips the proper rotation $R_\pi=\operatorname{sgn}(\pi)V_\pi V^T/4$, where $V_\pi$ has columns $v_{\pi(i)}$, sends $v_i$ to $\operatorname{sgn}(\pi)v_{\pi(i)}$. An odd relabelling exchanges the two sets. This is a symmetry of the combined tip geometry. Equating that exchange with a physical source transformation would be an additional premise.
+
+\sub{A conditional response theorem}
+Suppose a scalar drive $d$ changes sign when the two sets exchange, the word response transforms by $\rho$, and the equilibrium is unique and linear in $d$. Covariance implies $\rho(\pi)b(1)=b(\operatorname{sgn}\pi)=\operatorname{sgn}(\pi)b(1)$. The projector above forces $b(d)=c\,d\,\chi$. This conclusion also holds for the linearization at an invariant equilibrium. It neither guarantees $c\ne0$ nor makes a matter source transform this way. A scalar unchanged by the exchange can instead drive the uniform mode.
+
+\sub{Connection to the torsion calculation}
+For a buried pair $ijk,ij\ell$ with $k<\ell$, Study 18 defines
+\[
+ T^i{}_{ij}=(b_{ijk}+b_{ij\ell})/\sqrt2,\qquad
+ T^i{}_{k\ell}=(b_{ijk}-b_{ij\ell})/\sqrt2 .
+\]
+Thus $\chi$ maps to $\sqrt2\sum_j\varepsilon_{ik\ell j}$ in the nonincident entries, precisely the sign tensor in the regular-representation proof. In the magnitude metric it is fully alternating. Lowering the first index with the spacetime metric changes the time sign. For four coefficients $q_j$ the purely Lorentz-axial inputs take the form $b_{ijk}=s_i\chi_{ijk}q_j$, $s=(-1,1,1,1)$. Substitution yields
+\[
+ \norm b^2=6\norm q^2,\quad Lb=0,\quad
+ \norm{QWb}^2=3\norm q^2+\tfrac12\sum_{1\le j<k\le3}|q_j-q_k|^2.
+\]
+At least half the squared amplitude leaves the shell. Formal relabelling sign, physical frame parity and chamber exchange require separate tests.
+
+\sub{The remaining physical question}
+An independent derivation needs a term or source in the full action with a nonzero signed response. Compute its 64 values before any truncation, and compare the three receiving curvatures on page 6. This study makes no change to the gravitational coupling or to the continuum action.
+
+\checkline{Tests 09, 16--19 \quad \src{proofs/torsion-regular-representation}{Torsion and the sign representation}
+\quad \src{proofs/recursive-triforce-closure}{Proof 23, separate pointing convention}}
+\end{document}

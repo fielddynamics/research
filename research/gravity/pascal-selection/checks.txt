@@ -1,0 +1,35 @@
+test_21_native_time_evolution_subspace (test_selection.Cell.test_21_native_time_evolution_subspace) ... ok
+test_22_indistinguishable_inputs_with_different_leakage (test_selection.Cell.test_22_indistinguishable_inputs_with_different_leakage) ... ok
+test_23_observation_rank_and_unseen_amplitudes (test_selection.Cell.test_23_observation_rank_and_unseen_amplitudes) ... ok
+test_24_no_leakage_does_not_imply_direct_cancellation (test_selection.Cell.test_24_no_leakage_does_not_imply_direct_cancellation) ... ok
+test_25_native_transfer_curvature (test_selection.Cell.test_25_native_transfer_curvature) ... ok
+test_26_any_two_slot_choices_are_insufficient (test_selection.Cell.test_26_any_two_slot_choices_are_insufficient) ... ok
+test_27_curvature_gap_and_spectrum (test_selection.Cell.test_27_curvature_gap_and_spectrum) ... ok
+test_28_unequal_positive_weights_and_slot_reversal (test_selection.Cell.test_28_unequal_positive_weights_and_slot_reversal) ... ok
+test_29_signed_energy_selects_a_different_ground_state (test_selection.Cell.test_29_signed_energy_selects_a_different_ground_state) ... ok
+test_30_rotated_preparation_breaks_fixed_read_ambiguity (test_selection.Cell.test_30_rotated_preparation_breaks_fixed_read_ambiguity) ... ok
+test_06_volume_changes_root (test_selection.Frame.test_06_volume_changes_root) ... ok
+test_07_general_frame_closure_control (test_selection.Frame.test_07_general_frame_closure_control) ... ok
+test_08_trilinear_intersection_before_any_projection (test_selection.Frame.test_08_trilinear_intersection_before_any_projection) ... ok
+test_09_proper_rotations_and_sign_projector (test_selection.Frame.test_09_proper_rotations_and_sign_projector) ... ok
+test_10_oriented_density_mixed_derivative (test_selection.Frame.test_10_oriented_density_mixed_derivative) ... ok
+test_16_torsion_sign_tensor (test_selection.Orientation.test_16_torsion_sign_tensor) ... ok
+test_17_frame_parity_is_not_label_sign (test_selection.Orientation.test_17_frame_parity_is_not_label_sign) ... ok
+test_18_sharp_definite_parity_bound (test_selection.Orientation.test_18_sharp_definite_parity_bound) ... ok
+test_19_lorentz_axial_control (test_selection.Orientation.test_19_lorentz_axial_control) ... ok
+test_20_walsh_focus_and_contact_average (test_selection.Orientation.test_20_walsh_focus_and_contact_average) ... ok
+test_01_pascal_products_and_shells (test_selection.Register.test_01_pascal_products_and_shells) ... ok
+test_02_every_study16_sector (test_selection.Register.test_02_every_study16_sector) ... ok
+test_03_independent_walsh_convention (test_selection.Register.test_03_independent_walsh_convention) ... ok
+test_04_full_leakage_gram (test_selection.Register.test_04_full_leakage_gram) ... ok
+test_05_contact_is_complete_graph_on_missing_symbols (test_selection.Register.test_05_contact_is_complete_graph_on_missing_symbols) ... ok
+test_11_two_potential_vacuum_fluxes (test_selection.Variation.test_11_two_potential_vacuum_fluxes) ... ok
+test_12_settlement_stationarity_and_positive_hessian (test_selection.Variation.test_12_settlement_stationarity_and_positive_hessian) ... ok
+test_13_all_registered_responses_fail_both (test_selection.Variation.test_13_all_registered_responses_fail_both) ... ok
+test_14_unrestricted_cubic_response_slot_sums (test_selection.Variation.test_14_unrestricted_cubic_response_slot_sums) ... ok
+test_15_truncation_breaks_closure (test_selection.Variation.test_15_truncation_breaks_closure) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 4.464s
+
+OK
