@@ -69,4 +69,13 @@ point = sp.kronecker_product(J,J)
 flip = sp.eye(16)[:, [4*j+i for i,j in product(range(4), repeat=2)]]
 check("independent trace checks", point != flip and
       all(sp.expand(1+(sp.eye(16)+s*f).trace()) == 17+4*s for f in (point,flip)))
+k = sp.Symbol("k")
+def pointing_excess(n):
+    # One reversed child among n, after two cuts.
+    signs = [-1] + [1]*(n-1)
+    return sum(a*b for a in signs for b in signs)
+check("pointing and transposition coefficients agree only at one and four labels",
+      sp.factor((k-2)**2-k) == (k-4)*(k-1)
+      and all(pointing_excess(n) == (n-2)**2 for n in range(1, 13))
+      and [n for n in range(1, 13) if pointing_excess(n) == n] == [1, 4])
 print(f"{passed}/{passed} checks passed.")

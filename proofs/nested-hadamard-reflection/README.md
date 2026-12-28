@@ -2,7 +2,7 @@
 
 *Gravity Field Dynamics · Chapter 4*
 
-[PDF](proof.pdf) · [LaTeX](proof.tex) · [Standalone verifier](verify.py) · [23 exact checks](verification.txt) · [Chapter plan](https://github.com/fielddynamics/gfd-monograph/blob/558f682247a9cc1937e28a54f05c78d6694121a5/books/field-closure-of-the-tetrad/editorial/plan.md)
+[PDF](proof.pdf) · [LaTeX](proof.tex) · [Standalone verifier](verify.py) · [24 exact checks](verification.txt) · [Chapter plan](https://github.com/fielddynamics/gfd-monograph/blob/558f682247a9cc1937e28a54f05c78d6694121a5/books/field-closure-of-the-tetrad/editorial/plan.md)
 
 ## What changes when four channel means are reflected?
 
@@ -27,7 +27,7 @@ The manuscript derives the rule from the means, proves the rank counts, and sepa
 | Common-turn invariants | 22 | 4 | $18+4s$ |
 | Invariant contrasts | 21 | 4 | $17+4s$ |
 
-Removing the constant leaves one face contrast. At reversal the trace is 13 and the rank is 21. The face pointing count gives the same polynomial under a separate weighting. [Chapter 5](../five-contrast-torsion/) exhibits a field on which pointing and depth reversal disagree.
+Removing the constant leaves one face contrast. At reversal the trace is 13 and the rank is 21. The face pointing count gives the same polynomial under a separate weighting. With one reversed child among $K$, its middle coefficient is $(K-2)^2$, which equals $K$ only at $K=1$ and $K=4$. [Chapter 5](../five-contrast-torsion/) exhibits a field on which pointing and depth reversal disagree.
 
 ## Prior results and scope
 
