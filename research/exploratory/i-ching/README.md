@@ -18,6 +18,10 @@ The investigation is not an attempt to derive physics from an ancient text. It i
 
 ![Architecture of the research programme](diagrams/closure-architecture.svg)
 
+**[320 years before Pascal · The Chinese triangle and the I Ching](pascal-synthesis/)** · [Ten-page synthesis](pascal-synthesis/Chinese-Triangle-and-the-I-Ching.pdf) · [Original Chinese diagram](pascal-synthesis/chinese-triangle.webp) · [All 64 addresses](pascal-synthesis/concordance.csv)
+
+Water below Mountain and Mountain below Water reach the same 15 in the arithmetic triangle and the same coefficient 105 in the tetrahedron. Their orientations are opposite. The synthesis follows that sign through Studies 16–22, explains why a Walsh read uncovers a directed triangle and derives a single-contact test of the proposed source mechanism.
+
 **[The I Ching and the 17 sign controls](../../gravity/hexagram-controls/)** · [Illustrated map](../../gravity/hexagram-controls/study.pdf) · [All 64 addresses](../../gravity/hexagram-controls/hexagrams.csv)
 
 Swapping the upper and lower trigrams pairs the 24 hexagrams outside the Heaven–Earth shared zone. Study 16 shows how two combinations of the Proof 35 sign controls select the two orientations in finite-field coordinates.

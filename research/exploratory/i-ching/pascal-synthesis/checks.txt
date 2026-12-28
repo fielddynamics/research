@@ -1,0 +1,15 @@
+Row 6 [1, 6, 15, 20, 15, 6, 1] shared [1, 6, 9, 8, 9, 6, 1] inner [0, 0, 6, 12, 6, 0, 0]
+Mask hits {1: 24, 2: 36, 3: 4} reduced dimensions 13 + 4 + 4
+Counts by (Pascal product, 64 times squared radius) {(1, 147): 4, (7, 99): 12, (21, 67): 12, (35, 51): 12, (105, 35): 24}
+Degree 7 odd multinomial coefficients {1: 4, 7: 12, 21: 12, 35: 12, 105: 24}
+All 24 signed determinant coefficients agree with the Vandermonde product.
+Leakage rank 20, direct rank 12, stacked rank 23 for all six ordered choices.
+Walsh support 6, contact average = Study 18 Y, loaded squared norm 24.
+Each of 56 seed triples reaches all 56 triples once. All 784 edge counts equal 2.
+Repository comparison passed for all 64 sectors and all 56 x 28 route entries.
+Walsh components have squared norms 6 and 18. Contact signals are +v and -v.
+The Walsh-first signal equals twice the independent Study 19 triangle.
+64 matching addresses, 12 physical contacts and 24 opposite-side registrations.
+Local extra-energy ratio tends to eta^(3/2). Fourth-order gain ratio is eta.
+Independent numerical checks at eta = 0, 1/4, 1/2 and 1 passed.
+PASS

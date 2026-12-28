@@ -2,6 +2,8 @@
 
 This folder collects exploratory calculations following [Proof 35](../../proofs/hadamard-gravity/). Start with the [seven-by-four chart](frobenius-balance/seven-groups.pdf) and the [audit of the supplied algebra tests](exploratory-algebra/).
 
+**[320 years before Pascal · The Chinese triangle and the I Ching](../exploratory/i-ching/pascal-synthesis/)** brings together Studies 16–22. The [illustrated synthesis](../exploratory/i-ching/pascal-synthesis/Chinese-Triangle-and-the-I-Ching.pdf) traces the 64 paths to a signed circulation and proposes a local measurement of the capacity needed to excite it.
+
 **What the seven groups explain.** A balanced unit load on seven equal groups of four paths has quadratic cost $1/28$. Balancing the seven group totals alone still allows a load on just one channel in each group, with cost $1/7$. The experiments ask what can equalize all four members.
 
 | Study | Question | Finding |
