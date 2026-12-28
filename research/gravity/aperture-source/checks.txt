@@ -1,0 +1,35 @@
+test_16_actual_face_groups_and_central_tile_ownership (test_source.ApertureCurrent.test_16_actual_face_groups_and_central_tile_ownership) ... ok
+test_17_pair_reduction_from_full_matrix (test_source.ApertureCurrent.test_17_pair_reduction_from_full_matrix) ... ok
+test_18_stationary_current_four_branches (test_source.ApertureCurrent.test_18_stationary_current_four_branches) ... ok
+test_19_current_is_pure_sign_with_no_net_transport (test_source.ApertureCurrent.test_19_current_is_pure_sign_with_no_net_transport) ... ok
+test_20_opposite_winding_real_wave_and_filter_controls (test_source.ApertureCurrent.test_20_opposite_winding_real_wave_and_filter_controls) ... ok
+test_21_sharp_current_bound_and_phase_derivative (test_source.ApertureCurrent.test_21_sharp_current_bound_and_phase_derivative) ... ok
+test_22_neutral_current_is_not_a_charged_source (test_source.ApertureCurrent.test_22_neutral_current_is_not_a_charged_source) ... ok
+test_23_affine_and_centered_controls (test_source.Continuum.test_23_affine_and_centered_controls) ... ok
+test_24_positive_sphere_and_vertex_values (test_source.Continuum.test_24_positive_sphere_and_vertex_values) ... ok
+test_25_signed_vandermonde_and_reflection (test_source.Continuum.test_25_signed_vandermonde_and_reflection) ... ok
+test_26_near_centre_exact_series (test_source.Continuum.test_26_near_centre_exact_series) ... ok
+test_27_opposing_normals_and_weak_jump (test_source.Continuum.test_27_opposing_normals_and_weak_jump) ... ok
+test_28_patch_area_and_vertex_limit (test_source.Continuum.test_28_patch_area_and_vertex_limit) ... ok
+test_29_finite_patch_sign_change (test_source.Continuum.test_29_finite_patch_sign_change) ... ok
+test_30_independent_area_quadrature (test_source.Continuum.test_30_independent_area_quadrature) ... ok
+test_06_axis_table_and_real_chamber_load (test_source.Excitation.test_06_axis_table_and_real_chamber_load) ... ok
+test_07_local_potential_gradient (test_source.Excitation.test_07_local_potential_gradient) ... ok
+test_08_pair_radii_use_exactly_the_shared_points (test_source.Excitation.test_08_pair_radii_use_exactly_the_shared_points) ... ok
+test_09_first_two_coefficients_all_chamber_signs (test_source.Excitation.test_09_first_two_coefficients_all_chamber_signs) ... ok
+test_10_contact_coefficient_by_independent_pair_expansion (test_source.Excitation.test_10_contact_coefficient_by_independent_pair_expansion) ... ok
+test_11_full_dynamics_fourth_order_and_reversal (test_source.Excitation.test_11_full_dynamics_fourth_order_and_reversal) ... ok
+test_12_collective_vs_local (test_source.Excitation.test_12_collective_vs_local) ... ok
+test_13_pure_winding_and_phase_covariance (test_source.Excitation.test_13_pure_winding_and_phase_covariance) ... ok
+test_14_norm_and_energy_no_external_pump (test_source.Excitation.test_14_norm_and_energy_no_external_pump) ... ok
+test_15_quartic_independent_taylor_recurrence (test_source.Excitation.test_15_quartic_independent_taylor_recurrence) ... ok
+test_01_port_registration_and_reversed_label_order (test_source.Orientation.test_01_port_registration_and_reversed_label_order) ... ok
+test_02_two_outward_frames_agree_on_the_local_pseudoscalar (test_source.Orientation.test_02_two_outward_frames_agree_on_the_local_pseudoscalar) ... ok
+test_03_symmetry_cannot_turn_a_scalar_into_the_sign (test_source.Orientation.test_03_symmetry_cannot_turn_a_scalar_into_the_sign) ... ok
+test_04_homogeneous_conservation_and_source_equation (test_source.Orientation.test_04_homogeneous_conservation_and_source_equation) ... ok
+test_05_common_point_or_pair_sum_cannot_excite (test_source.Orientation.test_05_common_point_or_pair_sum_cannot_excite) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 3.518s
+
+OK

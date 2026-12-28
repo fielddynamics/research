@@ -42,6 +42,10 @@ Study 20 finds the 24 inner addresses at multinomial coefficient 105. The orient
 
 Study 21 follows each inner hexagram to its nearest hexagonal aperture vertex. The twelve pairs at the surface agree with the twelve buried pairs. Two boundary reflections generate the three comparisons from Study 20. In a proposed coupling to the 36-site cell, the signed volume is the unique static direction away from resonance. Ordinary tile inputs cannot excite it from zero.
 
+**[What drives the signed aperture mode?](../../gravity/aperture-source/)** · [Eight-page report](../../gravity/aperture-source/study.pdf) · [Mode amplitudes](../../gravity/aperture-source/response.csv)
+
+Study 22 follows the signs across the shared aperture. The outward normal and the local label order both reverse. The linear action preserves the signed amplitude. A proposed local vacancy law excites it from zero at fourth order if the contact senses the difference between its two face records and the three directional loads are distinct.
+
 **[Tetrix synthesis](tetrix-synthesis/)** · [Eight layers, 21 gates and the test at 192](tetrix-synthesis/Tetrix-synthesis.pdf) · [38 study summaries](tetrix-synthesis/trials.csv)
 
 **[The 21 gates of the hexagram register](tetrix-gates/)** · [Illustrated study](tetrix-gates/Hexagrams-and-MeV.pdf) · [Python checks](tetrix-gates/gates.py)

@@ -1,0 +1,334 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What drives the signed aperture mode?},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Study 22, orientation and excitation}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad RESEARCH 22}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Gravity research \quad / \quad What drives the signed aperture mode?}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\emphline}[1]{\textcolor{rust}{\sffamily\bfseries #1}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\src}[2]{\href{https://github.com/fielddynamics/research/tree/c2e52a93b9b1912dc54c321c506c9fda30274810/#1}{\textcolor{sea}{#2}}}
+\newcommand{\filelink}[2]{\href{https://github.com/fielddynamics/research/blob/c2e52a93b9b1912dc54c321c506c9fda30274810/#1}{\textcolor{sea}{#2}}}
+\newcommand{\checkline}[1]{\par\vfill{\footnotesize\sffamily\color{sea}#1\par}}
+\newcommand{\heading}[2]{\pdfbookmark[0]{#1}{#2}\titleline{#1}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ch}{\widetilde\chi}
+\heading{What drives the signed aperture mode?}{start}
+Two faces meet at the same point. Stand on one side of the opening and the outward normal points away from you. Walk around to the other side and the normal reverses. If that were the only reversal, the two contributions might reinforce each other. But the order of the two boundary labels reverses as well.
+
+\emphline{Opposite orientations alone do not excite the signed volume.} In the linear action of Study 21 its amplitude is conserved. We find a conditional way to change it using the same response law at each physical contact. The calculation starts with all 24 boundary amplitudes zero and a real load on the original cell. It contains no prescribed signs on the aperture.
+
+\sub{One experiment that separates the effects}
+At each TetB tip, put $(1,0,-1)$ on the three lateral tiles in the coordinate order defined on page 3. Leave the remaining sites empty. Set the dimensionless pair strengths and the coupling to one. Let $\alpha$ denote the coefficient of the unnormalized signed volume $\chi$.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Response on the aperture & First term as $t\downarrow0$ & $|\alpha(0.32)|$\\
+\midrule
+Study 21, linear & zero for all $t$ & $<10^{-15}$\\
+One collective vacancy & zero for all $t$ & $<10^{-15}$\\
+Local mean only & zero for all $t$ & $<10^{-15}$\\
+Local mean and difference & $\mathrm i\,t^4/24$ & $4.59\,10^{-4}$\\
+Local quartic energy & $\mathrm i\,t^5/30$ & $9.09\,10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each nonlinear law is a proposed extension. The first nonzero response is small. At $t=0.32$ the contact model puts about $6.31\,10^{-7}$ of the squared norm in this mode. The result establishes excitation, without establishing dominance or a permanent occupation.
+
+\sub{Three quantities to keep separate}
+Pages 2--4 track the complex amplitude of the signed mode in the 60-coordinate model. Pages 5--6 ask whether a circulating field can carry the same signs in the \emph{current} through a shared aperture. Pages 7--8 compute the \emph{normal flux} of a spherical source. These are separate calculations. Neither of the latter two is fed into the first one.
+
+\sub{The deciding measurement}
+Imagine two records at the same point with equal size and opposite phase. Their mean is zero. Would this contact have its entire capacity available, or would the two records use some of it? A local vacancy sensitive only to the mean leaves the signed amplitude zero for all time. Sensitivity to the difference is what permits the transfer. The underlying theory has yet to determine which quantity consumes capacity.
+
+\checkline{Gravity study 22 \quad 28 December 2026 \quad \src{research/gravity/pascal-selection}{Study 20, signed volume}
+\quad \src{research/gravity/tetrad-comparisons}{Study 21, boundary action}}
+\newpage
+\heading{The second reversal at a shared face}{orientation}
+Each of the 24 inner I Ching addresses $ijk$ has three distinct digits. They give the permutations of weights $4,2,1,0$ with multinomial coefficient 105. Append the missing label $\ell$ and set $\chi_{ijk}=\varepsilon_{ijk\ell}$ with $\varepsilon_{0123}=1$. Write $w_i$ for the TetB tips, the negatives of the columns of
+\[
+ V=\mat{1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1}.
+\]
+On the face omitting $\ell$, the registered point is $X=(2w_i+w_j)/3$. The opposing TetA belongs to a neighbouring cell, with centre $-2w_\ell/3$ and tips $-w_r$ relative to that centre. At the same point,
+\[
+ X=-2w_\ell/3-(2w_k+w_j)/3 .
+\]
+Thus the opposing word is $kji$. This exchange $(13)$ differs from the exchange $(34)$ between $ijk$ and $ij\ell$ on two faces of the original TetB.
+
+\begin{center}
+\begin{tikzpicture}[font=\small\sffamily]
+\foreach \x/\leftword/\rightword/\tag in {0/012/210/3,7/013/310/2}{
+\begin{scope}[shift={(\x,0)}]
+\draw[ink!25,fill=ink!3](-2.8,-.9)rectangle(2.8,.95);
+\draw[thick,ink!40] (0,-.9)--(0,.95);
+\node[sea] at (-1.45,.52){TetB \ \leftword};
+\node[rust] at (1.45,.52){TetA \ \rightword};
+\draw[->,thick,sea](-1.9,-.12)--(-.15,-.12);
+\draw[->,thick,rust](1.9,-.12)--(.15,-.12);
+\node at (0,-1.26){Face omitting \tag};
+\end{scope}}
+\end{tikzpicture}
+
+{\footnotesize\sffamily Each panel compares the two sides of one port. The two TetA neighbours are distinct.}
+\end{center}
+
+\sub{A sign check in one physical frame}
+Take the unnormalized outward normal $n=-w_\ell$ and the two vectors from $X$ to its neighbours along the first and second boundary matchings,
+\[
+ t_1=(w_k-w_j)/3,\qquad t_2=(w_j-w_i)/3 .
+\]
+Direct evaluation gives $n\cdot(t_1\times t_2)=4\chi_{ijk}/3$. In the neighbour's local order the same calculation uses $(-n,t_2,t_1)$. The values agree. Using a fixed tangent order and opposite normals would give opposite values. Thus the geometry supplies the alternating sign as an oriented area. To make it a force one would need a term in the action that couples this area to a field. The two normals by themselves give no such term.
+
+\sub{What the existing equation forbids}
+Write $\Psi=(b,c)$ for the 24 aperture and 36 cell amplitudes. Study 21 gives $\HH^*=\HH$ and $\HH\ch=0$ for $\ch=(\chi,0)$. Hence
+\[
+ \alpha=\ch^*\Psi/24,\qquad \mathrm i\dot\Psi=\HH\Psi+F
+ \quad\Longrightarrow\quad \mathrm i\dot\alpha=\ch^*F/24 .
+\]
+Any input confined to the original cell or coupled through sums at the twelve shared points gives zero on the right. A source proportional to $\ch$ would cause secular growth under constant forcing. Merely inserting it would leave its origin unexplained.
+\checkline{Tests 01--05 \quad \src{proofs/hexagonal-aperture}{Proof 40, registration}
+\quad \src{proofs/triforce-transmission}{Proof 41, vertex labels} \quad \src{research/gravity/tetrad-comparisons}{Study 21}}
+\newpage
+\heading{Which amplitudes share a vacancy?}{vacancy}
+Study 21 put two directed amplitudes at each physical aperture point. Keep its local routing. Number the three slots and the missing label from 1 to 4. Define $A=(23)$, $B=(12)$, and let $(Rb)_{ij}=\sum_{k\ne i,j}b_{ijk}$. The $36\times12$ insertions $J_A,J_B$ put entry $ij$ at tip $i$ on the face omitting $j$. Set $(Mx)_{ij}=\sum_{k\ne i,j} x_{ik}$ and $Z=J_BMR$. The generator is
+\[
+ \HH=\mat{h&g Z^*\\g Z&H_{36}},\qquad
+ h=-u(I+A)-(I+B),\qquad u>0,\ \ g\ne0 .
+\]
+
+\sub{Changing the resolution of the same energy}
+Take the vacancy potential $W(r)=-r-\log(1-r)$ from Proof 27. For a group $G$ of $m$ incidences let $r_G^2=\sum_{a\in G}|b_a|^2/m$. Use the dimensionless energy
+\[
+ \mathcal E=\Psi^*\HH\Psi+\sum_G m\,[2W(r_G)-r_G^2],\qquad r_G<1.
+\]
+The subtraction removes the quadratic part so the linearized generator stays unchanged. The factor two sets the convention for complex variation. In $\mathrm i\dot\Psi=\partial_{\bar\Psi}\mathcal E$, the additional term is
+\[
+ N_a=\frac{r_G}{1-r_G}\,b_a\quad (a\in G),\qquad N_c=0 .
+\]
+Both energy and norm are conserved. This is Hamiltonian evolution using a proposed lift of a static cost. Proof 27 supplies the shape of the cost and leaves this lift open.
+
+\textbf{One vacancy.} If all 24 entries share $r$, then $\mathrm i\dot\alpha=r\alpha/(1-r)$. In particular $|\alpha|$ stays fixed, even in a time-dependent background.
+
+\textbf{Twelve vacancies.} Group together $ijk$ and $ij\ell$, the two records at the same point. Their gain is common within a pair but can vary from one point to another. The weighted sum $\chi^*N$ need no longer vanish. At full sensitivity the radius measures the root mean square of both records.
+
+\textbf{What does a contact measure?} Write $s=(b_++b_-)/2$ and $d=(b_+-b_-)/2$, using $+,-$ only to distinguish the two records. Allow a weight $0\le\eta\le1$ on their difference in the same energy. Direct differentiation gives
+\[
+ r^2=|s|^2+\eta |d|^2,\qquad
+ N_\pm=\frac{r}{1-r}(s\pm\eta d).
+\]
+At $\eta=1$ this recovers the two-record law above. At $\eta=0$ the gradient lies in $\im R^*$ at every time, so the local mean alone cannot excite $\chi$. The formulas are independent of the order of the two records.
+
+\sub{An ordinary real input}
+Let $x=(x_0,x_1,x_2)$ be real with zero sum. The common Cartesian coordinate of tips $i,j$ has index $m(i,j)=(i\mathbin{\mathrm{XOR}} j)-1$. Put $q_{ij}=x_{m(i,j)}$ and start with
+\[
+ b(0)=0,\qquad c(0)=(J_B+\sigma J_A)q .
+\]
+Choose $\sigma=0,1,-1$ for TetB alone, equal loads or opposite loads. The last two differ by a phase of $\pi$ on one chamber. This changes the preparation while keeping the spatial orientation fixed.
+\checkline{Tests 06--09 \quad \filelink{proofs/collective-tetrad-settlement/PROOF.md}{Proof 27, section 5}
+\quad \filelink{research/gravity/tetrad-comparisons/comparisons.py}{Study 21, generator}}
+\newpage
+\heading{The first term that reaches the signed mode}{transient}
+Let $p=R^Tq$, so $p_{ijk}=q_{ij}$. Each row of $q$ sums to zero and $q$ is symmetric. Hence $Mq=-q$ and $H_{36}J_Bq=(J_B-J_A)q$ with the opposite identity on $J_Aq$. Differentiating the equations at $t=0$ gives
+\[
+ b(t)=\mathrm i g t p-\tfrac12 g t^2\big[(u+1+\sigma)p+u A p\big]+O(t^3).
+\]
+The first coefficient is imaginary and the second real. At $p_{ijk}\ne0$, the pair radius is $|g|\,|p_{ijk}|t+O(t^3)$ for positive time. At $p_{ijk}=0$ the contribution to $N$ is $O(t^4)$. In the signed projection all terms common to a pair cancel. Only the difference enters, with weight $\eta$. The order-three coefficient of $\chi^*N$ is $-\eta g|g|u\,\chi^*(|p|Ap)/2$.
+
+\sub{A three-number test}
+For each $i$, the order of the other three labels under XOR by $i$ has precisely the sign $\chi_{ijk}$, since XOR by a nonzero label exchanges two disjoint pairs. Thus the sum over all words is four copies of the same alternating sum,
+\[
+ S(x)=\sum_{a=0}^2|x_a|(x_{a+1}-x_{a-1}),\qquad
+ \chi^*(|p|Ap)=4S(x),
+\]
+with cyclic indices and componentwise multiplication. Integrating the projected equation yields
+\[
+ \boxed{\alpha(t)=\frac{\mathrm i\,\eta u g|g|}{48}S(x)t^4+O(t^5)\quad(t\downarrow0).}
+\]
+For $(1,0,-1)$ the sum is 2. Swapping two directions reverses the leading response. The chamber sign $\sigma$ cancels. The table uses $\eta=1$.
+
+\textbf{A precise criterion.} Order the loads $a\ge b\ge c$. In that order $S=-2c(a-b)$ if $b\ge0$ and $S=2a(b-c)$ if $b\le0$. Thus for $\eta>0$ every distinct zero-sum triple excites the mode. On a tie, exchanging the two equal axes fixes the preparation and the equations but reverses $\chi$. Uniqueness keeps $\alpha=0$ for all time.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+$\operatorname{Im}\alpha/t^4$, unit couplings & $t=0.01$ & $t=0.02$ & Limit\\
+\midrule
+Opposite loads & 0.0418300 & 0.0419865 & $1/24$\\
+TetB alone & 0.0418300 & 0.0419866 & $1/24$\\
+Equal loads & 0.0418307 & 0.0419895 & $1/24$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Is the fourth power inevitable?}
+For the smooth local correction $\tfrac12\sum_a |b_a|^4$, the force becomes $|b_a|^2b_a$. The same argument replaces $|p|$ by $p^2$ and one additional power of time. Expanding the three-row determinant gives
+\[
+ \alpha(t)=-\frac{\mathrm i u g^3}{60}
+ (x_0-x_1)(x_1-x_2)(x_2-x_0)t^5+O(t^6).
+\]
+The unit example now begins at $\mathrm i t^5/30$. The order measures the response law in this preparation.
+\checkline{Tests 09--15 \quad Full 60-coordinate integration and a separate exact Taylor recurrence}
+\newpage
+\heading{A circulating current on the actual face tiles}{carrier}
+Can a shared opening carry the sign in an observable even when the complex mode is empty? Test a separate reciprocal model with the original 36-site Hamiltonian on each of two sublattices. Use one common state per sublattice, so the four neighbours of a cell have the same amplitudes. This is the zero wave-vector calculation for the specified links.
+
+\sub{What meets across the opening}
+For each $\ell$, group the three lateral tiles $i\ell$ with the medial tile of the face omitting $\ell$. Denote the corresponding insertions by $F_{B\ell},F_{A\ell}$, central tile first. Connect TetB on the left to TetA on the right with the planar tile overlaps of Proof 41,
+\[
+ W_f=\tfrac19\mat{6&1&1&1\\1&0&2&2\\1&2&0&2\\1&2&2&0},
+ \quad K=-\sum_\ell F_{B\ell}W_f F_{A\ell}^T,\qquad
+ H_{72}=\mat{H_{36}&K\\K^T&H_{36}} .
+\]
+This is a proposed use of the full face overlap at unit coupling. It groups the tiles by omitted face. The Flower interface instead groups them by apex. No additional same-tile return or optical filter is used here.
+
+\sub{An exact circulating eigenstate}
+Put $\omega=e^{2\pi\mathrm i/3}$ and $q_{ij}=\omega^{m(i,j)}$. Every row and column of this off-diagonal array sums to zero. The planar overlap multiplies the lateral contrast by $-2/9$. In the basis $J_Aq,J_Bq$ on the left followed by $J_Aq,J_Bq$ on the right, the exact restriction is
+\[
+ \mat{1&-1&0&0\\-1&1&2/9&0\\0&2/9&1&-1\\0&0&-1&1}.
+\]
+The four basis vectors are orthogonal with the same squared norm 12. For $\sigma=\pm1$ choose either $r=(\sigma\pm\sqrt{82})/9$. The coefficient vector $(-1/r,1,\sigma,-\sigma/r)$ has energy $1+r$. Its amplitudes share a common time phase, so all bond currents are stationary.
+
+\sub{The signed current}
+At word $ijk$ the lateral pair across the port has labels $i$ and $k$ on face $\ell$. Write $x_{i\ell}$ and $y_{k\ell}$ for the two amplitudes. In the positive left-to-right convention of Proof 49 the current is
+\[
+ J_{ijk}=\tfrac49\operatorname{Im}(\overline{x}_{i\ell} y_{k\ell})
+   =\boxed{\sigma\,\tfrac{2\sqrt3}{9}\chi_{ijk}}\quad
+       \text{for }x=q,\quad y=\sigma q .
+\]
+Indeed XOR by $\ell$ maps the last label to zero by an even permutation. The two roots of unity therefore occur in cyclic order for a positive word and reverse order for a negative word. The displayed gain uses unit active lateral amplitudes.
+\checkline{Tests 16--19 \quad \src{proofs/triforce-transmission}{Proof 41, area transmission}
+\quad \src{proofs/proof-49-hadamard-quadratures-and-face-vortices}{Proof 49, bond currents}
+\quad \filelink{research/hadamard-null-cone-vortex-flywheel/UNIFIED_HADAMARD_FIELD_DYNAMICS.md}{Flower routing}}
+\newpage
+\heading{What a current can and cannot drive}{current}
+On one face, each left tile meets two right tiles. Three of the six currents point each way. The current sum at every tile is zero. There is no net transport across the aperture in the state on page 5.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small]
+\foreach \a/\lab in {90/B0,30/A2,-30/B1,-90/A0,-150/B2,150/A1}{
+ \coordinate (\lab) at (\a:1.92);
+}
+\foreach \a/\b in {B0/A2,A2/B1,B1/A0,A0/B2,B2/A1,A1/B0}
+ \draw[->,sea,line width=1.3pt,shorten >=12pt,shorten <=12pt] (\a)--(\b);
+\foreach \i in {0,1,2}{
+ \node[draw=sea,circle,fill=sea!8,inner sep=3pt] at (B\i) {$B_{\i}$};
+ \node[draw=rust,circle,fill=rust!7,inner sep=3pt] at (A\i) {$A_{\i}$};
+}
+\node[align=center] at (0,0) {Net\\current 0};
+\node[anchor=west,text width=8.1cm] at (3,.05){
+ \textbf{Face omitting 3, with $\sigma=+1$}\par\smallskip
+ The six bonds form one loop. The directed bond $B_0\to A_2$ is word 012. The next bond runs from $A_2$ back to $B_1$.\par\smallskip
+ Complex conjugation reverses the loop. Multiplying both waves by $-1$ changes none of the currents. A common real wave gives no circulation.};
+\end{tikzpicture}
+
+{\footnotesize\sffamily Graph of the nonzero lateral currents. The labels refer to the two sides of the aperture.}
+\end{center}
+\sub{A sharp efficiency bound}
+Let $D_{i\ell,k\ell}=\chi_{ijk}$ for distinct $i,k$ on each face, using its remaining label $j$. Set other entries to zero. Each three-by-three block is skew, with $D^*D=3I-\one\one^T$ in that block. Thus
+\[
+ \left|\frac{\chi^T J}{24}\right|
+  =\frac{|\operatorname{Im}(x^*Dy)|}{54}
+  \le\frac{\sqrt3}{108}(\|x\|^2+\|y\|^2).
+\]
+The state on page 5 attains equality. Conjugating just one side instead gives zero signed projection. The geometry allows both outcomes.
+
+\sub{The force conjugate to a phase}
+A real bond phase $\theta$ changes the hopping energy to $-4\operatorname{Re}(e^{\mathrm i\theta}\bar x y)/9$. Its derivative at zero is exactly $J$. A phase coordinate could therefore sense the circulation. Identifying that coordinate with a complex boundary amplitude would require a physical phase reference.
+
+In particular, the current is unchanged by a common phase of the carrier. The Study 21 amplitude transforms by that phase. Under the label cycle $(123)$, the complex version of the page 3 preparation with $x=(1,\omega,\omega^2)$ acquires the factor $\bar\omega$, whereas $\chi$ is fixed. Uniqueness of evolution with both symmetries then gives $\alpha=\bar\omega\alpha$, hence zero at all times. The real directional preparation on page 4 avoids this obstruction.
+\checkline{Tests 19--22 and 13 \quad \src{research/gravity/tetrad-comparisons}{Study 21, silent subspace}}
+\newpage
+\heading{A static test with a displaced sphere}{flux}
+An independent check uses only the spherical field equation and the geometry. Write $F=\mu(|\nabla\Phi|/a_0)\nabla\Phi$ in the positive gradient convention. For an isolated positive spherical body centred at $d$ inside TetB, Proof 43 gives the exact exterior flux
+\[
+ F(X)=GM\frac{X-d}{|X-d|^3}.
+\]
+On a surface shared with a neighbouring cell, the two outward fluxes $f_B,f_A$ cancel when both traces are varied together. Proof 48 uses this common variation. A directed degree of freedom would require an additional variation. For a smooth probe $\eta$ supported inside the opening, varying the two traces by $\pm s\eta/2$ gives the derivative
+\[
+ \frac{1}{4\pi G}\int\eta\,\frac{f_B-f_A}{2}\,\dd A
+ =\frac{1}{4\pi G}\int\eta f_B\,\dd A .
+\]
+This is the conjugate response to an allowed trace difference \emph{if introduced}. The common-trace theory fixes that difference to zero. Point samples below use smooth exterior fields and one-sided face limits.
+
+\sub{The exact sign at the 24 incidences}
+Put $a_i=w_i\cdot d$, $D_0=11/9+|d|^2$, and $X_{ij}=(2w_i+w_j)/3$. With outward normal $-w_\ell/\sqrt3$, the coefficient per unit $GM$ is
+\[
+ A(d)=\frac1{24\sqrt3}\sum_{i,j,k,\ell\ {\rm distinct}}
+ \frac{\varepsilon_{ijk\ell}(1+a_\ell)}
+ {[D_0-(4a_i+2a_j)/3]^{3/2}} .
+\]
+\emphline{Theorem.} Its sign is the negative sign of $\Delta=\prod_{i<j}(a_j-a_i)$, with exact zeros on ties.
+
+\textbf{Proof.} Insert the Laplace integral for the inverse power $3/2$. Apart from a positive weight the integrand is the determinant with rows $[e^{2\beta a_i},e^{\beta a_i},1,1+a_i]$, where $\beta=2t/3>0$. Subtracting the third column from the fourth and reordering columns gives minus the determinant of $[1,a_i,e^{\beta a_i},e^{2\beta a_i}]$.
+
+For increasing $a_i$ this last determinant cannot vanish. A nontrivial linear combination with four distinct zeros would have a second derivative with two zeros. That derivative has form $\beta^2e^{\beta a}(C+4De^{\beta a})$, impossible unless both exponential terms vanish. The linear remainder cannot have four zeros. At small positive $\beta$ the determinant begins with $\beta^5\Delta/3$, so it is positive throughout. Permuting the rows proves the sign rule. \done
+
+In Cartesian coordinates $\Delta=64(d_x^2-d_y^2)(d_x^2-d_z^2)(d_y^2-d_z^2)$. The leading term follows by integrating $\beta^5$ with the Laplace weight. The next possible alternating polynomial is $\Delta$ times a symmetric linear term, which vanishes since $\sum_i a_i=0$. Thus
+\[
+ A(d)=-\frac{385}{648\sqrt3}\left(\frac9{11}\right)^{13/2}\Delta+O(\norm d^8).
+\]
+A centred mass gives zero. Even a generic small displacement produces only a sixth-order response.
+\checkline{Tests 23--27 \quad \src{proofs/proof-43-vacancy-energy-field-stiffness-and-the-deep-field-limit}{Proof 43, Theorem 4}
+\quad \src{proofs/proof-48-recursive-field-closure-and-conservation-of-the-source}{Proof 48, boundary variation}}
+\newpage
+\heading{Changing the sample changes the sign}{sampling}
+Place the centre at $d=(1/2,1/4,0)$ and choose a radius of $1/16$. The nearest face is $1/(4\sqrt3)$ away, so every probe lies outside the body. The four $a_i$ are $(-3,-1,1,3)/4$. The theorem predicts a negative sample at the vertices. A detector covering a finite region can give a different answer.
+
+\sub{From a point to a whole sector}
+On each face take the aperture sector whose barycentric coordinates are ordered $\lambda_i\ge\lambda_j\ge\lambda_k$. Its four corners have weights $(2/3,1/3,0)$, $(2/3,1/6,1/6)$, $(1/3,1/3,1/3)$ and $(1/2,1/2,0)$ in that order. Contract the sector about the first corner by linear factor $s$. Average the outward flux on this patch, then take the signed mean of the 24 averages. At zero use the vertex limit.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize\sffamily,x=10.8cm,y=13cm]
+\foreach \a in {0,.1,.2}{
+ \draw[ink!20](0,\a)--(1,\a);
+ \node[left] at (0,\a){\a};
+}
+\draw[ink,line width=.65pt](0,0)--(1,0);
+\foreach \x in {0,.25,.50,.75,1}{
+ \node[below] at (\x,-.034){\x};
+}
+\draw[sea,line width=1.35pt] plot coordinates {(0.0,-0.017399553) (0.05,-0.018822249) (0.1,-0.020175806) (0.15,-0.021333260) (0.2,-0.022096722) (0.25,-0.022164879) (0.3,-0.021086005) (0.35,-0.018187540) (0.4,-0.012466341) (0.45,-0.002420101) (0.5,0.014156768) (0.55,0.040129071) (0.6,0.077679061) (0.65,0.124558999) (0.7,0.171837299) (0.75,0.209315076) (0.8,0.231973129) (0.85,0.240082016) (0.9,0.236403502) (0.95,0.224100172) (1.0,0.205815841)};
+\foreach \a/\b in {0/-.01739955,.25/-.02216488,.5/.01415677,.75/.20931508,1/.20581584}{
+ \fill[sea](\a,\b) circle(1.7pt);}
+\draw[rust,dashed](.45,-.03)--(.45,.081)--(.50,.081)--(.50,-.03);
+\node[anchor=east,rust] at (.43,.074){Sign change};
+\node[anchor=west] at (0,.252){Signed mean per unit $GM$};
+\node at (.5,-.100){Linear fraction of the sector};
+\end{tikzpicture}
+
+{\footnotesize\sffamily Straight segments connect samples at intervals of 0.05. The dashed interval brackets a zero.}
+\end{center}
+
+The signed mean is $-0.017400$ at a vertex, $-0.002420$ at $s=0.45$, $+0.014157$ at $s=0.50$ and $+0.205816$ for the entire sector. The last value was computed twice, by solid angles of triangles and by direct quadrature of the normal field. This is a model calculation in unit tetrahedron coordinates.
+
+\sub{Where the result leaves the source question}
+Opposite normals alone supply no common-trace source. A circulating state can carry an exact signed current, and a displaced ordinary mass can produce a signed directed flux. The example that actually increases the signed \emph{amplitude} in the 60-coordinate equations is local vacancy response with unequal directional loading. A physical derivation of that local capacity and the aperture readout remains open.
+\checkline{Tests 28--30 \quad Sector geometry from \src{proofs/triforce-transmission}{Proof 41} \quad Full data in sampling.csv}
+\end{document}
