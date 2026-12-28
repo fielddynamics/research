@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,tikz,fancyhdr}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={One fixed interface, three comparisons},pdfauthor={Field Dynamics Research},pdfsubject={Gravity Field Dynamics (GFD) - Study 21, aperture dynamics and the signed volume}}
+\definecolor{ink}{HTML}{112E46}
+\definecolor{sea}{HTML}{006B67}
+\definecolor{rust}{HTML}{AD4529}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} FIELD DYNAMICS RESEARCH}
+\fancyhead[R]{\sffamily\small\color{sea} MATHEMATICS \quad / \quad PROOF 35 \quad / \quad RESEARCH 21}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} Gravity research \quad / \quad One fixed interface, three comparisons}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\raggedright\color{ink}\sffamily\bfseries\LARGE #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries\large #1}\par}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\repo}[2]{\href{https://github.com/fielddynamics/research/tree/main/proofs/#1}{#2}}
+\begin{document}
+\color{ink}
+\newcommand{\emphline}[1]{\textcolor{rust}{\sffamily\bfseries #1}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\src}[2]{\href{https://github.com/fielddynamics/research/tree/2ecaf76240a6594abdcf48bca8ae520eb01cec21/#1}{\textcolor{sea}{#2}}}
+\newcommand{\filelink}[2]{\href{https://github.com/fielddynamics/research/blob/2ecaf76240a6594abdcf48bca8ae520eb01cec21/#1}{\textcolor{sea}{#2}}}
+\newcommand{\checkline}[1]{\par\vfill{\footnotesize\sffamily\color{sea}#1\par}}
+\newcommand{\heading}[2]{\pdfbookmark[0]{#1}{#2}\titleline{#1}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ch}{\widetilde\chi}
+\heading{One fixed interface, three comparisons}{start}
+Two cells, 012 and 013, touch at a buried point inside TetB. Follow each cell to the outer face it touches. The faces are different. On each face choose the nearest vertex of its hexagonal aperture. Both paths lead to the \emph{same} point, a third of the way along the edge from tip 0 to tip 1.
+
+Study 20 found that the signals on just such pairs must cancel in three different arrangements to isolate the signed volume. It required a new preparation each time. Here a single fixed interface can carry out all three comparisons while the signal moves.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\foreach \x/\w/\r/\partner in {0/012/01/013,4.85/201/20/203,9.7/120/12/123}{
+\begin{scope}[shift={(\x,0)}]
+\draw[rounded corners=5pt,ink!35,fill=ink!3](-1.75,-1.16) rectangle (1.75,1.20);
+\node[sea] at (-.74,.76){\bfseries\w};
+\node[rust] at (.74,.76){\bfseries\partner};
+\draw[sea,thick](-.74,.48)--(0,-.12);
+\draw[rust,thick](.74,.48)--(0,-.12);
+\fill[ink](0,-.12)circle(2pt);
+\node at (0,-.68){Edge \r};
+\end{scope}}
+\foreach \x in {1.88,6.73}{\draw[->,thick] (\x,0)--++(1.1,0) node[midway,above]{$U$};}
+\end{tikzpicture}
+
+{\footnotesize\sffamily The teal incidence advances. At each step it meets a different partner in rust.}
+\end{center}
+
+\sub{What the calculation establishes}
+\textbf{Existing action.} The collective drive alone misses 21 of the 24 inner directions. Varying a functional of that drive cannot distinguish them. There is no selection theorem for the continuum action from that read alone.
+
+\textbf{Proposed boundary coupling.} Resolve a separate amplitude on each face at a shared aperture point. Couple the two boundary matchings of Proof 41 to the unchanged 36-site cell. The resulting time-independent action has just one static direction for positive pair strengths and nonzero coupling, except at one explicit resonance for each routing. Its 24 entries are the signed volume $\chi$ of Study 20.
+
+\textbf{Time evolution.} The only motion keeping all TetA sites empty is this same mode, even at resonance. A passive read of the entire receiving chamber retains an existing component along $\chi$. At unit couplings the usual filtered ports miss additional modes.
+
+\emphline{The remaining physical issue.} Does a contact carry two directed amplitudes, and what drives their difference? With a single continuous scalar value at each shared point, the proposed mode is excluded.
+
+\checkline{Gravity study 21 \quad 28 December 2026 \quad
+\src{research/gravity/pascal-selection}{Study 20} \quad \src{research/exploratory/i-ching/tetb-coordinates}{TetB atlas}}
+\newpage
+\heading{What the present action can see}{drive}
+Read each hexagram from the bottom. Pair corresponding lower and upper lines as digits $2a+b$. The three digits assign weights $4,2,1$ to four tips. Of the 64 addresses, precisely 24 have distinct digits. These carry coefficient $7!/(4!2!1!)=105$ in the four-variable Pascal expansion. Append the missing digit $\ell$ to write a permutation $(i,j,k,\ell)$.
+
+Let $b$ be the 24 inner amplitudes, $E$ their inclusion into 64 entries and $\chi_{ijk}=\varepsilon_{ijk\ell}$ with $\varepsilon_{0123}=1$. The two tests of Study 20 are
+\[
+ (Rb)_{ij}=\sum_{k\ne i,j} b_{ijk}=0\quad(i\ne j),
+ \qquad QWEb=0 .
+\]
+Here $W$ is the normalized three-slot Walsh transform and $Q$ selects the 40 outputs with repeated digits. We will use neither equation as a constraint on the action.
+
+For $\chi$, the two completions of a pair have opposite signs. Further, $E\chi$ is alternating in its three slots, since $\det(v_i,v_j,v_k)=4\chi_{ijk}$ on distinct entries and vanishes on repeats. Applying the same Walsh matrix to all three slots preserves alternation. This explains why isolating $\chi$ suffices for both tests.
+
+\sub{The collective read has a large kernel}
+Let $v_i$ be the four upright TetA directions of squared length three. They sum to zero and $\sum_i v_i v_i^T=4I_3$. On inner inputs the drive of Proof 42 reads $D_1b=\sum_{ijk}v_i b_{ijk}/8$. Even granting access to the analogous second and third readings $D_2,D_3$, one finds
+\[
+ D_aD_b^T=\begin{cases}
+ 3 I_3/8 & a=b,\\ - I_3/8 & a\ne b .
+ \end{cases}
+\]
+Each digit occurs six times in one position. Each ordered pair of distinct digits occurs twice. The stacked Gram matrix has eigenvalues $1/8$ three times and $1/2$ six times, giving rank nine. The usual single read has rank three. Any action depending on $b$ only through those data is constant along the corresponding kernel, even at nonzero background and with nonlinear settlement. Both $\chi$ and Study 20's six-sign reversal $\eta_{ijk}=(-1)^{[i=0]}\chi_{ijk}$ give zero on all three drives.
+
+\sub{Why three depth grades do not supply three comparisons}
+Let $P_j$ average over the slots following the first $j$, as in Proof 26. The first Study 20 receiving curvature is
+\[
+ \|Rb\|^2+\|\operatorname{row}(Rb)\|^2
+ =\langle Eb,(4P_2+16P_1)Eb\rangle .
+\]
+The factors count the entries in each averaged group. All twelve directions with $Rb=0$ lie entirely in the finest grade, where a scalar grade gain acts equally on all of them. The physical threefold rotation relabels each digit simultaneously. It preserves every prefix partition and leaves the same twelve directions invisible. To compare different pairs, the slots themselves must change roles or the interface must supply equivalent information.
+
+\checkline{Tests 01--03 \quad \filelink{proofs/recursive-field-closure-response/proof26.tex}{Proof 26, sections 3--4}
+\quad \filelink{proofs/collective-tetrad-settlement/PROOF.md}{Proof 27, section 3}
+\quad \src{proofs/proof-42-from-the-hadamard-record-to-the-collective-drive}{Proof 42}}
+\newpage
+\heading{Two faces meet at the same aperture vertex}{geometry}
+Use the atlas's digit order and invert its coordinates globally to place TetB at $w_i=-v_i$. Distances and contacts are unchanged. The inner cell $ijk$ has centre $c=(4w_i+2w_j+w_k)/8$ and vertices $c+w_d/8$ for $d=0,1,2,3$. Exactly three vertices lie on the outer face opposite $\ell$. The centroid of that triangular footprint has barycentric weights
+\[
+ (13,7,4,0)/24\qquad\text{in the order }i,j,k,\ell.
+\]
+Register a half-turned opposing face at each face centroid, using the aperture geometry of Proof 40. We use the nearest aperture vertex to the footprint centroid. This is our proposed correspondence between a subcell and a boundary signal.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\fill[sea!7] (0,0)--(6,0)--(3,3.6)--cycle;
+\fill[rust!6] (0,0)--(6,0)--(3,-2.7)--cycle;
+\draw[ink!50] (0,0)--(3,3.6)--(6,0)--(3,-2.7)--cycle;
+\draw[thick,ink] (0,0)--(6,0);
+\draw[sea,very thick] (2,0)--(4,0)--(5,1.2)--(4,2.4)--(2,2.4)--(1,1.2)--cycle;
+\draw[rust,very thick,dashed] (2,0)--(4,0)--(5,-.9)--(4,-1.8)--(2,-1.8)--(1,-.9)--cycle;
+\fill[sea] (2.25,.6) circle(2pt);
+\fill[rust] (2.25,-.45) circle(2pt);
+\draw[sea,->] (2.25,.6)--(2.03,.10);
+\draw[rust,->] (2.25,-.45)--(2.04,-.09);
+\fill[ink] (2,0) circle(2.6pt);
+\node[left] at (0,0){$i$};\node[right] at (6,0){$j$};
+\node[above] at (3,3.6){$k$};\node[below] at (3,-2.7){$\ell$};
+\node[sea] at (3.45,1.32){$ijk$};
+\node[rust] at (3.45,-1.20){$ij\ell$};
+\node[anchor=west,text width=6.8cm] at (6.9,.47){
+\textcolor{sea}{\textbf{Upper face}}\par
+Its missing label is $\ell$. The nearest vertex has aperture labels $(i,k)$.\par\medskip
+\textcolor{rust}{\textbf{Lower face}}\par
+Its missing label is $k$. The nearest vertex has aperture labels $(i,\ell)$.\par\medskip
+\textbf{The common edge}\par
+Both incidences land at the black point, with barycentric weights $2/3,1/3$ on $i,j$.};
+\end{tikzpicture}
+
+{\footnotesize\sffamily Two faces unfolded schematically. The small coloured dots mark the footprint centroids.}
+\end{center}
+
+The six hexagon vertices permute the weights $(2/3,1/3,0)$ on a face. The nearest one has the same ordering as the footprint, since the regular frame Gram matrix is $4I-J$ and interchanging an inverted pair strictly decreases the distance. Restoring the face centroid gives
+\[
+ X_{ijk}=-w_\ell/3+(w_i-w_k)/3=(2w_i+w_j)/3=X_{ij\ell}.
+\]
+The 24 incidences thus yield twelve points. Each pair also shares the buried vertex $(4w_i+2w_j+w_k+w_\ell)/8$. The interior junction and the boundary vertex are distinct. Their \emph{pairings} agree exactly.
+
+\checkline{Tests 04--06 \quad \src{proofs/hexagonal-aperture}{Proof 40, sections 2--3} \quad
+\src{research/exploratory/i-ching/tetb-coordinates}{Atlas, section 3} \quad \src{research/gravity/tetb-transfer}{Study 18}}
+\newpage
+\heading{How one interface makes three comparisons}{return}
+Number the four positions of $(i,j,k,\ell)$ from 1 to 4. At the vertex with boundary labels $(i,k)$, Proof 41's two matchings preserve the first or the second label on the same face. They exchange the two other face labels. The third matching joins the two copies of a physical point across faces.
+\begin{center}
+\begin{tabular}{llcc}
+\toprule
+Matching & Fixed labels & Position swap & Image of 0123\\
+\midrule
+$A$ on the face & $i,\ell$ & $(23)$ & 0213\\
+$B$ on the face & $k,\ell$ & $(12)$ & 1023\\
+$C$ across faces & $i,j$ & $(34)$ & 0132\\
+\bottomrule
+\end{tabular}
+\end{center}
+A swap preserves the pair mean and reverses the difference. Acting on basis states, $U=BA$ sends $ijk\ell$ to $kij\ell$. Consequently
+\[
+ R,\ RU,\ RU^2\quad\text{retain respectively}\quad
+ (1,2),\ (3,1),\ (2,3).
+\]
+These are precisely the three settings of Study 20. Reversing the order of encounters reverses their sequence. No external switch is needed under the stated reflection law.
+
+\sub{A time-independent generator gives the same kernel}
+Take any $h=\delta I-uA-dB$ with $ud\ne0$. Consider the successive output rows $R,Rh,Rh^2$. For $b$ in their common kernel the first row says $Cb=-b$, since $R^*R=I+C$. As $B$ commutes with $C$, the second row forces $CAb=-Ab$. Thus $b$ is odd under $ACA=(24)$ too. The transpositions $(34),(24)$ generate all exchanges of positions 2, 3 and 4. The remaining freedom is one signed amplitude per first label.
+
+Apply the same two-row argument to $hb$. Both $b$ and $hb$ are odd under $(24)$, and $Ab=-b$. Hence $Bb$ is odd under $(24)$, making $b$ odd under $B(24)B=(14)$. These three swaps with position 4 generate $S_4$. The signed permutation vector spans the entire kernel. Conversely $\chi$ passes all three rows. The dimensions are $12,4,1$.
+
+\sub{How much of the reflection law is needed?}
+Replace each swap $S$ by $T_S(z)=[(1+z)I+(1-z)S]/2$ with $|z|=1$. This preserves the mean and phases the difference. For $U'=T_B(y)T_A(x)$ the same argument works if $x,y\ne1$. Indeed $T_B(y)$ is invertible and commutes with $C$, so the second row again forces $Ab=-b$. Then $U'b=xT_B(y)b$ and the third row supplies $(14)$. Averaging the two returns as $U+U^*$ instead leaves six directions.
+\checkline{Tests 07--08, 10, 12--15 \quad \src{proofs/triforce-transmission}{Proof 41, sections 1--2} \quad
+\src{research/gravity/pascal-selection}{Study 20, page 6}}
+\newpage
+\heading{A candidate action on sixty amplitudes}{action}
+A kinematic test tells us which pattern \emph{would} pass. Can the field equations select that pattern without adding a penalty for failing the test? Consider a proposed boundary extension. Its dynamical variables are the 24 aperture incidences $b$ and the existing 36 cell amplitudes $c$. All coefficients are in the native hopping units.
+
+\sub{The two boundary energies}
+For a pair $x,y$ relax a complex channel variable $q$ as in Proof 49. Completing the square gives
+\[
+ \min_q\{\kappa|q|^2-2\gamma\Re[\bar q(x+y)]\}
+       =-\gamma^2|x+y|^2/\kappa,\qquad \kappa>0.
+\]
+Apply this constitutive law to the two aperture matchings. With the second strength set to one, choose the first strength $u>0$. Both matchings cover the full boundary. Their sum gives
+\[
+ h=-u(I+A)-(I+B).
+\]
+This retains both diagonal terms. Keeping the diagonal fixes the zero of boundary frequency relative to the cell. An independent site offset would move the static root. More generally, for pair strengths $a_1,a_2>0$, the static calculation on page 6 applies with $u=a_1/a_2$ and $t=g^2/a_2$, by dividing the upper block equation by $a_2$ after rescaling the cell variables.
+
+\sub{How a point feeds the chamber}
+Let $J$ insert twelve ordered entries onto TetB lateral tiles in Study 18's order. Tile $(i,j)$ adjoins tip $i$ on the face \emph{omitting} $j$. At $X_{ijk}$ the incident tiles are therefore $(i,k)$ and $(i,\ell)$. We test two reciprocal links.
+\[
+ Z_{\rm local}=J M R,\qquad Z_{\rm direct}=J R,\qquad
+ (Mx)_{ij}=\sum_{r\ne i,j}x_{ir}.
+\]
+The local link sums the two incidence amplitudes and sends that sum to each adjoining tile. On each row of three entries $M$ has eigenvalues $2,-1,-1$, so this shares the signal without discarding information from $R$. The direct link keeps the original label assignment as a control. Sending each incidence solely to its own face would leave four directions hidden under $h$.
+
+\sub{Free variation}
+Let $H$ denote the unchanged Stage IX Hamiltonian, $g\ne0$ a real coupling and $\Psi=(b,c)$. The first-order action and its equation of motion are
+\[
+ \mathcal S=\int\left\{\tfrac i2(\Psi^*\dot\Psi-\dot\Psi^*\Psi)
+                  -\Psi^*\HH\Psi\right\}\dd t,\qquad
+ \HH=\mat{h&gZ^*\\gZ&H},\qquad i\dot\Psi=\HH\Psi .
+\]
+The off-diagonal block is new. We have imposed no output condition and no Walsh term. The two-face amplitudes and their reciprocal coupling are physical hypotheses. The earlier time-leg action alone does not supply them.
+
+\checkline{Tests 09, 11, 16--17 \quad \filelink{proofs/proof-49-hadamard-quadratures-and-face-vortices/proof.tex}{Proof 49, constitutive assumption}
+\quad \filelink{research/gravity/paired-core/native_cell.py}{Stage IX cell} \quad \src{proofs/sst-covariant-time-leg}{Time-leg action}}
+\newpage
+\heading{The static equation and its one exception}{stationary}
+A time-independent field obeys $\HH\Psi=0$. This is a zero-frequency question. Oscillating eigenstates with nonzero energy are allowed by the same action. The vector $\ch=(\chi,0)$ lies in the kernel because each of $A,B,C$ reverses its sign. To establish necessity we must exclude every other solution.
+
+\sub{The exact test}
+Write $t=g^2$ and $c=gz$. Dividing the lower block by $g$ gives the similar matrix $D=\left(\begin{smallmatrix}h&tZ^*\\ Z&H\end{smallmatrix}\right)$. Delete the first row and column, corresponding to word 012. The resulting determinant is
+\[
+ \boxed{\Delta=4718592\,u^5t^5[at-3(u+1)]
+      \big[(25u^2+pu+q)t+24u(u+1)\big]^3 .}
+\]
+\begin{center}
+\begin{tabular}{lrrrc}
+\toprule
+Routing & $a$ & $p$ & $q$ & Extra static direction at $u=1$\\
+\midrule
+Local, both adjacent tiles & 8 & 47 & 4 & $g^2=3/4$\\
+Direct, Study 18 labels & 2 & 63 & 36 & $g^2=3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $u,t>0$ the cubic factor is strictly positive. Away from $at=3(u+1)$ this nonzero minor proves rank 59. The entire solution is therefore $\Psi=\alpha\ch$. The two tests follow from the equations. The amplitude $\alpha$ is free, including zero.
+
+\sub{Why this determinant is an identity}
+The coefficients of $u$ and $t$ in $D$ each have rank 12. By multilinearity a term using more than twelve columns from either coefficient vanishes. The minor has degree at most 12 in each variable. Tests 19 and 20 independently compare the displayed formula with exact integer determinants on $\{0,\ldots,12\}^2$ for each routing. Polynomial interpolation in one variable and then the other proves the identity on the entire plane.
+
+\sub{What happens at the exception?}
+In the rescaled coordinates take $b=(3/a)\one$. Put $z=-3/2$ at the scalar origin, $-1/2$ on every TetA lateral tile and $1$ on every TetB lateral tile, with zero elsewhere. Direct substitution gives $D(b,z)=0$ at the stated resonance. This uniform input has a nonzero direct load. The minor has a simple root in $t$ there. A rank drop of two in the minor would make its first derivative vanish, so the full kernel has dimension exactly two.
+
+\emphline{Stationarity and stability.} The quadratic energy takes both signs. The static solution is a saddle. Energy minimization cannot explain its survival.
+\checkline{Tests 16--22 \quad \src{research/gravity/native-transfer}{Study 19, site convention}
+\quad Exact certificates use 338 integer determinants of order 59.}
+\newpage
+\heading{What survives in a receiving chamber?}{passivity}
+Let $P$ extract all sixteen TetA amplitudes from the 36-site cell. Let $Y=(0,P)$ extract them from $\Psi$. Call a state silent if $Y e^{-it\HH}\Psi=0$ for every time. Here $t$ again denotes time. This is a different experiment from solving the static equation.
+
+\sub{Four derivatives suffice, including at resonance}
+At orders zero and one, silence says $Pc=PHc=0$, since $PZ=0$. Form a basis $N$ for this four-dimensional cell kernel by row reduction with the native site ordering and unit free coordinates. The exact certificate from the cell is
+\[
+ \left|\det\left[\,PH^2N\ \ PHJ\,\right]\right|=256 .
+\]
+At order two, writing $c=Nx$, the equation is $PH^2Nx+gPHZb=0$. The two blocks are independent. Thus $c=0$ and $Rb=0$ for either link. Now $\HH\Psi=(hb,0)$. Repeating the argument for orders three and four gives $Rhb=Rh^2b=0$. Page 4 forces $b\propto\chi$. Conversely $\ch$ is static and silent. This proof holds at all $u>0$, $g\ne0$, including both exceptional couplings.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Highest derivative measured & 0 & 1 & 2 & 3 & 4\\
+\midrule
+Remaining joint dimensions & 44 & 28 & 12 & 4 & \textcolor{sea}{\textbf{1}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Passive survival requires an open channel}
+A closed Hermitian system conserves norm. For a separate test, couple the entire receiving chamber to an empty absorbing environment at rate $\gamma>0$. In the reduced model
+\[
+ \dot\Psi=(-i\HH-\gamma Y^*Y)\Psi,\qquad
+ \frac{\dd}{\dd t}\|\Psi\|^2=-2\gamma\|Y\Psi\|^2 .
+\]
+Any eigenvector on the imaginary axis must be silent. The result above leaves only $\ch$. Both the generator and its adjoint kill $\ch$, so its orthogonal complement is invariant with strictly decaying spectrum. It follows that
+\[
+ \lim_{t\to\infty}\Psi(t)=\ch\,\frac{\ch^*\Psi(0)}{24}.
+\]
+There is no minimization rule here. Absorption removes the other components while conserving the signed amplitude already present. In particular, a preparation in the 36-site cell alone leaves no surviving signal.
+
+\checkline{Tests 23--24, 26--29 \quad \filelink{research/gravity/native-transfer/native.py}{Native cell and site ownership}
+\quad \src{research/gravity/pascal-selection}{Study 20, receiving curvature}}
+\newpage
+\heading{Which experiment could distinguish the models?}{scope}
+The strongest selection result uses access to every receiving site. The existing port filters combine several sites before recording an amplitude. That changes what can remain undetected.
+
+\sub{Replacing full TetA access with the existing ports}
+At $u=g=1$ form the rows $Y,Y\HH,Y\HH^2,\ldots$ until the row span stops growing. Once it stops, it is invariant under right multiplication by $\HH$, so subsequent times cannot add information. Both routing choices give the same counts below.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Output & Independent rows & Invisible directions & Last new order\\
+\midrule
+Sixteen TetA sites & 59 & 1 & 4\\
+Eight filtered ports & 36 & 24 & 4\\
+Four active filtered ports & 36 & 24 & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+Even a perfect time history of the filtered outputs leaves a 24-dimensional ambiguity in this enlarged system. Replacing the full sink by those filtered channels would preserve that silent subspace. This is a statement at the specified gains.
+
+\sub{Can an ordinary load create the orientation?}
+Write $F_A,F_B$ for the matrices that sum the pairs on each face. Since $F_A\chi=F_B\chi=0$, a drive injected through $F_A^*$ or $F_B^*$ is orthogonal to $\chi$. So is any forcing on the original 36 coordinates. Under the proposed linear dynamics, all these preparations preserve zero signed amplitude if they start at zero. If a single scalar is continuous across the shared point, $Cb=b$, whereas $C\chi=-\chi$. Distinct directed incidences are essential.
+
+\sub{A discriminating experiment within the model}
+Prepare an individual incidence 012 at unit amplitude. The full passive model retains squared norm $1/24$. Prepare instead the normalized sum of 012 and 013. It retains zero. Their normalized difference retains $1/12$. These fractions follow from the projection on page 7. The three preparations test access to the two sides of a shared point. A tile-only input cannot realize this comparison.
+
+\emphline{What has changed since Study 20.} A single fixed local interaction can generate the three necessary comparisons. A specific reciprocal action selects the signed mode at zero frequency away from resonance. Neither the continuum action nor the ordinary filtered ports establish a nonzero occupied mode. A physical derivation must identify an independent carrier of opposite face amplitudes and a source with nonzero overlap.
+\checkline{Tests 25, 27--30 \quad \src{research/gravity/tetb-transfer}{Study 18, filtered ports}
+\quad \src{research/gravity/native-transfer}{Study 19, occupation and flux}
+\quad \src{proofs/triforce-transmission}{Proof 41, scope}}
+\end{document}

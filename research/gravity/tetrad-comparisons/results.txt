@@ -1,0 +1,17 @@
+Distinct centres, incidences, physical points 24 24 12
+Fixed sensor, U [12, 4, 1]
+Fixed sensor, time-independent shell [12, 4, 1]
+Only the containing face [12, 4, 4]
+Local routing eigenvalues {2: 4, -1: 8}
+Cell separation determinant, absolute 256
+Local cofactor in u and t = g^2 4718592*t**5*u**5*(t*(25*u**2 + 47*u + 4) + 24*u*(u + 1))**3*(8*t - 3*u - 3)
+Unit couplings, stationary nullity 1
+TetA nullities through order four [44, 28, 12, 4, 1]
+All port nullities through stabilization [52, 44, 36, 30, 24, 24]
+Active port nullities through stabilization [56, 52, 48, 44, 40, 36, 33, 30, 27, 24, 24]
+Direct cofactor in u and t = g^2 4718592*t**5*u**5*(t*(25*u**2 + 63*u + 36) + 24*u*(u + 1))**3*(2*t - 3*u - 3)
+Unit couplings, stationary nullity 1
+TetA nullities through order four [44, 28, 12, 4, 1]
+All port nullities through stabilization [52, 44, 36, 30, 24, 24]
+Active port nullities through stabilization [56, 52, 48, 44, 40, 36, 33, 30, 27, 24, 24]
+Cofactor identity certificates run by tests 19 and 20.

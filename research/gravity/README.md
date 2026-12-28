@@ -26,15 +26,16 @@ This folder collects exploratory calculations following [Proof 35](../../proofs/
 | [18 · What crosses from TetB to TetA?](tetb-transfer/) | Which inner-cell signals reach the detector? | Twelve contact Hadamards realize the torsion basis. With a stated input map, four exchange sums can be recovered and a signed signal transfers completely while the ports stay silent. |
 | [19 · Eight vortices, one core, one throat](native-transfer/) | Does changing TetA occupation measure throat flow? | The single-vertex example changes occupation at fixed outlet flux. Removing lateral contact stops the isolated pattern. |
 | [20 · Does the dual tetrad select the Pascal pattern?](pascal-selection/) | Does the action force Walsh confinement and direct cancellation? | Oriented volume satisfies both. A stationary registered response fails both under the Study 18 map. Three distinct preparations isolate the volume direction. |
+| [21 · One fixed interface, three comparisons](tetrad-comparisons/) | Can one interaction generate all three comparisons? | The aperture reflections cycle the required pairs. A proposed reciprocal coupling selects the signed volume at zero frequency away from one resonance per routing. |
 
 The distinction between **energy**, **bond current** and **normalized power share** is essential. For a unit load the excess above $1/28$ is exactly the squared distance from equal shares. Physical identification of this cost with the correction to the inverse electromagnetic coupling remains open. Neither a sign switch nor a binary shear is selected by Proof 35. The results here leave its conditional gravity conclusion unchanged.
 
 ## Reproduce
 
-Each directory has a README and its own test output. Keep all twenty directories together. From this directory run
+Each directory has a README and its own test output. Keep all twenty-one directories together. From this directory run
 
     python -B verify_all.py
 
-This runs 582 unit tests across the twenty studies, the supplied script unchanged and the independent 50-item audit. The overlapping checks are reported separately. The long numerical schedules and figures can be regenerated as described in [study 04](frobenius-balance/). Python 3.10 or later is required with NumPy, SciPy, SymPy and mpmath. Use Matplotlib for the figures.
+This runs 612 unit tests across the twenty-one studies, the supplied script unchanged and the independent 50-item audit. The overlapping checks are reported separately. The long numerical schedules and figures can be regenerated as described in [study 04](frobenius-balance/). Python 3.10 or later is required with NumPy, SciPy, SymPy and mpmath. Use Matplotlib for the figures.
 
-Study 20 · 28 December 2026 · Based on fielddynamics/research revision f275ed5.
+Study 21 · 28 December 2026 · Based on fielddynamics/research revision 2ecaf76.

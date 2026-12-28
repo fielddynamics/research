@@ -1,0 +1,35 @@
+test_07_pair_reflections_from_aperture_labels (test_comparisons.Comparisons.test_07_pair_reflections_from_aperture_labels) ... ok
+test_08_recover_the_three_study20_loads (test_comparisons.Comparisons.test_08_recover_the_three_study20_loads) ... ok
+test_09_equal_sharing_between_the_two_incident_tiles (test_comparisons.Comparisons.test_09_equal_sharing_between_the_two_incident_tiles) ... ok
+test_10_all_four_label_permutations (test_comparisons.Comparisons.test_10_all_four_label_permutations) ... ok
+test_11_from_static_susceptibility_to_pair_hopping (test_comparisons.Comparisons.test_11_from_static_susceptibility_to_pair_hopping) ... ok
+test_12_constant_generator_and_no_clock (test_comparisons.Comparisons.test_12_constant_generator_and_no_clock) ... ok
+test_13_imperfect_pair_reflections (test_comparisons.Comparisons.test_13_imperfect_pair_reflections) ... ok
+test_14_against_averaging_the_two_turns (test_comparisons.Comparisons.test_14_against_averaging_the_two_turns) ... ok
+test_15_signed_pattern_follows_after_selection (test_comparisons.Comparisons.test_15_signed_pattern_follows_after_selection) ... ok
+test_23_separating_cell_and_boundary_states (test_comparisons.Dynamics.test_23_separating_cell_and_boundary_states) ... ok
+test_24_joint_observability_for_full_teta (test_comparisons.Dynamics.test_24_joint_observability_for_full_teta) ... ok
+test_25_filtered_ports_are_insufficient (test_comparisons.Dynamics.test_25_filtered_ports_are_insufficient) ... ok
+test_26_initial_curvature_and_zero_tests (test_comparisons.Dynamics.test_26_initial_curvature_and_zero_tests) ... ok
+test_27_passive_norm_balance_and_unforced_amplitude (test_comparisons.Dynamics.test_27_passive_norm_balance_and_unforced_amplitude) ... ok
+test_28_lateral_sources_cannot_create_the_mode (test_comparisons.Dynamics.test_28_lateral_sources_cannot_create_the_mode) ... ok
+test_29_finite_time_passive_evolution (test_comparisons.Dynamics.test_29_finite_time_passive_evolution) ... ok
+test_30_single_scalar_continuity_excludes_the_sign (test_comparisons.Dynamics.test_30_single_scalar_continuity_excludes_the_sign) ... ok
+test_01_collective_drive_has_a_large_kernel (test_comparisons.Register.test_01_collective_drive_has_a_large_kernel) ... ok
+test_02_depth_grades_are_not_rotated_loads (test_comparisons.Register.test_02_depth_grades_are_not_rotated_loads) ... ok
+test_03_geometric_turn_does_not_cycle_depth (test_comparisons.Register.test_03_geometric_turn_does_not_cycle_depth) ... ok
+test_04_only_one_face_has_a_two_dimensional_footprint (test_comparisons.Register.test_04_only_one_face_has_a_two_dimensional_footprint) ... ok
+test_05_nearest_physical_aperture_vertex (test_comparisons.Register.test_05_nearest_physical_aperture_vertex) ... ok
+test_06_buried_pairs_and_coincident_vertices (test_comparisons.Register.test_06_buried_pairs_and_coincident_vertices) ... ok
+test_16_joint_hermitian_generator (test_comparisons.StaticAction.test_16_joint_hermitian_generator) ... ok
+test_17_the_static_zero_is_a_saddle (test_comparisons.StaticAction.test_17_the_static_zero_is_a_saddle) ... ok
+test_18_degree_bounds_and_scaling (test_comparisons.StaticAction.test_18_degree_bounds_and_scaling) ... ok
+test_19_local_polynomial_identity (test_comparisons.StaticAction.test_19_local_polynomial_identity) ... ok
+test_20_direct_polynomial_identity (test_comparisons.StaticAction.test_20_direct_polynomial_identity) ... ok
+test_21_the_resonance_is_real (test_comparisons.StaticAction.test_21_the_resonance_is_real) ... ok
+test_22_why_the_diagonal_energy_matters (test_comparisons.StaticAction.test_22_why_the_diagonal_energy_matters) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 13.680s
+
+OK

@@ -38,6 +38,10 @@ Study 19 finds all five independent silent patterns in the native cell. The orie
 
 Study 20 finds the 24 inner addresses at multinomial coefficient 105. The oriented volume gives their signs, stays on the inner shell after Walsh and cancels on every direct contact. A stationary field read through Study 18 fails both tests. Three separate chamber preparations can distinguish the volume from a second pattern that the fixed read misses.
 
+**[One fixed interface, three comparisons](../../gravity/tetrad-comparisons/)** · [Eight-page report](../../gravity/tetrad-comparisons/study.pdf) · [24 aperture incidences](../../gravity/tetrad-comparisons/apertures.csv)
+
+Study 21 follows each inner hexagram to its nearest hexagonal aperture vertex. The twelve pairs at the surface agree with the twelve buried pairs. Two boundary reflections generate the three comparisons from Study 20. In a proposed coupling to the 36-site cell, the signed volume is the unique static direction away from resonance. Ordinary tile inputs cannot excite it from zero.
+
 **[Tetrix synthesis](tetrix-synthesis/)** · [Eight layers, 21 gates and the test at 192](tetrix-synthesis/Tetrix-synthesis.pdf) · [38 study summaries](tetrix-synthesis/trials.csv)
 
 **[The 21 gates of the hexagram register](tetrix-gates/)** · [Illustrated study](tetrix-gates/Hexagrams-and-MeV.pdf) · [Python checks](tetrix-gates/gates.py)
