@@ -1,0 +1,42 @@
+Exact phase resolvent (3*z**4 + 23*z**3 + 43*z**2 + 8*z - 18)/(3*z*(z**2 + 2*z - 2)*(z**2 + 7*z + 9))
+gamma, benchmark 0.8555996771673521 0.8101302502295923
+T 1.000000000 gamma*T 0.855599677 lambda_c 0.425028235
+T 0.785398163 gamma*T 0.671986415 lambda_c 0.510693121
+T 1.570796327 gamma*T 1.343972830 lambda_c 0.260807464
+T 3.141592654 gamma*T 2.687945660 lambda_c 0.068020533
+T 6.283185307 gamma*T 5.375891320 lambda_c 0.004626793
+Study 9 first odd improvement on 9 [811, 333, 809]
+Increasing past 2.741471379, upper before 1.795313533
+inverse spacing ratio 2
+ 3  event 5.153943675  interval 0.922885593  gamma*interval 0.789620616  normalized B 0.137333376
+ 4  event 6.004985583  interval 0.851041907  gamma*interval 0.728151181  normalized B 0.126511318
+ 5  event 6.816463959  interval 0.811478377  gamma*interval 0.694300637  normalized B 0.115224077
+ 6  event 7.624515055  interval 0.808051096  gamma*interval 0.691368257  normalized B 0.117141397
+ 8  event 9.254394352  interval 0.814012378  gamma*interval 0.696468728  normalized B 0.120780937
+10  event 10.874375100  interval 0.809931560  gamma*interval 0.692977182  normalized B 0.120318016
+14  event 14.115561867  interval 0.810120554  gamma*interval 0.693138884  normalized B 0.120423739
+18  event 17.356112412  interval 0.810132062  gamma*interval 0.693148731  normalized B 0.120429062
+24  event 22.216893577  interval 0.810130233  gamma*interval 0.693147166  normalized B 0.120429119
+30  event 27.077675111  interval 0.810130251  gamma*interval 0.693147181  normalized B 0.120429130
+inverse spacing ratio 3
+ 3  event 6.619092261  interval 1.316394024  gamma*interval 1.126306302  normalized B 0.116501621
+ 4  event 7.901314272  interval 1.282222011  gamma*interval 1.097068738  normalized B 0.118631264
+ 5  event 9.193374201  interval 1.292059929  gamma*interval 1.105486058  normalized B 0.120819386
+ 6  event 10.477207123  interval 1.283832922  gamma*interval 1.098447034  normalized B 0.120285424
+ 8  event 13.045962896  interval 1.284241894  gamma*interval 1.098796950  normalized B 0.120430384
+10  event 15.614017618  interval 1.284043140  gamma*interval 1.098626896  normalized B 0.120428540
+14  event 20.750132558  interval 1.284026593  gamma*interval 1.098612738  normalized B 0.120429152
+18  event 25.886236815  interval 1.284026069  gamma*interval 1.098612290  normalized B 0.120429130
+24  event 33.590393220  interval 1.284026067  gamma*interval 1.098612289  normalized B 0.120429130
+30  event 41.294549624  interval 1.284026067  gamma*interval 1.098612289  normalized B 0.120429131
+Independent triangular amplitude limit 0.12042913050028564
+All checks passed
+Nonlinear epsilon 1.0e-02 depth 5 event 6.8113712229 interval 0.8117860833 B/eps 0.1143095478
+Nonlinear epsilon 1.0e-02 depth 10 event 10.8693237731 interval 0.8099348794 B/eps 0.1193465962
+Nonlinear epsilon 1.0e-02 depth 18 event 17.3510617171 interval 0.8101320906 B/eps 0.1194567051
+Nonlinear epsilon 1.0e-02 depth 30 event 27.0726244303 interval 0.8101302505 B/eps 0.1194567671
+Nonlinear epsilon 1.0e-04 depth 5 event 6.8164132647 interval 0.8114814704 B/eps 0.1152149330
+Nonlinear epsilon 1.0e-04 depth 10 event 10.8743248320 interval 0.8099315930 B/eps 0.1203083053
+Nonlinear epsilon 1.0e-04 depth 18 event 17.3560621508 interval 0.8101320627 B/eps 0.1204193419
+Nonlinear epsilon 1.0e-04 depth 30 event 27.0776248500 interval 0.8101302505 B/eps 0.1204194105
+Nonlinear first-passage checks passed

@@ -1,0 +1,13 @@
+Exact: 24 flags, 36 internal interfaces and 24 exterior triangles verified.
+Exact: mean squared norm of U = 4/11, of P-U = 7/11.
+Exact: both readings and the common and opposite trial norms verified.
+Asymptotic opposite / equal ratio
+  one pair     0.353553391
+  simultaneous 1.612330417 <= liminf <= limsup <= 9.545941546
+Amplitude  single ratio   joint lower   trial upper
+1e-1        0.34527450     0.64563854    10.52027842
+1e-2        0.35277193     1.16701949    9.62765046
+1e-3        0.35347568     1.44753941    9.55398364
+1e-4        0.35354562     1.55724805    9.54674449
+1e-6        0.35355331     1.60668821    9.54594957
+1e-8        0.35355339     1.61176482    9.54594163

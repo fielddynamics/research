@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{booktabs,calc,array,longtable,microtype,tikz,titlesec,fancyhdr}
+\usepackage[top=23mm,bottom=22mm,left=20mm,right=20mm,headheight=25pt,headsep=18pt]{geometry}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{006C67}
+\definecolor{ink}{HTML}{192F43}
+\definecolor{rust}{HTML}{AE4720}
+\definecolor{light}{HTML}{DAE9E9}
+\definecolor{muted}{HTML}{456175}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Can the TIME clock generate circulation?},pdfauthor={GFD research notes}}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\color{ink}\bfseries\fontsize{19}{22}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{sea}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\def\partname{RESEARCH NOTE}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\labelit}[1]{{\sffamily\bfseries\footnotesize\color{sea}#1}}
+\fancyhead[L]{\labelit{GFD \quad / \quad FIELD CLOSURE}}
+\fancyhead[R]{\labelit{\partname}}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}I Ching research \quad / \quad Studies 18--22 \quad / \quad Source revision c44bf55}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .6pt\hfill}}
+\raggedbottom
+\begin{document}\color{ink}
+\renewcommand{\partname}{FINDINGS}
+\pdfbookmark[1]{Findings}{intro}
+{\fontsize{25}{29}\selectfont\bfseries Can the TIME clock generate circulation?\par}
+\vspace{5pt}
+{\large A common clock gives the two records the same phase. A difference can arise if each record carries the clock reading of its incoming face into the contact. The published angular port can transmit that difference. The equations still need a rule that attaches it to the records.\par}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\node[anchor=west,font=\sffamily\bfseries\footnotesize,text=sea] at (0,4.6) {ONE CONTACT \quad / \quad TWO POSSIBLE CLOCK LOCATIONS};
+\draw[light,thick] (0,4.24)--(15.86,4.24);
+\foreach \a/\ttl/\ph/\phb/\ans in {0/{Clock at the shared point}/p/p/0,8.28/{Phase retained on each path}/{p_T}/{p_S}/{p_S-p_T}}{
+\begin{scope}[shift={(\a,0)}]
+\node[anchor=west,text=ink,font=\sffamily\bfseries] at (.1,3.76){\ttl};
+\node[anchor=west,text=muted] at (.12,2.8){TIME};
+\node[anchor=west,text=muted] at (.12,1.1){Spatial};
+\node[fill=rust,text=white,rounded corners=2pt,minimum width=1.56cm,minimum height=.6cm] at (2.47,2.8){$1230$};
+\node[fill=sea,text=white,rounded corners=2pt,minimum width=1.56cm,minimum height=.6cm] at (2.47,1.1){$1203$};
+\draw[->,>=stealth,very thick,rust] (3.35,2.8)--(4.97,2.8)--(5.8,2.08);
+\draw[->,>=stealth,very thick,sea] (3.35,1.1)--(4.97,1.1)--(5.8,1.82);
+\node[text=rust] at (4.08,3.09){$-\ph$};
+\node[text=sea] at (4.08,.8){$+\phb$};
+\node[circle,draw=ink,inner sep=3pt] at (6.09,1.95){$+$};
+\node[anchor=west,text=ink] at (6.38,1.95){$\ans$};
+\node[anchor=west,text=muted,font=\sffamily\footnotesize] at (.12,.2){Pair 12 before distribution to the adjoining tiles};
+\end{scope}}
+\draw[light,thick] (7.94,.02)--(7.94,3.96);
+\end{tikzpicture}
+\end{center}
+{\sffamily\small\color{muted}The phase factors $p_T$ and $p_S$ belong to two incidences landing at the same vertex. A measurement that keeps only their sum cannot recover the separate factors.}
+\subsection{The decisive measurement is the onset}
+Prepare the usual real input in Study 22. Allow the signed aperture component $\alpha$ to grow, then change the clock rates without resetting the cell. If the two incoming records keep distinct rates, the TIME triangle's initial curvature changes by
+\[
+\boxed{\Delta\ddot c_{\rm TIME}=-(\omega_T-\omega_S)\alpha.}
+\]
+A shared rate at each contact gives zero in this test. The same shared rate can still produce a later signal as records mix inside the shell.
+\subsection{What the source tests show}
+With a spherical GFD source centered on the cell the angular contrast vanishes. Moving it a quarter of a sampling radius along the TIME axis gives a pure TIME-triangle response to a signed input. The off-axis body from Study 22 excites a mixture. Both the flat and angular ports transmit an existing asymmetry.
+\subsection{What remains open}
+The TIME label picks the triangle allowed by rotational symmetry. The present research does not force a clock gradient along that axis, a phase memory before contact, or a choice of handedness. The numerical responses in this report use a proposed frequency coupling in dimensionless units. They measure an amplitude. A persistent current needs a separate test.
+\vfill
+{\sffamily\small\color{muted}GFD research extension \quad / \quad Exact identities, angular integrations and 60-coordinate dynamics\\
+The accompanying calculation uses the same matrix and word order as the upstream studies.}
+\clearpage\renewcommand{\partname}{01 \quad / \quad CONTACT GEOMETRY}
+\emergencystretch=3em
+\fontsize{10.5pt}{12.55pt}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\input{analysis}
+\end{document}

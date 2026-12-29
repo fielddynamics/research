@@ -1,0 +1,21 @@
+depth   addresses   W support   |pool then W then L|²   |W then pool then L|²
+    3          64           6                    24                    24
+    4         256          24                    24                     0
+    5        1024          96                    24                     0
+    6        4096         384                    24                     0
+    7       16384        1536                    24                     0
+    8       65536        6144                    24                     0
+    9      262144       24576                    24                     0
+Pair spacing, direction and limit verified on six depths.
+Four centered probes, each normalized by 6, for signed and six-flip inputs
+[1. 1. 1. 1.] mean 1.0
+[1.         0.33333333 0.33333333 0.33333333] mean 0.49999999999999994
+Reciprocal probe derivative recovers chi projection for every input.
+All four triangles transfer exactly. Their sum vanishes and their Gram matrix is 8I - 2J.
+record amplitude, excess ratio 0.01 0.3527719264013723
+record amplitude, excess ratio 0.0001 0.353545623610775
+record amplitude, excess ratio 1e-06 0.353553312928183
+  eps  eta   |alpha|.32      |cB|.32      |cA|.32    Im alpha/t4       Im cB/t4
+0.000 0.50  0.000236945  2.06878e-17  2.31296e-18    0.020834184              0
+Expected Im(alpha)/t^4 limit 0.020833333333333332
+PASS

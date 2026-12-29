@@ -1,0 +1,31 @@
+Exact linear reduction, input and signed line checked
+Upper bound for normalized energy if |alpha| >= 0.55 0.999637260458466
+Minimum distance to any signed state relative to input 0.3041381265149107
+Minimum distance to eta=1 half-radius orbit relative to input 0.3162277660168377
+Full nonlinear intertwining passed at 18 test states
+eta 1 rtol 1e-11 max normalized norm and energy errors 3.623912281369712e-11 1.6998535912193802e-10
+T    sampled peak |alpha|   time   signed norm share   max contact radius
+  1  0.0140319562     1.00      0.000590687        0.416512950
+  8  0.0343766354     3.59      0.003545259        0.525606226
+ 32  0.0447867480    23.09      0.006017558        0.547345152
+128  0.0484339304    70.52      0.007037537        0.547345152
+eta 1 rtol 2e-13 max normalized norm and energy errors 7.294165271787278e-13 3.694600181347596e-12
+T    sampled peak |alpha|   time   signed norm share   max contact radius
+  1  0.0140319562     1.00      0.000590687        0.416512950
+  8  0.0343766354     3.59      0.003545259        0.525606226
+ 32  0.0447867480    23.09      0.006017558        0.547345152
+128  0.0484339304    70.52      0.007037537        0.547345152
+Max component difference through times 32 and 128 4.085208056240116e-11 9.312433674587265e-10
+eta 0.5 rtol 1e-11 max normalized norm and energy errors 3.543498827696112e-11 1.3800005582709218e-10
+T    sampled peak |alpha|   time   signed norm share   max contact radius
+  1  0.0085216835     1.00      0.000217857        0.412038791
+  8  0.0192300976     7.24      0.001109390        0.522597616
+ 32  0.0192300976     7.24      0.001109390        0.522597616
+128  0.0192300976     7.24      0.001109390        0.532820499
+eta 0.5 rtol 2e-13 max normalized norm and energy errors 6.323830348264892e-13 2.9595215167432798e-12
+T    sampled peak |alpha|   time   signed norm share   max contact radius
+  1  0.0085216835     1.00      0.000217857        0.412038791
+  8  0.0192300976     7.24      0.001109390        0.522597616
+ 32  0.0192300976     7.24      0.001109390        0.522597616
+128  0.0192300976     7.24      0.001109390        0.532820499
+Max component difference through times 32 and 128 3.726445494972579e-11 4.81955556250974e-10

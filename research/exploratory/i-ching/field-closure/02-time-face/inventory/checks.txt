@@ -1,0 +1,16 @@
+ n   kept_raw   max_p    unit_cost_ratio   equal_capacity_r_max   min_moved_from_prev
+ 3  0.7682927  1.0000000      1.0000000            0.250000             --
+ 4  0.9410391  0.6081081      0.5830701            0.389906             0.0000000
+ 5  0.9960126  0.4017541      0.4248702            0.633841             0.2395143
+ 6  0.9999735  0.2661595      0.3200926            1.031813             0.2374715
+ 7  1.0000000  0.1808757      0.2526263            1.701180             0.2740440
+ 8  1.0000000  0.1247290      0.2038121            2.825359             0.2820352
+ 9  1.0000000  0.0870007      0.1671882            4.719342             0.2855093
+10  1.0000000  0.0610685      0.1383865            7.907852             0.2891331
+Asymptotic minimum cross-parent fraction: 0.293047572
+Capsule test in TetB units with G=1 and total physical source=1
+ n    fraction captured (lower bound)    positive field energy (lower bound)
+10           0.5854032                            0.8907621
+Limiting captured fraction from u=v=0 alone: 0.5799381
+PASS: symmetry, maximum, conservation of norm and extra cost,
+      gradient intertwining, unit upper bound and minimal cross-parent flows.

@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{booktabs,calc,array,longtable,microtype,tikz,titlesec,fancyhdr}
+\usepackage[top=23mm,bottom=22mm,left=20mm,right=20mm,headheight=25pt,headsep=18pt]{geometry}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{006C67}
+\definecolor{ink}{HTML}{192F43}
+\definecolor{rust}{HTML}{AE4720}
+\definecolor{light}{HTML}{DAE9E9}
+\definecolor{muted}{HTML}{456175}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Stability of the signed aperture},pdfauthor={GFD research notes}}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\color{ink}\bfseries\fontsize{19}{22}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{sea}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\def\partname{RESEARCH NOTE}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\labelit}[1]{{\sffamily\bfseries\footnotesize\color{sea}#1}}
+\fancyhead[L]{\labelit{GFD \quad / \quad FIELD CLOSURE}}
+\fancyhead[R]{\labelit{\partname}}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}I Ching research \quad / \quad Studies 18--22 \quad / \quad Source revision c44bf55}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .6pt\hfill}}
+\raggedbottom
+\begin{document}\color{ink}
+\renewcommand{\partname}{FINDINGS}
+\pdfbookmark[1]{Findings}{intro}
+{\fontsize{26}{30}\selectfont\bfseries Stability of the signed aperture\par}
+\vspace{5pt}
+{\large Study 22 contains an exact exponential instability. A tiny phase difference can grow into a measurable triangle amplitude and interchamber current. The same equations preserve a perfectly symmetric initial state.\par}
+\subsection{An exact growth rate}
+At full difference sensitivity and radius $r=1/2$, the signed aperture rotates while both chambers remain empty. The linearized dynamics in the rotating frame have an unstable mode with growth rate $\gamma=\sqrt{\sqrt3-1}=0.855599677\ldots$. The mode exists for all four triangle orientations. No imposed clock or change to the Hamiltonian is needed for amplification.
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\footnotesize,x=1cm,y=1cm]
+\node[anchor=west,font=\sffamily\bfseries\footnotesize,text=sea] at (0,4.98){TETB TRIANGLE GAIN \quad / \quad SEED ON THE GROWING MODE};
+\foreach \y/\l in {0/1,1/10,2/100,3/1000}{
+\draw[light] (1.24,\y+.86)--(10.04,\y+.86);
+\node[anchor=east,text=muted] at (1.18,\y+.86){\l};}
+\foreach \t in {0,2,4,6,8}{
+\node[text=muted] at (1.24+1.1*\t,.55){\t};}
+\node[text=muted] at (5.64,.06){Model time};
+\draw[sea,thick] (1.24,.86)--(10.04,3.8325);
+\foreach \t/\gain in {0/1,2/5.535595,4/30.642783,6/169.624951,8/938.940509}{
+\filldraw[fill=rust,draw=white] (1.24+1.1*\t,{.86+ln(\gain)/ln(10)}) circle (3pt);}
+\draw[sea,thick] (1.26,4.38)--(1.86,4.38);
+\node[anchor=west] at (1.93,4.38){Linear prediction};
+\fill[rust] (5.52,4.38) circle (2.6pt);
+\node[anchor=west] at (5.7,4.38){Nonlinear solution};
+\draw[light,thick] (10.6,.35)--(10.6,4.43);
+\node[anchor=west,text=muted] at (11.02,4.08){Gain at time 8};
+\node[anchor=west,text=sea,font=\sffamily\bfseries\LARGE] at (10.98,3.32){$938.983$};
+\node[anchor=west,text=muted] at (11,2.77){Linear prediction};
+\node[anchor=west,text=rust,font=\sffamily\bfseries\LARGE] at (10.98,1.91){$938.941$};
+\node[anchor=west,text=muted] at (11,1.36){60-coordinate solution};
+\end{tikzpicture}
+\end{center}
+{\small\sffamily\color{muted}Vertical spacing represents factors of ten. The initial perturbation coefficient is $10^{-8}$. The two curves agree within 0.005\% at time 8.}
+\subsection{A TIME-face seed with both chambers empty}
+Changing only the phase of the six TIME incidences by $10^{-7}$ radians preserves the initial energy and norm. Under the unmodified dynamics the TetB triangle amplitude grows from zero to $1.78628\times10^{-4}$ by time 14. The choice of six incidences supplies the orientation.
+\subsection{A different outcome for the ordinary preparation}
+The usual real input remains symmetric. Through time 32, its largest sampled triangle amplitude is below $1.2\times10^{-15}$. The instability thresholds calculated here belong to a specific periodic signed orbit. They cannot be inferred from the largest instantaneous radius of an arbitrary trajectory.
+\subsection{What survives recursive averaging?}
+The proposed $1/2$ crossover comes from summing more suffixes at each depth. Unit-normalizing that measurement removes the growing factor. If the dynamics have time to amplify a retained phase, a different threshold can be derived conditionally from the residence time.
+\vfill
+{\sffamily\small\color{muted}Research extension \quad / \quad Exact stability calculation and nonlinear controls}
+\clearpage\renewcommand{\partname}{01 \quad / \quad GEOMETRY AND SYMMETRY}
+\emergencystretch=3em
+\fontsize{10.95pt}{13.35pt}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\input{analysis}
+\end{document}

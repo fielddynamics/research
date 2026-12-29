@@ -1,0 +1,47 @@
+Exact: pair/face maps, vertex geometry, angular balance, all TIME marks, clock gates passed.
+Exact: signed-start triangular response at orders two, three and four.
+Recovered common clocks: rank 16, condition number 98.0152, all signed loads zero.
+Spherical harmonics: contrast per unit perturbation
+degree 0, raw, flat, angular:  +0.0000000000 +0.0000000000 +0.0000000000
+degree 1, raw, flat, angular:  -0.5025211264 -0.7943618380 -0.8302634950
+degree 2, raw, flat, angular:  +0.4660380185 +0.2854206414 +0.3651442489
+First variation of lapse in units GM/(R c^2), transition radius R_M=R.
+Source     projected scores (0,1,2,3)                           non-cycle norm
+center       0.00000000  -0.00000000  -0.00000000  -0.00000000           1.938603e-19
+Point clock rates by TIME position: -0.181425686 0.137105659 0.349726155 0.349726155
+axis +       0.30451243  -0.10150414  -0.10150414  -0.10150414           0
+axis -      -0.36142328   0.12047443   0.12047443   0.12047443           8.398642e-17
+Study 22    -0.63688818  -0.11970041   0.25758560   0.49900299           0.1304011
+Switch at 0.32, rates per unit clock strength. No injected sign.
+eta   choice          |alpha|     |curvature jump|    finite-time check
+ 0    axis dipole  7.8649301e-18     2.2200714e-17     2.2188924e-09
+ 0    axis tide    7.8649301e-18     5.7864759e-18     9.5366704e-10
+ 0    axis sphere  7.8649301e-18     4.9292793e-18     8.0019804e-10
+ 0    same vertex  7.8649301e-18     1.5925926e-17     3.1488371e-10
+ 1    axis dipole  0.00045861915     0.00038077474     0.00038077567
+ 1    axis tide    0.00045861915     0.00016746215     0.00016746261
+ 1    axis sphere  0.00045861915     0.00013965523     0.00013965561
+ 1    same vertex  0.00045861915     4.2516457e-18     2.8118602e-10
+Axial sphere rates, no sign start, eta=1, time 1.
+rate scale     |c_t| patch       |c_t| vertex
+    0.01     6.3212552e-06   2.2539603e-06
+   0.001     6.3191253e-07   2.2519041e-07
+  0.0001     6.3189122e-08   2.2516985e-08
+Signed start 0.1 chi, dipole 0.1, at 0.5: |c_t|=0.0009643963251
+No sign injected. Study 22 real initial load, rate perturbation 0.1, time 1.
+degree   map     eta      |c_t|          |alpha|      aligned norm fraction
+0    angular     0    4.7175407e-17  3.7295434e-17    undefined
+0    angular     1    7.5304673e-17    0.014031956    undefined
+1        raw     0    0.00022435004  1.4344886e-06    0.0389574
+1        raw     1    8.8582943e-05     0.01401844    0.0153681
+1       flat     0    0.00037702814  3.9628174e-06     0.314456
+1       flat     1    0.00016457282    0.014028158     0.128786
+1    angular     0    0.00039408447  4.3303998e-06     0.320546
+1    angular     1    0.00017214342    0.014027888     0.131106
+2        raw     0    0.00024214069  1.5741826e-06     0.034511
+2        raw     1    0.00011846238    0.014022009    0.0168887
+2       flat     0    0.00014206353  5.4930061e-07    0.0785266
+2       flat     1    6.5390075e-05    0.014031327    0.0360771
+2    angular     0    0.00018070678  8.9064493e-07    0.0937541
+2    angular     1    8.2510894e-05    0.014031179    0.0426686
+All checks passed.

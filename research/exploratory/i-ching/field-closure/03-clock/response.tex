@@ -1,0 +1,15 @@
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
+\node[anchor=west,text=sea,font=\sffamily\footnotesize\bfseries] at (0,3.05){SIGNED CONTRAST PER UNIT CLOCK PERTURBATION};
+\draw[muted,thin] (9.1,0.26)--(9.1,2.65);
+\node[anchor=east,text=rust] at (8.87,2.49){Axial gradient};
+\node[anchor=west,text=sea] at (9.33,2.49){Axial tide};
+\foreach \n/\y/\a/\b in {Raw/1.92/.502521/.466038,Flat/1.27/.794362/.285421,Angular/.62/.830263/.365144}{
+\node[anchor=west,text=ink] at (0,\y){\n};
+\fill[rust] (9.1,\y-.13) rectangle (9.1-6.6*\a,\y+.13);
+\fill[sea] (9.1,\y-.13) rectangle (9.1+6.6*\b,\y+.13);
+\node[anchor=east] at (9.1-6.6*\a,\y){$-\a$};
+\node[anchor=west] at (9.1+6.6*\b,\y){$+\b$};}
+\node at (9.1,0){$0$};
+\end{tikzpicture}
+\end{center}

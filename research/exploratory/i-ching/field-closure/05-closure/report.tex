@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{booktabs,calc,array,longtable,microtype,tikz,titlesec,fancyhdr}
+\usepackage[top=23mm,bottom=22mm,left=20mm,right=20mm,headheight=25pt,headsep=18pt]{geometry}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{006C67}
+\definecolor{ink}{HTML}{192F43}
+\definecolor{rust}{HTML}{AE4720}
+\definecolor{light}{HTML}{DAE9E9}
+\definecolor{muted}{HTML}{456175}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Hexagrams, phase timing and the GFD cell},pdfauthor={GFD research notes}}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\color{ink}\bfseries\fontsize{19}{22}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{sea}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\def\partname{RESEARCH NOTE}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\labelit}[1]{{\sffamily\bfseries\footnotesize\color{sea}#1}}
+\fancyhead[L]{\labelit{GFD \quad / \quad FIELD CLOSURE}}
+\fancyhead[R]{\labelit{\partname}}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}I Ching research \quad / \quad Studies 18--22 \quad / \quad Source revision c44bf55}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .6pt\hfill}}
+\raggedbottom
+\begin{document}\color{ink}
+\renewcommand{\partname}{FINDINGS}
+\pdfbookmark[1]{Findings}{intro}
+{\fontsize{25}{28}\selectfont\bfseries Hexagrams, phase timing and the GFD cell\par}
+\vspace{5pt}
+{\large The same six bits identify a cube pair, a tetrahedral address and the incoming TIME records. To turn that correspondence into a theory of field closure, we need to specify what each cell remembers and which event advances the clock.\par}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\node[anchor=west,font=\sffamily\bfseries\footnotesize,text=sea] at (0,4.74) {WIND BELOW FIRE \quad / \quad ONE OF SIX TIME INCIDENCES};
+\draw[light,thick] (0,4.37)--(15.8,4.37);
+\foreach \x/\ttl/\bin/\one/\two/\three in {1.4/Wind/011/0/1/1,4.15/Fire/101/1/0/1}{
+\node[text=muted] at (\x,3.94){\ttl};
+\foreach \y/\v in {1.39/\one,2.24/\two,3.09/\three}{
+\ifnum\v=1
+\fill[sea] (\x-.8,\y-.105) rectangle (\x+.8,\y+.105);
+\else
+\fill[sea] (\x-.8,\y-.105) rectangle (\x-.14,\y+.105);
+\fill[sea] (\x+.14,\y-.105) rectangle (\x+.8,\y+.105);
+\fi}
+\node at (\x,.62){\bin};}
+\foreach \y/\s/\d in {1.39/01/1,2.24/10/2,3.09/11/3}{
+\draw[->,thick,muted] (5.37,\y)--(6.08,\y);
+\node at (6.73,\y){\s};
+\node[circle,inner sep=0pt,minimum size=15pt,fill=sea,text=white] at (8.05,\y){\d};}
+\node[text=muted] at (7.4,3.94){Paired lines};
+\node[text=muted] at (7.4,.62){Bottom first};
+\draw[light,thick] (9.36,.25)--(9.36,4.1);
+\node[anchor=west,text=muted] at (10,3.75){Address};
+\node[anchor=west,font=\sffamily\bfseries\LARGE,text=ink] at (10,3.07){123};
+\node[anchor=west,text=muted] at (10,2.25){Both trigrams have even parity};
+\node[anchor=west,font=\sffamily\bfseries\large,text=rust] at (10,1.5){TIME face 0};
+\node[anchor=west,text=muted] at (10,.65){Contact 12 \quad / \quad sign $-1$};
+\end{tikzpicture}
+\end{center}
+\subsection{How far can we push the algebra?}
+The GFD register has $8\times8=64$ addresses. Studies 21--22 model a cell with $16+16+4=36$ complex amplitudes and add 24 aperture records. These 60 coordinates count different objects. A linear map respecting all tip permutations can carry at most 59 independent amplitudes from the register into that model. Our map attains 59. A second read after a Walsh transform recovers the remaining five. The two preparations drive the cell differently.
+\subsection{Does the TIME clock give $\gamma T=\log 2$?}
+A fixed phase threshold on the prepared unstable orbit gives that limit when the incoming bias halves per depth. The measured interval approaches 0.81013025 model units. Reading the full Pascal-weighted branches instead predicts 0.40506513. These are differences between first crossing times in separate trials. The model has yet to supply an independent clock tick.
+\subsection{Can the Study 22 cell prepare the background?}
+The standard TetB input generates a signed component. Norm and energy keep it more than $31.6\%$ of the input norm away from the half-capacity signed orbit at every time. In a separate, deliberately reversed preparation, almost all the initial power is already in contact differences. That state can focus close to the orbit.
+\vfill
+{\small\sffamily\color{muted}01 \quad Binary register and the cell \hfill 02 \quad Recursive timing \hfill 03 \quad Study 22 dynamics}
+\clearpage\renewcommand{\partname}{01 \quad / \quad BINARY REGISTER}
+\emergencystretch=3em
+\fontsize{10.65pt}{12.95pt}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\input{cube}
+\clearpage\renewcommand{\partname}{02 \quad / \quad RECURSIVE TIMING}
+\input{clock}
+\clearpage\renewcommand{\partname}{03 \quad / \quad STUDY 22 DYNAMICS}
+\input{native}
+\end{document}

@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{booktabs,calc,array,longtable,microtype,tikz,titlesec,fancyhdr}
+\usepackage[top=23mm,bottom=22mm,left=20mm,right=20mm,headheight=25pt,headsep=18pt]{geometry}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{006C67}
+\definecolor{ink}{HTML}{192F43}
+\definecolor{rust}{HTML}{AE4720}
+\definecolor{light}{HTML}{DAE9E9}
+\definecolor{muted}{HTML}{456175}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={The TIME face and tetrahedral circulation},pdfauthor={GFD research notes}}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\color{ink}\bfseries\fontsize{19}{22}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{sea}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\def\partname{RESEARCH NOTE}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\labelit}[1]{{\sffamily\bfseries\footnotesize\color{sea}#1}}
+\fancyhead[L]{\labelit{GFD \quad / \quad FIELD CLOSURE}}
+\fancyhead[R]{\labelit{\partname}}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}I Ching research \quad / \quad Studies 18--22 \quad / \quad Source revision c44bf55}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .6pt\hfill}}
+\raggedbottom
+\begin{document}\color{ink}
+\renewcommand{\partname}{FINDINGS}
+\pdfbookmark[1]{Findings}{intro}
+{\fontsize{26}{30}\selectfont\bfseries The TIME face and tetrahedral circulation\par}
+\vspace{3pt}
+{\large Fixing the observer's TIME face picks one triangle up to sign. The usual GFD drive leaves that triangle empty. Separating the two incoming records at a contact shows exactly how a face-dependent response could excite it.\par}
+\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\node[anchor=west,font=\sffamily\bfseries\footnotesize,text=sea] at (0,4.3) {THE TRIANGLE FOR TIME FACE 0};
+\coordinate (a) at (3.45,3.1);
+\coordinate (b) at (5.72,.49);
+\coordinate (c) at (1.18,.49);
+\coordinate (o) at (3.45,1.47);
+\fill[light] (a)--(b)--(c)--cycle;
+\foreach \p in {a,b,c}{\draw[muted,dashed] (\p)--(o);}
+\foreach \i/\j in {a/b,b/c,c/a}{
+\draw[sea,line width=1.4pt,->,>=stealth,shorten <=10pt,shorten >=11pt] (\i)--(\j);}
+\foreach \p/\l in {a/1,b/2,c/3}{\node[circle,fill=sea,text=white,minimum size=17pt] at (\p) {\l};}
+\node[circle,fill=ink,text=white,minimum size=17pt] at (o) {0};
+\node[anchor=west,text=muted,font=\sffamily\footnotesize] at (3.98,3.52) {one sign convention};
+\draw[light,very thick] (7.25,.02)--(7.25,4.48);
+\node[anchor=west,font=\sffamily\bfseries\footnotesize,text=sea] at (7.7,4.3) {THE TWO RECORDS AT ONE CONTACT};
+\node[anchor=west,text=muted] at (7.7,3.47) {Both incoming faces included};
+\node[anchor=west,text=muted] at (7.7,1.6) {Only the TIME incidence retained};
+\foreach \y/\txt in {2.73/{1230},.82/{1230}}{
+\node[rectangle,rounded corners=2pt,fill=rust,text=white,inner sep=5pt] at (9,\y){$\txt\ (-1)$};}
+\node[rectangle,rounded corners=2pt,fill=sea,text=white,inner sep=5pt] at (11.94,2.73){$1203\ (+1)$};
+\node at (10.46,2.73){$+$};
+\node[rectangle,rounded corners=2pt,draw=light,text=muted,inner sep=5pt] at (11.94,.82){excluded};
+\foreach \y/\a in {2.73/{0},.82/{-1}}{
+\draw[muted,->,>=stealth,thick] (13.42,\y)--(14.35,\y);
+\node[text=ink,font=\bfseries\large] at (14.99,\y){$\a$};}
+\end{tikzpicture}
+\end{center}
+{\small\sffamily\color{muted}The triangle runs among the three labels opposite tip 0. The incoming sum at pair 12 is shown before distribution to the two adjoining tiles. The resulting circulation has zero amplitude on the marked face's own lateral tiles.\par}
+\subsection{An exact selection rule and a candidate mechanism}
+Only one circulation is unchanged by a third-turn about the TIME normal. The ordinary pair sum cancels the signed source. A test using the angular port of Proof 46 on all three digits yields $-64/2187$ times the selected triangle. The flat port yields zero. The three applications and the choice of amplitude weighting require a physical justification.
+\subsection{Can a single contact predict the whole cell?}
+A freely relaxed pair gives $\eta=1/2$. For a proposed measurement across twelve regions of one connected tetrahedron, the signed pattern costs at least $1.61233$ times the equal pattern in the weak-field limit. Independent pairs predict $0.35355$. The difference comes from the requirement that the field come from one potential with matching traces.
+\subsection{Can the Pascal weights carry the inventory?}
+A coherent distribution can preserve existing energy if squared capacity follows the conditional weights. Retaining the full profile requires about $29.3048\%$ of the weight to change parent in the deep limit. Fixed positive masses at the twelve limiting points would have divergent field energy under Proof 43.
+\subsection{The most useful next measurement}
+Measure the relative amplitude and phase of the two incident records before they are summed. The central question is whether the TIME incidence responds differently with no external phase change. A controlled reversal gives a calibration signal.
+\vfill
+{\small\sffamily\color{muted}Research extension \quad / \quad Exact identities, conditional models and numerical controls\\
+Source links in the text point to the GFD research snapshot used for verification.}
+\clearpage\renewcommand{\partname}{01 \quad / \quad TIME SELECTION}
+\emergencystretch=3em
+\fontsize{10.5pt}{12.65pt}\selectfont\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\input{time}
+\clearpage\renewcommand{\partname}{02 \quad / \quad COUPLED FIELD}
+\fontsize{10.4pt}{12.4pt}\selectfont\input{capacity}
+\clearpage\renewcommand{\partname}{03 \quad / \quad PASCAL INVENTORY}
+\fontsize{10.55pt}{12.65pt}\selectfont\input{inventory}
+\end{document}

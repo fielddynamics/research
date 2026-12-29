@@ -1,0 +1,29 @@
+Exact matrix, Walsh, symmetry, and fourth-order checks passed
+Exact covariance (24 permutations), proper-turn and reflection projections,
+four face visibility kernels, flat/angular ports, signed read, reduced dynamics passed.
+Six-variable and 60-variable propagators agree for all four marks.
+Shared three-slot map, projected on v_0
+Identity                      0
+Junction                      0
+Walsh                        -2
+Flat                          0
+Angular                -64/2187
+Angular transpose             0
+Phase                         2
+Singular control              0
+Autonomous reciprocal port controls, standard drive at time 2, full sensitivity
+operator nonlinear |c_t|         |c_max|       selected norm fraction    max radius
+Identity     0  2.8788221e-17   1.8647717e-16         undefined      0.3949
+Identity     1  1.5335012e-16   1.5335012e-16         undefined      0.4165
+Flat         0  8.8356749e-17   0.00016170569       0.000000000      0.0486
+Flat         1   3.012904e-06   0.00015862363       0.017793328      0.0489
+Angular      0  8.2099286e-17   0.00020580025       0.000000000      0.0450
+Angular      1  3.9003659e-06   0.00021526628       0.017182545      0.0458
+Coherent Pascal lift, quadratic energy and TIME masks passed at depths 3, 5, 7, 9.
+Study 22 drive. Time 0.32. Phase flip applied after the preparation.
+eta    |alpha|      max pre |c|     |slope jump|      max sampled radius
+0.00   1.43632124e-17   5.23e-17           2.87264248e-17      0.2859
+0.25   0.000121156975   3.06e-17           0.000242313949      0.2861
+0.50   0.000236945323   3.7e-17           0.000473890646      0.2864
+1.00   0.000458619153   3.7e-17           0.000917238306      0.2869
+Phase changes 0, pi/2 and pi verified against full derivative for each face.
