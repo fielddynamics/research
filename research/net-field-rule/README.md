@@ -1,6 +1,6 @@
 # The Net-Field Rule
 
-*Research folder, Field Dynamics Research, 2026-11-20. Status: proved as [`proofs/net-field-rule/`](../../proofs/net-field-rule/) (four-page proof, 122 checks, Lean). Tests: `python -m pytest -q test_net_field_rule.py` (122 tests, about 6 s; numpy, scipy, sympy, pytest).*
+*Research folder, Field Dynamics Research, 2026-11-20. Status: proved as [`proofs/net-field-rule/`](../../proofs/net-field-rule/) (five-page proof, 123 checks, Lean). Tests: `python -m pytest -q test_net_field_rule.py` (122 tests, about 6 s; numpy, scipy, sympy, pytest).*
 
 ---
 
@@ -33,7 +33,7 @@ The 29 parts of [`test_net_field_rule.py`](test_net_field_rule.py) fall into thr
 - The flux exponent is s = 2(1 − μ)/(2 − μ), and f(u) = 2(1 − u)/(2 − u) is an involution, so beyond the baryons a rotation curve's slope alone gives μ, x and a₀. In the standard family μₙ = x/(1 + xⁿ)^{1/n} only n = 1 has this property (Parts 21, 26).
 
 **Why it is consistent.**
-- The split is an identity; outside a non-spherical sheet only its own quadrupole and higher multipoles remain, falling as r⁻⁴ (Part 29). Predictions well inside the sheet do not depend on the edge's shape (Part 30).
+- The split is an identity; outside a non-spherical sheet only its own quadrupole and higher multipoles remain, falling as r⁻⁴ (Part 29). For spherical profiles with a fixed density cap, the fractional residual is bounded by a constant times (r/ℓ)³ (Part 30).
 - The rubber sheet is the two-scale split g = F[g_N(Pρ)] + g_N(ρ − Pρ), an identity in which the rule decides which term goes through F. The pointer projection P is idempotent and nested, the sheet's own term has no monopole or dipole outside its edge (and vanishes there for a round sheet), the host's uniform field drops out in free fall, and the sheet's own pointer exerts no net force for any host response (Parts 4, 10, 13, 19, 23).
 - The sheet's edge is the Jacobi radius, about 1.4 pc, where the residual is the tide's size by construction (Part 14).
 - Every body's TetB is enclosed, screened to about 4 × 10⁻¹³ at the Sun's surface, dominant only in a micron-sized core at the centre, and bounded by the ephemerides' limit on changes in GM (Parts 1, 15, 28).

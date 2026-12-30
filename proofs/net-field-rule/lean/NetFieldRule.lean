@@ -26,9 +26,9 @@ host reaches it only through free fall and the tide.
   at every planet, and exchange symmetry plus the deep field force that tail for every law.
 * `free_fall`, `com_free_fall`, `no_self_force`: the host's uniform field drops out; a sheet's
   own pointer cannot push it, for any host response.
-* `no_dipole`, `kernel_bound`: outside a sheet the unprojected part starts at the quadrupole; inside,
-  the residual is at most `c (ν − 1)(r/l)³` for any kernel whose density is at most `c` times the
-  uniform ball's, so predictions for `r ≪ l` do not depend on the edge's shape.
+* `no_dipole`, `kernel_bound`: the first result cancels the dipole about the centre of mass.
+  The second bounds an enclosed-mass term given a cubic mass bound. Its interpretation as a
+  field bound uses spherical symmetry and the shell theorem outside this formalisation.
 * `sheet_vanishes_outside`, `sheet_continuous`: for a spherical sheet its own term vanishes outside
   the edge (the shell theorem); the split itself is an identity, and the rule is which term goes
   through the drained law.
@@ -264,9 +264,8 @@ theorem no_dipole {n : ℕ} (m : Fin n → ℝ) (p : Fin n → V) (c : V)
 
 end Sheet
 
-/-- Kernel insensitivity: if a smoothing kernel's enclosed mass never exceeds `c M (r/l)³` (its
-density never exceeds `c` times the uniform ball's), the residual it leaves inside the sheet,
-`(ν − 1) G M_k(r)/r²`, is at most `c (ν − 1)(r/l)³` of the system's own pull `G M/r²`. -/
+/-- Given the enclosed-mass bound, compare the scalar residual with the system's own pull.
+The density integral and the spherical shell theorem used in Proposition 3 are external inputs. -/
 theorem kernel_bound (G M Mk c ν r l : ℝ) (hG : 0 < G) (hr : 0 < r) (hν : 1 ≤ ν)
     (hMk : Mk ≤ c * M * (r / l) ^ 3) :
     (ν - 1) * (G * Mk / r ^ 2) ≤ c * (ν - 1) * (r / l) ^ 3 * (G * M / r ^ 2) := by

@@ -1345,14 +1345,14 @@ class TestSplitAndMultipoles:
 
 
 # ============================================================================================
-# 30  The coarse-graining scale: which scales exist, and why predictions do not depend on the edge
+# 30  The coarse-graining scale: candidate scales and the bound for spherical kernels
 # ============================================================================================
 class TestCoarseGrainingScale:
     """From the system's GM, the host's Omega and a0 one can build lengths only as
     r_M f(pi), with the single dimensionless group pi = GM Omega^4 / a0^3. The simple choices are
     r_M = sqrt(GM/a0) (pi^0), r_J = (GM/2 Omega^2)^(1/3) (pi^(1/6)) and a0/Omega^2 (pi^(-1/2)).
     Cassini excludes r_M, a0/Omega^2 lies beyond binding, and r_J, the tidal edge, is inside the
-    window. For s << l the prediction depends on the edge only through (s/l)^3."""
+    window. For bounded spherical profiles the fractional residual is O((s/l)^3)."""
 
     def test_one_dimensionless_group(self):
         """Dimensions [L, T]: GM = L^3 T^-2, a0 = L T^-2, Omega = T^-1. pi = GM Omega^4 / a0^3."""
@@ -1394,7 +1394,7 @@ class TestCoarseGrainingScale:
             return f(min(u, 1.0)) / f(1.0)
 
     def test_kernel_bound(self):
-        """If a kernel's density never exceeds c times the uniform ball's, its enclosed mass
+        """If a spherical kernel's density never exceeds c times the uniform ball's, its enclosed mass
         is at most c M (r/l)^3, so the residual is at most c (nu - 1)(r/l)^3 of the own pull."""
         for kind in ("tophat", "plummer", "gauss"):
             # c = central density over the uniform ball's (each kernel's density falls outward)
@@ -1404,7 +1404,7 @@ class TestCoarseGrainingScale:
                 assert self.kernel_enclosed_fraction(kind, u) <= c * u**3 * (1 + 1e-6), (kind, u)
 
     def test_wide_binary_correction_is_kernel_insensitive_at_the_tidal_edge(self):
-        """At l = r_J, for 2 M_sun at 20 kAU, every kernel gives a correction below 1e-3."""
+        """At l = r_J, for 2 M_sun at 20 kAU, each of the three spherical profiles gives a correction below 1e-3."""
         GM = 2 * GM_SUN
         l = jacobi_radius(GM, OMEGA_SUN)
         s = 20e3 * AU

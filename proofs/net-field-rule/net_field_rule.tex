@@ -287,10 +287,14 @@ window is the same for every star at the Sun's radius. From $GM$, $\Omega$
 and $a_0$ every length is $r_M f(\pi)$ with the one group
 $\pi = GM\Omega^4/a_0^3$; of the simple choices, $r_M$ is excluded,
 $a_0/\Omega^2 \approx 5$\,kpc lies beyond binding, and only $r_J$, the
-tidal edge, falls in the window. Whatever the edge's shape, a kernel
-whose density never exceeds $c$ times the uniform ball's leaves a
-residual at most $c(\nu-1)(r/\ell)^3$ of the system's own pull, so
-predictions for $r \ll \ell$ do not depend on it.
+tidal edge, falls in the window.
+For a spherically symmetric kernel of mass $M$, integrating the density
+bound $\rho_k\leq 3cM/(4\pi\ell^3)$ over a ball of radius $0<r\leq\ell$
+gives $M_k(r)\leq cM(r/\ell)^3$. The shell theorem gives a field of
+magnitude $GM_k(r)/r^2$. In the linear host response the
+largest excess gain is $\nu_\perp-1=\nu-1$, so the residual is at most
+$c(\nu-1)(r/\ell)^3$ times $GM/r^2$. Without spherical symmetry,
+exterior mass can contribute.
 \end{proposition}
 
 \section*{The data}
@@ -308,7 +312,7 @@ drain.
 \end{proposition}
 
 \begin{proposition}[predictions]\label{prop:pred}
-(a) With $\ell = r_J$, a bound wide binary is Newtonian to within
+(a) For the uniform ball with $\ell = r_J$, a bound wide binary is Newtonian to within
 $0.53(s/\ell)^3$, below $10^{-4}$ at 20\,kAU, including beyond
 $r_M \approx 10^4$\,AU. A boost growing as $s^3$ inside a cutoff would
 instead measure $\ell$: $15\%$ at 10\,kAU if $\ell$ sat at the Cassini
@@ -354,9 +358,8 @@ stellar mass-to-light ratios.
 \section*{Verification}
 
 The verification script \texttt{verify\_net\_field\_rule.py}, with the Lean source, is at
-\url{https://github.com/fielddynamics/research/tree/main/proofs/net-field-rule}. It checks every statement,
-122 checks in all: exactly with sympy where it is algebraic, by
-quadrature for the Cassini quadrupole, and against the data for
+\url{https://github.com/fielddynamics/research/tree/main/proofs/net-field-rule}. The script runs 123 checks, including symbolic calculations in SymPy,
+numerical quadrature for the Cassini quadrupole and comparisons with data for
 Propositions~\ref{prop:data} and~\ref{prop:pred}. Its output is in
 \texttt{verify\_output.txt}.
 
@@ -365,7 +368,7 @@ Propositions~\ref{prop:data} and~\ref{prop:pred}. Its output is in
 the four faces, subadditivity, the responses and the flux exponent),
 Corollary~\ref{cor:inv} (the involution and its failure for $n = 2$),
 Propositions~\ref{prop:body}(b)--(c) and~\ref{prop:tail}(a)--(b), and
-Theorem~\ref{thm:sheet}(b)--(e), the kernel bound of
+Theorem~\ref{thm:sheet}(b)--(e), the algebraic bound given the enclosed mass inequality in
 Proposition~\ref{prop:edge} and Proposition~\ref{prop:data}(a) are checked in Lean~4 with Mathlib
 (\texttt{lean/NetFieldRule.lean}), importing the constitutive law and the
 exchange of the tug-of-war proof. Every theorem uses only Lean's three

@@ -9,7 +9,7 @@
 | **Reproduce** | `cd lean && lake exe cache get && lake build` |
 | **CI** | `.github/workflows/lean-net-field-rule.yml`, on every change to this proof or any proof it imports |
 
-**Verdict.** Theorem 1 (except the vacuum divergence for general configurations), Corollary 1, Proposition 1 (b)–(c), Proposition 2 (a)–(b), Theorem 2 (b)–(e), the kernel bound of Proposition 3 and Proposition 4 (a) are proved. Theorem 2 (a), Proposition 2 (c), the rest of Proposition 3, Propositions 4 (b) and 5, the vacuum divergence and the vortex remark are checked by the script.
+**Verdict.** Theorem 1 (except the vacuum divergence for general configurations), Corollary 1, Proposition 1 (b)–(c), Proposition 2 (a)–(b), Theorem 2 (b)–(e), the conditional scalar inequality in Proposition 3 and Proposition 4 (a) are proved. Theorem 2 (a), Proposition 2 (c), the rest of Proposition 3, Propositions 4 (b) and 5, the vacuum divergence and the vortex remark are checked by the script.
 
 ## 1. Definitions to check against the paper
 
@@ -39,7 +39,7 @@
 | Theorem 2 (c) | `free_fall`, `com_free_fall` | in any additive group; in any real module with antisymmetric forces over `Fin n` |
 | Theorem 2 (d) | `no_self_force` | in any real module, for any linear `R`, `∑ mᵢ R(k(pᵢ − c)) = 0` when `c` is the centre of mass |
 | Theorem 2 (b), multipoles | `no_dipole` | in any real module, `∑ mᵢ (pᵢ − c) = 0` about the centre of mass |
-| Proposition 3, the edge's shape | `kernel_bound` | if `M_k ≤ c M (r/l)³` then `(ν − 1) G M_k/r² ≤ c (ν − 1)(r/l)³ G M/r²` |
+| Proposition 3, spherical kernel | `kernel_bound` | if `M_k ≤ c M (r/l)³` then `(ν − 1) G M_k/r² ≤ c (ν − 1)(r/l)³ G M/r²`. The density integral, shell theorem and identification of the largest excess gain with the field bound are outside this declaration. |
 | Theorem 2 (e) | `flat_tide`, `jacobi` | `Φ'` and `Φ''` as `HasDerivAt`; `κ² = 2Ω²`; `GM/r_J³ = 2Ω²` |
 | Proposition 4 (a) | `kepler_absorbs` | Kepler's period with `G/μ` and `M` equals that with `G` and `M/μ` |
 

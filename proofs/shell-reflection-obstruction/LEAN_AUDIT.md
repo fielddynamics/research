@@ -18,7 +18,7 @@
 |---|---|---|
 | Theorem 1 | `reflect_first`, `reflect_second`, `shell_reflection` | Proved for any load function symmetric under `k ↦ L − k` and any `Φ`; the corner identities hold in any codomain, the mixed-difference form is stated for integer values. |
 | Six-pair shell | `loads`, `shared_load_values`, `folded_form` | Exact rationals. |
-| Lemma 1 | `prefix_traces`, `K*_projection_*`, `K_symmetric`, `prefix_contrasts` | `192 K_j` is checked idempotent and symmetric, so its rank equals its trace. |
+| Lemma 1 | `prefix_traces`, `K*_projection_*`, `K_symmetric`, `prefix_contrasts` | For `M = 192 K_j`, Lean checks symmetry and `M² = 192 M`. Dividing by `192²` gives `K_j² = K_j`. Thus `K_j` is an orthogonal projection and its rank equals its trace. |
 | Theorem 2 | `symmetry_difference`, `wigner_difference`, `pair_minimax` | The pair minimax lemma is formalised; the characterisation of the forecast class (interpolation through `h_i`) is not. |
 | Theorem 3 | `signed_load`, `floor_signed` | The signed load and the vector `w` are checked; the general inequality `|w·v| ≤ ‖w‖₁‖v‖∞` and attainment are not formalised. |
 | Corollary | `table_values`, `floor_at_fixed_a`, `floor_free_a`, `floor_signed` | All numbers are recomputed in Lean from the 19 AME2020 mass excesses. The lower bound for every `a` is argued in prose; Lean checks its value and its attainment at `a⋆`. |
