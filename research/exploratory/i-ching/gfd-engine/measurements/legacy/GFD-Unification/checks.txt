@@ -1,0 +1,34 @@
+PASS 64 paired addresses, reflected Yang Hui entries, atlas and JS. Six signs per face.
+PASS Walsh on four signed faces = -H4/2. Gauged I+2 Walsh = folded Q3 adjacency.
+PASS two radial modes intertwine after normalization and swap. Two transverse modes fail.
+PASS exact nullity(H-6I) = 1. At most two folded-cube modes fit at this shift.
+PASS loop reconstruction of the signed isometry and reflection on W,Z.
+PASS g=0, 257 times × 8 loops. Max errors (signal, sum, powers, parent): 2.66e-15 5.1e-16 1.11e-16 2.5e-16
+PASS g=1, 257 times × 8 loops. Max errors (signal, sum, powers, parent): 5e-15 6.11e-16 1.39e-16 3.75e-16
+PASS two-time inversion on three preparations, eight loops each.
+PASS 24 flags, atlas, triangle vertices, shared edges and endpoint sums
+PASS all eight loops, six equal contributions each, eigenvalues and reflection
+PASS 24 Gram matches, 576 permutation tests, 12-contact tight frames
+Disjoint rank bounds [48, 83, 110, 123, 127, 128]
+Sign energy 5 even [48, 94, 116, 126, 127, 128] odd [47, 90, 112, 122, 123, 124] equal-energy dimension 6
+Sign energy 1 even [48, 88, 116, 126, 127, 128] odd [47, 87, 115, 125, 126, 127] equal-energy dimension 1
+Sign energy 5 partner b peak separation 0.6123724356957945
+Sign energy 5 partner W peak separation 0.7071067811865475
+Sign energy 1 partner b peak separation 0.6123724356957945
+Sign energy 1 partner W peak separation 0.7071067811865475
+PASS sharp bound · exact rank certificates and all eight current traces
+PASS 46,080 line permutations and complements, 48 fixed supports, 24 of each sign
+PASS reference signed gaps +1 and -3, all 8 squared peak separations 3/8 1/8
+PASS onsite signed gaps +1 and -3, all 8 squared peak separations 1/8 3/8
+PASS equal routing signed gaps +1 and -3, all 8 squared peak separations 3/32 1/32
+PASS g=1 full Engine, 7 launches including mixed complex and resonant signs, 7 times
+Max field norm error, loop error, radius error 2.96e-14 5.15e-14 5.55e-16
+interface kappa max_outside_power max_site_difference max_parent_norm_difference max_signal_error max_inversion_error
+uniform 0 8.44126e-31 3.81639e-17 3.04527e-16 6.66134e-16 8.03155e-16
+uniform 0.25 0.000378422 0.0000405438 2.71857e-16 0.000970921 0.00305898
+uniform 0.5 0.00150891 0.000160820 2.97987e-16 0.00387124 0.0122009
+uniform 1 0.00596476 0.000622094 3.08467e-16 0.0152856 0.0482604
+resolved 0 8.44126e-31 3.81639e-17 3.04527e-16 6.66134e-16 8.03155e-16
+resolved 0.25 0.00413053 0.0000735299 0.0120174 0.00804497 0.0128653
+resolved 0.5 0.0163098 0.000287375 0.0239991 0.0314830 0.0503215
+resolved 1 0.0620054 0.00104927 0.0477144 0.115563 0.184329

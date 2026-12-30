@@ -1,0 +1,183 @@
+PASS transmission 0 Launch 21 contrasts 21 samples solver
+PASS transmission 1 Test the route 74 samples transmission27_data.py
+PASS transmission 2 Compare power gains 74 samples transmission27_data.py
+PASS transmission 3 Find the weak modes 21 samples transmission27_data.py
+PASS transmission 4 Change the receiver 74 samples transmission27_data.py
+PASS transmission 5 Fit the read time 74 samples transmission27_data.py
+PASS transmission 6 Replace the read 74 samples transmission27_data.py
+PASS transmission 7 Weaken the links 7 samples transmission27_data.py
+PASS hourglass 0 Release the throat 101 samples solver
+PASS hourglass 1 Enclose the source 577 samples core25_data.py
+PASS hourglass 2 Source by time interval 6 samples core25_data.py
+PASS hourglass 3 Where the power went 577 samples core25_data.py
+PASS hourglass 4 Move the boundary 577 samples core25_data.py
+PASS hourglass 5 Replace the core 97 samples core25_data.py
+PASS hourglass 6 Reflected probes 10 samples core25_data.py
+PASS hourglass 7 Rotate the phase 10 samples core25_data.py
+PASS dressing 0 Prepare a vortex 241 samples solver
+PASS dressing 1 Reverse the winding 241 samples child24_data.py
+PASS dressing 2 Unequal children 241 samples child24_data.py
+PASS dressing 3 Can uniform children settle? 241 samples child24_data.py
+PASS dressing 4 Open the interfaces 241 samples child24_data.py
+PASS dressing 5 Power left at the center 241 samples child24_data.py
+PASS dressing 6 Launch four signed leaves 241 samples child24_data.py
+PASS dressing 7 Read the two windings 241 samples child24_data.py
+PASS square 0 Follow four edges · 0001 166 samples solver
+PASS square 1 Parity and direction 241 samples square22_data.py
+PASS square 2 Larger lattices 241 samples square22_data.py
+PASS square 3 Phase sensitivity 241 samples square22_data.py
+PASS square 4 Remove the four bonds 241 samples square22_data.py
+PASS square 5 Receiver comparison 241 samples square22_data.py
+PASS square 6 Can one port reset? 241 samples square22_data.py
+PASS square 7 Average the clocks 16 samples square22_data.py
+PASS relay 0 Four leaves · 0001 81 samples solver
+PASS relay 1 All sixteen words 241 samples tree21_data.py
+PASS relay 2 Larger surroundings 241 samples tree21_data.py
+PASS relay 3 Offset the second pair 241 samples tree21_data.py
+PASS relay 4 Filter the final links 241 samples tree21_data.py
+PASS relay 5 Remove the barrier 241 samples tree21_data.py
+PASS relay 6 Origin and tiles 241 samples tree21_data.py
+PASS relay 7 Feedback into one arm 241 samples tree21_data.py
+PASS retention 0 Read the reflection 21 samples solver
+PASS retention 1 Two separate senders 161 samples hold20_data.py
+PASS retention 2 One three-bit sender 161 samples hold20_data.py
+PASS retention 3 Long release 641 samples hold20_data.py
+PASS retention 4 Independent inputs 161 samples hold20_data.py
+PASS retention 5 Repeated clearing 9 samples hold20_data.py
+PASS retention 6 Clocks at capture 4 samples hold20_data.py
+PASS retention 7 Clocks after release 4 samples hold20_data.py
+PASS records 0 Send one bit 13 samples solver
+PASS records 1 Eight hidden messages 121 samples records19.py
+PASS records 2 Combine two ports 121 samples records19.py
+PASS records 3 Child and parent reads 121 samples records19.py
+PASS records 4 One to three bits 121 samples records19.py
+PASS records 5 Linear control 121 samples records19.py
+PASS records 6 Same site, three clocks 8 samples records19.py
+PASS records 7 Three locations 8 samples records19.py
+PASS timing 0 Two clocks in one cell 161 samples solver
+PASS timing 1 Common slowdown control 161 samples solver
+PASS timing 2 Transfer and return 29 samples solver
+PASS timing 3 Rephase four pairs 13 samples solver
+PASS timing 4 Completion rate 29 samples clock18_data.py
+PASS timing 5 Open the ports 16 samples clock18_data.py
+PASS timing 6 Three snapshots 13 samples clock18_data.py
+PASS timing 7 Field Origin test 11 samples clock18_data.py
+PASS timing 8 Local clock shift 13 samples clock18_data.py
+PASS timing 9 Rest release 101 samples clock18_data.py
+PASS timing 10 Two beat shifts 7 samples clock18_data.py
+PASS timing 11 Long-range clock test 7 samples clock18_data.py
+PASS persistent 0 Power trapping 36 samples solver
+PASS persistent 1 Release the signed words 41 samples solver
+PASS persistent 2 Localized stationary field 13 samples solver
+PASS persistent 3 TIME ring release 41 samples solver
+PASS persistent 4 Staggered wave 21 samples persistent_data.py
+PASS persistent 5 Directional instability 12 samples persistent_data.py
+PASS persistent 6 Vortex spectrum 6 samples persistent_data.py
+PASS persistent 7 Energy versus phase 7 samples persistent_data.py
+PASS persistent 8 Staggered energy 7 samples persistent_data.py
+PASS persistent 9 Phase anisotropy 6 samples persistent_data.py
+PASS persistent 10 Matched probes 201 samples persistent_data.py
+PASS persistent 11 Average over cycles 8 samples persistent_data.py
+PASS geometry 0 Acoustic geometry 12 samples solver
+PASS geometry 1 Finite wavelength 13 samples solver
+PASS geometry 2 TIME and the six masks 41 samples solver
+PASS geometry 3 Recursive Pascal orbit 14 samples solver
+PASS geometry 4 Shared vacancy 41 samples solver
+PASS geometry 5 Two signed clocks 12 samples solver
+PASS geometry 6 Release the field 33 samples geometry16_data.py
+PASS geometry 7 Static currents 7 samples geometry16_data.py
+PASS geometry 8 Spatial response kernels 6 samples geometry16_data.py
+PASS geometry 9 Repeated settlement 8 samples geometry16_data.py
+PASS collective 0 Can power source the pole? 29 samples solver
+PASS collective 1 Signed contact drive 29 samples solver
+PASS collective 2 Acoustic wave 12 samples solver
+PASS collective 3 Hidden phases 26 samples solver
+PASS collective 4 Four phase angles 73 samples solver
+PASS collective 5 Signed carrier 20 samples solver
+PASS collective 6 TIME sign masks 64 samples solver
+PASS collective 7 Vacuum tuning 81 samples solver
+PASS collective 8 Stability of signed waves 9 samples collective_data.py
+PASS collective 9 Long-wave universality 5 samples collective_data.py
+PASS collective 10 Gravity normalization 3 samples collective_data.py
+PASS range 0 Spatial response 41 samples solver
+PASS range 1 Rotate the probe 91 samples solver
+PASS range 2 147 cells 11 samples solver
+PASS range 3 Packet position 21 samples solver
+PASS range 4 Packet acceleration 21 samples solver
+PASS range 5 Can 1/r persist? 24 samples solver
+PASS range 6 Matched probes 21 samples solver
+PASS range 7 Five bonds away 21 samples solver
+PASS source 0 Six-line changes 64 samples solver
+PASS source 1 Vortex and standing wave 21 samples solver
+PASS source 2 Probe or source? 41 samples solver
+PASS source 3 Field across 17 cells 21 samples solver
+PASS source 4 Hidden phase 81 samples solver
+PASS source 5 Response reversal 41 samples solver
+PASS source 6 Coupling polynomial 7 samples solver
+PASS selection 0 Vortex from one tile 321 samples solver
+PASS selection 1 Persistent vortex 121 samples solver
+PASS selection 2 Power fluctuations 39 samples solver
+PASS selection 3 Local response 31 samples solver
+PASS selection 4 Gravity test 17 samples solver
+PASS selection 5 Receiving cell 100 samples solver
+PASS selection 6 Gravity at a band edge 5 samples solver
+PASS action 0 Shortest exchange 129 samples solver
+PASS action 1 Energy minimum 101 samples solver
+PASS action 2 Cost per swing 99 samples solver
+PASS action 3 Nonlinear contact 9 samples solver
+PASS native 0 Clock inside one tile 161 samples solver
+PASS native 1 Contact and clock drift 8 samples solver
+PASS native 2 Adjacent and outer lines 17 samples solver
+PASS native 3 From an extremum to 64 pairs 332 samples solver
+PASS octa 0 Three modes and eight samples 17 samples solver
+PASS octa 1 Mirrored I Ching paths 4 samples solver
+PASS octa 2 From path flow to π 12 samples solver
+PASS folded 0 Four hidden coordinates 129 samples solver
+PASS folded 1 Circulation and reversal 129 samples solver
+PASS folded 2 Pascal signs and base correction 129 samples solver
+PASS folded 3 Transmission to an empty cell 201 samples solver
+PASS folded 4 Nonlinear leakage 121 samples solver
+PASS folded 5 Open all four ports 101 samples solver
+PASS effective 0 Single cube · parent history 61 samples solver
+PASS effective 1 Resolved pair · parent history 61 samples solver
+PASS effective 2 Uniform pair · parent history 61 samples solver
+PASS realization 0 Single cube · general launch 81 samples solver
+PASS realization 1 Resolved pair · general launch 81 samples solver
+PASS realization 2 Uniform pair · general launch 81 samples solver
+PASS realization 3 Vacancy law · when hidden signs return 81 samples solver
+PASS quotient 0 Five coordinates for eight currents 73 samples solver
+PASS quotient 1 When the Pascal sign returns 121 samples solver
+PASS memory 0 Pair · predict from parent history 61 samples solver
+PASS memory 1 Pair · signed child input 61 samples solver
+PASS inertia 0 Resolved · inertia 10 samples inertia.py
+PASS inertia 1 Uniform · inertia 10 samples inertia.py
+PASS circulation 0 Hidden stationary current 121 samples solver
+PASS circulation 1 Opening the second cube 121 samples solver
+PASS autonomy 0 Does signed power pick TIME? 121 samples solver
+PASS autonomy 1 Move the hidden child pattern 121 samples solver
+PASS feedback 0 Linear memory control 41 samples solver
+PASS feedback 1 Nonlinear response 41 samples solver
+PASS register 0 Six lines and the Yang Hui triangle 7 samples solver
+PASS mass 0 Mass versus coupling 10 samples solver
+PASS mass 1 Orthogonal input 161 samples solver
+PASS mass 2 Scalar origin 161 samples solver
+PASS mass 3 Equal tiles 161 samples solver
+PASS mass 4 TetB contrast 161 samples solver
+PASS mass 5 Prepared eigenmode 161 samples solver
+PASS light 0 Resolved · crossing 33 samples spectral.py
+PASS light 1 Resolved · near Γ 22 samples spectral.py
+PASS light 2 Uniform · crossing 33 samples spectral.py
+PASS light 3 Uniform · near Γ 22 samples spectral.py
+PASS spin 0 Resolved · Berry phase 12 samples spectral.py
+PASS spin 1 Uniform · Berry phase 12 samples spectral.py
+PASS gravity 0 Linear control 41 samples solver
+PASS gravity 1 Near source · √3 41 samples solver
+PASS gravity 2 Outer source · √8 41 samples solver
+PASS gravity 3 Distance scaling 41 samples solver
+PASS gauge 0 Gauge change vs state change 121 samples solver
+PASS gauge 1 Reverse the imposed phase 121 samples solver
+PASS gauge 2 Energy slope and current 73 samples solver
+PASS closure 0 Child detail and projection 121 samples solver
+PASS closure 1 Does closure select κ? 25 samples solver
+PASS closure 2 TIME clock · ω = 0 7 samples solver
+PASS closure 3 TIME clock · ω = 1 7 samples solver

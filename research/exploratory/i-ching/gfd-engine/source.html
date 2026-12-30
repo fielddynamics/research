@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD 13 · Can closure produce a scalar field?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f35;background:#f6f3ea;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,92%);margin:auto;padding:24px 0 52px}header,.line,label,.key{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header,small{font:600 12px/1.35 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;color:#145e53}header{border-bottom:1px solid #aabbb3;padding-bottom:15px}
+h1,h2{font:400 clamp(36px,4.7vw,60px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:25px 0 12px}h2{font-size:30px;margin:8px 0 14px}
+p{margin:10px 0 15px;color:#435960}.intro{font-size:18px;max-width:930px;margin-bottom:25px}
+.layout{display:grid;grid-template-columns:1fr 1.12fr;gap:18px;margin:18px 0}
+section{padding:24px;border:1px solid #c7cfc5;border-radius:10px;background:#fffef8;min-width:0}section p{font-size:15px}
+button,select{font:inherit;background:#fffef8;color:inherit;border:1px solid #9eb3ad;border-radius:6px;cursor:pointer;padding:7px 12px}button:focus-visible,select:focus-visible{outline:3px solid #f4ae44}button:hover,select:hover{border-color:#12665b}
+#atlas{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;max-width:430px;margin:0 auto 17px}#atlas>*{aspect-ratio:1;display:grid;place-items:center;min-width:0;font:14px ui-monospace,monospace;border:0;padding:0}
+#atlas span{color:#48675f;font-size:13px}#atlas button{background:#e8eae2;color:#6a7977}#atlas .pos{background:#117166;color:white}#atlas .neg{background:#ae482c;color:white}
+#atlas [aria-pressed=true]{outline:3px solid #162f37;outline-offset:2px}#atlas button:hover{box-shadow:inset 0 0 0 3px #efb65c}
+.key{justify-content:center;font-size:13px;color:#455d60}.key b{border-radius:3px;display:inline-block;width:12px;height:12px;margin-right:4px}.teal{background:#117166}.red{background:#ae482c}.off{background:#e8eae2}
+.dark{background:#102e36;color:white;border-color:#102e36}.dark p{color:#c1d6d6}.dark small{color:#90e4d5}.dark button{background:#224750;border-color:#41656c}.dark button[aria-pressed=true]{background:#8de3ce;color:#102e36;border-color:#8de3ce}
+#switch{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}#switch button{font:14px ui-monospace,monospace;padding:10px 0}#switch i{display:block;background:currentColor;height:4px;width:65%;margin:8px auto 3px}
+#switch button[aria-pressed=false] i{background:linear-gradient(to right,currentColor 39%,transparent 39%,transparent 61%,currentColor 61%)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-block:1px solid #42616a;padding:16px 0;margin-top:18px}.metrics b{display:block;font:500 clamp(18px,2vw,26px) ui-monospace,monospace;margin-top:4px}
+label,output{font-size:15px;font-weight:550}input{width:100%;accent-color:#14675d;margin:13px 0}.dark input{accent-color:#81e4cf}
+table{width:100%;font-size:15px;border-collapse:collapse;margin:12px 0}td,th{text-align:right;padding:9px 3px;border-bottom:1px solid #d5dfd7}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:#5f7576;font-weight:550}
+svg{display:block;width:100%;overflow:visible}#compare{font-size:14px}#chart{min-height:120px}.sub{font-size:13px;color:#526970}.caption{font-size:14px}details{margin:14px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:800px){.layout{grid-template-columns:1fr}section{padding:16px}.intro{font-size:16px}h2{font-size:27px}#atlas{gap:4px}#atlas>*{font-size:12px}small,header{font-size:10px;letter-spacing:.03em}.metrics b{font-size:16px}select,button,table{font-size:14px}.dark p{font-size:14px}.key{gap:5px}#atlas [aria-pressed=true]{outline-offset:1px}#compare{font-size:12px}}
+</style>
+</head>
+<body><main>
+<header><span>GFD &nbsp; / &nbsp; Field lab 13</span><span>I Ching &nbsp; · &nbsp; Yang Hui &nbsp; · &nbsp; 17 cells</span></header>
+<h1>Can closure produce a scalar field?</h1>
+<p class="intro">Flip the same lines on every address in the signed field. Only 24 of the 64 choices produce a scalar response. The pattern matches the Chinese Pascal triangle a second time.</p>
+<div class="layout">
+<section>
+<small>01 &nbsp; / &nbsp; Changes of lines</small><h2>Choose a change</h2>
+<p>Rows give the lower trigram, columns the upper. Each square shows the three paired digits of the change. Colour gives its signed overlap with the lowest collective mode.</p>
+<div id="atlas" aria-label="All 64 change masks"></div>
+<div class="key"><span><b class="teal"></b>Positive</span><span><b class="red"></b>Negative</span><span><b class="off"></b>Zero</span></div>
+</section>
+<section class="dark">
+<div class="line"><small id="word"></small><button id="reset">Clear changes</button></div>
+<h2 id="result"></h2>
+<div id="switch"></div>
+<p>Read lines from the bottom up. Each lit button flips one line. Try line 3 alone and then add line 5.</p>
+<div class="metrics"><div><small>Yang Hui</small><b id="weight"></b></div><div><small>Band overlap</small><b id="gamma"></b></div><div><small>Energy</small><b id="energy"></b></div></div>
+<p><strong>Isolated scalar origin</strong> &nbsp;·&nbsp; amplitude magnitude</p>
+<div id="chart"></div>
+<p id="local"></p>
+</section>
+</div>
+<div class="layout">
+<section>
+<small>02 &nbsp; / &nbsp; Open cluster</small><h2>Where does the signal go?</h2>
+<label>Shared change <output id="clusterMask"></output></label>
+<label for="strength">Contact strength <select id="strength"><option value="0">Off</option><option value="1">g = 1</option></select></label>
+<p>Each reading covers the twelve outer cells at time 1. The coherent mean lets opposite phases cancel. The root mean square measures the local activity.</p>
+<table><thead><tr><th>Origin channel</th><th>Mean magnitude</th><th>RMS</th></tr></thead><tbody id="outer"></tbody></table>
+<p id="shell" role="status"></p>
+<p class="sub">The outer mean can change in time. No static gravitational force is assigned to it.</p>
+</section>
+<section>
+<small>03 &nbsp; / &nbsp; Periodic pair</small><h2>Source or probe?</h2>
+<p>Return to the unchanged signed field. A weak pre-existing probe measures the phase shift. Without that probe the lowest collective mode remains empty.</p>
+<label for="g">Contact strength <output id="gv"></output></label>
+<input type="range" id="g" min="0" max="2" step=".25" value="1">
+<table><tbody id="probe"></tbody></table>
+<p class="sub">Power 6 on B. The two opposite probes have amplitude 0.0001. Lag is measured relative to free linear evolution at time 1.</p>
+</section>
+<section>
+<small>04 &nbsp; / &nbsp; Vortex control</small><h2>Circulation at fixed energy</h2>
+<label for="rho">Relative loop current <output id="rv"></output></label><input type="range" min="-100" max="100" id="rho" value="100">
+<p>Move from a vortex through a standing wave to its reverse. Each port connects a separate two-cell trial. The three side readings agree at either vortex.</p>
+<div id="ports"></div>
+<table><tbody id="vortex"></tbody></table>
+</section>
+<section>
+<small>05 &nbsp; / &nbsp; Three levels of refinement</small><h2>What does the parent retain?</h2>
+<label for="seed">Launch <select id="seed"><option value="whirl">TIME vortex</option><option value="transfer">Signed exchange</option><option value="tile102">One tile · 102</option></select></label>
+<table><thead><tr><th>Groups per chamber</th><th>Power</th><th>Energy</th></tr></thead><tbody id="grades"></tbody></table>
+<p>Each row replaces amplitudes within a group by their mean and recomputes energy. Simply adding the original tile energies conserves their total at every depth.</p>
+<div id="phase"></div><p class="sub">Parent power after adding opposite hidden phases to one real background at g = 1. The same initial parent field, powers and energies give different futures.</p>
+</section>
+</div>
+<section><small>06 &nbsp; / &nbsp; Alternative transformations</small><h2>What else opens the channel?</h2>
+<p>Each operation moves the field while the Hamiltonian stays fixed. A hop counts a mapped pair joined by a direct surface link. The two successor orders wrap after the last entry.</p>
+<table id="compare"><thead><tr><th>Operation</th><th>Hops</th><th>Parent share</th><th>Band overlap²</th></tr></thead><tbody id="ops"></tbody></table>
+<details><summary>Assumptions and normalization</summary><p>The line tests start with unit power in the signed TetB profile. The nuclear transformation sums colliding inputs and then normalizes the result. All changes are preparations chosen by the observer. The band overlap uses the two-site periodic Hamiltonian at zero momentum. The scalar history uses an isolated cell. The outer readings use an open 17-cell graph. Their time and power units are dimensionless.</p></details>
+</section>
+<p class="caption">All calculations run locally. For export, the companion Hadamard Field Lab includes seven experiments under Closure source.</p>
+</main>
+<script src="engine.js"></script><script src="memory.js"></script><script src="circulation.js"></script><script src="mass.js"></script><script src="source.js"></script><script src="source_view.js"></script>
+</body></html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD · Can closure generate gravity?</title>
+<style>
+:root{--ink:#13333a;--mint:#76e2c1;--teal:#087569;--orange:#ffb06c;--paper:#fffef7;--line:#c4cec4}*{box-sizing:border-box}
+body{margin:0;background:#f5f3e9;color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+main{max-width:1190px;padding:24px;margin:auto}
+header,.row,.buttons{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #a9bbb0;padding-bottom:17px}
+header,small,.label{font:600 11px/1.45 ui-monospace,monospace;color:var(--teal);letter-spacing:.11em;text-transform:uppercase}
+h1,h2,h3{font:normal 33px/1.09 Georgia,serif;letter-spacing:-.035em;margin:9px 0 14px}
+h1{font-size:clamp(37px,5vw,65px);margin:26px 0 12px}h3{font-size:27px}
+p{margin:8px 0 16px;color:#466067}.lead{font-size:18px;max-width:875px;margin-bottom:23px}
+.grid,.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.split{grid-template-columns:1.46fr 1fr}
+article,section{background:var(--paper);padding:24px;border:1px solid var(--line);border-radius:16px;min-width:0}
+.dark{background:#102f38;border-color:#102f38;color:#f3f7ee}
+.dark small,.dark .label{color:var(--mint)}.dark p{color:#c3d9d8}
+button,select{background:#f7f7ef;border:1px solid #9ab5ac;border-radius:7px;cursor:pointer;font:600 14px system-ui;padding:9px 13px;color:var(--ink)}
+button:hover,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.dark button{background:transparent;color:#fff;border-color:#658b91}
+.buttons{justify-content:flex-start;gap:7px}label{font-size:14px;font-weight:600}
+output{font:600 15px ui-monospace,monospace;color:var(--teal)}
+input{accent-color:var(--teal);width:100%;margin:8px 0 18px}
+.num{font:normal 23px/1.6 ui-monospace,monospace;letter-spacing:-.045em}small{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;border-top:1px solid #91aaa785;padding-top:14px;margin-top:15px}
+.caption{font-size:14px;margin-bottom:0}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.key span:before{content:"";border-top:3px solid var(--mint);display:inline-block;width:17px;margin:0 6px 4px 0}
+.key span+span:before{border-color:var(--orange);border-top-style:dashed}
+svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.box{background:#e9f1e7;border-radius:10px;padding:15px 16px;margin:18px 0 0}.box p{font-size:14px;margin:0}
+#atlas{display:grid;gap:4px;grid-template-columns:repeat(8,1fr);margin:16px 0}
+#atlas button{font:13px ui-monospace,monospace;padding:10px 0;background:#e8ebe2;border:none;color:#506469}
+#atlas .hit{color:white;background:#0b766c}#atlas .negative{background:#a33f24}#atlas button[aria-pressed=true],#atlas button:hover{outline:2px solid #14393d;outline-offset:1px}
+#lines{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#lines button{padding:6px 0;font:13px monospace}
+#lines button:after{content:"";display:block;margin:6px 22%;height:4px;background:linear-gradient(90deg,currentColor 40%,transparent 40%,transparent 60%,currentColor 60%)}
+#lines button[aria-pressed=true]:after{background:currentColor}
+table{border-collapse:collapse;text-align:right;width:100%;margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #cbd5cc;padding:9px 4px}th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;color:var(--teal);font-weight:600}details{margin:12px 0}
+footer{margin:22px 0;color:#53696d;font-size:13px}
+@media(max-width:840px){main{padding:18px 14px}.split,.grid{grid-template-columns:1fr}article,section{padding:18px}h2{font-size:28px}.lead{font-size:16px}.num{font-size:18px}header{font-size:10px}.key{font-size:12px;gap:9px}button,select{padding:8px;font-size:13px}#atlas button{font-size:12px}th,td{font-size:12px;padding:7px 2px}small{font-size:10px}}
+</style></head>
+<body><main>
+<header><span>GFD &nbsp; / &nbsp; Field Lab 15</span><span>64 addresses &nbsp; · &nbsp; 2 chambers &nbsp; · &nbsp; 4 origins</span></header>
+<h1>Can closure generate gravity?</h1>
+<p class="lead">A wave can travel far without carrying a static force. Test what the signed Pascal field excites, then change the six lines to see which preparations produce a scalar signal.</p>
+<div class="split">
+<article class="dark">
+<div class="row"><span class="label">01 &nbsp; / &nbsp; Long-range test</span><button id="csv">Export CSV</button></div>
+<h2>Which response survives?</h2>
+<div class="key"><span id="curve">Signed contact</span><span>Imposed phase control</span></div>
+<div id="plot"></div>
+<div class="stats" id="readout"></div>
+<p class="caption">A 1/r potential requires a nonzero limit on the left. The phase control supplies a quarter-turn of the force that the contact interaction does not produce.</p>
+</article>
+<article><div class="label">02 &nbsp; / &nbsp; Periodic pair · live</div>
+<h2>Choose the source</h2>
+<div class="buttons"><button id="pascal" aria-pressed="true">Signed Pascal</button><button id="power" aria-pressed="false">Power probe</button></div>
+<p class="caption" id="sourceText"></p>
+<div class="row" style="margin-top:20px"><label for="Q">Background power per pair</label><output id="q">6</output></div>
+<input type="range" id="Q" min="1" max="12" step="1" value="6">
+<div class="row"><label for="axis">Direction</label><select id="axis"><option value="1,2,3">1 · 2 · 3</option><option value="1,0,0">1 · 0 · 0</option><option value="1,1,1">1 · 1 · 1</option></select></div>
+<div class="box"><small>What changes</small><p id="interpret"></p></div>
+<p class="caption">The solver prepares the lowest stationary branch of the 264-amplitude pair. A global phase rotation costs no energy. A change in amplitude does.</p>
+</article></div>
+<div class="grid">
+<article><div class="label">03 &nbsp; / &nbsp; I Ching · six binary signs</div>
+<h2>Find the TIME words</h2>
+<p>Choose a mask or toggle lines 1 to 6, bottom first. A marked line reverses the sign at every address where that line is solid. All 24 occupied addresses stay in place.</p>
+<div id="lines"></div><div id="atlas" aria-label="Sixty-four masks"></div>
+<div class="stats" id="maskStats"></div>
+<p class="caption">Rows encode the lower trigram and columns the upper. Green and rust mark opposite second-order coefficients. All six active words are permutations of 123. Each omits digit 0, the TIME face.</p>
+</article>
+<article><div class="label">04 &nbsp; / &nbsp; Continuous phases · one cell</div>
+<h2>Same energy, different scalar</h2>
+<p>Rotate lines 1 and 4 by continuous angles. Initial power and energy stay fixed at every register. Watch the scalar magnitude at the central origin.</p>
+<div class="buttons"><button id="optimal">Strongest onset</button><button id="balanced">Balanced</button><button id="equal">Equal phases</button></div>
+<div class="row" style="margin-top:19px"><label for="one">Line 1</label><output id="a"></output></div><input type="range" id="one" min="-180" max="180" step="any">
+<div class="row"><label for="four">Line 4</label><output id="b"></output></div><input type="range" id="four" min="-180" max="180" step="any">
+<div id="local"></div><div class="stats" id="phaseStats"></div>
+<p class="caption">The 10th-order coefficient uses the same 24 permutations of (−2, 0, 1, 2) as the first spatial scalar orbit. The optimum maximizes this initial coefficient.</p>
+</article>
+</div>
+<section><div class="label">05 &nbsp; / &nbsp; Independent numerical checks · saved scans</div>
+<h2>Do different probes agree?</h2>
+<p>These values assume a weak, slowly varying signed background. They predict the acceleration per unit imposed slope for broad packets at the same mean velocity. A spatially uniform background gives zero acceleration.</p>
+<div class="row"><label for="width">RMS wave number</label><select id="width"></select></div>
+<table><thead><tr><th>Band</th><th>Curvature at 0</th><th>Shift at 0</th><th>Acceleration / slope</th></tr></thead><tbody id="bands"></tbody></table>
+<p class="caption">The two positive-curvature bands differ even in the broadest limit. The negative-curvature band reverses sign.</p>
+<details><summary>Signed background stability</summary><p>Separate preparation on the four signed chambers. Positive growth means that small deviations can amplify. An exactly prepared wave can still be a solution.</p>
+<table><thead><tr><th>Amplitude</th><th>Frequency</th><th>Spreading</th><th>Max growth</th></tr></thead><tbody id="stable"></tbody></table></details>
+<details><summary>Can 21 channels fix Newton’s constant?</summary>
+<p>Match the mean transmitted power to the electromagnetic reference at each time by tuning the hopping. The ratio is squared determinant divided by mean power raised to 21. Equal transmission would give 1. Both readings depend on the measurement and time.</p>
+<table><thead><tr><th>Contrast space</th><th>Time</th><th>Hopping</th><th>Ratio</th></tr></thead><tbody id="units"></tbody></table></details>
+</section>
+<footer>GFD · Study 15 &nbsp; / &nbsp; Model units · No gravitational potential enters the solver. The sign and phase controls specify initial conditions. The saved scans are reproduced by collective_data.py.</footer>
+</main>
+<script src="engine.js"></script>
+<script src="mass.js"></script>
+<script src="collective.js"></script>
+<script src="collective_data.js"></script>
+<script src="collective_view.js"></script>
+</body></html>

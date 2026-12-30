@@ -1,0 +1,1467 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GFD 31 · Inside the octahedron</title><style>
+body{color:#1b353c;background:#faf9f3;font:17px/1.6 system-ui,sans-serif;margin:0 auto;width:91%;max-width:890px;padding:35px 0}section{overflow-wrap:anywhere;padding:18px 0 32px}h1,h2,h3{font:normal 2.7em/1.13 Georgia,serif;letter-spacing:-.025em;margin:30px 0 16px}h2{font-size:2em;margin-top:1.6em}h3{font-size:1.55em}a{color:#14665d;text-underline-offset:3px}pre{overflow:auto;background:#e9efea;border-left:3px solid #227267;padding:17px;font-size:15px}code{overflow-wrap:anywhere}table{font-size:15px;border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{text-align:left;padding:8px;border-bottom:1px solid #cad2c9}th{background:#e5ede8}nav{display:flex;gap:14px;flex-wrap:wrap}nav a,small{font-weight:600;font-size:13px;color:#14665d}small{letter-spacing:.12em}section+section{border-top:1px solid #b3c5bd}math[display=inline]{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}math[display=block]{display:block;overflow-x:auto} @media(max-width:600px){body{font-size:16px}h1{font-size:2.1em}h2{font-size:1.7em}}@media print{section+section{page-break-before:always}nav{display:none}pre{white-space:pre-wrap}}
+</style><nav><a href="#CORE31">Overview</a><a href="#TRANSFER31">Core transfer</a><a href="#VOID31">Void and reads</a><a href="#THROAT31">TIME</a><a href="#PAIR31">Linked cubes</a><a href="#FORCE31">Force</a><a href="#PAPER31">Electron mass</a></nav><section id="CORE31"><small>GFD 31 &nbsp; / &nbsp; OVERVIEW</small><h1 id="what-does-the-octahedral-core-add">What does the octahedral core
+add?</h1>
+<p><strong>In the six-axis engine a real pulse on A001 produces
+measurable circulation inside the octahedron. The adjacent central pulse
+A000 produces surface winding and core through-flow with essentially
+zero core circulation.</strong> Both have power six. Their launch
+energies differ. Numerical stationary solutions also sustain core
+currents, with opposite responses to an imposed change in link strength.
+The closure calculation in Paper IV gives a close mass estimate under
+its assumptions. It cannot choose between these dynamics.</p>
+<p>Open <strong>GFD-Core-Lab.html</strong> or <strong>Experiments → Core
+lab</strong> in the full Field Lab. Drag the octahedron to turn it.
+<strong>Inspect t = 1</strong> starts the selected preparation from zero
+and stops at one. <strong>Run</strong> resumes the same state.
+<strong>Run a closed field</strong> prepares one of the computed
+two-cell stationary states. <strong>Try the sign swap</strong> selects
+two cells with the corner coupling and pauses at time one. Choose Signed
+shell and inspect time one to compare. State files for the six-axis
+models resume in Core lab. The parent session stays separate.</p>
+<h2 id="how-the-core-is-integrated">How the core is integrated</h2>
+<p>The cell retains all 16 subchannels on each of four faces in each
+tetrahedron. In the original 132-coordinate model the remaining four
+coordinates are one scalar and a three-vector. In the 134-coordinate
+model six complex amplitudes at the signed unit axes replace the four
+Origin coordinates. A projection reconstructs the original four. This
+avoids counting the same components twice. Both models use the same
+surface matrix, contact pairs, intercell overlap operator and time
+integrator.</p>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+for surface amplitudes,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+for axial amplitudes,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+for the original four-row read and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+for octahedral adjacency. On each cell the added terms obey</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mover><mi>s</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>S</mi><mi>s</mi><mo>+</mo><msub><mi>N</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msup><mi>B</mi><mi>T</mi></msup><mi>q</mi><mo>+</mo><mtext mathvariant="normal">intercell terms</mtext><mo>,</mo><mspace width="2.0em"></mspace><mi>i</mi><mover><mi>q</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>B</mi><mi>s</mi><mo>+</mo><mi>K</mi><mi>q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+i\dot s=S s+N_g(s)+B^Tq+\text{intercell terms},\qquad
+i\dot q=B s+K q.
+</annotation></semantics></math></p>
+<p>The new coupling is reciprocal. Power is conserved by Hermiticity.
+The surface and core both change at every solver stage. The display
+measures the state after the step. It supplies no repeated read, reset
+or external drive to the solver. The matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+has rows
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><msqrt><mn>6</mn></msqrt><mo>,</mo><mi>±</mi><msub><mi>e</mi><mi>i</mi></msub><mi>/</mi><msqrt><mn>2</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1/\sqrt6,\pm e_i/\sqrt2)</annotation></semantics></math>
+for the three axes. It obeys
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mi>T</mi></msup><mi>U</mi><mo>=</mo><msub><mi>I</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">U^TU=I_4</annotation></semantics></math>.
+The orthogonal complement
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><msub><mi>I</mi><mn>6</mn></msub><mo>−</mo><mi>U</mi><msup><mi>U</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">Q=I_6-UU^T</annotation></semantics></math>
+has rank two.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variant</th>
+<th>Read
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math></th>
+<th>Internal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Original</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math></td>
+<td>0</td>
+<td>Reference with four Origin components</td>
+</tr>
+<tr class="even">
+<td>Six-axis control</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">UW</annotation></semantics></math></td>
+<td>0</td>
+<td>Does changing coordinates alone change dynamics?</td>
+</tr>
+<tr class="odd">
+<td>Octahedron</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">UW</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>−</mo><mi>A</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">I-A/2</annotation></semantics></math></td>
+<td>What changes with twelve active core bonds?</td>
+</tr>
+<tr class="even">
+<td>Octahedron + corners</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>W</mi><mo>+</mo><mi>Q</mi><mi>J</mi></mrow><annotation encoding="application/x-tex">UW+QJ</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>−</mo><mi>A</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">I-A/2</annotation></semantics></math></td>
+<td>Can a tile's axial incidence excite two additional modes?</td>
+</tr>
+</tbody>
+</table>
+<p>The internal block comes from the <a
+href="https://github.com/fielddynamics/research/tree/e686fecbb87e65bce987c3232f1fdd295163cbb7/proofs/hadamard-vortex-return">GFD
+return model</a>. The six-axis read is a proposed integration with the
+resolved field.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+records which medial child touches which axial vertex. Unit strength for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>J</mi></mrow><annotation encoding="application/x-tex">QJ</annotation></semantics></math>
+is an explicit experimental choice. The six-axis control reproduces the
+original model exactly on the embedded subspace. The twelve-bond block
+changes its frequency response. Neither the twelve bonds nor the
+geometry alone require the additional corner interaction.</p>
+<h2 id="six-investigations-and-their-controls">Six investigations and
+their controls</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Study</th>
+<th>Discriminating result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#TRANSFER31">Core transmission</a></td>
+<td>The two extra modes stay empty under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">UW</annotation></semantics></math>
+from a surface launch. The corner coupling excites them. For the linear
+problem the reconstructed 3+1 record can miss the effect for all time.
+At unit contact, the A001 records differ by 0.0322675 at time one.</td>
+</tr>
+<tr class="even">
+<td><a href="#VOID31">Cube, void and tile reads</a></td>
+<td>Half the volume is exterior to both tetrahedra. Every axial
+projection still covers the whole square. The 24 maximal Chinese Pascal
+addresses per chamber are exactly two hops from the core.</td>
+</tr>
+<tr class="odd">
+<td><a href="#THROAT31">TIME interventions</a></td>
+<td>Removing TIME-to-core bonds leaves circulation. With only TIME
+bonds, A001 gives zero cycle current in the octahedron and a nonzero
+current in the corner model.</td>
+</tr>
+<tr class="even">
+<td><a href="#PAIR31">Intercell transfer</a></td>
+<td>The oriented shell sends power across a link with both cores silent.
+Swapping two signs preserves all initial powers and parent sums while
+exciting a receiver cycle in the corner model.</td>
+</tr>
+<tr class="odd">
+<td><a href="#FORCE31">Stationary fields and force</a></td>
+<td>Equal-power fields with the same direction of core current have
+opposite energy derivatives with respect to link strength. The proposed
+common force fails this test.</td>
+</tr>
+<tr class="even">
+<td><a href="#PAPER31">Paper IV</a></td>
+<td>With the paper's frame correction, boundary gain and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>70</mn></mrow><annotation encoding="application/x-tex">H=70</annotation></semantics></math>,
+the mass falls 0.10032% below the stated reference. The quoted
+uncertainty on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+allows much larger changes.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="continuous-measurement">Continuous measurement</h2>
+<p>The arrows show signed bond currents. A large one-way transfer can
+fill a site without circulating. For the twelve oriented edges let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+be the edge-by-vertex difference matrix. The cycle norm is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>D</mi><msup><mi>D</mi><mo>+</mo></msup><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>J</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msub><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ C=\|(I-DD^+)J_{\mathrm{edge}}\|_2.
+</annotation></semantics></math></p>
+<p>The seven-dimensional cycle subspace contains flows with zero net
+divergence at each axial vertex. The monitor uses the two nonzero
+eigenvalues of the graph Laplacian to remove the gradient. An
+independent Python calculation uses a pseudoinverse. When the two extra
+modes are empty,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+equals half the magnitude of the reconstructed Origin vector
+polarization. With the additional coupling this becomes a lower bound.
+This norm carries no handedness. The signed currents, surface winding
+and TIME fluxes are retained separately.</p>
+<p>Eight free runs used unit contact and zero depth penalty. A000 and
+A001 differ by one child and have energies 18 and 6 respectively. Each
+CSV has 8,001 rows spaced by 0.01 through time 80. Counts use the first
+8,000 instants. The endpoint contributes to maxima. Surface counts
+require a directed loop with reliable nonzero winding. Core counts
+require
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>&gt;</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">C&gt;10^{-8}</annotation></semantics></math>.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Launch</th>
+<th>Core law</th>
+<th style="text-align: right;">Surface winding count</th>
+<th style="text-align: right;">Core cycle count</th>
+<th style="text-align: right;">Peak cycle norm</th>
+<th style="text-align: right;">Peak power in extra modes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A000</td>
+<td>Original or six-axis control</td>
+<td style="text-align: right;">2,605</td>
+<td style="text-align: right;">no bonds</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td>A001</td>
+<td>Original or six-axis control</td>
+<td style="text-align: right;">7,746</td>
+<td style="text-align: right;">no bonds</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td>A000</td>
+<td>Octahedron</td>
+<td style="text-align: right;">2,315</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3\times10^{-15}</annotation></semantics></math></td>
+<td style="text-align: right;">below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>28</mn></mrow></msup><annotation encoding="application/x-tex">10^{-28}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>A000</td>
+<td>Corner</td>
+<td style="text-align: right;">2,315</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3\times10^{-15}</annotation></semantics></math></td>
+<td style="text-align: right;">below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>28</mn></mrow></msup><annotation encoding="application/x-tex">10^{-28}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>A001</td>
+<td>Octahedron</td>
+<td style="text-align: right;">7,828</td>
+<td style="text-align: right;">7,999</td>
+<td style="text-align: right;">0.13937</td>
+<td style="text-align: right;">below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>28</mn></mrow></msup><annotation encoding="application/x-tex">10^{-28}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>A001</td>
+<td>Corner</td>
+<td style="text-align: right;">7,718</td>
+<td style="text-align: right;">7,999</td>
+<td style="text-align: right;">0.10446</td>
+<td style="text-align: right;">0.32379</td>
+</tr>
+</tbody>
+</table>
+<p>All four runs with axial bonds were repeated with steps of 0.005 at
+the same observation times. Neither the positive and negative winding
+counts nor the cycle threshold classifications changed. The largest
+absolute difference in the checked continuous measurements was below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.3\times10^{-9}</annotation></semantics></math>.
+Across all original runs the maximum power drift was below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>13</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.4\times10^{-13}</annotation></semantics></math>
+and energy drift below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.6\times10^{-8}</annotation></semantics></math>.
+Sampled recurrence does not prove stability between observations. A
+graph current alone cannot establish a continuous material vortex in
+three-dimensional space.</p>
+<h2 id="which-field-is-closed">Which field is closed?</h2>
+<p>With the full force
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+including both chambers, the entire core and active neighbors, the
+stationary shape criterion is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><munder><mo>min</mo><mrow><mi>μ</mi><mo>∈</mo><mi>ℝ</mi></mrow></munder><mfrac><mrow><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>μ</mi><mi>z</mi><mo stretchy="false" form="postfix">∥</mo></mrow><mrow><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><mo stretchy="false" form="postfix">∥</mo></mrow></mfrac><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \rho=\min_{\mu\in\mathbb R}\frac{\|F(z)-\mu z\|}{\|z\|}=0.
+</annotation></semantics></math></p>
+<p>The two A001 pulse runs circulate while their shape evolves. The four
+prepared stationary solutions have small numerical residual and nonzero
+cycle current simultaneously. The solver provides no dissipative rule
+selecting those states from a generic launch. The current field has no
+separate vacuum degrees of freedom in the half cube outside the
+tetrahedra. Geometric enclosure, power, the first order at which a read
+responds and stationary shape are distinct.</p>
+<h2 id="can-the-electron-mass-test-the-mechanism">Can the electron mass
+test the mechanism?</h2>
+<p>Paper IV uses the ratio between a frame factor and boundary
+amplification. Its input
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+is an observed Hubble rate. The cube geometry supplies several possible
+ratios. The square-to-disc projection yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">4/\pi</annotation></semantics></math>,
+whereas the projected octahedron has area 2 in that same square of area
+4. A geometric match leaves open which screen is sampled, whether to
+take a square root and why gravity should multiply by sixteen. The
+largest short-time coefficient of core power per unit surface power is
+eight in every variant. It is dimensionless in this model and has no
+established conversion to gravitational gain.</p>
+<p>The sharper test available now uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mn>001</mn><mo>−</mo><mi>A</mi><mn>002</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">(A001-A002)/\sqrt{2}</annotation></semantics></math>.
+The four-component channel cancels exactly at launch. The corner law
+predicts a core power coefficient of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>
+multiplying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mn>2</mn></msup><annotation encoding="application/x-tex">t^2</annotation></semantics></math>,
+while the other variants predict zero for that coefficient. This is a
+reproducible difference between model laws. Selecting the physical law
+requires an independent observable. A future mass test would have to
+specify a translation from simulated boundary response to acceleration
+before inspecting the mass target.</p>
+<h2 id="reproduction">Reproduction</h2>
+<p>The archive includes the source, offline apps, numerical tests, six
+study outputs, CSV traces and audit logs. Commands run from the
+extracted directory. The full time sweep can be recomputed with python
+-B window31.py. To check the stored traces instead, use the following
+commands.</p>
+<pre><code>export OPENBLAS_NUM_THREADS=1
+node core31_test.js
+python -B transfer31.py
+python -B void31.py
+python -B paper31.py
+node throat31.js
+node pair31.js
+python -B force31.py
+python -B window31.py --from-runs evidence
+node convergence31.js evidence
+node observe31.js oct off 400 .01 1 1 &gt; trial.csv
+python -B bundle.py
+python -B core31_browser_test.py
+python -B axial31_browser_test.py</code></pre>
+<p>The CLI arguments are model, seed, intervals, interval size, cell
+count, contact strength and optional port. Seeds base and off select
+A000 and A001. Transfer and swap use lowercase names. Observe31.read(e)
+measures an existing engine without evolving it. Observe31.watch(e,
+steps, dt) advances the same field. Core31.restore(snapshot) restores
+the six-axis model, time and complex state. The browser buffers the
+latest 10,001 samples and pauses when hidden. The completed experiment
+files cover finite time windows. There is no unattended background
+process.</p>
+<a href="#CORE31">Back to overview ↑</a></section><section id="TRANSFER31"><small>GFD 31 &nbsp; / &nbsp; CORE TRANSFER</small><h1 id="which-measurements-distinguish-a-six-vertex-core">Which
+measurements distinguish a six-vertex core?</h1>
+<p><strong>Two extra modes can change the surface while leaving the
+complete scalar and vector record unchanged for all linear
+evolution.</strong> A contact interaction makes the change visible in
+that record. The effect requires a new coupling to the two modes. Merely
+increasing the number of core coordinates leaves both inaccessible from
+the surface.</p>
+<h2 id="four-reads-and-six-sites">Four reads and six sites</h2>
+<p>Use the independent depth-two surface Hamiltonian
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+and the four-row Origin coupling
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+of the resolved reference model. They give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><msup><mi>W</mi><mi>T</mi></msup><mo>=</mo><mn>8</mn><msub><mi>I</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">WW^T=8I_4</annotation></semantics></math>.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+for the six signed unit axis rows in order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>x</mi><mo>,</mo><mi>+</mi><mi>y</mi><mo>,</mo><mi>+</mi><mi>z</mi><mo>,</mo><mi>−</mi><mi>x</mi><mo>,</mo><mi>−</mi><mi>y</mi><mo>,</mo><mi>−</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">+x,+y,+z,-x,-y,-z</annotation></semantics></math>.
+Define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>𝟏</mn><mi>/</mi><msqrt><mn>6</mn></msqrt><mo>,</mo><mi>X</mi><mi>/</mi><msqrt><mn>2</mn></msqrt><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>Q</mi><mo>=</mo><msub><mi>I</mi><mn>6</mn></msub><mo>−</mo><mi>U</mi><msup><mi>U</mi><mi>T</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+U=[\mathbf 1/\sqrt6,X/\sqrt2],\qquad Q=I_6-UU^T.
+</annotation></semantics></math></p>
+<p>Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mi>T</mi></msup><mi>U</mi><mo>=</mo><msub><mi>I</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">U^TU=I_4</annotation></semantics></math>.
+The reconstructed Origin is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mi>T</mi></msup><mi>q</mi></mrow><annotation encoding="application/x-tex">U^Tq</annotation></semantics></math>
+for six complex amplitudes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.
+The two-dimensional range of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+consists of equal amplitudes at opposite vertices, summing to zero over
+the three axes. Its power is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>Q</mi><mi>q</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\|Qq\|^2</annotation></semantics></math>.
+We call it dark relative to this four-component read.</p>
+<p>For the six-site internal operator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mi>I</mi><mo>−</mo><mi>A</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">K=I-A/2</annotation></semantics></math>
+taken from the GFD return model,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+is the adjacency of the octahedron. The constant mode sees eigenvalue
+−1, the three axis differences see +1 and the two dark modes see +2. In
+particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>K</mi><mo>=</mo><mn>2</mn><mi>Q</mi></mrow><annotation encoding="application/x-tex">QK=2Q</annotation></semantics></math>.
+The six-site model borrows just the internal block of the return model.
+Its coupling to the resolved triangles is a separate modeling
+choice.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mrow><mi>v</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">J_{vi}</annotation></semantics></math>
+be one for a base tile
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">i=(f,c,u)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">f=c</annotation></semantics></math>
+that has axis vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+as a corner, zero otherwise. The actual triangulation gives 24 such
+tiles across the two chambers, four per axis. Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>Q</mi><mi>J</mi></mrow><annotation encoding="application/x-tex">D=QJ</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><msup><mi>D</mi><mi>T</mi></msup><mo>=</mo><mn>4</mn><mi>Q</mi></mrow><annotation encoding="application/x-tex">DD^T=4Q</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><msup><mi>W</mi><mi>T</mi></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">DW^T=0</annotation></semantics></math>.
+A central base child such as A000 touches no axis and A001 touches one.
+This geometric set of 24 tiles is distinct from the oriented Yang Hui
+shell. All base tiles have vanishing shell sign because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">f=c</annotation></semantics></math>.</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Coupling from the surface</th>
+<th>Internal operator</th>
+<th style="text-align: right;">Rank of the coupling</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Original</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mn>0</mn><mn>4</mn></msub><annotation encoding="application/x-tex">0_4</annotation></semantics></math></td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td>Lift</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">UW</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mn>0</mn><mn>6</mn></msub><annotation encoding="application/x-tex">0_6</annotation></semantics></math></td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td>Octahedron</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">UW</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td>Corner</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>W</mi><mo>+</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">UW+D</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table>
+<p>All four use the transpose coupling for return to the surface. The
+corner option takes coefficient one on the projected incidence as an
+explicit test. Geometry specifies incidence, while neither the old
+Origin equation nor the field closure test fixes its strength. The lift
+is exactly equivalent to the old equations for initial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>U</mi><mi>o</mi></mrow><annotation encoding="application/x-tex">q=Uo</annotation></semantics></math>,
+even with surface nonlinearity. For the octahedron the initial condition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Qq=0</annotation></semantics></math>
+remains invariant, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>U</mi><mi>W</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">QUW=0</annotation></semantics></math>.
+The new internal operator alone changes the visible rotation
+frequencies.</p>
+<h2 id="which-probe-reads-the-additional-modes">Which probe reads the
+additional modes?</h2>
+<p>At model frequency
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+away from the internal eigenvalues, prescribe surface amplitude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+With internal operator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>c</mi></msub><annotation encoding="application/x-tex">K_c</annotation></semantics></math>
+and coupling
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>,
+eliminate the core to obtain the returning force
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">M(w)x</annotation></semantics></math>,
+with</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>B</mi><mi>T</mi></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mi>I</mi><mo>−</mo><msub><mi>K</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>B</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M(w)=B^T(wI-K_c)^{-1}B.
+</annotation></semantics></math></p>
+<p>This is the core contribution to the surface equation. The full
+coupled resolvent also contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.
+For the four orthonormal surface probes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mi>T</mi></msup><mi>/</mi><msqrt><mn>8</mn></msqrt></mrow><annotation encoding="application/x-tex">W^T/\sqrt8</annotation></semantics></math>
+the original and lift responses equal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">8/w</annotation></semantics></math>.
+The octahedron and corner responses both give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">8/(w+1)</annotation></semantics></math>
+in the scalar direction and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">8/(w-1)</annotation></semantics></math>
+on each vector direction. Their full difference is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>M</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>D</mi><mi>T</mi></msup><mi>D</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M_{\mathrm{corner}}(w)-M_{\mathrm{oct}}(w)=D^TD/(w-2).
+</annotation></semantics></math></p>
+<p>A contrast
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>e</mi><mrow><mi mathvariant="normal">A</mi><mn mathvariant="normal">001</mn></mrow></msub><mo>−</mo><msub><mi>e</mi><mrow><mi mathvariant="normal">A</mi><mn mathvariant="normal">002</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">d=(e_{\mathrm{A001}}-e_{\mathrm{A002}})/\sqrt2</annotation></semantics></math>
+satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Wd=0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>D</mi><mi>d</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\|Dd\|^2=1/2</annotation></semantics></math>.
+The return projected onto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+is zero in the first three models and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">1/[2(w-2)]</annotation></semantics></math>
+in the corner model. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">w=4</annotation></semantics></math>
+this gives exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>.
+The script checks the entire return matrix at four frequencies. This is
+a test of the implemented operator, independent of launches used to
+observe winding.</p>
+<h2 id="why-a-time-series-can-still-miss-the-extra-modes">Why a time
+series can still miss the extra modes</h2>
+<p>The reference surface has integer entries. Multiplying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+by six and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+by two gives integer matrices as well. Exact integer multiplication
+gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><msup><mi>S</mi><mi>j</mi></msup><msup><mi>W</mi><mi>T</mi></msup><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>j</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>127</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D S^j W^T = 0,\qquad j=0,\ldots,127.
+</annotation></semantics></math></p>
+<p>Cayley–Hamilton extends this to all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">j\ge0</annotation></semantics></math>.
+By symmetry of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>,
+the surface subspaces generated by repeated action of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mi>T</mi></msup><annotation encoding="application/x-tex">D^T</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mi>T</mi></msup><annotation encoding="application/x-tex">W^T</annotation></semantics></math>
+are orthogonal. The projected core, coupled only to the latter, evolves
+identically in the octahedron and corner runs for identical initial
+surface and projected core data in an isolated linear cell with zero
+depth penalty. Observing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mi>T</mi></msup><mi>q</mi></mrow><annotation encoding="application/x-tex">U^Tq</annotation></semantics></math>
+longer cannot resolve the difference. The surface itself can distinguish
+the models. A nonuniform nonlinear shift can also mix the two surface
+subspaces.</p>
+<h2 id="independent-free-pulse">Independent free pulse</h2>
+<p>Launch
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>6</mn></msqrt><annotation encoding="application/x-tex">\sqrt6</annotation></semantics></math>
+at A001 alone with no initial core amplitude. The corner model starts
+with dark power
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2t^2+o(t^2)</annotation></semantics></math>
+because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo stretchy="false" form="postfix">∥</mo><mi>D</mi><msub><mi>e</mi><mrow><mi mathvariant="normal">A</mi><mn mathvariant="normal">001</mn></mrow></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">6\|De_{\mathrm{A001}}\|^2=2</annotation></semantics></math>.
+A000 preserves axis permutation symmetry, forcing its dark component to
+vanish. Numerical checks use direct spectral evolution for zero contact
+and DOP853 for unit contact on the original pairs. The table reports
+model time 1. Surface error is the Euclidean distance from the original
+complex surface state with common time and phase reference.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Contact</th>
+<th>Model</th>
+<th style="text-align: right;">Core power</th>
+<th style="text-align: right;">Dark power</th>
+<th style="text-align: right;">Surface error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>Original or lift</td>
+<td style="text-align: right;">0.060842</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>Octahedron</td>
+<td style="text-align: right;">0.059839</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.208491</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>Corner</td>
+<td style="text-align: right;">0.208952</td>
+<td style="text-align: right;">0.149113</td>
+<td style="text-align: right;">0.467717</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>Original or lift</td>
+<td style="text-align: right;">0.238427</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>11</mn></mrow></msup><annotation encoding="application/x-tex">10^{-11}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>Octahedron</td>
+<td style="text-align: right;">0.181586</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.156182</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>Corner</td>
+<td style="text-align: right;">0.194007</td>
+<td style="text-align: right;">0.019025</td>
+<td style="text-align: right;">0.293517</td>
+</tr>
+</tbody>
+</table>
+<p>The norm of the projected core difference between corner and
+octahedron is below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2\times10^{-15}</annotation></semantics></math>
+at time 1 in the linear case and 0.0322675 with unit contact. This
+discriminates the coupling choices within the simulation. An independent
+physical observation would be needed to select one.</p>
+<p>A direct comparison with the JavaScript engine at time 1 checked
+every complex coordinate for all eight runs. The largest difference was
+below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3\times10^{-15}</annotation></semantics></math>
+for linear evolution and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.2\times10^{-12}</annotation></semantics></math>
+for unit contact.</p>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B transfer31.py</code> for
+the algebra checks, pulse comparisons and JSON output.</p>
+<a href="#CORE31">Back to overview ↑</a></section><section id="VOID31"><small>GFD 31 &nbsp; / &nbsp; VOID AND READS</small><h1
+id="half-the-cube-is-outside-the-chambers.-which-tiles-does-the-core-read">Half
+the cube is outside the chambers. Which tiles does the core read?</h1>
+<p><strong>The two tetrahedra together occupy exactly half the cube.
+Every ray parallel to a cube axis through the square face still
+intersects both tetrahedra.</strong> This distinguishes the volume
+occupied by the solids from what a projected read sees. A third question
+concerns the first time-dependent signal at the core.</p>
+<h2 id="counting-physical-space-once">Counting physical space once</h2>
+<p>Use the cube
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mn>3</mn></msup><annotation encoding="application/x-tex">[-1,1]^3</annotation></semantics></math>
+and the tetrahedral sign vectors in the model. Each face has 16 equal
+triangular children. Coning one child to the Origin gives volume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>24</mn></mrow><annotation encoding="application/x-tex">1/24</annotation></semantics></math>
+by its coordinate determinant. One tetrahedron contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mi>/</mi><mn>24</mn><mo>=</mo><mn>8</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">64/24=8/3</annotation></semantics></math>.
+Each of the eight faces of the common octahedron consists of four medial
+children, so the overlap has volume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mi>/</mi><mn>24</mn><mo>=</mo><mn>4</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">32/24=4/3</annotation></semantics></math>.
+The same result follows by splitting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|x|+|y|+|z|\le1</annotation></semantics></math>
+into eight simplices.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Region</th>
+<th style="text-align: right;">Volume</th>
+<th style="text-align: right;">Cube fraction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Shared core</td>
+<td style="text-align: right;">4/3</td>
+<td style="text-align: right;">1/6</td>
+</tr>
+<tr class="even">
+<td>Only A</td>
+<td style="text-align: right;">4/3</td>
+<td style="text-align: right;">1/6</td>
+</tr>
+<tr class="odd">
+<td>Only B</td>
+<td style="text-align: right;">4/3</td>
+<td style="text-align: right;">1/6</td>
+</tr>
+<tr class="even">
+<td>Outside both</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1/2</td>
+</tr>
+</tbody>
+</table>
+<p>The chamber sum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">16/3</annotation></semantics></math>
+counts the overlap twice. The union has volume 4. Outside both means
+geometric void in this count. The engine evolves amplitudes on a graph.
+It assigns no density or vacuum equation to this exterior. A central
+Triforce triangle remains a real address with a dynamical amplitude. The
+historical <a
+href="https://github.com/fielddynamics/research/blob/main/docs/06-engine-synthesis/02-recursive-triforce-3-plus-1-and-64-address-closure.md">corner-before-centre
+completion rule</a> tracks binary visits, a different measurement.</p>
+<h2 id="projection-and-paper-iv">Projection and Paper IV</h2>
+<p>Fix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">y,z</annotation></semantics></math>
+in the square. In TetA the allowed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+range is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>+</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mn>1</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1+|y+z|,1-|y-z|]</annotation></semantics></math>.
+Its length is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2(1-\max(|y|,|z|))</annotation></semantics></math>.
+TetB has the reflected interval. Both project to the whole square, even
+where neither fills most of a ray. The unit sphere through the core
+vertices projects to a disc of area
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>.
+The square-to-disc area ratio is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">4/\pi</annotation></semantics></math>.
+Taking its square root supplies one geometric interpretation of <a
+href="#PAPER31">Paper IV's port factor</a>.</p>
+<p>The octahedron itself projects to the diamond
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|y|+|z|\le1</annotation></semantics></math>,
+area 2. Comparing cube and unit ball volumes gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>/</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">6/\pi</annotation></semantics></math>
+instead. Equal port weights also reproduce the isotropic quadratic
+moment exactly because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mi>T</mi></msup><mi>T</mi><mo>=</mo><mn>4</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">T^TT=4I</annotation></semantics></math>
+and unit normals are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><msub><mi>T</mi><mi>i</mi></msub><mi>/</mi><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">\pm T_i/\sqrt3</annotation></semantics></math>.
+The <a
+href="https://github.com/fielddynamics/research/blob/main/research/four-port-field-model/README.md">four-port
+research</a> explains why selecting a particular projection is a
+physical assumption. No exterior volume or circular screen enters the
+solver.</p>
+<h2 id="how-an-individual-tile-first-reaches-the-core">How an individual
+tile first reaches the core</h2>
+<p>Start an isolated resolved cell on a single tile
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(f,c,u)</annotation></semantics></math>
+at admissible amplitude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+with zero depth penalty. The first nonzero core amplitude is order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mi>d</mi></msup><annotation encoding="application/x-tex">t^d</annotation></semantics></math>.
+Its squared norm is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mi>C</mi><msup><mi>t</mi><mrow><mn>2</mn><mi>d</mi></mrow></msup><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mrow><mn>2</mn><mi>d</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|a|^2 C t^{2d}+o(t^{2d})</annotation></semantics></math>.
+The table gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+for the four Origin components, also valid for the lifted and octahedral
+models. The last column is the <strong>additional</strong> coefficient
+in the corner variant, from the orthogonal pair of core modes. The total
+there is the sum of both columns.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Tile condition</th>
+<th>Example</th>
+<th style="text-align: right;">Per chamber</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math></th>
+<th style="text-align: right;">Extra</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>c</mi><mo>=</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">f=c=u</annotation></semantics></math></td>
+<td>A000</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>c</mi><mo>≠</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">f=c\ne u</annotation></semantics></math></td>
+<td>A001</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1/3</td>
+</tr>
+<tr class="odd">
+<td>All distinct</td>
+<td>A012</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4/3</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>u</mi><mo>≠</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">f=u\ne c</annotation></semantics></math></td>
+<td>A010</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4/3</td>
+<td style="text-align: right;">4/27</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mi>u</mi><mo>≠</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">c=u\ne f</annotation></semantics></math></td>
+<td>A011</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1/12</td>
+<td style="text-align: right;">1/108</td>
+</tr>
+</tbody>
+</table>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+be the tile block and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+the four-row tile-to-Origin map. The shortest paths of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>W</mi><msup><mi>B</mi><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>e</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">C=\|WB^{d-1}e_j\|^2/(d!)^2</annotation></semantics></math>
+for tile index
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>.
+This follows by integrating once per hop. Bounded diagonal contact
+shifts near a regular launch add no new hop and cannot affect the
+leading term. Core internal edges likewise require a further step. The
+six-axis map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+preserves the norm. For the corner variant let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+mark the axis touched by each medial child, zero if none. Its extra
+coefficient is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>U</mi><msup><mi>U</mi><mi>T</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>D</mi><msup><mi>B</mi><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>e</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\|(I-UU^T)DB^{d-1}e_j\|^2/(d!)^2</annotation></semantics></math>.
+The two read components are orthogonal. The check uses integer-scaled
+matrices and actual triangle coordinates. The orders are short-time
+response orders, with no discrete waiting time imposed.</p>
+<p><strong>Exactly the 24 tiles at distance two form the maximal Chinese
+Pascal shell.</strong> Pair corresponding I Ching lines into the digits
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>f</mi><mo>⊕</mo><mi>c</mi><mo>⊕</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(c,u,f\oplus c\oplus u)</annotation></semantics></math>.
+These digits are distinct exactly when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">f,c,u</annotation></semantics></math>
+are distinct. Only then does one of the four reflected Yang Hui tests
+hit and the multinomial reach 105. See the <a
+href="https://github.com/fielddynamics/research/tree/main/research/exploratory/i-ching/pascal-synthesis">Pascal
+synthesis</a>. These 24 addresses per chamber differ from the 24
+corner-sensitive medial tiles across both chambers.</p>
+<p>Individual signals can cancel. The signed Pascal shell pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>χ</mi><mo>,</mo><mi>±</mi><mi>χ</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\chi,\pm\chi,0)</annotation></semantics></math>
+is a linear eigenvector at rate 1 or 5. It has zero core amplitude and
+drives neither read. At equal occupied contact magnitudes the nonlinear
+shift is common too. Thus a stationary closed shape can coexist with a
+silent core. Neither coverage nor count alone predicts transmitted
+power.</p>
+<p>Run <code>python -B void31.py</code> for exact cone, projection,
+address, propagation and cancellation checks.</p>
+<a href="#CORE31">Back to overview ↑</a></section><section id="THROAT31"><small>GFD 31 &nbsp; / &nbsp; TIME</small><h1 id="does-the-core-need-a-time-throat-to-circulate">Does the core
+need a TIME throat to circulate?</h1>
+<p><strong>Removing both TIME-to-core couplings leaves measurable
+circulation in both six-axis models.</strong> Keeping only those
+couplings separates the models. In the octahedron model the paired TIME
+drive produces no core cycle current. With the additional corner
+coupling it does, even while the reconstructed Origin vector has zero
+polarization.</p>
+<h2 id="a-measurement-on-twelve-edges">A measurement on twelve
+edges</h2>
+<p>For the <a href="#TRANSFER31">two models with core hopping</a> write
+the opposite axis amplitudes as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>a</mi><mo>±</mo></mrow></msub><mo>=</mo><msub><mi>E</mi><mi>a</mi></msub><mo>±</mo><msub><mi>D</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">q_{a\pm}=E_a\pm D_a</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>Im</mo><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>a</mi><mo accent="true">‾</mo></mover><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I(a,b)=\operatorname{Im}(\bar a b)</annotation></semantics></math>.
+The outward current from one core vertex to a perpendicular neighbor is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mi>i</mi></msub><mo>,</mo><msub><mi>q</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I(q_i,q_j)</annotation></semantics></math>
+because the hopping is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-1/2</annotation></semantics></math>.
+Project the twelve currents orthogonally onto the divergence-free
+subspace of the octahedron alone. Call the norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.
+This measures the component of flow around cycles, and alone cannot show
+that every edge on one particular path flows forward.</p>
+<p>The monitor removes the gradient part using the graph Laplacian. An
+independent decomposition in throat31.js gives, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b,c)</annotation></semantics></math>
+cycling through the three axes,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>C</mi><mn>2</mn></msup><mo>=</mo><mn>4</mn><mo>∑</mo><mi>I</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mi>a</mi></msub><mo>,</mo><msub><mi>D</mi><mi>b</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>∑</mo><mi>I</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mi>a</mi></msub><mo>,</mo><msub><mi>E</mi><mi>b</mi></msub><mo>−</mo><msub><mi>E</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>∑</mo><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>E</mi><mi>a</mi></msub><mo>,</mo><msub><mi>E</mi><mi>b</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ C^2=4\sum I(D_a,D_b)^2
+ +2\sum I(D_a,E_b-E_c)^2
+ +\frac43\left(\sum I(E_a,E_b)\right)^2 .
+</annotation></semantics></math></p>
+<p>To obtain the formula, expand each block of four currents between
+axes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>
+in the orthogonal sign patterns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>σ</mi><mo>,</mo><mi>τ</mi><mo>,</mo><mi>σ</mi><mi>τ</mi></mrow><annotation encoding="application/x-tex">1,\sigma,\tau,\sigma\tau</annotation></semantics></math>.
+The product pattern is already a cycle around the four-vertex square.
+The odd patterns at each axis have a common gradient component toward
+the other two axes. Subtracting their average gives the second term. The
+constant pattern reduces to the triangle on three axis pairs. Its
+oriented mean gives the last term. The dimensions are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">3+3+1=7</annotation></semantics></math>,
+the cycle rank
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>−</mo><mn>6</mn><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">12-6+1</annotation></semantics></math>.</p>
+<p>The reconstructed vector is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msqrt><mn>2</mn></msqrt><mi>D</mi></mrow><annotation encoding="application/x-tex">v=\sqrt2 D</annotation></semantics></math>.
+The first term equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">|</mo><mn>2</mn><mo>Re</mo><mi>v</mi><mo>×</mo><mo>Im</mo><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">|2\operatorname{Re}v\times\operatorname{Im}v|^2/4</annotation></semantics></math>.
+If the extra pair of modes is empty, all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>a</mi></msub><annotation encoding="application/x-tex">E_a</annotation></semantics></math>
+are equal, so <strong>the cycle norm is exactly half the Origin
+polarization magnitude</strong>. With the corner coupling this becomes a
+lower bound.</p>
+<h2 id="matched-interventions">Matched interventions</h2>
+<p>Launch A001 at real amplitude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>6</mn></msqrt><annotation encoding="application/x-tex">\sqrt6</annotation></semantics></math>
+with unit contact strength and empty core. Keep all surface bonds
+intact. Remove both directions of the coupling from the selected face
+pair to all six axes. The table shows the root mean square of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+over 160 samples from 0.025 to 4.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Active core inputs</th>
+<th style="text-align: right;">Octahedron</th>
+<th style="text-align: right;">Corner</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>All four face pairs</td>
+<td style="text-align: right;">0.014951</td>
+<td style="text-align: right;">0.027105</td>
+</tr>
+<tr class="even">
+<td>All except 0 (TIME)</td>
+<td style="text-align: right;">0.019389</td>
+<td style="text-align: right;">0.027301</td>
+</tr>
+<tr class="odd">
+<td>All except 1</td>
+<td style="text-align: right;">0.019203</td>
+<td style="text-align: right;">0.023163</td>
+</tr>
+<tr class="even">
+<td>All except 2</td>
+<td style="text-align: right;">0.030643</td>
+<td style="text-align: right;">0.049754</td>
+</tr>
+<tr class="odd">
+<td>All except 3</td>
+<td style="text-align: right;">0.030643</td>
+<td style="text-align: right;">0.049754</td>
+</tr>
+<tr class="even">
+<td>Only 0 (TIME)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.021679</td>
+</tr>
+<tr class="odd">
+<td>None</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Relabeling the launch to A110 by XOR with 1 swaps the effects of
+cutting 0 and 1. The coupling distinguishes a face relative to the
+launch. There is no universal preference for index zero here. Removing
+TIME-to-core bonds still permits surface propagation on those faces.</p>
+<p>With only the TIME couplings, the odd part of the core drive lies on
+the one real tetrahedral normal. The odd triplet shares the same
+eigenvalue, so its polarization stays zero. The corner model
+additionally drives even contrasts. At time 1 its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+is 0.042550, entirely outside the polarization term. A000 gives another
+control. With all links intact its peak
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+is numerically zero while the gradient norm reaches 0.276007. Cutting
+pair 1 breaks its symmetry and raises peak
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+above 0.36 in both models.</p>
+<h2 id="switching-the-drive-off">Switching the drive off</h2>
+<p>In a separate intervention, leave all couplings until time 1, then
+disconnect all core inputs and their transpose links. In the isolated
+core the axis differences evolve by one common phase because their
+eigenvalue is 1. Their polarization is conserved. Thus a nonzero lower
+bound on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+persists indefinitely under this new operator. In the octahedron
+experiment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+stays at 0.026164. In the corner experiment the lower bound is
+approximately 0.02519. This test shows what the isolated core can store.
+It does not prove permanent circulation in the connected system, a
+unique handedness, a continuum vortex or gravitational acceleration.</p>
+<p>Run <code>node throat31.js</code> for 26 trials, each repeated with
+half steps. The JSON mask marks active pairs by bits 0 through 3. Power
+is continuous at disconnection. Energy is checked separately on each
+fixed Hamiltonian. The largest change in the summary measurements on
+halving the step was below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><annotation encoding="application/x-tex">10^{-10}</annotation></semantics></math>.</p>
+<a href="#CORE31">Back to overview ↑</a></section><section id="PAIR31"><small>GFD 31 &nbsp; / &nbsp; LINKED CUBES</small><h1
+id="a-signed-pascal-shell-crosses-the-link-while-both-cores-stay-empty">A
+signed Pascal shell crosses the link while both cores stay empty</h1>
+<p>Use two resolved cells, one bond, unit contact strength and zero
+depth penalty. Launch cell one alone at power six. The receiver is cell
+two, initially empty. Its power is the integral of the signed link
+current into the cell. Its internal polarization sums the magnitudes of
+the vector polarizations of its 32 four-child Hadamard reads. Its core
+circulation is the Euclidean norm of the divergence-free component of
+the twelve octahedral edge currents.</p>
+<h2 id="exact-cancellation-across-a-connected-pair">Exact cancellation
+across a connected pair</h2>
+<p>Pair corresponding lower and upper I Ching bits to obtain the three
+four-valued digits
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(c,u,k)</annotation></semantics></math>
+and set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>c</mi><mo>⊕</mo><mi>u</mi><mo>⊕</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">f=c\oplus u\oplus k</annotation></semantics></math>.
+The reflected Yang Hui tests pick 24 distinct-digit words. Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mrow><mi>f</mi><mi>c</mi><mi>u</mi></mrow></msub><mo>=</mo><msub><mi>ε</mi><mrow><mi>c</mi><mi>u</mi><mi>k</mi><mi>f</mi></mrow></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">B_{fcu}=\varepsilon_{cukf}/2</annotation></semantics></math>
+in the first cell with zero on repeats. This is the transfer launch. It
+has twelve pairs of opposite signs and vanishing four-child sums.</p>
+<p>The port label stays fixed under permutations of the other three
+labels. These six permutations preserve the local Hamiltonian, resolved
+overlap and nonlinear contact pairs. The launch transforms by the
+permutation sign. Phase covariance and uniqueness imply that the field
+retains this property for the whole regular trajectory. Every positive
+axial vertex is fixed by a transposition, and the same is true of every
+negative one. A transposition fixing a coordinate forces its value to
+equal its own negative. All six core amplitudes in each cell therefore
+vanish. This holds for both octahedral models. The same conclusion for
+the four Origin amplitudes follows by the injective six-axis lift. The
+script checks generators for each possible link label. The argument
+applies to a single bond with this symmetry.</p>
+<h2 id="changing-one-four-child-group">Changing one four-child
+group</h2>
+<p>Exchange B012 and B013 in the first cell. Their amplitudes have
+opposite signs. Every tile occupation and every complex parent sum stays
+unchanged at launch. Port 0 preserves the transposition exchanging
+labels 2 and 3, under which the swapped field is odd. In the oct model
+only the antisymmetric Y and Z vector combination survives in the core.
+It is a complex multiple of one real pattern, so each core edge current
+vanishes. In the corner model the extra even-axis contrast can also be
+odd under this transposition. The two patterns can support circulation.
+Changing to port 2 removes the same symmetry restriction.</p>
+<h2 id="receiver-at-model-time-1">Receiver at model time 1</h2>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Launch</th>
+<th>Core</th>
+<th style="text-align: right;">Port</th>
+<th style="text-align: right;">Received power</th>
+<th style="text-align: right;">Polarization</th>
+<th style="text-align: right;">Core power</th>
+<th style="text-align: right;">Core circulation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A001</td>
+<td>oct</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.006918</td>
+<td style="text-align: right;">0.000513</td>
+<td style="text-align: right;">0.000507</td>
+<td style="text-align: right;">0.00000184</td>
+</tr>
+<tr class="even">
+<td>A001</td>
+<td>corner</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.006948</td>
+<td style="text-align: right;">0.000718</td>
+<td style="text-align: right;">0.000524</td>
+<td style="text-align: right;">0.00001789</td>
+</tr>
+<tr class="odd">
+<td>A001</td>
+<td>corner</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.102821</td>
+<td style="text-align: right;">0.039074</td>
+<td style="text-align: right;">0.001007</td>
+<td style="text-align: right;">0.00007290</td>
+</tr>
+<tr class="even">
+<td>Signed shell</td>
+<td>oct or corner</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.241519</td>
+<td style="text-align: right;">0.015328</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>Swap</td>
+<td>oct</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.147764</td>
+<td style="text-align: right;">0.020300</td>
+<td style="text-align: right;">0.000149</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Swap</td>
+<td>corner</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.148120</td>
+<td style="text-align: right;">0.019822</td>
+<td style="text-align: right;">0.000456</td>
+<td style="text-align: right;">0.00009207</td>
+</tr>
+<tr class="odd">
+<td>Swap</td>
+<td>oct</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.183034</td>
+<td style="text-align: right;">0.041981</td>
+<td style="text-align: right;">0.000194</td>
+<td style="text-align: right;">0.00004148</td>
+</tr>
+</tbody>
+</table>
+<p>The port 0 swap gives a test of the two proposed core laws by
+changing just the signs within one parent. With the corner law, the
+receiver TIME A loop is below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup><annotation encoding="application/x-tex">10^{-15}</annotation></semantics></math>
+at time 1 while the core circulates. A nonzero receiver current can
+develop locally from transmitted amplitudes. The measurements do not
+identify a transported conserved vortex.</p>
+<p>Run <code>node pair31.js</code> to emit JSON. We sampled times 0 to 2
+at intervals of 1/240. Setting the link strength to zero left the
+receiver exactly empty for all three corner launches. All rows had total
+power drift below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3\times10^{-14}</annotation></semantics></math>
+and absolute energy drift below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">7\times10^{-10}</annotation></semantics></math>.
+Simpson integration of link flux recovered receiver power at time 2
+within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4\times10^{-10}</annotation></semantics></math>.
+Cut controls used two solver steps per interval. Halving the solver step
+in the three linked corner runs at port 0 changed the time 1 receiver
+measurements by less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>13</mn></mrow></msup><annotation encoding="application/x-tex">10^{-13}</annotation></semantics></math>.</p>
+<a href="#CORE31">Back to overview ↑</a></section><section id="FORCE31"><small>GFD 31 &nbsp; / &nbsp; FORCE</small><h1 id="does-a-circulating-core-select-a-common-force">Does a
+circulating core select a common force?</h1>
+<p><strong>Two stationary circulating fields have the same total power
+and the same core current direction, yet their external link work has
+opposite signs.</strong> Both six-axis models admit such a pair.</p>
+<h2 id="test">Test</h2>
+<p>Use the actual two-cell resolved engine with a single intercell port
+0, strength
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\kappa=1</annotation></semantics></math>,
+unit contact strength and zero depth penalty. The two cells contain 268
+complex coordinates in total. Work in the sector with phase advance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2\pi/3</annotation></semantics></math>
+on each orbit of the axis permutation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi><mo>→</mo><mi>Z</mi><mo>→</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">X\to Y\to Z\to X</annotation></semantics></math>.
+This is a prepared handedness. Starting from distinct linear modes,
+solve the full nonlinear stationary equation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>μ</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">F(z)=\mu z</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><msup><mi>z</mi><mo>†</mo></msup><mi>z</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Q=z^\dagger z=1</annotation></semantics></math>.
+The solution evolves by a shared phase, so the core currents persist on
+an exact stationary trajectory.</p>
+<p>As in the stationary work study, change the intercell strength while
+keeping power fixed. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>∂</mi><mi>H</mi><mi>/</mi><mi>∂</mi><mi>κ</mi></mrow><annotation encoding="application/x-tex">V=\partial H/\partial\kappa</annotation></semantics></math>.
+Along a smooth stationary branch, the profile adjustment contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>Re</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>F</mi><mo>†</mo></msup><mi>d</mi><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>μ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>Q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">2\operatorname{Re}(F^\dagger dz)=\mu\,dQ=0</annotation></semantics></math>
+to the energy differential. Thus</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mi>∂</mi><mi>κ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mi>/</mi><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>z</mi><mo>†</mo></msup><mi>V</mi><mi>z</mi><mi>/</mi><mi>Q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D=\partial_\kappa(E/Q)=z^\dagger Vz/Q.
+</annotation></semantics></math></p>
+<p>An imposed positive spatial gradient in this strength would give the
+force per unit power
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>D</mi><mspace width="0.167em"></mspace><msub><mi>∂</mi><mi>x</mi></msub><mi>κ</mi></mrow><annotation encoding="application/x-tex">-D\,\partial_x\kappa</annotation></semantics></math>
+under this prescription. It supplies a sign test without choosing a
+positive mass scale.</p>
+<h2 id="four-numerical-stationary-solutions">Four numerical stationary
+solutions</h2>
+<p>The indices count eigenvalues from zero within the chosen cyclic
+sector. The current and cycle norm use the first cell. The norm isolates
+the divergence-free part of the twelve core bond currents.</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th style="text-align: right;">Index</th>
+<th style="text-align: right;">Rate</th>
+<th style="text-align: right;">Core power</th>
+<th style="text-align: right;">Cycle norm</th>
+<th style="text-align: right;">Current +X to +Y</th>
+<th style="text-align: right;">Work slope</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Octahedron</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">−0.661703</td>
+<td style="text-align: right;">0.229487</td>
+<td style="text-align: right;">0.114744</td>
+<td style="text-align: right;">+0.033124</td>
+<td style="text-align: right;">−0.00175128</td>
+</tr>
+<tr class="even">
+<td>Octahedron</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">−0.659053</td>
+<td style="text-align: right;">0.228557</td>
+<td style="text-align: right;">0.114279</td>
+<td style="text-align: right;">+0.032989</td>
+<td style="text-align: right;">+0.00088402</td>
+</tr>
+<tr class="odd">
+<td>Corner</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">1.010732</td>
+<td style="text-align: right;">0.263011</td>
+<td style="text-align: right;">0.131506</td>
+<td style="text-align: right;">+0.038494</td>
+<td style="text-align: right;">−0.01078974</td>
+</tr>
+<tr class="even">
+<td>Corner</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">1.035441</td>
+<td style="text-align: right;">0.251491</td>
+<td style="text-align: right;">0.125746</td>
+<td style="text-align: right;">+0.035731</td>
+<td style="text-align: right;">+0.01215249</td>
+</tr>
+</tbody>
+</table>
+<p>The full nonlinear equation residuals are below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3\times10^{-15}</annotation></semantics></math>
+in this run. Re-solving at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>1</mn><mo>±</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\kappa=1\pm10^{-4}</annotation></semantics></math>
+gives centered derivatives within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4\times10^{-12}</annotation></semantics></math>
+of the link expectations. The JavaScript engine advances the states and
+their conjugates for two model time units. The shape speeds remain below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><annotation encoding="application/x-tex">10^{-10}</annotation></semantics></math>
+and the cycle norms agree to that tolerance at the endpoints.
+Conjugation reverses current while preserving the link expectation
+because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+is real symmetric.</p>
+<p>These preparations provide numerical evidence for sustained
+circulation on stationary branches. Their stability and spontaneous
+formation remain open. The oscillator and AQUAL construction obtains a
+constitutive response for a specified drive. No common sign for such a
+drive follows from this particular link work, and the calculation does
+not generate a spatial gradient or track a freely accelerating
+probe.</p>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B force31.py</code> to
+reproduce the full-state tests, centered derivatives and JSON.</p>
+<a href="#CORE31">Back to overview ↑</a></section><section id="PAPER31"><small>GFD 31 &nbsp; / &nbsp; ELECTRON MASS</small><h1 id="can-electron-mass-confirm-the-simulated-field-closure">Can
+electron mass confirm the simulated field closure?</h1>
+<p><strong>Paper IV's reverse calculation gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.1002450</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>31</mn></mrow></msup></mrow><annotation encoding="application/x-tex">9.1002450\times10^{-31}</annotation></semantics></math>
+kg, 0.10032% below the paper's CODATA value.</strong> This reproduces
+the paper's central-value comparison. The calculation gives the same
+result whether the simulator is running, paused or disconnected. Its
+success cannot distinguish the core dynamics tested here.</p>
+<h2 id="reconstructing-the-reverse-calculation">Reconstructing the
+reverse calculation</h2>
+<p><a
+href="https://github.com/fielddynamics/research/blob/98013234489e4c24342d0beb82bc2d918c93041a/papers/04-hubble-tension-through-tetrad-topology/ArXiv%20submission/Nelson_Hubble_Tension_Tetrad.tex#L844-L881">Paper
+IV, reverse equation</a> takes a measured Hubble rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+as input. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">K=4</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><msqrt><mrow><mi>K</mi><mi>/</mi><mi>π</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">F=\sqrt{K/\pi}</annotation></semantics></math>
+for the proposed frame correction, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><msup><mi>K</mi><mn>2</mn></msup><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">B=K^2=16</annotation></semantics></math>
+for the assumed gravitational amplification at the closure boundary.
+Define the electromagnetic product
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msup><mi>e</mi><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>π</mi><msub><mi>ϵ</mi><mn>0</mn></msub><msup><mi>c</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D=e^2/(4\pi\epsilon_0 c^2)</annotation></semantics></math>
+in kg m. The paper combines</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mi>c</mi><mi>H</mi><mi>F</mi></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mo>=</mo><mi>B</mi><mfrac><mrow><mi>G</mi><mi>m</mi></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>m</mi><mi>r</mi><mo>=</mo><mi>D</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a_0=\frac{cHF}{2\pi}=B\frac{Gm}{r^2},
+\qquad mr=D .
+</annotation></semantics></math></p>
+<p>Therefore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>3</mn></msup><mo>=</mo><mi>B</mi><mi>G</mi><mi>D</mi><mi>/</mi><msub><mi>a</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">r^3=BGD/a_0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>D</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">m=D/r</annotation></semantics></math>.
+Eliminating the radius gives the paper's formula</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>m</mi><mn>3</mn></msup><mo>=</mo><mfrac><mrow><mi>H</mi><msup><mi>e</mi><mn>4</mn></msup><mi>F</mi></mrow><mrow><mn>2</mn><mi>π</mi><mi>B</mi><mi>G</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>π</mi><msub><mi>ϵ</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><msup><mi>c</mi><mn>3</mn></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+m^3=\frac{H e^4 F}{2\pi B G (4\pi\epsilon_0)^2 c^3}.
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+in the equations has units of inverse seconds. The conversion multiplies
+tabulated km/s/Mpc by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1000</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>149597870700</mn><mo>×</mo><mn>648000</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mi>/</mi><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1000/(149597870700\times648000\times10^6/\pi)</annotation></semantics></math>.
+The <a
+href="https://github.com/fielddynamics/research/blob/98013234489e4c24342d0beb82bc2d918c93041a/papers/04-hubble-tension-through-tetrad-topology/APS%20submission/run_all_validations.py#L21-L92">paper's
+validation script</a> supplies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mn>6.67430</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>11</mn></mrow></msup></mrow><annotation encoding="application/x-tex">G=6.67430\times10^{-11}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>1.602176634</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>19</mn></mrow></msup></mrow><annotation encoding="application/x-tex">e=1.602176634\times10^{-19}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>299792458</mn></mrow><annotation encoding="application/x-tex">c=299792458</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϵ</mi><mn>0</mn></msub><mo>=</mo><mn>8.8541878188</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\epsilon_0=8.8541878188\times10^{-12}</annotation></semantics></math>
+in SI. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>70</mn></mrow><annotation encoding="application/x-tex">H=70</annotation></semantics></math>
+the resulting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>0</mn></msub><annotation encoding="application/x-tex">a_0</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.22135915</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.22135915\times10^{-10}</annotation></semantics></math>
+m/s² and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2.82077017</mn></mrow><annotation encoding="application/x-tex">r=2.82077017</annotation></semantics></math>
+fm. The radius is a classical electromagnetic length, with no measured
+spatial surface assumed.</p>
+<p>The reverse function never reads the electron mass or radius. Only
+after computing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+do we compare with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.1093837139</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>31</mn></mrow></msup></mrow><annotation encoding="application/x-tex">9.1093837139\times10^{-31}</annotation></semantics></math>
+kg. Starting with the measured mass, converting to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>,
+then inverting to the same mass is an algebraic identity. That round
+trip checks implementation accuracy. It supplies no additional
+evidence.</p>
+<h2 id="how-discriminating-is-the-comparison">How discriminating is the
+comparison?</h2>
+<p>These are the six rates tabulated by the paper. They provide
+sensitivity checks, with no new observations or fitting.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+in km/s/Mpc</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>31</mn></mrow></msup><annotation encoding="application/x-tex">10^{-31}</annotation></semantics></math>
+kg</th>
+<th style="text-align: right;">Signed difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Planck</td>
+<td style="text-align: right;">67.4</td>
+<td style="text-align: right;">8.986151</td>
+<td style="text-align: right;">−1.353%</td>
+</tr>
+<tr class="even">
+<td>BAO</td>
+<td style="text-align: right;">68.0</td>
+<td style="text-align: right;">9.012737</td>
+<td style="text-align: right;">−1.061%</td>
+</tr>
+<tr class="odd">
+<td>GW170817</td>
+<td style="text-align: right;">70.0</td>
+<td style="text-align: right;">9.100245</td>
+<td style="text-align: right;">−0.100%</td>
+</tr>
+<tr class="even">
+<td>TRGB</td>
+<td style="text-align: right;">72.5</td>
+<td style="text-align: right;">9.207317</td>
+<td style="text-align: right;">+1.075%</td>
+</tr>
+<tr class="odd">
+<td>SH0ES</td>
+<td style="text-align: right;">73.0</td>
+<td style="text-align: right;">9.228434</td>
+<td style="text-align: right;">+1.307%</td>
+</tr>
+<tr class="even">
+<td>Masers</td>
+<td style="text-align: right;">73.9</td>
+<td style="text-align: right;">9.266205</td>
+<td style="text-align: right;">+1.722%</td>
+</tr>
+</tbody>
+</table>
+<p>Propagating the paper's quoted
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>70</mn><mo>±</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">70\pm12</annotation></semantics></math>
+endpoints through the cube root gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mn>8.547316</mn><mo>,</mo><mn>9.593086</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>31</mn></mrow></msup></mrow><annotation encoding="application/x-tex">[8.547316,9.593086]\times10^{-31}</annotation></semantics></math>
+kg, holding other inputs fixed. The spread is about 6%. The central
+difference of 0.10% measures proximity. Predictive precision is limited
+by the input range. These endpoints alone carry no assigned confidence
+level in this test.</p>
+<p>The exact CODATA match requires
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>70.211099</mn></mrow><annotation encoding="application/x-tex">H=70.211099</annotation></semantics></math>
+with the paper's assumptions. Suppressing the <a
+href="https://github.com/fielddynamics/research/blob/98013234489e4c24342d0beb82bc2d918c93041a/papers/04-hubble-tension-through-tetrad-topology/ArXiv%20submission/Nelson_Hubble_Tension_Tetrad.tex#L550-L557">frame
+correction</a> instead gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>79.224741</mn></mrow><annotation encoding="application/x-tex">H=79.224741</annotation></semantics></math>
+for the same match. Both lie in that quoted interval. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>70</mn></mrow><annotation encoding="application/x-tex">H=70</annotation></semantics></math>
+and the paper's frame fixed, an exact fit would require
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>15.951894</mn></mrow><annotation encoding="application/x-tex">B=15.951894</annotation></semantics></math>.
+These inversions diagnose degeneracy. They were excluded from the mass
+prediction.</p>
+<h2 id="what-a-physical-read-would-have-to-establish">What a physical
+read would have to establish</h2>
+<p>The resolved engine has 16 addresses per face. Exactly 32 tiles
+across the two chambers drive the Origin directly. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+map the 128 surface amplitudes to its four force components. For zero
+initial Origin and a unit surface field
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>,
+the leading Origin power is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">∥</mo><mi>W</mi><mi>z</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t^2\|Wz\|^2+o(t^2)</annotation></semantics></math>
+in model units. Testing the independent matrix reconstruction gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>A</mi></msub><msubsup><mi>W</mi><mi>A</mi><mi>T</mi></msubsup><mo>=</mo><msub><mi>W</mi><mi>B</mi></msub><msubsup><mi>W</mi><mi>B</mi><mi>T</mi></msubsup><mo>=</mo><mn>4</mn><msub><mi>I</mi><mn>4</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>W</mi><msup><mi>W</mi><mi>T</mi></msup><mo>=</mo><mn>8</mn><msub><mi>I</mi><mn>4</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+W_A W_A^T=W_B W_B^T=4I_4,\qquad WW^T=8I_4 .
+</annotation></semantics></math></p>
+<p>The maximum initial squared response is 8. The unaltered read
+embedded isometrically into six core axes preserves that norm. Two
+launches
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mn>000</mn><mo>±</mo><mi>A</mi><mn>001</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">(A000\pm A001)/\sqrt2</annotation></semantics></math>
+occupy identical tiles at identical powers but yield coefficients 2 and
+0. The signed Yang Hui shell gives zero direct Origin drive in each
+chamber since none of its addresses has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">f=c</annotation></semantics></math>.
+Motion can produce a later response.</p>
+<p>The distinct corner hypothesis in <a href="#TRANSFER31">the transfer
+audit</a> adds a rank-two read
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>c</mi></msub><annotation encoding="application/x-tex">D_c</annotation></semantics></math>
+orthogonal to the original four. For the isometry
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>I</mi><mo>−</mo><mi>U</mi><msup><mi>U</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">Q=I-UU^T</annotation></semantics></math>,
+its six-row matrix satisfies</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mi>W</mi><mo>+</mo><msub><mi>D</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mi>W</mi><mo>+</mo><msub><mi>D</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup><mo>=</mo><mn>8</mn><mi>U</mi><msup><mi>U</mi><mi>T</mi></msup><mo>+</mo><mn>4</mn><mi>Q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(UW+D_c)(UW+D_c)^T=8UU^T+4Q.
+</annotation></semantics></math></p>
+<p>Thus the rank changes from four to six while the maximum initial
+squared response stays at 8. The largest response alone cannot
+discriminate these competing cores. The launch
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mn>001</mn><mo>−</mo><mi>A</mi><mn>002</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">(A001-A002)/\sqrt2</annotation></semantics></math>
+can do so because its initial coefficient changes from zero to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>.</p>
+<p>These are benchmarks for the read operator. The coefficient 8
+concerns a time derivative of amplitude in model units. Identifying it
+with gravitational amplification would require an additional physical
+argument. A count of channels, a fraction of filled volume and a rank
+carry different information. No void fraction, circulation or measured
+read appears in the paper's reverse formula.</p>
+<p>An independent test would fix a rule translating a simulated boundary
+response into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+before examining the mass target. It would check that rule across
+admissible launches, contact strengths and resolution, then predict
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+with an independently chosen
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>.
+The mass constrains only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>/</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">F/B</annotation></semantics></math>,
+so a second observable is needed to identify the factors separately. The
+engine currently supplies no such calibrated response law.</p>
+<p>Run <code>python -B paper31.py</code> to obtain the numerical table,
+conditional inversions, no-frame control and native read checks.</p>
+<a href="#CORE31">Back to overview ↑</a></section></html>

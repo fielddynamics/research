@@ -1,0 +1,1176 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GFD 09 · Reading the cube with π</title><style>
+body{color:#1b353c;background:#faf9f3;font:17px/1.6 system-ui,sans-serif;margin:0 auto;width:91%;max-width:890px;padding:35px 0}section{padding:18px 0 32px}h1,h2,h3{font:normal 2.7em/1.13 Georgia,serif;letter-spacing:-.025em;margin:30px 0 16px}h2{font-size:2em;margin-top:1.6em}h3{font-size:1.55em}a{color:#14665d;text-underline-offset:3px}pre{overflow:auto;background:#e9efea;border-left:3px solid #227267;padding:17px;font-size:15px}code{overflow-wrap:anywhere}table{font-size:15px;border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{text-align:left;padding:8px;border-bottom:1px solid #cad2c9}th{background:#e5ede8}nav{display:flex;gap:14px;flex-wrap:wrap}nav a,small{font-weight:600;font-size:13px;color:#14665d}small{letter-spacing:.12em}section+section{border-top:1px solid #b3c5bd}math[display=block]{display:block;overflow-x:auto} @media(max-width:600px){body{font-size:16px}h1{font-size:2.1em}h2{font-size:1.7em}}@media print{section+section{page-break-before:always}nav{display:none}pre{white-space:pre-wrap}}
+</style><nav><a href="#VERTEX_READ">Overview</a><a href="#SEVEN_READ">Seven</a><a href="#OCTAL_TRAFFIC">Octal traffic</a><a href="#EXPOSURE">Detector</a><a href="#ORBIT_ENGINE">Orbits</a><a href="#CHAIN_PHASE">Phase</a><a href="#PORT_READ">Ports</a></nav><section id="VERTEX_READ"><small>GFD 09 &nbsp; / &nbsp; OVERVIEW</small><h1 id="reading-the-cube-with-π">Reading the cube with π</h1>
+<p><strong>GFD vertex study 09 · Joint findings</strong></p>
+<p>The archived vertex walk uses <strong>π in base eight</strong>. Its
+first face cycle finishes at step <strong>15</strong>. All five
+independent signed response patterns become available from complete
+digit columns at step <strong>209</strong>. The final previously unseen
+hexagram appears at step <strong>332</strong>. Each number answers a
+different question.</p>
+<p>The engine supplies a measurable quantity that the six vertex weights
+erase. Combining the weights with one phase-referenced measurement
+reconstructs all six route amplitudes in the proposed experiment. That
+provides a testable link between the I Ching register, the Chinese
+Pascal triangle and the model. The dynamics still have no established
+mechanism for autonomously choosing the BBP preparation or the digit
+schedule.</p>
+<p>Open <strong>GFD-Vertex-Read.html</strong> offline. Compare steps 15,
+209 and 332, then switch the route combination in the third panel.</p>
+<h2 id="what-was-seven">1. What was seven?</h2>
+<p>The <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/README.md#8-π-the-traversal-of-the-register">archived
+I Ching overview, section 8</a> describes traversal. The <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/BOOK_OF_CHANGES_AND_PI.md">Book
+of Changes and π</a> gives a second meaning of seven under “Why the
+answer is π”.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Seven in the research</th>
+<th>What it counts</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Digits 0 through 7</td>
+<td>Eight possible octal increments, each represented by three bits</td>
+</tr>
+<tr class="even">
+<td>Trigram 7</td>
+<td>Heaven, opposite Earth at 0</td>
+</tr>
+<tr class="odd">
+<td>Seven basis constants</td>
+<td>π, ln 2, ln 3, ln 5, atan(1/2), √2 ln(1+√2), √2 atan(1/√2)</td>
+</tr>
+<tr class="even">
+<td>Seven orientations</td>
+<td>Seven independent antisymmetric directions after the threefold XOR
+identification</td>
+</tr>
+</tbody>
+</table>
+<p>The evidence does not settle which seven was remembered. The walk
+requires neither base seven nor a factor of seven multiplying π.</p>
+<p>For rational period-eight, base-sixteen formulas, the eight slot sums
+have seven independent coordinates under the logarithm independence
+result used in the archived proof. Within the seven named basis
+constants, <strong>only π</strong> has a representation that is silent
+at both parent vertices and whose weights sum to zero. The permitted
+mixtures still have dimension five. <a
+href="#SEVEN_READ">Seven-coordinate derivation</a>.</p>
+<h3 id="a-worked-address">A worked address</h3>
+<p>The Bailey–Borwein–Plouffe formula (BBP) yields hexadecimal digits.
+Three hex digits and four octal digits are both twelve bits. For
+example,</p>
+<pre><code>243 in hexadecimal  = 0010 0100 0011 in binary
+                    = 001 001 000 011
+                    = 1103 in octal.</code></pre>
+<p>So π begins 3.1103755242102643… in base eight. Starting at vertex 3,
+advance by each fractional digit modulo eight.</p>
+<pre><code>digits                1  1  0  3  7  5  5  2
+vertices           3  4  5  5  0  7  4  1  3</code></pre>
+<p>The first digit takes Wind (011) to Thunder (100). The second
+identical digit takes Thunder to Fire (101). Pair corresponding bits of
+the two trigrams using 2 × lower + upper. The first two words are 122
+and 301. The first has repeated digits. The second has distinct digits
+with missing face 2 and sign −1. A single digit therefore cannot specify
+the addressed record.</p>
+<h2 id="which-closure-is-complete">2. Which closure is complete?</h2>
+<p>The <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/notes/circular_closure_walk_synthesis.md">older
+synthesis, section 8</a> describes face activation and hexagram coverage
+as the same event. The archived programs distinguish them. We replayed
+the original <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/scripts/traversal_analyzer.py">traversal
+analyzer</a> and <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/scripts/tetragram_analyzer.py">tetragram
+analyzer</a>, supplying the certified digits from the engine in place of
+their external digit provider. An independent set-count implementation
+reproduces the same 12 completed cycles.</p>
+<p>Every triangular face lights three corners and then its centre when
+all three have been visited. Every cube vertex belongs to three such
+faces, so all 32 lights are on exactly when all eight vertices have been
+seen since the last reset. That says nothing about whether all 64
+transitions have occurred.</p>
+<table>
+<colgroup>
+<col style="width: 57%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Step</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td>Initial integer 3. No transition yet.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">15</td>
+<td>All eight vertices and all 32 lights. Only 15 of 64 ordered
+pairs.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">156</td>
+<td>At least one member in each of 21 nontrivial threefold orbits.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">192</td>
+<td>At least two members in every such orbit.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">209</td>
+<td>Five independent complete digit columns. 61 ordered pairs.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">270</td>
+<td>Twelfth completed face cycle.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">332</td>
+<td>64th pair, Wind → Water, word 032. The current face cycle has 26
+lights. Mountain is still missing from that cycle.</td>
+</tr>
+</tbody>
+</table>
+<p>The twelve reset endpoints are 15, 43, 63, 74, 88, 108, 137, 168,
+198, 222, 239, 270. The initial 3 makes 333 positions including step
+zero. The three orbit milestones follow the <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/3%20sweep%20understanding/research_notes/PI_INNOVATIONS_PRIOR.md">three-sweep
+ledger</a>. They are interleaved encounters, not three contiguous time
+intervals. These dates describe this prefix. They do not establish a
+physical clock or a statistical peculiarity of π.</p>
+<h2 id="three-exact-descriptions-of-five-degrees-of-freedom">3. Three
+exact descriptions of five degrees of freedom</h2>
+<p>A record (a,b) has sign X(a,b) given by the permutation of its three
+paired digits followed by their XOR. Set the sign to zero on
+repetitions. Exactly 24 records have nonzero sign. These are the
+maximal-multiplicity records of the depth-three Yang Hui construction.
+They are also the directed edges of the octahedron. Keep the 16
+subchannels on each of four faces. All 64 addresses remain
+available.</p>
+<p><strong>Octal increments.</strong> Write C(a,d)=X(a,(a+d) mod 8). The
+matrix has rank five. Its columns have zero total and zero entries on
+Earth and Heaven. Hence they span the entire space of closed child
+weights. The XOR replacement has rank two. The two arithmetic operations
+differ precisely where carries matter. <a href="#OCTAL_TRAFFIC">Signed
+traffic and ranks</a>.</p>
+<p><strong>Six routes.</strong> The six shortest cube paths from Heaven
+to Earth induce six dual chains, in order 1236, 1456, 2135, 2465, 4153,
+4263. Assign flows 4, 2, 1 to their steps. Outgoing minus incoming flow
+gives a column with weights 4, −2, −1, −1 on the four successive labels.
+The six columns form a matrix V of rank five on child labels 1 through
+6. Its image is the same as that of C with the two silent rows removed.
+Its kernel has generator</p>
+<pre><code>σ = (1, −1, −1, 1, 1, −1).</code></pre>
+<p><strong>Cube circulation.</strong> The six children also label the
+six faces of the dual cube, with normals on the three signed axes.
+Interpret a child vector w as face potentials. Give each cube edge the
+difference of the potentials of the two adjacent faces in a consistent
+orientation. This implements the oriented face boundary matrix J. Each
+face boundary is closed, so the edge-to-vertex divergence D satisfies
+DJ=0. Only constant potentials vanish because the dual graph is
+connected. J therefore has rank five and is one-to-one on the zero-sum
+subspace. The cube cycle space has dimension 12−8+1=5, proving that
+every cube circulation is obtained <strong>exactly once</strong> from a
+zero-sum potential.</p>
+<p>For reproducibility, orient edges from more solid lines to fewer.
+Order the adjacent face normals so their cross product points along the
+edge. With the same six cube paths as above, the BBP potentials give the
+unique coefficients (0,−1,4,1,−5,1) on the equal-flow path basis. The
+coefficients sum to zero. This identifies an actual linear map between
+the spaces. It does not assert that a static boundary difference is
+already a measured quantum current.</p>
+<h3 id="when-can-a-complete-column-be-used">When can a complete column
+be used?</h3>
+<p>For a fixed digit d, wait until the walk has sampled all eight
+starting vertices with that digit. The completion times for d=0 through
+7 are</p>
+<pre><code>311, 172, 219, 192, 141, 209, 159, 332.</code></pre>
+<p>At step 208 the completed columns have rank four. At 209 the fifth
+arrives. The same threshold holds if known zero entries require no
+visit. With signed coefficients the available columns 1,3,4,5,6 already
+synthesize four times the BBP weights using coefficients 5,−6,5,3,6.
+With nonnegative exposure, digit 7 is compulsory and its column finishes
+at 332. This is a protocol for full-column observations. Other
+reconstruction protocols may use prior structure or partial observations
+earlier.</p>
+<h2 id="the-missing-measurement">4. The missing measurement</h2>
+<p>If λ contains the six route amplitudes, the vertex observation w=Vλ
+loses exactly the component along σ. The same sign appears in the GFD
+chain. Feed the paired word of each route's first edge to three
+successive ports. The six settings are 012, 102, 021, 120, 201 and 210.
+Run the same signed transfer in each four-cell trial. Let r(t) be the
+complex coefficient of the local base profile C₂ at the far end for
+012.</p>
+<p>Symmetry gives rⱼ(t)=σⱼr(t) throughout linear evolution. At a common
+measurement time with r(t) nonzero, the phase-referenced combination
+gives</p>
+<pre><code>m = Σⱼ λⱼ rⱼ(t) / r(t) = σᵀλ.</code></pre>
+<p>This row completes the observation. The matrix formed by V and σᵀ has
+rank six, with a six-row minor of magnitude 192. For complex weights the
+reconstruction is</p>
+<pre><code>λ = (VᵀV + σσᵀ)⁻¹ (Vᵀw + σm).</code></pre>
+<p>At t=4 the reference magnitude was 0.0009859572 in model units.
+Across 256 complex input vectors the largest recovery error was 1.43 ×
+10⁻¹⁵ or less. The experiment assumes independent trials and a common
+phase reference. A small reference increases sensitivity to measurement
+noise.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Vertex weights</th>
+<th style="text-align: right;">Signed ratio</th>
+<th style="text-align: right;">Relative power</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1456 alone</td>
+<td>BBP</td>
+<td style="text-align: right;">−1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>1456 plus σ</td>
+<td>BBP</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr class="odd">
+<td>1456 plus σ/3</td>
+<td>BBP</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Thus even the vertex weights <strong>and</strong> endpoint power
+together fail to distinguish the first and third inputs. A signed or
+complex measurement distinguishes them. This is a proposed measurement
+on separately controlled trials. No single cell was assumed to compute
+the matrix inverse.</p>
+<h2 id="what-selects-π">5. What selects π?</h2>
+<p>Run the same digit sequence simultaneously from all eight possible
+initial vertices. For digit histogram g, the signed output by current
+vertex is Cg. In vertex order 0 through 7 the first 332 fractional
+digits give</p>
+<pre><code>counts       (43, 48, 35, 37, 45, 47, 40, 37)
+output       ( 0, 21,  1,  5, −6,−16, −5,  0)
+BBP target   ( 0,  4,  0,  0, −2, −1, −1,  0).</code></pre>
+<p>No nonzero output proportional to the BBP target occurs at any prefix
+through 332 in this test. A designed histogram (0,11,0,0,5,9,6,6)
+produces four times the target. The digits of π supply addresses, and
+selecting weights is a separate problem. Equal exposure erases all
+signed sums.</p>
+<p>There is a stronger conditional selection rule. Write the digit as
+4z+2y+x. Suppose its weight is a sum of a function of the top and middle
+lines and a function of the middle and bottom lines. Then</p>
+<pre><code>w(3) = −g(2) + g(3) + g(6) − g(7) = 0.</code></pre>
+<p>The middle line is fixed in these four arguments. The
+cross-difference tests direct dependence between the two outside lines.
+Of the two increasing dual paths, 1456 has zero at slot 3 and 1236 does
+not. Thus <strong>adjacent-line dependence selects 1456 within this
+route family</strong> without asking for the numerical value of π.
+Removing the increasing-label requirement also admits 2465. The physical
+origin of the adjacency assumption is open. <a href="#EXPOSURE">All 36
+admissible chain tests and the proof</a>.</p>
+<h2 id="what-the-engine-can-and-cannot-prepare">6. What the engine can
+and cannot prepare</h2>
+<p><strong>The two hidden directions depend on the observation.</strong>
+Seven oriented binary planes separate into four exterior and three
+interior planes. The four exterior planes cover exactly the 24 Pascal
+records. Two directions escape both the shared-zone and Walsh
+observations. Only one of those stays hidden from the parent variables
+of an equal-chamber cell. The other, orthogonalized against the first,
+gives 8.61% parent power at t=1. The second all-time hidden engine
+direction requires an interior plane. <a href="#ORBIT_ENGINE">Exact
+orbit calculation</a>.</p>
+<p><strong>An endpoint with one entrance cannot load the original pure
+BBP launch.</strong> It misses 9/13 of the power of the local signed
+energy-5 mode. For an initially empty endpoint the squared overlap with
+the normalized three-mode target has upper bound 25/26. The best phase
+observed in a finite-time chain scan still failed the other modal
+requirements. <a href="#CHAIN_PHASE">Four-cell phase test</a>.</p>
+<p><strong>Three independently driven resolved ports do suffice in the
+linear model.</strong> All 15 nonempty subsets of ports were tested. The
+reachable dimensions are 126, 130, 132 and 132 for one through four
+ports. With one or two ports, a corrected energy-5 profile and the
+average of all four face currents after disconnection recover the
+normalized clock. The largest numerical discrepancy was below 2.27 ×
+10⁻¹⁴. These tests allow independent complex controls, with no bound on
+required driving effort. <a href="#PORT_READ">Port reachability and
+detector test</a>.</p>
+<p>The next physical question is whether the existing unconstrained
+neighbour dynamics can produce the required phases and the adjacent-line
+response without externally programming the weights. Three fully
+controlled entrances provide a reference for that experiment. Autonomous
+preparation, a physical source of attenuation and a historical encoding
+of π are all unestablished.</p>
+<h2 id="reproduction">Reproduction</h2>
+<p>Six agents worked in two linked groups. The source, digit and phase
+calculations supplied the tests for the chain, orbit and port audits.
+This synthesis adds the face-cycle replay, the cube boundary map, the
+step-209 test and the joint signed reconstruction. The release contains
+the logs and the 332-row CSV.</p>
+<pre><code>python -B bundle.py
+python -B vertex_read.py --csv walk.csv
+python -B vertex_browser_test.py</code></pre>
+<p>The six supporting scripts are seven_read.py, octal_traffic.py,
+chain_phase.py, exposure.py, port_read.py and orbit_engine.py. Use
+Python, NumPy, SciPy, SymPy, mpmath and Node.js. The browser test also
+uses Playwright and Chromium. The archived analyzers were replayed
+separately with their digit provider replaced by the locally certified
+prefix from core_clock.js. The current study reran all seven new
+research scripts and the new desktop and mobile browser checks. The
+existing solver and its historical verification remain available in the
+source package.</p>
+<a href="#VERTEX_READ">Back to overview ↑</a></section><section id="SEVEN_READ"><small>GFD 09 &nbsp; / &nbsp; SEVEN</small><h1 id="where-seven-enters-the-π-read">Where seven enters the π
+read</h1>
+<p>The <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/BOOK_OF_CHANGES_AND_PI.md">Book
+of Changes and π study</a> gives seven basis constants in the section
+“Why the answer is π”. Its section “A ladder through π” gives the vertex
+walk in <strong>base eight</strong>. These are separate counts.</p>
+<ul>
+<li>Octal digits occupy the eight values 0 through 7. Trigram 7 is Qian
+(Heaven), and 0 is Kun (Earth). Starting at 3, add each successive octal
+digit of π modulo eight. The fractional prefix 11037552 therefore takes
+the walk through 3 → 4 → 5 → 5 → 0 → 7 → 4 → 1 → 3. A digit is the
+increment. An ordered pair of successive vertices gives the hexagram.
+Four octal digits and three hexadecimal digits each represent twelve
+bits.</li>
+<li>Seven nonzero trigrams also label the seven dependent orbits of
+(x,y) → (y,x XOR y), the <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/HEXAGRAMS_AND_THE_CLOSURE_READ.md">Fano
+subplane</a>. This transformation has order three. It cannot generate
+the full octal walk.</li>
+<li>The seven constants below describe an arithmetic read. Neither a
+base-seven vertex system nor a multiplication by seven is needed. The
+notes alone cannot settle which occurrence of seven someone
+remembers.</li>
+</ul>
+<h2 id="the-exact-slot-coordinates">The exact slot coordinates</h2>
+<p>Let Sⱼ = Σₖ≥₀ 16⁻ᵏ/(8k+j) for j from 1 to 8. Assign slot j to trigram
+j mod 8. For rational weights w the read Σⱼ wⱼ Sⱼ has coordinates Mw in
+the ordered basis</p>
+<pre><code>π, ln 2, ln 3, ln 5, atan(1/2), √2 ln(1+√2), √2 atan(1/√2).</code></pre>
+<p>The rows of 8M are</p>
+<pre><code>1  0   2   0  −4    0   −8    0
+0  0   0   0   0    0    0   64
+0  2   0  −4   0    8    0  −16
+1  0  −2   4  −4    0    8  −16
+−2  4  −4   0   8  −16   16    0
+2  0   4   0   8    0   16    0
+2  0  −4   0   8    0  −16    0</code></pre>
+<p>For the derivation take r=√2, ζ=exp(iπ/4). Expand each principal
+logarithm in its convergent power series. Projecting onto powers
+congruent to j modulo 8 gives</p>
+<pre><code>Sⱼ = (rʲ/8) Σₘ₌₀⁷ ζ⁻ᵐʲ [−log(1−ζᵐ/r)].</code></pre>
+<p>The two real terms m=0,4 have values (ln 2)/2 ± ln(1+√2) inside the
+brackets. Pair each of m=1,2,3 with its conjugate. The three arguments
+of the negative-log expansion, 1−ζᵐ/r, are (1−i)/2, 1−i/√2 and (3−i)/2.
+Thus the respective imaginary parts of the negative logarithms are π/4,
+atan(1/√2), and π/4−atan(1/2). The squared magnitudes of the arguments
+are 1/2, 3/2 and 5/2. Substitution gives the matrix.</p>
+<p>The coordinate matrix has rank seven, with kernel generated by
+(8,−8,−4,−8,−2,−2,1,0). Interpreting its kernel as <em>all</em> rational
+relations between the actual numbers uses independence of the
+logarithms, as in the <a
+href="https://github.com/fielddynamics/dfp-gravity-field-model/blob/test/bbp-octahedron-hypothesis/gravity_field_model/engine_core/field_closure/bbp_structure/PROOF.md">companion
+proof, Theorem 2</a>. The new script checks the linear algebra and
+numerical values. It does not independently prove that transcendence
+result.</p>
+<h2 id="what-silence-and-closure-determine">What silence and closure
+determine</h2>
+<p>TIME silence sets w₇=w₈=0. The remaining six columns of M are
+independent, with zero ln 2 row. Solving for a unit coefficient along
+each basis direction gives the following sums of slot weights.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Basis direction</th>
+<th style="text-align: right;">Sum of weights when TIME is silent</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>π</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>ln 2</td>
+<td style="text-align: right;">No solution</td>
+</tr>
+<tr class="odd">
+<td>ln 3</td>
+<td style="text-align: right;">5/2</td>
+</tr>
+<tr class="even">
+<td>ln 5</td>
+<td style="text-align: right;">9/2</td>
+</tr>
+<tr class="odd">
+<td>atan(1/2)</td>
+<td style="text-align: right;">3/4</td>
+</tr>
+<tr class="even">
+<td>√2 ln(1+√2)</td>
+<td style="text-align: right;">15/4</td>
+</tr>
+<tr class="odd">
+<td>√2 atan(1/√2)</td>
+<td style="text-align: right;">−5/4</td>
+</tr>
+</tbody>
+</table>
+<p>Only the π axis passes the zero-sum condition <strong>among these
+seven named axes</strong>. Mixed constants fill a five-dimensional
+rational space. For example, the 1236 route closes and has coordinate
+column (1,0,−6,3,2,2,6)/4. Requiring purity of a single basis direction
+is another assumption.</p>
+<h2 id="all-closed-reads-arise-from-the-six-dual-routes">All closed
+reads arise from the six dual routes</h2>
+<p>For each permutation (a,b,c) of (1,2,4), use the four-child route a →
+b → a+b → 7−a. Its outward divergence under successive weights 4,2,1
+is</p>
+<pre><code>v(a,b,c) = 4 eₐ − 2 e_b − e_(a+b) − e_(7−a).</code></pre>
+<p>Take these six columns in lexicographic permutation order 1236, 1456,
+2135, 2465, 4153, 4263, with route names given by the child labels. The
+resulting matrix V has column sums zero and a leading five-by-five minor
+of determinant 32. It therefore spans <strong>every</strong> closed
+TIME-silent read. Its sole kernel direction is the alternating Pascal
+vector</p>
+<pre><code>χ = (1,−1,−1,1,1,−1).</code></pre>
+<p>Each fixed a and each fixed b appears in two permutations of opposite
+signs. The same holds for a+b=7−c and 7−a. This proves Vχ=0.
+Consequently the alternating combination conserved on the cube is
+invisible to the six child divergences. A separate observation sensitive
+to χ is required to recover it.</p>
+<p>The 1456 column has coordinates (1,0,0,0,0,0,0) under the first six
+columns of M. All rational route combinations representing π are e₂+tχ
+with e₂ the unit coefficient on 1456. Nonnegative route coefficients
+force t=0, since among the other five components both signs occur. This
+result concerns the chosen route dictionary. It does not establish a
+dynamical preference for nonnegative combinations.</p>
+<p>Run <code>python -B seven_read.py</code> to regenerate both maps,
+check the exact kernels and compare all eight slot values with direct
+series summation.</p>
+<a href="#VERTEX_READ">Back to overview ↑</a></section><section id="OCTAL_TRAFFIC"><small>GFD 09 &nbsp; / &nbsp; OCTAL TRAFFIC</small><h1 id="when-octal-carries-matter-to-the-signed-chain">When octal
+carries matter to the signed chain</h1>
+<p><strong>Summing the signed chain signal by starting vertex produces a
+five-dimensional space under addition modulo 8 and a two-dimensional
+space under XOR.</strong> The first spans exactly the zero-sum reads
+silent at Heaven and Earth. In particular the BBP row can be
+synthesized, but the actual first 332 octal digits of π fail to select
+it.</p>
+<h2 id="one-hexagram-one-possible-chain">One hexagram, one possible
+chain</h2>
+<p>Use the <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/hadamard-null-cone-vortex-flywheel/PI_WALK_FWHT.md">π
+walk</a> beginning at vertex 3. At each step, a digit d moves vertex a
+to b=(a+d) mod 8. For comparison also try b=a XOR d. Pair corresponding
+bits of a and b, bottom line first, with port digit 2aᵢ+bᵢ. Let X(a,b)
+be the permutation sign of the three ports followed by their XOR.
+Repetition gives zero.</p>
+<p>We consider an ensemble of separate, identically prepared four-cell
+transfer experiments. In each, measure the far-end C₂ projection at the
+same elapsed time. The <a href="#CHAIN_PHASE">symmetry check</a> gives X
+times one common complex response. Of the 64 records, 24 give three
+distinct ports and 12 use the same first and last port, with zero
+projection. The remaining 28 would backtrack immediately. We mask them
+to zero and do not claim a physical open chain for them. A chronological
+walk through successive digits is a schedule for selecting experiments.
+It does not establish a continuously evolving chain with switched
+couplings.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Increment d</th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">6</th>
+<th style="text-align: right;">7</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Octal, valid open chain</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td>Octal, signed</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td>XOR, valid open chain</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td>XOR, signed</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Every column contains equal numbers of each nonzero sign. For octal
+increments, the map (a,b) → (7−b,7−a) preserves the digit and reverses
+X. For XOR simply reverse the endpoints. Hence every function solely of
+the digit is orthogonal to X under the uniform pair measure. Keeping
+only the summed <strong>power</strong> distinguishes the two address
+rules. At digit 7 and all eight starts, the octal sum is four times the
+template power, while the XOR sum is zero.</p>
+<p>The Walsh spectrum makes the distinction visible. With
+H[k,a]=(−1)^popcount(k AND a), H X H has six nonzero coefficients. The
+entries at (3,5), (5,6), (6,3) are −16 and the reverse entries are +16.
+All six are disjoint from the 16 nonzero entries of H D H for
+D(a,b)=(b−a) mod 8. The arithmetic digit decoder and the signed chain
+observe different directions.</p>
+<h2 id="keep-the-starting-vertex">Keep the starting vertex</h2>
+<p>Let C(a,d)=X(a,(a+d) mod 8). A digit exposure vector g applied
+equally at every start gives y=Cg. Equivalently run the same schedule
+from each of eight initial vertices and pool by the vertex immediately
+before each transition. Every prefix translates the eight starts
+bijectively, so g is just the digit histogram. Use vertex order 0
+through 7 throughout.</p>
+<p>Both TIME rows vanish, and all columns sum to zero. The submatrix
+with row and column labels 1 through 5 has determinant 4. This proves
+rank 5 and identifies the image with <strong>every</strong> TIME-silent
+zero-sum read, the same space spanned by the <a href="#SEVEN_READ">six
+dual route divergences</a>. The nullspace consists of arbitrary offsets
+on each of three disjoint digit sets, {0}, {2,4,6}, {1,3,5,7}. Each
+corresponding indicator is killed by C and they span by dimension. The
+parity classes arise because, at fixed start, summing over either parity
+of endpoint gives zero.</p>
+<p>For the XOR table, complementing the start complements both endpoints
+and preserves X. Thus output coordinates coincide on each complementary
+pair, making BBP impossible. The resulting three independent child-pair
+slots obey one zero-sum constraint, and two columns are independent. Its
+rank is 2.</p>
+<h3 id="an-integer-constraint-on-bbp-synthesis">An integer constraint on
+BBP synthesis</h3>
+<p>Let b=(0,4,0,0,−2,−1,−1,0), in vertex order. For any integer exposure
+vector the identity</p>
+<pre><code>y₁ + 2y₂ + y₃ − y₅ = 4(g₁ − g₇)</code></pre>
+<p>forces divisibility by 4. This congruence is also sufficient among
+integer TIME-silent zero-sum vectors. The submatrix determinant gives an
+index-four sublattice after dropping the redundant sixth child, and the
+congruence alone also has index four. For b the left side is 5, so the
+least positive integer multiple is 4b. The unique componentwise smallest
+nonnegative exposure realizing it is</p>
+<pre><code>g = (0,11,0,0,5,9,6,6).</code></pre>
+<p>Multiplication verifies the result. Each of the three kernel classes
+has a zero at that minimum, so no other nonnegative solution lowers any
+coordinate. Each class also has pairwise distinct entries, so even
+signed solutions need five active digits. This is an engineered 37-step
+histogram. <strong>The ability to encode the BBP vector does not predict
+its occurrence.</strong></p>
+<p>For the first 332 octal digits after the point, the histogram is
+(43,48,35,37,45,47,40,37). The eight-start output is
+(0,21,1,5,−6,−16,−5,0). Sorting or reversing those digits preserves this
+output exactly. In a single walk from vertex 3, summing all signs with
+multiplicity gives 8 in the original order, 17 reversed and 3 sorted.
+These controls distinguish order-sensitive data from digit exposure.
+They do not imply special statistical properties of π.</p>
+<h2 id="what-information-about-the-previous-vertex-is-necessary">What
+information about the previous vertex is necessary?</h2>
+<p>Encode a before seeing d, and require a decoder that returns the
+exact X for any d. The minimum number of labels is the number of
+distinct rows of the response table. Octal needs <strong>seven</strong>
+because 0 and 7 have identical zero rows and all six children differ.
+XOR needs four, one per antipodal pair.</p>
+<p>With a promise that X is nonzero, two starts conflict only when some
+common digit yields opposite signs. Among the six children the octal
+conflict graph is complete except for the pair (1,6), requiring five
+labels. The XOR graph is complete except for the three complementary
+pairs, requiring three. For a streaming device tracking arbitrary digit
+strings, even 0 and 7 must be separated in octal. Digit 1 moves them to
+1 and 0, whose responses to digit 1 differ. Thus all eight states are
+necessary and sufficient. The XOR complement classes remain closed under
+the update, so four suffice. These are mathematical memory counts for
+this specified task.</p>
+<p>Run <code>python -B octal_traffic.py</code> to reproduce the table,
+memory tests, lattice calculation and engine digit controls.</p>
+<a href="#VERTEX_READ">Back to overview ↑</a></section><section id="EXPOSURE"><small>GFD 09 &nbsp; / &nbsp; DETECTOR</small><h1 id="a-detector-restricted-to-adjacent-lines">A detector restricted
+to adjacent lines</h1>
+<p><strong>The two increasing routes differ in the dependence they
+require between trigram lines.</strong> If an octal digit contributes a
+sum of two functions of adjacent line pairs, 1456 can be read and 1236
+cannot. This gives a selection rule within an explicit measurement
+class. The class itself has yet to be derived from GFD evolution.</p>
+<h2 id="independent-engine-test">Independent engine test</h2>
+<p>Run <code>python -B exposure.py</code>. It obtains every physically
+admissible three-port trace directly from <code>CoreClock.chain</code>.
+All 36 runs start with the signed transfer. The 28 immediate backtracks
+are excluded by setting their read to zero. Each run integrates the same
+four-cell geometry with its specified sequence of connections. These are
+separate experiments, with no changes of wiring inside a run.</p>
+<p>Let Z(a,b,t) be the complex projection onto the far cell's C₂
+profile, where a and b are trigrams and the three port labels are formed
+from their successive bit pairs. At t=6.05 the reference r(t)=Z(1,2,t)
+on ports 012 has the largest sampled magnitude of that reference on the
+0 to 8 scan. Round the real part of Z(a,b,t)/r(t) there to obtain the
+signs. Over all 161 time samples, the maximum absolute complex residual
+from that signed multiple of r(t) was 6.05 × 10⁻¹⁸. This agrees with the
+<a href="#CHAIN_PHASE">port permutation proof</a>.</p>
+<p>For d in 0,…,7 arrange the measured signs in C(a,d) using b=(a+d) mod
+8. Give every start vertex the same digit weights g. The outgoing signal
+at a, after summing over d, is r(t) times w(a)=(Cg)(a). Keep these eight
+outputs distinct. Summing them would cancel the entire read. The
+measured C has rank five and its columns span the same space as the <a
+href="#SEVEN_READ">six route divergences</a>. The XOR replacement has
+rank two and misses the BBP vector.</p>
+<h2 id="an-exact-locality-criterion">An exact locality criterion</h2>
+<p>Write d=4z+2y+x, with z the bottom line, y the middle and x the top.
+Assume</p>
+<pre><code>g(d) = h(x,y) + k(y,z).</code></pre>
+<p>Each binary pair function expands into a constant, two single-line
+terms and their product. Equivalently expand a general quadratic
+gate</p>
+<pre><code>g(d) = A + B x + C₁ y + D z + E xy + F xz + G yz.</code></pre>
+<p>The adjacency restriction is F=0. For the measured matrix, A and B
+have no effect. The five remaining coefficients map invertibly onto the
+five-dimensional space of zero-sum reads silent at 0 and 7. In vertex
+order 1 through 6 the rows of this map on (C₁,D,E,F,G) are</p>
+<pre><code>−2   1  −1   0   0
+ 0  −2  −1  −1  −1
+ 0   0   0  −1   0
+ 0   0   0   1  −1
+ 2   1   1   1   2
+ 0   0   1   0   0</code></pre>
+<p>In particular w(3)=−F. Directly, w(3)=−g(2)+g(3)+g(6)−g(7) compares
+the effect of changing the top line between two settings of the bottom
+line with the middle held solid. This vanishes for any additive
+adjacent-pair read. Conversely every closed TIME-silent read with w(3)=0
+has such a realization.</p>
+<p>Of the six shortest dual routes with weights 4,2,1, only 1456 and
+2465 leave slot 3 empty. Requiring increasing slot order leaves
+<strong>1456</strong>. This argument uses the ordered line convention
+and the chosen route family. It does not require evaluation against π.
+It excludes the mirror 1236 because its slot 3 carries −1.</p>
+<h2 id="realizing-the-coefficients">Realizing the coefficients</h2>
+<p>In vertex order 0 through 7 set b=(0,4,0,0,−2,−1,−1,0). To realize
+w=4b, both adjacent interactions are required. The least nonnegative
+quadratic solution is</p>
+<pre><code>g = 7 + 4x − 7y − 2z − 4xy + 8yz
+  = (7,11,0,0,5,9,6,6) in digit order.</code></pre>
+<p>Other quadratic solutions shift all even digits by a common constant
+and all odd digits by another. Each parity class already reaches zero.
+The <a href="#OCTAL_TRAFFIC">unrestricted solution</a> can reduce g(0)
+from seven to zero because column zero vanishes. Doing so introduces a
+cubic term. Seven here is a consequence of choosing a quadratic
+implementation and a nonnegative normalization. It gives no evidence for
+interpreting the original source as seven times π.</p>
+<p>Summing the actual complex traces with these weights before rounding
+or scaling gives 4b r(t), with maximum absolute residual 5.35 × 10⁻¹⁷
+over the tested interval. This reproduces coefficient ratios. It does
+not supply the BBP series denominator, sampling clock or
+attenuation.</p>
+<h2 id="controls">Controls</h2>
+<ul>
+<li>Equal exposure gives zero. Digit counts of the first 332 octal
+steps, applied uniformly to every starting vertex, give
+(0,21,1,5,−6,−16,−5,0). No nonzero prefix histogram through 332 gives a
+multiple of b. A single walk from vertex 3 is a different
+measurement.</li>
+<li>A geometric digit weight g(d)=qᵈ gives w(3)=q²(q−1)(1−q⁴). For
+positive q it cannot produce b, since q=1 gives zero.</li>
+<li>If forward and reverse digits have equal weights, g(d)=g(−d mod 8),
+then w(a)=w(7−a) by complement symmetry of the sign. The complement-odd
+part of b has squared norm 15, while b has squared norm 22. The sharp
+relative error in Euclidean norm is therefore at least √(15/22),
+attained by averaging the designed gate with its reversal. Directional
+weighting is essential.</li>
+</ul>
+<a href="#VERTEX_READ">Back to overview ↑</a></section><section id="ORBIT_ENGINE"><small>GFD 09 &nbsp; / &nbsp; ORBITS</small><h1 id="seven-orientations-and-two-different-invisible-planes">Seven
+orientations and two different invisible planes</h1>
+<p>The seven binary orientations in the <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/ORIENTATION_CHARACTER_AND_SEED_DUAL.md">I
+Ching research</a> have a direct test in the GFD engine. One particular
+two-dimensional subspace disappears from both shared-zone observations.
+A different two-dimensional subspace disappears from the parent
+variables of a chamber-even cell. They share the signed Pascal
+direction. We can measure the difference in the engine.</p>
+<p>This seven counts binary planes. The <a href="#SEVEN_READ">seven
+constants</a> count rational directions of slot sums. No identification
+of those two bases is assumed.</p>
+<h2 id="from-the-hexagrams-to-the-four-exterior-planes">From the
+hexagrams to the four exterior planes</h2>
+<p>Represent a hexagram by lower and upper trigrams a,b in the binary
+cube. Write R(a,b)=(b,a XOR b), and let J exchange the two trigrams. R
+fixes (0,0) and has 21 triples. Of those triples, seven have a zero or
+repeated argument and are fixed as sets by J. The other fourteen pair up
+under exchange. Thus the R-invariant space has 22 dimensions and the
+J-odd part has seven.</p>
+<p>For each nonzero binary normal n take the three nonzero trigrams
+perpendicular to n, using the binary dot product. Put +1 on a cyclic
+ordering of these three points, −1 on its reverse and zero elsewhere.
+This gives seven disjoint, orthogonal columns Yₙ. Orient the exterior
+columns to agree with the Pascal sign χ. For the other three use the
+ascending cycle.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Normal n</th>
+<th>Three trigrams</th>
+<th>Relation to the marked axis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2,4,6</td>
+<td>Exterior</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>1,4,5</td>
+<td>Exterior</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>3,4,7</td>
+<td>Contains Heaven</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>1,2,3</td>
+<td>Exterior</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>2,5,7</td>
+<td>Contains Heaven</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>1,6,7</td>
+<td>Contains Heaven</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>3,5,6</td>
+<td>Exterior</td>
+</tr>
+</tbody>
+</table>
+<p>The <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/SHARED_ZONE_HEXAGRAM_READ.md">shared-zone
+construction</a> takes the 40 addresses where at least one of a, b, a
+XOR b is Earth or Heaven. Outside, a and b are children on different
+unsigned axes. These are exactly the 24 directed octahedral edges, hence
+the one-hit Pascal shell. Equivalently, an exterior plane has n·111=1.
+This selects 1,2,4,7.</p>
+<pre><code>χ = Y₁ + Y₂ + Y₄ + Y₇
+X₀ = Y₇</code></pre>
+<p>X₀ means the signed shell restricted to missing face zero. More
+generally the four X columns classify by missing face. Their
+intersection with the four Y exterior columns has dimension two, since
+together the eight columns have rank six.</p>
+<h2 id="exact-shared-zone-null-space">Exact shared-zone null space</h2>
+<p>Write Q for restriction to the 40 addresses and W for the normalized
+symplectic Walsh matrix with entries (−1)^(a·d+b·c)/8 for row (a,b),
+column (c,d). On the 22 orbit directions the stacked measurements Q and
+QW have rank 20. The two invisible directions in the <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/SHARED_ZONE_WALSH_ROTATION.md">Walsh
+study</a> therefore have an explicit basis in the engine's atlas.</p>
+<pre><code>Wχ = −2X₀,      WX₀ = −χ/2
+ker[Q, QW] = span(χ, X₀)  on the R-invariant space.</code></pre>
+<p>Both columns vanish on the shared addresses before and after Walsh.
+Yet that alone says nothing about how the native Hamiltonian propagates
+them.</p>
+<h2 id="the-physical-read-distinguishes-them">The physical read
+distinguishes them</h2>
+<p>Place each 64-vector in both chambers with the same or opposite sign,
+with the four origin amplitudes zero. Use one isolated linear cell at
+zero rotation. Observe all 36 parent amplitudes, consisting of
+normalized sums over each quartet of children and the four origin
+coordinates. A state is dark to this read if these amplitudes vanish for
+all time. With H the native matrix and L the parent observation, the
+stacked rows LHᵏ give cumulative ranks on the seven Y columns.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Chamber sign</th>
+<th style="text-align: right;">k=0</th>
+<th style="text-align: right;">through 1</th>
+<th style="text-align: right;">through 2</th>
+<th style="text-align: right;">through 3</th>
+<th style="text-align: right;">through 4</th>
+<th style="text-align: right;">through 5</th>
+<th>All-time kernel within Y</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Equal</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td>χ, G₀</td>
+</tr>
+<tr class="even">
+<td>Opposite</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td>χ</td>
+</tr>
+</tbody>
+</table>
+<p>Here G₀ is the integral folded TIME column. In equal chambers,</p>
+<pre><code>G₀ = Y₃ + 2Y₄,      HG₀ = 5G₀ − 2χ,      Hχ = χ.</code></pre>
+<p>In opposite chambers Hχ=5χ. These identities and zero initial parent
+reads prove that the displayed kernels persist for all time. The finite
+ranks exclude any additional dark directions within these seven.
+Restricting to the four exterior columns alone leaves only χ in each
+chamber convention. The second equal-chamber dark direction requires the
+interior plane {3,4,7}. Its particular pairing with {1,2,3} uses the
+engine’s bottom-first bit order and child hierarchy.</p>
+<p>For a quantitative comparison take D=4X₀−χ, orthogonal to χ. The
+projection onto the entire folded dark quartet in equal chambers is
+(χ−2G₀)/4. It contains exactly <strong>1/12</strong> of D's power. In
+either chamber convention the normalized parent power starts at (4/3)t²
++ O(t⁴), since ‖LHD‖²/‖D‖²=4/3. The real launch and real Hamiltonian
+make the power even in time.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Unit launch</th>
+<th style="text-align: right;">Parent power at t=1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D, equal chambers</td>
+<td style="text-align: right;">0.086061686</td>
+</tr>
+<tr class="even">
+<td>D, opposite chambers</td>
+<td style="text-align: right;">0.227879196</td>
+</tr>
+<tr class="odd">
+<td>G₀, equal chambers</td>
+<td style="text-align: right;">below 10⁻³⁰</td>
+</tr>
+<tr class="even">
+<td>χ, equal chambers</td>
+<td style="text-align: right;">below 10⁻³⁰</td>
+</tr>
+</tbody>
+</table>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B orbit_engine.py</code> for
+exact integer rank, Walsh and projection certificates. The script
+independently compares the live JavaScript solver with the spectral
+exponential at four times. The tests establish an observation-dependent
+distinction in this model. They do not assign a historical
+interpretation or a fundamental physical meaning to a hidden mode.</p>
+<a href="#VERTEX_READ">Back to overview ↑</a></section><section id="CHAIN_PHASE"><small>GFD 09 &nbsp; / &nbsp; PHASE</small><h1 id="which-part-of-the-bbp-launch-can-reach-a-cell">Which part of the
+BBP launch can reach a cell?</h1>
+<p>The four-cell chain produces the missing local base component. An
+exact obstruction prevents it from loading the entire original
+three-mode state into a previously empty endpoint. There is also a
+modified local preparation that avoids the obstruction. It gives the
+same clock when the four face reads are averaged.</p>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B chain_phase.py</code>. The
+algebra uses the port blocks from the engine and checks local
+projections with rational matrices. The numerical search below is a
+separate test.</p>
+<h2 id="orientation-throughout-the-evolution">Orientation throughout the
+evolution</h2>
+<p>For a simultaneous permutation p of the four labels, relabel each
+tile (f,c,u), fix the origin scalar, and transform the remaining origin
+coordinates by the orthogonal map permuting the four tetrahedral
+normals. This map conjugates the isolated matrix to itself and each
+interface Vᵢ to Vₚ₍ᵢ₎. It changes the sign of the source and the two
+signed modes by parity(p), and fixes the base mode C₂. All 24 maps are
+checked.</p>
+<p>Consequently all distinct triples with the same orientation give
+identical endpoint coefficients. Switching orientation multiplies the C₂
+coefficient by −1 and leaves the S₁ and S₅ coefficients unchanged at
+<strong>every time</strong>. A triple using only two port labels has a
+swap of the two unused labels that forces the C₂ coefficient to vanish.
+These statements concern separate launches at fixed geometry.</p>
+<h2 id="an-inaccessible-component">An inaccessible component</h2>
+<p>Use unit hopping, zero rotation and linear dynamics. Let h be the
+isolated end matrix and V be the block mapping the last cell to its
+neighbour through port 2. Define</p>
+<pre><code>D₅ = ker(h − 5I) ∩ ker V.</code></pre>
+<p>Each vector of this three-dimensional space extended by zeros is a
+full-chain eigenvector. An empty endpoint stays orthogonal to D₅ under
+any forcing through this one port. The normalized modes obey, with P the
+orthogonal projector onto D₅,</p>
+<pre><code>‖P S₅‖² = 9/13,       P S₁ = P C₂ = 0.</code></pre>
+<p>The corresponding invisible energy-2 subspace is orthogonal to C₂. By
+permutation the calculation applies to any of the four terminal ports.
+For the normalized target (S₁ + S₅ − 4i C₂)/√18 the squared overlap of
+any normalized endpoint with the target is at most 1 − (9/13)/18 =
+<strong>25/26</strong>.</p>
+<p>The obstruction applies even if the three modal coefficients have the
+desired ratio. In an endpoint state with S₅ coefficient b, the power
+outside the three modes must be at least (9/4)|b|². Indeed (I−P)S₅ has
+squared norm 4/13. To obtain b requires total energy-5 power of at least
+(13/4)|b|² by Cauchy–Schwarz. This local bound concerns an endpoint with
+one port. Multiple independent entrance ports or a nonlinear local
+Hamiltonian require a new calculation.</p>
+<h2 id="a-compensating-state-and-the-four-face-average">A compensating
+state and the four-face average</h2>
+<p>Set B=(13/4)(I−P)S₅. Its projection on S₅ equals one, its squared
+norm is 13/4, and it attains the minimum leakage bound. Disconnect the
+cell and prepare</p>
+<pre><code>z = (a S₁ + b B − i d C₂)/√N,   N = a² + 13b²/4 + d².</code></pre>
+<p>For real inputs and ab nonzero the chamber imbalance remains 2ab
+cos(4t)/N. The face-dependent difference currents acquire one extra
+harmonic. With k=(1,1,−3,1) for port 2,</p>
+<pre><code>ΔJ_f = [ad cos(t) − k_f bd cos(3t)/4] / (√2 N).</code></pre>
+<p>These identities follow from the exact compressed matrices in the
+script. Averaging all four currents removes the extra term identically.
+The original detector applied to this average gives the same normalized
+BBP signal for d/b=4. This is an alternative isolated preparation. The
+calculation does not show that the chain evolves to it.</p>
+<h2 id="looking-for-the-required-ratio">Looking for the required
+ratio</h2>
+<p>Starting from the original normalized signed transfer and zero
+elsewhere, scan t=0.25 through 128 in steps of 0.002 and refine the best
+grid point for each orientation by scalar minimization. For complex
+endpoint coefficients A, B₅, C in the original normalized modes,
+minimize |C+4i B₅| / √(|C|²+16|B₅|²). A target launch also requires A/B₅
+real and nonzero.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 19%" />
+<col style="width: 19%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Orientation</th>
+<th style="text-align: right;">Time</th>
+<th style="text-align: right;">Residual</th>
+<th>C/B₅</th>
+<th>A/B₅</th>
+<th style="text-align: right;">Fraction of local power in three
+modes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>+</td>
+<td style="text-align: right;">33.5120</td>
+<td style="text-align: right;">0.0966</td>
+<td>−0.464−4.334i</td>
+<td>919+1280i</td>
+<td style="text-align: right;">0.990</td>
+</tr>
+<tr class="even">
+<td>−</td>
+<td style="text-align: right;">57.7796</td>
+<td style="text-align: right;">0.0343</td>
+<td>0.115−3.848i</td>
+<td>−56.7+93.7i</td>
+<td style="text-align: right;">0.076</td>
+</tr>
+</tbody>
+</table>
+<p>Neither candidate passes the phase condition. The finite scan cannot
+exclude a closer ratio elsewhere. The projection obstruction above holds
+for all times independently of sampling.</p>
+<a href="#VERTEX_READ">Back to overview ↑</a></section><section id="PORT_READ"><small>GFD 09 &nbsp; / &nbsp; PORTS</small><h1 id="can-a-port-supply-the-missing-component">Can a port supply the
+missing component?</h1>
+<p><strong>Three independently driven resolved ports suffice to reach
+any state of one 132-amplitude linear cell.</strong> One or two ports
+leave a calculable part of the signed energy-5 mode inaccessible. In
+both cases a corrected local preparation and an average over the four
+face currents reproduce the normalized BBP signal.</p>
+<p>The experiment uses the existing interface matrices. It treats the
+neighbouring amplitudes as independent complex controls, an additional
+assumption beyond autonomous propagation. The proof concerns the end
+cell with the entrance orientation used in <a href="#CHAIN_PHASE">the
+chain</a>, unit hopping, zero rotation and zero contact strength.</p>
+<h2 id="a-rank-certificate-covering-every-local-mode">A rank certificate
+covering every local mode</h2>
+<p>Take the isolated cell matrix h. For a nonempty subset U of the four
+port labels, stack the engine blocks mapping the target to each
+neighbouring cell into V. The driven equation is</p>
+<pre><code>i ż = h z + Vᵀ u(t).</code></pre>
+<p>The unreachable space consists of vectors orthogonal to all columns
+of hʲ Vᵀ. Equivalently V exp(−iht) must annihilate such a vector
+throughout a time interval. This follows from the nullspace of the
+finite-time control Gramian, since its quadratic form is the integral of
+the squared norm of that signal. Analyticity gives the powers criterion
+for any interval of positive length.</p>
+<p>port_read.py checks all 15 nonempty port subsets. It stacks rows of
+(36V)(2h)ʲ for j starting at zero. A nonzero minor modulo 1,000,003
+certifies the same rank lower bound over the rationals. For each rank
+deficit the code constructs that many independent exact eigenvectors in
+ker V. Because each remains invisible under every power, these vectors
+exhaust the deficit even after arbitrarily many additional powers.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Number of ports</th>
+<th style="text-align: right;">Powers tested</th>
+<th style="text-align: right;">Reachable dimensions</th>
+<th style="text-align: right;">Invisible at E=2</th>
+<th style="text-align: right;">Invisible at E=5</th>
+<th style="text-align: right;">Fraction of S₅ power blocked</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0–24</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9/13</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0–11</td>
+<td style="text-align: right;">130</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3/8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0–7</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0–7</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The invisible space is orthogonal to S₁ and C₂ in every case. For the
+original launch (S₁+S₅−4i C₂)/√18, the maximum squared overlap of a
+normalized reachable state is 25/26 at one port, 47/48 at two and 1 at
+three or four. These are geometric limits under arbitrary independent
+controls. They impose no upper bound on the effort needed to approach a
+launch in finite time.</p>
+<h2 id="detector-audit-after-disconnection">Detector audit after
+disconnection</h2>
+<p>Let P project onto the entire unreachable space, ℓ=‖P S₅‖² and
+B=(I−P)S₅/(1−ℓ). Thus ⟨S₅,B⟩=1. After isolation, use a normalized state
+proportional to S₁+B−4i C₂. With D the chamber power difference and ΔJ_f
+the face current difference, the four outputs are</p>
+<pre><code>T_f = √2 [2ΔJ_f + D(t) − D(0)] / D(0)
+    = 4 cos(t) + √2 [cos(4t)−1] − 4 k_f cos(3t).</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Available ports</th>
+<th style="text-align: right;">k on an available face</th>
+<th style="text-align: right;">k on an absent face</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">−3/4</td>
+<td style="text-align: right;">1/4</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: right;">−1/5</td>
+<td style="text-align: right;">1/5</td>
+</tr>
+<tr class="odd">
+<td>3 or 4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The k values sum to zero, so the mean of the four outputs equals the
+desired signal at <strong>all times</strong>. The script checks the
+exact imbalance and ring matrices on these three modes. It also calls
+the live JavaScript solver for all 15 preparations at 17 regular samples
+over two cycles plus four off-grid times. The largest absolute
+discrepancy of the averaged signal was 2.27 × 10⁻¹⁴ or less. A single
+face can retain a large gap-3 contribution even when averaging is
+exact.</p>
+<p>This is a test of local control and readout. No autonomous
+preparation, unique control waveform, or damping rate follows from the
+rank certificate. A fourth neighbour offers no gain in reachable
+dimension, though the effort needed to steer the system can change.</p>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B port_read.py</code> from
+the source folder.</p>
+<a href="#VERTEX_READ">Back to overview ↑</a></section></html>

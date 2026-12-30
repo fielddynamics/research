@@ -1,0 +1,598 @@
+{
+  "x": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "xlabel": "Solid lines",
+  "ylabel": "Number of addresses",
+  "series": [
+    {
+      "name": "All addresses",
+      "values": [
+        1,
+        6,
+        15,
+        20,
+        15,
+        6,
+        1
+      ]
+    },
+    {
+      "name": "One odd hit",
+      "values": [
+        0,
+        0,
+        6,
+        12,
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Two hits",
+      "values": [
+        0,
+        6,
+        9,
+        6,
+        9,
+        6,
+        0
+      ]
+    },
+    {
+      "name": "Three hits",
+      "values": [
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "stats": [
+    [
+      "Trigram pairs",
+      "8 × 8"
+    ],
+    [
+      "Max coefficient",
+      "105"
+    ],
+    [
+      "Signed addresses",
+      "24"
+    ]
+  ],
+  "setup": "Read each six-line pattern bottom first. Pair lower and upper bits to make three base-four digits. Count odd entries at the four reflected locations of the Chinese Pascal triangle through row 7.",
+  "finding": "All addresses reproduce row 6. The 24 with one odd hit also maximize the multinomial coefficient. Alternating their signs gives a state with zero parent amplitudes.",
+  "limit": "The triangle identifies support. Permutation parity supplies the signs. The row counts alone determine no field Hamiltonian or clock.",
+  "atlas": [
+    {
+      "bits": "000000",
+      "word": "000",
+      "tile": 0,
+      "hits": 3,
+      "weight": 1,
+      "sign": 0
+    },
+    {
+      "bits": "000001",
+      "word": "001",
+      "tile": 16,
+      "hits": 2,
+      "weight": 7,
+      "sign": 0
+    },
+    {
+      "bits": "000010",
+      "word": "010",
+      "tile": 17,
+      "hits": 2,
+      "weight": 21,
+      "sign": 0
+    },
+    {
+      "bits": "000011",
+      "word": "011",
+      "tile": 1,
+      "hits": 2,
+      "weight": 35,
+      "sign": 0
+    },
+    {
+      "bits": "000100",
+      "word": "100",
+      "tile": 20,
+      "hits": 2,
+      "weight": 35,
+      "sign": 0
+    },
+    {
+      "bits": "000101",
+      "word": "101",
+      "tile": 4,
+      "hits": 2,
+      "weight": 21,
+      "sign": 0
+    },
+    {
+      "bits": "000110",
+      "word": "110",
+      "tile": 5,
+      "hits": 2,
+      "weight": 7,
+      "sign": 0
+    },
+    {
+      "bits": "000111",
+      "word": "111",
+      "tile": 21,
+      "hits": 3,
+      "weight": 1,
+      "sign": 0
+    },
+    {
+      "bits": "001000",
+      "word": "002",
+      "tile": 32,
+      "hits": 2,
+      "weight": 7,
+      "sign": 0
+    },
+    {
+      "bits": "001001",
+      "word": "003",
+      "tile": 48,
+      "hits": 2,
+      "weight": 7,
+      "sign": 0
+    },
+    {
+      "bits": "001010",
+      "word": "012",
+      "tile": 49,
+      "hits": 1,
+      "weight": 105,
+      "sign": 1
+    },
+    {
+      "bits": "001011",
+      "word": "013",
+      "tile": 33,
+      "hits": 1,
+      "weight": 105,
+      "sign": -1
+    },
+    {
+      "bits": "001100",
+      "word": "102",
+      "tile": 52,
+      "hits": 1,
+      "weight": 105,
+      "sign": -1
+    },
+    {
+      "bits": "001101",
+      "word": "103",
+      "tile": 36,
+      "hits": 1,
+      "weight": 105,
+      "sign": 1
+    },
+    {
+      "bits": "001110",
+      "word": "112",
+      "tile": 37,
+      "hits": 2,
+      "weight": 7,
+      "sign": 0
+    },
+    {
+      "bits": "001111",
+      "word": "113",
+      "tile": 53,
+      "hits": 2,
+      "weight": 7,
+      "sign": 0
+    },
+    {
+      "bits": "010000",
+      "word": "020",
+      "tile": 34,
+      "hits": 2,
+      "weight": 21,
+      "sign": 0
+    },
+    {
+      "bits": "010001",
+      "word": "021",
+      "tile": 50,
+      "hits": 1,
+      "weight": 105,
+      "sign": -1
+    },
+    {
+      "bits": "010010",
+      "word": "030",
+      "tile": 51,
+      "hits": 2,
+      "weight": 21,
+      "sign": 0
+    },
+    {
+      "bits": "010011",
+      "word": "031",
+      "tile": 35,
+      "hits": 1,
+      "weight": 105,
+      "sign": 1
+    },
+    {
+      "bits": "010100",
+      "word": "120",
+      "tile": 54,
+      "hits": 1,
+      "weight": 105,
+      "sign": 1
+    },
+    {
+      "bits": "010101",
+      "word": "121",
+      "tile": 38,
+      "hits": 2,
+      "weight": 21,
+      "sign": 0
+    },
+    {
+      "bits": "010110",
+      "word": "130",
+      "tile": 39,
+      "hits": 1,
+      "weight": 105,
+      "sign": -1
+    },
+    {
+      "bits": "010111",
+      "word": "131",
+      "tile": 55,
+      "hits": 2,
+      "weight": 21,
+      "sign": 0
+    },
+    {
+      "bits": "011000",
+      "word": "022",
+      "tile": 2,
+      "hits": 2,
+      "weight": 35,
+      "sign": 0
+    },
+    {
+      "bits": "011001",
+      "word": "023",
+      "tile": 18,
+      "hits": 1,
+      "weight": 105,
+      "sign": 1
+    },
+    {
+      "bits": "011010",
+      "word": "032",
+      "tile": 19,
+      "hits": 1,
+      "weight": 105,
+      "sign": -1
+    },
+    {
+      "bits": "011011",
+      "word": "033",
+      "tile": 3,
+      "hits": 2,
+      "weight": 35,
+      "sign": 0
+    },
+    {
+      "bits": "011100",
+      "word": "122",
+      "tile": 22,
+      "hits": 2,
+      "weight": 35,
+      "sign": 0
+    },
+    {
+      "bits": "011101",
+      "word": "123",
+      "tile": 6,
+      "hits": 1,
+      "weight": 105,
+      "sign": -1
+    },
+    {
+      "bits": "011110",
+      "word": "132",
+      "tile": 7,
+      "hits": 1,
+      "weight": 105,
+      "sign": 1
+    },
+    {
+      "bits": "011111",
+      "word": "133",
+      "tile": 23,
+      "hits": 2,
+      "weight": 35,
+      "sign": 0
+    },
+    {
+      "bits": "100000",
+      "word": "200",
+      "tile": 40,
+      "hits": 2,
+      "weight": 35,
+      "sign": 0
+    },
+    {
+      "bits": "100001",
+      "word": "201",
+      "tile": 56,
+      "hits": 1,
+      "weight": 105,
+      "sign": 1
+    },
+    {
+      "bits": "100010",
+      "word": "210",
+      "tile": 57,
+      "hits": 1,
+      "weight": 105,
+      "sign": -1
+    },
+    {
+      "bits": "100011",
+      "word": "211",
+      "tile": 41,
+      "hits": 2,
+      "weight": 35,
+      "sign": 0
+    },
+    {
+      "bits": "100100",
+      "word": "300",
+      "tile": 60,
+      "hits": 2,
+      "weight": 35,
+      "sign": 0
+    },
+    {
+      "bits": "100101",
+      "word": "301",
+      "tile": 44,
+      "hits": 1,
+      "weight": 105,
+      "sign": -1
+    },
+    {
+      "bits": "100110",
+      "word": "310",
+      "tile": 45,
+      "hits": 1,
+      "weight": 105,
+      "sign": 1
+    },
+    {
+      "bits": "100111",
+      "word": "311",
+      "tile": 61,
+      "hits": 2,
+      "weight": 35,
+      "sign": 0
+    },
+    {
+      "bits": "101000",
+      "word": "202",
+      "tile": 8,
+      "hits": 2,
+      "weight": 21,
+      "sign": 0
+    },
+    {
+      "bits": "101001",
+      "word": "203",
+      "tile": 24,
+      "hits": 1,
+      "weight": 105,
+      "sign": -1
+    },
+    {
+      "bits": "101010",
+      "word": "212",
+      "tile": 25,
+      "hits": 2,
+      "weight": 21,
+      "sign": 0
+    },
+    {
+      "bits": "101011",
+      "word": "213",
+      "tile": 9,
+      "hits": 1,
+      "weight": 105,
+      "sign": 1
+    },
+    {
+      "bits": "101100",
+      "word": "302",
+      "tile": 28,
+      "hits": 1,
+      "weight": 105,
+      "sign": 1
+    },
+    {
+      "bits": "101101",
+      "word": "303",
+      "tile": 12,
+      "hits": 2,
+      "weight": 21,
+      "sign": 0
+    },
+    {
+      "bits": "101110",
+      "word": "312",
+      "tile": 13,
+      "hits": 1,
+      "weight": 105,
+      "sign": -1
+    },
+    {
+      "bits": "101111",
+      "word": "313",
+      "tile": 29,
+      "hits": 2,
+      "weight": 21,
+      "sign": 0
+    },
+    {
+      "bits": "110000",
+      "word": "220",
+      "tile": 10,
+      "hits": 2,
+      "weight": 7,
+      "sign": 0
+    },
+    {
+      "bits": "110001",
+      "word": "221",
+      "tile": 26,
+      "hits": 2,
+      "weight": 7,
+      "sign": 0
+    },
+    {
+      "bits": "110010",
+      "word": "230",
+      "tile": 27,
+      "hits": 1,
+      "weight": 105,
+      "sign": 1
+    },
+    {
+      "bits": "110011",
+      "word": "231",
+      "tile": 11,
+      "hits": 1,
+      "weight": 105,
+      "sign": -1
+    },
+    {
+      "bits": "110100",
+      "word": "320",
+      "tile": 30,
+      "hits": 1,
+      "weight": 105,
+      "sign": -1
+    },
+    {
+      "bits": "110101",
+      "word": "321",
+      "tile": 14,
+      "hits": 1,
+      "weight": 105,
+      "sign": 1
+    },
+    {
+      "bits": "110110",
+      "word": "330",
+      "tile": 15,
+      "hits": 2,
+      "weight": 7,
+      "sign": 0
+    },
+    {
+      "bits": "110111",
+      "word": "331",
+      "tile": 31,
+      "hits": 2,
+      "weight": 7,
+      "sign": 0
+    },
+    {
+      "bits": "111000",
+      "word": "222",
+      "tile": 42,
+      "hits": 3,
+      "weight": 1,
+      "sign": 0
+    },
+    {
+      "bits": "111001",
+      "word": "223",
+      "tile": 58,
+      "hits": 2,
+      "weight": 7,
+      "sign": 0
+    },
+    {
+      "bits": "111010",
+      "word": "232",
+      "tile": 59,
+      "hits": 2,
+      "weight": 21,
+      "sign": 0
+    },
+    {
+      "bits": "111011",
+      "word": "233",
+      "tile": 43,
+      "hits": 2,
+      "weight": 35,
+      "sign": 0
+    },
+    {
+      "bits": "111100",
+      "word": "322",
+      "tile": 62,
+      "hits": 2,
+      "weight": 35,
+      "sign": 0
+    },
+    {
+      "bits": "111101",
+      "word": "323",
+      "tile": 46,
+      "hits": 2,
+      "weight": 21,
+      "sign": 0
+    },
+    {
+      "bits": "111110",
+      "word": "332",
+      "tile": 47,
+      "hits": 2,
+      "weight": 7,
+      "sign": 0
+    },
+    {
+      "bits": "111111",
+      "word": "333",
+      "tile": 63,
+      "hits": 3,
+      "weight": 1,
+      "sign": 0
+    }
+  ],
+  "id": "register",
+  "index": 0,
+  "label": "Six lines and the Yang Hui triangle",
+  "source": "solver"
+}

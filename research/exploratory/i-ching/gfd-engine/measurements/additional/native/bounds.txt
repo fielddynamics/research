@@ -1,0 +1,57 @@
+def certified_envelopes(h,perms):
+    """Upper-bound every spectral projector entry using integer interval arithmetic."""
+    import sympy as sp
+    from mpmath import mp
+    p=sp.Matrix(h).charpoly().as_poly().sqf_part()
+    coeff=list(map(int,p.all_coeffs()))
+    deriv=list(map(int,p.diff().all_coeffs()))
+    roots=np.unique(np.linalg.eigvalsh(h).round(7))
+    assert len(roots)==p.degree()
+    # Floating approximations propose intervals. Exact signs certify all roots.
+    scale=10**140
+    def evaluate(z,terms):
+        q=terms[0]*scale
+        err=0
+        for y in terms[1:]:
+            err=(abs(z)*err+2*(int(np.max(np.abs(q)))+err))//scale+2
+            q=q*z//scale+y*scale
+        return q,err
+    def sign(z):
+        r=coeff[0]
+        for j,c in enumerate(coeff[1:],1): r=r*z+c*scale**j
+        return (r>0)-(r<0)
+    intervals=[]
+    with mp.workdps(200):
+        for x in roots:
+            a=mp.mpf(float(x))
+            for _ in range(12):a-=mp.polyval(coeff,a)/mp.polyval(deriv,a)
+            z=int(mp.nint(a*scale))
+            assert sign(z-2)*sign(z+2)<0 and (not intervals or z>intervals[-1]+4)
+            intervals.append(z)
+    A=sp.SparseMatrix(h)
+    reps=[0,1,4,5,6]
+    bounds=[]
+    for s in (1,-1):
+        X=sp.zeros(132,5)
+        for j,i in enumerate(reps):
+            X[i,j]=1
+            X[64+i,j]=s
+        Y=X
+        mats=[]
+        for c in coeff[1:]:
+            mats.append(np.array([[int(Y[i,j]+s*Y[i+64,j]) for j in range(5)]
+                                  for i in range(64)],dtype=object))
+            Y=A*Y+c*X
+        assert Y.is_zero_matrix
+        tab=np.zeros((64,5),object)
+        for z in intervals:
+            B,error=evaluate(z,mats)
+            d,de=evaluate(z,deriv)
+            assert abs(d)>de
+            tab+=(abs(B)+error)*10**6//(2*(abs(d)-de))+1
+        P=np.zeros((64,64),object)
+        for j,i in enumerate(reps):
+            for q in perms:P[q[i],q]=tab[:,j]
+        assert np.all(P>0)
+        bounds.append(P)
+    return bounds

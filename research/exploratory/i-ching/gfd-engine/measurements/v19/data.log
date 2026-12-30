@@ -1,0 +1,36 @@
+children single [0.0, 0.0, 0.0] triple [0.30000000000000004, 0.30000000000000004, 0.30000000000000004] peak 1.0
+ alternatives 1 [0.0] 0
+ alternatives 2 [0.0] 0
+parents single [0.1, 0.1, 0.1] triple [0.30000000000000004, 0.30000000000000004, 0.30000000000000004] peak 0.4097302145762359
+ alternatives 1 [0.1] 0
+ alternatives 2 [0.1] 0
+faces single [None, None, None] triple [None, None, None] peak 2.8728266887468377e-16
+ alternatives 1 [] 7
+ alternatives 2 [] 35
+centers single [None, None, None] triple [None, None, None] peak 2.5126276279983327e-16
+ alternatives 1 [] 7
+ alternatives 2 [] 35
+nearChild single [1.5750000000000002, 1.5750000000000002, 1.5750000000000002] triple [1.5750000000000002, 1.5750000000000002, 1.5750000000000002] peak 0.08652115173278456
+ alternatives 1 [0.225, 1.5750000000000002] 0
+ alternatives 2 [0.225, 1.475, 1.5750000000000002] 0
+near single [None, None, None] triple [None, None, None] peak 0.016680657018720506
+ alternatives 1 [0.275] 1
+ alternatives 2 [0.275, 2.25] 15
+second single [0.275, None, None] triple [0.30000000000000004, None, None] peak 0.016680657018720495
+ alternatives 1 [0.275] 1
+ alternatives 2 [0.275, 2.25] 15
+far single [None, None, None] triple [None, None, None] peak 0.0012409937178725404
+ alternatives 1 [2.725] 3
+ alternatives 2 [] 35
+farChild single [None, None, None] triple [None, None, None] peak 0.005864005250198219
+ alternatives 1 [2.15, 2.2, 2.95] 2
+ alternatives 2 [2.95] 31
+0 [ 800.3978 2403.8553 -294.9953  800.3978    3.5408]
+1 [ 791.0445 2394.365  -305.3523  311.5556    3.5403]
+2 [ 311.5556 1865.8386 -513.6638  791.0445    4.3857]
+3 [ 308.8817 1860.2685 -515.9152  308.8817    4.3837]
+4 [ 311.5556 1250.4387 -390.0361  311.5556    4.056 ]
+5 [ 308.8817 1246.9735 -391.3591  308.8817    4.0573]
+6 [ 308.8817 1246.9735 -391.3591  308.8817    4.0573]
+7 [ 311.5556 1250.4387 -390.0361  311.5556    4.056 ]
+PASS record data

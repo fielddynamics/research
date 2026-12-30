@@ -18,6 +18,8 @@ The investigation is not an attempt to derive physics from an ancient text. It i
 
 ![Architecture of the research programme](diagrams/closure-architecture.svg)
 
+**[GFD Hadamard Field Lab](gfd-engine/)** · [Research archive and measurements](gfd-engine/ARCHIVE.md) · [Octahedral core study](gfd-engine/CORE31.md) · [Paper IV mass check](gfd-engine/PAPER31.md)
+
 **[Field closure on 64 addresses](field-closure/)** · [Hexagrams and TIME dynamics](field-closure/05-closure/GFD-hexagram-closure.pdf) · [Why the cell model has 60 amplitudes](field-closure/05-closure/) · [64-row atlas](field-closure/05-closure/cube/atlas.csv)
 
 **[320 years before Pascal · The Chinese triangle and the I Ching](pascal-synthesis/)** · [Ten-page synthesis](pascal-synthesis/Chinese-Triangle-and-the-I-Ching.pdf) · [Original Chinese diagram](pascal-synthesis/chinese-triangle.webp) · [All 64 addresses](pascal-synthesis/concordance.csv)

@@ -1,0 +1,9 @@
+PASS signed pair cover, Hamiltonian, zero parent means
+critical 0.9256699611622935
+{'R': 0.5, 'peak': 0.787905769739256, 'period': 1.575811539478512, 'share': 1.0, 'rate': 0.9968173778665975, 'transfer': True} JS, ODE event errors 1.6475709685437323e-13 2.220446049250313e-15
+{'R': 0.9, 'peak': 1.0473757173928162, 'period': 2.0947514347856324, 'share': 1.0, 'rate': 0.7498724195673578, 'transfer': True} JS, ODE event errors 1.3078427230084344e-13 3.3226754680981685e-12
+{'R': 0.92566, 'peak': 3.9458993537835747, 'period': 7.891798707567149, 'share': 1.0, 'rate': 0.199041610791304, 'transfer': True} JS, ODE event errors 1.1262413224244483e-09 2.121206765792749e-09
+{'R': 0.92568, 'peak': 1.9707140533855179, 'period': 3.9414281067710357, 'share': 0.4888202188123048, 'rate': 0.0, 'transfer': False} JS, ODE event errors 3.030725892472219e-09 4.581233170597443e-10
+{'R': 0.93, 'peak': 0.6822258606103045, 'period': 1.364451721220609, 'share': 0.2805301239334848, 'rate': 0.0, 'transfer': False} JS, ODE event errors 7.036593530074242e-13 6.725731083179198e-12
+{'R': 0.98, 'peak': 0.07367025627948418, 'period': 0.14734051255896835, 'share': 0.007978854336889258, 'rate': 0.0, 'transfer': False} JS, ODE event errors 1.5040746426109308e-13 2.9293234504734755e-13
+PASS transfer clocks, stall and partial returns

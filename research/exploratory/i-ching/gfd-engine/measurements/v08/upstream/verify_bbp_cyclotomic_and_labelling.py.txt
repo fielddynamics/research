@@ -1,0 +1,29 @@
+=== 1. One cyclotomic family
+PASS 1a. the coupling polynomial's three states are cyclotomic polynomials at K: f(K,+1) = Phi_3(K), f(K,0) = Phi_4(K), f(K,-1) = Phi_6(K), the cube's planar rotations of order 3, 4, 6; at K = 4: 21, 17, 13
+PASS 1b. BBP is the integral of p(y)/(16 - y^8) over [0,1] (PROOF.md Theorem 2, Step 1), equal to pi to 35 digits
+PASS 1c. in u = y/sqrt2 the denominator is 16 - y^8 = -16 Phi_1 Phi_2 Phi_4 Phi_8(u): the rotations of order 1, 2, 4, 8
+PASS 1d. Phi_8 splits over Q(sqrt2) into u^2 - sqrt2 u + 1 (poles at 45 and 315 degrees) and u^2 + sqrt2 u + 1 (135 and 225)
+PASS 1e. BBP's numerator is p = -16 (y - 1)(y^2 + 2)(y^2 + 2y + 2)
+PASS 1f. it cancels exactly y^2 + 2 = 2 Phi_4(u) (the Field Origin polynomial, poles at +-90 degrees) and y^2 + 2y + 2 = 2 (u^2 + sqrt2 u + 1) (the 135-degree half of Phi_8), leaving 16 (y - 1) / ((y^2 - 2)(y^2 - 2y + 2))
+PASS 1g. pi comes from the 45-degree half of Phi_8: the poles 1 +- i give pi + ln 4 and the poles +-sqrt2 give -ln 4, which cancels it (PROOF.md Theorem 4, read cyclotomically)
+PASS 1h. the two sets share exactly one member, Phi_4: the coupling polynomial's Field Origin, which BBP's numerator removes
+PASS 1i. Phi_8(K) = K^4 + 1 = Phi_4(K^2): the Field Origin one step up the archive's Sierpinski ladder K -> K^2, 257 at K = 4
+
+=== 2. The slot -> vertex labelling
+PASS 2a. the family BBP + r A gives pi for every r (A sums to zero as a series)
+PASS 2b. its weights sum to -15 r, so closure (weights summing to zero) alone selects BBP, with no labelling at all
+     40320 labellings: some diagonal selects BBP with the octahedral shape 17280; exactly one diagonal 13824; that one is Kun-Qian 3456
+PASS 2c. over all 8! = 40320 slot -> vertex labellings, 17280 (42.9%) let some body diagonal select BBP with the octahedral shape (TIME-silent, 4 active slots, 2 + 2, zero sum), 13824 exactly one diagonal, 3456 exactly the Kun-Qian diagonal
+PASS 2d. the I Ching place-value labelling (slot j -> vertex j mod 8) selects through the Kun-Qian (TIME) diagonal only
+PASS 2e. the Gray-code labelling (consecutive slots one cube edge apart) also selects BBP, through a different diagonal; reverse place value (j -> -j mod 8) selects none (PROOF.md extension test 07)
+
+=== 3. Why Phi_4 and the 135-degree half cancel: the primes 3 and 5
+PASS 3a. multiplying 1 - conj(omega)/sqrt2 over each conjugate pole pair: 0/180 -> 1/2, 45/315 -> 1/2, 90/270 (Phi_4) -> 3/2, 135/225 -> 5/2; only the Field Origin pair and the 135-degree pair bring in an odd prime (3 and 5)
+PASS 3b. the logarithm at each pole (PROOF.md Theorem 2, Step 2): log(sqrt2 +- i) occurs only at the 90 and 270-degree poles and log(2 -+ i) only at the 135 and 225-degree poles, each at exactly one pole
+PASS 3c. so (Baker: those logarithms are independent of pi, log 2, log(1 + sqrt2)) every formula BBP + r a must have zero residue at those four poles: its numerator is divisible by (y^2 + 2)(y^2 + 2y + 2) for every r
+PASS 3d. the remaining factor is m_r(y) = 16 [r (y^2 - 4y + 2) - (y - 1)], and its y^2 coefficient 16 r is exactly the TIME slot w_7 = r
+PASS 3e. TIME silence (w_7 = 0) <=> m_r is linear <=> r = 0
+PASS 3f. closure (weights summing to zero) <=> the numerator vanishes at y = 1 <=> r = 0, leaving m_0 = -16 (y - 1): BBP's factor (y - 1) is the closure condition
+PASS 3g. of the poles that remain, only the 45/315-degree pair carries pi: (1 +- i)/2 has argument +-pi/4; the 0/180 pair is real
+
+21/21 checks passed

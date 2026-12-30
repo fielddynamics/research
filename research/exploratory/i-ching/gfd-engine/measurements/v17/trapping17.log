@@ -1,0 +1,12 @@
+PASS rational endpoint and spectral bounds
+threshold 0.9791290242227207
+{'R': 0.97, 'energy': np.float64(7.391769364055651), 'cap': np.float64(8.00714145343731), 'lower': 0.0}
+{'R': 0.98, 'energy': np.float64(8.105837162490932), 'cap': np.float64(8.031768977215641), 'lower': 0.59954211028006}
+{'R': 0.985, 'energy': np.float64(8.626720766584919), 'cap': np.float64(8.04436735950659), 'lower': 0.7599095848485886}
+{'R': 0.99, 'energy': np.float64(9.377145568795207), 'cap': np.float64(8.057162096193842), 'lower': 0.8558330680123546}
+0.5 5.428297981152874e-06 {'t': np.float64(1.0), 'share': np.float64(0.13348020628890192), 'outer': np.float64(0.1604922316377835)}
+0.98 0.9920254040263898 {'t': np.float64(1.0), 'share': np.float64(0.9964180245935387), 'outer': np.float64(0.0005733746426745227)}
+Asymmetric B012 relative increment, min and end 0.0001 0.9920254097524359 {'t': np.float64(1.0), 'share': np.float64(0.9964180295061643), 'outer': np.float64(0.0005733752156675579)}
+Asymmetric B012 relative increment, min and end 0.001 0.9920259742690247 {'t': np.float64(1.0), 'share': np.float64(0.9964185329392047), 'outer': np.float64(0.0005734336237740228)}
+Asymmetric B012 relative increment, min and end 0.01 0.9920753175118772 {'t': np.float64(1.0), 'share': np.float64(0.9961840351321867), 'outer': np.float64(0.0005948307468811078)}
+PASS bare launch, energy and power

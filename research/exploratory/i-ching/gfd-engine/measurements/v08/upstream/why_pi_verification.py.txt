@@ -1,0 +1,150 @@
+
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  WHY π: VERIFICATION OF THE SIX CONSTRAINTS                ║
+  ║                                                             ║
+  ║  Stephen Nelson — Gravity Field Dynamics                    ║
+  ╚══════════════════════════════════════════════════════════════╝
+
+======================================================================
+  STEP 1: THE AXIS VECTORS ARE FORCED
+======================================================================
+
+  [PASS]  1a. v₁ (x-axis) = [3, 3, 1, 1]
+         Extracted from face normals column 0: [3, 3, 1, 1]
+
+  [PASS]  1b. v₂ (y-axis) = [3, 1, 3, 1]
+         Extracted from face normals column 1: [3, 1, 3, 1]
+
+  [PASS]  1c. dn (z-axis) = [3, 1, 1, 3]
+         Extracted from face normals column 2: [3, 1, 1, 3]
+
+  [PASS]  1d. All vectors are permutations of [D, D, 1, 1]
+         Multiset [D,D,1,1] = [3,3,1,1] for all three vectors
+
+======================================================================
+  STEP 2: EACH VECTOR SUMS TO 2K = 8
+======================================================================
+
+  [PASS]  2. All axis vector sums = 2K = 2^D = 8
+         Sums: [8, 8, 8]. 2K = 8. 2^D = 8. Orbit = vertices = binary states.
+
+======================================================================
+  CONSTRAINT 1: THE BASE = K² = 16
+======================================================================
+
+  [PASS]  C1. Series base = K² = 16
+         Sierpiński subdivision: K sub-faces × K cross-channels = K² = 16. Attenuation per orbit = 1/16.
+
+======================================================================
+  CONSTRAINT 2: FOUR TERMS PER ORBIT
+======================================================================
+
+  [PASS]  C2. Terms per orbit = K = 4
+         K = 4 faces. 4 face normals. One reading per face per orbit.
+
+======================================================================
+  CONSTRAINT 3: SECTOR POSITIONS [1, 4, 5, 6]
+======================================================================
+
+  [PASS]  C3. Sector positions from dn cumsum at offset 1: [1, 4, 5, 6]
+         dn = [3, 1, 1, 3]. Starting at 1 (existence): cumsum = [1, 4, 5, 6].
+
+======================================================================
+  CONSTRAINT 4: NUMERATOR MAGNITUDES [4, 2, 1, 1]
+======================================================================
+
+  [PASS]  C4. Numerator magnitudes from v₁/v₂ agreement: [4, 2, 1, 1]
+         Agreement weights: [4, 2, 1, 1]. Both D → K=4. Disagree → partial. Both 1 → closure unit.
+
+======================================================================
+  CONSTRAINT 5: SIGNS = [+, −, −, −] (LORENTZIAN)
+======================================================================
+
+  [PASS]  C5. Numerator signs = [+1, −1, −1, −1] (Lorentzian signature)
+         Temporal face (111) → +. Three spatial faces → −. Signs: [1, -1, -1, -1].
+
+======================================================================
+  CONSTRAINT 6: CLOSURE (NUMERATOR SUM = 0)
+======================================================================
+
+  [PASS]  C6a. Signed numerators = [+4, −2, −1, −1]
+         Signs × magnitudes: [4, -2, -1, -1]
+
+  [PASS]  C6b. Numerator sum = 0 (closure: lossless orbit)
+         Sum: 4 + -2 + -1 + -1 = 0. Automatic from tetrahedral symmetry.
+
+  [PASS]  C6c. Face normal vector sum = (0, 0, 0) (tetrahedral symmetry)
+         Σ normals = [0, 0, 0]. Regular tetrahedron centroid at origin.
+
+======================================================================
+  ASSEMBLY: THE UNIQUE SERIES
+======================================================================
+
+  Convergence of the unique series:
+
+  Orbits    Series value         Digits of π matched
+  ──────    ─────────────────    ───────────────────
+       1    3.133333333333333    2 digits after decimal
+       2    3.141422466422466    4 digits after decimal
+       5    3.141592645460336    8 digits after decimal
+      10    3.141592653589791    15 digits after decimal
+      20    3.141592653589793    16 digits after decimal
+      50    3.141592653589793    16 digits after decimal
+     100    3.141592653589793    16 digits after decimal
+
+  [PASS]  Assembly. Series converges to π
+         Walk series (100 orbits) = 3.1415926535897931. math.pi               = 3.1415926535897931. Error = 0.00e+00
+
+======================================================================
+  IDENTIFICATION: BBP FORMULA
+======================================================================
+
+  [PASS]  BBP match: base
+         Walk base K² = 16. BBP base = 16.
+
+  [PASS]  BBP match: numerators
+         Walk: [4, -2, -1, -1]. BBP: [4, -2, -1, -1].
+
+  [PASS]  BBP match: sector positions
+         Walk: [1, 4, 5, 6]. BBP: [1, 4, 5, 6].
+
+  [PASS]  BBP match: term-by-term identity (40 terms verified)
+         All 4 × 10 = 40 terms match exactly. The walk IS the BBP formula.
+
+======================================================================
+  UNIQUENESS: NO OTHER OUTPUT IS POSSIBLE
+======================================================================
+
+  [PASS]  Uniqueness: constraints ≥ free parameters
+         Free parameters in general series: 2 + 3×4 = 14. Constraints applied: 14. Overconstrained by 0. The series is unique.
+
+  [PASS]  Uniqueness: closure is automatic (not independent)
+         Signed numerator sum = 0. This follows from tetrahedral symmetry, not imposed separately. All 14 geometric constraints are independent.
+
+======================================================================
+  RESULTS
+======================================================================
+
+  Passed: 20/20
+  Failed: 0/20
+
+  All twenty tests pass.
+
+  THE PROOF:
+
+  1. The stellated octahedron has one geometry (rigid).
+  2. That geometry determines three axis vectors (forced).
+  3. The axis vectors determine six constraints (no freedom):
+     • Base = K² = 16
+     • Terms per orbit = K = 4
+     • Sector positions = [1, 4, 5, 6]
+     • Numerator magnitudes = [4, 2, 1, 1]
+     • Numerator signs = [+, −, −, −]
+     • Closure: sum = 0 (automatic)
+  4. The six constraints determine one unique series.
+  5. That series is the BBP formula (term-by-term identical).
+  6. The BBP formula converges to π (proved 1995).
+
+  π is not an input to the geometry.
+  π is the geometry's only possible output.
+

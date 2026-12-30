@@ -1,0 +1,1328 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GFD 08 · The octahedral core and BBP</title><style>
+body{color:#1b353c;background:#faf9f3;font:17px/1.6 system-ui,sans-serif;margin:0 auto;width:91%;max-width:890px;padding:35px 0}section{padding:18px 0 32px}h1,h2,h3{font:normal 2.7em/1.13 Georgia,serif;letter-spacing:-.025em;margin:30px 0 16px}h2{font-size:2em;margin-top:1.6em}h3{font-size:1.55em}a{color:#14665d;text-underline-offset:3px}pre{overflow:auto;background:#e9efea;border-left:3px solid #227267;padding:17px;font-size:15px}code{overflow-wrap:anywhere}table{font-size:15px;border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{text-align:left;padding:8px;border-bottom:1px solid #cad2c9}th{background:#e5ede8}nav{display:flex;gap:14px;flex-wrap:wrap}nav a,small{font-weight:600;font-size:13px;color:#14665d}small{letter-spacing:.12em}section+section{border-top:1px solid #b3c5bd}math[display=block]{display:block;overflow-x:auto} @media(max-width:600px){body{font-size:16px}h1{font-size:2.1em}h2{font-size:1.7em}}@media print{section+section{page-break-before:always}nav{display:none}pre{white-space:pre-wrap}}
+</style><nav><a href="#CORE_TEAM">Overview</a><a href="#LINE_ORBITS">Moving lines</a><a href="#MIRROR">Mirrors</a><a href="#CORE_READ">Geometry</a><a href="#BBP_FILTER">Filter</a><a href="#POLE_AUDIT">Pole audit</a><a href="#CORE_DYNAMICS">Dynamics</a></nav><section id="CORE_TEAM"><small>GFD 08 &nbsp; / &nbsp; OVERVIEW</small><h1 id="the-octahedral-core-moving-lines-and-the-bbp-clock">The
+octahedral core, moving lines and the BBP clock</h1>
+<p><strong>GFD Field Lab 08 · Joint research report</strong></p>
+<p><strong>Key dynamical result.</strong> A four-cell chain with three
+distinct ports excites the previously absent base mode. Its first
+response is proportional to χ t⁸. Swapping two ports changes the sign.
+The phase needed for the BBP clock remains unexplained. <a
+href="#a-four-cell-chain-generates-the-signed-pascal-response">See the
+chain experiment</a>.</p>
+<p>The six shortest one-line routes from Heaven to Earth give a way to
+derive the signed Pascal pattern using a conservation equation. In a
+separate calculation, a prepared GFD cell reproduces the normalized
+Bailey–Borwein–Plouffe (BBP) signal. A new measurement takes samples at
+extrema of the simulated chamber powers, so the sampler needs no value
+of π or prescribed period. The open problem is whether an unprepared
+field supplies the required excitation and measurement.</p>
+<p>Open <strong>GFD-Octahedron.html</strong> for a self-contained
+experiment. The first panel changes an octahedral path. The second runs
+the engine independently. The final two use exact integer arithmetic.
+<strong>Hadamard-Field-Lab.html → Experiments → Octahedral core</strong>
+adds a second cell and a 3D replay.</p>
+<h2
+id="six-paths-recover-a-sign-that-pascal-counting-alone-leaves-open">1.
+Six paths recover a sign that Pascal counting alone leaves open</h2>
+<p>Use the <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/HEXAGRAMS_AND_THE_CLOSURE_READ.md">I
+Ching convention</a> of solid = 1 and bottom to top weights 4, 2, 1. The
+eight trigrams are the vertices of a cube. Qian (Heaven) is 7 and Kun
+(Earth) is 0. The six children label the six vertices of the dual
+octahedron. A singleton bit denotes the positive unit vector along that
+line, and its complement denotes the negative. These are also the
+midpoints of the tetrahedral edges in the stellated octahedron.</p>
+<p>There are <strong>two different graphs</strong> here. A cube bond
+changes one bit. The corresponding dual edge joins the two octahedral
+vertices shared by the two triangular faces labelled by the endpoints of
+the bond. Each graph has 12 undirected edges. A cube has 8 vertices and
+5 independent circulations. An octahedron has 6 vertices and 7. The
+conservation calculation below uses the cube.</p>
+<p>For a hexagram with lower and upper trigrams x,y, pair the bits at
+each height to make a digit 2xᵢ+yᵢ. Append the XOR of the three digits
+to the word. The 24 permutations of 0123 give exactly the one-hit
+records of the reflected Yang Hui triangle and have maximal odd
+multinomial coefficient 105. They are exactly the 24
+<strong>directed</strong> octahedral edges. The sign χ is permutation
+parity. Complementing either trigram preserves it. Thus it can be
+computed on unsigned axes as shown in <a
+href="#MIRROR">MIRROR.md</a>.</p>
+<h3 id="the-six-route-construction">The six-route construction</h3>
+<p>Let a,b,c be any permutation of 1,2,4. Turn off the three solid lines
+in order c,a,b. The corresponding cube and dual routes are</p>
+<pre><code>cube        7 → a+b → b → 0
+octahedron  a → b → a+b → 7−a.</code></pre>
+<p>For example 7 → 5 changes the middle bit. Both endpoints share
+positive bottom and top lines, so the dual edge joins 4 and 1. The next
+two changes give edges 4–5 and 5–6. Orient the chain by following it
+from its free first endpoint to its free last endpoint. Each route has
+the same χ on all three of its directed edges.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Cube route</th>
+<th>Dual chain</th>
+<th style="text-align: right;">χ</th>
+<th>Increasing slot labels</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7 → 3 → 2 → 0</td>
+<td>1 → 2 → 3 → 6</td>
+<td style="text-align: right;">+1</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td>7 → 5 → 4 → 0</td>
+<td>1 → 4 → 5 → 6</td>
+<td style="text-align: right;">−1</td>
+<td>yes</td>
+</tr>
+<tr class="odd">
+<td>7 → 3 → 1 → 0</td>
+<td>2 → 1 → 3 → 5</td>
+<td style="text-align: right;">−1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>7 → 6 → 4 → 0</td>
+<td>2 → 4 → 6 → 5</td>
+<td style="text-align: right;">+1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7 → 5 → 1 → 0</td>
+<td>4 → 1 → 5 → 3</td>
+<td style="text-align: right;">+1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>7 → 6 → 2 → 0</td>
+<td>4 → 2 → 6 → 3</td>
+<td style="text-align: right;">−1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>At a cube position v count all subsets of its remaining solid lines,
+including the empty subset. Along any shortest route these nested sets
+have sizes 8, 4, 2, 1. Their successive losses give <strong>4, 2,
+1</strong>. The seven removed addresses partition by the first line
+lost. This is the same binary partition as the three disjoint powers in
+the depth-three Pascal shell. Counting those subsets is a choice of
+measure. Uniform edge weights give a useful control.</p>
+<h3 id="a-closure-theorem">A closure theorem</h3>
+<p>Put real amplitudes λ on the six cube paths. Let each path carry its
+amplitude times the same three positive successive weights A,B,C. Impose
+zero net outgoing flow at <strong>each of the eight cube
+vertices</strong>. This is a linear condition on signed flows. It does
+not assert that quantum probabilities add linearly.</p>
+<ul>
+<li>Each of the six paths has a distinct middle edge, so these path
+columns are independent.</li>
+<li>With equal weights, only the sum of the six amplitudes must vanish.
+The resulting five-dimensional kernel maps onto the full cube
+circulation space.</li>
+<li>At a two-bit vertex, closure requires (B−A) times the sum of the two
+incident path amplitudes to vanish. At a one-bit vertex the factor is
+C−B. The six middle edges make one hexagon, with two at every
+intermediate vertex.</li>
+<li>If both differences are nonzero, adjacent amplitudes around this
+hexagon must be opposite. This fixes the amplitudes up to one overall
+scale. The first and last edges cancel. The six remaining edges form a
+circulation. If only one difference is nonzero, the dimension is
+three.</li>
+</ul>
+<p><strong>For 4,2,1 the unique relative signs equal the χ column of the
+table.</strong> This explains the alternating signs without imposing
+them on each edge. Any consecutive unequal weights give the same sign
+result. It cannot establish a unique ratio or choose the overall
+orientation.</p>
+<p>To recover the register, keep the directed records
+<strong>before</strong> adding the flows on shared cube bonds. Place
+each signed weight on its dual address to get a table U. The 18
+different addresses occupy missing faces 3,2,0 in that order. Summing
+the four complementary reads gives an exact identity on all 64
+addresses,</p>
+<pre><code>U(x,y) + U(7−x,y) + U(x,7−y) + U(7−x,7−y) = 7 χ(x,y).</code></pre>
+<p>Each orbit on the shell has one record of each missing face. Its
+weights are 4,2,1,0 with the same sign. Off the shell all four entries
+vanish. The complement sum is an extra operation. Collapsing the six
+paths to the final cube circulation first would erase information used
+here.</p>
+<p>core_team.py verifies both incidence maps, the four kernel dimensions
+and all 64 entries. <a href="#LINE_ORBITS">LINE_ORBITS.md</a> gives a
+second exact connection. Alternating admissible lower and upper line
+flips four times realizes (x,y) → (y,x XOR y) on the six signed TIME
+records. Three rounds restore the input. For ordinary full-register
+single-line adjacency L and the four signed columns X, the operator
+identity is</p>
+<pre><code>(5I + L − L²/2) X = X (5I − J).</code></pre>
+<p>The right-hand generator is the one found in the four folded cube
+directions. Adaptive selection of surviving records differs from free
+propagation. A single isolated real symmetric cell allows equal
+probabilities in both directions of a three-record return, each at most
+4/9.</p>
+<h2 id="from-two-mirror-paths-to-one-bbp-numerator">2. From two mirror
+paths to one BBP numerator</h2>
+<p>Requiring increasing numerical labels leaves the first two paths. On
+either dual chain, compute outgoing minus incoming flow. For weights
+4,2,1 this is (4,−2,−1,−1) at the four successive vertices. This
+divergence on a selected dual path differs from the zero divergence of
+the signed sum on the cube.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>1456</th>
+<th>1236</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Named children</td>
+<td>Mountain, Thunder, Fire, Lake</td>
+<td>Mountain, Water, Wind, Lake</td>
+</tr>
+<tr class="even">
+<td>Paired words</td>
+<td>102, 301, 312</td>
+<td>012, 031, 132</td>
+</tr>
+<tr class="odd">
+<td>Initial TIME loop slope with equal real amplitudes</td>
+<td>+1</td>
+<td>−1</td>
+</tr>
+<tr class="even">
+<td>Numerator p(x)</td>
+<td>4−2x³−x⁴−x⁵</td>
+<td>4−2x−x²−x⁵</td>
+</tr>
+<tr class="odd">
+<td>p(−1+i)</td>
+<td>0</td>
+<td>2+4i</td>
+</tr>
+<tr class="even">
+<td>Integral at base 16</td>
+<td>π</td>
+<td>2.505236836…</td>
+</tr>
+</tbody>
+</table>
+<p>Each path is launched independently in both chambers. In the engine
+orientation a positive initial slope selects 1456. Reversing the
+detector reverses the result. This measurement distinguishes the paths
+even without dyadic weights. <a href="#MIRROR">MIRROR.md</a> checks all
+six permutations and both chamber parities. A positive slope criterion
+and a pole cancellation are independent choices that agree here.</p>
+<p>Slot j means label j modulo 8 and contributes x to the power j−1. The
+six possible duration sequences read from the marked tetrahedral axes
+are permutations of 3,3,1,1. With a single positive source, three
+strictly negative sinks and zero sum, requiring p(−1+i)=0 fixes
+<strong>3113</strong> and the relative weights even when the sink
+strengths are unknown reals. See <a href="#CORE_READ">CORE_READ.md</a>.
+The far point is a neighbouring octahedral centre in a chosen plane. It
+differs from the six core vertices.</p>
+<p>There is also a converse independent of the clock order. For the
+period-eight rational read p(x)/(1−x⁸/L), assume zero sum and
+cancellation of the pole pairs at angles 90° and 135°. Put s=L^(1/8)/√2.
+The two silent TIME slots restrict the polynomial to degree at most
+five. Its five roots give</p>
+<pre><code>p(x) ∝ (1−x)(x²+2s²)(x²+2sx+2s²).</code></pre>
+<p>For L&gt;1, even <strong>one</strong> silent child then forces s=1.
+Two children go silent together. Thus L=16 and normalization at the
+source gives p(x)=4−2x³−x⁴−x⁵. Conversely the three edge flows on an
+increasing four-child chain must be proportional to 4,2,1. When all six
+children are allowed, L=4096 with coefficients (64,−32,−16,−12,−3,−1)
+also obeys closure and both cancellations. <a
+href="#BBP_FILTER">BBP_FILTER.md</a> and <a
+href="#POLE_AUDIT">POLE_AUDIT.md</a> classify these alternatives. The
+latter checks all 56 relevant minors for arbitrary signs through five
+occupied slots.</p>
+<h2 id="getting-the-clock-from-the-engine">3. Getting the clock from the
+engine</h2>
+<p>The field still has <strong>16 subchannels × 4 faces per
+chamber</strong>, two chambers and four origin amplitudes. No new energy
+or damping term was added. <a href="#CORE_DYNAMICS">CORE_DYNAMICS.md</a>
+constructs two signed modes at energies 1 and 5 and a chamber-odd base
+mode at energy 2. On a tile indexed by f,c,u the base profile is <a
+href="1+2%5Bu=f%5D">f=c</a>. It is determined by a two-dimensional
+eigenproblem. Its energy-6 partner adds the wrong frequency for this
+detector.</p>
+<p>With normalized modes S₁,S₅,C₂ use the preparation (a S₁ + b S₅ − i d
+C₂)/√N, where N=a²+b²+d². For real coefficients and ab nonzero, the
+isolated linear cell gives</p>
+<pre><code>D = P_A − P_B = (2ab/N) cos(4t)
+ΔJ = J_A − J_B = ad cos(t)/(√2 N)
+T = √2 [2ΔJ + D − D(0)] / D(0)
+  = (d/b) cos(t) + √2 [cos(4t) − 1].</code></pre>
+<p>These are powers and oriented currents already measured by the
+engine. The two chambers cancel the unwanted frequency 3. Three occupied
+energies are minimal for a fixed quadratic observation with this
+frequency content. The physical time and current units are model
+units.</p>
+<h3
+id="deriving-the-sampling-interval-and-base-under-explicit-conditions">Deriving
+the sampling interval and base under explicit conditions</h3>
+<p>core_clock.js starts at an extremum of D. It finds each subsequent
+sign change of D′ and refines the crossing by bisection. It uses no
+value of π. Analytically the extrema are separated by π/4. The ratio of
+gaps 4 to 1 gives eight events per period of the slower signal.</p>
+<p>Allow an unknown phase on the slow component, so the samples have the
+form A cos(nπ/4) + B sin(nπ/4) + C[(−1)ⁿ−1]. Silence at Heaven and Earth
+means n=6,7. The first forces B=0 and the second C=A/(2√2). With source
+A=4 this fixes the normalized samples</p>
+<pre><code>4, 0, 0, −4√2, −4, −4√2, 0, 0.</code></pre>
+<p>For the specified detector this requires d/b=4. It does not fix a/b.
+The same sequence makes slots 2 and 3 silent automatically. This
+argument uses no pole condition. Sampling every third extremum instead
+changes the sign of C relative to A and cannot close with a positive
+discount below one. The symbolic test checks all four odd strides modulo
+eight.</p>
+<p>Now <strong>assume</strong> one common geometric weight qⁿ with
+0&lt;q&lt;1. Require the eight weighted readings to sum to zero.
+Then</p>
+<pre><code>1 = √2 q³ + q⁴ + √2 q⁵.</code></pre>
+<p>The right side increases strictly. The unique solution is q=1/√2.
+Thus q⁸=1/16 and q²=1/2. The logarithmic decrement per two events equals
+ln 2 for this weighting. A conservative cell has no such intrinsic
+decay. The frequency support also explains the pole test. Evaluating the
+weighted polynomial at (1/q) times an eighth root of unity reads a
+discrete Fourier coefficient. The absent harmonics 2 and 3 cancel
+precisely the two specified pole pairs.</p>
+<h3 id="numerical-controls">Numerical controls</h3>
+<p>The event scan uses the 132-amplitude solver, brackets of 0.08 and
+0.04 model units and 40 bisections. Each run measures 17 events
+including launch. q below is fit only to first-block closure. It remains
+an arithmetic parameter.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Base to signed ratio d/b</th>
+<th style="text-align: right;">Contact g</th>
+<th style="text-align: right;">q</th>
+<th style="text-align: right;">q⁻⁸</th>
+<th style="text-align: right;">Largest error in first eight weights</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.652414</td>
+<td style="text-align: right;">30.4660</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.707107</td>
+<td style="text-align: right;">16.0000</td>
+<td style="text-align: right;">3.35 × 10⁻¹⁴</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.744432</td>
+<td style="text-align: right;">10.6023</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.712139</td>
+<td style="text-align: right;">15.1176</td>
+<td style="text-align: right;">0.196</td>
+</tr>
+</tbody>
+</table>
+<p>The largest signal change on halving the search step was below 2 ×
+10⁻¹³ across all six settings. A separate fixed-time test over two turns
+gives a maximum unweighted error of 1.8 × 10⁻¹⁴ in the isolated linear
+cell. A resolved neighbour changes the trace. The measurement on the
+three-mode preparation works on every face, so it does not by itself
+select the TIME face.</p>
+<p><strong>The remaining physical gap is specific.</strong> Starting
+with the unbiased signed transfer, the two chamber amplitudes remain
+proportional to χ even with the contact barrier active. The energy-2
+base amplitude stays zero. The closed-path sign calculation can supply
+the signed profiles. It does not supply the base excitation in
+quadrature.</p>
+<h3 id="can-a-neighbouring-cube-supply-the-missing-mode">Can a
+neighbouring cube supply the missing mode?</h3>
+<p>For the unbiased signed transfer we can exclude this in every cluster
+currently in the engine. A site is labelled by an empty path, a port i,
+or a port pair (i,j). In every case at least two of the four labels
+remain unused. Swapping two unused labels fixes this site. It permutes
+the other sites and tiles, and acts on the three vector components of
+each origin by a signed permutation. For the two-cell cluster we use
+only swaps that preserve the attached port.</p>
+<p>This transformation commutes with the Hamiltonian and preserves the
+contact pairs. It negates the initial state because χ changes sign. The
+equations are odd in the state, so the solution retains this minus sign
+as long as it exists. But C₂ at the fixed site is invariant under that
+swap, since its entries depend only on equality of labels. Its
+projection onto the solution must equal its own negative. Thus
+<strong>the local C₂ amplitude is exactly zero at every site</strong>,
+even with the contact law. Here C₂ names an isolated-cell profile. Its
+energy need not be 2 in the coupled spectrum.</p>
+<p>core_ports.js checks 60 transformations on the actual sparse engine
+matrices at unit coupling and rotation, both interface types, all four
+pair ports, contact pairs and the signed launch. It also integrates the
+following controls at zero rotation, unit resolved coupling, through t=4
+with samples every 0.05. The last column uses a separate,
+symmetric-chamber launch with equal real amplitudes on the three 1456
+records, initially zero on the base.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Cells</th>
+<th style="text-align: right;">Peak local C₂, transfer g=0</th>
+<th style="text-align: right;">Transfer g=1</th>
+<th style="text-align: right;">1456 launch g=0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4.88 × 10⁻¹⁷</td>
+<td style="text-align: right;">5.47 × 10⁻¹⁷</td>
+<td style="text-align: right;">0.09252</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2.21 × 10⁻¹⁷</td>
+<td style="text-align: right;">5.41 × 10⁻¹⁷</td>
+<td style="text-align: right;">0.09051</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">3.19 × 10⁻¹⁷</td>
+<td style="text-align: right;">2.71 × 10⁻¹⁷</td>
+<td style="text-align: right;">0.08300</td>
+</tr>
+</tbody>
+</table>
+<p>The 17-cell linear transfer develops a peak TIME current difference
+of 0.00121 while C₂ is forbidden. Current alone therefore gives a false
+positive for this mechanism. The 1456 preparation permits C₂, but breaks
+the symmetry at launch. The symmetry argument suggests trying a site
+reached through three distinct ports. This leaves only one unused
+label.</p>
+<h3 id="a-four-cell-chain-generates-the-signed-pascal-response">A
+four-cell chain generates the signed Pascal response</h3>
+<p>We tested that prediction. Join four cells in an open chain with
+ports i,j,k and alternating bond orientations 0→1, 2→1, 2→3, using the
+existing reciprocal matrices. Launch only the normalized signed transfer
+χ/√24 in chamber B of cell 0, with no base excitation anywhere. Use
+g=ω=0, κ=1. The geometry has 528 complex amplitudes. The standalone
+notebook runs this research geometry separately from the standard replay
+presets.</p>
+<p>Let z₃ be the state of the far cell. Write σ=ε(i,j,k,i XOR j XOR k).
+For any of the 24 distinct port triples,</p>
+<pre><code>⟨C₂,z₃(t)⟩ = (2/229635) σ t⁸ + O(t⁹).</code></pre>
+<p>This is the same sign tensor that marks the Yang Hui shell. The input
+already contains χ in the first cell, so this experiment demonstrates
+transmission of the sign to a new observable. It does not explain how an
+initially unsigned field acquired χ.</p>
+<p>To verify this, core_chain.py stitches the independent pair matrices
+together. With M=36H integral, unnormalized read h=(h₂,−h₂,0) at the far
+end and unnormalized launch u, the first eight moments hᵀMⁿu for n=0,…,7
+vanish. The eighth-order moment divided by 36⁸ is σ times 4096/243. The
+two normalization factors multiply to 48. Dividing by 48·8! and using
+(−i)⁸=1 gives the displayed coefficient. All 24 signs are verified with
+integer arithmetic. For distinct triples the first nonzero orders at
+cells 0,1,2,3 are 15,12,9,8.</p>
+<p>The remaining 12 triples without immediate backtracking have i=k.
+They leave two unused labels and the same swap obstruction holds. Of the
+64 words, 28 more would immediately revisit a cell and are outside the
+open-chain experiment. A uniform interface annihilates the signed launch
+at the first port. Both controls give zero moments through order 15.
+With ports 012 the resolved peak at the far end through t=8, sampled
+every 0.05, is 0.00184171. Ports 102 reverse the signal. The JavaScript
+complex trajectory agrees with the independent sparse exponential within
+10⁻¹³ for the tested 012 and 010 controls with both interfaces.</p>
+<p><strong>The component appears with the wrong initial phase for
+BBP.</strong> At the far end the energy-5 signed mode starts at the same
+order. Its unnormalized eighth moment divided by 36⁸ is 256/27. Hence
+C₂/S₅ tends to 16σ/(9√2), a real number. The prepared detector requires
+−4i. The next discriminating measurement is whether later finite-time
+dynamics can simultaneously attain this ratio, suppress the other modes
+and maintain both silent slots over successive returns.</p>
+<h2 id="from-a-polynomial-to-digits-and-back-to-hexagrams">4. From a
+polynomial to digits and back to hexagrams</h2>
+<p>For the selected numerator an antiderivative of p(x)/(1−x⁸/16) on
+[0,1] is</p>
+<pre><code>4 atan(x−1) + 2 log[(2−x²)/(x²−2x+2)].</code></pre>
+<p>The logarithm vanishes at both endpoints. The angle change gives π.
+Integrating the geometric expansion term by term gives</p>
+<pre><code>π = Σₖ₌₀^∞ 16⁻ᵏ [4/(8k+1) − 2/(8k+4) − 1/(8k+5) − 1/(8k+6)].</code></pre>
+<p>The exact digit extractor uses this polynomial from the path
+enumeration. It never rounds measured engine values into digits. To skip
+m hexadecimal places, multiply by 16ᵐ and discard integer parts by
+modular exponentiation for k≤m. For k&gt;m use integer fixed point with
+80 guard bits. Every retained term costs at most one last-place unit.
+After t extra blocks the omitted absolute tail is bounded by 8/(15·16ᵗ).
+A block is returned only when both bounds give identical digits.</p>
+<p>Seven 32-digit blocks through offset 4096 agreed with a separate
+17,000-bit calculation. Skipping 1,000 hex places returns
+<strong>49F1C09B075372C9</strong> as the next 16 digits. Regrouping
+binary triples gives the octal digits. Start at 3 and add each octal
+digit modulo 8. All 64 ordered pairs first appear at step
+<strong>332</strong>. The last pair 3 → 2 has word 032, sign −1, face 1.
+The six signed records on faces 0,1,2,3 complete at steps 209,332,99,36
+respectively. This reproduces the <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/hadamard-null-cone-vortex-flywheel/PI_WALK_FWHT.md">archived
+walk</a> using BBP digits. Coverage is a property of that prefix. It
+provides no evidence that the historical text encoded π or that a
+physical field evolves by modular addition.</p>
+<h2 id="research-lineage-and-reproducibility">Research lineage and
+reproducibility</h2>
+<p>The repository calls the <a
+href="https://github.com/fielddynamics/research/tree/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/bpp">boundary
+and clock research</a> “bpp”. The algorithm is BBP. The <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/BOOK_OF_CHANGES_AND_PI.md">I
+Ching paper</a> and <a
+href="https://github.com/fielddynamics/dfp-gravity-field-model/blob/test/bbp-octahedron-hypothesis/gravity_field_model/engine_core/field_closure/bbp_structure/PROOF.md">companion
+proof</a> classify rational period-eight formulas already equal to π and
+examine additional reading rules. The new tests start from conservation,
+pole constraints or a prepared signal and evaluate the integral
+afterward. Neither direction implies historical intent or establishes a
+new physical law.</p>
+<p>Six agents worked in two groups with shared conventions and exchanged
+tests. The line and geometry calculations supplied paths to the mirror
+audit. The filter and clock calculations supplied counterexamples to the
+pole audit. The dynamics calculation was checked against independent
+current matrices, correcting a factor of two before release. This report
+combines those results with the cube-path incidence proof, event sampler
+and digit verification.</p>
+<p>Run these commands from the source directory with Node.js and Python
+with NumPy, SciPy, SymPy and mpmath.</p>
+<pre><code>python -B core_team.py
+python -B core_dynamics.py
+node core_ports.js
+python -B core_chain.py
+node experiments.js octa 0 --csv
+python -B bundle.py
+python -B verify.py</code></pre>
+<p>The six supporting notes link to their checks. The release archive
+includes local and upstream test logs under evidence. For the browser
+suite use Playwright, Chromium and the --browser option. The upstream
+checks were run on selected research sources. The complete external
+checkout comparison is a separate option in README.md.</p>
+<a href="#CORE_TEAM">Back to overview ↑</a></section><section id="LINE_ORBITS"><small>GFD 08 &nbsp; / &nbsp; MOVING LINES</small><h1 id="what-happens-when-a-line-changes-on-the-signed-shell">What
+happens when a line changes on the signed shell?</h1>
+<p>The <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/HEXAGRAMS_AND_THE_CLOSURE_READ.md">I
+Ching closure read</a> distinguishes rotating the three positions from
+transforming the two trigrams by XOR. A four-step return on the 24
+signed Pascal records realizes <strong>both</strong> operations on the
+same six TIME records. Which sense of rotation appears depends on the
+sign of the record and the order of the steps.</p>
+<h2 id="from-a-line-change-to-an-oriented-return">From a line change to
+an oriented return</h2>
+<p>Write each hexagram as (a,b), lower then upper, solid = 1 and bottom
+first with weights 4, 2, 1. At each position form the digit 2aᵢ + bᵢ.
+The Yang Hui test selects distinct digits i,j,k and gives a unique
+missing label f. Set X[ijk,f] = ε(i,j,k,f) with the sign of 0123
+positive, zero on all other entries. Here the final index in the
+alternating symbol is the missing label f.</p>
+<p>A single upper change uses XOR mask 1 on a digit. A lower change uses
+2. A matched change in both trigrams uses 3. Only the first two are
+individual line flips. On a selected word and for each nonzero mask d,
+exactly one position keeps the word selected. It holds the digit f XOR
+d. Changing it exchanges that digit with f and reverses the sign.</p>
+<p>The ordinary single-line graph on the 24 selected words consists of
+two disjoint 12-cycles. In the four-label quotient each is a threefold
+cover of a square. To see the extra structure, start with missing face 0
+(TIME) and alternate lower, upper, lower, upper, always taking the
+unique surviving change. Here is Wind below Fire, with the missing label
+shown after a slash.</p>
+<pre><code>123/0 → 103/2 → 102/3 → 302/1 → 312/0</code></pre>
+<p>The loop has returned to face 0 while replacing the values 1 → 3 → 2
+→ 1. On paired bits the replacement is (x,y) → (y,x XOR y), exactly the
+closure transformation R(a,b) = (b,a XOR b). This holds on all six TIME
+records. Repeat three times to recover the word. For another starting
+face f, translate all digits by XOR f before and after R. Reversing the
+order of the moves inverts the rotation.</p>
+<p>On a TIME word the same return moves the last position to the front
+(T) when its sign is negative, and uses T² for positive sign. This
+follows by conjugating the above 3-cycle by the ordering of the three
+digits. Exchanging any two digits reverses both sign and cycle. Thus the
+distinction between R and T on the full 64 survives, while this
+six-element restriction links them. The active position is chosen
+adaptively. A sequence of four fixed bit flips would commute and could
+not produce a three-cycle.</p>
+<p>Adding all matched changes connects the 24 words. Each label has six
+ordered records above it. From each record there is exactly one edge to
+each of the other three labels. This gives a six-sheet cover of the
+complete graph K₄ of antipodal trigram pairs. A triangular return with
+masks 2,1,3 exchanges two nonmissing digits and flips the sign.
+Forgetting the ordering loses this effect.</p>
+<h2 id="the-operator-on-all-64-hexagrams">The operator on all 64
+hexagrams</h2>
+<p>Let M_d sum the three digit changes by mask d on the full register,
+and T_d permute the four labels by XOR d. The exact identities are</p>
+<pre><code>M_d X = −X T_d
+M₃ X = −M₁ M₂ X .</code></pre>
+<p>The first equation follows from the sign reversal on distinct words.
+Off the shell, a repeated pair can be resolved by changing either copy
+of the repeated digit, yielding two opposite signs in the same column.
+Three identical digits give no contribution. Thus cancellation holds
+even without discarding rows. The second identity follows by composing
+the first. These linear operations differ from following one adaptive
+path. In particular M₁ and M₂ commute on the full graph. The order
+information above comes from restricting to surviving words at each
+step.</p>
+<p>Let L = M₁ + M₂ be the ordinary six-dimensional binary cube
+adjacency. The augmented operator N = L + M₃ sums the three kinds of
+change. On X each M_d squares to identity. Hence, with J the
+four-by-four matrix of ones,</p>
+<pre><code>(4I + N) X = (5I + L − L²/2) X = X (5I − J).</code></pre>
+<p>This gives a second-order route to the folded GFD generator using
+ordinary single-line changes alone. The raw single-line sum has
+eigenvalues −2, 0, 0, 2 on X. No shift and nonzero rescaling of that sum
+produces the one-plus-three degeneracy. The displayed quadratic is the
+unique polynomial of degree at most two giving the specified action at
+those three values.</p>
+<p>With G the integral signed-and-base lift and H the native
+132-coordinate Hamiltonian, the script verifies</p>
+<pre><code>G Xᵀ (5I + L − L²/2) = H G Xᵀ .</code></pre>
+<p>This linear map selects four input directions. It does not identify
+the full six-bit dynamics with the whole physical cell. The sign
+reversal is essential in this convention.</p>
+<h2 id="which-change-supplies-the-doubled-sink">Which change supplies
+the doubled sink?</h2>
+<p>In <a href="#CORE_READ">the core schedule</a>, order the face labels
+0,1,2,3 by normals with trigram values 7,4,2,1. Those values differ from
+the BBP sector indices. A second copy of the upper move adds exactly the
+extra sink required at face 1,</p>
+<pre><code>(4I + N + M₁) X e₀ = X (4,−2,−1,−1)ᵀ .</code></pre>
+<p>For fixed sectors 1,4,5,6 define p(z) = b₀ + b₁ z³ + b₂ z⁴ + b₃ z⁵.
+The quarter-turn filter compares the three ways to double a move.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Doubled mask</th>
+<th>b</th>
+<th>p(i√2)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Upper, 1</td>
+<td>(4,−2,−1,−1)</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Lower, 2</td>
+<td>(4,−1,−2,−1)</td>
+<td>−4 − 2i√2</td>
+</tr>
+<tr class="odd">
+<td>Matched, 3</td>
+<td>(4,−1,−1,−2)</td>
+<td>−6i√2</td>
+</tr>
+</tbody>
+</table>
+<p>In normalized engine coordinates F each choice gives F b = H F e₀ − F
+e_d. The isolated cell treats these three real zero-sum vectors equally
+at energy 5. They have the same norm, the same TIME amplitude and zero
+loop currents. Their spatial amplitudes are permuted. The ordered
+detector distinguishes them. Neither the doubling rule nor the
+quarter-turn detector is derived from the ordinary unweighted line
+graph.</p>
+<p>Run <code>python -B line_orbits.py</code> with NumPy and SciPy. It
+generates all 64 rows from the binary lines, compares the GFD atlas,
+checks every return and evaluates all three filter residuals using
+integers.</p>
+<a href="#CORE_TEAM">Back to overview ↑</a></section><section id="MIRROR"><small>GFD 08 &nbsp; / &nbsp; MIRRORS</small><h1 id="can-a-cell-distinguish-the-two-balanced-paths">Can a cell
+distinguish the two balanced paths?</h1>
+<p><strong>Yes, with a specified circulation read.</strong> Run
+<code>python -B mirror_test.py</code> to check the identities with
+integer matrices and replay 24 preparations in the JavaScript engine.
+The experiment uses one isolated linear cell, with three occupied tiles
+per chamber.</p>
+<h2 id="counting-and-orientation">Counting and orientation</h2>
+<p>Use the bit order in <a href="#LINE_ORBITS">the line study</a>. An
+antipodal pair of trigrams labels one <strong>unsigned</strong> axis.
+Set u₄ = u₃ = x, u₂ = u₅ = y, u₁ = u₆ = z, and u₀ = u₇ = 0. The 64 signs
+satisfy</p>
+<pre><code>χ(a,b) = −(1,1,1) · (uₐ × uᵦ).</code></pre>
+<p>Complementing one trigram acts by two disjoint swaps on the four
+digit values, preserving χ. A signed octahedral axis therefore needs a
+compensating sign for each complemented argument. On singleton bits the
+formula follows by checking (4,2), cycling positions and swapping the
+two arguments.</p>
+<p>Choose four strictly increasing values from 1 through 6, two of each
+bit parity. Require all three successive pairs to have a common nonzero
+χ. The exhaustive list has two entries.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Path</th>
+<th>Paired digit words</th>
+<th>Tile indices</th>
+<th>χ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1456</td>
+<td>102, 301, 312</td>
+<td>52, 44, 13</td>
+<td>−1</td>
+</tr>
+<tr class="even">
+<td>1236</td>
+<td>012, 031, 132</td>
+<td>49, 35, 7</td>
+<td>+1</td>
+</tr>
+</tbody>
+</table>
+<p>Swapping the bottom and middle line positions in both trigrams
+exchanges these paths and preserves every missing face. The paths
+describe simultaneous preparations. The three successive pairs need not
+be time steps of the Hamiltonian.</p>
+<h2 id="a-current-sensitive-to-the-swap">A current sensitive to the
+swap</h2>
+<p>Place the three real amplitudes a,b,c at the listed tiles of both
+chambers. Either relative chamber sign works. Normalize by √(2S) where S
+= a² + b² + c² &gt; 0. In each chamber the four initial derivatives of
+the engine's oriented ring currents are</p>
+<pre><code>J′(0) = −χ · 3(c², 0, b², a²) / S.</code></pre>
+<p>This holds for every permutation of the three line positions, with χ
+computed after permutation. For a direct check let X contain the three
+unnormalized two-chamber launches as columns, A = 2H, and R be the real
+skew matrix defining the engine loop J = xᵀ R y. Real launch implies
+y′(0) = −Hx. For M = −Xᵀ R A X the code verifies M + Mᵀ = −24χ times the
+diagonal indicator of the columns belonging to that face. All mixed
+terms cancel.</p>
+<p>With (4,2,1) the result is ±(1,0,4,16)/7. With (1,1,1) it is
+±(1,0,1,1). Positive summed slope selects 1456 in the specified frame,
+independently of these weights. Reversing every loop interchanges the
+outcomes. A preparation rule favoring that sign remains to be explained.
+Projecting real launches to the folded subspace removes the slope, as Gᵀ
+R A G is skew on each face.</p>
+<p>For equal chambers and weights (4,2,1), the first three energy
+moments are (42,756,−436)/42 versus (42,756,−484)/42. The resolved
+parent power starts at 1/4 and the coefficients of t² are 19/21 versus
+16/21. Equal weights instead give 7/6 for both coefficients. The script
+checks these Taylor terms and compares initial currents and parent power
+to a step of size 0.0001.</p>
+<h2 id="can-free-propagation-implement-the-four-line-return">Can free
+propagation implement the four-line return?</h2>
+<p>For each of the six signed TIME words, retaining only signed
+intermediate words and alternating lower and upper flips returns to TIME
+after four changes by R(a,b) = (b,a XOR b). Three such circuits restore
+the input. This R is the digit permutation (1 3 2), independent of the
+loop matrix above.</p>
+<p>The same permutation applied to both chambers and corresponding
+origin axes commutes with H. Consequently U(t) = exp(−itH) compressed to
+the three orthogonal tiles of such an orbit is circulant. It is also
+symmetric because H is real symmetric. Its diagonal is a common α and
+all off-diagonal entries are a common β. Compression of a unitary is
+contractive, so |α + 2β| and |α − β| are at most 1. Subtraction gives
+|β| ≤ 2/3. Thus <strong>both return directions have equal transition
+power, at most 4/9</strong>, even allowing leakage outside the three
+tiles. The argument also holds for identical normalized chamber
+combinations at all three addresses. Implementing a deterministic
+oriented return requires more than waiting in the isolated linear cell.
+Adaptive selection of surviving line changes supplies such an extra
+operation.</p>
+<a href="#CORE_TEAM">Back to overview ↑</a></section><section id="CORE_READ"><small>GFD 08 &nbsp; / &nbsp; GEOMETRY</small><h1 id="a-geometric-choice-among-the-six-clocks">A geometric choice
+among the six clocks</h1>
+<p><strong>A single cancellation at a far octahedral neighbour selects
+the BBP schedule, even if the three negative readings have arbitrary
+real magnitudes.</strong> This is conditional on the geometry, the clock
+alphabet, the sign convention, the period-eight series type and endpoint
+closure. The cancellation requires a premise of its own. No field
+equation is assumed to produce the clock.</p>
+<h2 id="two-distinct-sets-of-midpoints">Two distinct sets of
+midpoints</h2>
+<p>Use the GFD tetrahedron with vertices +++, +−−, −+− and −−+ at
+coordinates ±1, indexed by 0,1,2,3. Under the <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/scripts/closure_walk_proof_iching.py">I
+Ching reading</a> these normals correspond to trigrams 7,4,2,1. The two
+tetrahedra intersect in the octahedron |x|+|y|+|z| ≤ 1, since their
+eight combined face inequalities are precisely all signed sums bounded
+by 1.</p>
+<ul>
+<li>Each tetrahedron edge 0j has midpoint the positive unit axis eⱼ. The
+complementary edge has midpoint −eⱼ. These six points are core vertices.
+Dotting each oriented axis with the four tetrahedral normals and adding
+2 gives the <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/scripts/why_pi_verification.py">3
+and 1 reading rule</a>. The three positive directions give (3,3,1,1),
+(3,1,3,1), (3,1,1,3). Axis reversal gives the remaining three
+permutations.</li>
+<li>Each <strong>cube</strong> edge has midpoint a permutation of
+(±1,±1,0). In the <a
+href="https://github.com/fielddynamics/research/tree/e686fecbb87e65bce987c3232f1fdd295163cbb7/proofs/bbp-coupling-polynomial-ladder">octahedral
+tiling construction, Part III</a>, these are the twelve adjacent
+octahedron centres. One coordinate plane contains four points ±1 ± i.
+Their polynomial is x⁴+4. From the core centre toward +1 the two far
+neighbours are −1 ± i.</li>
+</ul>
+<p>The period-eight denominator 1−x⁸/L vanishes at these four neighbours
+only for L=16, since (±1 ± i)⁸=16. It also vanishes at ±√2 and ±i√2,
+which are off the lattice. This explains where the base enters
+<strong>if</strong> one uses this doubled denominator. The geometric
+four-pole denominator alone would give a different series.</p>
+<h2 id="barycentric-test">Barycentric test</h2>
+<p>Order the faces with the positive source first. Let d be one of the
+six durations above. Read positions at 1 and at 1 plus each of the first
+three partial sums of d. Denote those partial sums by u,v,w. Take a
+source of 4 and sinks a,b,c &gt; 0. The series numerator is</p>
+<pre><code>p(x) = 4 − a xᵘ − b xᵛ − c xʷ.</code></pre>
+<p>Endpoint closure p(1)=0 means a+b+c=4. Cancellation of the far pair
+is equivalent to p(z)=0 for z=−1+i because the coefficients are real.
+Thus</p>
+<pre><code>1 = (a/4) zᵘ + (b/4) zᵛ + (c/4) zʷ.</code></pre>
+<p>Geometrically the point 1 must be strictly inside the triangle formed
+by these three powers. In every case the three points are affinely
+independent. Solving the real and imaginary equations together with
+closure gives the complete table.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Durations</th>
+<th>Delays</th>
+<th>Required sinks (a,b,c)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1133</td>
+<td>1,2,5</td>
+<td>4, −2, 2</td>
+</tr>
+<tr class="even">
+<td>1313</td>
+<td>1,4,5</td>
+<td>4, −1, 1</td>
+</tr>
+<tr class="odd">
+<td>1331</td>
+<td>1,4,7</td>
+<td>8, −5, 1</td>
+</tr>
+<tr class="even">
+<td><strong>3113</strong></td>
+<td><strong>3,4,5</strong></td>
+<td><strong>2, 1, 1</strong></td>
+</tr>
+<tr class="odd">
+<td>3131</td>
+<td>3,4,7</td>
+<td>4, −1, 1</td>
+</tr>
+<tr class="even">
+<td>3311</td>
+<td>3,6,7</td>
+<td>4, −1/2, 1/2</td>
+</tr>
+</tbody>
+</table>
+<p>For the surviving row the three points are 2+2i, −4 and 4−4i. Their
+weighted mean is 1. The other rows would require a second source. This
+test fixes the relative weights without prescribing the asymmetric
+4,2,1,1 agreement rule. The absolute scale remains an input. Replacing 4
+by a positive constant rescales the result.</p>
+<p>The surviving numerator factors as (1−x)(x²+2)(x²+2x+2). The
+additional quarter-turn cancellation follows automatically here. With
+base 16 a primitive of p(x)/(1−x⁸/16) on [0,1] is</p>
+<pre><code>S(x) = π + 4 atan(x−1) + 2 ln[(2−x²)/(x²−2x+2)].</code></pre>
+<p>Differentiation and the endpoint values 0, π verify the integral.
+Expanding the uniformly convergent denominator gives the
+Bailey–Borwein–Plouffe series term by term. The <a
+href="https://github.com/fielddynamics/research/tree/e686fecbb87e65bce987c3232f1fdd295163cbb7/proofs/bbp-coupling-polynomial-ladder">ladder</a>
+motivates far cancellation by asking for a π formula in its own class.
+Using that premise to choose the pole would already introduce the
+target. The test above states the cancellation explicitly so its status
+can be assessed independently.</p>
+<h2 id="a-second-criterion-using-delay">A second criterion using
+delay</h2>
+<p>Restrict now to a positive clock axis and positive
+<strong>integer</strong> sinks summing to 4. One sink has weight 2 and
+the others 1. Equivalently the four-vector b of signed weights is
+(4I−J)δ₀ + (δ₀−δₕ) with J the all-ones matrix and h the doubled label.
+Under the paired-bit convention, doubling h=1 singles out the upper
+trigram flip at the marked label.</p>
+<p>Count each sink delay with multiplicity. The sorted list is
+componentwise at least (3,3,4,5), with equality only for the BBP row and
+a doubled first sink. The three clocks have delays (3,4,5), (3,4,7) or
+(3,6,7). Since xᵈ decreases with d for 0&lt;x&lt;1, the BBP integrand is
+strictly smallest throughout this interval at any fixed base L&gt;1.
+Every orbit integral against x⁸ᵏ is also smallest. Consequently π is a
+sharp <strong>lower bound</strong> across these nine base-16 reads.</p>
+<p>At the endpoint the total delay is −p′(1) ≥ 15. At base 16 this gives
+−S″(1) ≥ 16 with a unique minimum. In the variable θ=2 atan(x−1) the
+minimum is 4 at θ=0 by the chain rule. These link the <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/g_from_topology/updated-research/gravity-time-recursion-bbp/10-g-bbp-core-settlement/BBP_CORE_SETTLEMENT.md">core
+settlement</a> and <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/g_from_topology/updated-research/gravity-time-recursion-bbp/11-g-bbp-native-rotation/BBP_NATIVE_ROTATION.md">native
+rotation</a> curvatures to a finite choice of schedules. Curvature is a
+property of the read. No mechanical stiffness or spontaneous
+minimization has been inferred. Reversing the axis invalidates this
+minimum. Clock 1313 with sinks 1,1,2 even has the same endpoint
+curvature as BBP.</p>
+<p>The <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/figures/plot_bbp_octahedron.py">TIME-corner
+test</a> assigns slots to trigrams by <strong>position modulo
+8</strong>. These positions differ from the face-normal labels 7,4,2,1.
+Among the nine positive-axis schedules, avoiding both corners 7 and 0
+fixes clock 3113, leaving three choices of doubled sink. The figure's
+uniqueness claim uses a different family, already constrained to
+evaluate to π.</p>
+<p>Run <code>python -B core_read.py</code> for exact checks of all six
+barycentric equations, the 18 integer schedules, the integral and the
+reversed-axis control.</p>
+<a href="#CORE_TEAM">Back to overview ↑</a></section><section id="BBP_FILTER"><small>GFD 08 &nbsp; / &nbsp; FILTER</small><h1 id="recovering-the-bbp-base-from-the-cancelled-poles">Recovering the
+BBP base from the cancelled poles</h1>
+<p>The <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/bbp%20and%20pi%20field%20closure%20stepping/bbp_cyclotomic_structure.md">cyclotomic
+study</a> identifies the cancelled 90° and 135° pole pairs at base 16.
+Here we reverse that calculation with <strong>unknown base and unknown
+weights</strong>. The resulting theorem uses the four-tap clock class
+suggested by the <a href="#CORE_READ">tetrahedral axis read</a>. It
+makes no assumption about the integral's value.</p>
+<h2 id="what-is-assumed">What is assumed</h2>
+<p>Let the four durations be any permutation of (3,3,1,1), including
+schedules that start on a short step. Their partial sums, starting at
+zero and omitting the terminal 8, are the arrival offsets (0,j,k,l).
+Write</p>
+<pre><code>p(x) = m − a xʲ − b xᵏ − c xˡ,     a,b,c &gt; 0,     m = a+b+c.
+S = ∫₀¹ p(x)/(1−x⁸/L) dx,          L &gt; 1.</code></pre>
+<p>The balance condition is p(1)=0. Put R = L^(1/8), r = R² &gt; 1. A
+cancelled pole at angle θ means p(R exp(iθ)) = 0. For real weights this
+cancels its conjugate as well. Cancellation is an additional constraint
+on a rational read. A tetrahedron, the binary encoding, and unitary
+evolution alone supply no general reason for it.</p>
+<h2 id="one-cancelled-pair-and-integer-weights">One cancelled pair and
+integer weights</h2>
+<p>Require only the quarter-turn cancellation p(iR)=0. The first and
+last sink offsets j,l are odd. Four of the six clocks have j and l
+congruent modulo four, making their imaginary contributions nonzero with
+the same sign. The two surviving clocks have k=4. Their equations
+are</p>
+<table>
+<thead>
+<tr class="header">
+<th>Durations</th>
+<th>Offsets</th>
+<th>Real condition</th>
+<th>Imaginary condition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3,1,1,3</td>
+<td>0,3,4,5</td>
+<td>b=m/r²</td>
+<td>a=cr</td>
+</tr>
+<tr class="even">
+<td>1,3,3,1</td>
+<td>0,1,4,7</td>
+<td>b=m/r²</td>
+<td>a=cr³</td>
+</tr>
+</tbody>
+</table>
+<p>For source m=4 the first row gives c=4(r−1)/r² ≤ 1 because (r−2)² ≥
+0. The second row divides this expression by r²−r+1 &gt; 1. Positive
+integer sinks force equality in the first row. Thus r=2, L=16, and
+(a,b,c)=(2,1,1). In the nine schedules with a long departure this same
+choice uniquely minimizes arrival cost, as proved in <a
+href="#CORE_READ">the core analysis</a>.</p>
+<p><strong>What fixes four?</strong> If integer source size is free,
+both rows have infinitely many solutions. Since r²=m/b and either r or
+r³ equals a/c, r=t/u is rational with coprime integers t&gt;u&gt;0.
+Write D=t²−tu+u². The primitive solutions are</p>
+<table>
+<thead>
+<tr class="header">
+<th>Offsets</th>
+<th style="text-align: right;">m</th>
+<th style="text-align: right;">a</th>
+<th style="text-align: right;">b</th>
+<th style="text-align: right;">c</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0,3,4,5</td>
+<td style="text-align: right;">t²</td>
+<td style="text-align: right;">t(t−u)</td>
+<td style="text-align: right;">u²</td>
+<td style="text-align: right;">u(t−u)</td>
+</tr>
+<tr class="even">
+<td>0,1,4,7</td>
+<td style="text-align: right;">t²D</td>
+<td style="text-align: right;">t³(t−u)</td>
+<td style="text-align: right;">u²D</td>
+<td style="text-align: right;">u³(t−u)</td>
+</tr>
+</tbody>
+</table>
+<p>These are in lowest terms since the displayed c and m are coprime in
+each row. The unique minimum source size is four at t=2,u=1 in the first
+row. A larger example, t=3,u=1, has base 81 and weights (9,−6,−1,−2).
+Its first orbit alone exceeds four. A quarter-turn cancellation
+therefore permits values far from π without a normalization or second
+condition.</p>
+<h2 id="both-cancelled-pairs-and-real-weights">Both cancelled pairs and
+real weights</h2>
+<p>Combining the quarter-turn condition with the far-neighbor test
+suggested by the core analysis removes the integrality hypothesis.
+Require p(R exp(3πi/4))=0 at the <strong>same unknown radius</strong>.
+In the first surviving row the odd powers form a conjugate pair at ±45°
+with equal weighted magnitude. In the second they lie at ±135°.
+Substitution yields</p>
+<pre><code>p(R exp(3πi/4))/m = 2 − √(2r) (r−1)       for 0,3,4,5
+                   = 2 + √(2r) r³ c/m      for 0,1,4,7.</code></pre>
+<p>The second expression is strictly positive. In the first, squaring
+the equality gives 2(r−2)(r²+1)=0, and r=2 satisfies the original
+condition. Thus L=16 and (a,b,c)/m = (1/2,1/4,1/4) follow uniquely. The
+ratio leaves an overall scale. For m=4 the integral is π, and for
+general m it is mπ/4.</p>
+<h2 id="direct-evaluation-and-engine-control">Direct evaluation and
+engine control</h2>
+<p>At m=4 the resulting p factors as (1−x)(x²+2)(x²+2x+2). Expanding the
+geometric denominator converges uniformly on [0,1]. The orbit at depth h
+is</p>
+<pre><code>16⁻ʰ [4/(8h+1) − 2/(8h+4) − 1/(8h+5) − 1/(8h+6)].</code></pre>
+<p>An antiderivative of the summed integrand is</p>
+<pre><code>2 log[(2−x²)/(x²−2x+2)] + 4 atan(x−1).</code></pre>
+<p>The logarithm vanishes at both endpoints, and the angle changes by
+π/4 before multiplication by four. This recovers the archived integral
+independently of any comparison of rounded digits.</p>
+<p>In the folded cell, every balanced four-vector has the same energy 5.
+A linear tap read at i√2 therefore keeps either a zero or a nonzero
+magnitude for all times. In particular the vector (4,−2,−1,−1) gives
+zero while (4,−1,−2,−1) does not. Equal energy and equal norm do not
+select the null. Applying the complex detector requires a chosen clock
+and weights. Cancellation of a filter pole is different from damping in
+the Hamiltonian.</p>
+<p>Run <code>python -B bbp_filter.py</code> for exact polynomial
+elimination across all 18 clocks and weight assignments with integer
+m=4, symbolic identities for real weights, primitive-family checks
+through t=20, and the antiderivative and counterexample.</p>
+<a href="#CORE_TEAM">Back to overview ↑</a></section><section id="POLE_AUDIT"><small>GFD 08 &nbsp; / &nbsp; POLE AUDIT</small><h1 id="how-much-of-the-bbp-clock-has-to-be-specified">How much of the
+BBP clock has to be specified?</h1>
+<p><strong>Result.</strong> In a closed eight-slot read with both
+specified pole pairs cancelled, any four occupied slots with arbitrary
+real weights force base 16 and the BBP numerator up to scale and a delay
+of zero, one or two. Silencing slots 7 and 8 removes this delay. With
+those two slots silent, even one vacancy among the six children
+suffices. A six-child counterexample shows why the vacancy matters.</p>
+<p>This extends <a href="#BBP_FILTER">the clock calculation</a>. It
+removes the prescribed durations. Cancellation at the two angles remains
+an independent hypothesis. The calculation neither derives this
+hypothesis from GFD time evolution nor requires π as input.</p>
+<h2 id="five-roots-fix-the-six-child-case">Five roots fix the six-child
+case</h2>
+<p>Slot j carries the coefficient of x^(j−1) in a nonzero real
+polynomial p, with denominator 1−x⁸/L. Write R=L^(1/8)&gt;1 and s=R/√2.
+Impose closure p(1)=0 and cancellation at iR and (−1+i)s. Reality gives
+the conjugate roots. All five are distinct. Consequently</p>
+<pre><code>p(x) = Pₛ(x) q(x),     deg q ≤ 2,     L = 16s⁸,
+Pₛ(x) = (1−x)(x²+2s²)(x²+2sx+2s²).</code></pre>
+<p>Silence in slots 7 and 8 forces q constant. In increasing powers of x
+the coefficients of Pₛ are</p>
+<pre><code>(4s⁴, 4s³(1−s), 4s²(1−s), 2s(1−2s), 1−2s, −1).</code></pre>
+<p>On s&gt;1/√2, the only possible zeros occur together at s=1 in slots
+2 and 3. Thus a single vacancy fixes the unshifted polynomial
+B=4−2x³−x⁴−x⁵ up to scale. No sign or integrality condition was used.
+For all s&gt;1 there is one positive source and five negative sinks. For
+example s=2 gives</p>
+<pre><code>L=4096,     P₂ coefficients = (64,−32,−16,−12,−3,−1).</code></pre>
+<p>At source normalization 4 this read integrates to less than 3, since
+P₂ is nonnegative on [0,1] and (4096/4095) ∫₀¹ P₂(x)/16 dx &lt; 3.
+Closure, TIME silence and both cancellations by themselves do not imply
+π.</p>
+<h2 id="all-eight-slots-with-one-source">All eight slots with one
+source</h2>
+<p>Give the source at slot j₀ weight m&gt;0. Write −a_d for the weight
+at relative delay d modulo 8, d=1,…,7, allowing a_d=0. The actual signed
+exponent difference u_d is d or d−8. Set y_d=a_d R^u_d/m. Dividing each
+pole equation by the source term gives</p>
+<pre><code>Σ y_d V_d = V₀,     V_d=(cos(πd/2), sin(πd/2), cos(3πd/4), sin(3πd/4)).</code></pre>
+<p>Row reduction gives an exact description of the angular constraints
+for y_d≥0.</p>
+<pre><code>y₄ = 1+y₂+y₆
+y₃ = √2+y₁+(y₂+y₆)/√2
+y₅ = √2+y₇+(y₂+y₆)/√2
+y₁+y₆/√2 = y₇+y₂/√2</code></pre>
+<p>Delays 3, 4 and 5 are compulsory. None can wrap past slot 8. Indeed
+closure demands 1=Σ y_d R^(−u_d), and a wrapped compulsory delay alone
+would contribute at least R^(8−d)&gt;1. Hence j₀≤3. It follows that</p>
+<pre><code>1 ≥ √2/R³ + 1/R⁴ + √2/R⁵.</code></pre>
+<p>The right side decreases strictly and equals one at R=√2. This proves
+<strong>L≥16</strong>. Equality holds exactly when there are no other
+sinks, in which case the sink fractions are (1/2,1/4,1/4). The last row
+requires any extra sinks to enter at least in pairs. Up to five occupied
+slots therefore give only x^(j₀−1) B up to scale. At source 4, a
+positive shift strictly lowers the integral because 0&lt;x&lt;1 and
+B(x)&gt;0 in the interior.</p>
+<h2 id="dropping-the-sign-assumption">Dropping the sign assumption</h2>
+<p>For reproducibility, pole_audit.py exhausts the signed case through
+five occupied slots using exact polynomial arithmetic. Form the 8×3
+matrix whose columns are the coefficients of Pₛ, xPₛ, x²Pₛ. At least
+three vacant slots require some 3×3 row minor to vanish. The script
+factors all 56 determinants and counts real roots of every other factor
+on [7/10,∞), a superset of the admissible interval. The two cases are as
+follows.</p>
+<ul>
+<li>At s=1 all singular triples have rank two. Their null lines give q
+proportional to 1, x, x², x−1, x−2, x(x−1) or x(x−2). Only the first
+three have four taps. The last four yield five taps with signs split two
+against three.</li>
+<li>The only other admissible root solves 4s³−4s²+2s−1=0 in (3/4,1).
+Only slots 2,5,7 vanish. The polynomial coefficients up to scale are
+(−s²,0,−1/2,s²−s+1/2,0,2s−1,0,1−s). This gives a five-tap example below
+base 16 with two sources after sign reversal.</li>
+</ul>
+<p>Thus arbitrary signs are harmless with four taps. With five they
+change the answer.</p>
+<h2 id="path-converse-and-independent-controls">Path converse and
+independent controls</h2>
+<p>Encode the paired trigrams by the three digits 2aᵢ+bᵢ and append
+their XOR. The permutation sign χ is zero on repeats. The script
+independently reconstructs its support from the four reflected Pascal
+entries and its orientation from the three complementary axis classes
+{4,3}, {2,5}, {1,6}. Complementing a trigram leaves χ unchanged. Use the
+unsigned axis representatives e₁,e₂,e₃ in this order. Then χ(a,b) is
+minus the sum of components of their cross product, with zero for
+trigrams 0 or 7.</p>
+<p>The two increasing four-child paths with constant nonzero χ and two
+trigrams of each Hamming weight 1 and 2 are 1236 (+) and 1456 (−). More
+strongly, take <strong>any</strong> increasing four-child path with
+arbitrary positive edge fluxes. Its outgoing-minus-incoming divergence
+is closed with at most four occupied slots, confined to 1 through 6. If
+it cancels both pairs it must be proportional to B. Therefore the path
+is 1456 and the fluxes, obtained by cumulative sums, are proportional to
+(4,2,1). These fluxes on that path also suffice. The opposite path fails
+the two-pair test. This argument does not require a choice of χ sign or
+a flux ratio in advance.</p>
+<p>Run <code>python -B pole_audit.py</code> with SymPy. The script also
+solves the fixed far-neighbor barycentric equations on all six duration
+orderings and the variable-radius quarter-turn condition on all 18
+integer placements from <a href="#CORE_READ">the core read</a>. The pole
+tests distinguish two possible reads. A physical mechanism selecting the
+tests remains open.</p>
+<a href="#CORE_TEAM">Back to overview ↑</a></section><section id="CORE_DYNAMICS"><small>GFD 08 &nbsp; / &nbsp; DYNAMICS</small><h1 id="reading-the-bbp-clock-from-a-single-resolved-cell">Reading the
+BBP clock from a single resolved cell</h1>
+<p>A prepared cell produces both required frequencies in two existing
+instruments, chamber power and oriented ring current. This is a solution
+of the isolated linear model at unit coupling, with no added
+oscillators. The base excitation, relative phase, detector gains,
+sampling and attenuation are chosen. The usual signed transfer launch
+cannot produce the required base excitation by itself, even with the
+contact barrier active.</p>
+<p>Run <code>python -B core_dynamics.py</code> for the integer
+identities and tests against <code>Engine.step</code>,
+<code>measure</code> and <code>ring</code>. The tests integrate all 132
+amplitudes independently of the modal formulas.</p>
+<h2 id="a-minimal-three-energy-realization">A minimal three-energy
+realization</h2>
+<p>Use the fine engine with one cell,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\kappa=1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mi>ω</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g=\omega=0</annotation></semantics></math>.
+On each chamber take the signed Pascal shell
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>χ</mi><mo>=</mo><msub><mi>ϵ</mi><mrow><mi>c</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>f</mi><mo>⊕</mo><mi>c</mi><mo>⊕</mo><mi>u</mi><mo>,</mo><mi>f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\chi=\epsilon_{c,u,f\oplus c\oplus u,f}</annotation></semantics></math>.
+An ordered triple with repeated entries has zero sign. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>f</mi><mo>=</mo><mi>c</mi><mo>=</mo><mi>u</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">p=[f=c=u]</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>f</mi><mo>=</mo><mi>c</mi><mo>≠</mo><mi>u</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">q=[f=c\ne u]</annotation></semantics></math>
+on the base. In the chamber-odd subspace these two indicators span all
+base-only states invariant under simultaneous label permutations. Their
+matrix of evolution is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>p</mi><mi>q</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">H_{pq}=\begin{pmatrix}3&amp;-3\\-1&amp;5\end{pmatrix}.</annotation></semantics></math></p>
+<p>The columns represent unnormalized indicators with unequal sizes.
+This gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo>=</mo><mn>3</mn><mi>p</mi><mo>+</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">h_2=3p+q</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>6</mn></msub><mo>=</mo><mi>p</mi><mo>−</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">h_6=p-q</annotation></semantics></math>
+at energies 2 and 6. Define three columns in chamber A, chamber B,
+origin order,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>χ</mi><mo>,</mo><mi>χ</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>χ</mi><mo>,</mo><mi>−</mi><mi>χ</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mn>2</mn></msub><mo>,</mo><mi>−</mi><msub><mi>h</mi><mn>2</mn></msub><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">M=[(\chi,\chi,0), (\chi,-\chi,0), (h_2,-h_2,0)].</annotation></semantics></math></p>
+<p>Direct integer multiplication gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>M</mi><mo>=</mo><mi>M</mi><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">HM=M\operatorname{diag}(1,5,2)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>M</mi><mi>T</mi></msup><mi>M</mi><mo>=</mo><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>48</mn><mo>,</mo><mn>48</mn><mo>,</mo><mn>96</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M^T M=\operatorname{diag}(48,48,96)</annotation></semantics></math>.
+Denote their normalized versions by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub><mo>,</mo><msub><mi>S</mi><mn>5</mn></msub><mo>,</mo><msub><mi>C</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">S_1,S_5,C_2</annotation></semantics></math>.
+The mode
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mn>1</mn></msub><annotation encoding="application/x-tex">S_1</annotation></semantics></math>
+is the uniform folded direction.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mn>5</mn></msub><annotation encoding="application/x-tex">S_5</annotation></semantics></math>
+is chamber-odd and lies outside the even folded contrast triplet.</p>
+<p>Launch</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><msub><mi>S</mi><mn>1</mn></msub><mo>+</mo><mi>b</mi><msub><mi>S</mi><mn>5</mn></msub><mo>−</mo><mi>i</mi><mi>d</mi><msub><mi>C</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msqrt><mi>N</mi></msqrt><mo>,</mo><mspace width="1.0em"></mspace><mi>N</mi><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">z(0)=(a S_1+b S_5-i d C_2)/\sqrt N,\quad N=a^2+b^2+d^2</annotation></semantics></math></p>
+<p>with real inputs. Each coefficient acquires its own
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><mi>E</mi><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">e^{-iEt}</annotation></semantics></math>.
+In the power difference
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mi>P</mi><mi>A</mi></msub><mo>−</mo><msub><mi>P</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">D=P_A-P_B</annotation></semantics></math>
+only the two signed modes interfere, giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">D=2ab\cos(4t)/N</annotation></semantics></math>.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>i</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">z=x+iy</annotation></semantics></math>
+the engine's current is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>T</mi></msup><mi>R</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">x^T R y</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>−</mi><mn>2</mn><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R_{ij}=-2H_{ij}</annotation></semantics></math>
+on the directed loop and the opposite value in reverse. For every face,
+set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">s=+1</annotation></semantics></math>
+for A and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>
+for B. The code verifies</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>M</mi><mi>T</mi></msup><msub><mi>R</mi><mi>s</mi></msub><mi>M</mi><mo>=</mo><mn>24</mn><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mi>s</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>s</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">M^T R_s M=24\begin{pmatrix}0&amp;0&amp;-s\\0&amp;0&amp;-1\\s&amp;1&amp;0\end{pmatrix}.</annotation></semantics></math></p>
+<p>The minus imaginary phase on the base gives positive initial current
+in A for positive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">a,b,d</annotation></semantics></math>.
+Thus</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>s</mi></msub><mo>=</mo><mfrac><mi>d</mi><mrow><mn>2</mn><msqrt><mn>2</mn></msqrt><mi>N</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mi>a</mi><mo>cos</mo><mi>t</mi><mo>+</mo><mi>b</mi><mo>cos</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>Δ</mi><mi>J</mi><mo>=</mo><msub><mi>J</mi><mi>A</mi></msub><mo>−</mo><msub><mi>J</mi><mi>B</mi></msub><mo>=</mo><mfrac><mrow><mi>a</mi><mi>d</mi></mrow><mrow><msqrt><mn>2</mn></msqrt><mi>N</mi></mrow></mfrac><mo>cos</mo><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">J_s=\frac{d}{2\sqrt2 N}(sa\cos t+b\cos 3t),\qquad
+\Delta J=J_A-J_B=\frac{ad}{\sqrt2 N}\cos t.</annotation></semantics></math></p>
+<p>The difference removes the unwanted frequency 3. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">ab\ne0</annotation></semantics></math>,
+fix the instrument</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><msqrt><mn>2</mn></msqrt><mspace width="0.167em"></mspace><mfrac><mrow><mn>2</mn><mi>Δ</mi><mi>J</mi><mo>+</mo><mi>D</mi><mo>−</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mi>d</mi><mi>b</mi></mfrac><mo>cos</mo><mi>t</mi><mo>+</mo><msqrt><mn>2</mn></msqrt><mrow><mo stretchy="true" form="prefix">(</mo><mo>cos</mo><mn>4</mn><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">T=\sqrt2\,\frac{2\Delta J+D-D(0)}{D(0)}
+=\frac db\cos t+\sqrt2(\cos 4t-1).</annotation></semantics></math></p>
+<p>The gain 2 uses the engine's dimensionless time units. On the chosen
+raster
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><mi>π</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">t_n=n\pi/4</annotation></semantics></math>,
+silence at the second slot forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>/</mi><mi>b</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">d/b=4</annotation></semantics></math>.
+The signed imbalance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>/</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">a/b</annotation></semantics></math>
+is otherwise unrestricted, although a small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(0)</annotation></semantics></math>
+amplifies readout errors. The normalized trace then repeats</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>4</mn><msqrt><mn>2</mn></msqrt><mo>,</mo><mi>−</mi><mn>4</mn><mo>,</mo><mi>−</mi><mn>4</mn><msqrt><mn>2</mn></msqrt><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex"> (4,0,0,-4\sqrt2,-4,-4\sqrt2,0,0).</annotation></semantics></math></p>
+<p>Multiplying by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mi>n</mi><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">2^{-n/2}</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,0,0,-2,-1,-1,0,0)</annotation></semantics></math>
+on the first turn, with subsequent turns down by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">1/16</annotation></semantics></math>.
+Dividing each term by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math>
+and summing is the BBP series. The attenuation and division are
+arithmetic operations outside the conservative equation. The selected
+preparation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1,4)</annotation></semantics></math>
+has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">D(0)=1/9</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msqrt><mn>2</mn></msqrt><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">\Delta J(0)=\sqrt2/9</annotation></semantics></math>.</p>
+<p>This is minimal in number of occupied energies for a fixed,
+global-phase-invariant quadratic observable plus a constant on an
+equally spaced raster. Two energies supply only DC and one conjugate
+frequency pair. The target has DC, the pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\pm1</annotation></semantics></math>,
+and the distinct Nyquist component 4 modulo 8. The even folded sector by
+itself has only energies 1 and 5. Three energies suffice here. This
+counting result concerns a detector, with no change to the engine's
+state dimension.</p>
+<h2 id="controls-and-limits">Controls and limits</h2>
+<ul>
+<li>Replacing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>2</mn></msub><annotation encoding="application/x-tex">C_2</annotation></semantics></math>
+by the unit odd
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mn>6</mn></msub><annotation encoding="application/x-tex">h_6</annotation></semantics></math>
+mode changes the fundamental term to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msqrt><mn>3</mn></msqrt><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mi>/</mi><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>cos</mo><mn>5</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">-\sqrt3(d/b)\cos 5t</annotation></semantics></math>.
+Its sampled harmonic is 3. Suppressing that harmonic selects
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mn>2</mn></msub><annotation encoding="application/x-tex">h_2</annotation></semantics></math>
+within the odd invariant base family for this difference detector and
+launch phase. Changing to a sum detector exchanges which signed mode is
+visible.</li>
+<li>With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>/</mi><mi>b</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d/b=3</annotation></semantics></math>,
+the second attenuated tap is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-1/2</annotation></semantics></math>.
+Changing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+alone leaves the trace unchanged. Other phase and gain choices change
+the signal. In particular the frequency support alone does not choose a
+unique sequence.</li>
+<li>Under the unbiased signed transfer launch, each chamber always has
+the form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>χ</mi></mrow><annotation encoding="application/x-tex">A(t)\chi</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>χ</mi></mrow><annotation encoding="application/x-tex">B(t)\chi</annotation></semantics></math>.
+The linear equation preserves their span. Each chamber's contact pairs
+have the same radius, so the nonlinear term acts by a common scalar
+there and vanishes off the shell. No base component develops. The live
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g=1</annotation></semantics></math>
+transfer control has subspace leakage and differential current below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>11</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2\times10^{-11}</annotation></semantics></math>.
+Its energy drift reaches about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">7.3\times10^{-8}</annotation></semantics></math>
+over a turn at the tested step schedule, so this control uses an
+absolute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup><annotation encoding="application/x-tex">10^{-7}</annotation></semantics></math>
+conservation tolerance.</li>
+<li>For the prepared triple at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g=1</annotation></semantics></math>,
+the largest deviation in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+at the nine samples through the first return is about 1.143. The linear
+calibration has no general nonlinear protection.</li>
+</ul>
+<h2 id="what-the-even-folded-sector-can-read">What the even folded
+sector can read</h2>
+<p>For a marked unit folded state
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><msub><mi>e</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">F e_0</annotation></semantics></math>,
+its return power is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>+</mo><mn>3</mn><mo>cos</mo><mn>4</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">p(t)=(5+3\cos4t)/8</annotation></semantics></math>
+from the uniform weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>
+and contrast weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math>.
+Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mi>p</mi><mo>−</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">C=(8p-5)/3</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mover><mi>p</mi><mo accent="true">̇</mo></mover><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2\dot p/3</annotation></semantics></math>
+give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mn>4</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">\cos4t</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo>sin</mo><mn>4</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">-\sin4t</annotation></semantics></math>.
+Their sum implements the projected rotation factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mi>θ</mi><mo>−</mo><mo>sin</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\cos\theta-\sin\theta</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mn>4</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">\theta=4t</annotation></semantics></math>.
+Reversing time changes the sine sign. This connects to the angle in the
+GFD note <code>BBP_NATIVE_ROTATION.md</code> without identifying
+physical time with the series variable.</p>
+<p>If nonlinear postprocessing is allowed,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>C</mi><mo>−</mo><mn>8</mn><msqrt><mn>2</mn></msqrt><msup><mi>C</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>C</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">4C-8\sqrt2 C^2(1-C^2)</annotation></semantics></math>
+gives the same normalized trace on a fourfold faster raster
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><mi>π</mi><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">t_n=n\pi/16</annotation></semantics></math>,
+by the fourth-angle identity. This constructs the higher harmonic in the
+detector. The three-energy experiment instead measures both frequency
+differences in ordinary quadratic observables. Neither procedure
+establishes a physical mechanism for damping or an automatically
+selected clock.</p>
+<a href="#CORE_TEAM">Back to overview ↑</a></section></html>

@@ -1,0 +1,84 @@
+{
+  "x": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "xlabel": "Preparation depth m",
+  "ylabel": "γ × crossing interval",
+  "series": [
+    {
+      "name": "Kick × 1/2",
+      "values": [
+        0.6669572583043065,
+        0.7193105260920767,
+        0.6912390309555526,
+        0.6913333419952662,
+        0.6929555481716735,
+        0.6943165344009462,
+        0.6924934442044014
+      ]
+    },
+    {
+      "name": "Kick × 1/3",
+      "values": [
+        1.098668540856563,
+        1.0995589655985212,
+        1.09926986664415,
+        1.0988033607094516,
+        1.0985972146629241,
+        1.0985871988972746,
+        1.0985992586551585
+      ]
+    },
+    {
+      "name": "ln 2",
+      "values": [
+        0.6931471805599453,
+        0.6931471805599453,
+        0.6931471805599453,
+        0.6931471805599453,
+        0.6931471805599453,
+        0.6931471805599453,
+        0.6931471805599453
+      ]
+    },
+    {
+      "name": "ln 3",
+      "values": [
+        1.0986122886681096,
+        1.0986122886681096,
+        1.0986122886681096,
+        1.0986122886681096,
+        1.0986122886681096,
+        1.0986122886681096,
+        1.0986122886681096
+      ]
+    }
+  ],
+  "stats": [
+    [
+      "Growth γ",
+      "0.44699"
+    ],
+    [
+      "Dyadic · m = 11",
+      "0.69249"
+    ],
+    [
+      "Ternary · m = 11",
+      "1.09860"
+    ]
+  ],
+  "setup": "One prepared opposite signed cell, g = 1, ω = 0. Change the TIME phase kick to 0.001 qᵐ radians in separate trials. Record the first relative phase crossing of 0.001.",
+  "finding": "Halving the kick gives a scaled interval approaching ln 2. Dividing it by three gives ln 3 with the same field dynamics.",
+  "limit": "This uses the exact seven-mode symmetry reduction of a prepared unstable orbit. The preparation ratio is supplied externally. No autonomous tick is derived.",
+  "id": "closure",
+  "index": 2,
+  "label": "TIME clock · ω = 0",
+  "source": "solver"
+}

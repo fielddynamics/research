@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD · Core circulation</title>
+<style>
+:root{--ink:#13333a;--mint:#76e2c1;--teal:#087569;--orange:#ffb06c;--paper:#fffef7;--line:#c4cec4}*{box-sizing:border-box}
+body{margin:0;background:#f5f3e9;color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+main{max-width:1190px;padding:24px;margin:auto}
+header,.row,.buttons{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #a9bbb0;padding-bottom:17px}
+header,small,.label{font:600 11px/1.45 ui-monospace,monospace;color:var(--teal);letter-spacing:.11em;text-transform:uppercase}
+h1,h2,h3{font:normal 33px/1.09 Georgia,serif;letter-spacing:-.035em;margin:9px 0 14px}
+h1{font-size:clamp(37px,5vw,65px);margin:26px 0 12px}h3{font-size:27px}
+p{margin:8px 0 16px;color:#466067}.lead{font-size:18px;max-width:875px;margin-bottom:23px}
+.grid,.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.split{grid-template-columns:1fr 1fr}
+article,section{background:var(--paper);padding:24px;border:1px solid var(--line);border-radius:16px;min-width:0}
+.dark{background:#102f38;border-color:#102f38;color:#f3f7ee}
+.dark small,.dark .label{color:var(--mint)}.dark p{color:#c3d9d8}
+button,select{background:#f7f7ef;border:1px solid #9ab5ac;border-radius:7px;cursor:pointer;font:600 14px system-ui;padding:9px 13px;color:var(--ink)}
+button:hover,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.dark button{background:transparent;color:#fff;border-color:#658b91}
+.buttons{justify-content:flex-start;gap:7px}label{font-size:14px;font-weight:600}
+output{font:600 15px ui-monospace,monospace;color:var(--teal)}
+input{accent-color:var(--teal);width:100%;margin:8px 0 18px}
+.num{font:normal 23px/1.6 ui-monospace,monospace;letter-spacing:-.045em}small{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;border-top:1px solid #91aaa785;padding-top:14px;margin-top:15px}
+.caption{font-size:14px;margin-bottom:0}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.key span:before{content:"";border-top:3px solid var(--mint);display:inline-block;width:17px;margin:0 6px 4px 0}
+.key span+span:before{border-color:var(--orange);border-top-style:dashed}
+svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.box{background:#e9f1e7;border-radius:10px;padding:15px 16px;margin:18px 0 0}.box p{font-size:14px;margin:0}
+table{border-collapse:collapse;text-align:right;width:100%;margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #cbd5cc;padding:9px 4px}th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;color:var(--teal);font-weight:600}details{margin:12px 0}
+footer{margin:22px 0;color:#53696d;font-size:13px}
+@media(max-width:840px){main{padding:18px 14px}.split,.grid{grid-template-columns:1fr}article,section{padding:18px}h2{font-size:28px}.lead{font-size:16px}.num{font-size:18px}header{font-size:10px}.key{font-size:12px;gap:9px}button,select{padding:8px;font-size:13px}#atlas button{font-size:12px}th,td{font-size:12px;padding:7px 2px}small{font-size:10px}}
+.grid{grid-template-columns:1.16fr 1fr}.dark{background:#102d37}.dark button:hover,.dark button[aria-pressed=true]{background:#76e2c1;color:#102d37;border-color:#76e2c1}
+#atlas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:15px 0}
+#atlas button{font:600 15px/1.4 ui-monospace,monospace;padding:8px 3px}#atlas span{display:block;font-size:12px;font-weight:400}
+#atlas .miss{border-color:#c04a27;box-shadow:inset 0 -3px #c04a27}
+#atlas button[aria-pressed=true]{outline:2px solid #164344;outline-offset:1px}
+section{margin:16px 0}.row h2{margin:6px 0}.num{font-size:21px}
+#loop{max-height:325px}#atlas .miss{border-color:#c04a27}
+#atlas button{padding:10px 2px}.dark .num{color:#fff}
+#scores{display:flex;gap:4px;align-items:end;height:112px;margin:22px 0 0}
+#scores div{flex:1;text-align:center;font:12px ui-monospace,monospace}
+#scores span{background:#087569;display:block;margin:4px 2px 6px;border-radius:3px}
+#chart{cursor:crosshair}#time{margin:16px 0 6px}
+.mono,svg{font-family:ui-monospace,monospace}
+#answer{font-size:22px}#score{font-size:28px}
+footer{font-size:14px}#bars{max-width:555px;margin:auto}
+@media(max-width:840px){.grid{grid-template-columns:1fr}section,article{padding:15px}#scores div{font-size:10px}#scores{gap:0}.num{font-size:16px}h3{font-size:24px}.stats small{letter-spacing:0}}
+</style></head>
+<body><main>
+<header><span>Hadamard Field Lab &nbsp; / &nbsp; Study 22</span><div class="buttons"><button id="reset">Reset</button><button id="csv">Export currents</button></div></header>
+<h1>Four currents around the core</h1>
+<p class="lead">A square of four tiles links the two chambers. Watch the direction of each current as the field combines four inputs. Can the loop alone tell you whether the number of ones is odd?</p>
+<div class="row"><div class="buttons"><button id="play">Play</button><button id="early">First pulse</button><button id="peak">Strong pulse</button></div>
+<div class="buttons"><label for="mode">Run</label><select id="mode"><option value="native">17 cells · aligned</option><option value="large">41 cells · aligned</option><option value="linear">17 cells · linear</option><option value="offset">17 cells · 90° offset</option></select></div></div>
+<input id="time" aria-label="Model time" type="range" min="0" max="240" value="165">
+<div class="row"><output id="stamp"></output><small>12 model units &nbsp; / &nbsp; Δt 0.05</small></div>
+<div class="grid">
+<article class="dark">
+<div class="row"><small>Central cell &nbsp; / &nbsp; Negative x tip</small><span class="mono" id="word"></span></div>
+<svg id="loop" viewBox="0 0 460 300" role="img" aria-label="Cross-chamber current around four tiles"></svg>
+<div class="row"><h2 id="answer"></h2><button id="reflect">Reflect inputs</button></div>
+<p class="caption">Each arrow follows a physical edge current. Teal follows the positive circuit and orange runs against it. Values are in millionths of launch power per model time.</p>
+</article>
+<article><small>Choose four inputs</small><h2 id="score"></h2>
+<p class="caption">Read odd when all four currents agree in direction above the resolution floor. Each button shows the input and its directed winding. A dash means no directed loop.</p>
+<div id="atlas"></div>
+<div class="box"><p id="explain"></p></div></article></div>
+<section class="dark"><div class="row"><small>Selected word &nbsp; / &nbsp; Sum around the square</small><output id="net" style="color:#fff"></output></div>
+<svg id="chart" viewBox="0 0 900 166" role="img" aria-label="Oriented current sum versus time"></svg>
+<p class="caption" id="windows"></p></section>
+<div class="split">
+<article><small>Test 01 &nbsp; / &nbsp; Observation time</small><h2>Is there a natural tick?</h2>
+<p>The first interval when every odd input drives a directed loop depends on how weak a current the detector accepts. Aligned input, 17 cells.</p>
+<table><thead><tr><th>Current floor</th><th>Start</th><th>End</th></tr></thead><tbody id="pulse"></tbody></table>
+<p class="caption">Times come from a finer scan through 2.5. Even words never form a directed loop in this aligned experiment. Silence alone cannot announce an even answer.</p></article>
+<article><small>Test 02 &nbsp; / &nbsp; Synchronization</small><h2>Shift the second pair</h2>
+<p>Correct answers out of 16 at time 8.25, by initial phase offset in degrees. Orange marks a partial failure.</p>
+<div id="scores"></div>
+<p class="caption">This time maximizes the weakest directed edge for aligned inputs on the 17-cell grid. Its success at 90° lasts only one sample near this peak. The signed sum can be nonzero even for an even word at that offset.</p></article></div>
+<div class="split"><article><small>Test 03 &nbsp; / &nbsp; Clock comparison</small><h2>Thirteen clocks at site 13</h2>
+<p id="probe"></p><svg id="bars" viewBox="0 0 465 325" role="img" aria-label="Clock deficits by marked contact"></svg>
+<p class="caption">Every clock has its own vacuum calibration. Positive values mean slower ticks. Clocks use the selected word on the aligned 17-cell run at time 10.</p></article>
+<article><small>Test 04 &nbsp; / &nbsp; Causality and gravity</small><h2>Remove the four links</h2>
+<p>Compare the first successful sample with all four square couplings removed. Other paths remain open.</p>
+<table><thead><tr><th>Read</th><th>Intact</th><th>Removed</th></tr></thead><tbody id="cuts"></tbody></table>
+<p class="caption">The center and the downstream pair still distinguish parity. The loop reports an answer that also travels by other routes.</p>
+<h3>Does direction act like mass?</h3>
+<p>Compare the energy of the two groups defined by their winding at 8.25. Their total energy and energy dipole agree. Their quadrupole, a measure of how energy spreads along two perpendicular axes, changes sign.</p>
+<table><thead><tr><th>Time</th><th>Quadrupole difference</th></tr></thead><tbody id="gravity"></tbody></table>
+<p class="caption">Linear waves also produce this directional pattern. The experiment establishes neither a gravitational force nor a shared clock rate.</p></article></div>
+<footer>GFD · 16 subchannels × 4 faces per chamber · 132 complex amplitudes per cell · Saved trajectories in model units · Directed current floor 10⁻¹⁰ · The diagram shows connectivity around the octahedral tip.</footer>
+</main><script src="square22_data.js"></script>
+<script src="timing22_data.js"></script>
+<script src="square22_view.js"></script></body></html>

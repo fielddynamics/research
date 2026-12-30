@@ -1,0 +1,93 @@
+{
+  "sectors": {
+    "dimensions": [
+      65,
+      67
+    ],
+    "trials": 24,
+    "maxError": 8.846205314444966e-16
+  },
+  "signed": {
+    "1": {
+      "power": 6.0,
+      "mu": 5.5009523809523815,
+      "residual": 1.0917725710690738,
+      "normalized": 0.4457142857142858,
+      "maxEdge": 0.0,
+      "maxDivergence": 0.0,
+      "netAB": 0.0,
+      "muA": "128/21",
+      "muB": "31/6",
+      "exactMu": "2888/525",
+      "exactNorm": "78/175"
+    },
+    "49/10": {
+      "power": 6.0,
+      "mu": 7.766666666666668,
+      "residual": 2.175583928816829e-15,
+      "normalized": 8.881784197001252e-16,
+      "maxEdge": 0.0,
+      "maxDivergence": 0.0,
+      "netAB": 0.0,
+      "muA": "233/30",
+      "muB": "233/30",
+      "exactMu": "233/30",
+      "exactNorm": "0"
+    }
+  },
+  "mixtures": [
+    {
+      "power": 6.0,
+      "mu": 1.6666666666666667,
+      "residual": 0.8164965809277263,
+      "normalized": 0.3333333333333335,
+      "maxEdge": 0.0,
+      "maxDivergence": 0.0,
+      "netAB": 0.0,
+      "g": 1,
+      "phase": "1",
+      "muEven": 1.3333333333333333,
+      "muOdd": 2
+    },
+    {
+      "power": 6.0,
+      "mu": 1.6666666666666667,
+      "residual": 0.816496580927726,
+      "normalized": 0.33333333333333337,
+      "maxEdge": 0.1767766952966369,
+      "maxDivergence": 0.0,
+      "netAB": 0.0,
+      "g": 1,
+      "phase": "1j",
+      "muEven": 1.3333333333333333,
+      "muOdd": 2
+    },
+    {
+      "power": 6.0,
+      "mu": 2.0,
+      "residual": 4.70209270023098e-16,
+      "normalized": 1.919621306471907e-16,
+      "maxEdge": 0.0,
+      "maxDivergence": 0.0,
+      "netAB": 0.0,
+      "g": 3,
+      "phase": "1",
+      "muEven": 2.0,
+      "muOdd": 2
+    },
+    {
+      "power": 6.0,
+      "mu": 2.0,
+      "residual": 3.078242246215395e-16,
+      "normalized": 1.2566871346510768e-16,
+      "maxEdge": 0.1767766952966369,
+      "maxDivergence": 0.0,
+      "netAB": 0.0,
+      "g": 3,
+      "phase": "1j",
+      "muEven": 2.0,
+      "muOdd": 2
+    }
+  ],
+  "signedThreshold": 4.727922061357857
+}

@@ -1,0 +1,79 @@
+{
+  "power": 6,
+  "g": 1,
+  "projectedNorm2": [
+    48,
+    78,
+    0
+  ],
+  "trials": {
+    "visible": {
+      "omega": 1.3333333333333333,
+      "amplitudes": [
+        0.25,
+        0.1767766952966369,
+        0
+      ],
+      "rayPeriod": 9.424777960769378,
+      "readPeriod": 9.424777960769378,
+      "readConstant": false,
+      "currentAmplitude": 0.1767766952966369,
+      "powerModulation": 0.0,
+      "rayDistanceAtReadPeriod": 1.2246467991473527e-16,
+      "maxIntegrationError": 1.2244885338202253e-11
+    },
+    "hidden": {
+      "omega": 1.3333333333333333,
+      "amplitudes": [
+        0.25,
+        0,
+        0.4330127018922193
+      ],
+      "rayPeriod": 1.7135959928671598,
+      "readPeriod": null,
+      "readConstant": true,
+      "currentAmplitude": 0.0,
+      "powerModulation": 0.0,
+      "rayDistanceAtReadPeriod": null,
+      "maxIntegrationError": 3.043383594198443e-11
+    },
+    "quasiperiodic": {
+      "omega": 1.2564773689376678,
+      "amplitudes": [
+        0.20412414523193154,
+        0.14433756729740646,
+        0.35355339059327373
+      ],
+      "rayPeriod": null,
+      "readPeriod": 8.450563634091784,
+      "readConstant": false,
+      "currentAmplitude": 0.11785113019775795,
+      "powerModulation": 0.10206207261596575,
+      "rayDistanceAtReadPeriod": 0.10300782422439274,
+      "maxIntegrationError": 2.1364913677529727e-11
+    }
+  },
+  "walk": {
+    "original": {
+      "tiles": 64,
+      "fullAt": 332,
+      "zeroHits": 121,
+      "meanShare": "511/31872",
+      "lastVertex": 2
+    },
+    "reversed": {
+      "tiles": 64,
+      "fullAt": 330,
+      "zeroHits": 139,
+      "meanShare": "13/996",
+      "lastVertex": 2
+    },
+    "sorted": {
+      "tiles": 43,
+      "fullAt": null,
+      "zeroHits": 102,
+      "meanShare": "137/10624",
+      "lastVertex": 2
+    }
+  }
+}

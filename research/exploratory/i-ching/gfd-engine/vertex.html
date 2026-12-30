@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading the cube with π · GFD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ea;color:#152e39;font:16px/1.55 system-ui,sans-serif;--ink:#112e39;--teal:#096758;--rust:#a24421}main{width:min(1120px,94%);margin:auto;padding:42px 0}header{max-width:800px;padding:0 6px 20px}h1,h2{font:normal clamp(34px,4vw,49px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:14px 0}h1{font-size:clamp(43px,6vw,73px)}h3{font-size:19px}p{margin:12px 0}header p{font-size:18px}small,label,.kicker{color:var(--teal);font:700 12px/1.5 system-ui;letter-spacing:.08em;text-transform:uppercase}section{margin:14px 0;padding:clamp(18px,3vw,36px);border:1px solid #d7d9d0;background:#fffefa;border-radius:19px}button,select{border-radius:8px;border:1px solid #b7c6bf;background:white;color:inherit;padding:10px 14px;font:600 15px system-ui;cursor:pointer}button:hover,button[aria-pressed=true]{color:white;background:var(--teal)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e39532}input{accent-color:var(--teal);width:100%;margin:12px 0}.tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:14px 0}.columns{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center}.columns>*{min-width:0}.dark{background:var(--ink);color:#f8f7f0;padding:15px;border-radius:14px}.dark small{color:#a6e2cc}svg{display:block;width:100%}figure{margin:0}figcaption,.sub,footer{font-size:14px;color:#49616b}figcaption{text-align:center}code,output,.mono{font:16px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}#digits{font-size:clamp(15px,2vw,20px);background:#e6f0e9;padding:9px 12px;border-radius:8px;display:block}mark{padding:2px;color:white;background:#ba501e;border-radius:4px}#equation{font-size:23px;margin-top:8px}#pair{display:flex;align-items:center;gap:16px;margin:15px 0}#pair svg{width:58px;flex-shrink:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:8px}.stats div,.value{padding:11px;background:#eef3ee;border-radius:8px;min-width:0}.stats b{font:500 23px Georgia,serif;display:block}.stats small{letter-spacing:0;font-size:11px}.value{margin-top:14px}#matrix{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-width:419px;margin:auto}#matrix span{display:grid;place-items:center;aspect-ratio:1;border-radius:6px;font:14px ui-monospace,monospace}#matrix .off{background:#f1f0eb;color:#aeada5}#matrix .zero{background:#e2e8e3;color:#536662}#matrix .pos{background:#147766;color:white}#matrix .neg{background:#ac4725;color:white}#matrix .now{outline:3px solid #162d37;z-index:1}a{color:var(--teal)}.bars{display:flex;height:190px;align-items:stretch;padding:0 8px;background:linear-gradient(#fffefa 49.7%,#b6bfb9 49.7% 50.3%,#fffefa 50.3%)}.bar{flex:1;position:relative;text-align:center}.bar em{display:block;position:absolute;left:14%;width:72%;border-radius:4px}.bar b{position:absolute;left:0;width:100%;font:14px monospace}.letters{display:flex;padding:0 8px}.letters span{text-align:center;flex:1;color:#587078;font-size:13px}.band{padding:17px 20px;border-left:4px solid #b75226;background:#f7efe4;border-radius:4px;margin:16px 0}.note{max-width:78ch}details{margin-top:16px}summary{cursor:pointer;font-weight:600}footer{padding:15px 5px}@media(max-width:780px){.columns{grid-template-columns:1fr;gap:20px}main{padding:19px 0}button,select{padding:10px;font-size:14px}.stats b{font-size:20px}.stats div{padding:8px}.stats small{font-size:10px}#matrix{gap:3px}#matrix span{font-size:12px}.dark{padding:8px}}
+</style>
+<main>
+<header><div class="kicker">GFD &nbsp; / &nbsp; Vertex study &nbsp; · &nbsp; 09</div>
+<h1>Reading the cube with π</h1>
+<p>Eight trigrams fit into three bits. Read π in base eight, add one digit at a time, and pair consecutive vertices to make a hexagram. The next question is how much of that information a Hadamard cell preserves.</p></header>
+<section class="columns">
+<div>
+<small>01 &nbsp; / &nbsp; Octal walk</small><h2>Where does the next digit take us?</h2>
+<div class="tools"><button id="add">Add modulo 8</button><button id="xor">XOR control</button></div>
+<output id="digits"></output><div id="equation" class="mono"></div>
+<div id="pair"><svg viewBox="0 0 54 71" id="lines" role="img" aria-label="Hexagram from the two vertices"></svg><div id="record"></div></div>
+<label for="step" id="position">Step</label><input type="range" value="2" id="step" min="1" max="332">
+<div class="tools"><button id="back" aria-label="Previous digit">←</button><button id="next" aria-label="Next digit">→</button><button data-n="1">First</button><button data-n="15">15</button><button data-n="156">156</button><button data-n="192">192</button><button data-n="209">209</button><button data-n="332">332</button></div>
+<p class="sub" id="walknote"></p>
+</div>
+<figure><div class="dark"><svg id="cube" viewBox="0 0 442 360" role="img" aria-label="Trigram cube with preceding and current vertices"></svg></div><figcaption>Previous vertex in gold. New vertex in mint. Solid and broken lines are read from the bottom with weights 4, 2 and 1.</figcaption>
+<div class="stats"><div><small>Pairs seen</small><b id="seen"></b></div><div><small>Signed pairs</small><b id="active"></b></div><div><small>Rank so far</small><b id="rank"></b></div></div></figure></section>
+<section class="columns">
+<div><small>Two closure tests</small><h2>What finishes first?</h2>
+<p>Each of the eight triangular faces records its three corner visits. Once all three are present, its centre activates. After all 32 lights turn on, the face tracker starts over. The hexagram tracker keeps every distinct ordered pair.</p>
+<div class="tools"><button data-n="15">First 32 lights</button><button data-n="270">Twelfth cycle</button><button data-n="332">Last new pair</button></div></div>
+<figure><svg id="faces" viewBox="0 0 440 184" role="img" aria-label="Eight faces with three corners and a central activation"></svg>
+<figcaption>Faces are named for the opposite vertex in each tetrahedron. A triangle lights up when all three corners have appeared.</figcaption>
+<div class="stats"><div><small>Lights</small><b id="lights"></b></div><div><small>Cycles done</small><b id="cycles"></b></div><div><small>Pairs seen</small><b id="pairs"></b></div></div></figure>
+</section>
+<section class="columns"><figure>
+<div id="matrix"></div><figcaption>Starting vertex by row, digit by column. Unseen pairs are blank. Green and orange show opposite Pascal signs. A dot marks a zero sign.</figcaption>
+</figure><div>
+<small>02 &nbsp; / &nbsp; What the walk measures</small><h2>The digit leaves out the start</h2>
+<p>Every digit column sums to zero when all starts are combined. Keeping the starts separate reveals five independent signed patterns under octal addition. XOR gives only two.</p>
+<div id="coverage" class="value"></div>
+<p>Rank here counts independent columns for which all eight starts have appeared. It measures the patterns available for a later combination. The actual frequencies in π are a separate test.</p>
+<div class="tools"><button data-n="208">Before rank 5</button><button data-n="209">At rank 5</button><button data-n="332">Full octal walk</button></div>
+</div></section>
+<section class="columns"><div>
+<small>03 &nbsp; / &nbsp; Engine experiment</small><h2>The missing sign</h2>
+<p>Six routes give only five independent vertex readings. Try three combinations that give exactly the same vertex weights. Can a detector distinguish them?</p>
+<label for="mix">Route combination</label>
+<div class="tools"><select id="mix"><option value="0">1456 alone</option><option value="1">1456 + alternating signs</option><option value="0.3333333333333333">1456 + one third of the signs</option></select></div>
+<output id="tap" class="value" style="display:block"></output>
+<p class="sub">Each route sets three ports in an independent four-cell simulation. The traces below use the real part of the far-cell base amplitude. The ratio uses both real and imaginary parts at time 4.</p>
+</div>
+<figure><svg id="traces" viewBox="0 0 435 242" role="img" aria-label="Signed base amplitude and reference over time"></svg>
+<figcaption>Measured combination in green and reference 012 in orange dashes. The vertical range stays fixed.</figcaption>
+<div class="stats"><div><small>Signed ratio</small><b id="ratio"></b></div><div><small>Power ratio</small><b id="power"></b></div><div><small>Joint rank</small><b>6 / 6</b></div></div></figure>
+</section>
+<section>
+<div class="columns"><div><small>04 &nbsp; / &nbsp; Selection test</small><h2>Does the walk supply BBP?</h2>
+<p>Run the same digits from all eight starts in parallel. For every digit, add its signed column to the six child readings. Compare the first 332 digits of π with deliberately chosen counts.</p>
+<div class="tools"><button id="natural">π counts</button><button id="designed">Designed counts</button><button id="equal">Equal counts</button></div>
+<output id="counts"></output></div>
+<figure><div id="bars" class="bars"></div><div class="letters" id="letters"></div><figcaption>Weight by trigram label · vertical scale ±24</figcaption>
+<p id="conclusion" class="value"></p></figure></div>
+<div class="band"><b>What was seven?</b> The base-16, period-eight formula family in the research has seven basis constants. With the two parent slots silent and total weight zero, π is the only one of those seven obtainable alone. The allowed mixtures still span five dimensions.</div>
+<details><summary>How this test works</summary>
+<p class="note">The BBP digit extractor computes the hexadecimal digits using integer remainders and a tail bound. Each group of three hex digits gives twelve bits, or four octal digits. This supplies the walk. A digit alone is an increment. To know which vertex it reaches you also need the current vertex.</p>
+<p class="note">For each pair, combine the lower and upper bits into three digits 2aᵢ + bᵢ and append their XOR. The permutation sign is zero if any digit repeats. A chain with consecutive equal ports would backtrack. These records are masked in the signed register. Digits choose addresses here, with no claim that the Hamiltonian itself follows the walk.</p>
+<p class="note">The controls use the same digit sequence with XOR or use designed frequencies. The engine comparison runs separate, phase-referenced trials. This notebook does not infer a historical π code or an autonomous digit generator.</p></details></section>
+<footer>GFD Field Lab · local numerical experiment. See the joint study for proofs, verification logs and definitions. &nbsp; <a href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/BOOK_OF_CHANGES_AND_PI.md">Book of Changes and π</a></footer>
+</main>
+<script src="engine.js"></script>
+<script src="memory.js"></script>
+<script src="circulation.js"></script>
+<script src="core_lab.js"></script>
+<script src="core_clock.js"></script>
+<script src="vertex.js"></script>
+</html>

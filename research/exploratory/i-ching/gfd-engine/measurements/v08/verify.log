@@ -1,0 +1,509 @@
+Building offline app and running solver, renderer and integration tests
+PASS Hadamard frame and solid intersection
+PASS Walsh inverse, prefix powers and signed return on all 15 basis states
+PASS Exact signed transfer at pi/4 and reverse evolution
+PASS Hermiticity and local conservation across all sizes
+PASS Pairs transfer probability only when coupled and source-to-origin cubic moment matches W
+PASS Nonlinear TIME-bias current slopes, symmetry controls and reversibility
+PASS Session round-trip and invalid state rejection
+7 test groups passed
+PASS DOP853 sample error 2.491851991965182e-13
+PASS norm drift 1.5987211554602254e-14
+PASS energy drift 4.973799150320701e-14
+PASS nonlinear checkpoint resumes the same trajectory
+PASS nonlinear reversal 1.4258674845166498e-15
+PASS norm drift 5.471179065352771e-13
+PASS energy drift 4.837374945054762e-11
+PASS near capacity subdivision error 8.455008481222888e-13
+PASS near capacity reversal 1.6978576926830134e-12
+PASS unresolved near-capacity trajectory rolls back
+17 cells, g = omega = 0 ms per 0.1 step 7.15
+PASS norm drift 5.329070518200751e-15
+PASS energy drift 1.5987211554602254e-14
+PASS 17-cell reversal 2.3479724158959924e-16
+17 cells, g = omega = 1 ms per 0.1 step 92.17
+PASS norm drift 1.7763568394002505e-14
+PASS energy drift 3.552713678800501e-15
+PASS 17-cell reversal 2.0468241388832006e-15
+PASS norm drift 8.117950756059145e-13
+PASS energy drift 1.035971308738226e-11
+PASS two-cell reversal at maximum settings 3.9751091191078357e-13
+PASS malformed configurations, snapshots and durations rejected, legacy return restored
+Renderer checks passed
+PASS direct midplane clipping, rank 13, W compression, 24 permutations and zero coupling on all ports
+PASS zero-mean child pair distinguishes the two lifts at first order
+PASS reciprocal directed links and cell-wise current balance on both 17-cell clusters
+PASS v1 migration, explicit v2 settings and invalid port rejection
+Interface matrices, picking, phases and signed flux passed
+PASS ten built-in checks, CLI samples, direct resume, output protection and invalid inputs
+PASS state copies, history selection, cell-0 flux and conservation guards
+[
+  {
+    "name": "Hadamard return",
+    "error": 1.0864758323975163e-15,
+    "tolerance": 1e-10,
+    "passed": true
+  },
+  {
+    "name": "Signed transfer",
+    "error": 2.220446049250313e-16,
+    "tolerance": 1e-10,
+    "passed": true
+  },
+  {
+    "name": "Recursive read",
+    "error": 1.7763568394002505e-15,
+    "tolerance": 1e-10,
+    "passed": true
+  },
+  {
+    "name": "Four-port transport",
+    "error": 6.458907020334692e-11,
+    "tolerance": 1e-7,
+    "passed": true
+  },
+  {
+    "name": "Signed excitation",
+    "error": 6.105066674422233e-9,
+    "tolerance": 1e-7,
+    "passed": true
+  },
+  {
+    "name": "TIME current",
+    "error": 1.3294930884281615e-9,
+    "tolerance": 1e-7,
+    "passed": true
+  },
+  {
+    "name": "Resolved transfer",
+    "error": 3.582914520627867e-11,
+    "tolerance": 1e-7,
+    "passed": true
+  },
+  {
+    "name": "Signed channel",
+    "error": 7.654332723205926e-11,
+    "tolerance": 1e-7,
+    "passed": true
+  },
+  {
+    "name": "Received circulation",
+    "error": 3.54745537389789e-8,
+    "tolerance": 1e-7,
+    "passed": true
+  },
+  {
+    "name": "TIME phase reversal",
+    "error": 2.239428073536054e-8,
+    "tolerance": 1e-7,
+    "passed": true
+  }
+]
+PASS source–probe linear null, interference, zero hopping
+PASS source–probe distances, tetrahedral relabeling, boundary sensitivity
+PASS source 1 shift max change on halving probe 1.3836998387362076e-11 and timestep 4.221954369768542e-12
+PASS source 1 accel max change on halving probe 1.223943689454554e-10 and timestep 6.512137096931214e-11
+PASS source 5 shift max change on halving probe 1.3146676593013743e-10 and timestep 1.4842973746164218e-13
+PASS source 5 accel max change on halving probe 9.870142543199695e-9 and timestep 2.5430006272411307e-12
+Field probes, projection and clock checks passed.
+Autonomy passed · all 24 permutations, parent projection, signed power, hidden currents
+PASS zero source effects with linear memory and disconnected cells
+retained max change on halving RK step 1.83234157014045e-12
+uniform max change on halving RK step 1.427731061631396e-12
+all max change on halving RK step 1.890556409881762e-12
+feedback max change on halving RK step 2.5748570756014416e-12
+field max change on halving RK step 1.5403098935218296e-11
+control max change on halving RK step 6.787662445995046e-12
+memory max change on halving RK step 3.8599857754562095e-9
+PASS nonlinear response, phase sensitivity, rotation, boundary and timestep controls
+Parent observation rank lower bounds [ 36, 68, 98, 114, 122, 125 ] · dark dimension 7 · stacked current rank 5
+PASS quotient · exact rank and kernel, seven-mode polarization, both signed witnesses
+PASS compact launch codes [ 36, 41, 43 ] parents, mean currents, transient currents, rejection and reversal
+PASS compact launch codes [ 72, 82, 86 ] parents, mean currents, transient currents, rejection and reversal
+PASS compact launch codes [ 72, 78, 78 ] parents, mean currents, transient currents, rejection and reversal
+PASS both omitted Pascal signs recover transient current in general model
+interface kappa max_outside_power max_site_difference max_parent_norm_difference max_signal_error max_inversion_error
+uniform 0 8.44126e-31 3.81639e-17 3.04527e-16 6.66134e-16 8.03155e-16
+uniform 0.25 0.000378422 0.0000405438 2.71857e-16 0.000970921 0.00305898
+uniform 0.5 0.00150891 0.000160820 2.97987e-16 0.00387124 0.0122009
+uniform 1 0.00596476 0.000622094 3.08467e-16 0.0152856 0.0482604
+resolved 0 8.44126e-31 3.81639e-17 3.04527e-16 6.66134e-16 8.03155e-16
+resolved 0.25 0.00413053 0.0000735299 0.0120174 0.00804497 0.0128653
+resolved 0.5 0.0163098 0.000287375 0.0239991 0.0314830 0.0503215
+resolved 1 0.0620054 0.00104927 0.0477144 0.115563 0.184329
+PASS hidden cube for generic complex state at three depth-term settings, powers, loop signs, reload and six live trials
+PASS octa 0 Three modes and eight samples 17 samples solver
+PASS octa 1 Mirrored I Ching paths 4 samples solver
+PASS octa 2 From path flow to π 12 samples solver
+PASS folded 0 Four hidden coordinates 129 samples solver
+PASS folded 1 Circulation and reversal 129 samples solver
+PASS folded 2 Pascal signs and base correction 129 samples solver
+PASS folded 3 Transmission to an empty cell 201 samples solver
+PASS folded 4 Nonlinear leakage 121 samples solver
+PASS folded 5 Open all four ports 101 samples solver
+PASS effective 0 Single cube · parent history 61 samples solver
+PASS effective 1 Resolved pair · parent history 61 samples solver
+PASS effective 2 Uniform pair · parent history 61 samples solver
+PASS realization 0 Single cube · general launch 81 samples solver
+PASS realization 1 Resolved pair · general launch 81 samples solver
+PASS realization 2 Uniform pair · general launch 81 samples solver
+PASS realization 3 Vacancy law · when hidden signs return 81 samples solver
+PASS quotient 0 Five coordinates for eight currents 73 samples solver
+PASS quotient 1 When the Pascal sign returns 121 samples solver
+PASS memory 0 Pair · predict from parent history 61 samples solver
+PASS memory 1 Pair · signed child input 61 samples solver
+PASS inertia 0 Resolved · inertia 10 samples inertia.py
+PASS inertia 1 Uniform · inertia 10 samples inertia.py
+PASS circulation 0 Hidden stationary current 121 samples solver
+PASS circulation 1 Opening the second cube 121 samples solver
+PASS autonomy 0 Does signed power pick TIME? 121 samples solver
+PASS autonomy 1 Move the hidden child pattern 121 samples solver
+PASS feedback 0 Linear memory control 41 samples solver
+PASS feedback 1 Nonlinear response 41 samples solver
+PASS register 0 Six lines and the Yang Hui triangle 7 samples solver
+PASS mass 0 Mass versus coupling 10 samples solver
+PASS mass 1 Orthogonal input 161 samples solver
+PASS mass 2 Scalar origin 161 samples solver
+PASS mass 3 Equal tiles 161 samples solver
+PASS mass 4 TetB contrast 161 samples solver
+PASS mass 5 Prepared eigenmode 161 samples solver
+PASS light 0 Resolved · crossing 33 samples spectral.py
+PASS light 1 Resolved · near Γ 22 samples spectral.py
+PASS light 2 Uniform · crossing 33 samples spectral.py
+PASS light 3 Uniform · near Γ 22 samples spectral.py
+PASS spin 0 Resolved · Berry phase 12 samples spectral.py
+PASS spin 1 Uniform · Berry phase 12 samples spectral.py
+PASS gravity 0 Linear control 41 samples solver
+PASS gravity 1 Near source · √3 41 samples solver
+PASS gravity 2 Outer source · √8 41 samples solver
+PASS gravity 3 Distance scaling 41 samples solver
+PASS gauge 0 Gauge change vs state change 121 samples solver
+PASS gauge 1 Reverse the imposed phase 121 samples solver
+PASS gauge 2 Energy slope and current 73 samples solver
+PASS closure 0 Child detail and projection 121 samples solver
+PASS closure 1 Does closure select κ? 25 samples solver
+PASS closure 2 TIME clock · ω = 0 7 samples solver
+PASS closure 3 TIME clock · ω = 1 7 samples solver
+PASS cell nonlinear parent minimum 130
+PASS cell parent ranks [36, 68, 98, 114, 122, 125, 125] hidden dimensions at 1 and 5 [1, 6] with means 130 with transients [116, 131, 132] mixed launch 43
+PASS uniform nonlinear parent minimum 260
+PASS uniform parent ranks [72, 136, 196, 228, 244, 250, 250] hidden dimensions at 1 and 5 [2, 12] with means 260 with transients [232, 262, 264] mixed launch 86
+PASS resolved nonlinear parent minimum 264
+PASS resolved parent ranks [72, 136, 198, 232, 252, 256, 258, 258] hidden dimensions at 1 and 5 [0, 6] with means 264 with transients [232, 264] mixed launch 78
+Reduction 1 resolved 0
+  52 energies, closest gap 0.0007268, smallest retained singular value 0.01349
+  ranks (125, 130, 132), hidden stationary A0 current 0.31554222, mixed Pascal initial 1.11803399
+PASS compact launch, 43 amplitudes, worst error 1.57e-14, sign reversal changes a loop by 0.2721
+  parent  projector 4.42e-14, field 7.16e-14, parent 5.31e-14, loops 1.88e-14, mean 4.52e-15, detail 1.73e-15
+  local launch, B0 mean, original 0.1, parent -3.32373578449e-31
+  mean    projector 4.4e-14, field 1.76e-13, parent 5.31e-14, loops 2.96e-14, mean 2.79e-14, detail 1.75e-13
+  instant projector 1.06e-13, field 2.05e-13, parent 5.32e-14, loops 7.2e-14, mean 2.79e-14, detail 2.04e-13
+PASS all parent amplitudes, all loops, eight launches, complete spectral means
+Reduction 2 uniform 0
+  156 energies, closest gap 7.197e-06, smallest retained singular value 0.01336
+  ranks (250, 260, 264), hidden stationary A0 current 0.31554222, mixed Pascal initial 1.11803399
+PASS compact launch, 86 amplitudes, worst error 2e-14, sign reversal changes a loop by 0.1725
+  parent  projector 9.88e-14, field 1.43e-13, parent 8.18e-14, loops 3.19e-14, mean 1.85e-12, detail 2e-15
+  local launch, B0 mean, original 0.1, parent 3.69464440832e-30
+  mean    projector 9.9e-14, field 2.06e-13, parent 8.18e-14, loops 5.85e-14, mean 1.85e-12, detail 2.02e-13
+  instant projector 2.99e-13, field 2.76e-13, parent 8.18e-14, loops 1.03e-13, mean 1.85e-12, detail 2.76e-13
+PASS all parent amplitudes, all loops, eight launches, complete spectral means
+Reduction 2 uniform 1
+  156 energies, closest gap 7.197e-06, smallest retained singular value 0.01336
+  ranks (250, 260, 264), hidden stationary A0 current 0.31554222, mixed Pascal initial 1.11803399
+PASS compact launch, 86 amplitudes, worst error 1.66e-14, sign reversal changes a loop by 0.1725
+  parent  projector 8.66e-14, field 1.38e-13, parent 5.94e-14, loops 3.39e-14, mean 1.33e-12, detail 1.97e-15
+  local launch, B0 mean, original 0.1, parent 1.65004247639e-30
+  mean    projector 9.04e-14, field 3.19e-13, parent 5.94e-14, loops 6.08e-14, mean 1.33e-12, detail 3.17e-13
+  instant projector 2.53e-13, field 3.55e-13, parent 5.94e-14, loops 1.48e-13, mean 1.33e-12, detail 3.53e-13
+PASS all parent amplitudes, all loops, eight launches, complete spectral means
+Reduction 2 uniform 2
+  156 energies, closest gap 7.197e-06, smallest retained singular value 0.01336
+  ranks (250, 260, 264), hidden stationary A0 current 0.31554222, mixed Pascal initial 1.11803399
+PASS compact launch, 86 amplitudes, worst error 2.63e-14, sign reversal changes a loop by 0.1725
+  parent  projector 8.74e-14, field 1.29e-13, parent 7.7e-14, loops 2.69e-14, mean 2.95e-12, detail 1.87e-15
+  local launch, B0 mean, original 0.1, parent 1.21414387923e-30
+  mean    projector 8.98e-14, field 2.72e-13, parent 7.7e-14, loops 6.05e-14, mean 2.95e-12, detail 2.7e-13
+  instant projector 3.12e-13, field 3.62e-13, parent 7.7e-14, loops 1.77e-13, mean 2.95e-12, detail 3.62e-13
+PASS all parent amplitudes, all loops, eight launches, complete spectral means
+Reduction 2 uniform 3
+  156 energies, closest gap 7.197e-06, smallest retained singular value 0.01336
+  ranks (250, 260, 264), hidden stationary A0 current 0.31554222, mixed Pascal initial 1.11803399
+PASS compact launch, 86 amplitudes, worst error 2.1e-14, sign reversal changes a loop by 0.1725
+  parent  projector 9.65e-14, field 1.42e-13, parent 9.28e-14, loops 3.22e-14, mean 7.88e-13, detail 1.9e-15
+  local launch, B0 mean, original 0.1, parent -1.28031165974e-31
+  mean    projector 9.67e-14, field 1.94e-13, parent 9.28e-14, loops 5.55e-14, mean 7.89e-13, detail 1.92e-13
+  instant projector 3.53e-13, field 2.75e-13, parent 9.28e-14, loops 1.2e-13, mean 7.89e-13, detail 2.74e-13
+PASS all parent amplitudes, all loops, eight launches, complete spectral means
+Reduction 2 resolved 0
+  172 energies, closest gap 3.004e-05, smallest retained singular value 0.001752
+  ranks (258, 264, 264), hidden stationary A0 current 0.31491833, mixed Pascal initial 1.11803399
+PASS compact launch, 78 amplitudes, worst error 2.12e-14, sign reversal changes a loop by 0.1633
+  parent  projector 2.05e-13, field 1.31e-13, parent 6.38e-14, loops 6.46e-14, mean 6.14e-14, detail 1.92e-15
+  local launch, B0 mean, original 0.0189842748755, parent 0.0189842748755
+  local launch, hidden power 0.201398601, max mean discrepancy 6.09581829e-15
+  mean    projector 8.76e-14, field 3.33e-13, parent 6.37e-14, loops 1.32e-13, mean 6.15e-14, detail 3.35e-13
+  instant projector 8.76e-14, field 3.33e-13, parent 6.38e-14, loops 1.31e-13, mean 6.15e-14, detail 3.35e-13
+PASS all parent amplitudes, all loops, eight launches, complete spectral means
+Reduction 2 resolved 1
+  172 energies, closest gap 3.004e-05, smallest retained singular value 0.001752
+  ranks (258, 264, 264), hidden stationary A0 current 0.11554344, mixed Pascal initial 1.11803399
+PASS compact launch, 78 amplitudes, worst error 2.1e-14, sign reversal changes a loop by 0.2029
+  parent  projector 2.74e-13, field 1.66e-13, parent 6.83e-14, loops 3.29e-14, mean 1.76e-14, detail 2e-15
+  local launch, B0 mean, original 0.0575424575425, parent -6.04944036322e-16
+  local launch, hidden power 0.517882118, max mean discrepancy 0.0575424575
+  mean    projector 8.99e-14, field 1.77e-13, parent 6.85e-14, loops 1.35e-13, mean 5.97e-14, detail 2.27e-13
+  instant projector 8.99e-14, field 1.77e-13, parent 6.85e-14, loops 1.35e-13, mean 5.94e-14, detail 2.27e-13
+PASS all parent amplitudes, all loops, eight launches, complete spectral means
+Reduction 2 resolved 2
+  172 energies, closest gap 3.004e-05, smallest retained singular value 0.001752
+  ranks (258, 264, 264), hidden stationary A0 current 0.11554344, mixed Pascal initial 1.11803399
+PASS compact launch, 78 amplitudes, worst error 2.63e-14, sign reversal changes a loop by 0.1514
+  parent  projector 2.1e-13, field 1.56e-13, parent 7.51e-14, loops 2.91e-14, mean 1.97e-14, detail 2e-15
+  local launch, B0 mean, original 0.0488456772057, parent 0.010484038844
+  local launch, hidden power 0.402797203, max mean discrepancy 0.0906729634
+  mean    projector 8.54e-14, field 2.44e-13, parent 7.5e-14, loops 1.3e-13, mean 5.02e-14, detail 2.63e-13
+  instant projector 8.54e-14, field 2.44e-13, parent 7.5e-14, loops 1.3e-13, mean 5.01e-14, detail 2.63e-13
+PASS all parent amplitudes, all loops, eight launches, complete spectral means
+Reduction 2 resolved 3
+  172 energies, closest gap 3.004e-05, smallest retained singular value 0.001752
+  ranks (258, 264, 264), hidden stationary A0 current 0.11554344, mixed Pascal initial 1.11803399
+PASS compact launch, 78 amplitudes, worst error 2.44e-14, sign reversal changes a loop by 0.2644
+  parent  projector 1.97e-13, field 1.34e-13, parent 6.27e-14, loops 2.19e-14, mean 3.35e-14, detail 1.92e-15
+  local launch, B0 mean, original -0.0416379005004, parent -0.00327626213875
+  local launch, hidden power 0.7000999, max mean discrepancy 0.0906729634
+  loop 3, original -0.0949632613457, parent -0.00429029794547
+  loop 5, original 0.0159045570421, parent -0.00327626213875
+  mean    projector 8.05e-14, field 2.48e-13, parent 6.27e-14, loops 1.33e-13, mean 4.01e-14, detail 2.59e-13
+  instant projector 8.05e-14, field 2.48e-13, parent 6.27e-14, loops 1.33e-13, mean 4.01e-14, detail 2.59e-13
+PASS all parent amplitudes, all loops, eight launches, complete spectral means
+PASS contact parent solver vs full DOP853 1 resolved 0 130 maximum error 1.900957693035048e-12
+PASS contact parent solver vs full DOP853 2 uniform 2 260 maximum error 2.9239539752089493e-12
+PASS contact parent solver vs full DOP853 2 resolved 3 264 maximum error 4.974140624382081e-12
+PASS independent dispersion along (1,2,3), both laws and ten couplings, max |ΔD| 2.1174238751253682e-10
+PASS ≈ 0% initial, g=2 sampled peak 0.00380672076%, energy ceiling 50.24848%, DOP853 max error 1.3e-11 percentage points
+PASS 3.9065% initial, g=2 sampled peak 4.13915196%, energy ceiling 52.72852%, DOP853 max error 1.3e-10 percentage points
+PASS 61.686% initial, g=2 sampled peak 61.7157452%, energy ceiling 92.51535%, DOP853 max error 5.7e-10 percentage points
+PASS ≈ 0% initial, g=2 sampled peak 1.65756958e-31%, energy ceiling 45.92383%, DOP853 max error 4.9e-30 percentage points
+PASS 100.00% initial, g=2 sampled peak 100%, energy ceiling 100.00000%, DOP853 max error 7.6e-10 percentage points
+PASS source 1, finite shift vs tangent, max abs. discrepancy 1.91e-11
+PASS source 1, finite accel vs tangent, max abs. discrepancy 1.8e-10
+Infinitesimal t=1, source 1, in-phase / quadrature: shift [-6.14246119e-05 -6.96159330e-05], acceleration [-0.0027654   0.00104725]
+PASS source 5, finite shift vs tangent, max abs. discrepancy 1.9e-10
+PASS source 5, finite accel vs tangent, max abs. discrepancy 1.79e-08
+Infinitesimal t=1, source 5, in-phase / quadrature: shift [2.71304394e-07 1.70508572e-07], acceleration [-1.45143988e-05 -1.19757336e-05]
+resolved at κ = 1, energy -9.652514517657153 Z 0.7631047669792005 D [0.12429467 0.13120648 0.10012429] m* [4.02269853 3.81078727 4.99379304]
+PASS resolved coarse compression, derivative metric, spectrum, max |ΔD| 1.8530407763783785e-10
+uniform at κ = 1, energy -9.553611933207234 Z 0.7749861477525596 D [0.12429467 0.1125158  0.08719819] m* [4.02269853 4.44382034 5.73406422]
+PASS uniform coarse compression, derivative metric, spectrum, max |ΔD| 2.1174312303529064e-10
+PASS inertia dashboard
+Finite perturbation vs tangent g=0, all, max discrepancy 2.44e-12
+Finite perturbation vs tangent g=0, retained, max discrepancy 3.45e-12
+Finite perturbation vs tangent g=0, uniform, max discrepancy 4.18e-12
+Finite perturbation vs tangent g=0, field, max discrepancy 3.55e-11
+Finite perturbation vs tangent g=0, control, max discrepancy 4.96e-11
+Finite perturbation vs tangent g=0, memory, max discrepancy 4.12e-09
+Finite perturbation vs tangent g=0, feedback, max discrepancy 2.94e-12
+PASS independent finite probe g=0, both phases and models
+Finite perturbation vs tangent g=1, all, max discrepancy 9.78e-12
+Finite perturbation vs tangent g=1, retained, max discrepancy 1.56e-11
+Finite perturbation vs tangent g=1, uniform, max discrepancy 2.16e-12
+Finite perturbation vs tangent g=1, field, max discrepancy 6.88e-08
+Finite perturbation vs tangent g=1, control, max discrepancy 6.59e-08
+Finite perturbation vs tangent g=1, memory, max discrepancy 2.76e-08
+Finite perturbation vs tangent g=1, feedback, max discrepancy 1.78e-11
+PASS independent finite probe g=1, both phases and models
+Resolved • 29 momenta × 264 bands. Degenerate groups by splitting rank 0–3 [238, 66, 264, 0]
+Resolved • doublet gap slopes x,y,z [4.93961834e-01 2.61943245e-16 1.58722023e-01]
+Resolved • Berry / π at δ=0,.01 1.000000, 0.299292. Gap at .01 0.01206717
+Uniform • 29 momenta × 264 bands. Degenerate groups by splitting rank 0–3 [286, 61, 250, 0]
+Uniform • doublet gap slopes x,y,z [4.07704717e-01 2.26250971e-16 1.52614084e-01]
+Uniform • Berry / π at δ=0,.01 1.000000, 0.216461. Gap at .01 0.01455605
+PASS spectral scan, exact symmetry checks, doublet slopes, physical rotation and Berry controls
+PASS 64 paired addresses, reflected Yang Hui entries, atlas and JS. Six signs per face.
+PASS Walsh on four signed faces = -H4/2. Gauged I+2 Walsh = folded Q3 adjacency.
+PASS two radial modes intertwine after normalization and swap. Two transverse modes fail.
+PASS exact nullity(H-6I) = 1. At most two folded-cube modes fit at this shift.
+PASS loop reconstruction of the signed isometry and reflection on W,Z.
+PASS g=0, 257 times × 8 loops. Max errors (signal, sum, powers, parent): 2.66e-15 5.1e-16 1.11e-16 2.5e-16
+PASS g=1, 257 times × 8 loops. Max errors (signal, sum, powers, parent): 5e-15 6.11e-16 1.39e-16 3.75e-16
+PASS two-time inversion on three preparations, eight loops each.
+PASS 24 flags, atlas, triangle vertices, shared edges and endpoint sums
+PASS all eight loops, six equal contributions each, eigenvalues and reflection
+PASS 24 Gram matches, 576 permutation tests, 12-contact tight frames
+Disjoint rank bounds [48, 83, 110, 123, 127, 128]
+Sign energy 5 even [48, 94, 116, 126, 127, 128] odd [47, 90, 112, 122, 123, 124] equal-energy dimension 6
+Sign energy 1 even [48, 88, 116, 126, 127, 128] odd [47, 87, 115, 125, 126, 127] equal-energy dimension 1
+Sign energy 5 partner b peak separation 0.6123724356957945
+Sign energy 5 partner W peak separation 0.7071067811865475
+Sign energy 1 partner b peak separation 0.6123724356957945
+Sign energy 1 partner W peak separation 0.7071067811865475
+PASS sharp bound · exact rank certificates and all eight current traces
+PASS 46,080 line permutations and complements, 48 fixed supports, 24 of each sign
+PASS reference signed gaps +1 and -3, all 8 squared peak separations 3/8 1/8
+PASS onsite signed gaps +1 and -3, all 8 squared peak separations 1/8 3/8
+PASS equal routing signed gaps +1 and -3, all 8 squared peak separations 3/32 1/32
+PASS g=1 full Engine, 7 launches including mixed complex and resonant signs, 7 times
+Max field norm error, loop error, radius error 2.96e-14 5.15e-14 5.55e-16
+PASS dark even dimension 4. Cumulative quartet ranks [16, 32, 47, 55, 60]
+PASS 24 permutations, unique base correction, 8 triangle current forms
+PASS K = 4I - A(K4), energies 1,5,5,5. Original energy 6 remains simple.
+depth 1 size 132 nullity upper bounds at 1,2,5,6 [1, 6, 6, 1]
+chamber even, odd dimensions 4 5
+characters 1 [4, -2, 0, 1, 0]
+characters -1 [5, -3, 1, 2, -1]
+depth 2 size 516 nullity upper bounds at 1,2,5,6 [0, 0, 0, 9]
+depth 3 size 2052 nullity upper bounds at 1,2,5,6 [0, 0, 0, 0]
+PASS depth 3 through 8, exact Walsh amplitudes and reduced densities
+PASS chamber sign -1 18 transverse dimensions, moments [0, 1, -5, 21, -97, 453] transfer (r - 5)*(r - 4)*(r - 3)**2/(r**6 - 10*r**5 + 12*r**4 + 166*r**3 - 665*r**2 + 844*r - 284)
+PASS native JS, sign -1 6 launches × 81 times, max parent norm error 8.9e-16 face power at t=1 0.170909397
+PASS chamber sign 1 18 transverse dimensions, moments [0, 1, 3, 29, 103, 821] transfer (r - 4)*(r - 3)*(r + 1)/(r**5 - 9*r**4 + 3*r**3 + 161*r**2 - 464*r + 356)
+PASS native JS, sign 1 6 launches × 81 times, max parent norm error 6.34e-16 face power at t=1 0.064546264
+1 resolved 2 6 [6]
+1 resolved 5 6 [6]
+1 resolved 6 1 [1]
+  B nearest 6.00000000 x1 (1), nearest visible 6.00000000 x1 (1), strongest 6.00000000 x1 (1)
+  T nearest 6.00000000 x1 (4.720936e-32), nearest visible 5.00000000 x6 (1), strongest 5.00000000 x6 (1)
+  S nearest 6.00000000 x1 (6.82313e-33), nearest visible 5.00000000 x6 (1), strongest 5.00000000 x6 (1)
+2 uniform 2 6 [3, 3]
+2 uniform 5 12 [6, 6]
+2 uniform 6 0 [0, 0]
+  B nearest 5.98638117 x1 (0.4876452), nearest visible 5.98638117 x1 (0.4876452), strongest 5.98638117 x1 (0.4876452)
+  T nearest 5.98638117 x1 (3.122414e-32), nearest visible 5.00000000 x12 (1), strongest 5.00000000 x12 (1)
+  S nearest 5.98638117 x1 (1.399494e-31), nearest visible 5.00000000 x12 (1), strongest 5.00000000 x12 (1)
+2 resolved 2 6 [3, 3]
+2 resolved 5 6 [3, 3]
+2 resolved 6 0 [0, 0]
+  B nearest 5.97837141 x1 (0.4679268), nearest visible 5.97837141 x1 (0.4679268), strongest 5.97837141 x1 (0.4679268)
+  T nearest 5.97837141 x1 (2.735422e-32), nearest visible 5.90061656 x2 (8.852317e-05), strongest 4.96539731 x2 (0.3571252)
+  S nearest 5.97837141 x1 (4.374234e-31), nearest visible 5.65391428 x1 (0.002642908), strongest 5.00000000 x6 (0.6923077)
+5 uniform 2 12 [0, 3, 3, 3, 3]
+5 uniform 5 30 [6, 6, 6, 6, 6]
+5 uniform 6 0 [0, 0, 0, 0, 0]
+  B nearest 6.01608895 x3 (7.495946e-28), nearest visible 5.97586456 x1 (0.2490631), strongest 6.06470108 x1 (0.6157815)
+  T nearest 6.01608895 x3 (1.35939e-31), nearest visible 5.00000000 x30 (1), strongest 5.00000000 x30 (1)
+  S nearest 6.01608895 x3 (3.823387e-32), nearest visible 5.00000000 x30 (1), strongest 5.00000000 x30 (1)
+5 resolved 2 12 [0, 3, 3, 3, 3]
+5 resolved 5 12 [0, 3, 3, 3, 3]
+5 resolved 6 0 [0, 0, 0, 0, 0]
+  B nearest 5.96592089 x1 (0.1264767), nearest visible 5.96592089 x1 (0.1264767), strongest 6.13874023 x1 (0.595924)
+  T nearest 5.96592089 x1 (3.740974e-32), nearest visible 5.87778165 x2 (0.0007730608), strongest 4.94339401 x2 (0.4866047)
+  S nearest 5.96592089 x1 (1.299496e-31), nearest visible 5.64781620 x1 (0.006233706), strongest 4.70912133 x1 (0.4928371)
+17 uniform 2 36 [0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+17 uniform 5 102 [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]
+17 uniform 6 0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  B nearest 5.98628701 x3 (1.96069e-27), nearest visible 5.96976381 x1 (0.09361133), strongest 6.03178754 x1 (0.4054324)
+  T nearest 5.98628701 x3 (5.237236e-31), nearest visible 5.00000000 x102 (1), strongest 5.00000000 x102 (1)
+  S nearest 5.98628701 x3 (9.857158e-31), nearest visible 5.00000000 x102 (1), strongest 5.00000000 x102 (1)
+17 resolved 2 36 [0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+17 resolved 5 36 [0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+17 resolved 6 0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  B nearest 6.02439410 x3 (3.452802e-29), nearest visible 5.96149651 x1 (0.02026513), strongest 6.15773445 x1 (0.3353404)
+  T nearest 6.02439410 x3 (5.106949e-31), nearest visible 5.93932028 x2 (1.07522e-05), strongest 4.99072813 x2 (0.3259434)
+  S nearest 6.02439410 x3 (1.266182e-29), nearest visible 5.87115565 x1 (3.39098e-06), strongest 4.70287217 x1 (0.3093558)
+PASS exact port kernel, frozen fractions [0, 4/13, 8/11, 8/11] resonant rates [1/12, 13/48, 11/288, 11/288]
+PASS immediate transfer forms and receiver A0 current coefficient -5 sqrt(3)/1296
+PASS engine and independent full pair solve. Time, received power, receiver A0 current
+0.1 5.59372484e-05 -6.709751742e-07
+0.5 0.0009169244338 -0.0002913718621
+1 0.002600264067 -0.001172547554
+5 0.01922183973 0.001892148126
+10 0.05020090753 0.003839053371
+25 0.1616725277 0.04179313589
+50 0.253958719 0.05795444609
+First weak-limit maximum, kappa 1 powers 0.901377593 0.456275904 0.261367646
+First weak-limit maximum, kappa 0.25 powers 0.996105359 0.674704899 0.272212278
+First weak-limit maximum, kappa 0.1 powers 0.999290580 0.690884235 0.272670177
+First weak-limit maximum, kappa 0.025 powers 0.999978981 0.691952211 0.272720308
+PASS all three contrasts, resonant rate squared 713/10368 weak peak power shares [33/5704, 5671/17112, 5671/17112, 5671/17112]
+κ=1.000 t=5.989942 received 0.619676220 port 0 0.020616782 other each 0.199686479 error 1.46e-14
+κ=0.250 t=23.959767 received 0.977367985 port 0 0.006824185 other each 0.323514600 error 4.14e-14
+κ=0.100 t=59.899419 received 0.995926287 port 0 0.005971558 other each 0.329984910 error 6.66e-14
+κ=0.025 t=239.597674 received 0.999496420 port 0 0.005799732 other each 0.331232229 error 2.75e-13
+PASS exact integer identities for leakage and cubic parent response
+launch        g    leak/t²   parent/t⁶  leakage(1)  parent(1)  field error
+uniform        1 5.20001e-33          0 5.90259e-32 6.56608e-34    4.5e-13
+channel        1  0.0181729  0.0107691 0.00276291 0.000252423    3.9e-13
+character      1 0.00382653 0.00245646 0.00144909 0.00010221    2.2e-13
+TIME helix     1 0.00533525 0.00318159 0.00203815 0.000153719    2.3e-13
+complex      1.5  0.0126804 0.00773094 0.00560603 0.000475611    2.5e-13
+linear         0          0          0 1.18511e-31 8.13686e-33    3.3e-13
+PASS 6 launches, JS vs independent DOP853, both complex short-time coefficients
+PASS depth 2 signed four-face action, all 24 tip permutations and scalar energy 6
+PASS depth 3, outer fraction 0.5, mean 7, first parent power 2.25, interior RMS energy width 0.707106781
+PASS depth 4, outer fraction 0.25, mean 7.5, first parent power 9.1875, interior RMS energy width 0.500000000
+PASS 6 oriented axes, 12 adjacent octahedral centres, 4 coplanar poles
+(1, 1, 3, 3) sink weights (4, -2, 2)
+(1, 3, 1, 3) sink weights (4, -1, 1)
+(1, 3, 3, 1) sink weights (8, -5, 1)
+(3, 1, 1, 3) sink weights (2, 1, 1)
+(3, 1, 3, 1) sink weights (4, -1, 1)
+(3, 3, 1, 1) sink weights (4, -1/2, 1/2)
+PASS unique positive combination, base 16, BBP integral and curvatures
+PASS 18 integer schedules, conditional arrival minimum and reversed-axis control
+PASS line graph: two 12-cycles, augmented graph connected on 24, exact quadratic intertwiner
+PASS 24 square lifts, TIME rotation R, conjugate fibers, triangle orientation reversal
+doubled XOR 1 weights [4, -2, -1, -1] residual in (1,i√2) (0, 0)
+doubled XOR 2 weights [4, -1, -2, -1] residual in (1,i√2) (-4, -2)
+doubled XOR 3 weights [4, -1, -1, -2] residual in (1,i√2) (0, -6)
+PASS 18 schedules, arbitrary real base L>1. Unique match ((3, 1, 1, 3), (2, 1, 1), 16)
+PASS joint quarter-turn and far pole criterion for positive real weights
+PASS both primitive families, all reduced 1 < t/u with t ≤ 20
+PASS exact integral π, endpoint slope −15, positive base-81 control > 4
+Verified 6 TIME returns, 2 balanced paths and 24 engine launches.
+PASS TIME silence and two cancelled pairs force a one-parameter polynomial
+PASS a single additional missing child forces L=16. Six-slot control L=4096
+PASS 56 minors, all signed supports through five taps, both admissible bases
+PASS complete angular cone and minimal support [((3, 4, 5), (sqrt(2), 1, sqrt(2)))]
+PASS independent six-clock far-neighbor and 18 integer quarter-turn tests
+PASS 24 signed edges and two directed monotone balanced chains {(1, 2, 3, 6): 1, (1, 4, 5, 6): -1}
+PASS exact energy 1,5,2 triple and signed currents for both chambers, four faces
+PASS symbolic silent slot 2 fixes ratio 4. Attenuated taps [4, 0, 0, -2, -1, -1, 0, 0]
+PASS bbp engine preset matches all three signed eigenvectors
+PASS live JS states, powers, currents and two turns. Ratio 3 leaves tap 2 = -1/2
+CONTROL g=1. Maximum normalized trace drift over one turn 1.1427922
+PASS wrong auxiliary gives gap 5. Nonlinear transfer alone never feeds the base
+PASS live folded quadratures and nonlinear read on a fourfold faster sampling grid
+PASS all 64 addresses, binomial row, 24 signed tiles and exact parent cancellation
+PASS exact Pascal sign current cancellation, 8 restricted loop forms of rank 4, joint rank 5
+PASS exact energy-5 eigenspace, dimension 6, invisible to all parents, normalized current 1/10 and two-cell trace
+PASS sampled memory, uniform and complex mixed inputs, 4 impulse matrices resolved 0 0.05
+PASS sampled memory, uniform and complex mixed inputs, 4 impulse matrices resolved 3 0.025
+PASS sampled memory, uniform and complex mixed inputs, 4 impulse matrices uniform 2 0.05
+PASS continuous memory equation including initial detail and second moment
+PASS nonlinear Duhamel identity, delayed contact contribution norm 0.6086257014076321
+PASS return  1 cells  g=0  max amplitude error 4.16e-17  energy drift 5.55e-17
+PASS coarse  1 cells  g=0  max amplitude error 8.44e-17  energy drift 1.11e-16
+PASS fine    1 cells  g=0  max amplitude error 4.09e-16  energy drift 1.78e-15
+PASS coarse  2 cells  g=0  max amplitude error 1.62e-16  energy drift 2.64e-16
+PASS fine    2 cells  g=0  max amplitude error 5.67e-16  energy drift 1.07e-14
+PASS coarse  5 cells  g=0  max amplitude error 2.22e-16  energy drift 4.44e-16
+PASS fine    5 cells  g=0  max amplitude error 5.23e-16  energy drift 0
+PASS coarse 17 cells  g=0  max amplitude error 2.26e-16  energy drift 8.88e-16
+PASS fine   17 cells  g=0  max amplitude error 9.25e-16  energy drift 8.53e-14
+PASS fine   17 cells  g=1.25  max amplitude error 2.49e-12  energy drift 3.98e-13
+PASS signed orbit  r=0.975  max amplitude error 4.24e-12
+PASS rollback after step budget exhaustion
+PASS GFD64 matrix, ordered contacts and 64 atlas labels
+PASS GFD64 unbiased runs, largest absolute face-loop sum 1.58e-14
+PASS GFD64 omega=0  peak 4.61322816% at 13.38  max error 5.15e-10 percentage points
+PASS GFD64 omega=1  peak 8.24845313% at 18.93  max error 2.79e-09 percentage points
+PASS exact 2/3 overlap, parent compression, rank 13, 49 links, 24 symmetries
+PASS resolved port 0  g=0  state 3.26e-16  energy drift 3.55e-15  continuity 6.11e-16
+PASS resolved port 0  g=1.25  state 7.07e-16  energy drift 3.55e-15  continuity 9.16e-16
+PASS resolved port 1  g=0  state 5.54e-16  energy drift 1.78e-15  continuity 8.05e-16
+PASS resolved port 1  g=1.25  state 6.52e-16  energy drift 3.55e-15  continuity 8.05e-16
+PASS resolved port 2  g=0  state 4.19e-16  energy drift 3.55e-15  continuity 9.16e-16
+PASS finer output intervals on port 2  final error 6.71e-15  energy drift 4.62e-14
+PASS resolved port 2  g=1.25  state 4.26e-12  energy drift 7.94e-12  continuity 9.16e-16
+PASS resolved port 3  g=0  state 6.21e-16  energy drift 3.55e-15  continuity 3.61e-16
+PASS resolved port 3  g=1.25  state 5.47e-16  energy drift 3.55e-15  continuity 7.08e-16
+PASS uniform port 3  g=0  state 8.4e-16  energy drift 3.55e-15  continuity 8.12e-16
+PASS resolved 5 cells  g=0  state 6.59e-16  energy drift 1.42e-14  continuity 7.39e-16
+PASS resolved 17 cells  g=1.25  state 8.73e-13  energy drift 8.53e-14  continuity 1.03e-15
+PASS opposite seed  P1/t² → 2/3  P1(1)=0.4215376167  uniform P1(1)≈0
+PASS 1,024 tile pairs and both interface weight tables
+PASS exact power series through degree 9, four ports, signed input, TIME phase and receiver loops
+Skipped external research checkout comparisons
+Skipped Chromium test
+All requested checks passed

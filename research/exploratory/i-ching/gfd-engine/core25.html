@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GFD · Inside the hourglass</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.48 system-ui,sans-serif;color:#193c3b;background:#f6f4eb}
+main{max-width:1160px;margin:auto;padding:26px 25px}
+.row,header,nav,.controls{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}
+header,small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;color:#146859;text-transform:uppercase}
+header{border-bottom:1px solid #b6c8be;padding-bottom:13px}
+h1,h2,h3{font:normal clamp(40px,5vw,68px)/1.03 Georgia,serif;letter-spacing:-.035em;margin:23px 0 11px}
+h2{font-size:32px;margin:10px 0}h3{font-size:25px;margin:6px 0}p{color:#435d5f;margin:8px 0 14px}
+.lead{max-width:900px;font-size:18px}
+button,select{font:600 14px system-ui,sans-serif;max-width:100%;padding:9px 13px;border-radius:7px;background:transparent;border:1px solid #a1b6a9;cursor:pointer;color:inherit}
+button:hover,button[aria-pressed=true]{background:#13695f;color:#fff;border-color:#13695f}
+nav{justify-content:start;margin:20px 0 13px}
+article,.extra{display:grid;grid-template-columns:1.65fr 1fr;overflow:hidden;border-radius:15px;background:#102f38;color:#fffdf3}
+aside,section{min-width:0;padding:23px 26px}article aside{background:#1c4147}
+article p{color:#d6e4e0;font-size:15px}article small{color:#91e7cc}article button,article select{background:#1b3f47;border-color:#749692}
+article button:hover{background:#28646a}
+svg{display:block;width:100%}input{flex:1;min-width:68px;accent-color:#85e2c8}output,b{font:600 15px ui-monospace,monospace}
+#legend{display:flex;gap:10px 24px;flex-wrap:wrap;font-size:14px;min-height:32px;margin:8px 0 10px}
+#legend i{display:inline-block;background:currentColor;border-radius:50%;width:10px;height:10px;margin-right:6px}
+.controls{padding-top:11px;border-top:1px solid #396066}
+#key{font:normal 34px Georgia,serif;color:#ffcf8c;margin:8px 0}#numbers{font-size:14px}
+#numbers .row{border-bottom:1px solid #416066;padding:8px 0}
+.extra{background:#fffef7;color:#193c3b;margin-top:18px;border:1px solid #c6d0c7;grid-template-columns:1fr 1.5fr;align-items:center}
+.extra p{font-size:15px}footer{font-size:14px;color:#526761;margin:18px 0}
+@media(max-width:820px){main{padding:18px 12px}aside,section{padding:17px 15px}article,.extra{grid-template-columns:1fr}.lead{font-size:16px}button,select{padding:8px 10px}nav{gap:6px}header,small{font-size:11px}.extra aside{padding-bottom:0}.extra svg{max-width:400px;margin:auto}h2{font-size:26px}#legend{font-size:13px}b,output{font-size:13px}}
+</style>
+<main>
+<header><span>GFD &nbsp; / &nbsp; Field Lab</span><span>Study 25 &nbsp; · &nbsp; 16 subchannels × 4 faces</span></header>
+<h1>Inside the hourglass</h1>
+<p class="lead">A localized vortex can keep flowing through the Origin. Does that current feed a lasting external field, and do two matched probes fall together?</p>
+<nav id="tabs" aria-label="Experiment"></nav>
+<article><section>
+<div class="row"><small id="units"></small><select id="mode" aria-label="Preparation or measurement"></select></div>
+<h2 id="title"></h2>
+<svg id="plot" role="img" aria-label="Measured curves"></svg>
+<div id="legend"></div>
+<div class="controls"><button id="play">Play</button><input type="range" aria-label="Sample" id="time" min="0" value="0"><output id="stamp"></output><button id="reset">Reset</button></div>
+</section><aside aria-live="polite">
+<small id="label"></small><div id="key"></div>
+<div id="numbers"></div><p id="caption"></p><p id="limit"></p>
+</aside></article>
+<div class="extra"><aside>
+<svg viewBox="0 0 352 216" role="img" aria-label="Chambers A and B exchange current through the Origin, directly and via neighboring cells">
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6 Z" fill="#0a7567"/></marker></defs>
+<g fill="#e0efe6" stroke="#539482">
+<path d="M105 29H247L176 108Z M105 187H247L176 108Z"/>
+<ellipse cx="176" cy="29" rx="71" ry="17"/><ellipse cx="176" cy="187" rx="71" ry="17"/>
+</g>
+<g stroke="#0a7567" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M176 45V90"/><path d="M176 125V167"/>
+<path id="direct" d="M104 34 Q32 108 104 182"/>
+<path id="outside" d="M249 182 Q305 108 249 34"/>
+</g>
+<circle cx="176" cy="108" r="15" fill="#f7d099" stroke="#976938"/>
+<g fill="#163c3b" text-anchor="middle" font-size="14" font-weight="600"><text x="176" y="34">A</text><text x="176" y="192">B</text><text x="176" y="113">O</text>
+<text x="29" y="113" font-size="12">Direct</text><text x="316" y="104" font-size="12">Via</text><text x="316" y="119" font-size="12">neighbors</text></g>
+</svg></aside>
+<section>
+<div class="row"><small>Stationary vacuum solution · 147 cells</small><select id="freq" aria-label="Frequency"><option value="10">Frequency 10</option><option value="30">Frequency 30</option></select></div>
+<h3>Three routes through the core</h3>
+<p id="paths"></p>
+<p>Arrows show net route directions in a schematic of two chambers and four Origin coordinates. Line widths are fixed. The TIME loop winds −5 at both frequencies.</p>
+</section></div>
+<footer>Each experiment replays saved numerical results in model units. The phase source, full-field current and packet acceleration measure different quantities. The frequency selector applies only to the stationary diagram.</footer>
+</main>
+<script src="core25_data.js"></script>
+<script src="team25_data.js"></script>
+<script src="core25_view.js"></script>
+</html>

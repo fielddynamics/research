@@ -1,0 +1,12 @@
+equal-area ranks 3 12 48, invariant 1 4 16, trace 13 17 21
+radial weights give same ranks and finest signed detail
+parity, ranks [H,P1] [H,P2] [H,N] 1 8 32 32
+parity, ranks [H,P1] [H,P2] [H,N] -1 8 32 32
+degree-six polynomial coefficients [1, w**2 + 41*w/4 + 133, 749*w**2/8 + 873*w + 4061, 12051*w**2/8 + 54755*w/4 + 45723, 62761*w**2/8 + 70027*w + 200376, 75355*w**2/8 + 83749*w + 237270, -6222*w**2 - 44112*w - 55776]
+rate, growth, bare echo product 0 0.4469872804599189 -
+rate, growth, bare echo product 0.5 0.48329300626388433 3.03661951601989
+rate, growth, bare echo product 1 0.5104895284016766 1.6037501521612252
+rate, growth, bare echo product 2 0.5483917087115056 0.8614116816888098
+rate, growth, bare echo product 3 0.573362473083907 0.6004237777614926
+rate, growth, bare echo product 4 0.5909141843653438 0.4641029151260422
+tuned matching coefficient, NOT predicted 2.5533746879097583

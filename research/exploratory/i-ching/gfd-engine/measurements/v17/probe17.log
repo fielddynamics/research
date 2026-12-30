@@ -1,0 +1,10 @@
+17 sites, matched probes {'t': np.float64(0.5), 'accA': np.float64(7.260282049607155), 'accB': np.float64(-0.12890524537285036), 'deltaA': np.float64(-0.00404886650051095), 'deltaB': np.float64(-1.322492339106418e-05), 'normA': np.float64(1.0021271765581312), 'normB': np.float64(1.000006618421923)}
+JS opposite-probe eps 0.0001 acceleration [ 7.26043778 -0.12890605] error [ 1.55727452e-04 -8.06536697e-07]
+JS opposite-probe eps 1e-05 acceleration [ 7.26029539 -0.12890604] error [ 1.33449822e-05 -7.93778500e-07]
+{'depth': 2} excess acceleration [ 7.26028205 -0.12890525]
+Matched orthogonal control at t=.35,.5 [[-3.98986280e+00  1.90847271e-02]
+ [ 3.43513063e+01  1.11269678e-01]]
+{'phase': 1.5707963267948966} excess acceleration [-7.33537992  0.12302916]
+{'depth': 3} excess acceleration [ 7.26030026 -0.12890434]
+{'depth': 4} excess acceleration [ 7.26030026 -0.12890434]
+PASS matched probes, reflection, orthogonal launch, tolerance, depth, JS nonlinear differences

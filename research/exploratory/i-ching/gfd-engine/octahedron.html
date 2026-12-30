@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The octahedral core · GFD 08</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f1e9;color:#112f38;font:16px/1.52 system-ui,sans-serif;--sea:#14645e;--copper:#9d4220}main{max-width:1100px;width:94%;margin:auto}header{padding:45px 0 26px}h1,h2{font:normal clamp(32px,5vw,63px)/1.1 Georgia,serif;margin:15px 0 12px;letter-spacing:-.035em}h2{font-size:clamp(28px,3.6vw,39px)}p{margin:10px 0;max-width:73ch}.eyebrow,label,small{font:600 12px/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase;color:var(--sea)}header p{font-size:18px}section{background:#fffefa;border:1px solid #d7d8cf;border-radius:18px;margin:0 0 20px;padding:clamp(16px,3vw,34px)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center}.grid>*{min-width:0}.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0}button,select,input{font:600 15px system-ui;color:inherit;border:1px solid #aabbb6;border-radius:7px;background:white;padding:10px;max-width:100%}button,select{cursor:pointer}button[aria-pressed=true],button:hover,.primary{background:var(--sea);color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e49a44}svg{width:100%;display:block}figure{margin:0}figcaption,.sub{font-size:14px;color:#435c62}figcaption{text-align:center}code,output,td{font:15px/1.55 ui-monospace,monospace;font-variant-numeric:tabular-nums}output{display:block}.value{background:#eef4f0;padding:13px;margin:13px 0;border-radius:8px}.edge{display:flex;gap:15px;align-items:center;padding:8px 0;border-bottom:1px solid #dde2dc}.edge svg{width:46px}.edge span{margin-left:auto;color:var(--copper)}table{border-collapse:collapse;width:100%;text-align:right}th{font-size:12px;color:#486068}th,td{padding:5px 8px;border-bottom:1px solid #e5e8e5}td:first-child{text-align:left}td:last-child{font-weight:bold;color:var(--sea)}.wide{overflow:auto}.dark{background:#103139;color:#fcfaf2;border:0}.dark small{color:#89d6bd}.dark p{color:#d0dfdc}#matrix{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;max-width:405px;margin:auto}#matrix b{display:grid;place-items:center;aspect-ratio:1;font:13px ui-monospace,monospace;border-radius:4px}#matrix .idle{background:#e9ece7;color:#98a6a4}#matrix .hit{color:white;background:#227268}#matrix .signed{background:#9d4220}#matrix .now{outline:3px solid #102f36;z-index:1}#step{width:100%;accent-color:var(--sea)}#digits{font-size:clamp(18px,3vw,28px);overflow-wrap:anywhere;letter-spacing:.05em}footer{padding:8px 0 45px;font-size:14px}a{color:var(--sea)}.warn{color:var(--copper)}@media(max-width:780px){.grid{grid-template-columns:1fr;gap:20px}header{padding-top:22px}td,th{padding:5px 3px}td{font-size:13px}.edge{gap:9px;font-size:14px}}
+</style>
+<main>
+<header><div class="eyebrow">GFD &nbsp; / &nbsp; Field Lab 08 &nbsp; · &nbsp; Research notebook</div>
+<h1>The octahedral core</h1>
+<p>Which parts of the Bailey–Borwein–Plouffe formula can a Hadamard cell reproduce? Follow the six lines from a signed edge to a clock signal and a digit of π.</p></header>
+<section class="grid">
+<div><small>01 &nbsp; / &nbsp; The six children</small>
+<h2>Two paths, opposite signs</h2>
+<p>Read each trigram from the bottom up, with solid lines worth 4, 2 and 1. Heaven and Earth mark the TIME axis. The other six labels sit at tetrahedral edge midpoints.</p>
+<div class="tools"><button id="right">1 → 4 → 5 → 6</button><button id="left">1 → 2 → 3 → 6</button></div>
+<div id="edges"></div>
+<p id="dual" class="sub"></p>
+<div class="value"><small>Outgoing minus incoming flow · slots 1 to 8</small><output id="weights"></output></div>
+<p id="pole"></p>
+</div>
+<figure><svg id="core" viewBox="0 0 430 396" role="img" aria-label="Octahedral edges and the selected three directed steps"></svg>
+<figcaption>View along the marked diagonal. Each line joins two different axes. The orange arrows carry 4, 2 and 1 units in sequence.</figcaption></figure>
+</section>
+<section class="dark"><small>Where the paths come from</small><h2>64 addresses → 24 edges → 2 paths</h2>
+<p>Pair the lower and upper trigram bits to make three base-four digits. Exactly 24 addresses have a single odd entry in the four reflected positions of Yang Hui’s triangle. These are all the directed edges of the octahedron. Permutation parity supplies their signs.</p>
+<p>Require increasing labels, two from each tetrahedron and a common nonzero sign for all three steps. Both paths pass. Asking the numerator to vanish at the far neighbour −1 + i selects 1456. This last condition is an extra reading rule.</p>
+<h2>Why 4, 2 and 1?</h2>
+<p>Turn off one solid line at a time, from Heaven to Earth. The possible subsets of the remaining solid lines shrink from 8 to 4 to 2 to 1. Counting what drops out gives 4, 2 and 1. Each change crosses a dual edge on the octahedron.</p>
+<p>There are six shortest routes. Combine them with signed coefficients so the flow at every cube corner balances. Equal step weights leave five independent circulations. Counting the lost subsets leaves one, up to scale. Its alternating signs match the Pascal records. This counts flows on the cube, before the engine evolves.</p></section>
+<section>
+<small>02 &nbsp; / &nbsp; Live simulation</small>
+<h2>Let the chamber powers set the clock</h2>
+<div class="grid"><div>
+<p>Prepare three energy modes in a 132-amplitude cell. The solver measures the two chamber powers and their TIME loop currents. Each peak or trough in the power difference triggers a reading.</p>
+<div class="tools"><label for="ratio">Base / signed</label><select id="ratio"><option>3</option><option selected>4</option><option>5</option></select>
+<label for="contact">Contact g</label><select id="contact"><option>0</option><option>1</option></select><button class="primary" id="measure">Measure</button></div>
+<div class="value" aria-live="polite"><small>Measured spacing · closure factor q</small><output id="timing"></output></div>
+<p id="residual"></p>
+<p class="sub">The last column multiplies signal n by qⁿ. We solve for q so the first eight weighted samples sum to zero. Try changing the launch ratio or the nonlinear contact. The first path diagram and this measurement are independent calculations.</p></div>
+<div class="wide"><table><thead><tr><th>Slot</th><th>Event time</th><th>Signal</th><th>Weighted</th></tr></thead><tbody id="events"></tbody></table></div>
+</div>
+</section>
+<section class="grid"><div>
+<small>03 &nbsp; / &nbsp; Live four-cell chain</small>
+<h2>Can a neighbour excite the base?</h2>
+<p>Start with only the signed transfer in the first cell. Choose three successive ports. The last cell acquires a local energy-2 component when all three ports differ. Swap the first two ports to reverse its sign.</p>
+<div class="tools"><label for="ports">Ports</label><select id="ports"><option>012</option><option>102</option><option>010</option></select>
+<label for="link">Interface</label><select id="link"><option value="resolved">Resolved</option><option value="uniform">Uniform</option></select></div>
+<output class="value" id="peak"></output>
+<p class="sub">This contribution begins at order t⁸. Its relative phase at onset differs from the quarter turn used in the BBP preparation. Seeing it here establishes only one ingredient of the clock.</p>
+</div><figure><svg id="trace" viewBox="0 0 440 240" role="img" aria-label="Real and imaginary parts of the local energy-2 amplitude at the far end"></svg>
+<figcaption>Far cell base amplitude against model time<br><b style="color:#14645e">Real</b> &nbsp; / &nbsp; <b style="color:#9d4220">Imaginary</b> &nbsp; · &nbsp; fixed vertical scale</figcaption></figure></section>
+<section class="grid"><div>
+<small>04 &nbsp; / &nbsp; Arithmetic</small><h2>Jump to a hex digit</h2>
+<p>The exact 1456 weights give a base-16 series. Skip any number of hexadecimal digits after the point, up to 100,000. The calculation uses integer remainders and checks a bound on the omitted tail.</p>
+<form id="extract" class="tools"><label for="skip">Skip</label><input id="skip" type="number" value="1000" min="0" max="100000" required><button class="primary">Extract 16 digits</button></form>
+<output id="digits" class="value" aria-live="polite"></output>
+</div><div><small>Why π appears</small><h2>One numerator, two reads</h2>
+<p><code>p(x) = 4 − 2x³ − x⁴ − x⁵</code></p>
+<p>Integrating <code>p(x)/(1 − x⁸/16)</code> from zero to one gives π. Expanding the denominator gives the BBP series. The digit reader uses the exact path polynomial independently of the floating-point simulation.</p>
+<p class="sub">The attenuation and division by n + 1 are arithmetic steps. The simulated cell conserves its norm.</p></div></section>
+<section class="grid"><div>
+<small>05 &nbsp; / &nbsp; The I Ching walk</small><h2>When do all 64 appear?</h2>
+<p>Start at 3, add the next octal digit of π and wrap around at 8. Each step pairs the old trigram with the new one. This is addition with carries. The six-line transformation by XOR follows a different rule.</p>
+<div class="tools"><button id="early">Step 42</button><button id="before">One short</button><button id="last">Complete</button></div>
+<label for="step">Transition</label><input id="step" type="range" min="1" max="332" value="332">
+<output class="value" id="counts"></output>
+<p class="sub">The time to full coverage depends on the sequence. Other well-mixed digits can produce similar times. This test makes no claim about historical intent.</p></div>
+<figure><div id="matrix"></div><figcaption>Lower trigram by row, upper by column. Numbers give the first visit. Orange marks signed records. The outline follows the current pair.</figcaption></figure></section>
+<footer>GFD · Dimensionless research model. See CORE_TEAM.md in the source package for proofs and counterexamples. &nbsp; <a href="https://github.com/fielddynamics/research/tree/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/bpp">Boundary clock research</a></footer>
+</main>
+<script src="engine.js"></script>
+<script src="memory.js"></script>
+<script src="circulation.js"></script>
+<script src="core_lab.js"></script>
+<script src="core_clock.js"></script>
+<script src="octahedron.js"></script>
+</html>

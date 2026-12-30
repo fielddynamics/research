@@ -1,0 +1,6 @@
+PASS exact leakage Gram, all nine directions, determinant -4*(a - 2)*(2*a**2 - 15*a + 15)
+Isolated 3+1 {'external': 1.0, 'partition': 0.5413812651491101, 'interior': 0.41038381465133617, 'origin': 0.18046042171637003, 'effective': np.float64(1.18046042171637)}
+Lower {'r': 1.0, 'gain': np.float64(0.9999999999999999), 'mu': np.float64(0.49999999999999994), 'power': np.float64(0.5268176211004303), 'core': np.float64(0.8677285519337199), 'detuning': np.float64(3.8822714592146106), 'detail': np.float64(3.0324533173462833), 'radius': np.float64(0.03086431043938636)}
+Upper {'r': 1.0, 'gain': np.float64(0.9999999999999999), 'mu': np.float64(0.49999999999999994), 'power': np.float64(1.0000000000000002), 'core': np.float64(0.02597402597402594), 'detuning': np.float64(2.78367223463806), 'detail': np.float64(2.1591092639983884), 'radius': np.float64(0.11261718283694482)}
+Fixed-trace flux coefficients 0.04299495265100093 0.008063969573495441
+PASS Study 23

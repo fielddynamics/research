@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD 28 · The missing direction</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f5ed;color:#162f38;margin:0 auto;width:min(1100px,93%);font:16px/1.5 system-ui,sans-serif;padding:22px 0 40px}
+header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+header{border-bottom:1px solid #a9b9b6;padding-bottom:13px}small,header{font:700 12px/1.5 system-ui;letter-spacing:.13em;color:#236760;text-transform:uppercase}
+h1,h2{font:normal clamp(35px,4vw,56px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:19px 0 8px}h2{font-size:27px;margin:0 0 10px}
+p{margin:8px 0 16px;max-width:88ch}main{display:grid;grid-template-columns:1.38fr 1fr;gap:25px;margin:22px 0}
+figure{margin:0;background:#102b38;color:#f1f5ed;border-radius:14px;padding:23px;align-self:start}
+figcaption,button,label,footer{font:500 14px/1.5 system-ui}figcaption{color:#bcd9d9;margin-top:18px}figure small{color:#8dd4cc}
+button,select{cursor:pointer;background:transparent;border:1px solid #a4bbb5;border-radius:22px;color:inherit;padding:7px 13px}
+button:hover{border-color:#084d4e}button[aria-pressed=true]{color:white;background:#146863;border-color:#146863}
+nav{justify-content:start;gap:6px;padding:12px 0 16px}input{accent-color:#146863}select{background:#193e4b}
+#bars{display:grid;grid-template-columns:repeat(21,1fr);align-items:end;margin:27px 0 5px;height:214px;gap:3px}
+#bars button{position:relative;border-radius:0;padding:0;border:0;background:none;color:#c6dddc;height:100%;font:13px monospace}
+#bars i{display:block;width:100%;position:absolute;bottom:25px;background:#53b6ab;border-radius:3px 3px 0 0}
+#bars span{position:absolute;bottom:0;left:50%;transform:translateX(-50%)}
+#bars button:hover i{background:#a9f6ea}#bars button[aria-pressed=true] i{background:#ffc468}
+#bars button[aria-pressed=true]{color:#ffcf72;font-weight:bold}
+#bars button.bad i{background:repeating-linear-gradient(-45deg,#d18d7d,#d18d7d 4px,#773d43 4px,#773d43 8px)}
+#bars button.bad[aria-pressed=true] i{border:2px solid #ffce77}
+#metrics{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:12px 0}
+#metrics div{border-top:1px solid #a4bbb5;font-size:14px;padding-top:8px}b{display:block;font:normal 30px Georgia,serif;color:#08665c}
+#note{border-left:3px solid #ce842e;background:#fff3dc;padding:12px 15px;font-size:15px;margin:8px 0 0}
+#panel{padding:18px 22px;background:#e3eee9;border-radius:10px}#panel p{margin:0}
+footer{margin-top:18px;color:#45646b}
+@media(max-width:800px){main{display:block}figure{padding:15px;margin-bottom:18px}header{font-size:10px}body{padding-top:14px}b{font-size:25px}button{padding:6px 11px}#bars{gap:2px}#bars button{font-size:10px}#bars span{letter-spacing:-1px}}
+</style>
+<header>GFD &nbsp; / &nbsp; Study 28 <span>Closure and gravity</span></header>
+<h1>What survives a missing direction?</h1>
+<p>A determinant must vanish when one of 21 independent directions is removed. Choose a direction to block throughout the experiment and inspect what still reaches the neighboring cell.</p>
+<main>
+<figure>
+<div class="line"><small>Blocked input · 0–20</small><select id="measure" aria-label="Bar height"><option value="projected">Received power</option><option value="current">Inward current</option><option value="origin">Origin power</option><option value="fixedQ">Energy response</option></select></div>
+<div id="bars"></div>
+<figcaption id="caption"></figcaption>
+</figure>
+<section>
+<div class="line"><h2 id="title"></h2><button id="basis">Rotate basis</button></div>
+<div id="metrics" aria-live="polite"></div>
+<p id="note"></p>
+</section>
+</main>
+<small>Six tests and the five-unit ring</small>
+<nav id="tests" aria-label="Choose a study"></nav>
+<section id="panel" aria-live="polite"><h2 id="headline"></h2><p id="detail"></p></section>
+<footer>Saved solver results · Power and current use the vacuum pair at time 1. The energy response uses the nonlinear oscillator at fixed power six, with the carrier solved again for each constraint. The graph scales to the largest value in the selected series. The Field Lab runs the vacuum test live.</footer>
+<script src="det28_data.js"></script>
+<script src="team28_data.js"></script>
+<script src="det28_view.js"></script>
+</html>

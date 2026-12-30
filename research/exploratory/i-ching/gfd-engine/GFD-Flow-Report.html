@@ -1,0 +1,1312 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GFD 12 · What the field selects</title><style>
+body{color:#1b353c;background:#faf9f3;font:17px/1.6 system-ui,sans-serif;margin:0 auto;width:91%;max-width:890px;padding:35px 0}section{padding:18px 0 32px}h1,h2,h3{font:normal 2.7em/1.13 Georgia,serif;letter-spacing:-.025em;margin:30px 0 16px}h2{font-size:2em;margin-top:1.6em}h3{font-size:1.55em}a{color:#14665d;text-underline-offset:3px}pre{overflow:auto;background:#e9efea;border-left:3px solid #227267;padding:17px;font-size:15px}code{overflow-wrap:anywhere}table{font-size:15px;border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{text-align:left;padding:8px;border-bottom:1px solid #cad2c9}th{background:#e5ede8}nav{display:flex;gap:14px;flex-wrap:wrap}nav a,small{font-weight:600;font-size:13px;color:#14665d}small{letter-spacing:.12em}section+section{border-top:1px solid #b3c5bd}math[display=block]{display:block;overflow-x:auto} @media(max-width:600px){body{font-size:16px}h1{font-size:2.1em}h2{font-size:1.7em}}@media print{section+section{page-break-before:always}nav{display:none}pre{white-space:pre-wrap}}
+</style><nav><a href="#SELECTION">Overview</a><a href="#SWING">Square law</a><a href="#SWING_REVIEW">Three samples</a><a href="#RECEIVER_SCORE">Receiver</a><a href="#SWIRL">Vortex</a><a href="#RESPONSE_LAW">Local response</a><a href="#GRAVITY_POLE">Long range</a></nav><section id="SELECTION"><small>GFD 12 &nbsp; / &nbsp; OVERVIEW</small><h1 id="what-the-field-selects-and-where-a-vortex-appears">What the
+field selects, and where a vortex appears</h1>
+<p><strong>GFD Field Lab 12 · Six coordinated studies</strong></p>
+<p>A chamber readout produces the squared swing without searching for
+its maximum or minimum. It gives the same optimum as the previous
+length-per-squared-swing rule. The conservative equations sustain a
+range of mixtures. A second resolved cell actually receives more power
+on average from a different preparation.</p>
+<p>The clearest new dynamical observation is local. <strong>Exciting one
+real tile generates a temporary three-turn phase winding</strong> with
+all twelve TIME currents aligned. There is also an exact persistent
+one-turn vortex with a central node, selected by preparing a particular
+complex mode. The signed exchange and that vortex are distinct
+motions.</p>
+<p>Open <strong>GFD-Vortex.html</strong> for the animated face. Choose
+<strong>One tile · 102</strong> and press Play to see a bond reverse.
+The full <strong>Hadamard-Field-Lab.html</strong> has seven new
+experiments under <strong>Flow &amp; gravity</strong>. The movie
+<strong>GFD-TIME.mp4</strong> shows two stationary orientations followed
+by the single-tile event at a slower model-time rate.</p>
+<h2 id="what-produces-the-square">What produces the square?</h2>
+<p>Use the isolated linear 132-coordinate Hamiltonian at zero depth
+penalty. Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+equal to the fraction of power in chamber A. For a ray returning to its
+initial field up to a global phase, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+be the length of the normalized path with that phase removed. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+be the range of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+over a cycle. Two independent arguments establish</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><msub><mo>Var</mo><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>D</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mo>Var</mo><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mfrac><mi>L</mi><mrow><mn>8</mn><mi>π</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+8\operatorname{Var}_t(a)=D^2,\qquad
+\operatorname{Var}_t(a)\leq \frac{L}{8\pi}.
+</annotation></semantics></math></p>
+<p>The first identity is specific to this readout and the spectrum. The
+chamber signal on any periodic ray is either constant or a single
+sinusoid. Three equally spaced samples over the <strong>first return
+period</strong> suffice to recover its variance, even if none is an
+extremum. Sampling every third of a longer return can miss the signal.
+The first proof uses exact spectral factorization. The independent audit
+reconstructs the matrix from the live engine and checks 36 polynomials
+formed from sums of eigenvalues.</p>
+<p>The second inequality bounds a detector's fluctuations per unit
+distance. It follows from the derivative bound for a projection and the
+periodic Wirtinger inequality. Its arclength version holds for general
+closed rays. Linear solutions have constant speed, which lets us use
+ordinary time averages. The previous uniqueness result then fixes the
+equality case.</p>
+<p><strong>How to use this result.</strong> Measure the variance of A's
+power fraction per unit length. Compute it before looking at the swing.
+Maximizing this measured efficiency over moving, periodic rays gives
+precisely the complete signed Pascal exchange. Its length is π. Neither
+π nor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+is needed to compute the score. The choice to maximize fluctuating
+chamber power per unit distance remains an additional physical
+assumption.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Odd-mode share
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></th>
+<th style="text-align: right;">Measured
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">8\operatorname{Var}(a)</annotation></semantics></math></th>
+<th style="text-align: right;">Isolated length</th>
+<th style="text-align: right;">Mean power received in a second resolved
+cell</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50.000%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">1.884956</td>
+<td style="text-align: right;">46.538%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.141593</td>
+<td style="text-align: right;">32.692%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15.385%</td>
+</tr>
+</tbody>
+</table>
+<p>The table compares separate experiments starting from the same signed
+mixture. The two stationary endpoints have undefined
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><msup><mi>D</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L/D^2</annotation></semantics></math>.
+In isolation, energy per unit power equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>4</mn><mi>p</mi></mrow><annotation encoding="application/x-tex">1+4p</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+stays fixed. Starting at 10% odd never evolves toward 50% odd. In the
+pair, direct calculation on all four ports gives the long-time receiver
+mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>9</mn><mi>p</mi><mi>/</mi><mn>13</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(1-9p/13)/2</annotation></semantics></math>
+for any positive resolved coupling. It measures stored power. The mean
+net flux vanishes. For a finite read at model time 1 and unit coupling,
+optimizing phase as well gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.634863</mn></mrow><annotation encoding="application/x-tex">p=0.634863</annotation></semantics></math>.
+Thus neither the Hamiltonian nor this receiver supplies a universal
+maximization rule.</p>
+<p>There are two further controls. Measuring total density fluctuations
+instead gives a tie among all balanced eigenpairs, even ones with zero
+chamber swing. With contact strength 2 and power 6 the signed launch
+still transfers completely, yet its measured
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><msub><mo>Var</mo><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">8\operatorname{Var}_t(a)</annotation></semantics></math>
+falls to 0.993731. Both the observable and the evolution law matter.</p>
+<h2 id="the-i-ching-and-yang-hui-test">The I Ching and Yang Hui
+test</h2>
+<p>The six lines supply two trigrams. Pair their bits bottom first to
+obtain three digits
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(c,u,k)</annotation></semantics></math>
+with binary place weights 4, 2 and 1. The physical face is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>⊕</mo><mi>u</mi><mo>⊕</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">c\oplus u\oplus k</annotation></semantics></math>.
+The distinct-digit triples give the 24 signed positions among 64
+addresses on each chamber. Each has multinomial coefficient 105 and one
+reflected odd hit in the Chinese Pascal triangle. The signs agree with
+the matrix recovery.</p>
+<p>Word 102, lower 001 and upper 100, maps to B310, array index 116. The
+launch is a single real unit value there. Its signed projection has
+power
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>24</mn></mrow><annotation encoding="application/x-tex">1/24</annotation></semantics></math>.
+The rest matters for circulation. The 12-edge TIME loop lies on face 0
+of the same chamber. In the native real hopping convention we measure
+both the directed currents and the sum of principal phase differences. A
+node on the path or an ambiguous half-turn makes the winding
+undefined.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Launch</th>
+<th style="text-align: right;">Time</th>
+<th style="text-align: right;">Winding</th>
+<th style="text-align: right;">Forward bonds</th>
+<th style="text-align: right;">Sum of edge currents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One real tile, word 102</td>
+<td style="text-align: right;">7.6</td>
+<td style="text-align: right;">+3</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0.221568</td>
+</tr>
+<tr class="even">
+<td>One real tile, word 230</td>
+<td style="text-align: right;">2.9</td>
+<td style="text-align: right;">+2</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.234988</td>
+</tr>
+<tr class="odd">
+<td>Prepared one-turn mode</td>
+<td style="text-align: right;">All</td>
+<td style="text-align: right;">+1</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0.130285</td>
+</tr>
+<tr class="even">
+<td>Conjugate mode</td>
+<td style="text-align: right;">All</td>
+<td style="text-align: right;">−1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−0.130285</td>
+</tr>
+<tr class="odd">
+<td>Full signed exchange</td>
+<td style="text-align: right;">All</td>
+<td style="text-align: right;">Undefined</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The word 102 event was found by scanning initial coordinates and
+times. The all-forward interval lasts approximately 0.16641 model units,
+from 7.47626 to 7.64268. The central tile has nonzero power. Word 230
+shows why the sum alone is insufficient. The prepared eigenmode has an
+exact central zero, constant tile powers and a nonzero steady loop
+current. Its chamber swing vanishes. These are lattice observables. A
+continuum vortex or a gravitational source would require additional
+evidence.</p>
+<h2 id="the-local-response-and-gravity">The local response and
+gravity</h2>
+<p>We interpret “u(x)” as the GFD interpolation function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu(x)</annotation></semantics></math>.
+The optional vacancy force gives a local phase shift per unit coupling
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mi>m</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x_0=m/(1-m)</annotation></semantics></math>
+at tile amplitude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>.
+A separate imbalance experiment gives a stiffness variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mi>m</mi><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x_1=m/(1-m)^2</annotation></semantics></math>.
+Solving for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+gives precisely the two <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/unified-closure-action/unification/UNIFIED_CLOSURE_ACTION.md">archived
+closure responses</a>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msub><mi>x</mi><mn>0</mn></msub><mrow><mn>1</mn><mo>+</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>μ</mi><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mi>x</mi><mn>1</mn></msub></mrow><mrow><mn>1</mn><mo>+</mo><mn>2</mn><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msqrt><mrow><mn>1</mn><mo>+</mo><mn>4</mn><msub><mi>x</mi><mn>1</mn></msub></mrow></msqrt></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mu_d(x_0)=\frac{x_0}{1+x_0},\qquad
+\mu_b(x_1)=\frac{2x_1}{1+2x_1+\sqrt{1+4x_1}}.
+</annotation></semantics></math></p>
+<p>The second is the internal bound response. Both inversions recover
+the amplitude in 42 trials. The engine includes the vacancy term by
+choice. A relation of either measured
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+to gravitational acceleration remains missing. The same contact law
+gives a positive leading mean energy cost proportional to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mn>2</mn></msup><annotation encoding="application/x-tex">D^2</annotation></semantics></math>
+for small linear swings. At unit strength the opposite signed state is
+unstable to a small imbalance above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>9</mn><mo>−</mo><msqrt><mn>17</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">m=(9-\sqrt{17})/8</annotation></semantics></math>.
+This threshold lies above the standard power-6 preparation.</p>
+<p><strong>Two different gravity questions give different
+evidence.</strong></p>
+<ul>
+<li>Can the lattice support a long-range response? Yes, conditionally.
+The measured bottom band near zero momentum has curvature 0.10012429 for
+resolved ports. A scalar drive tuned to the band edge gives an inverse
+momentum squared response, hence a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">1/r</annotation></semantics></math>
+envelope contribution with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/r^2</annotation></semantics></math>
+gradient magnitude in three dimensions. The calculation uses a forced
+response. Detuning screens it. The signed and vortex fields have zero
+direct overlap with that lowest mode. Choosing intensity as the source
+restores a pole, and its coefficient depends on the source and
+interface. On the signed pair the mean projected intensity is
+independent of swing. Only the fluctuation variance carries
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mn>2</mn></msup><annotation encoding="application/x-tex">D^2</annotation></semantics></math>.</li>
+<li>Is there a universal source coupling? The open 17-cell probe gives
+opposite signs for its trial coupling at unit source power and time 1.
+The values are −0.008296 in phase and +0.003142 in quadrature. These
+numbers are in model units. Source power is only a candidate mass. A
+positive universal constant fails this particular transient test.</li>
+</ul>
+<p>The <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/hadamard-null-cone-vortex-flywheel/G_NORMALIZATION_BRIDGE.md">GFD
+normalization research</a> proposes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>17</mn><mi>/</mi><mn>13</mn><mo stretchy="true" form="postfix">)</mo></mrow><msubsup><mi>α</mi><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">M</mi></mrow><mn>21</mn></msubsup><mi>ℏ</mi><mi>c</mi><mi>/</mi><msubsup><mi>m</mi><mi>e</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">G^{(0)}=(17/13)\alpha_{\mathrm{EM}}^{21}\hbar c/m_e^2</annotation></semantics></math>.
+The <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/docs/06-engine-synthesis/12-coupling-polynomial-alpha-21-and-gravitational-normalization.md">coupling
+polynomial and determinant</a> explain the conditional factors. The
+present engine does not derive the physical attenuation per level, the
+matter coupling to that determinant, or an absolute Newton constant. We
+did not use that expression to tune the band or the probe.</p>
+<h2 id="how-to-challenge-the-interpretation">How to challenge the
+interpretation</h2>
+<p>A physical mechanism linking the three findings would have to convert
+fluctuating signed exchange into a time-averaged source that couples to
+the lowest band. Test it with matched source powers and opposite vortex
+handedness, and vary the interface and detuning. A linear projection of
+the signed field cancels. An imposed density drive is insensitive to the
+handedness. A proposed source law should predict which distinctions
+survive before it is used to fit data.</p>
+<h2 id="reproduce">Reproduce</h2>
+<p>Build with Python and run the checks from the source directory. The
+six chapters below describe their independent assumptions and
+certificates.</p>
+<pre><code>python -B bundle.py
+node selection_test.js
+node experiments.js selection 0 --csv
+python -B swing.py
+python -B swing_review.py
+python -B receiver_score.py
+python -B swirl.py
+python -B response_law.py
+python -B gravity_pole.py
+python -B vortex_browser_test.py
+python -B research_browser_test.py</code></pre>
+<p>Use NumPy, SciPy, SymPy and Node. The browser checks use Playwright
+and Chromium. The optional movie uses ffmpeg. The ZIP includes seven
+experiment CSV files and test logs.</p>
+<a href="#SELECTION">Back to overview ↑</a></section><section id="SWING"><small>GFD 12 &nbsp; / &nbsp; SQUARE LAW</small><h1 id="can-the-chamber-give-the-square-without-measuring-extrema">Can
+the chamber give the square without measuring extrema?</h1>
+<p><strong>Yes for the observable. The dynamical selection remains
+open.</strong> Take a ray returning after time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+in the isolated 132-coordinate linear cell, with zero depth penalty.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a(t)</annotation></semantics></math>
+for power fraction in A,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+for projective length, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+for maximum minus minimum of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.
+Compute the fluctuating power of the read by subtracting its mean. On
+every such orbit,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mspace width="0.167em"></mspace><msub><mo>Var</mo><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>D</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mrow><msub><mo>Var</mo><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>L</mi></mfrac><mo>≤</mo><mfrac><mn>1</mn><mrow><mn>8</mn><mi>π</mi></mrow></mfrac><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>&gt;</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+8\,\operatorname{Var}_t(a)=D^2,\qquad
+\frac{\operatorname{Var}_t(a)}{L}\le \frac{1}{8\pi}\quad (L&gt;0).
+</annotation></semantics></math></p>
+<p>The first identity is specific to this spectrum and read. The
+inequality holds far more generally. The engine can score variance per
+distance with no range, clock frequency or π in the score. Multiplying
+it by eight is a reporting convention. Choosing to maximize this score
+requires a premise beyond the Hamiltonian.</p>
+<h2 id="the-sharp-bound-without-prescribing-a-denominator">The sharp
+bound without prescribing a denominator</h2>
+<p>For a normalized field
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+be the chamber projector,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>2</mn><mi>P</mi><mo>−</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">R=2P-I</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><msup><mi>z</mi><mo>†</mo></msup><mi>R</mi><mi>z</mi><mo>=</mo><mn>2</mn><mi>a</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f=z^\dagger Rz=2a-1</annotation></semantics></math>.
+Parameterize any nonconstant closed ray by projective arclength
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>.
+Choose a unit lift with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mo>†</mo></msup><mi>z</mi><mi>′</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z^\dagger z&#39;=0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><mi>′</mi><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\|z&#39;\|=1</annotation></semantics></math>.
+The lift may return with arbitrary phase. The scalar signal is periodic.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">R^2=I</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>f</mi><mi>′</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">|</mo><mo>Re</mo><mo stretchy="false" form="prefix">⟨</mo><mi>z</mi><mi>′</mi><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>−</mo><mi>f</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>z</mi><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>2</mn><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>f</mi><mn>2</mn></msup></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|f&#39;|=2|\operatorname{Re}\langle z&#39;,(R-fI)z\rangle|\le 2\sqrt{1-f^2}.
+</annotation></semantics></math></p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+be the arclength mean and variance of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>.
+The periodic Wirtinger inequality follows by keeping the first frequency
+in the Parseval lower bound for the mean squared derivative. Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>L</mi><mi>/</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">r=L/\pi</annotation></semantics></math>.
+Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>≤</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="false" form="prefix">⟨</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>f</mi><mi>′</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo stretchy="false" form="postfix">⟩</mo><mo>≤</mo><msup><mi>r</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>m</mi><mn>2</mn></msup><mo>−</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>V</mi><mo>≤</mo><mfrac><mrow><msup><mi>r</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>m</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>≤</mo><mfrac><mi>r</mi><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+V\le (L/(2\pi))^2\langle |f&#39;|^2\rangle
+\le r^2(1-m^2-V),\qquad
+V\le \frac{r^2(1-m^2)}{1+r^2}\le \frac r2.
+</annotation></semantics></math></p>
+<p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>4</mn><msub><mo>Var</mo><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V=4\operatorname{Var}_s(a)</annotation></semantics></math>
+this proves the bound. Equality requires
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=1</annotation></semantics></math>,
+zero mean of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+and only the first sinusoid, with amplitude one. In autonomous linear
+evolution the speed is constant, so time and arclength means agree. The
+previous rank proof applied to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D=1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">L=\pi</annotation></semantics></math>
+then singles out full exchange on the signed Pascal pair. For variable
+speed the arclength version survives, with no assertion that ordinary
+time averages agree.</p>
+<h2 id="why-the-identity-holds-even-outside-the-signed-pair">Why the
+identity holds even outside the signed pair</h2>
+<p>A single sinusoid plus a constant has variance one eighth of its
+squared range over any whole number of periods. The same identity is
+trivial for a constant. Here the chamber power of <strong>every periodic
+ray</strong> has one of these forms. Exact periodicity is essential.</p>
+<ol type="1">
+<li>Occupied energies of a periodic ray differ by integer multiples of
+one gap. Three distinct occupied energies therefore satisfy a rational
+affine dependence with all three coefficients nonzero.</li>
+<li>The exact characteristic polynomial of twice the Hamiltonian has
+rational roots 2, 4, 10 and 12. The eight remaining irreducible factors
+have degrees 3, 3, 5, 5, 6, 6, 9 and 11. Each factor's roots are doubly
+transitive under the Galois group. For any two different nonlinear
+factors, the action on their Cartesian product is transitive.</li>
+<li>To see the consequence, apply a uniformly random field automorphism
+in the splitting field to a proposed rational relation. All roots are
+real. Distinct nonlinear factors have zero cross covariance by product
+transitivity. Within one factor of degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>,
+each random root has variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v&gt;0</annotation></semantics></math>
+and each pair of different roots has covariance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>v</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-v/(n-1)</annotation></semantics></math>
+by double transitivity and a constant root sum. The variance of a
+weighted sum in that factor vanishes only for coefficients constant
+across all its roots, including zero coefficients for absent roots. A
+three-term affine relation cannot do this for any nonlinear factor. Even
+for a cubic using all three roots, the coefficients must sum to zero.
+Consequently every triple of occupied energies consists entirely of
+rational energies.</li>
+<li>For the original Hamiltonian, restrict the chamber projector between
+the distinct rational energy spaces 1, 2, 5 and 6. All six cross blocks
+vanish except the rank-one block between 1 and 5. Thus the signal
+contains only the gap 4 besides its constant part. Any two-energy orbit
+already has just one possible beat. This proves the identity.</li>
+</ol>
+<p>The exact verifier checks step 2 by factoring modulo small primes.
+For a square-free reduction the factor degrees occur as a cycle type of
+a Galois element by the Frobenius factorization theorem. A cycle of type
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,n-1)</annotation></semantics></math>
+gives a transitive point stabilizer in an already transitive action. For
+each pair a coprime square-free product has a witness cycling all roots
+of one factor while fixing a root of the other. Transitivity on the
+second factor then gives transitivity on ordered cross pairs.
+Restrictions from the full splitting field realize these automorphisms.
+The verifier prints all 36 prime witnesses, calculates the exact chamber
+cross ranks and compares six live engine traces with direct bond
+currents.</p>
+<h2 id="what-the-dynamics-can-and-cannot-choose">What the dynamics can
+and cannot choose</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+be the odd-mode power fraction in the Yang Hui pair with signed profiles
+on 24 distinct-digit hexagrams. For the even and odd columns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u,v</annotation></semantics></math>
+with energies 1 and 5, write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></msqrt><mspace width="0.167em"></mspace><mi>u</mi><mo>+</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>ϕ</mi></mrow></msup><msqrt><mi>p</mi></msqrt><mspace width="0.167em"></mspace><mi>v</mi></mrow><annotation encoding="application/x-tex">z(0)=\sqrt{1-p}\,u+e^{i\phi}\sqrt p\,v</annotation></semantics></math>.
+Direct evolution gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><msqrt><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>t</mi><mo>−</mo><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mn>8</mn><msub><mo>Var</mo><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false" form="prefix">⟨</mo><msup><mi>J</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mn>4</mn><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a(t)=\tfrac12+\sqrt{p(1-p)}\cos(4t-\phi),\qquad
+8\operatorname{Var}_t(a)=\tfrac12\langle J^2\rangle=4p(1-p).
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mover><mi>a</mi><mo accent="true">̇</mo></mover></mrow><annotation encoding="application/x-tex">J=\dot a</annotation></semantics></math>
+is the incoming bond current summed over the chamber boundary and
+divided by total power. The current factor depends on the gap 4. This
+flux can be nonzero while every within-chamber current vanishes because
+each chamber has a real profile times one complex amplitude.</p>
+<p>The <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/DENSITY_REGISTER_AND_THREE_SNAPSHOT_THEOREM.md">I
+Ching density-register construction</a> uses an orthonormal operator
+read. Applied to these two columns, the Hilbert–Schmidt norm squared of
+the changing density, averaged after mean subtraction, is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2p(1-p)</annotation></semantics></math>.
+The two off-diagonal entries each contribute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(1-p)</annotation></semantics></math>.
+The plain field norm is constant. Applying a squared norm to the
+changing density is an extra readout choice.</p>
+<p>Every time average of a fixed Hermitian field observable on this pair
+equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>u</mi><mo>†</mo></msup><mi>M</mi><mi>u</mi><mo>+</mo><mi>p</mi><msup><mi>v</mi><mo>†</mo></msup><mi>M</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">(1-p)u^\dagger M u+p v^\dagger M v</annotation></semantics></math>.
+No such average strictly favors an interior mixture. In particular,
+energy per power is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>4</mn><mi>p</mi></mrow><annotation encoding="application/x-tex">1+4p</annotation></semantics></math>
+and fixes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+forever. A state with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">p=0.1</annotation></semantics></math>
+has variance score
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.36</mn></mrow><annotation encoding="application/x-tex">8\operatorname{Var}(a)=0.36</annotation></semantics></math>
+on every cycle. It never approaches the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">p=0.5</annotation></semantics></math>
+score of 1. Time-averaged absolute current also supplies a valid read,
+proportional to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>,
+and ties on the signed family per unit length. Thus a squared signal
+emerges from a natural fluctuation measurement, while the choice of
+objective and any mechanism to drive the field toward its optimum remain
+separate.</p>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B swing.py</code> from the
+engine folder.</p>
+<a href="#SELECTION">Back to overview ↑</a></section><section id="SWING_REVIEW"><small>GFD 12 &nbsp; / &nbsp; THREE SAMPLES</small><h1
+id="three-samples-suffice-for-the-chamber-with-a-clock-condition">Three
+samples suffice for the chamber, with a clock condition</h1>
+<p><strong>Independent audit.</strong> The <a
+href="#SWING">single-frequency theorem</a> passes an alternative exact
+test. At the <em>first</em> ray return time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+of a moving isolated linear cell with zero depth penalty, measure the
+chamber A fraction at times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>,</mo><mi>t</mi><mo>+</mo><mi>T</mi><mi>/</mi><mn>3</mn><mo>,</mo><mi>t</mi><mo>+</mo><mn>2</mn><mi>T</mi><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">t,t+T/3,t+2T/3</annotation></semantics></math>.
+For every starting phase, the population variance of these three
+readings equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">D^2/8</annotation></semantics></math>.
+This is a conditional measurement. The three samples alone do not give
+the unknown period.</p>
+<p>The <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/DENSITY_REGISTER_AND_THREE_SNAPSHOT_THEOREM.md">I
+Ching density-register study</a> considers three independently variable
+columns and a rotational average on eight core amplitudes. Here the
+three states are time samples of one field. They need not be
+independent. A two-mode trajectory has snapshot rank at most two
+regardless of how many times one samples it.</p>
+<h2 id="independent-certificate">Independent certificate</h2>
+<p>Read every entry of the Hamiltonian from the JavaScript engine. For
+each pair of distinct nonlinear irreducible factors of the
+characteristic polynomial of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>H</mi></mrow><annotation encoding="application/x-tex">2H</annotation></semantics></math>,
+form the polynomial whose roots are all cross sums of their roots.
+Within each factor use the distinct unordered index pairs. The verifier
+computes each polynomial directly over the integers. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>k</mi></msub><mo>,</mo><msub><mi>v</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">u_k,v_k</annotation></semantics></math>
+are the two lists of root power sums with zeroth entries the degrees,
+the cross sums have moments</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>n</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>j</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>u</mi><mi>j</mi></msub><msub><mi>v</mi><mrow><mi>n</mi><mo>−</mo><mi>j</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex"> w_n=\sum_{j=0}^n {n\choose j}u_j v_{n-j}. </annotation></semantics></math></p>
+<p>For the same factor replace this by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>n</mi></msub><mo>−</mo><msup><mn>2</mn><mi>n</mi></msup><msub><mi>u</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(w_n-2^n u_n)/2</annotation></semantics></math>
+to remove diagonal pairs and duplicates. Newton's identities reconstruct
+the coefficients. All 36 polynomials, up to degree 99, are irreducible
+over the rationals. Therefore their roots are distinct and conjugate.
+This proves transitivity on cross pairs and on unordered pairs within
+each factor. Unordered pairs suffice because the covariance in the <a
+href="#SWING">spectral argument</a> is symmetric. Exact rational
+nullspaces also confirm that among energies 1, 2, 5 and 6, only the
+1-to-5 chamber block is nonzero between different energies.</p>
+<p>If precisely two energies are occupied, a nonconstant chamber signal
+has frequency index 1 in the first period. For three or more energies
+only the four rational levels are available. Every subset containing 1
+and 5 and at least one other level has gap gcd 1, so the chamber
+frequency index is 4. A three-point uniform average kills both the first
+and second harmonics of either index since neither index is divisible by
+three. This integrates both the signal and its square. Sampling over
+three returns instead repeats the same ray and reports zero
+variance.</p>
+<h2 id="a-second-detector-changes-the-winner">A second detector changes
+the winner</h2>
+<p>For a unit field define the full density
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mi>z</mi><msup><mi>z</mi><mo>†</mo></msup></mrow><annotation encoding="application/x-tex">\rho=zz^\dagger</annotation></semantics></math>
+and its fluctuation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>ρ</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mo stretchy="false" form="postfix">∥</mo><mi>ρ</mi><mo>−</mo><mover><mi>ρ</mi><mo accent="true">‾</mo></mover><msubsup><mo stretchy="false" form="postfix">∥</mo><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">S</mi></mrow><mn>2</mn></msubsup><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">V_\rho=\langle\|\rho-\bar\rho\|_{\mathrm{HS}}^2\rangle</annotation></semantics></math>.
+Use the whole field here to test the effect of the read. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+be the integer frequency label with probabilities equal to the powers in
+distinct occupied energies. The cycle average removes all cross terms,
+giving</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>ρ</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><munder><mo>∑</mo><mi>k</mi></munder><msubsup><mi>p</mi><mi>k</mi><mn>2</mn></msubsup><mo>=</mo><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>K</mi><mo>≠</mo><mi>K</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mi>v</mi></msqrt><mo>,</mo><mspace width="1.0em"></mspace><mi>v</mi><mo>=</mo><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex"> V_\rho=1-\sum_k p_k^2=\Pr(K\ne K&#39;),\qquad L=2\pi\sqrt{v},\quad v=\operatorname{Var}(K) </annotation></semantics></math></p>
+<p>for an independent copy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">K&#39;</annotation></semantics></math>.
+In any finite autonomous linear unitary system,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>ρ</mi></msub><mi>/</mi><mi>L</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V_\rho/L\le 1/(2\pi)</annotation></semantics></math>
+for moving periodic rays. Indeed, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>K</mi><mo>−</mo><mi>K</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">d=K-K&#39;</annotation></semantics></math>
+the indicator of nonzero difference is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>d</mi><mn>2</mn></msup><annotation encoding="application/x-tex">d^2</annotation></semantics></math>,
+giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>ρ</mi></msub><mo>≤</mo><mn>2</mn><mi>v</mi></mrow><annotation encoding="application/x-tex">V_\rho\le 2v</annotation></semantics></math>.
+This suffices for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">v\le 1/4</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn><mo>&lt;</mo><mi>v</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1/4&lt;v&lt;1</annotation></semantics></math>
+use the sharper integer bound</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mn>1</mn><mrow><mi>d</mi><mo>≠</mo><mn>0</mn></mrow></msub><mo>≤</mo><msup><mi>d</mi><mn>2</mn></msup><mi>/</mi><mn>4</mn><mo>+</mo><mn>3</mn><mspace width="0.167em"></mspace><msub><mn>1</mn><mrow><mi>d</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> odd</mtext></mrow></mrow></msub><mi>/</mi><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex"> 1_{d\ne0}\le d^2/4+3\,1_{d\text{ odd}}/4. </annotation></semantics></math></p>
+<p>Opposite parity has probability at most one half, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>ρ</mi></msub><mo>≤</mo><mi>v</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>3</mn><mi>/</mi><mn>8</mn><mo>&lt;</mo><msqrt><mi>v</mi></msqrt></mrow><annotation encoding="application/x-tex">V_\rho\le v/2+3/8&lt;\sqrt v</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v\ge1</annotation></semantics></math>
+use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>ρ</mi></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">V_\rho&lt;1</annotation></semantics></math>.
+Equality at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">v=1/4</annotation></semantics></math>
+requires two adjacent labels with equal weights. <strong>Every balanced
+eigenpair ties on its first cycle</strong>, including the pair at
+energies 1 and 2 whose chamber swing is zero. Thus a squared fluctuation
+measured on the full density does not single out the Pascal
+exchange.</p>
+<h2 id="engine-controls">Engine controls</h2>
+<p>The table uses equal weights on the listed energies. The energy-5
+direction is the signed partner of the energy-1 mode. A 48-point
+reference integrates all relevant harmonics of these trials exactly in
+ideal arithmetic.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Energies</th>
+<th>Window</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">8\operatorname{Var}(a)</annotation></semantics></math>,
+48 / 3 samples</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>ρ</mi></msub><annotation encoding="application/x-tex">V_\rho</annotation></semantics></math>,
+48 / 3 samples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1, 5</td>
+<td>First return</td>
+<td>1 / 1</td>
+<td>0.5 / 0.5</td>
+</tr>
+<tr class="even">
+<td>1, 2</td>
+<td>First return</td>
+<td>0 / 0</td>
+<td>0.5 / 0.5</td>
+</tr>
+<tr class="odd">
+<td>1, 2, 5, 6</td>
+<td>First return</td>
+<td>0.25 / 0.25</td>
+<td>0.75 / 0.625</td>
+</tr>
+<tr class="even">
+<td>1, 5</td>
+<td>Three returns</td>
+<td>1 / 0</td>
+<td>0.5 / 0</td>
+</tr>
+</tbody>
+</table>
+<p>In the third trial the temporal read aliases energies 2 and 5. Their
+difference is a multiple of three. The full density retains an unwanted
+coherence while chamber A sees none of that cross block. These tests
+give no sampling guarantee under intercell coupling, nonlinear contact
+or an arbitrary time window.</p>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B swing_review.py</code>
+with Node, NumPy, SciPy and SymPy.</p>
+<a href="#SELECTION">Back to overview ↑</a></section><section id="RECEIVER_SCORE"><small>GFD 12 &nbsp; / &nbsp; RECEIVER</small><h1 id="does-a-second-cube-reward-the-full-swing">Does a second cube
+reward the full swing?</h1>
+<p>A resolved neighbour gives a direct test with no efficiency
+denominator. Put all power in cell 0 and measure the fraction in cell 1.
+The best long-time source in the signed family has <strong>zero isolated
+swing</strong>. A short observation favours a very different source.</p>
+<p>Use two linear refined cells, zero depth penalty, one port and
+coupling
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\kappa&gt;0</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>χ</mi><mo>,</mo><mi>χ</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msqrt><mn>48</mn></msqrt></mrow><annotation encoding="application/x-tex">u=(\chi,\chi,0)/\sqrt{48}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>χ</mi><mo>,</mo><mi>−</mi><mi>χ</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msqrt><mn>48</mn></msqrt></mrow><annotation encoding="application/x-tex">v=(\chi,-\chi,0)/\sqrt{48}</annotation></semantics></math>
+be the chamber-even and chamber-odd <a href="#SWING">signed Pascal
+modes</a>. Launch</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></msqrt><mspace width="0.167em"></mspace><mi>u</mi><mo>+</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>ϕ</mi></mrow></msup><msqrt><mi>p</mi></msqrt><mspace width="0.167em"></mspace><mi>v</mi></mrow><annotation encoding="application/x-tex">z(0)=\sqrt{1-p}\,u+e^{i\phi}\sqrt p\,v</annotation></semantics></math></p>
+<p>in the source. The comparison is with the <em>isolated</em> optimal
+family
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p=1/2</annotation></semantics></math>,
+allowing any phase. Once the bond is active the field can leave the
+signed subspace. We do not assume a periodic orbit of the pair.</p>
+<h2 id="exact-long-time-answer">Exact long-time answer</h2>
+<p>For every resolved port the infinite-time mean receiving fraction
+is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><msub><mi>P</mi><mn>1</mn></msub><mo accent="true">¯</mo></mover><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>9</mn><mn>13</mn></mfrac><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\overline{P_1}=\frac12\left(1-\frac9{13}p\right).</annotation></semantics></math></p>
+<p>It is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>
+for the even launch,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mi>/</mi><mn>52</mn></mrow><annotation encoding="application/x-tex">17/52</annotation></semantics></math>
+for a balanced launch and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">2/13</annotation></semantics></math>
+for the odd launch. The result concerns power stored in the receiver.
+Net signed flux averaged over infinite time is zero by boundedness. For
+zero coupling or a uniform interface the receiver stays empty for this
+whole family. Taking infinite time first and taking the coupling to zero
+first give different answers.</p>
+<p><strong>Reduction.</strong> Exchange A and B in the receiver and
+reverse its three directional origins. The local operator is unchanged
+and the transformed cross block is symmetric. In each chamber restrict
+to the seven alternating orbit sums of permutations fixing the selected
+port. Each sum has squared norm six. With the two chambers this gives 14
+orthonormal columns after normalization, with zero origin entries.
+Direct integer multiplication in receiver_score.py verifies invariance
+for all four ports and both interface laws. In this sector the pair has
+identical diagonal blocks
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+and off-diagonal blocks
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">\kappa C</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+has the single nonzero entry
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>22</mn></msub><mo>=</mo><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">C_{22}=2/3</annotation></semantics></math>
+in the verifier's one-based ordering. Uniform coupling gives the zero
+block.</p>
+<p>For a unit launch vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+in these coordinates the receiver field is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mo>+</mo></msub><mo>−</mo><msub><mi>U</mi><mo>−</mo></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>s</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>U</mi><mo>±</mo></msub><mo>=</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mi>i</mi><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>±</mo><mi>κ</mi><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\tfrac12(U_+-U_-)s,\qquad U_\pm=\exp[-it(A\pm\kappa C)].</annotation></semantics></math></p>
+<p>Its power is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mo>Re</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>U</mi><mo>+</mo></msub><mi>s</mi><mo>,</mo><msub><mi>U</mi><mo>−</mo></msub><mi>s</mi><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(1-\operatorname{Re}\langle U_+s,U_-s\rangle)/2</annotation></semantics></math>.
+Only matching eigenvalues contribute to the infinite-time mean of the
+inner product. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+has rank one, the characteristic polynomials have the form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>±</mo><mi>κ</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">f\pm\kappa b</annotation></semantics></math>.
+For every nonzero coupling their common factor is the gcd of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.
+Exact calculation at unit coupling gives just
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\lambda-5</annotation></semantics></math>.
+The common normalized eigenvector is proportional to</p>
+<pre><code>(2, 0, 1, 2, 0, 0, −2, −1, 3, 1, −1, 0, 0, 1).</code></pre>
+<p>It has squared norm 26 before normalization and lies in the kernel of
+the port. Its squared overlaps with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u,v</annotation></semantics></math>
+are 0 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi>/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">9/13</annotation></semantics></math>.
+Thus the shared part of the two evolutions contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi>p</mi><mi>/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">9p/13</annotation></semantics></math>
+to the mean inner product. This proves the result.</p>
+<h2 id="reading-the-receiver-at-a-chosen-time">Reading the receiver at a
+chosen time</h2>
+<p>Let the receiver fields from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u,v</annotation></semantics></math>
+be the columns of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Y(t)</annotation></semantics></math>
+and define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Y</mi><mo>†</mo></msup><mi>Y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mover><mi>c</mi><mo accent="true">‾</mo></mover></mtd><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>h</mi><mo>=</mo><msqrt><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mn>4</mn><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>c</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">Y^\dagger Y=\begin{pmatrix}a&amp;c\\\bar c&amp;b\end{pmatrix},\qquad h=\sqrt{(a-b)^2/4+|c|^2}.</annotation></semantics></math></p>
+<p>The largest possible fraction is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">(a+b)/2+h</annotation></semantics></math>.
+The largest balanced fraction is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>c</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">(a+b)/2+|c|</annotation></semantics></math>.
+When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h&gt;0</annotation></semantics></math>,
+the optimal odd fraction is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/2+(b-a)/(4h)</annotation></semantics></math>,
+with relative phase
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo>arg</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">-\arg c</annotation></semantics></math>
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c\ne0</annotation></semantics></math>.
+For the mean over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,t]</annotation></semantics></math>,
+average the matrix first and optimize once for the entire interval.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Time</th>
+<th style="text-align: right;">Best odd fraction</th>
+<th style="text-align: right;">Best received</th>
+<th style="text-align: right;">Best balanced</th>
+<th style="text-align: right;">Best odd fraction for interval mean</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.517278</td>
+<td style="text-align: right;">0.021664</td>
+<td style="text-align: right;">0.021658</td>
+<td style="text-align: right;">0.507663</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.634863</td>
+<td style="text-align: right;">0.051630</td>
+<td style="text-align: right;">0.050793</td>
+<td style="text-align: right;">0.567824</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.850294</td>
+<td style="text-align: right;">0.114335</td>
+<td style="text-align: right;">0.105158</td>
+<td style="text-align: right;">0.842833</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.986964</td>
+<td style="text-align: right;">0.178236</td>
+<td style="text-align: right;">0.150573</td>
+<td style="text-align: right;">0.882216</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.000005</td>
+<td style="text-align: right;">0.520667</td>
+<td style="text-align: right;">0.315314</td>
+<td style="text-align: right;">0.006762</td>
+</tr>
+</tbody>
+</table>
+<p>These finite-time values use unit coupling. At early times the
+receiver matrix has every entry equal to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mn>18</mn></mrow><annotation encoding="application/x-tex">t^2/18</annotation></semantics></math>
+to leading order. The first diagonal mismatch is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>−</mo><mi>a</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>32</mn><mi>/</mi><mn>405</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>t</mi><mn>6</mn></msup><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>8</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b-a=(32/405)t^6+O(t^8)</annotation></semantics></math>
+by direct expansion. Thus the optimal odd fraction starts at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><mi>/</mi><mn>45</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>t</mi><mn>4</mn></msup><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>6</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/2+(16/45)t^4+O(t^6)</annotation></semantics></math>.
+The leading optimum localizes on the exposed A chamber. The isolated B
+launch has a delay because it must first transfer to A.</p>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B receiver_score.py</code>
+for exact reductions, Taylor coefficients, the common spectral factor
+and comparisons of the reduced propagator with the two-cell engine at
+all four ports.</p>
+<a href="#SELECTION">Back to overview ↑</a></section><section id="SWIRL"><small>GFD 12 &nbsp; / &nbsp; VORTEX</small><h1 id="can-we-see-a-vortex">Can we see a vortex?</h1>
+<p><strong>A real single-tile launch develops co-directed
+circulation.</strong> The isolated linear cell also supports a prepared,
+stationary lattice vortex with exactly one phase turn and a central
+zero. These are different observations. Neither requires an external
+link field. Both concern flux on a finite graph.</p>
+<h2 id="what-a-vortex-measurement-sees">What a vortex measurement
+sees</h2>
+<p>Use the TetB face opposite tip 0 (TIME), with the existing engine
+loop in the order</p>
+<pre><code>B010 → B012 → B003 → B021 → B020 → B023
+  → B001 → B032 → B030 → B031 → B002 → B013 → B010.</code></pre>
+<p>The three digits here label face, channel and subchannel. For each
+successive pair let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mover><mi>z</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><msub><mi>z</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">c_{ij}=\bar z_i z_j</annotation></semantics></math>.
+Measure current
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>−</mi><mn>2</mn><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>Im</mo><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">J_{ij}=-2H_{ij}\operatorname{Im} c_{ij}</annotation></semantics></math>.
+Sum currents along the loop to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>.
+Count positive bonds separately. For nonzero endpoint amplitudes the
+winding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+is the sum of principal arguments of the products divided by a full
+turn. When a product vanishes or sits exactly on the negative real axis
+the phase interpolation has an ambiguity. This winding is a discrete
+measurement in the engine's real hopping convention. It is sensitive to
+crossings of the phase branch cut. It does not certify a continuum
+singularity.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Launch</th>
+<th style="text-align: right;">Model time</th>
+<th style="text-align: right;">W</th>
+<th style="text-align: right;">J</th>
+<th style="text-align: right;">Positive bonds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Real B310, word 102</td>
+<td style="text-align: right;">7.6</td>
+<td style="text-align: right;">+3</td>
+<td style="text-align: right;">0.2215677750</td>
+<td style="text-align: right;">12 of 12</td>
+</tr>
+<tr class="even">
+<td>Real B123, word 230</td>
+<td style="text-align: right;">2.9</td>
+<td style="text-align: right;">+2</td>
+<td style="text-align: right;">0.2349878325</td>
+<td style="text-align: right;">8 of 12</td>
+</tr>
+<tr class="odd">
+<td>Prepared vortex</td>
+<td style="text-align: right;">All</td>
+<td style="text-align: right;">+1</td>
+<td style="text-align: right;">0.1302851921</td>
+<td style="text-align: right;">12 of 12</td>
+</tr>
+<tr class="even">
+<td>Conjugate</td>
+<td style="text-align: right;">All</td>
+<td style="text-align: right;">−1</td>
+<td style="text-align: right;">−0.1302851921</td>
+<td style="text-align: right;">0 of 12</td>
+</tr>
+<tr class="odd">
+<td>Signed chamber exchange</td>
+<td style="text-align: right;">All</td>
+<td style="text-align: right;">Undefined</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0 of 12</td>
+</tr>
+</tbody>
+</table>
+<p>All examples use one resolved cell with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mi>ω</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g=\omega=0</annotation></semantics></math>.
+The first four launches have unit power. The last has zero internal bond
+currents at any normalization. The signed columns are real up to one
+common phase per chamber and vanish at three loop positions. The earlier
+hidden current has nodes there too. A nonzero sum alone cannot identify
+winding or prove that all edges flow together.</p>
+<h2 id="what-develops-from-one-tile">What develops from one tile</h2>
+<p>Engine index 116 is B310. Recover the paired trigram word by taking
+channel 1, subchannel 0 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>⊕</mo><mn>1</mn><mo>⊕</mo><mn>0</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3\oplus1\oplus0=2</annotation></semantics></math>.
+The six-line address is lower 001 and upper 100, using the bottom-first
+convention. The Chinese Pascal coefficient is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>!</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>!</mi><mn>2</mn><mi>!</mi><mn>1</mn><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>105</mn></mrow><annotation encoding="application/x-tex">7!/(4!2!1!)=105</annotation></semantics></math>.
+The sign of the permutation (1,0,2,3) is negative. <strong>Only the real
+unit amplitude at index 116 is launched.</strong> Its signed projection
+accounts for one twenty-fourth of the initial power.</p>
+<p>The example was found by scanning single-coordinate launches in
+increments of 0.025 through time 75. No phase was imposed. Near time 7.6
+all currents are positive for approximately 0.1664121 model time units,
+from 7.4762646 to 7.6426767. The smallest current at 7.6 is 0.00217916.
+The central B000 tile has power 0.00526910 there. At 7.7 one bond has
+reversed. The complex pattern is transient. Time reversal changes the
+sign of the current, and the infinite-time mean is zero for real initial
+data by the spectral projector argument in Persistent current.</p>
+<p>The numerical interval uses roots of the minimum bond current, then a
+20,001-point interior check, allowing one micro-unit at each endpoint.
+For a unit initial state
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
+each second derivative of current is bounded by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><msup><mi>H</mi><mn>2</mn></msup><mi>b</mi><mo stretchy="false" form="postfix">∥</mo><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mi>H</mi><mi>b</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">4(\|H^2 b\|+\|Hb\|^2)</annotation></semantics></math>
+on these edges by Cauchy–Schwarz. The observed minimum on the interior
+mesh exceeds the linear interpolation error bound from this curvature.
+This is a numerical audit, with floating-point eigendecomposition.</p>
+<h2 id="a-persistent-lattice-vortex">A persistent lattice vortex</h2>
+<p>Set the complex coefficients of the three positions B010, B020, B030
+in the proportions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>+</mo><mi>i</mi><msqrt><mn>3</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>−</mo><mi>i</mi><msqrt><mn>3</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1,(-1+i\sqrt3)/2,(-1-i\sqrt3)/2</annotation></semantics></math>.
+Orthogonally project onto the energy triplet near 1.414 and normalize.
+The engine uses shifted inverse iteration to compute this preparation.
+The eigenvalue is the real root in (1.4134832705, 1.4134832706) of</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>5</mn></msup><mo>−</mo><mn>9</mn><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>161</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>464</mn><mi>x</mi><mo>+</mo><mn>356</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">f(x)=x^5-9x^4+3x^3+161x^2-464x+356.</annotation></semantics></math></p>
+<p>The two chambers have the same profile. B000 is exactly zero. Each of
+the twelve directed currents is positive. The sequence of values
+0.00565752, 0.01605668, 0.01605668, 0.00565752 repeats three times.
+Off-loop currents balance local inflow and outflow. Every tile power is
+stationary and divergence vanishes. The entire state advances by a
+common phase. This vortex has no origin amplitude, no signed overlap and
+no chamber swing. Consequently
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><msup><mi>D</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L/D^2</annotation></semantics></math>
+is undefined on this preparation.</p>
+<p>The independent certificate uses the symmetric 64-dimensional chamber
+block. Divide the square-free part of its characteristic polynomial by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.
+On the seed apply
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q(H)</annotation></semantics></math>
+times the polynomial divided difference of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+at the matrix and the selected eigenvalue. This kills every other
+spectral component. Duplicate that column into the two chambers and
+append zero origins. Check the full 132-component eigen-equation modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>.
+Rational interval evaluation at the isolated root gives positive real
+and imaginary parts of every edge product. Each increment is strictly
+between zero and a quarter-turn. After four steps the amplitudes are
+multiplied by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>+</mo><mi>i</mi><msqrt><mn>3</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(-1+i\sqrt3)/2</annotation></semantics></math>,
+so those steps make exactly one third of a turn. Three copies give
+winding +1. Conjugation preserves the density and reverses every
+current.</p>
+<p>Run <code>python -B swirl.py</code> to check the algebra, diagonalize
+the independent full matrix and compare all four moving phase patterns
+with the live JavaScript solver. These results establish graph
+circulation. They give no identification of a gravitational source, a
+value of Newton's constant or a preference for handedness.</p>
+<a href="#SELECTION">Back to overview ↑</a></section><section id="RESPONSE_LAW"><small>GFD 12 &nbsp; / &nbsp; LOCAL RESPONSE</small><h1 id="two-local-response-curves-and-a-gravity-check">Two local
+response curves and a gravity check</h1>
+<p>Interpreting “u(x)” as the interpolation function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu(x)</annotation></semantics></math>
+in the <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/unified-closure-action/unification/UNIFIED_CLOSURE_ACTION.md">GFD
+unified closure research</a>, the engine has an exact algebraic
+connection. The two research curves appear when <strong>inverting two
+different measurements of the optional vacancy response</strong>. This
+is a consequence of the inserted local nonlinearity. Translating either
+measurement into gravity would require an independent relation to field
+gradient, acceleration and source mass.</p>
+<h2 id="from-phase-and-imbalance-to-occupancy">From phase and imbalance
+to occupancy</h2>
+<p>Take the signed Pascal pair in one resolved cell with depth penalty
+zero. The I Ching word signs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>χ</mi><annotation encoding="application/x-tex">\chi</annotation></semantics></math>
+have unit magnitude at all 24 occupied positions. Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>χ</mi></mrow><annotation encoding="application/x-tex">A\chi</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>χ</mi></mrow><annotation encoding="application/x-tex">B\chi</annotation></semantics></math>
+in the chambers. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">A=m</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>s</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">B=sm</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">s=\pm1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>m</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;m&lt;1</annotation></semantics></math>,
+both contact radii equal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>.
+All 48 occupied amplitudes rotate by one common phase with frequency</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mn>3</mn><mo>−</mo><mn>2</mn><mi>s</mi><mo>+</mo><mi>g</mi><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>m</mi><mrow><mn>1</mn><mo>−</mo><mi>m</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\nu=3-2s+g f(m),\qquad f(m)=\frac{m}{1-m}.</annotation></semantics></math></p>
+<p>A phase comparison to the linear reference gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ν</mi><mo>−</mo><msub><mi>ν</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">x_0=(\nu-\nu_{\mathrm{linear}})/g</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g&gt;0</annotation></semantics></math>.
+A small imbalance probes a second response. In the rotating frame use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>m</mi><mo>+</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">A=m+u</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B=s(m-u)</annotation></semantics></math>.
+The linearized equation on this perturbation is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mover><mi>u</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>Δ</mi><mi>u</mi><mo>+</mo><mi>g</mi><mi>m</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>Re</mo><mi>u</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>Δ</mi><mo>=</mo><mn>4</mn><mi>s</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">i\dot u=\Delta u+g m f&#39;(m)\operatorname{Re}u,\qquad \Delta=4s.</annotation></semantics></math></p>
+<p>The real part controls the first-order power imbalance and satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̈</mo></mover><mo>+</mo><msup><mi>Ω</mi><mn>2</mn></msup><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\ddot y+\Omega^2 y=0</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Ω</mi><mn>2</mn></msup><mo>=</mo><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><mo>+</mo><mi>g</mi><mi>m</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Omega^2=\Delta(\Delta+g m f&#39;(m))</annotation></semantics></math>.
+Thus a second measurable quantity is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>Ω</mi><mn>2</mn></msup><mi>/</mi><mi>Δ</mi><mo>−</mo><mi>Δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">x_1=(\Omega^2/\Delta-\Delta)/g</annotation></semantics></math>.
+Both are dimensionless in engine units.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measurement</th>
+<th>Expression in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math></th>
+<th>Inferred occupancy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Common frequency shift
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m/(1-m)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu_d(x)=x/(1+x)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Imbalance curvature shift
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">m/(1-m)^2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><msqrt><mrow><mn>1</mn><mo>+</mo><mn>4</mn><mi>x</mi></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu_b(x)=2x/(1+2x+\sqrt{1+4x})</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>Indeed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x_1=x_0(1+x_0)</annotation></semantics></math>.
+The two inverse curves reproduce the drained and internal bound forms in
+the research. The common frequency requires a phase reference. The
+imbalance signal uses only chamber powers. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g=0</annotation></semantics></math>
+both shifts vanish and the normalized inversions are undefined.</p>
+<p><strong>A stability prediction.</strong> The equal background is
+oscillatory in this sector. On the opposite background the perturbation
+grows exponentially at linear order if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>m</mi><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>&gt;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">g m/(1-m)^2&gt;4</annotation></semantics></math>.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g=1</annotation></semantics></math>
+the boundary is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>9</mn><mo>−</mo><msqrt><mn>17</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>8</mn><mo>≈</mo><mn>0.609612</mn></mrow><annotation encoding="application/x-tex">m=(9-\sqrt{17})/8\approx0.609612</annotation></semantics></math>.
+Curvature changes from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">m=0.6</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>5.22449</mn></mrow><annotation encoding="application/x-tex">-5.22449</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0.65</mn></mrow><annotation encoding="application/x-tex">m=0.65</annotation></semantics></math>.
+These preparations exceed the standard power 6. At power 6,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn><mi>/</mi><msqrt><mn>8</mn></msqrt></mrow><annotation encoding="application/x-tex">m=1/\sqrt8</annotation></semantics></math>
+and the opposite background stays stable against this perturbation
+throughout
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>g</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0\le g\le2</annotation></semantics></math>.
+The result addresses a specific imbalance mode. It establishes neither
+full stability nor spontaneous circulation.</p>
+<h2 id="where-squared-swing-enters">Where squared swing enters</h2>
+<p>At fixed total power
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>48</mn><msup><mi>m</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">Q=48m^2</annotation></semantics></math>
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+be the A power fraction in the signed family. Its exact contact energy
+is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>48</mn><mi>g</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><msqrt><mrow><mn>2</mn><mi>a</mi></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><msqrt><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>r</mi><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">C(a)=48g[F(m\sqrt{2a})+F(m\sqrt{2(1-a)})],\qquad F(r)=-\log(1-r)-r-r^2/2.</annotation></semantics></math></p>
+<p>The radii must stay below one. Taylor expansion around equal chambers
+gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>96</mn><mi>g</mi><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>Q</mi><mi>g</mi><msub><mi>x</mi><mn>1</mn></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex"> C(a)=96gF(m)+Qg x_1(a-1/2)^2+O((a-1/2)^4). </annotation></semantics></math></p>
+<p>For a linear signed exchange of swing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+is sinusoidal around
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>
+and its variance is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">D^2/8</annotation></semantics></math>.
+Evaluating the added energy along this linear orbit gives a leading mean
+excess
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>g</mi><msub><mi>x</mi><mn>1</mn></msub><msup><mi>D</mi><mn>2</mn></msup><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">Qg x_1D^2/8</annotation></semantics></math>.
+This is a controlled small-swing comparison. Strong contact also changes
+the orbit. The sign matters. Convexity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>q</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(\sqrt{q})</annotation></semantics></math>
+makes unequal power <strong>cost</strong> energy at every admissible
+swing for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g&gt;0</annotation></semantics></math>.
+Minimizing contact cost alone favors balance. It supplies no reason to
+divide path length by a squared signal.</p>
+<h2 id="can-we-estimate-newtons-constant">Can we estimate Newton's
+constant?</h2>
+<p>The original research uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>∇</mi><mi>Φ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>/</mi><msub><mi>a</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x=|\nabla\Phi|/a_0</annotation></semantics></math>
+for drained gravity. A physical constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+would enter the source equation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>∇</mi><mi>Φ</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>4</mn><mi>π</mi><mi>G</mi><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\nabla\cdot[\mu(x)\nabla\Phi]=4\pi G\rho</annotation></semantics></math>.
+The cell has no such calibration. In particular the symbol
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+denotes a tunable local contact strength.</p>
+<p>Try a deliberately simplified proxy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mo>*</mo></msub><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup><msub><mi>a</mi><mo>∥</mo></msub><mi>/</mi><msub><mi>P</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">G_* = R^2 a_{\parallel}/P_s</annotation></semantics></math>,
+using the 17-cell source–probe experiment at time 1,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">R=\sqrt3</annotation></semantics></math>,
+contact strength one and source power
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>s</mi></msub><annotation encoding="application/x-tex">P_s</annotation></semantics></math>
+as a candidate mass. Positive acceleration points toward the initial
+source.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Source power</th>
+<th style="text-align: right;">In phase</th>
+<th style="text-align: right;">Quarter turn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1/16</td>
+<td style="text-align: right;">−0.03041470</td>
+<td style="text-align: right;">+0.01104901</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">−0.01565433</td>
+<td style="text-align: right;">+0.00576359</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−0.00829621</td>
+<td style="text-align: right;">+0.00314176</td>
+</tr>
+</tbody>
+</table>
+<p>The proxy changes sign with probe phase and varies with source power.
+In the purely linear model the isolated source-dependent response
+vanishes by superposition. This test rules out a universal positive
+coefficient for this transient observable. It does not test a static
+gravitational field in the continuum. Even a dimensionless constant
+coefficient would still require external length, mass and time units to
+yield an SI value.</p>
+<h2 id="audit">Audit</h2>
+<p>Run the following from the engine directory.</p>
+<pre><code>OPENBLAS_NUM_THREADS=1 python -B response_law.py</code></pre>
+<p>Integer sign support and both eigenvectors are checked against the
+reference matrix. Symbolic differentiation verifies the contact
+expansion. The live JavaScript solver independently recovers the spatial
+profile, measures phase after 0.01 model time and estimates curvature
+using the even five-point stencil with spacing 0.006, extrapolated in
+initial imbalance. Over 42 combinations of sign, amplitude and contact
+strength, maximum absolute occupancy errors are below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4\times10^{-14}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5\times10^{-8}</annotation></semantics></math>
+respectively. Six finite-source trials check the sign and source-power
+dependence.</p>
+<a href="#SELECTION">Back to overview ↑</a></section><section id="GRAVITY_POLE"><small>GFD 12 &nbsp; / &nbsp; LONG RANGE</small><h1 id="a-conditional-long-range-response-in-the-periodic-lattice">A
+conditional long-range response in the periodic lattice</h1>
+<p>The resolved lattice has a quadratic band. Driving it at its edge
+produces a long-wave response with the same spatial power law as the
+Newtonian potential. <strong>The drive frequency, source and detector
+have to be specified.</strong> The signed exchange and the prepared TIME
+vortex have zero direct overlap with this mode at zero momentum. Using
+their tile densities as sources opens the response, with different
+strengths.</p>
+<h2 id="what-the-engine-measures">What the engine measures</h2>
+<p>Use the periodic 264-coordinate Hamiltonian from the engine's four
+ports, with unit coupling and zero contact and depth terms. Denote the
+lowest eigenvalue at zero momentum by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mn>0</mn></msub><annotation encoding="application/x-tex">E_0</annotation></semantics></math>
+and the corresponding unit eigenvector by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>.
+Its band has the measured curvature
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>E</mi><mn>0</mn></msub><mo>+</mo><mi>b</mi><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>k</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>k</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E(k)=E_0+b|k|^2+O(|k|^4)</annotation></semantics></math>.
+Inversion removes odd terms and tetrahedral symmetry forces the
+quadratic term to be isotropic.</p>
+<p>Introduce a harmonic source at frequency
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>0</mn></msub><mo>−</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">E_0-\delta</annotation></semantics></math>.
+A stationary response in that rotating frame solves</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>E</mi><mn>0</mn></msub><mi>I</mi><mo>+</mo><mi>δ</mi><mi>I</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>w</mi><mo>=</mo><mi>s</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+[H(k)-E_0 I+\delta I]w=s.
+</annotation></semantics></math></p>
+<p>Take the source and detector to be the same vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+on site 0 of the primitive pair. For small momentum the lowest band
+contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>u</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>†</mo></msup><mi>s</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>E</mi><mn>0</mn></msub><mo>+</mo><mi>δ</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">|u(k)^\dagger s|^2/[E(k)-E_0+\delta]</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mo>†</mo></msup><mi>w</mi></mrow><annotation encoding="application/x-tex">s^\dagger w</annotation></semantics></math>.
+The other bands stay separated locally. The measured coefficient is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>s</mi></msub><mo>=</mo><munder><mo>lim</mo><mrow><mi>k</mi><mo>→</mo><mn>0</mn></mrow></munder><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>k</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><msup><mi>s</mi><mo>†</mo></msup><msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>E</mi><mn>0</mn></msub><mi>I</mi><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>s</mi><mo>=</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>u</mi><mo>†</mo></msup><mi>s</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mi>b</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R_s=\lim_{k\to0}|k|^2 s^\dagger [H(k)-E_0 I]^{-1}s
+=\frac{|u^\dagger s|^2}{b}.
+</annotation></semantics></math></p>
+<p>This limit approaches the pole from nonzero momentum. It is not a
+bounded solution at exactly zero momentum. At fixed positive detuning
+the scaled limit is zero. In a continuum envelope with inverse Fourier
+measure
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>3</mn></msup><mi>k</mi><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">d^3k/(2\pi)^3</annotation></semantics></math>,
+the leading kernel is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>s</mi></msub><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>r</mi><msqrt><mrow><mi>δ</mi><mi>/</mi><mi>b</mi></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>π</mi><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R_s\exp(-r\sqrt{\delta/b})/(4\pi r)</annotation></semantics></math>.
+At resonance its gradient magnitude falls as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/r^2</annotation></semantics></math>.
+This describes the contribution near zero momentum. Physical units,
+source normalization per volume, boundary conditions, a test-body
+coupling, and the sign of any force remain unspecified. A drive at the
+band edge is time dependent in the original frame.</p>
+<h2 id="which-sources-see-it">Which sources see it?</h2>
+<p>Compare the field amplitude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>z</mi><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">s=z/\|z\|</annotation></semantics></math>
+with a hypothesized density drive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>j</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">s_j=|z_j|^2/\|z\|^2</annotation></semantics></math>
+whose entries sum to one. Each column uses its own normalization. The
+source and detector both change between columns.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Site 0 source</th>
+<th style="text-align: right;">Resolved amplitude</th>
+<th style="text-align: right;">Resolved density</th>
+<th style="text-align: right;">Uniform amplitude</th>
+<th style="text-align: right;">Uniform density</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Scalar origin</td>
+<td style="text-align: right;">0.195082</td>
+<td style="text-align: right;">0.195082</td>
+<td style="text-align: right;">0.234284</td>
+<td style="text-align: right;">0.234284</td>
+</tr>
+<tr class="even">
+<td>Real word 102</td>
+<td style="text-align: right;">0.041628</td>
+<td style="text-align: right;">0.041628</td>
+<td style="text-align: right;">0.048739</td>
+<td style="text-align: right;">0.048739</td>
+</tr>
+<tr class="odd">
+<td>Signed B launch</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.041628</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.048739</td>
+</tr>
+<tr class="even">
+<td>TIME vortex, either hand</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.009213</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.010599</td>
+</tr>
+</tbody>
+</table>
+<p>The simple lowest mode is invariant under tetrahedral relabeling. The
+signed Pascal profile reverses under a transposition. The <a
+href="#SWIRL">vortex</a> sums to zero under the three rotations fixing
+TIME. Orthogonality removes both direct poles. Their densities lose
+those cancellations. Reversing circulation preserves the density
+exactly. A source proportional to density must be justified by a
+coupling law.</p>
+<h2 id="does-the-pole-reward-squared-swing">Does the pole reward squared
+swing?</h2>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+for the chamber A power fraction in the signed two-mode family. The
+normalized density on site 0 projects to</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><msup><mi>u</mi><mo>†</mo></msup><mi>s</mi><mo>=</mo><msub><mi>q</mi><mi>B</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mi>A</mi></msub><mo>−</mo><msub><mi>q</mi><mi>B</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>a</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+q=u^\dagger s=q_B+(q_A-q_B)a.
+</annotation></semantics></math></p>
+<p>The resolved values are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>A</mi></msub><mo>=</mo><mn>0.07059927</mn></mrow><annotation encoding="application/x-tex">q_A=0.07059927</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>B</mi></msub><mo>=</mo><mn>0.06455997</mn></mrow><annotation encoding="application/x-tex">q_B=0.06455997</annotation></semantics></math>
+in the engine orientation. By the <a href="#SWING">variance result</a>,
+the mean is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mi>A</mi></msub><mo>+</mo><msub><mi>q</mi><mi>B</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(q_A+q_B)/2</annotation></semantics></math>
+and the variance is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mi>A</mi></msub><mo>−</mo><msub><mi>q</mi><mi>B</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><msup><mi>D</mi><mn>2</mn></msup><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">(q_A-q_B)^2D^2/8</annotation></semantics></math>.
+The mean is independent of swing. Applying the same densities
+simultaneously on both sites cancels even the fluctuating part because
+the two chamber coefficients swap. Furthermore, a linear
+frequency-resolved response cannot turn the varying component into a
+zero-frequency source. Treating variance as a static charge would add a
+rectification mechanism.</p>
+<h2 id="reproduction-and-scope">Reproduction and scope</h2>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B gravity_pole.py</code>.
+The verifier compares gravity_pole.js with independent diagonalization
+and full linear solves at three directions, three momenta and two
+interface laws. It checks symmetry, source overlap, density projection,
+positive detuning and the curvature from energy differences. The
+resolved run gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mi>−</mi><mn>9.65251452</mn></mrow><annotation encoding="application/x-tex">E_0=-9.65251452</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0.10012429</mn></mrow><annotation encoding="application/x-tex">b=0.10012429</annotation></semantics></math>.
+Along
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msqrt><mn>14</mn></msqrt></mrow><annotation encoding="application/x-tex">(1,2,3)/\sqrt{14}</annotation></semantics></math>
+the scalar scaled responses at momentum magnitudes 0.05, 0.01 and 0.002
+are 0.19541529, 0.19509537 and 0.19508258.</p>
+<p>The <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/hadamard-null-cone-vortex-flywheel/G_NORMALIZATION_BRIDGE.md">existing
+normalization bridge</a> requires a universal matter coupling and
+calibrated microscopic stiffness to test the proposed dimensionless
+combination
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>17</mn><mi>/</mi><mn>13</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>α</mi><mn>21</mn></msup></mrow><annotation encoding="application/x-tex">(17/13)\alpha^{21}</annotation></semantics></math>.
+The coefficient above varies with source and interface and supplies
+neither requirement. The <a href="#RESPONSE_LAW">open-cluster probe</a>
+tests a separate transient question.</p>
+<a href="#SELECTION">Back to overview ↑</a></section></html>

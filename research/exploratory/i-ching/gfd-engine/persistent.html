@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD · Persistent closure</title>
+<style>
+:root{--ink:#13333a;--mint:#76e2c1;--teal:#087569;--orange:#ffb06c;--paper:#fffef7;--line:#c4cec4}*{box-sizing:border-box}
+body{margin:0;background:#f5f3e9;color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+main{max-width:1190px;padding:24px;margin:auto}
+header,.row,.buttons{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #a9bbb0;padding-bottom:17px}
+header,small,.label{font:600 11px/1.45 ui-monospace,monospace;color:var(--teal);letter-spacing:.11em;text-transform:uppercase}
+h1,h2,h3{font:normal 33px/1.09 Georgia,serif;letter-spacing:-.035em;margin:9px 0 14px}
+h1{font-size:clamp(37px,5vw,65px);margin:26px 0 12px}h3{font-size:27px}
+p{margin:8px 0 16px;color:#466067}.lead{font-size:18px;max-width:875px;margin-bottom:23px}
+.grid,.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.split{grid-template-columns:1fr 1fr}
+article,section{background:var(--paper);padding:24px;border:1px solid var(--line);border-radius:16px;min-width:0}
+.dark{background:#102f38;border-color:#102f38;color:#f3f7ee}
+.dark small,.dark .label{color:var(--mint)}.dark p{color:#c3d9d8}
+button,select{background:#f7f7ef;border:1px solid #9ab5ac;border-radius:7px;cursor:pointer;font:600 14px system-ui;padding:9px 13px;color:var(--ink)}
+button:hover,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.dark button{background:transparent;color:#fff;border-color:#658b91}
+.buttons{justify-content:flex-start;gap:7px}label{font-size:14px;font-weight:600}
+output{font:600 15px ui-monospace,monospace;color:var(--teal)}
+input{accent-color:var(--teal);width:100%;margin:8px 0 18px}
+.num{font:normal 23px/1.6 ui-monospace,monospace;letter-spacing:-.045em}small{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;border-top:1px solid #91aaa785;padding-top:14px;margin-top:15px}
+.caption{font-size:14px;margin-bottom:0}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.key span:before{content:"";border-top:3px solid var(--mint);display:inline-block;width:17px;margin:0 6px 4px 0}
+.key span+span:before{border-color:var(--orange);border-top-style:dashed}
+svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.box{background:#e9f1e7;border-radius:10px;padding:15px 16px;margin:18px 0 0}.box p{font-size:14px;margin:0}
+table{border-collapse:collapse;text-align:right;width:100%;margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #cbd5cc;padding:9px 4px}th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;color:var(--teal);font-weight:600}details{margin:12px 0}
+footer{margin:22px 0;color:#53696d;font-size:13px}
+@media(max-width:840px){main{padding:18px 14px}.split,.grid{grid-template-columns:1fr}article,section{padding:18px}h2{font-size:28px}.lead{font-size:16px}.num{font-size:18px}header{font-size:10px}.key{font-size:12px;gap:9px}button,select{padding:8px;font-size:13px}#atlas button{font-size:12px}th,td{font-size:12px;padding:7px 2px}small{font-size:10px}}
+input{box-sizing:border-box}.dark input{accent-color:#76e2c1}.dark output{color:#a6ead5}.dark button:hover{background:#20555a}
+#ring{max-width:410px;margin:auto}
+#ring svg{margin:0}
+.key span:before{border-color:var(--teal)}.key span+span:before{border-color:#b75525}
+.stats .num{font-size:clamp(16px,2.1vw,21px)}
+.badge{border-radius:24px;padding:5px 12px;background:#e7efe3;font-weight:600;font-size:13px;color:#06695b}
+.dark select{background:#133945;color:white}
+.dark button:focus,.dark button:hover{background:#27505a}
+button[disabled]{opacity:.6}
+.inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.note{font-size:13px}
+#trapBox{margin-top:14px}
+#result{min-height:50px}
+#probeButtons button[aria-pressed=true]{color:white}
+@media(max-width:620px){article,section{padding:15px}.stats{gap:4px}.stats .num{font-size:16px}small{font-size:10px}}
+</style></head>
+<body><main>
+<header><span>GFD &nbsp; / &nbsp; Field Lab 17</span><span>Hadamard cell &nbsp; · &nbsp; I Ching &nbsp; · &nbsp; Yang Hui</span></header>
+<h1>Can a persistent field generate gravity?</h1>
+<p class="lead">Follow the phase around a TIME loop, release a signed Pascal pattern and test what reaches a second cell. The four experiments use different preparations of the same resolved GFD equations.</p>
+<div class="grid">
+<article class="dark">
+<div class="row"><span class="label">01 &nbsp; / &nbsp; Free circulation</span><select id="mu" aria-label="Vortex frequency"><option value="10">μ = 10</option><option value="12">μ = 12</option><option value="15">μ = 15</option><option value="20">μ = 20</option><option value="24">μ = 24</option><option value="30" selected>μ = 30</option></select></div>
+<h2>The 12 edges of TIME</h2>
+<div id="ring" aria-label="Phase arrows and bond currents around the TIME face"></div>
+<div class="row"><div class="buttons"><button id="play">Play</button><button id="reverse">Reverse</button></div><label for="step">Time &nbsp;<output id="time"></output></label></div>
+<input type="range" id="step" min="0" max="40" value="0">
+<div class="stats" id="turn"></div>
+<p class="caption">Each needle shows a tile phase. The outer arrows show current direction in loop order. The solver evolves a prepared pair of 264 complex amplitudes. Reversing conjugates the initial field.</p>
+</article>
+<article>
+<div class="row"><span class="label">02 &nbsp; / &nbsp; Power trapping</span><span class="badge">17 cells</span></div>
+<h2>Release the 24 signed words</h2>
+<p>Start with one B chamber occupied. Change the initial contact radius to see how much power must stay there under exact tetrahedral symmetry.</p>
+<div class="row"><label for="radius">Initial radius</label><output id="radiusVal"></output></div>
+<input id="radius" type="range" min="960" max="995" value="980">
+<div id="trap"></div>
+<div class="key"><span>Launch energy / power</span><span>Ceiling at 50% retention</span></div>
+<div class="stats" id="trapping"></div>
+<div class="box" id="trapBox"><small>All-time guarantee</small><p id="result"></p></div>
+<div class="row" style="margin-top:17px"><label for="sample">Release at radius 0.980</label><output id="sampleVal"></output></div>
+<input type="range" id="sample" min="0" max="40" value="16">
+<p id="retention" class="caption"></p><button id="csv">Export 41 samples</button>
+</article>
+</div>
+<section>
+<div class="row"><span class="label">03 &nbsp; / &nbsp; Long-range response</span>
+<select id="branch" aria-label="Background"><option value="vortex">Circulating · μ = 30</option><option value="pattern">Staggered · Q = 6</option></select></div>
+<h2>Does energy excite the long-range mode?</h2>
+<div class="grid">
+<div><div id="pole"></div><div class="key"><span>Energy</span><span>External phase reference</span></div>
+<p class="caption">Both axes are logarithmic. Each curve shows k² times the static response, divided by its own value at k = 0.1. The longest wavelengths are on the left.</p></div>
+<div>
+<p>For a 1/r potential, the scaled response must approach a nonzero value as k shrinks. The phase control does. The observed energy response falls toward zero.</p>
+<div class="row"><label for="wave">Wave number k</label><output id="waveVal"></output></div>
+<input type="range" id="wave" min="0" max="6" value="0">
+<small>Unnormalized values</small>
+<div id="values" class="stats"></div>
+<div class="box"><p id="verdict"></p></div>
+</div></div>
+</section>
+<div class="grid">
+<article>
+<span class="label">04 &nbsp; / &nbsp; Matched travelling probes</span>
+<h2>Do the two probes agree?</h2>
+<p>Both packets begin with the same position and velocity. Subtract each packet’s vacuum motion and average over launch phase and complete cycles of the localized field at μ = 48.</p>
+<div id="probes"></div><div class="key"><span>Probe A</span><span>Probe B</span></div>
+<div class="row" style="margin-top:15px"><label for="cycle">Cycles since launch</label><output id="cycles"></output></div>
+<input id="cycle" type="range" min="1" max="8" value="8">
+<div class="stats" id="motion"></div>
+<p class="caption">Mean excess acceleration in model units. Positive points outward. These measurements track wave centroids. Changes in packet shape can also move a centroid.</p>
+</article>
+<article>
+<span class="label">Cross-checks &nbsp; / &nbsp; Stability and scale</span>
+<h2>Persistence and stability</h2>
+<p>A four-layer wave keeps its shape when prepared exactly. A small disturbance grows by a factor of 3.864 over 100 model time units. The circulating state has one soft mode on the sampled axis.</p>
+<table><thead><tr><th>Carrier</th><th>Second |ω| at k = 0</th></tr></thead>
+<tbody><tr><td>Staggered</td><td id="gapP"></td></tr><tr><td>Circulating</td><td id="gapV"></td></tr></tbody></table>
+<h3>When the phase looks isotropic</h3>
+<p>The ratio of transverse to parallel stiffness crosses one on the circulating branch. At that frequency a phase reference sees the same leading static response in every direction.</p>
+<table><thead><tr><th>Frequency μ</th><th>Stiffness ratio</th></tr></thead><tbody id="ratio"></tbody></table>
+<div class="box"><small>Gravity test</small><p>Even at this tuned frequency, the energy response stays finite on the tested rays. No universal attraction or Newton constant follows.</p></div>
+</article></div>
+<footer>GFD Study 17 &nbsp; / &nbsp; Dimensionless simulation. The TIME release and energy bound run locally. The other scans are reproduced by persistent_data.py. See the report for assumptions, proofs and controls.</footer>
+</main>
+<script src="engine.js"></script>
+<script src="mass.js"></script>
+<script src="persistent_data.js"></script>
+<script src="persistent.js"></script>
+<script src="persistent_view.js"></script>
+</body></html>

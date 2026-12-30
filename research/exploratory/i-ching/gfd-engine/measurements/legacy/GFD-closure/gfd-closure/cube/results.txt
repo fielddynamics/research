@@ -1,0 +1,15 @@
+All 64 labels checked against the GFD concordance. Invariant orbits {0: 1, 1: 1, 2: 4, 3: 16}
+TIME parity selector (lower, upper, address, sign):
+011 101 123 -1
+011 110 132 1
+101 011 213 1
+101 110 312 -1
+110 011 231 -1
+110 101 321 1
+All four Walsh parity selectors and signs verified.
+Cumulative aperture observability ranks: [24, 36, 48, 55, 59]
+Common-generator obstruction: difference A minus B vanishes for W ker and not for K W chi.
+One read 59, joint rank with Walsh read 64. Hidden dimensions 5
+Proper turns: 22 fixed on both sides. Image 21, centered image 20, centered dual read 21.
+Verified the equivariance for all 24 permutations. Scalar multiplicities 5 and 6.
+Isometry on the 59-dimensional complement, exact recovery and nonlinear lifting checks passed.

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From a tile to a clock · GFD 10</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#122f3a;font:16px/1.55 system-ui,sans-serif;--teal:#08685e;--warm:#ab471e}main{width:min(1130px,94%);margin:36px auto}header{max-width:820px}h1,h2{font:normal clamp(31px,4vw,44px)/1.08 Georgia,serif;letter-spacing:-.034em;margin:12px 0 14px}h1{font-size:clamp(45px,6vw,77px)}header p{font-size:18px;margin-bottom:24px}small,label,summary{font:700 12px/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}section{padding:clamp(16px,3vw,32px);border-radius:16px;background:#fffefa;border:1px solid #d6dcd4;margin-bottom:18px}p{margin:11px 0}.grid{display:grid;grid-template-columns:1fr 1.16fr;gap:4%;align-items:center}.grid>*{min-width:0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}button,select{color:inherit;font:600 15px/1.3 system-ui;cursor:pointer;padding:10px 12px;border-radius:8px;background:white;border:1px solid #aabdb6;max-width:100%}button[aria-pressed=true],button:hover{background:#09685e;color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cc7733}input{width:100%;accent-color:var(--teal);margin:12px 0}figure{margin:0}figcaption,footer,.note{font-size:14px;color:#486169}figcaption{text-align:center}svg{display:block;width:100%}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}.stats div,output{min-width:0;background:#edf3ee;border-radius:9px;padding:11px}.stats small{letter-spacing:.025em;display:block}.stats b{display:block;font:normal clamp(18px,2.2vw,25px)/1.4 Georgia,serif}output,code,.mono{font:15px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}output{display:block}.gray{color:#62798d}.green{color:var(--teal)}.orange{color:var(--warm)}.scope{background:#102f39;color:#fcf9ee}.scope small{color:#86dfbc}.scope p{color:#dce9e6}.scope output{background:#1f4551;color:#dbfff0;letter-spacing:.05em}.scope b{color:#f2ca80}.scope label{color:#b9edda}.scope h2{max-width:22ch}.heat{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:auto;max-width:444px}.heat span{aspect-ratio:1;display:grid;place-items:center;border-radius:5px;font:14px ui-monospace,monospace}.heat .target{outline:3px solid #bf531e;z-index:1}.heat .peak{box-shadow:inset 0 0 0 2px #142f3d}a{color:var(--teal)}summary{cursor:pointer}details{margin-top:16px}#ledger{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}#ledger b,#ledger span{text-align:center;padding:5px 0;font:13px ui-monospace,monospace}#ledger span{border-radius:5px;background:#d9ede9}.callout{border-left:4px solid #b85629;padding:1px 13px;background:#fbf3e6;margin:13px 0}mark{background:#ffdfa1;color:#153340;border-radius:4px;padding:2px 1px}@media(max-width:780px){main{margin:21px auto}.grid{grid-template-columns:1fr;gap:18px}.stats small{font-size:10px}.stats div{padding:8px}.row{gap:6px}button,select{font-size:14px;padding:9px}#ledger span{font-size:11px}.heat span{font-size:11px}.heat{gap:3px}}
+</style>
+<main>
+<header><small>GFD &nbsp; / &nbsp; Field Lab 10 &nbsp; · &nbsp; Native dynamics</small>
+<h1>From a tile to a clock</h1>
+<p>Launch one tile of the Hadamard cell. Watch a regular exchange appear in the signed Pascal component, then test whether the field follows the I Ching addresses read from its timing.</p></header>
+<section>
+<small>01 &nbsp; / &nbsp; Live 132-amplitude cell</small><h2>One launch, two different readings</h2>
+<div class="row"><label for="case">Excitation</label><select id="case"><option value="tile">One tile · 123</option><option value="transfer">Signed shell · 24 tiles</option><option value="pulse">Pulse · zero signed overlap</option><option value="tileContact">One tile · contact g = 1</option><option value="contact">Signed shell · contact g = 1</option><option value="pair">Signed shell · resolved pair</option></select></div>
+<div class="grid"><div><p>The engine uses 16 subchannels on each of four faces in both chambers. It measures chamber A power minus chamber B power. One detector sums every tile. The other first projects onto the 24 signed records selected by Yang Hui’s triangle.</p><p id="about"></p>
+<p class="note">Each difference is divided by its own initial power. The signed share tells you how much of the initial state that detector sees. Neither detector drives the cell.</p></div>
+<figure><svg id="wave" viewBox="0 0 510 246" role="img" aria-label="Whole and signed chamber imbalance"></svg><figcaption><b class="gray">Whole chamber</b> &nbsp; / &nbsp; <b class="green">Signed projection</b> · model time</figcaption>
+<div class="stats"><div><small>Whole peak</small><b id="totalPeak"></b></div><div><small>Signed peak</small><b id="signedPeak"></b></div><div><small>Signed share</small><b id="share"></b></div></div></figure></div>
+</section>
+<section class="grid">
+<div><small>02 &nbsp; / &nbsp; A locality test</small>
+<h2>Which lines interact?</h2>
+<p>Within one chamber, a direct hop changes at most two adjacent paired lines. The energy also compares the two outside positions. To test the resulting field, group tile power by octal increment and measure the effect of flipping two bits together.</p>
+<label for="event" id="eventLabel">Extremum</label><input id="event" type="range" min="0" max="8" value="1">
+<div id="outcome" class="callout"></div>
+<p class="note">Use the excitation control above to change this test. Sampling uses peaks and troughs of the whole source cell.</p></div>
+<figure><div id="ledger"></div><figcaption>Share of tile power by octal increment, in percent</figcaption>
+<svg id="mixed" viewBox="0 0 480 218" role="img" aria-label="Two adjacent and two outside-line interactions"></svg><figcaption>Mixed differences · outer lines in orange at each middle bit</figcaption>
+</figure></section>
+<section class="scope grid"><div><small>03 &nbsp; / &nbsp; Read the exact linear clock</small>
+<h2>Where the octal digits enter</h2>
+<p>For this separate calculation, the solver verifies that the signed part of the isolated linear cell evolves in just two dimensions. It obtains the rate from the matrix and brackets the first positive turning time T using integer arithmetic.</p>
+<p><b>Rate × T</b> is the angle of a half cycle. The calculation supplies no value of π. A separate reader converts that angle into octal digits.</p></div>
+<div><output id="digits">Solving the reduced equation…</output><p id="precision"></p><p id="check"></p><p>The digit conversion, memory and modulo-eight addition are operations of the reader. The simulation never uses the target sequence to steer the field.</p></div>
+</section>
+<section id="trajectory" hidden><small>04 &nbsp; / &nbsp; The physical test</small>
+<h2>Does the field go where the clock points?</h2>
+<div class="grid"><div>
+<p>Starting at 3, add each octal digit modulo eight. The previous and next vertices give the lower and upper trigrams. Compare this target with the power in each of the 64 address pairs at that tick.</p>
+<div class="row"><label for="launch">Linear launch</label><select id="launch"><option value="tile">One tile · 123</option><option value="transfer">Signed shell</option><option value="pulse">Pulse</option></select></div>
+<label for="tick" id="tickLabel">Tick</label>
+<input type="range" id="tick" min="1" max="332" value="2">
+<div class="row"><button id="prev" aria-label="Previous tick">←</button><button id="next" aria-label="Next tick">→</button><button data-n="15">15</button><button data-n="209">209</button><button data-n="332">332</button></div>
+<output id="reading"></output>
+<div class="stats"><div><small>Target power</small><b id="target"></b></div><div><small>Peak power</small><b id="peak"></b></div><div><small>Tied peaks</small><b id="ties"></b></div></div>
+</div><figure><div id="heat" class="heat"></div><figcaption>Lower trigram by row, upper by column. Shading shows relative tile power. <b class="orange">Orange</b> marks the target. A dark rim marks the strongest tiles. Cell labels are three paired digits.</figcaption></figure></div>
+<p class="callout" id="score"></p>
+<details><summary>What is being compared?</summary><p>Every trial evolves freely in a single linear cell. It uses a fixed reference tick measured in the signed transfer. At tick n the target is the ordered vertex pair for the nth octal place. Each tile’s power is summed over both chambers and divided by total initial norm. A tie is counted when the difference from the peak is at most 10⁻⁹ of total power. The engine does not intervene between samples.</p></details></section>
+<footer>Dimensionless GFD model · See NATIVE.md for exact statements, control runs and limitations. &nbsp; <a href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/BOOK_OF_CHANGES_AND_PI.md">Original π research</a></footer>
+</main>
+<script src="engine.js"></script>
+<script src="memory.js"></script>
+<script src="circulation.js"></script>
+<script src="core_lab.js"></script>
+<script src="core_clock.js"></script>
+<script src="native_flow.js"></script>
+<script src="native_trial.js"></script>
+<script src="native_view.js"></script>
+</html>

@@ -1,0 +1,35 @@
+/* Numerical controls for the retained source–probe response. */
+'use strict'
+const assert=require('node:assert/strict')
+const {trace,feedback}=require('./feedback')
+const peak=(data,key,other)=>Math.max(...data.rows.flatMap((r,j)=>
+  r.phase.map((p,i)=>Math.abs(p[key]-(other?other.rows[j].phase[i][key]:0)))))
+const near=(x,y,tol)=>assert.ok(Math.abs(x-y)<tol,`${x} vs ${y}`)
+assert.equal(feedback.length,2)
+for(const opts of [{count:2},{source:0},{source:5,count:5},{substeps:0},{amplitude:-1}])
+  assert.throws(()=>trace(opts))
+const linear=trace({g:0})
+for(const key of ['all','retained','uniform','feedback','field','control'])assert.equal(peak(linear,key),0)
+assert.ok(peak(linear,'memory')>.57)
+const disconnected=trace({count:5,kappa:0})
+for(const key of ['all','retained','uniform','feedback','field','control'])assert.equal(peak(disconnected,key),0)
+console.log('PASS zero source effects with linear memory and disconnected cells')
+const test=trace()
+assert.ok(test.normDrift<2e-10&&test.maxR<.1)
+const [p,q]=test.rows.at(-1).phase
+near(p.all,-6.14246e-5,1e-10)
+near(q.all,-6.96159e-5,1e-10)
+near(p.feedback,-2.12029e-5,1e-10)
+near(q.feedback,-1.666624e-4,1e-10)
+assert.ok(Math.abs(q.feedback)>7*Math.abs(p.feedback))
+const fine=trace({substeps:16})
+for(const key of ['retained','uniform','all','feedback','field','control','memory']){
+  const error=peak(test,key,fine)
+  console.log(key,'max change on halving RK step',error)
+  assert.ok(error<(key==='memory'?1e-8:1e-9))
+}
+const five=trace({count:5})
+const rotated=trace({count:5,source:4})
+assert.ok(peak(five,'feedback',rotated)<1e-13)
+assert.ok(peak(five,'feedback',test)>1e-7)
+console.log('PASS nonlinear response, phase sensitivity, rotation, boundary and timestep controls')

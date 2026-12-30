@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD · Live field measurements</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(94%,1080px);background:#f6f5ef;color:#152f38;font:16px/1.45 system-ui;padding:24px 0}
+header,nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.row{justify-content:space-between}
+header,small{color:#16625e;font-size:12px;letter-spacing:.12em;font-weight:700;text-transform:uppercase}
+header{border-bottom:1px solid #adc9c1;padding-bottom:12px}
+h1{font:normal clamp(35px,4vw,52px)/1.06 Georgia;letter-spacing:-.04em;margin:19px 0 10px}
+p{margin:8px 0 16px;max-width:93ch}
+nav{margin:16px 0}
+button,select{border-radius:18px;border:1px solid #428984;padding:8px 13px;background:transparent;color:#105552;font:600 14px system-ui;cursor:pointer;max-width:100%}
+button:hover,button#play{background:#09635e;color:white}
+main{display:grid;grid-template-columns:1.5fr 1fr;gap:15px}
+article,aside{padding:20px;border-radius:14px;background:#e4eeeb;min-width:0}
+article{background:#0d2b38;color:white}article small{color:#95e6da}canvas{width:100%;display:block}
+#mesh{aspect-ratio:2.15}#plot{height:170px}
+aside div{padding:7px 0;border-bottom:1px solid #bfd4cc}
+b,output{font-variant-numeric:tabular-nums}b{font-size:18px}aside b{color:#105552}
+footer,article p,aside p{font-size:14px}article p{color:#cde6e5}aside p{margin:12px 0 0}
+footer{margin:18px 0}#note{color:#a7331d}
+@media(max-width:760px){main{grid-template-columns:1fr}article,aside{padding:13px}body{padding-top:14px}}
+</style>
+<header>GFD &nbsp; / &nbsp; 30 <span id="status">Live measurements</span></header>
+<h1>Inside a single triangle launch</h1>
+<p>Watch a pulse spread across the two tetrahedra. Each small triangle is one evolving amplitude. Compare local winding with the two TIME loops and the shared Origin.</p>
+<nav>
+<select id="launch" aria-label="Launch"><option value="base">A000 · central triangle</option><option value="off">A001 · adjacent triangle</option><option value="tile">B012 · signed shell tile</option><option value="whirl">Prepared TIME vortex</option><option value="reverseWhirl">Reverse TIME vortex</option></select>
+<select id="count" aria-label="Cell count"><option value="1">One cell</option><option value="2">Linked pair</option></select>
+<select id="g" aria-label="Contact strength"><option value="1">Unit contact</option><option value="0">Linear</option></select>
+<button id="play">Pause</button><button id="step">+ 0.01</button><button id="reset">Reset</button><button id="event">Inspect 3.28</button><button id="save">CSV ↓</button><button id="state">State ↓</button>
+</nav>
+<div id="note" role="alert"></div>
+<main><article>
+<div class="row"><small>Cell 1 · unfolded faces</small><output id="time"></output></div>
+<canvas id="mesh" aria-label="Power on the two tetrahedra"></canvas>
+<p>Brightness tracks amplitude. Gold outlines mark the six tiles of the selected polygon. Face 0 is TIME. Each row shows two faces.</p>
+<div class="row"><small>Last four time units</small><span style="color:#66e1d2">● Internal polarization</span><span style="color:#ffc46b">● Origin power</span></div>
+<canvas id="plot" aria-label="Internal polarization and Origin power"></canvas>
+</article><aside><small>Current measurements</small><section id="values"></section>
+<p id="error"></p></aside></main>
+<footer><b>Try Inspect 3.28</b> to reproduce the A000 test. Switch to A001 to break its axial symmetry. For a stationary TIME vortex choose the linear setting. A000 and A001 start at power six. B012 and the vortex controls use their native launch powers.</footer>
+<footer>Directed loops require consistent flow and a resolved phase winding around a mesh vertex. Internal polarization sums the magnitudes of the 32 local Hadamard vector polarizations. It measures relative phases. The Origin is a scalar and a vector here. TIME fluxes cover face 0 only, so other routes can contribute. Signed values follow the arrows. CSV keeps the latest 10,001 samples. State saves a Field Lab snapshot.</footer>
+<script src="engine.js"></script><script src="closure29.js"></script><script src="surface30.js"></script><script src="observe30.js"></script><script src="observe30_view.js"></script>
+</html>

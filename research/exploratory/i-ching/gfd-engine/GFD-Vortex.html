@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD 12 · Circulation on the TIME face</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091722;color:#eaf4f3;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1180px;width:93%;margin:auto;padding:24px 0 48px}
+header,.row,label,.keys,.buttons{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+header,small,.caption{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#7ae7d5}
+header{border-bottom:1px solid #34505b;padding-bottom:16px}h1,h2{font:normal 54px/1.07 Georgia,serif;letter-spacing:-.03em;margin:22px 0 12px}h2{font-size:29px;margin-top:10px}p{color:#b1c5d0;margin:7px 0 14px}.intro{max-width:890px;font-size:17px}
+button,select{border:1px solid #48717b;background:#183747;color:#f7fcfc;cursor:pointer;border-radius:6px;padding:9px 14px;font:inherit}button:hover,select:hover{border-color:#83f1db}button[aria-pressed=true],.primary{background:#86ebd6;color:#0c2c30;border-color:#86ebd6}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:21px 0 14px}input{width:100%;accent-color:#80edd8;margin:14px 0;cursor:pointer}output{color:#a6f7e5}
+.stage,.lower{display:grid;gap:18px;grid-template-columns:1.18fr 1fr}
+section,aside{padding:23px;background:#112635;border:1px solid #294653;border-radius:12px;min-width:0}section.face{background:radial-gradient(circle at 50% 55%,#163441,#0b1d2a 70%);padding:16px}
+.keys{justify-content:center;text-align:center;font-size:13px;color:#cbd9de}.keys b{margin-right:3px}.mint{color:#78f1d8}.coral{color:#ff996b}.dim{color:#93aebe}
+canvas{width:100%;display:block;max-height:500px;aspect-ratio:600/490}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:19px 0 14px;padding:16px 0;border-block:1px solid #2d4e60}.metrics b{display:block;font:500 clamp(20px,2.1vw,30px)/1.3 ui-monospace,monospace;letter-spacing:-.05em}small{font-size:11px}
+#bonds{display:flex;align-items:stretch;gap:4px;height:80px;margin-top:14px;background:linear-gradient(transparent 49%,#6e8c99 49%,#6e8c99 51%,transparent 51%)}
+#bonds span{flex:1;position:relative}#bonds i{width:100%;position:absolute;border-radius:2px}#bonds em{position:absolute;top:80px;width:100%;text-align:center;font-size:11px;color:#97b3c1}
+.buttons{justify-content:flex-start;margin:12px 0 17px}.buttons button{font-size:14px}
+#detail{min-height:76px;margin-top:29px}.lower{grid-template-columns:1fr 1fr;margin-top:18px}
+label{font-weight:550}table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0}th,td{text-align:right;padding:9px 3px;border-bottom:1px solid #365361}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:#8faebd}
+aside p,.lower p{font-size:15px}.end{font-size:14px;color:#92aebd;margin-top:19px}strong{color:#ebf8fa}
+@media(max-width:880px){.stage,.lower{grid-template-columns:1fr}canvas{max-width:590px;margin:auto}h1{font-size:40px}section,aside{padding:18px}button{font-size:14px;padding:8px}#detail{min-height:0}header{font-size:10px}.metrics b{font-size:19px}.keys{font-size:12px;gap:6px}small{letter-spacing:0;font-size:10px}main{padding-top:14px}.intro{font-size:15px}table{font-size:13px}}
+</style></head><body><main>
+<header><span>GFD &nbsp; / &nbsp; Field lab 12</span><span>16 subchannels × 4 faces</span></header>
+<h1>Circulation on the TIME face</h1>
+<p class="intro">Follow the twelve bonds around the centre of TetB. A prepared vortex persists. A pulse on one real tile can also bring every current into alignment for a short time.</p>
+<nav aria-label="Field preparation">
+<button data-seed="whirl" aria-pressed="true">Vortex +</button><button data-seed="reverseWhirl">Vortex −</button>
+<button data-seed="tile102">One tile · 102</button><button data-seed="tile230">One tile · 230</button><button data-seed="transfer">Signed exchange</button>
+</nav>
+<div class="stage">
+<section class="face"><div class="row"><small>TetB &nbsp; / &nbsp; Face 0</small><small id="state"></small></div>
+<canvas id="face" width="1200" height="980" aria-label="16 triangular tiles with phase hands and directed bond currents"></canvas>
+<div class="keys"><span><b class="mint">●</b> Forward</span><span><b class="coral">●</b> Reverse</span><span>◷ Phase</span><span>Shading ∝ amplitude</span></div>
+</section>
+<aside><small id="case"></small><h2 id="heading"></h2>
+<p id="summary"></p>
+<div class="metrics"><div><small>Winding</small><b id="wind"></b></div><div><small>Forward</small><b id="forward"></b></div><div><small>Loop sum</small><b id="current"></b></div></div>
+<label for="time">Model time <output id="tv"></output></label><input type="range" min="0" max="10" value="0" step=".001" id="time">
+<div class="buttons"><button class="primary" id="play">Pause</button><button id="start">Start at zero</button><button id="event">Show event</button><select aria-label="Playback speed" id="speed"><option value="0.04">Slow</option><option value="0.35" selected>Normal</option><option value="1">Fast</option></select></div>
+<small>Current by bond &nbsp;·&nbsp; relative scale</small><div id="bonds"></div>
+<p id="detail"></p>
+</aside></div>
+<div class="lower">
+<section><small>01 &nbsp; / &nbsp; Chamber exchange</small><h2>What does the receiver prefer?</h2>
+<p>Mix the two signed Pascal modes. The isolated meter rewards large fluctuations. The second cell measures actual power across a resolved port.</p>
+<label for="p">Odd mode share <output id="pv"></output></label><input type="range" id="p" min="0" max="100" value="50">
+<table><tbody id="meter"></tbody></table>
+<p id="meterNote"></p>
+</section>
+<section><small>02 &nbsp; / &nbsp; Optional contact</small><h2>Two local response curves</h2>
+<p>Read the phase shift and the stiffness of opposite signed chambers. Invert the research formulas for μ independently of the launch amplitude.</p>
+<label for="amp">Tile amplitude <output id="av"></output></label><input type="range" id="amp" min="5" max="75" value="60">
+<table><thead><tr><th>Observable</th><th>Measured x</th><th>Inferred μ</th></tr></thead><tbody id="response"></tbody></table>
+<p id="curv"></p><p>These inputs are local frequency measurements. A gravitational interpretation would require a relation to acceleration.</p>
+</section>
+<section><small>03 &nbsp; / &nbsp; Periodic lattice</small><h2>Which sources reach long range?</h2>
+<label for="law">Interface <select id="law"><option value="resolved">Resolved</option><option value="uniform">Uniform</option></select></label>
+<table><thead><tr><th>Source</th><th>Field</th><th>Intensity</th></tr></thead><tbody id="pole"></tbody></table>
+<p id="edge"></p><p>Numbers are the coefficients of the inverse squared momentum response at the band edge. A field source and an intensity source are separate assumptions.</p>
+</section>
+<section><small>04 &nbsp; / &nbsp; Open cluster</small><h2>Does one constant fit?</h2>
+<p>A weak probe samples a unit source at a neighbouring origin. The trial coupling is the induced axial acceleration times distance squared, divided by source power. Positive points towards the source.</p>
+<button id="probe">Run 17-cell test</button><p id="wait" role="status"></p>
+<table hidden id="gt"><thead><tr><th>Time</th><th>In phase</th><th>Quarter turn</th></tr></thead><tbody id="trial"></tbody></table>
+<p>Contact strength g = 1. The lattice has no calibration to SI mass, distance or time. This experiment tests a candidate readout for G.</p>
+</section>
+</div>
+<p class="end">The TIME view uses one isolated linear cell with 132 complex amplitudes. Brightness shows relative amplitude across this face. Dots illustrate bond direction, with speed scaled within each frame. The phase winding uses principal increments in the native real hopping convention. A node or ambiguous half-turn leaves it undefined. All computations run locally.</p>
+</main>
+<script>
+/* GFD Field Lab | independent browser and Node numerical kernel */
+const GFD = (() => {
+'use strict'
+const D=[0,1,2,3], S=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]]
+const times=(v,s)=>v.map(x=>x*s), plus=(a,b)=>a.map((x,i)=>x+b[i])
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0)
+const avg=vs=>times(vs.reduce(plus),1/vs.length)
+const tips=S.concat(S.map(x=>times(x,-1)))
+const axes=[[1,0,0],[0,1,0],[0,0,1]]
+const core=axes.concat(axes.map(x=>times(x,-1)))
+const loop=[4,6,3,9,8,11,1,14,12,13,2,7]
+const W=[[0,2,2,1],[2,0,2,1],[2,2,0,1],[1,1,1,6]]
+const val=(x,y,i)=>x[i]*x[i]+y[i]*y[i]
+function sign(w){
+  if(new Set(w).size!==4)return 0
+  let a=1
+  for(let i=0;i<4;i++)for(let j=0;j<i;j++)if(w[j]>w[i])a=-a
+  return a
+}
+// Child labels travel with the similarity, including the central inversion.
+function triangle(side,f,children){
+  const other=D.filter(i=>i!==f)
+  let t=other.map(i=>tips[side*4+i])
+  for(const k of children){
+    const center=avg(t)
+    t=t.map(p=>k===f ? plus(times(center,1.5),times(p,-.5)) : avg([p,t[other.indexOf(k)]]))
+    t=t.map(p=>p.map(x=>Math.round(4*x)/4))
+  }
+  return t
+}
+function topology(mode){
+  const nodes=[], edges=new Map(), pairs=[], ports=[[],[]]
+  function add(i,j,w){
+    if(i>j){const tmp=i;i=j;j=tmp}
+    let key=i*256+j
+    edges.set(key,(edges.get(key)||0)+w)
+  }
+  if(mode==='return'){
+    const links=[-.22111131923252178,-1.1230145733166992,-.4068205315359477]
+    ;[[0,0,0],...core,...tips].forEach((pos,i)=>{
+      nodes.push({pos,side:i<7?-1:i<11?0:1,kind:i===0?'Origin':i<7?'Core':'Corner',label:i===0?'O':i<7?['+X','+Y','+Z','−X','−Y','−Z'][i-1]:'AB'[i>=11?1:0]+((i-7)%4)})
+      add(i,i,i<7?1:i<11?0:2)
+      if(i)add(0,i,links[i<7?0:i<11?1:2])
+    })
+    core.forEach((p,i)=>{
+      core.forEach((q,j)=>{if(i<j&&!dot(p,q))add(1+i,1+j,-.5)})
+      tips.forEach((q,j)=>{if(dot(p,q)===1)add(1+i,7+j,-Math.sqrt(3)/2)})
+    })
+  }else{
+    const n=mode==='fine'?4:1, size=16*n, shared=new Map()
+    const parent=(s,f,c)=>Array.from({length:n},(_,u)=>s*size+f*4*n+c*n+u)
+    for(const side of [0,1])for(const f of D)for(const c of D){
+      if(n===4&&f===0) for(const u of D)if(c!==u)
+        pairs.push(D.filter(i=>i!==c&&i!==u).map(i=>parent(side,i,c)[u]))
+      for(let u=0;u<n;u++){
+        const tri=triangle(side,f,n===1?[c]:[c,u])
+        const i=nodes.length
+        nodes.push({tri,pos:avg(tri),side,f,c,u,kind:'Tile',label:'AB'[side]+' · '+f+c+(n===4?u:''),chi:n===4?sign([c,u,f^c^u,f]):0})
+        for(let j=0;j<3;j++){
+          const key=[tri[j].join(),tri[(j+1)%3].join()].sort().join('|')
+          if(!shared.has(key))shared.set(key,[])
+          for(const a of shared.get(key)){
+            if(Math.floor(i/n)===Math.floor(a/n)){
+              add(i,i,1);add(a,a,1);add(i,a,-1)
+            }else add(i,a,-Math.sqrt(n))
+          }
+          shared.get(key).push(i)
+        }
+        if(f===c)[1,...tips[4*(1-side)+f]].forEach((v,k)=>add(i,size*2+k,-v/Math.sqrt(n)))
+      }
+    }
+    for(const s of [0,1])for(const i of D){
+      ports[s][i]=D.filter(f=>f!==i).map(f=>parent(s,f,i))
+      ports[s][i].push(parent(1-s,i,i))
+    }
+    for(const k of D)nodes.push({side:-1,pos:[0,0,0],kind:'Origin',label:['O · scalar','O · X','O · Y','O · Z'][k]})
+  }
+  return {nodes,pairs,ports,edges:[...edges].map(([k,w])=>[k>>8,k%256,w]).filter(e=>e[2])}
+}
+// Develop the port into the plane S_i.p = 1. The physical hinge stays
+// fixed and the lateral apex S_i unfolds to -S_f. The other cell is
+// its central reflection after projecting away the bond displacement.
+function sectionBounds(node,i){
+  const vertices=node.tri.map(p=>{
+    const apex=(dot(S[i],p)-1)/2
+    return p.map((v,d)=>v-apex*(S[i][d]+S[node.f][d]))
+  })
+  // Barycentric coordinates in units of 1/12. All coordinates are exact.
+  return D.filter(j=>j!==i).map(j=>{
+    const q=vertices.map(p=>3*(1-dot(S[j],p)))
+    return [Math.min(...q),Math.max(...q)]
+  })
+}
+function overlap(a,b){
+  // The reflected section sends q to 8-q in the plane sum(q)=12.
+  // Inclusion-exclusion clips the lower-bounded simplex at its upper bounds.
+  let radius=12
+  const widths=[]
+  for(let d=0;d<3;d++){
+    const lo=Math.max(a[d][0],8-b[d][1]),hi=Math.min(a[d][1],8-b[d][0])
+    if(hi<=lo)return 0
+    widths.push(hi-lo)
+    radius-=lo
+  }
+  const [x,y,z]=widths,sq=t=>Math.max(t,0)**2
+  const area=sq(radius)-sq(radius-x)-sq(radius-y)-sq(radius-z)
+    +sq(radius-x-y)+sq(radius-x-z)+sq(radius-y-z)-sq(radius-x-y-z)
+  return area/(a[0][1]-a[0][0])**2
+}
+function cluster(count,port=0){
+  const sites=[[0,0,0]],bonds=[]
+  if(!D.includes(port))throw Error('Invalid port')
+  if(count>1)for(const i of count===2?[port]:D){
+    sites.push(S[i]); bonds.push([0,sites.length-1,i])
+  }
+  if(count===17)for(const i of D)for(const j of D)if(i!==j){
+    sites.push(plus(S[i],times(S[j],-1)))
+    bonds.push([sites.length-1,i+1,j])
+  }
+  return {sites,bonds}
+}
+function read64(x,y,off){
+  // Squared powers in nested means. Each parent holds its normalized sum.
+  let a=Array.from(x.slice(off,off+64)),b=Array.from(y.slice(off,off+64)),power=[]
+  for(let n=64;n>=1;n/=4){
+    power.unshift(dot(a,a)+dot(b,b))
+    if(n>1)for(const v of [a,b]){
+      for(let i=0;i<n/4;i++)v[i]=(v[4*i]+v[4*i+1]+v[4*i+2]+v[4*i+3])/2
+      v.length=n/4
+    }
+  }
+  return power.map((p,i)=>Math.max(0,p-(power[i-1]||0)))
+}
+function walsh(v,depth=Math.round(Math.log(v.length)/Math.log(4))){
+  if(![4,16,64].includes(v.length)||!Number.isInteger(depth)||depth<0||4**depth>v.length)throw Error('Invalid four-way register')
+  const a=Array.from(v)
+  for(let d=v.length/4;depth>0;depth--,d/=4)for(let j=0;j<a.length;j+=4*d)for(let k=j;k<j+d;k++){
+    const [r,s,t,u]=[a[k],a[k+d],a[k+2*d],a[k+3*d]]
+    a[k]=(r+s+t+u)/2;a[k+d]=(r+s-t-u)/2;a[k+2*d]=(r-s+t-u)/2;a[k+3*d]=(r-s-t+u)/2
+  }
+  return a
+}
+const defaults={mode:'fine',count:1,kappa:1,omega:0,g:0,seed:'pulse',bias:0,phase:0,interface:'resolved',port:0}
+// Isometry from four antipodal-pair amplitudes into the even dark sector.
+// Apply to real and imaginary parts separately. See FOLDED.md.
+function foldedLift(a){
+  const mean=(a[0]+a[1]+a[2]+a[3])/4
+  const v=a.map(x=>mean/Math.sqrt(48)+(x-mean)/8)
+  const z=new Float64Array(132)
+  for(const f of D)for(const c of D)for(const u of D){
+    const j=16*f+4*c+u
+    let value=2*sign([c,u,f^c^u,f])*v[c]
+    if(f===c)for(const t of D)value+=sign([f,u,t,f^u^t])*v[t]
+    z[j]=z[j+64]=value
+  }
+  return z
+}
+const preparations={
+  fine:['whirl','reverseWhirl','tile102','tile230','bbp','axis','helix','hidden','bridge','pulse','vortex','origin','beam','tile','transfer','opposite'],
+  coarse:['pulse','vortex','origin','beam','tile'],
+  return:['corner','core','origin','vortex']
+}
+// Fehlberg 7(8), 13 internal stages followed by the eighth-order weights.
+// Store only nonzero entries so stage assembly is a sequence of vector additions.
+const rk=[
+  [],[2/27],[1/36,1/12],[1/24,0,1/8],[5/12,0,-25/16,25/16],
+  [1/20,0,0,1/4,1/5],[-25/108,0,0,125/108,-65/27,125/54],
+  [31/300,0,0,0,61/225,-2/9,13/900],
+  [2,0,0,-53/6,704/45,-107/9,67/90,3],
+  [-91/108,0,0,23/108,-976/135,311/54,-19/60,17/6,-1/12],
+  [2383/4100,0,0,-341/164,4496/1025,-301/82,2133/4100,45/82,45/164,18/41],
+  [3/205,0,0,0,0,-6/41,-3/205,-3/41,3/41,6/41],
+  [-1777/4100,0,0,-341/164,4496/1025,-289/82,2193/4100,51/82,33/164,12/41,0,1],
+  [0,0,0,0,0,34/105,9/35,9/35,9/280,9/280,0,41/840,41/840]
+].map(row=>row.flatMap((v,i)=>v?[[i,v]]:[]))
+// Project a threefold phase seed to the triplet near 1.414 by shifted inverse iteration.
+let vortexCache
+function vortexPair(){
+  if(vortexCache)return vortexCache
+  const e=new Engine({seed:'origin'}),hand=1
+  const n=132
+  if(e.stride!==n)throw Error('Resolved cell required')
+  const a=Array.from({length:n},(_,i)=>Float64Array.from({length:n},(_,j)=>e.weight(i,j)-(i===j?1.414:0)))
+  const order=Array.from({length:n},(_,i)=>i)
+  for(let j=0;j<n;j++){
+    let p=j
+    for(let i=j+1;i<n;i++)if(Math.abs(a[i][j])>Math.abs(a[p][j]))p=i
+    if(Math.abs(a[p][j])<1e-12)throw Error('Singular shift')
+    ;[a[p],a[j]]=[a[j],a[p]]
+    ;[order[p],order[j]]=[order[j],order[p]]
+    for(let i=j+1;i<n;i++){
+      const f=a[i][j]/=a[j][j]
+      for(let k=j+1;k<n;k++)a[i][k]-=f*a[j][k]
+    }
+  }
+  function solve(q){
+    const r=order.map(i=>q[i])
+    for(let i=0;i<n;i++)for(let j=0;j<i;j++)r[i]-=a[i][j]*r[j]
+    for(let i=n-1;i>=0;i--){
+      for(let j=i+1;j<n;j++)r[i]-=a[i][j]*r[j]
+      r[i]/=a[i][i]
+    }
+    return r
+  }
+  let x=Array(n).fill(0),y=x.slice()
+  x[68]=1;x[72]=x[76]=-.5;y[72]=Math.sqrt(3)*hand/2;y[76]=-y[72]
+  for(let k=0;k<8;k++){
+    x=solve(x);y=solve(y)
+    const norm=Math.hypot(...x,...y)
+    x=x.map(v=>v/norm);y=y.map(v=>v/norm)
+  }
+  return vortexCache={x,y}
+}
+class Engine{
+  constructor(o={}){
+    if(!o||typeof o!=='object'||Array.isArray(o)||Object.keys(o).some(k=>!Object.hasOwn(defaults,k)))throw Error('Invalid configuration')
+    const c=this.config={...defaults,...o}
+    if(c.mode==='return'&&!Object.hasOwn(o,'seed'))c.seed='corner'
+    if(!['fine','coarse','return'].includes(c.mode)||![1,2,5,17].includes(c.count))throw Error('Unknown geometry')
+    if(!preparations[c.mode].includes(c.seed)||['hidden','bbp','whirl','reverseWhirl','tile102','tile230'].includes(c.seed)&&(c.bias||c.phase)||c.seed==='bridge'&&(c.count!==2||c.bias||c.phase))throw Error('Incompatible initial state')
+    for(const [key,min,max] of [['g',0,2],['omega',0,3],['kappa',0,3],['bias',-.5,.5],['phase',-180,180]])
+      if(!Number.isFinite(c[key])||c[key]<min||c[key]>max)throw Error('Invalid '+key)
+    if(!['resolved','uniform'].includes(c.interface))throw Error('Invalid interface')
+    if(c.mode==='return')c.count=1
+    if(c.mode!=='fine')c.interface='uniform'
+    if(c.mode!=='fine')c.omega=c.g=0
+    this.local=topology(c.mode)
+    this.stride=this.local.nodes.length
+    this.cells=cluster(c.count,c.port)
+    this.length=this.stride*c.count
+    this.pairs=[]
+    this.x=new Float64Array(this.length);this.y=new Float64Array(this.length)
+    this.time=0
+    this.build()
+    this.prepare()
+    this.reference=this.measure()
+    if(!Number.isFinite(this.reference.energy))throw Error('Preparation exceeds capacity')
+    this.initial=this.snapshot()
+  }
+  // Positive overlap before multiplication by -kappa. Rows and columns
+  // follow local.ports[0][i].flat() and local.ports[1][i].flat().
+  portWeights(i=this.config.port){
+    if(!D.includes(i)||this.config.mode==='return')throw Error('Invalid port')
+    const {nodes,ports}=this.local
+    if(this.config.mode==='coarse')return W.map(row=>row.map(w=>w/9))
+    if(this.config.interface==='uniform')return W.flatMap(row=>D.map(()=>row.flatMap(w=>D.map(()=>w/36))))
+    const section=ports[0][i].flat().map(k=>sectionBounds(nodes[k],i))
+    return section.map(a=>section.map(b=>overlap(a,b)))
+  }
+  build(){
+    const {config:c,local:L,stride:n,length:m}=this
+    const rows=Array.from({length:m},()=>new Map())
+    function add(i,j,v){
+      rows[i].set(j,(rows[i].get(j)||0)+v)
+      if(i!==j)rows[j].set(i,(rows[j].get(i)||0)+v)
+    }
+    for(let t=0;t<m;t+=n){
+      for(const [i,j,v] of L.edges)add(t+i,t+j,v)
+      for(const [i,j] of L.pairs)this.pairs.push([t+i,t+j])
+      if(c.omega)for(let i=0;i<128;i++)for(let j=i;j<(i|15)+1;j++)
+        add(t+i,t+j,c.omega*((i===j?2:0)-1/16-((i>>2)===(j>>2)?.25:0)))
+    }
+    this.interfaces=[]
+    const kernels=[]
+    for(const [a,b,i] of this.cells.bonds){
+      const links=[],weights=kernels[i]??=this.portWeights(i)
+      const p=L.ports[0][i].flat(),q=L.ports[1][i].flat()
+      for(let j=0;j<p.length;j++)for(let k=0;k<q.length;k++)if(weights[j][k]){
+        const x=a*n+p[j],y=b*n+q[k],v=-c.kappa*weights[j][k]
+        add(x,y,v);links.push([x,y,v])
+      }
+      this.interfaces.push(links)
+    }
+    const index=[],value=[],ptr=[0]
+    this.maxRow=0
+    for(const row of rows){
+      let total=0
+      for(const [j,v] of row)if(v){index.push(j);value.push(v);total+=Math.abs(v)}
+      this.maxRow=Math.max(this.maxRow,total);ptr.push(index.length)
+    }
+    this.H={ptr:Int32Array.from(ptr),j:Int32Array.from(index),v:Float64Array.from(value)}
+    this.scratch=Array.from({length:6},()=>new Float64Array(m))
+  }
+  prepare(){
+    const {x,y,config:c}=this
+    if(c.mode==='return'){
+      if(c.seed==='vortex')for(let i=0;i<4;i++){x[7+i]=S[i][0]/Math.sqrt(8);y[7+i]=S[i][1]/Math.sqrt(8)}
+      else if(c.seed==='core')x[1]=1
+      else if(c.seed==='origin')x[0]=1
+      else x[7]=1
+      return
+    }
+    const w=c.mode==='fine'?64:16,n=w/16
+    if(c.seed==='whirl'||c.seed==='reverseWhirl'){
+      const v=vortexPair()
+      x.set(v.x);y.set(c.seed==='whirl'?v.y:v.y.map(q=>-q))
+    }else if(c.seed==='tile102')x[116]=1
+    else if(c.seed==='tile230')x[91]=1
+    else if(c.seed==='axis'||c.seed==='helix'){
+      if(c.seed==='axis')x.set(foldedLift([1,0,0,0]))
+      else{
+        x.set(foldedLift([0,1,-.5,-.5].map(t=>t/Math.sqrt(3))))
+        y.set(foldedLift([0,0,.5,-.5]))
+      }
+      for(let i=0;i<128;i++){
+        const {f,c:j,side}=this.local.nodes[i]
+        if(f!==0)continue
+        const p=c.phase*Math.PI/180,re=x[i]+(side&&j===0?c.bias:0),im=y[i]
+        x[i]=Math.cos(p)*re-Math.sin(p)*im
+        y[i]=Math.sin(p)*re+Math.cos(p)*im
+      }
+    }else if(c.seed==='hidden'){
+      const p=hiddenPair(),scale=Math.sqrt(dot(p.x,p.x)+dot(p.y,p.y))
+      x.set(p.x.map(a=>a/scale));y.set(p.y.map(a=>a/scale))
+    }else if(c.seed==='bridge'){
+      // Unit-norm difference of the centre and one corner on the outgoing base.
+      const base=this.local.ports[0][c.port][3]
+      x[base[c.port]]=Math.SQRT1_2
+      x[base[c.port^1]]=-Math.SQRT1_2
+    }else if(c.seed==='origin')x[w*2]=1
+    else if(c.seed==='beam'){x.set([.5,.5,.5,.5],2*w)}
+    else for(let i=0;i<2*w;i++){
+      const {side,f,c:j,u,chi}=this.local.nodes[i]
+      let re=0,im=0
+      if(c.seed==='pulse')re=side*[0,1,0,-1][f^j]/Math.sqrt(n)
+      if(c.seed==='vortex'&&side&&j!==f){
+        const t=D.filter(k=>k!==j).indexOf(f)*2*Math.PI/3
+        re=Math.cos(t)/Math.sqrt(3*n);im=Math.sin(t)/Math.sqrt(3*n)
+      }
+      // Prepared 1, 5 and 2 eigenmodes. The evolution and current operator are unchanged.
+      if(c.seed==='bbp'){
+        re=side?0:2*chi/Math.sqrt(48*18)
+        if(f===j)im=(side?4:-4)*(u===f?3:1)/Math.sqrt(96*18)
+      }
+      if(c.seed==='transfer'&&side)re=.5*chi
+      if(c.seed==='opposite')re=(side?-1:1)*.5*chi
+      if(c.seed==='tile'&&i===w+Math.floor(w/16)*1+(n===4?2:0))re=.75
+      if(side&&f===0&&j===0)re+=c.bias
+      let p=f===0?c.phase*Math.PI/180:0
+      x[i]=Math.cos(p)*re-Math.sin(p)*im
+      y[i]=Math.sin(p)*re+Math.cos(p)*im
+    }
+    if(!dot(x,x)&&!dot(y,y))throw Error('Select a compatible preparation')
+  }
+  multiply(a,b,r,s){
+    const {ptr,j,v}=this.H
+    for(let i=0;i<this.length;i++){
+      let p=0,q=0
+      for(let k=ptr[i];k<ptr[i+1];k++){p+=v[k]*a[j[k]];q+=v[k]*b[j[k]]}
+      r[i]=p;s[i]=q
+    }
+  }
+  // Evaluate the degree 17 exponential by Horner recurrence.
+  linear(dt){
+    const {x,y}=this
+    let [a,b,r,s]=this.scratch
+    a.set(x);b.set(y)
+    for(let k=17;k>=1;k--){
+      this.multiply(a,b,r,s)
+      const f=dt/k
+      for(let i=0;i<x.length;i++){
+        const v=r[i]
+        r[i]=x[i]+f*s[i];s[i]=y[i]-f*v
+      }
+      const p=a,q=b
+      a=r;b=s;r=p;s=q
+    }
+    x.set(a);y.set(b)
+  }
+  pairKick(dt){
+    if(!this.config.g)return
+    const {x,y}=this
+    for(const [i,j] of this.pairs){
+      let r=Math.sqrt((val(x,y,i)+val(x,y,j))/2)
+      if(r>=1)throw Error('Capacity reached. Reduce the initial amplitude.')
+      const angle=this.config.g*dt*r/(1-r),a=Math.cos(angle),b=Math.sin(angle)
+      for(const k of [i,j]){const prev=x[k];x[k]=a*prev+b*y[k];y[k]=a*y[k]-b*prev}
+    }
+  }
+  // Reject a trial before evaluating a singular force. Only accepted
+  // high-order endpoints are copied to x,y. No norm or energy projection.
+  trial(h,tol2){
+    const {x,y,kx,ky,pairs,length:n}=this
+    const [a,b]=this.scratch
+    for(let k=0;k<=13;k++){
+      a.set(x);b.set(y)
+      for(const [j,w] of rk[k]){
+        const u=kx[j],v=ky[j],f=h*w
+        for(let i=0;i<n;i++){a[i]+=f*u[i];b[i]+=f*v[i]}
+      }
+      const r=kx[k],s=ky[k]
+      if(k<13){
+        this.multiply(b,a,r,s)
+        for(let i=0;i<n;i++)s[i]=-s[i]
+      }
+      for(let p=0;p<pairs.length;p++){
+        const i=pairs[p][0],j=pairs[p][1]
+        const rho=Math.sqrt((val(a,b,i)+val(a,b,j))/2)
+        if(!(rho<1))return Infinity
+        const f=this.config.g*rho/(1-rho)
+        if(Math.abs(h)*f>.6)return Infinity
+        if(k<13){
+          r[i]+=f*b[i];r[j]+=f*b[j]
+          s[i]-=f*a[i];s[j]-=f*a[j]
+        }
+      }
+    }
+    let err=0
+    for(let i=0;i<n;i++){
+      const dx=kx[0][i]+kx[10][i]-kx[11][i]-kx[12][i]
+      const dy=ky[0][i]+ky[10][i]-ky[11][i]-ky[12][i]
+      err+=dx*dx+dy*dy
+    }
+    const ratio=err*(h*41/840)**2/tol2
+    if(ratio<=1){x.set(a);y.set(b)}
+    return ratio
+  }
+  step(dt){
+    if(!Number.isFinite(dt)||Math.abs(dt)>1000||!Number.isFinite(this.time+dt)||(dt&&this.time+dt===this.time))throw Error('Invalid duration')
+    if(!dt)return
+    const {x,y,length:n}=this
+    if(!this.config.g){
+      const steps=Math.ceil(Math.abs(dt)*this.maxRow/.8)
+      for(let i=0;i<steps;i++)this.linear(dt/steps)
+    }else{
+      if(!this.kx){
+        this.kx=Array.from({length:13},()=>new Float64Array(n))
+        this.ky=Array.from({length:13},()=>new Float64Array(n))
+      }
+      const [,,,,bx,by]=this.scratch
+      bx.set(x);by.set(y)
+      const tol2=Math.max(Number.MIN_VALUE,(dot(x,x)+dot(y,y))*(2e-13)**2)
+      const cap=Math.min(.8/this.maxRow,1/120)
+      let left=Math.abs(dt),h=Math.min(left,cap),budget=Math.ceil(512+left*1200)
+      try{
+        while(left>0){
+          if(--budget<0||left-h===left)throw Error('Capacity or accuracy limit. Reduce the initial amplitude.')
+          const ratio=this.trial(Math.sign(dt)*h,tol2)
+          if(ratio<=1)left-=h
+          const scale=Number.isFinite(ratio)?Math.max(.2,.9*ratio**(-1/16)):.25
+          h=Math.min(left,cap,h*Math.min(3,scale))
+        }
+      }catch(e){x.set(bx);y.set(by);throw e}
+    }
+    this.time+=dt
+  }
+  weight(i,l){
+    const {ptr,j,v}=this.H
+    for(let k=ptr[i];k<ptr[i+1];k++)if(j[k]===l)return v[k]
+    return 0
+  }
+  current(i,j,w=this.weight(i,j)){return -2*w*(this.x[i]*this.y[j]-this.y[i]*this.x[j])}
+  ring(cell,side,face){
+    if(this.stride!==132&&this.stride!==134)return null
+    const offset=cell*this.stride+side*64,mask=face*21
+    return loop.reduce((s,k,i)=>s+this.current(offset+(k^mask),offset+(loop[(i+1)%12]^mask)),0)
+  }
+  measure(){
+    const {x,y,stride:n}=this
+    const [a,b]=this.scratch
+    this.multiply(x,y,a,b)
+    let energy=dot(x,a)+dot(y,b),maxR=0,signed=0
+    const power=[0,0,0],cells=this.cells.sites.map(()=>0)
+    for(let start=0;start<x.length;start+=n){
+      const sr=[0,0],si=[0,0]
+      for(let j=0;j<n;j++){
+        const {side,chi}=this.local.nodes[j],k=start+j,v=val(x,y,k)
+        cells[start/n]+=v
+        power[side<0?2:side]+=v
+        if(chi){sr[side]+=chi*x[k];si[side]+=chi*y[k]}
+      }
+      signed+=(dot(sr,sr)+dot(si,si))/24
+    }
+    for(const [i,j] of this.pairs){
+      let r=Math.sqrt((val(x,y,i)+val(x,y,j))/2)
+      maxR=Math.max(maxR,r)
+      if(this.config.g){
+        const barrier=r<.001?r**3*(1/3+r*(1/4+r*(1/5+r*(1/6+r/7)))):-Math.log1p(-r)-r-r*r/2
+        energy+=4*this.config.g*barrier
+      }
+    }
+    const flux=this.interfaces.map(links=>links.reduce((t,[i,j,w])=>t+this.current(i,j,w),0))
+    return {time:this.time,norm:power[0]+power[1]+power[2],energy,power,cells,flux,maxR,signed}
+  }
+  snapshot(){return {version:2,config:{...this.config},time:this.time,x:Array.from(this.x),y:Array.from(this.y)}}
+  static from(data){
+    if(!data||![1,2].includes(data.version)||!data.config||typeof data.config!=='object'||Array.isArray(data.config)||!Number.isFinite(data.time)||data.time+.01===data.time)throw Error('Unrecognized snapshot')
+    const c={...data.config}
+    if(data.version===1){
+      c.interface='uniform';c.port=0
+      if(c.mode==='return'&&c.seed==='pulse')c.seed='corner'
+    }else if(!Object.hasOwn(c,'interface')||!Object.hasOwn(c,'port'))throw Error('Missing interface or port')
+    const e=new Engine(c)
+    for(const k of ['x','y']){
+      if(!Array.isArray(data[k])||data[k].length!==e.length)throw Error('Invalid state vector')
+      for(const a of data[k])if(!Number.isFinite(a)||Math.abs(a)>=1e4)throw Error('Invalid state vector')
+      e[k].set(data[k])
+    }
+    e.time=data.time;e.reference=e.measure()
+    if(!e.reference.norm||!Number.isFinite(e.reference.energy))throw Error('State outside model domain')
+    e.initial=e.snapshot()
+    return e
+  }
+}
+  // Compute the entire eigenspace. No current or target vector enters elimination.
+  function basis5(){
+    const e=new Engine(),n=e.length
+    const a=Array.from({length:n},(_,i)=>Float64Array.from({length:n},(_,j)=>e.weight(i,j)-(i===j?5:0)))
+    const pivots=[],free=[]
+    for(let j=0;j<n;j++){
+      const r=pivots.length
+      let best=r
+      for(let i=r+1;i<n;i++)if(Math.abs(a[i][j])>Math.abs(a[best][j]))best=i
+      if(Math.abs(a[best][j])<1e-9){free.push(j);continue}
+      const row=a[best],pivot=row[j]
+      a[best]=a[r];a[r]=row
+      for(let k=j;k<n;k++)row[k]/=pivot
+      for(let i=0;i<n;i++)if(i!==r){
+        const f=a[i][j]
+        for(let k=j;k<n;k++)a[i][k]-=f*row[k]
+      }
+      pivots.push(j)
+    }
+    if(free.length!==6)throw Error('Unexpected eigenspace dimension')
+    const basis=[]
+    for(const j of free){
+      const u=new Float64Array(n)
+      u[j]=1
+      pivots.forEach((col,i)=>u[col]=-a[i][j])
+      for(const v of basis){
+        const d=dot(v,u)
+        for(let i=0;i<n;i++)u[i]-=d*v[i]
+      }
+      const scale=Math.sqrt(dot(u,u))
+      basis.push(u.map(x=>x/scale))
+    }
+    return basis
+  }
+  function hiddenPair(){
+    const v=basis5()
+    const column=j=>Float64Array.from({length:132},(_,i)=>v.reduce((s,u)=>s+u[i]*u[j],0))
+    return {x:column(70),y:column(67)} // B012 and B003
+  }
+return {Engine,foldedLift,basis5,hiddenPair,D,S,tips,core,triangle,topology,cluster,read64,walsh,plus,times,avg,dot,val,loop}
+})()
+if(typeof module!=='undefined')module.exports=GFD
+
+</script><script>
+/* Exact sampled parent evolution for a linear GFD cell or open pair.
+   Each matrix is generated once from basis impulses, independently of the trial. */
+const Memory=(()=>{
+  'use strict'
+  const {Engine,dot}=typeof module==='undefined'?GFD:require('./engine')
+  const complex=n=>({x:new Float64Array(n),y:new Float64Array(n)})
+  const norm=z=>dot(z.x,z.x)+dot(z.y,z.y)
+  function project(z,remove=false){
+    const p=complex(z.x.length/132*36)
+    for(const k of ['x','y']){
+      const a=z[k],b=p[k]
+      for(let i=0,j=0;i<a.length;j++){
+        if(i%132<128){
+          const v=(a[i]+a[i+1]+a[i+2]+a[i+3])/2
+          b[j]=v
+          if(remove)for(let l=0;l<4;l++)a[i+l]-=v/2
+          i+=4
+        }else{
+          b[j]=a[i]
+          if(remove)a[i]=0
+          i++
+        }
+      }
+    }
+    return p
+  }
+  // Accumulate a complex matrix-vector product, columns stored consecutively.
+  function accumulate(next,m,v){
+    const n=next.x.length
+    for(let j=0,k=0;j<v.x.length;j++){
+      const a=v.x[j],b=v.y[j]
+      for(let i=0;i<n;i++,k++){
+        next.x[i]+=m.x[k]*a-m.y[k]*b
+        next.y[i]+=m.y[k]*a+m.x[k]*b
+      }
+    }
+  }
+  function kernel(cfg={},steps=60,dt=.05,recover=false){
+    const e=new Engine(cfg)
+    if(e.stride!==132||e.config.g||e.config.count>2||!Number.isInteger(steps)||steps<1||
+       steps>240||!Number.isFinite(dt)||dt<=0||dt>.25)throw Error('Require a linear refined cell or pair, 1–240 steps and 0 < dt ≤ 0.25')
+    const n=e.config.count*36
+    // Optional child readout for zero initial detail. A separate invariant
+    // hidden initial condition can be superposed without changing p.
+    const detail=recover?Array.from({length:steps},()=>complex(n*e.length)):null
+    function propagate(col){
+      const result=[]
+      for(let l=0;l<steps;l++){
+        e.step(dt)
+        result.push(project(e,true)) // retain only Q U z as the next impulse
+        if(detail&&col!==undefined){
+          detail[l].x.set(e.x,col*e.length)
+          detail[l].y.set(e.y,col*e.length)
+        }
+      }
+      return result
+    }
+    const matrices=Array.from({length:steps},()=>complex(n*n))
+    for(let j=0;j<n;j++){
+      e.x.fill(0);e.y.fill(0);e.time=0
+      const base=Math.floor(j/36)*132,local=j%36
+      if(local<32)e.x.fill(.5,base+4*local,base+4*local+4)
+      else e.x[base+96+local]=1
+      propagate(j).forEach((col,l)=>{
+        matrices[l].x.set(col.x,j*n)
+        matrices[l].y.set(col.y,j*n)
+      })
+    }
+    function prepare(z){
+      if(![z.x,z.y].every(a=>a?.length===e.length&&a.every(Number.isFinite)))throw Error('Invalid initial field')
+      e.x.set(z.x);e.y.set(z.y);e.time=0
+      const p=project(e,true)
+      return {p,drive:norm(e)>0?propagate():null}
+    }
+    // Only parent amplitudes and the independently specified initial drive enter.
+    function solve({p,drive},lags=steps-1){
+      if(!Number.isInteger(lags)||lags<0||lags>=steps)throw Error('Invalid memory length')
+      const history=[p]
+      for(let t=0;t<steps;t++){
+        const next=complex(n)
+        if(drive){next.x.set(drive[t].x);next.y.set(drive[t].y)}
+        for(let l=0;l<=Math.min(t,lags);l++){
+          accumulate(next,matrices[l],history[t-l])
+        }
+        history.push(next)
+      }
+      return history
+    }
+    function forcedDetail(history,t){
+      if(!detail||!Number.isInteger(t)||t<0||t>steps||t>=history.length)throw Error('Unavailable detail response')
+      const out=complex(e.length)
+      for(let l=0;l<t;l++)accumulate(out,detail[l],history[t-l-1])
+      return out
+    }
+    return {matrices,prepare,solve,dt,steps,forcedDetail}
+  }
+  function error(a,b){
+    let s=0
+    for(let i=0;i<a.x.length;i++)s+=(a.x[i]-b.x[i])**2+(a.y[i]-b.y[i])**2
+    return Math.sqrt(s)
+  }
+  function trial(signed){
+    const seed=signed?'opposite':'pulse',cfg={count:2,interface:'resolved'}
+    const k=kernel(cfg),e=new Engine({...cfg,seed})
+    const scale=Math.sqrt(norm(e))
+    for(const v of [e.x,e.y])for(let i=0;i<v.length;i++)v[i]/=scale
+    const input=k.prepare(e),exact=k.solve(input),short=k.solve(input,5)
+    const other=signed?k.solve({...input,drive:null}):null
+    const coarse=new Engine({count:2,mode:'coarse',seed:'origin'})
+    coarse.x.set(input.p.x);coarse.y.set(input.p.y)
+    const x=[],rows=[[],[],[],[]]
+    const power=z=>100*(dot(z.x.subarray(36),z.x.subarray(36))+dot(z.y.subarray(36),z.y.subarray(36)))
+    let err=0,cut=0,miss=0
+    for(let t=0;t<=k.steps;t++){
+      if(t){e.step(k.dt);coarse.step(k.dt)}
+      const ref=project(e),baseline=signed?other[t]:coarse
+      x.push(t*k.dt)
+      ;[ref,exact[t],short[t],baseline].forEach((v,i)=>rows[i].push(power(v)))
+      err=Math.max(err,error(ref,exact[t]))
+      cut=Math.max(cut,error(ref,short[t]))
+      miss=Math.max(miss,error(ref,baseline))
+    }
+    if(!(err<1e-10&&cut>1e-4&&miss>1e-4))throw Error('Memory comparison failed')
+    const names=['Direct projection','Full history','5 lags',signed?'No initial detail':'Parent alone']
+    return {x,xlabel:'Model time',ylabel:'Receiving parent power (%)',
+      series:names.map((name,i)=>({name,values:rows[i]})),
+      stats:[['Full error',err.toExponential(2)],['5 lags error',cut.toFixed(5)],[signed?'No detail error':'Parent error',miss.toFixed(5)]],
+      setup:'Two cells, port 0, resolved links, unit norm, κ = 1, g = ω = 0. Every 0.05 time units, compare all 72 complex parent coordinates. Cards show peak vector errors. '+(signed?'Start with the opposite signed Pascal shell.':'Start with uniform-child TetB contrast.'),
+      finding:signed?'Every initial parent amplitude vanishes. The hidden signed pattern feeds the receiver through the resolved port. Removing the initial detail term gives identically zero.':'The history prediction coincides with direct projection. Keeping just five previous lags or evolving the parent Hamiltonian alone changes the answer.',
+      limit:'Only the retained part of the receiver is plotted. Full history uses a kernel computed from the fine operator. Dropping old lags need not preserve energy or stability.'}
+  }
+  return {kernel,project,norm,error,memory:[
+    {label:'Pair · predict from parent history',run:()=>trial(false)},
+    {label:'Pair · signed child input',run:()=>trial(true)}
+  ]}
+})()
+if(typeof module!=='undefined')module.exports=Memory
+
+</script><script>
+/* Degenerate circulation and an independent Pascal/I Ching construction of χ. */
+const Circulation=(()=>{
+  'use strict'
+  const {Engine,dot,basis5,hiddenPair:pair}=typeof module==='undefined'?GFD:require('./engine')
+  const {norm,project}=typeof module==='undefined'?Memory:require('./memory')
+  function launch(e,p,phase=1){
+    e.x.fill(0);e.y.fill(0)
+    const scale=Math.sqrt(dot(p.x,p.x)+phase**2*dot(p.y,p.y))
+    e.x.set(p.x.map(v=>v/scale));e.y.set(p.y.map(v=>phase*v/scale))
+    e.reference=e.measure()
+    return e
+  }
+  function circulationRun(linked){
+    const p=pair(),x=[],dt=.1
+    const config=linked?[{count:2},{count:2,interface:'uniform'},{}]:[{},{},{}]
+    const trials=config.map((cfg,i)=>launch(new Engine(cfg),p,linked?1:[1,-1,0][i]))
+    const names=linked?['Resolved pair','Uniform pair','Isolated']:['+ quarter turn','− quarter turn','Real column']
+    const series=names.map(name=>({name,values:[]}))
+    let drift=0,visible=0,received=0
+    for(let k=0;k<=120;k++){
+      x.push(k*dt)
+      trials.forEach((e,i)=>{
+        if(k)e.step(dt)
+        const j=e.ring(0,1,0)
+        series[i].values.push(j)
+        if(!linked||i!==0)drift=Math.max(drift,Math.abs(j-(linked ? .1 : [.1,-.1,0][i])))
+        if(i===0){
+          visible=Math.max(visible,norm(project(e)))
+          if(linked)received=Math.max(received,e.measure().cells[1])
+        }
+      })
+    }
+    if(!(drift<1e-10&&(linked?received>1e-6:visible<1e-20)))throw Error('Circulation check failed')
+    return {x,xlabel:'Model time',ylabel:'TetB TIME loop current · cell 0',series,
+      stats:linked?[['Peak received',(100*received).toFixed(3)+'%'],['Peak parent power',(100*visible).toFixed(3)+'%'],['Control error',drift.toExponential(2)]]:
+        [['Constant current','± 1/10'],['Parent power',visible.toExponential(1)],['Current error',drift.toExponential(2)]],
+      setup:'Project B012 and B003 onto the isolated energy-5 eigenspace. Combine in quadrature and normalize. Unit hopping, g = ω = 0. '+(linked?'Attach an empty neighbor on port 0.':'Reverse the phase or keep only the first real column.'),
+      finding:linked?'The resolved port transmits a pattern that uniform averaging blocks. Coupling to the second cell changes the original current.':'A stationary density carries persistent current even though all parent amplitudes vanish. Conjugation reverses the sign. A real mode gives zero.',
+      limit:'The phase orientation is prepared. This is an oriented sum of twelve internal edge currents. It is neither a net outward flux nor evidence of spontaneous handedness.'}
+  }
+  function pascal(){
+    const triangle=[[1]]
+    for(let i=1;i<=7;i++){
+      const row=triangle[i-1]
+      triangle.push(Array.from({length:i+1},(_,j)=>(row[j-1]||0)+(row[j]||0)))
+    }
+    const rows=[]
+    for(let a=0;a<8;a++)for(let b=0;b<8;b++){
+      const word=[2,1,0].map(i=>2*(a>>i&1)+(b>>i&1))
+      const [c,u,k]=word,f=c^u^k
+      const hits=[a,7-a].reduce((s,i)=>s+[b,7-b].reduce((r,j)=>r+(triangle[i][j]&1),0),0)
+      const exponents=[0,0,0,0]
+      word.forEach((d,j)=>exponents[d]+=4>>j)
+      let left=7,weight=1
+      for(const e of exponents){weight*=triangle[left][e];left-=e}
+      let sign=hits===1?1:0
+      const order=[...word,f]
+      for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(order[i]>order[j])sign*=-1
+      const bits=(a*8+b).toString(2).padStart(6,'0')
+      rows.push({bits,word:word.join(''),tile:16*f+4*c+u,hits,weight,sign})
+    }
+    return rows
+  }
+  function atlas(){
+    const rows=pascal(),x=[0,1,2,3,4,5,6]
+    const series=['All addresses','One odd hit','Two hits','Three hits'].map((name,i)=>({name,
+      values:x.map(k=>rows.filter(r=>(!i||r.hits===i)&&r.bits.split('1').length-1===k).length)}))
+    const e=new Engine({seed:'opposite'})
+    if(rows.some(r=>r.sign!==2*e.x[r.tile]||(r.weight===105)!==(r.hits===1)))throw Error('Atlas mismatch')
+    return {x,xlabel:'Solid lines',ylabel:'Number of addresses',series,
+      stats:[['Trigram pairs','8 × 8'],['Max coefficient','105'],['Signed addresses','24']],
+      setup:'Read each six-line pattern bottom first. Pair lower and upper bits to make three base-four digits. Count odd entries at the four reflected locations of the Chinese Pascal triangle through row 7.',
+      finding:'All addresses reproduce row 6. The 24 with one odd hit also maximize the multinomial coefficient. Alternating their signs gives a state with zero parent amplitudes.',
+      limit:'The triangle identifies support. Permutation parity supplies the signs. The row counts alone determine no field Hamiltonian or clock.',atlas:rows}
+  }
+  return {basis5,pair,launch,pascal,circulation:[
+    {label:'Hidden stationary current',run:()=>circulationRun(false)},
+    {label:'Opening the second cube',run:()=>circulationRun(true)}],
+    register:[{label:'Six lines and the Yang Hui triangle',run:atlas}]}
+})()
+if(typeof module!=='undefined')module.exports=Circulation
+
+</script><script>
+/* Variational diagnostics. Only the final identification reads the Pascal signs.
+   No prescribed return time, target digits, trigonometric table or BBP launch. */
+const Action=(()=>{
+  'use strict'
+  const node=typeof module!=='undefined'
+  const {Engine}=node?require('./engine'):GFD
+  const rows=(node?require('./circulation'):Circulation).pascal()
+  const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0)
+  const array=(n,f)=>Array.from({length:n},(_,i)=>f(i))
+  const transpose=m=>array(m[0].length,j=>m.map(r=>r[j]))
+  const mul=(a,b)=>{
+    const t=transpose(b)
+    return a.map(r=>t.map(c=>dot(r,c)))
+  }
+  const mv=(a,b)=>a.map(r=>dot(r,b))
+  // Any geodesic B -> A must satisfy X b = 0 and B b = lambda b.
+  // Remove all rows' existing pivots before adding a new one.
+  function recover(){
+    const e=new Engine({seed:'origin'})
+    const block=(i,j,n=64)=>array(n,k=>array(64,l=>e.weight(k+i,l+j)))
+    const a=block(0,0),b=block(64,64),v=block(0,64),p=block(128,0,4),q=block(128,64,4)
+    const vb=mul(v,b)
+    let x=q.concat(mul(p,v),mul(a,v).map((r,i)=>r.map((u,j)=>u-vb[i][j])))
+    const basis=[],ranks=[]
+    for(let k=0;k<=3;k++){
+      for(const row of x){
+        const r=row.slice()
+        for(const [i,s] of basis){
+          const c=r[i]
+          if(c)for(let j=0;j<64;j++)r[j]-=c*s[j]
+        }
+        const i=r.reduce((m,u,j)=>Math.abs(u)>Math.abs(r[m])?j:m,0)
+        if(Math.abs(r[i])>1e-7)basis.push([i,r.map(u=>u/r[i])])
+      }
+      ranks.push(basis.length)
+      if(k<3)x=mul(x,b)
+    }
+    if(basis.length!==63)throw Error('No unique launch line')
+    const out=array(64,j=>+(!basis.some(([i])=>i===j)))
+    for(const [i,r] of basis.reverse())out[i]=-dot(out,r)
+    const profile=out.map(t=>Math.round(t)||0)
+    if(out.some((u,i)=>Math.abs(u-profile[i])>1e-7))throw Error('Nonintegral profile')
+    const size=dot(profile,profile),cross=mv(v,profile),diagonal=dot(mv(b,profile),profile)/size
+    const coupling=dot(cross,profile)/size
+    for(const [matrix,scale] of [[a,diagonal],[b,diagonal],[v,coupling],[transpose(v),coupling],[p,0],[q,0]])
+      if(mv(matrix,profile).some((t,i)=>t!==scale*profile[i]))throw Error('Failed invariance')
+    const agreement=Math.abs(rows.reduce((sum,r)=>sum+profile[r.tile]*r.sign,0))
+    return {profile,ranks,diagonal,coupling,size,agreement}
+  }
+  function inspect(e){
+    const {g}=e.config,{x,y}=e,m=e.measure(),[a,b]=e.scratch
+    // measure leaves Hz in the first scratch pair.
+    if(g)for(const [i,j] of e.pairs){
+      const r=Math.sqrt((x[i]**2+y[i]**2+x[j]**2+y[j]**2)/2)
+      if(r>=1)throw Error('Capacity exceeded')
+      const d=g*r/(1-r)
+      for(const k of [i,j]){a[k]+=d*x[k];b[k]+=d*y[k]}
+    }
+    const kinetic=dot(x,a)+dot(y,b),mu=kinetic/m.norm
+    let s=0
+    for(let i=0;i<x.length;i++)s+=(a[i]-mu*x[i])**2+(b[i]-mu*y[i])**2
+    return {...m,mu,speed:Math.sqrt(s/m.norm),lagrangian:kinetic-m.energy}
+  }
+  // Fixed power numerical energy descent is separate from e.step.
+  function relax(g=0){
+    const e=new Engine({seed:'origin',g}),trace=[]
+    const normalize=()=>{
+      const scale=Math.sqrt(6/dot(e.x,e.x))
+      for(let j=0;j<e.length;j++)e.x[j]*=scale
+    }
+    e.x.fill(1);e.x.fill(0,129);e.y.fill(0);normalize()
+    for(let i=0;i<=300;i++){
+      const m=inspect(e)
+      if(i%3===0)trace.push(m)
+      if(i===300)break
+      for(let j=0;j<e.length;j++)e.x[j]-=e.scratch[0][j]/16
+      normalize()
+    }
+    return {trace,e,last:trace.at(-1)}
+  }
+  function launch(g,mode){
+    const e=new Engine({seed:'origin',g})
+    e.x.fill(0);e.y.fill(0)
+    e.x.set(mode.profile.map(t=>t*Math.sqrt(6/mode.size)),64)
+    e.reference=e.measure();e.initial=e.snapshot()
+    return e
+  }
+  function events(e){
+    function slope(){
+      const [a,b]=e.scratch
+      e.multiply(e.x,e.y,a,b)
+      let s=0
+      for(let i=0;i<64;i++)s+=e.x[i]*b[i]-e.y[i]*a[i]
+      return s
+    }
+    const times=[]
+    let prev=0
+    for(let step=0;step<100&&times.length<2;step++){
+      const x=e.x.slice(),y=e.y.slice(),t=e.time
+      e.step(.04)
+      const next=slope()
+      if(prev*next<0){
+        let lo=0,hi=.04
+        for(let j=0;j<42;j++){
+          const mid=(lo+hi)/2
+          e.x.set(x);e.y.set(y);e.time=t;e.step(mid)
+          if(slope()*prev>0)lo=mid
+          else hi=mid
+        }
+        times.push(t+(lo+hi)/2)
+        prev=0
+        continue
+      }
+      prev=next
+    }
+    if(times.length!==2)throw Error('Incomplete exchange')
+    return times
+  }
+  function trip(g=0,n=256,mode=recover()){
+    if(!Number.isInteger(n)||n<8||n%4||n>8192)throw Error('Use 8–8192 intervals in multiples of four')
+    const [T,end]=events(launch(g,mode)),e=launch(g,mode),start=e.x.slice()
+    const trace=[]
+    let length=0,action=0,phase=0,fidelity=0,transfer=0
+    for(let i=0;i<=n;i++){
+      const t=i<=n/2?2*T*i/n:T+(end-T)*(2*i/n-1)
+      e.step(t-e.time)
+      const m=inspect(e),a=m.power[0]/m.norm,b=m.power[1]/m.norm
+      const overlap=(dot(start,e.x)**2+dot(start,e.y)**2)/(m.norm*e.reference.norm)
+      if(i===n/2)transfer=a
+      if(i===n)fidelity=overlap
+      let re=0,im=0
+      for(let j=0;j<64;j++){
+        re+=e.x[j]*e.x[64+j]+e.y[j]*e.y[64+j]
+        im+=e.x[j]*e.y[64+j]-e.y[j]*e.x[64+j]
+      }
+      trace.push({t,a,b,overlap,re:2*re/m.norm,im:2*im/m.norm,speed:m.speed,L:m.lagrangian,mu:m.mu})
+      if(i&&i%2===0){
+        const w=(t-trace[i-2].t)/6
+        const integral=k=>w*(trace[i][k]+4*trace[i-1][k]+trace[i-2][k])
+        length+=integral('speed');action+=integral('L');phase+=integral('mu')
+      }
+    }
+    if(Math.min(transfer,fidelity)<1-1e-9)throw Error('Incomplete transfer or ray return')
+    // Complex geometric holonomy. No choice of phase branch is needed.
+    const re=dot(start,e.x),im=dot(start,e.y)
+    return {g,T,end,length,action,transfer,fidelity,trace,
+      get holonomy(){
+        const angle=Math.atan2(im,re)+phase
+        return [Math.cos(angle),Math.sin(angle)]
+      }
+    }
+  }
+  // Evaluate arbitrary real mixtures of the recovered even and odd modes.
+  // Determine the common period once from the moving balanced member.
+  function family(){
+    const mode=recover(),{end}=trip(0,32,mode),e=launch(0,mode)
+    return p=>{
+      if(!(p>=0&&p<=1))throw Error('Use a power fraction between zero and one')
+      const u=Math.sqrt(1-p),v=Math.sqrt(p)
+      for(let i=0;i<64;i++){
+        const c=Math.sqrt(3/mode.size)*mode.profile[i]
+        e.x[i]=c*(u-v);e.x[i+64]=c*(u+v)
+      }
+      e.time=0;e.y.fill(0)
+      const m=inspect(e),length=m.speed*end
+      e.step(end/2)
+      const swing=Math.abs(e.measure().power[0]-m.power[0])/m.norm
+      const moving=p>0&&p<1
+      return {p,energy:m.energy,swing:moving?swing:0,length:moving?length:0,
+        perSwing:moving?length/swing:null,perSquared:moving?length/swing**2:null}
+    }
+  }
+  // Three successive trigram pairs in each dual route. Construct the
+  // chamber-even and chamber-odd return coefficients from H and H².
+  function routes(weights=[4,2,1]){
+    if(weights.length!==3||!weights.every(Number.isFinite)||!dot(weights,weights))throw Error('Use three nonzero-norm weights')
+    const e=new Engine({seed:'origin'}),paths=[],axes=[1,2,4]
+    for(const a of axes)for(const b of axes)if(a!==b){
+      const path=[a,b,a+b,7-a]
+      const addresses=path.slice(1).map((v,i)=>rows[path[i]*8+v])
+      const score=sign=>{
+        const [h,h2,s,t]=e.scratch
+        e.x.fill(0)
+        addresses.forEach((r,i)=>{e.x[r.tile]=weights[i];e.x[64+r.tile]=sign*weights[i]})
+        e.multiply(e.x,e.y,h,s)
+        e.multiply(h,s,h2,t)
+        if(Math.abs(dot(e.x,h)-dot(e.x,e.x))+Math.abs(dot(h,h)-18*dot(e.x,e.x))>1e-9)throw Error('Moment mismatch')
+        return (dot(h2,h2)-4*dot(h,h2))/dot(e.x,e.x)
+      }
+      const plus=score(1),minus=score(-1)
+      paths.push({name:path.join(''),addresses,constant:(plus+minus)/2,slope:(plus-minus)/2})
+    }
+    return paths
+  }
+  return {recover,relax,inspect,trip,family,routes}
+})()
+if(typeof module!=='undefined')module.exports=Action
+
+</script><script>
+/* A two-site periodic cell at zero crystal momentum. The four port blocks
+   add coherently. This construction stays separate from open pair snapshots. */
+const Mass=(()=>{
+  'use strict'
+  const {Engine,dot,S}=typeof module==='undefined'?GFD:require('./engine')
+  class Periodic extends Engine{
+    build(){
+      this.cells.bonds=[0,1,2,3].map(i=>[0,1,i])
+      super.build()
+    }
+  }
+  const periodic=(law='resolved',kappa=1,g=0)=>new Periodic({count:2,seed:'origin',interface:law,kappa,g})
+  const norm=a=>Math.sqrt(dot(a,a))
+  function scale(a,t){for(let j=0;j<a.length;j++)a[j]*=t;return a}
+  function add(a,b,t){for(let j=0;j<a.length;j++)a[j]+=b[j]*t;return a}
+  function ground(e){
+    // A uniform positive starting vector has a nonzero invariant component.
+    let u=new Float64Array(e.length).fill(1/Math.sqrt(e.length)),w=u.slice()
+    for(let step=0;step<3500;step++){
+      e.multiply(u,u,w,w)
+      if(step%8===0){
+        const E=dot(u,w),res=norm(add(w.slice(),u,-E))
+        if(res<2e-13)return {u,E,res}
+      }
+      add(w,u,-e.maxRow);scale(w,-1/norm(w))
+      const tmp=w;w=u;u=tmp
+    }
+    throw Error('Γ eigenmode did not converge')
+  }
+  function curvature(e,mode,axis=0){
+    // H' u = i d. The real conjugate-gradient solve acts orthogonally to u.
+    const {u,E}=mode,d=new Float64Array(e.length)
+    let direct=0
+    e.interfaces.forEach((edges,f)=>{
+      for(const [i,j,w] of edges){
+        d[i]+=w*S[f][axis]*u[j];d[j]-=w*S[f][axis]*u[i]
+        direct-=w*u[i]*u[j]
+      }
+    })
+    add(d,u,-dot(d,u))
+    const r=d.slice(),p=r.slice(),z=new Float64Array(e.length),hp=z.slice()
+    let rr=dot(r,r)
+    for(let k=0;rr>1e-24&&k<e.length;k++){
+      e.multiply(p,p,hp,hp)
+      add(hp,p,-E);add(hp,u,-dot(hp,u))
+      const alpha=rr/dot(p,hp)
+      add(z,p,alpha);add(r,hp,-alpha)
+      const next=dot(r,r);scale(p,next/rr);add(p,r,1);rr=next
+    }
+    if(!(rr<1e-20))throw Error('Curvature solve failed')
+    return direct-dot(d,z)
+  }
+  function sweep(){
+    const x=[.25,.5,.75,.95,1,1.05,1.25,1.5,2,3]
+    const series=['resolved','uniform'].map(law=>({
+      name:law==='resolved'?'Resolved':'Uniform',
+      values:x.map(k=>{const e=periodic(law,k);return .5/curvature(e,ground(e))})
+    }))
+    const m=series[0].values[4]
+    return {x,xlabel:'Intercell coupling κ',ylabel:'Effective band mass',series,
+      stats:[['Resolved at κ = 1',m.toFixed(5)],['Uniform at κ = 1',series[1].values[4].toFixed(5)],['Resolved D',(.5/m).toFixed(6)]],
+      finding:'Changing the hopping changes the mass continuously. The value close to five at unit coupling depends on that choice.',
+      setup:'At zero momentum (Γ), sum the four bond blocks and compute the lowest band curvature D along x. The effective mass is 1/(2D) in model units.',
+      limit:'This measures how a long-wave envelope spreads. No physical mass unit or particle identity is implied.'}
+  }
+  function prepare(e,seed,u){
+    e.x.fill(0);e.y.fill(0)
+    if(seed==='mode')e.x.set(u)
+    else if(seed==='equal'){
+      for(let i=0;i<e.length;i++)if(i%132<128)e.x[i]=1
+    }else{
+      const q=new Engine({seed:seed==='dark'?'origin':seed})
+      for(const offset of [0,132])e.x.set(q.x,offset)
+      if(seed==='dark')add(e.x,u,-dot(e.x,u))
+    }
+    scale(e.x,1/norm(e.x))
+    e.reference=e.measure()
+    return e
+  }
+  const share=(e,u)=>100*(dot(u,e.x)**2+dot(u,e.y)**2)/e.reference.norm
+  const pct=v=>Math.abs(v)<1e-12?'≈ 0%':v.toPrecision(5)+'%'
+  function follow(seed,desc){
+    const {u}=ground(periodic()),x=Array.from({length:161},(_,i)=>i/20)
+    let drift=0
+    const series=[0,1,2].map(g=>{
+      const e=prepare(periodic('resolved',1,g),seed,u)
+      const values=x.map((t,i)=>{
+        if(i)e.step(.05)
+        const m=e.measure()
+        drift=Math.max(drift,Math.abs(m.norm-1),Math.abs(m.energy-e.reference.energy))
+        return share(e,u)
+      })
+      return {name:'g = '+g,values}
+    })
+    if(!(drift<1e-8))throw Error('Conservation check failed')
+    const peak=Math.max(...series[2].values),start=series[0].values[0],end=series[2].values.at(-1)
+    const finding=seed==='mode'?'The isolated linear eigenmode stays occupied. The vacancy interaction permits leakage into other modes.':
+      seed==='dark'?'After removing the lowest mode from the input, nonlinear evolution can feed some power back into it. The linear control stays orthogonal.':
+      'Linear evolution preserves initial band occupancy. Compare the two vacancy strengths to see how much power the nonlinear term redistributes.'
+    return {x,xlabel:'Model time',ylabel:'Lowest Γ mode · power (%)',series,stats:[['Initial share',pct(start)],['Peak at g = 2',pct(peak)],['Final at g = 2',pct(end)]],
+      finding,setup:desc+' Both sublattices repeat periodically. Total norm is one, κ = 1 and ω = 0. Occupancy uses the fixed linear Γ eigenvector.',
+      limit:'Only spatially periodic inputs at zero momentum are tested. Finite-time transfer gives no evidence of attraction to a permanent mass state.'}
+  }
+  const mass=[{label:'Mass versus coupling',run:sweep},
+    ...[['dark','Orthogonal input','Start with the scalar origins and subtract their projection onto the lowest mode.'],
+        ['origin','Scalar origin','Excite the two scalar origins equally.'],
+        ['equal','Equal tiles','Give all 256 tiles equal real amplitudes, leaving the two origins empty.'],
+        ['pulse','TetB contrast','Repeat the unbiased TetB contrast.'],
+        ['mode','Prepared eigenmode','Prepare the lowest linear Γ eigenvector.']]
+      .map(([id,label,desc])=>({label,run:()=>follow(id,desc)}))]
+  return {mass,periodic,ground,curvature,prepare,share}
+})()
+if(typeof module!=='undefined')module.exports=Mass
+
+</script><script>
+/* Directional response in the open Hadamard cluster. See PROBE.md. */
+const Probe=(()=>{
+  'use strict'
+  const api=typeof module==='undefined'?GFD:require('./engine')
+  const {Engine}=api
+  function prepare(config,source,amplitude,probe,quadrature){
+    const e=new Engine(config)
+    const scalar=e.stride-4
+    e.x.fill(0);e.y.fill(0)
+    e.x[source*e.stride+scalar]=amplitude
+    if(quadrature)e.y[scalar]=probe
+    else e.x[scalar]=probe
+    e.reference=e.measure()
+    e.initial=e.snapshot()
+    return e
+  }
+  // Velocity and second time derivative of the complex field. Each pair
+  // has a real potential, with derivative obtained from its radial speed.
+  function field(e){
+    const {x,y,length:n,config:{g}}=e
+    const [vx,vy,ax,ay]=Array.from({length:4},()=>new Float64Array(n))
+    e.multiply(y,x,vx,vy)
+    for(let i=0;i<n;i++)vy[i]*=-1
+    if(g)for(const [i,j] of e.pairs){
+      const r=Math.sqrt((x[i]**2+y[i]**2+x[j]**2+y[j]**2)/2)
+      const v=g*r/(1-r)
+      vx[i]+=v*y[i];vy[i]-=v*x[i];vx[j]+=v*y[j];vy[j]-=v*x[j]
+    }
+    e.multiply(vy,vx,ax,ay)
+    for(let i=0;i<n;i++)ay[i]*=-1
+    if(g)for(const [i,j] of e.pairs){
+      const r=Math.sqrt((x[i]**2+y[i]**2+x[j]**2+y[j]**2)/2)
+      if(!r)continue // the entire derivative of r*z is zero at z=0
+      const v=g*r/(1-r)
+      const dv=g*(x[i]*vx[i]+y[i]*vy[i]+x[j]*vx[j]+y[j]*vy[j])/(2*r*(1-r)**2)
+      for(const k of [i,j]){
+        ax[k]+=v*vy[k]+dv*y[k]
+        ay[k]-=v*vx[k]+dv*x[k]
+      }
+    }
+    return [x,y,vx,vy,ax,ay]
+  }
+  function combine(plus,minus,scale){
+    return plus.map((a,j)=>a.map((v,i)=>(v-(minus?minus[j][i]:0))*scale))
+  }
+  // The differential response is not generally norm preserving. Differentiate
+  // its normalized first moment twice, retaining the derivatives of the norm.
+  function centroid([x,y,vx,vy,ax,ay],lever,stride){
+    let n=0,dn=0,ddn=0,m=0,dm=0,ddm=0
+    for(let i=0;i<x.length;i++){
+      const r=lever[Math.floor(i/stride)]
+      const w=x[i]**2+y[i]**2,dw=2*(x[i]*vx[i]+y[i]*vy[i])
+      const ddw=2*(vx[i]**2+vy[i]**2+x[i]*ax[i]+y[i]*ay[i])
+      n+=w;dn+=dw;ddn+=ddw
+      m+=r*w;dm+=r*dw;ddm+=r*ddw
+    }
+    const position=m/n,velocity=(dm-position*dn)/n
+    const acceleration=(ddm-position*ddn-2*velocity*dn)/n
+    return {position,velocity,acceleration,norm:n}
+  }
+  function trace({count=17,source=1,g=1,kappa=1,amplitude=1,quadrature=false,eps=1e-5,
+                  duration=1,steps=40,substeps=1}={}){
+    if(![2,5,17].includes(count)||!Number.isInteger(source)||source<1||source>=count||
+       !Number.isFinite(amplitude)||amplitude<=0||amplitude>1||typeof quadrature!=='boolean'||
+       !Number.isFinite(eps)||eps<1e-8||eps>.1||!Number.isFinite(duration)||duration<=0||duration>4||
+       !Number.isInteger(steps)||steps<1||steps>1000||!Number.isInteger(substeps)||substeps<1||substeps>100)
+      throw Error('Invalid source or probe settings')
+    const cfg={mode:'fine',seed:'origin',count,interface:'resolved',g,kappa,omega:0}
+    const launch=(a,b)=>prepare(cfg,source,a,b,quadrature)
+    // The no-source negative branch is exactly the negative of the positive
+    // one by global phase symmetry. No power subtraction is used for D.
+    const plus=launch(amplitude,eps),minus=launch(amplitude,-eps),free=launch(0,eps)
+    const sites=plus.cells.sites,axis=sites[source],distance=Math.hypot(...axis)
+    const lever=sites.map(v=>api.dot(v,axis)/distance)
+    const rows=[]
+    let normDrift=0,energyDrift=0,maxRadius=0
+    for(let j=0;j<=steps;j++){
+      for(const e of [plus,minus,free]){
+        if(j)for(let i=0;i<substeps;i++)e.step(duration/(steps*substeps))
+        const m=e.measure()
+        normDrift=Math.max(normDrift,Math.abs(m.norm/e.reference.norm-1))
+        energyDrift=Math.max(energyDrift,Math.abs(m.energy-e.reference.energy)/Math.max(1,Math.abs(e.reference.energy)))
+        maxRadius=Math.max(maxRadius,m.maxR)
+      }
+      const a=field(plus),b=field(minus)
+      const D=combine(a,b,.5/eps),B=combine(field(free),null,1/eps)
+      const d=centroid(D,lever,plus.stride),base=centroid(B,lever,plus.stride)
+      let norm2=0
+      for(let i=0;i<plus.length;i++)norm2+=(D[0][i]-B[0][i])**2+(D[1][i]-B[1][i])**2
+      rows.push({time:j*duration/steps,shift:d.position-base.position,
+        velocity:d.velocity-base.velocity,accel:d.acceleration-base.acceleration,
+        responseNorm:d.norm,fieldChange:Math.sqrt(norm2),
+        // Contrast in whole-field centroids includes coherent interference.
+        mixed:(centroid(a,lever,plus.stride).position-centroid(b,lever,plus.stride).position)/2})
+    }
+    if(!(normDrift<1e-7&&energyDrift<1e-7&&maxRadius<1)||
+      rows.some(r=>!Object.values(r).every(Number.isFinite)))throw Error('Source–probe accuracy check failed')
+    return {rows,distance,normDrift,energyDrift,maxRadius}
+  }
+  const f=v=>v===0?'0':v.toExponential(3)
+  const peak=(data,key)=>Math.max(...data.rows.map(r=>Math.abs(r[key])))
+  const curve=(data,key,name,scale=1)=>({name,values:data.rows.map(r=>r[key]*scale)})
+  const setup='17 open cells, unit scalar source and a ±10⁻⁵ scalar probe at the central origin. Unit resolved coupling, depth term off.'
+  const limit='Positive points toward the initial source. This centroid measures a change in the probe field. It has no mechanical mass calibration.'
+  function experiment(label,fn){
+    return {label,run:()=>({xlabel:'Model time',...fn()})}
+  }
+  const gravity=[
+    experiment('Linear control',()=>{
+      const data=trace({g:0,quadrature:true})
+      return {
+        x:data.rows.map(r=>r.time),ylabel:'Centroid shift × 10⁶',
+        series:[curve(data,'mixed','Mixed field',1e6),curve(data,'shift','Isolated probe',1e6)],
+        stats:[['Peak mixed shift',f(peak(data,'mixed'))],['Peak probe shift',f(peak(data,'shift'))],['Peak field error',f(peak(data,'fieldChange'))]],
+        finding:'Changing the probe sign moves the combined intensity through interference. Subtracting complex fields first removes the source exactly in the linear model, up to roundoff.',
+        setup:setup+' Source at √3. Probe phase 90°. Vacancy g = 0.',
+        limit:'Mixed shift is half the difference of the two total centroids. The isolated shift compares the probe response with its source-free evolution.'
+      }
+    }),
+    ...[1,5].map(source=>experiment(source===1?'Near source · √3':'Outer source · √8',()=>{
+      const a=trace({source}),b=trace({source,quadrature:true})
+      return {
+        x:a.rows.map(r=>r.time),ylabel:'Probe shift × 10⁶',
+        series:[curve(a,'shift','In phase',1e6),curve(b,'shift','Quarter turn',1e6)],
+        stats:[['Accel at 1 · 0°',f(a.rows.at(-1).accel)],['Accel at 1 · 90°',f(b.rows.at(-1).accel)],['Peak radius',Math.max(a.maxRadius,b.maxRadius).toFixed(4)]],
+        finding:source===1?'The two displacement curves end on the same side. Their accelerations at time 1 have opposite signs, so the response depends on probe phase.':'The outer displacement changes sign during the run. The probe response depends on relative phase and on the open boundary.',
+        setup:setup+' Vacancy g = 1. Source at '+(source===1?'√3':'√8')+'.',
+        limit
+      }
+    })),
+    experiment('Distance scaling',()=>{
+      const a=trace(),b=trace({source:5})
+      const s=a.distance**2/b.distance**2
+      return {
+        x:a.rows.map(r=>r.time),ylabel:'Axial acceleration × 10³',
+        series:[curve(a,'accel','Near',1e3),curve(b,'accel','Outer',1e3),curve(a,'accel','Near × 3/8',1e3*s)],
+        stats:[['Near at 1',f(a.rows.at(-1).accel)],['Outer at 1',f(b.rows.at(-1).accel)],['Scaled near',f(s*a.rows.at(-1).accel)]],
+        finding:'The outer response disagrees with a simple instantaneous inverse-square rescaling of the nearer trace. The source is a freely spreading pulse.',
+        setup:setup+' In phase, vacancy g = 1. Compare √3 and √8.',
+        limit:'Two shells differ in coordination and boundary exposure. This centroid acceleration cannot establish a universal force law.'
+      }
+    })
+  ]
+  return {gravity,trace,field,combine,centroid}
+})()
+if(typeof module!=='undefined')module.exports=Probe
+
+</script><script>
+/* Matched-drive susceptibility at the bottom of the periodic linear band.
+   The source is on site 0. Density forcing is an explicit alternative. */
+const GravityPole=(()=>{
+  'use strict'
+  const node=typeof module!=='undefined'
+  const {Engine,dot}=node?require('./engine'):GFD
+  const mass=node?require('./mass'):Mass
+  function measure(law='resolved'){
+    const lattice=mass.periodic(law),q=mass.ground(lattice),curvature=mass.curvature(lattice,q)
+    const u=q.u.slice(0,132)
+    let contrast
+    const rows=['origin','tile102','transfer','whirl','reverseWhirl'].map(seed=>{
+      const e=new Engine({seed}),norm=e.reference.norm
+      const rho=e.x.map((x,i)=>(x*x+e.y[i]**2)/norm)
+      if(seed==='transfer'){
+        const other=rho.map((_,i)=>i<128?rho[i^64]:0)
+        contrast={A:dot(u,other),B:dot(u,rho)}
+      }
+      return {seed,amplitude:(dot(u,e.x)**2+dot(u,e.y)**2)/(curvature*norm),
+        density:dot(u,rho)**2/curvature}
+    })
+    return {energy:q.E,curvature,rows,contrast}
+  }
+  return {measure}
+})()
+if(typeof module!=='undefined')module.exports=GravityPole
+
+</script><script>
+/* Native signals and separate measurements. No changes to the time integrator. */
+const Selection=(()=>{
+  'use strict'
+  const node=typeof module!=='undefined'
+  const {Engine,loop}=node?require('./engine'):GFD
+  const act=node?require('./action'):Action
+  const probe=node?require('./probe'):Probe
+  const mode=act.recover()
+  const range=(n,fn)=>Array.from({length:n},(_,i)=>fn(i))
+  const sum=r=>r.reduce((s,v)=>s+v,0)
+  const mean=r=>sum(r)/r.length
+  const variance=r=>{const m=mean(r);return mean(r.map(t=>(t-m)**2))}
+  function mixture(p){
+    if(!(p>=0&&p<=1))throw Error('Invalid mode fraction')
+    const e=new Engine({seed:'origin'})
+    e.x.fill(0)
+    const u=Math.sqrt(1-p),v=Math.sqrt(p)
+    for(let i=0;i<64;i++){
+      const k=mode.profile[i]/Math.sqrt(2*mode.size)
+      e.x[i]=k*(u-v);e.x[64+i]=k*(u+v)
+    }
+    e.reference=e.measure();e.initial=e.snapshot()
+    return e
+  }
+  // Only compare to extrema after the centered meter has been integrated.
+  function sweep(n=41){
+    if(!Number.isInteger(n)||n<3||n>201)throw Error('Use 3–201 samples')
+    const T=act.trip(0,32,mode).end
+    return range(n,k=>{
+      const p=k/(n-1),e=mixture(p),power=[],signed=[],speeds=[]
+      for(let j=0;j<48;j++){
+        const m=act.inspect(e)
+        power.push(m.power[0]/m.norm)
+        signed.push(m.signed/m.norm)
+        speeds.push(m.speed)
+        e.step(T/48)
+      }
+      const length=mean(speeds)*T,ac=variance(power)
+      const three=variance([power[0],power[16],power[32]])
+      const swing=Math.max(...power)-Math.min(...power)
+      return {p,ac,three,length,swing,signed:mean(signed),energy:e.reference.energy,
+        efficiency:length>1e-10?ac/length:0,
+        conserved: e.measure().energy-e.reference.energy}
+    })
+  }
+  // For the selected lift of the real Hamiltonian, compare local phase
+  // increments on actual TIME edges. Reject a node or ambiguous half turn.
+  function readLoop(e){
+    if(e.stride!==132)throw Error('Use the resolved cell')
+    const z=i=>e.x[i]**2+e.y[i]**2
+    const m=e.measure(),edges=loop.map((k,j)=>{
+      const i=k+64,l=64+loop[(j+1)%loop.length]
+      const re=e.x[i]*e.x[l]+e.y[i]*e.y[l],im=e.x[i]*e.y[l]-e.y[i]*e.x[l]
+      const delta=Math.atan2(im,re)
+      const ok=Math.min(z(i),z(l))>1e-16*m.norm&&Math.abs(delta)<Math.PI-1e-8
+      return {i,j:l,delta,current:e.current(i,l),ok}
+    })
+    const currents=edges.map(r=>r.current)
+    return {edges,current:sum(currents),node:z(64)/m.norm,
+      winding:edges.every(r=>r.ok)?Math.round(sum(edges.map(r=>r.delta))/(2*Math.PI)):null,
+      min:Math.min(...currents),max:Math.max(...currents),
+      positive:currents.filter(q=>q>1e-12*m.norm).length,negative:currents.filter(q=>q< -1e-12*m.norm).length}
+  }
+  function loopTrace(seed,n=120){
+    const e=new Engine({seed})
+    return range(n+1,j=>{
+      if(j)e.step(1/40)
+      return {time:j/40,...readLoop(e)}
+    })
+  }
+  // Measure two local observables before inverting any constitutive law.
+  function response(m,g=1,sign=-1){
+    if(!(m>=.01&&m<=.8&&g>=.1&&g<=2&&Math.abs(sign)===1))throw Error('Invalid contact trial')
+    function state(strength,eps){
+      const e=new Engine({seed:'origin',g:strength})
+      e.x.fill(0)
+      for(let i=0;i<64;i++){
+        e.x[i]=m*mode.profile[i]*(1+eps)
+        e.x[64+i]=sign*m*mode.profile[i]*(1-eps)
+      }
+      return e
+    }
+    const h=.005
+    function frequency(strength){
+      const e=state(strength,0),j=mode.profile.indexOf(1)
+      e.step(h)
+      return -Math.atan2(e.y[j],e.x[j])/h
+    }
+    function curvature(eps){
+      const e=state(g,eps)
+      const contrast=()=>{const t=e.measure();return (t.power[0]-t.power[1])/t.norm}
+      const start=contrast()
+      e.step(h)
+      const a=contrast()/start
+      e.step(h)
+      return (30-32*a+2*contrast()/start)/(12*h*h)
+    }
+    const omega2=(4*curvature(.0005)-curvature(.001))/3
+    const delta=-2*sign*mode.coupling
+    const x0=(frequency(g)-frequency(0))/g,x1=(omega2/delta-delta)/g
+    return {m,g,sign,omega2,x0,x1,drained:x0/(1+x0),bound:2*x1/(1+2*x1+Math.sqrt(1+4*x1))}
+  }
+  function trial(amplitude=1,g=1,source=1){
+    const series=[false,true].map(quadrature=>{
+      const r=probe.trace({amplitude,quadrature,g,source,steps:16})
+      return r.rows.map(row=>row.accel*r.distance**2/amplitude**2)
+    })
+    return {x:range(17,i=>i/16),series}
+  }
+  // Columns of the transfer operator from the two signed modes. Optimize
+  // the actual power on the neighbour using a Hermitian two by two matrix.
+  function receiver(law='resolved',port=0){
+    const [u,v]=[1,-1].map(sign=>{
+      const e=new Engine({count:2,seed:'origin',interface:law,port})
+      e.x.fill(0)
+      mode.profile.forEach((t,j)=>{
+        e.x[j]=t/Math.sqrt(2*mode.size)
+        e.x[j+64]=sign*e.x[j]
+      })
+      return e
+    })
+    return range(100,j=>{
+      u.step(.1);v.step(.1)
+      let a=0,b=0,re=0,im=0
+      for(let k=132;k<264;k++){
+        a+=u.x[k]**2+u.y[k]**2;b+=v.x[k]**2+v.y[k]**2
+        re+=u.x[k]*v.x[k]+u.y[k]*v.y[k]
+        im+=u.x[k]*v.y[k]-u.y[k]*v.x[k]
+      }
+      const mid=(a+b)/2,h=Math.hypot((b-a)/2,re,im)
+      return {t:(j+1)/10,p:h<1e-13?null:.5+(b-a)/(4*h),
+        phase:Math.hypot(re,im)<1e-13?null:-Math.atan2(im,re),
+        best:mid+h,balanced:mid+Math.hypot(re,im)}
+    })
+  }
+  return {mixture,sweep,readLoop,loopTrace,response,trial,receiver}
+})()
+if(typeof module!=='undefined')module.exports=Selection
+
+</script><script>
+;(()=>{
+  'use strict'
+  const $=id=>document.getElementById(id),ctx=$('face').getContext('2d')
+  const model=Selection,buttons=[...document.querySelectorAll('nav button')]
+  const play=$('play'),clock=$('time'),format=n=>n.toFixed(6)
+  const cases={
+    whirl:['Prepared mode','One persistent turn','A three-phase seed isolates one eigenmode. Power stays fixed while each phase rotates. The dark central tile has zero amplitude.',0],
+    reverseWhirl:['Conjugate mode','The same field powers, reversed','Conjugation reverses every bond current. The central node and the power on every tile stay the same.',0],
+    tile102:['Real pulse · B310','A transient with three turns','A single real amplitude on word 102 develops twelve forward currents from about 7.4763 to 7.6427. This example was found by scanning launch tiles and times.',7.6],
+    tile230:['Real pulse · B123','A large sum can hide reversals','At 2.9 the current sum exceeds the persistent vortex value. Four of the twelve bonds still flow backwards.',2.9],
+    transfer:['Signed Pascal pattern','Exchange without a vortex','The 24 signed tiles move power from one chamber to the other. Each chamber shares one phase up to signs. Missing amplitudes on the loop prevent a winding measurement.',.4]
+  }
+  let seed='whirl',e,running=false,last=0,travel=0
+  const bars=GFD.loop.map((k,j)=>{
+    const slot=document.createElement('span')
+    slot.innerHTML='<i></i><em>'+(j+1)+'</em>'
+    $('bonds').append(slot);return slot.firstChild
+  })
+  const cyan='#78f1d8',orange='#ff996b'
+  // B1 is the top corner, B2 the lower right, B3 the lower left.
+  const project=([x,y,z])=>[300+(z-y)*128,20+(1+x)*221.7025]
+  const line=(a,b,c,w)=>{
+    ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b)
+    ctx.lineWidth=w;ctx.strokeStyle=c;ctx.stroke()
+  }
+  function circle([x,y],r,c){
+    ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=c;ctx.fill()
+  }
+  function draw(){
+    const m=model.readLoop(e),powers=[],points=[]
+    const peak=Math.max(1e-11,Math.abs(m.min),Math.abs(m.max))
+    ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,600,490)
+    ctx.lineCap='round';ctx.lineJoin='round'
+    ctx.textAlign='center';ctx.textBaseline='middle'
+    for(let i=64;i<80;i++){
+      powers[i]=Math.hypot(e.x[i],e.y[i])
+      points[i]=project(e.local.nodes[i].pos)
+    }
+    const amp=Math.max(1e-8,...powers.slice(64))
+    for(let i=64;i<80;i++){
+      const tri=e.local.nodes[i].tri.map(project),p=powers[i]/amp
+      ctx.beginPath();ctx.moveTo(...tri[0]);ctx.lineTo(...tri[1]);ctx.lineTo(...tri[2]);ctx.closePath()
+      ctx.fillStyle='rgb('+(12+23*p)+' '+(31+97*p)+' '+(44+110*p)+')'
+      ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#6394a590';ctx.stroke()
+    }
+    m.edges.forEach(({i,j,current},index)=>{
+      const a=points[i],b=points[j],c=current>=0?cyan:orange,w=Math.abs(current)/peak
+      const bar=bars[index]
+      bar.style.height=49*w+'%';bar.style.top=(50-(current>0?49*w:0))+'%';bar.style.background=c
+      bar.parentNode.title=i+' → '+j+'  '+format(current)
+      if(Math.abs(current)<1e-12){line(a,b,'#7492a0',2);return}
+      line(a,b,'#081723',9);line(a,b,c,2+4*w)
+      const start=current>0?a:b,end=current>0?b:a
+      const dx=end[0]-start[0],dy=end[1]-start[1],d=Math.hypot(dx,dy)
+      const pos=t=>[start[0]+dx*t,start[1]+dy*t],mid=pos(.55)
+      for(const s of [-1,1])line(mid,[mid[0]-(dx*9+dy*s*7)/d,mid[1]-(dy*9-dx*s*7)/d],c,3.4)
+      const mark=pos(.22+.56*((travel*(.5+w)+index/3)%1))
+      circle(mark,3.5,'white')
+    })
+    for(let i=64;i<80;i++){
+      const [x,y]=points[i],r=powers[i]
+      circle([x,y],16,'#071927');circle([x,y],14,'#97bbcc');circle([x,y],12.5,'#0c2639')
+      if(r>1e-8){
+        const end=[x+10*e.x[i]/r,y-10*e.y[i]/r]
+        line([x,y],end,'#f8f7e3',2.7);circle(end,2.6,'#f8f7e3')
+      }else circle([x,y],2.4,'#8499a8')
+    }
+    ctx.font='bold 14px monospace';ctx.fillStyle='#e9ffff'
+    ctx.fillText('01',points[68][0]+31,points[68][1]-10)
+    ctx.fillText('05',points[72][0]+24,points[72][1]+25)
+    ctx.fillText('09',points[76][0]-24,points[76][1]+25)
+    $('wind').textContent=m.winding===null?'—':(m.winding>0?'+':'')+m.winding
+    $('forward').textContent=m.positive+' / 12'
+    $('current').textContent=m.current.toFixed(5)
+    $('state').textContent=m.positive===12?'All forward':m.negative===12?'All reversed':m.positive+m.negative?'Mixed flow':'No loop flow'
+    $('tv').textContent=e.time.toFixed(3)
+    clock.value=e.time
+    $('detail').textContent=m.negative+' reverse bonds. Central power fraction '+format(m.node)+'. '+(m.winding===null?'Winding undefined.':'Smallest signed current '+format(m.min)+'.')
+  }
+  function run(on){running=on;play.textContent=on?'Pause':'Play'}
+  function seek(t){
+    run(false);e=new GFD.Engine({seed});e.step(t);draw()
+  }
+  function select(k){
+    seed=k
+    buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.seed===k))
+    const [label,title,note,t]=cases[k]
+    $('case').textContent=label;$('heading').textContent=title;$('summary').textContent=note
+    $('event').hidden=!k.startsWith('tile')
+    $('speed').value=k.startsWith('tile')?'0.04':'0.35'
+    seek(t)
+    run(k.toLowerCase().includes('whirl')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  }
+  function animate(t){
+    const dt=Math.min(.06,(t-last)/1000);last=t
+    if(running&&!document.hidden){
+      const h=Math.min(10-e.time,dt*+$('speed').value)
+      if(h>0)e.step(h)
+      if(e.time>=10)run(false)
+      travel+=dt
+      draw()
+    }
+    requestAnimationFrame(animate)
+  }
+  for(const b of buttons)b.onclick=()=>select(b.dataset.seed)
+  play.onclick=()=>{if(e.time>=10)seek(0);run(!running)}
+  $('event').onclick=()=>seek(cases[seed][3])
+  clock.oninput=()=>seek(+clock.value)
+  $('start').onclick=()=>seek(0)
+  function table(id,rows){
+    $(id).innerHTML=rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
+  }
+  const sweep=model.sweep(101)
+  $('p').oninput=()=>{
+    const {p,ac,length,three,swing}=sweep[+$('p').value]
+    $('pv').textContent=Math.round(100*p)+'%'
+    table('meter',[['8 × variance · 48 samples',format(8*ac)],['8 × variance · 3 samples',format(8*three)],
+      ['Measured swing squared',format(swing*swing)],['Length / swing²',swing>1e-8?format(length/swing**2):'Undefined'],
+      ['Mean received · long time',((1-9*p/13)*50).toFixed(3)+'%']])
+    $('meterNote').textContent='The isolated meter favours 50% odd. The exact long-time mean on the connected pair favours 0% odd. Neither experiment changes the initial mixture by optimization.'
+  }
+  $('amp').oninput=()=>{
+    const m=+$('amp').value/100,r=model.response(m)
+    $('av').textContent=m.toFixed(2)
+    table('response',[['Phase shift',format(r.x0),format(r.drained)],['Stiffness',format(r.x1),format(r.bound)]])
+    $('curv').textContent='Squared frequency '+format(r.omega2)+' at g = 1. '+(r.omega2<0?'Small imbalances grow initially.':'Small imbalances oscillate in the linearized model.')
+  }
+  $('law').onchange=()=>{
+    const r=GravityPole.measure($('law').value),labels=['Scalar origin','Word 102','Signed exchange','Vortex +','Vortex −']
+    table('pole',r.rows.map((q,j)=>[labels[j],format(q.amplitude),format(q.density)]))
+    $('edge').textContent='Lowest energy '+format(r.energy)+' with curvature '+format(r.curvature)+'.'
+  }
+  $('probe').onclick=()=>{
+    run(false);$('probe').disabled=true;$('wait').textContent='Measuring two probe phases…'
+    setTimeout(()=>{
+      try{
+        const {x,series}=model.trial()
+        table('trial',[4,8,12,16].map(i=>[x[i].toFixed(2),...series.map(r=>format(r[i]))]))
+        $('gt').hidden=false
+        $('wait').textContent=series[0].at(-1)*series[1].at(-1)<0?'The sign changes with phase at time 1. A universal positive G fails this test.':'Check the measured signs below.'
+      }catch(err){$('wait').textContent=err.message}finally{$('probe').disabled=false}
+    },60)
+  }
+  select('whirl');$('p').oninput();$('amp').oninput();$('law').onchange()
+  requestAnimationFrame(animate)
+})()
+
+</script>
+</body></html>

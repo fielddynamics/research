@@ -1,0 +1,98 @@
+{
+  "native-base": {
+    "normError": 9.325873406851315e-14,
+    "energyError": 1.4440004747484636e-10,
+    "peakCycle": 0.0,
+    "peakCore": 1.3281254458996228,
+    "peakDark": 0.0,
+    "peakDrive": 10.563243057430768,
+    "meanCycle": 0.0,
+    "windingCount": 2605,
+    "cycleCount": 0,
+    "peakTimeLoop": 5.9396931817445875e-15
+  },
+  "native-off": {
+    "normError": 1.1013412404281553e-13,
+    "energyError": 3.563165051900796e-08,
+    "peakCycle": 0.0,
+    "peakCore": 0.3382513869276331,
+    "peakDark": 0.0,
+    "peakDrive": 5.999999999999999,
+    "meanCycle": 0.0,
+    "windingCount": 7746,
+    "cycleCount": 0,
+    "peakTimeLoop": 4.4162590251417555e-14
+  },
+  "lift-base": {
+    "normError": 9.059419880941277e-14,
+    "energyError": 1.4441425832956156e-10,
+    "peakCycle": 0.0,
+    "peakCore": 1.328125445899631,
+    "peakDark": 1.6483780111072382e-29,
+    "peakDrive": 10.563243057430778,
+    "meanCycle": 0.0,
+    "windingCount": 2605,
+    "cycleCount": 0,
+    "peakTimeLoop": 6.422813669804128e-15
+  },
+  "lift-off": {
+    "normError": 7.993605777301127e-14,
+    "energyError": 3.5631611439157496e-08,
+    "peakCycle": 0.0,
+    "peakCore": 0.3382513869276327,
+    "peakDark": 1.1693435625256777e-29,
+    "peakDrive": 5.999999999999999,
+    "meanCycle": 0.0,
+    "windingCount": 7746,
+    "cycleCount": 0,
+    "peakTimeLoop": 2.2766510898719616e-14
+  },
+  "oct-base": {
+    "normError": 1.3145040611561853e-13,
+    "energyError": 3.3728042581060436e-10,
+    "peakCycle": 2.636473806604097e-15,
+    "peakCore": 1.467083540262624,
+    "peakDark": 8.188668185229265e-30,
+    "peakDrive": 10.840781688908192,
+    "meanCycle": 6.057655026717999e-16,
+    "windingCount": 2315,
+    "cycleCount": 0,
+    "peakTimeLoop": 8.76902717106276e-15
+  },
+  "oct-off": {
+    "normError": 7.105427357601002e-14,
+    "energyError": 1.4303344286759057e-08,
+    "peakCycle": 0.13937297731411738,
+    "peakCore": 0.47673397060468836,
+    "peakDark": 1.1540400930949213e-29,
+    "peakDrive": 5.999999999999999,
+    "meanCycle": 0.018365240065269076,
+    "windingCount": 7828,
+    "cycleCount": 7999,
+    "peakTimeLoop": 2.3115190317390955e-14
+  },
+  "corner-base": {
+    "normError": 1.3500311979441904e-13,
+    "energyError": 3.3729463666531956e-10,
+    "peakCycle": 2.305733991782105e-15,
+    "peakCore": 1.4670835402626206,
+    "peakDark": 4.271542216989794e-30,
+    "peakDrive": 10.840781688908184,
+    "meanCycle": 6.677831884996534e-16,
+    "windingCount": 2315,
+    "cycleCount": 0,
+    "peakTimeLoop": 1.0935696792557792e-14
+  },
+  "corner-off": {
+    "normError": 5.684341886080802e-14,
+    "energyError": 1.0128919925023183e-09,
+    "peakCycle": 0.10445998853466902,
+    "peakCore": 0.3875546476769832,
+    "peakDark": 0.323786109680671,
+    "peakDrive": 7.999999999999998,
+    "meanCycle": 0.02602521656312556,
+    "windingCount": 7718,
+    "cycleCount": 7999,
+    "peakTimeLoop": 3.346281585159261e-14
+  }
+}

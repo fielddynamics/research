@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GFD · Recursive children and gravity</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4eb;color:#14343a;font:16px/1.48 system-ui,sans-serif;margin:0}
+main{max-width:1170px;margin:auto;padding:28px 28px 55px}
+header,small,.tag{font:600 12px/1.42 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.095em;color:#10695f}
+header,.between,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+header{border-bottom:1px solid #b6c9c0;padding-bottom:14px}
+h1,h2,h3{font:normal clamp(36px,4.6vw,62px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:22px 0 10px}
+h2{font-size:32px}h3{font-size:27px;margin:10px 0}
+p{margin:9px 0;color:#425a60}p.lead{font-size:18px;margin:10px 0 23px;max-width:930px}
+.dark{background:#102f38;color:#f6f4eb;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1.65fr 1fr}
+section,aside,article{padding:23px 26px;min-width:0}aside{background:#193e47;display:flex;flex-direction:column;justify-content:center}
+.dark p{color:#d1e1de;font-size:15px}.dark small{color:#92e3cd}.dark h3{margin:0}
+button,select{font:600 14px system-ui,sans-serif;color:#17434a;background:transparent;border:1px solid #a9beb6;padding:9px 13px;border-radius:8px;cursor:pointer;max-width:100%}
+button:hover,button[aria-pressed=true]{color:white;background:#116b63;border-color:#116b63}
+.dark button,.dark select{border-color:#759397;color:white;background:#163740}.dark button:hover{background:#205a60}
+svg{display:block;width:100%;overflow:visible}input{accent-color:#84ebc6;min-width:70px;flex:1}
+output,b,.value{font:600 15px/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.value{font-size:32px;color:#ffcd88}.meter{height:6px;background:#40606a;border-radius:4px;overflow:hidden;margin:6px 0 16px}
+.meter i{display:block;height:100%;background:#83ddc3}.meter.gold i{background:#ffcd88}
+nav{justify-content:flex-start;margin:16px 0 12px}
+article{background:#fffef8;border:1px solid #c7d3cb;border-radius:14px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+td,th{border-bottom:1px solid #dce4da;padding:7px 4px}th{color:#36645d;font-size:13px}td+td,th+th{text-align:right;font-variant-numeric:tabular-nums}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.cells div{background:#d9efe8;padding:7px 2px;text-align:center;border-radius:6px;color:#165448}
+.cells .hit{background:#fbe5bf;color:#79430b}
+.cells span{display:block;font-size:13px}footer{font-size:14px;color:#485d5d;margin:20px 0}
+@media(max-width:820px){.dark,article{grid-template-columns:1fr}main{padding:18px 13px}article,section,aside{padding:19px 15px}article{gap:13px}p.lead{font-size:16px}.dark h3{font-size:23px}nav{gap:6px}button,select{padding:8px 9px}header,small{font-size:11px}td,th{font-size:12px}.cells span{font-size:11px}}
+</style>
+<main>
+<header><span>GFD &nbsp; / &nbsp; Field Lab</span><span>Study 24 &nbsp; · &nbsp; 132 amplitudes per cell</span></header>
+<h1>Can a child vortex generate gravity?</h1>
+<p class="lead">Unequal children sustain a rotating current in isolation. Connect neighboring cubes or launch four signed Pascal inputs to see how much of the same rotating state survives.</p>
+<div class="dark">
+<section>
+<div class="between"><h3>Core circulation</h3><select id="mode" aria-label="Initial state"></select></div>
+<p>Four directed currents summed around the square, per unit launch power</p>
+<svg id="plot" role="img" aria-label="Normalized square current against model time"></svg>
+<div class="controls"><button id="play">Play</button><input aria-label="Model time" id="time" type="range" min="0" max="240" value="165"><output id="readout"></output><button id="reset">8.25</button></div>
+</section>
+<aside>
+<small>Signed current at the center</small><div class="value" id="net"></div>
+<div class="between"><span>Power at center</span><b id="root"></b></div>
+<div class="meter"><i id="rootbar"></i></div>
+<div class="between"><span>Both windings at center</span><b id="both"></b></div>
+<div class="meter gold"><i id="pairbar"></i></div>
+<p id="caption"></p>
+</aside></div>
+<h2>Six tests of the mechanism</h2>
+<nav id="tabs" aria-label="Choose an experiment"></nav>
+<article><div id="result"></div><div id="detail"></div></article>
+<footer>Recorded native dynamics in dimensionless model units. Each bar uses total launch power. The two winding projections are orthogonal. Times in the six tests are independent of the playback above. The engine has no imposed gravitational potential.</footer>
+</main>
+<script src="child24_data.js"></script>
+<script src="team24_data.js"></script>
+<script src="child24_view.js"></script>
+</html>

@@ -1,0 +1,636 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GFD 20 · What stays in the receiver?</title><style>
+body{color:#1b353c;background:#faf9f3;font:17px/1.6 system-ui,sans-serif;margin:0 auto;width:91%;max-width:890px;padding:35px 0}section{padding:18px 0 32px}h1,h2,h3{font:normal 2.7em/1.13 Georgia,serif;letter-spacing:-.025em;margin:30px 0 16px}h2{font-size:2em;margin-top:1.6em}h3{font-size:1.55em}a{color:#14665d;text-underline-offset:3px}pre{overflow:auto;background:#e9efea;border-left:3px solid #227267;padding:17px;font-size:15px}code{overflow-wrap:anywhere}table{font-size:15px;border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{text-align:left;padding:8px;border-bottom:1px solid #cad2c9}th{background:#e5ede8}nav{display:flex;gap:14px;flex-wrap:wrap}nav a,small{font-weight:600;font-size:13px;color:#14665d}small{letter-spacing:.12em}section+section{border-top:1px solid #b3c5bd}math[display=inline]{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}math[display=block]{display:block;overflow-x:auto} @media(max-width:600px){body{font-size:16px}h1{font-size:2.1em}h2{font-size:1.7em}}@media print{section+section{page-break-before:always}nav{display:none}pre{white-space:pre-wrap}}
+</style><nav><a href="#HOLD20">Record retention</a></nav><section id="HOLD20"><small>GFD 20 &nbsp; / &nbsp; RECORD RETENTION</small><h1 id="what-stays-in-the-receiver">What stays in the receiver?</h1>
+<p><strong>A cell can retain a readable distinction after the
+surrounding field is removed.</strong> Two adjacent senders each
+contributed one bit. A fixed local measurement of their agreement worked
+through 32 time units after clearing on both 41 and 83 cells, with
+synchronized launches. The receiver lost most of its power on the larger
+graph. Deliberately changing the launch phase could spoil the
+measurement.</p>
+<p><strong>The exterior clocks disagree.</strong> Two messages stored
+equal power and energy yet produced different clock shifts at a fixed
+neighbor. Two probes there shifted in opposite directions. These timings
+do not establish a common gravitational time rate.</p>
+<p>Open <strong>GFD-Retention.html</strong> for the interactive
+analysis. Begin with the one-sender experiment and compare the three
+continuations at elapsed time 4. Switch to two senders. In section 02
+set their relative phase to 90 degrees. In section 05 compare the green
+rows. The full lab adds eight cases under <strong>Experiments → Record
+retention</strong>.</p>
+<h2 id="what-counts-as-a-record">1. What counts as a record?</h2>
+<p>Study 19 showed that two paths can deliver a message to cell 21 on a
+diamond lattice. The <a
+href="https://github.com/fielddynamics/research/blob/main/FIELD_CLOSURE_AND_SNAPSHOT_ACCOUNTING.md">snapshot
+proposal</a> raises a further question. Can this cell carry the
+information forward by itself? We distinguish three experiments.</p>
+<ul>
+<li><strong>Readability</strong> asks whether distinct messages produce
+distinct local observations at the same time.</li>
+<li><strong>Retention</strong> asks whether they remain distinguishable
+after the rest of the field has been cleared. We also compare readings
+at different, unknown times.</li>
+<li><strong>A fixed read</strong> asks whether the receiver can answer a
+particular question without a library of time-dependent states.</li>
+</ul>
+<p>The native Hamiltonian has no registration gate. We take time 8 as
+the capture point because it is the end of the previous study's
+observation window. At that time the exterior still drives the receiver.
+The mean norm of the external forcing on the 83-cell receiver is 0.06534
+for one sender and 0.39610 for two. The test intervenes explicitly to
+separate ongoing input from local retention.</p>
+<h2 id="two-preparations-and-three-continuations">2. Two preparations
+and three continuations</h2>
+<p>Each chamber has 16 subchannels on four faces. Both chambers plus
+four Field Origin components give 132 complex coordinates per cell. The
+<a
+href="https://github.com/fielddynamics/research/tree/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/pascal-synthesis">I
+Ching and Yang Hui mapping</a> pairs trigram bits into three digits
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">c,u,k</annotation></semantics></math>.
+With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>c</mi><mo>⊕</mo><mi>u</mi><mo>⊕</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">f=c\oplus u\oplus k</annotation></semantics></math>,
+the alternating orientation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>χ</mi><mo>=</mo><msub><mi>ε</mi><mrow><mi>c</mi><mi>u</mi><mi>k</mi><mi>f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\chi=\varepsilon_{cukf}</annotation></semantics></math>
+selects the 24 distinct triples of multiplicity 105. Opposite contacts
+and four-child cancellations survive a sign choice depending only on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>.</p>
+<p>The runs use unit hopping, unit contact strength, zero depth penalty
+and the existing resolved interfaces. Each begins with total power 6.
+Units are dimensionless.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Preparation in chamber B</th>
+<th style="text-align: right;">Messages</th>
+<th style="text-align: right;">Total launch energy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cell 0, three bonds away</td>
+<td>The previous three-bit launch at amplitude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">21.27106</td>
+</tr>
+<tr class="even">
+<td>Cells 6 and 9, one bond away</td>
+<td>Two independently selected bits at amplitude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msqrt><mn>8</mn></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt8</annotation></semantics></math>
+on each sender</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">19.94028</td>
+</tr>
+</tbody>
+</table>
+<p>The rightmost bit changes the sign of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c=0</annotation></semantics></math>
+group at site 6. The leftmost bit changes the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math>
+group at site 9. The senders share a phase unless indicated otherwise.
+Power, contact occupancy and energy are matched across messages
+<strong>within</strong> each preparation. Distance, per-contact loading
+and energy differ between preparations. No comparison between these two
+sets isolates a cost per bit.</p>
+<p>At capture write the state as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x+y</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+is the 132-component receiver field embedded in the full lattice and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+is the rest. Evolve each of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x+y</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+alone and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+alone with unchanged couplings. Clearing all other cells once leaves the
+receiver free to emit and reabsorb waves. Clearing the receiver leaves
+the surrounding field free to refill it. These are counterfactual
+initial conditions. No energy is continually removed in these three
+runs.</p>
+<h2 id="does-the-original-three-bit-result-survive">3. Does the original
+three-bit result survive?</h2>
+<p>For a local read
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>,
+use all 128 tile amplitudes, the 32 normalized parent sums, or the eight
+face sums. Each coarse step sums four entries and divides by two. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>a</mi></msub><mo>=</mo><mi>L</mi><msub><mi>z</mi><mi>a</mi></msub><mi>/</mi><msqrt><mn>6</mn></msqrt></mrow><annotation encoding="application/x-tex">q_a=Lz_a/\sqrt6</annotation></semantics></math>,
+define the separation</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>min</mo><mrow><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow></munder><munder><mo>min</mo><mi>ϕ</mi></munder><mo stretchy="false" form="postfix">∥</mo><msub><mi>q</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>ϕ</mi></mrow></msup><msub><mi>q</mi><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">∥</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D(t)=\min_{a&lt;b}\min_\phi\|q_a(t)-e^{i\phi}q_b(t)\|.
+</annotation></semantics></math></p>
+<p>The bound for a guaranteed read with absolute error
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&gt;</mo><mn>2</mn><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">D&gt;2\epsilon</annotation></semantics></math>,
+since two balls of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math>
+otherwise intersect after phase alignment. The default
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>=</mo><mn>0.005</mn></mrow><annotation encoding="application/x-tex">\epsilon=0.005</annotation></semantics></math>
+measures 0.5% of the original field norm, regardless of how little
+reaches the receiver. Changing that assumption changes the recovery
+interval.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Three-bit run</th>
+<th style="text-align: right;">Child separation at capture</th>
+<th style="text-align: right;">First miss after clearing exterior</th>
+<th style="text-align: right;">First success after clearing
+receiver</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>41 cells</td>
+<td style="text-align: right;">0.01451</td>
+<td style="text-align: right;">5.50</td>
+<td style="text-align: right;">1.60</td>
+</tr>
+<tr class="even">
+<td>83 cells</td>
+<td style="text-align: right;">0.01325</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;">1.65</td>
+</tr>
+</tbody>
+</table>
+<p>These are elapsed times on a grid spaced by 0.05. At elapsed time 8
+on the larger lattice the complete field gives a separation of 0.03922,
+the receiver alone 0.00643, and the exterior alone 0.03855. The original
+signal remains available in the surroundings. A successful late read in
+the connected system is insufficient evidence for autonomous
+storage.</p>
+<h2 id="two-independent-inputs-leave-a-longer-trace">4. Two independent
+inputs leave a longer trace</h2>
+<p>For two synchronized senders the local child and parent reads both
+remain distinguishable at every tested time over the first eight units
+after removal of the exterior. The coarsest face read loses information.
+The next table compares <strong>different possible read times</strong>
+for each candidate message. It minimizes over both times on the sampling
+grid as well as over phase and messages.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Lattice and elapsed window</th>
+<th style="text-align: right;">Child minimum</th>
+<th style="text-align: right;">Parent minimum</th>
+<th style="text-align: right;">Face minimum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>41 cells, 0–8</td>
+<td style="text-align: right;">0.16888</td>
+<td style="text-align: right;">0.04347</td>
+<td style="text-align: right;">0.00130</td>
+</tr>
+<tr class="even">
+<td>83 cells, 0–8</td>
+<td style="text-align: right;">0.12819</td>
+<td style="text-align: right;">0.01778</td>
+<td style="text-align: right;">0.000012</td>
+</tr>
+<tr class="odd">
+<td>41 cells, 0–32</td>
+<td style="text-align: right;">0.11153</td>
+<td style="text-align: right;">0.01267</td>
+<td style="text-align: right;">0.000048</td>
+</tr>
+<tr class="even">
+<td>83 cells, 0–32</td>
+<td style="text-align: right;">0.08120</td>
+<td style="text-align: right;">0.00867</td>
+<td style="text-align: right;">0.000012</td>
+</tr>
+</tbody>
+</table>
+<p>On 83 cells, mean receiver power drops from 0.74462 to 0.07285 over
+32 elapsed units. On 41 cells it drops from 0.92873 to 0.19555. These
+differences show sensitivity to the boundary. Outgoing fields can
+return. No irreversible settling or permanent retention is
+established.</p>
+<p>The time-unknown comparison uses the entire bank of simulated
+trajectories. A nearest-template decoder trained only on the four
+capture states already loses its 0.5% worst-case margin at elapsed time
+0.50 on 83 cells and makes a clean-input error by 0.60. The field
+carries information while its representation changes.</p>
+<h3 id="between-samples">Between samples</h3>
+<p>Power conservation gives a useful interpolation bound for the
+receiver-only run. For total power
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">P&lt;2</annotation></semantics></math>
+after removal, every contact radius obeys
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≤</mo><msub><mi>r</mi><mo>*</mo></msub><mo>=</mo><msqrt><mrow><mi>P</mi><mi>/</mi><mn>2</mn></mrow></msqrt><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r\le r_*=\sqrt{P/2}&lt;1</annotation></semantics></math>.
+With the Hermitian linear operator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>,
+the normalized read speed is bounded by</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mrow><mo stretchy="false" form="postfix">∥</mo><msup><mi>H</mi><mn>2</mn></msup><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub></mrow></msqrt><mo>+</mo><mfrac><msub><mi>r</mi><mo>*</mo></msub><mrow><mn>1</mn><mo>−</mo><msub><mi>r</mi><mo>*</mo></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msqrt><mrow><mi>P</mi><mi>/</mi><mn>6</mn></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+V=\left(\sqrt{\|H^2\|_\infty}+\frac{r_*}{1-r_*}\right)\sqrt{P/6}.
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mo>⋅</mo><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub></mrow><annotation encoding="application/x-tex">\|\cdot\|_\infty</annotation></semantics></math>
+is the maximum absolute row sum. Every read used here has operator norm
+at most one. Each of two arbitrary times lies within half a sampling
+step of a grid point. Thus the off-grid distance is at least the grid
+minimum minus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">V\Delta t</annotation></semantics></math>.
+This inequality is analytic. Its numerical use depends on the accuracy
+of the computed samples.</p>
+<p>With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\Delta t=0.01</annotation></semantics></math>
+through elapsed time 8, the conservative lower estimates are
+<strong>0.09157</strong> on 41 cells and <strong>0.06583</strong> on 83.
+Both exceed the default threshold 0.010. Tighter integration changed the
+sampled coordinates by less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.3\times10^{-8}</annotation></semantics></math>.
+This comparison is a numerical check, without a formally certified
+integration error bound.</p>
+<h2 id="an-agreement-bit-from-a-local-symmetry">5. An agreement bit from
+a local symmetry</h2>
+<p>Reflect the tetrahedral labels by swapping 0 and 1, permuting all
+tile digits together. This operation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+interchanges sites 6 and 9 and fixes site 21. The alternating Pascal
+sign changes under the odd permutation. With the same incoming phase,
+symmetry of the equations gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>x</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><msub><mi>x</mi><mrow><mi>b</mi><mi>a</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+Sx_{ab}(t)=-x_{ba}(t)
+</annotation></semantics></math></p>
+<p>at cell 21, including after the exterior is cleared. On the Origin
+one transforms the three polar components and keeps the scalar. The
+measurement uses just the 128 tiles. Read the amplitude of the
+reflection-even part</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mo>+</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">∥</mo><mfrac><mrow><mi>I</mi><mo>+</mo><mi>S</mi></mrow><mn>2</mn></mfrac><mspace width="0.167em"></mspace><msub><mi>x</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msub><mo stretchy="true" form="postfix">∥</mo></mrow><mi>/</mi><msqrt><mn>6</mn></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_+(x)=\left\|\frac{I+S}{2}\,x_{\mathrm{tiles}}\right\|/\sqrt6 .
+</annotation></semantics></math></p>
+<p>Equal bits force
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mo>+</mo></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A_+=0</annotation></semantics></math>
+exactly, throughout regular evolution. The size of the unequal response
+needs testing. In the 83-cell run both unequal inputs give 0.13037 at
+capture. Their minimum over the next 32 sampled units is 0.06539. On 41
+cells it is 0.08508. Calling amplitudes above 0.05 “different” reads the
+parity of the two bits without knowing the time. This threshold was
+selected from the in-phase data. It recovers one relation between the
+bits. Identifying each bit separately requires additional
+information.</p>
+<p>On the finer grid through elapsed time 8 the single-read
+interpolation penalty
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>Δ</mi><mi>t</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">V\Delta t/2</annotation></semantics></math>
+gives lower estimates of 0.08371 and 0.06348 respectively for the 41-
+and 83-cell unequal responses. There is margin for the default 0.005
+norm error.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Relative phase, 83 cells</th>
+<th style="text-align: right;">00</th>
+<th style="text-align: right;">01</th>
+<th style="text-align: right;">10</th>
+<th style="text-align: right;">11</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0°</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.13037</td>
+<td style="text-align: right;">0.13037</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>15°</td>
+<td style="text-align: right;">0.03283</td>
+<td style="text-align: right;">0.12869</td>
+<td style="text-align: right;">0.13446</td>
+<td style="text-align: right;">0.02946</td>
+</tr>
+<tr class="odd">
+<td>45°</td>
+<td style="text-align: right;">0.09471</td>
+<td style="text-align: right;">0.13322</td>
+<td style="text-align: right;">0.14769</td>
+<td style="text-align: right;">0.08625</td>
+</tr>
+<tr class="even">
+<td>90°</td>
+<td style="text-align: right;">0.16894</td>
+<td style="text-align: right;">0.15435</td>
+<td style="text-align: right;">0.17111</td>
+<td style="text-align: right;">0.15910</td>
+</tr>
+<tr class="odd">
+<td>180°</td>
+<td style="text-align: right;">0.23330</td>
+<td style="text-align: right;">0.19081</td>
+<td style="text-align: right;">0.19081</td>
+<td style="text-align: right;">0.22550</td>
+</tr>
+</tbody>
+</table>
+<p>A common launch phase is essential to the proof. At 90° the four
+capture values overlap in ordering. A fixed scalar threshold cannot
+separate equality from inequality there.</p>
+<h3 id="how-much-of-this-requires-the-nonlinear-law">How much of this
+requires the nonlinear law?</h3>
+<p>With the contact strength set to zero, the equal-bit response still
+vanishes and the unequal capture response is 0.14245. Symmetry and
+linear superposition already suffice for this particular read. To
+isolate interaction, compare the four coherent receiver trajectories in
+a common phase convention using</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><msub><mi>x</mi><mn>00</mn></msub><mo>−</mo><msub><mi>x</mi><mn>01</mn></msub><mo>−</mo><msub><mi>x</mi><mn>10</mn></msub><mo>+</mo><msub><mi>x</mi><mn>11</mn></msub><mo stretchy="false" form="postfix">∥</mo><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><msqrt><mn>6</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M(t)=\|x_{00}-x_{01}-x_{10}+x_{11}\|/(4\sqrt6).
+</annotation></semantics></math></p>
+<p>Any sum of independent single-input responses cancels. The largest
+measured value during the write is 0.013934 with the native force and
+about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5\times10^{-16}</annotation></semantics></math>
+in the linear control. This is a four-run diagnostic of a joint
+nonlinear response. A local observer has no access to the other three
+counterfactual launches.</p>
+<h3 id="is-the-contact-force-needed-to-retain-the-agreement-bit">Is the
+contact force needed to retain the agreement bit?</h3>
+<p>A second control keeps the <strong>same nonlinear capture</strong>
+and switches off the contact force only after removing the exterior. The
+linear evolution is computed independently by sparse matrix
+exponentiation on 83 cells.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Release law</th>
+<th style="text-align: right;">Largest equal-bit amplitude</th>
+<th style="text-align: right;">Smallest unequal-bit amplitude</th>
+<th style="text-align: right;">Child separation, unknown sample
+time</th>
+<th style="text-align: right;">Mean final receiver power</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Native</td>
+<td style="text-align: right;">Below 0.000001</td>
+<td style="text-align: right;">0.06539</td>
+<td style="text-align: right;">0.08120</td>
+<td style="text-align: right;">0.07285</td>
+</tr>
+<tr class="even">
+<td>Linear</td>
+<td style="text-align: right;">Below 0.000001</td>
+<td style="text-align: right;">0.06273</td>
+<td style="text-align: right;">0.08282</td>
+<td style="text-align: right;">0.08395</td>
+</tr>
+</tbody>
+</table>
+<p>Both pass the 0.05 agreement threshold at every sample through
+elapsed time 32. The contact force is unnecessary for this finite
+retention result under the tested preparation. Changing the Hamiltonian
+changes the conserved energy, so this is a mechanism check at fixed
+initial field and power.</p>
+<h2 id="recursive-accounting-and-energy">6. Recursive accounting and
+energy</h2>
+<p>For contact radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>r</mi><mi>p</mi><mn>2</mn></msubsup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">r_p^2=(|z_i|^2+|z_j|^2)/2</annotation></semantics></math>,
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>r</mi><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">F(r)=-\ln(1-r)-r-r^2/2</annotation></semantics></math>.
+The conserved total energy is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mo>†</mo></msup><mi>H</mi><mi>z</mi><mo>+</mo><mn>4</mn><msub><mo>∑</mo><mi>p</mi></msub><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>r</mi><mi>p</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z^\dagger H z+4\sum_p F(r_p)</annotation></semantics></math>.
+Since all contacts are internal to one cell, removing the exterior
+changes the energy exactly as follows.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>2</mn><mo>Re</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mo>†</mo></msup><mi>H</mi><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E(x+y)=E(x)+E(y)+2\operatorname{Re}(x^\dagger H y).
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E(x)</annotation></semantics></math>
+means the energy left when only the receiver is kept. The local energy
+before clearing, with shared bonds split equally, is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mo>Re</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mo>†</mo></msup><mi>H</mi><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E(x)+\operatorname{Re}(x^\dagger H y)</annotation></semantics></math>.
+The inward power flux is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>Im</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mo>†</mo></msup><mi>H</mi><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2\operatorname{Im}(x^\dagger H y)</annotation></semantics></math>.
+A numerical derivative of receiver power checks the flux sign and
+magnitude. Energy removed by an external operation depends on the bonds.
+It is not an intrinsic price of registering a bit.</p>
+<p>Take the four receiver states from the 83-cell two-sender run. Invert
+their geometry to center the odd receiver in a fresh even lattice,
+swapping chambers and reversing the polar Origin. Evolve for two units
+and clear every site except the center. Repeat eight times. No amplitude
+renormalization occurs.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Round</th>
+<th style="text-align: right;">Mean power</th>
+<th style="text-align: right;">Mean internal energy</th>
+<th style="text-align: right;">Contact contribution</th>
+<th style="text-align: right;">Child separation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.744622</td>
+<td style="text-align: right;">1.476213</td>
+<td style="text-align: right;">0.054522</td>
+<td style="text-align: right;">0.200740</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.574174</td>
+<td style="text-align: right;">1.139595</td>
+<td style="text-align: right;">0.038323</td>
+<td style="text-align: right;">0.181496</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.464517</td>
+<td style="text-align: right;">0.981776</td>
+<td style="text-align: right;">0.025156</td>
+<td style="text-align: right;">0.167540</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.322167</td>
+<td style="text-align: right;">0.768466</td>
+<td style="text-align: right;">0.013624</td>
+<td style="text-align: right;">0.145588</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.154574</td>
+<td style="text-align: right;">0.411992</td>
+<td style="text-align: right;">0.003093</td>
+<td style="text-align: right;">0.112428</td>
+</tr>
+</tbody>
+</table>
+<p>The 17-cell run retains 20.76% of its initial mean power after eight
+interventions. The 41-cell control gives final power 0.154574 to six
+decimals. With the linear law on 17 cells, final power is 0.151056.
+Repeated removal of outgoing waves suffices to cause loss even in the
+linear system. No result here implies a thermodynamic dissipation
+law.</p>
+<h3 id="can-the-record-remain-confined-to-one-cell">Can the record
+remain confined to one cell?</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>0</mn></msub><annotation encoding="application/x-tex">H_0</annotation></semantics></math>
+be the isolated linear cell matrix and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+its map to the four attached neighbors. A solution supported entirely in
+that cell at all times must satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><mi>t</mi><msub><mi>H</mi><mn>0</mn></msub></mrow></msup><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Ke^{-itH_0}x=0</annotation></semantics></math>.
+Differentiating gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><msubsup><mi>H</mi><mn>0</mn><mi>j</mi></msubsup><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">KH_0^j x=0</annotation></semantics></math>.
+For the resolved interface the stack for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">j=0,1,2,3</annotation></semantics></math>
+has rank 132. The audit clears denominators with 18, selects 132 rows
+and checks their determinant by exact integer arithmetic. Therefore no
+nonzero <strong>linear</strong> solution can remain confined to one
+fully connected cell for all time. This result allows returns, extended
+modes and nonlinear localized states. It is consistent with the previous
+trapping and vortex experiments.</p>
+<h2 id="exterior-clocks-and-the-gravity-hypothesis">7. Exterior clocks
+and the gravity hypothesis</h2>
+<p>Take the receiver-only branch of the 83-cell run. Site 6 starts
+empty. Probe first at elapsed time zero, and in a separate run wait
+eight units before injection. Use the signed clock and two versions with
+one ordered contact reversed. Each clock uses a weak B perturbation, its
+matched A read and the first peak of power averaged over probe phase.
+Averaging the probe phase leaves the senders' relative phase fixed. Each
+probe has its own vacuum calibration as in Study 19.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Bits</th>
+<th style="text-align: right;">Stored power</th>
+<th style="text-align: right;">Stored energy</th>
+<th style="text-align: right;">Signed</th>
+<th style="text-align: right;">Flip (0,1)</th>
+<th style="text-align: right;">Flip (1,0)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>00</td>
+<td style="text-align: right;">1.01300</td>
+<td style="text-align: right;">2.00466</td>
+<td style="text-align: right;">104.77</td>
+<td style="text-align: right;">−706.31</td>
+<td style="text-align: right;">1069.38</td>
+</tr>
+<tr class="even">
+<td>01</td>
+<td style="text-align: right;">0.70898</td>
+<td style="text-align: right;">1.38336</td>
+<td style="text-align: right;">82.30</td>
+<td style="text-align: right;">−625.32</td>
+<td style="text-align: right;">953.12</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td style="text-align: right;">0.70898</td>
+<td style="text-align: right;">1.38336</td>
+<td style="text-align: right;">68.81</td>
+<td style="text-align: right;">−480.56</td>
+<td style="text-align: right;">734.89</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td style="text-align: right;">0.54753</td>
+<td style="text-align: right;">1.13347</td>
+<td style="text-align: right;">52.24</td>
+<td style="text-align: right;">−432.91</td>
+<td style="text-align: right;">649.71</td>
+</tr>
+</tbody>
+</table>
+<p>The last three columns are immediate rate deficits
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>6</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi></mrow></msub><mi>/</mi><msub><mi>T</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">10^6(1-T_{\mathrm{vac}}/T_{\mathrm{loaded}})</annotation></semantics></math>
+in parts per million. Positive means slower. For 01 at the later probe
+launch the three values are −45.37, −339.65 and 793.25. The signed
+response has changed sign. The two reversed probes retain opposite signs
+at both delays for every message.</p>
+<p>The symmetry interchanging 01 and 10 preserves stored energy, power
+and contact energy. It also exchanges the two neighbors. Holding the
+observer fixed at site 6 therefore measures orientation relative to the
+record. The same stored scalar energy does not select the same local
+response. A static common rate multiplier cannot explain these results
+by itself. A smaller shared effect remains possible. We have neither an
+independently measured lapse nor evidence of universal free fall or a
+gravitational constant from this test.</p>
+<h2 id="what-was-established-and-what-remains-open">8. What was
+established and what remains open</h2>
+<p>The strongest positive result is a time-independent local
+<strong>test of agreement</strong> carried by a changing field. Equal
+bits cancel by symmetry. For the synchronized runs the unequal component
+remains detectable for the entire finite follow-up. The receiver can
+also distinguish the four messages with a larger calibrated read. The
+nearby clocks remain sensitive to internal orientation.</p>
+<p>The <a
+href="https://github.com/fielddynamics/research/blob/main/research/distributed-vortex-recruitment/research/gfd-causal-workload-research/README.md">causal
+workload hypothesis</a> still needs a mechanism that prepares the
+relative phase, selects a registration event and leaves a durable record
+without externally clearing the lattice. A decisive extension would let
+this receiver propagate the agreement bit to a second receiver with no
+access to the original two messages. A control would scramble the
+relative phase while matching incident power. That would test whether
+the record functions as a new source in a hierarchy.</p>
+<h2 id="reproduction">Reproduction</h2>
+<p>Open the HTML files offline. For the source package, use the
+dependencies in README.md and run the following in its root.</p>
+<pre><code>python -B bundle.py
+OPENBLAS_NUM_THREADS=1 python -B hold20_data.py
+OPENBLAS_NUM_THREADS=1 python -B linear20.py
+node hold20_test.js --full
+node experiments.js retention 0 --csv
+python -B hold20_browser_test.py</code></pre>
+<p>The Python command regenerates the trajectories in a temporary
+directory, performs the conservation and symmetry audits and compares
+against the saved data. Use GFD_WORKERS=1 to limit parallel memory
+consumption. The full JavaScript test replays a two-sender write and
+release with the independent 83-cell solver, compares complex capture
+coordinates and checks the tangent clock peaks near the predicted times
+by centered differences of finite nonlinear trajectories. The field
+lab's first retention case evolves a recentered capture live. The
+standalone viewer uses saved trajectories. The release contains all
+eight CSV exports and test logs.</p>
+<a href="#HOLD20">Back to overview ↑</a></section></html>

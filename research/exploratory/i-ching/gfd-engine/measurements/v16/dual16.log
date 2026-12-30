@@ -1,0 +1,9 @@
+JS geometry 1 147 sites with the expected 24-point orbit
+JS geometry 2 729 sites with the expected 24-point orbit
+JS geometry 4 4493 sites with the expected 24-point orbit
+PASS dyadic positions, low moments and confluent limit (0.15148986208220802-0.002727896663018656j)
+h, graph depth, sites, target, shortest, first, coefficient 1 5 147 [-5 -3 -1] 15 16 48128/729
+h, graph depth, sites, target, shortest, first, coefficient 2 9 729 [-9 -5 -3] 27 30 7522746368/531441
+h, graph depth, sites, target, shortest, first, coefficient 2 11 1285 [-9 -5 -3] 27 30 7522746368/531441
+h, graph depth, sites, target, shortest, first, coefficient 4 17 4493 [-17  -9  -7] 51 58 927369542185309437952/282429536481
+PASS exact linear powers on four open graphs

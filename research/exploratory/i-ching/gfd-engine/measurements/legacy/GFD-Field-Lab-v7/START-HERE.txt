@@ -1,0 +1,14 @@
+Open Hadamard-Field-Lab.html in a browser and choose Experiments → Folded cube.
+GFD-Folded.pdf gives the illustrated overview. FOLDED.md contains the main derivation and links to six research notes.
+GFD-Unification.html is the earlier interactive address and interference study.
+The results folder includes six CSV files in menu order, starting from zero.
+0  Four hidden coordinates
+1  Circulation and reversal
+2  Pascal signs and base correction
+3  Transmission to an empty cell
+4  Nonlinear leakage
+5  Open all four ports
+
+The verification log contains the complete engine audit with the first five CLI experiments and the 49-case browser check. The final log includes the sixth CLI case and independent star comparison. The separate depth and browser logs cover the upstream meshes and latest replay test.
+Rebuild the guide with python folded_report.py GFD-Folded.pdf.
+Local revision 88948a7a5d6e5150130b1fcf5b81fd7f5cfb507a

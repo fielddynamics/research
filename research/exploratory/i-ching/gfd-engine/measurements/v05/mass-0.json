@@ -1,0 +1,69 @@
+{
+  "x": [
+    0.25,
+    0.5,
+    0.75,
+    0.95,
+    1,
+    1.05,
+    1.25,
+    1.5,
+    2,
+    3
+  ],
+  "xlabel": "Intercell coupling κ",
+  "ylabel": "Effective band mass",
+  "series": [
+    {
+      "name": "Resolved",
+      "values": [
+        13.302633671126959,
+        7.829640271857726,
+        5.957952031096045,
+        5.148107391673588,
+        4.9937930395888905,
+        4.853315952051982,
+        4.397180879350533,
+        3.987374924558466,
+        3.455088028416567,
+        2.893186379816047
+      ]
+    },
+    {
+      "name": "Uniform",
+      "values": [
+        16.932842535091403,
+        9.561880076758396,
+        7.036053603033552,
+        5.942426798876511,
+        5.734064218159002,
+        5.544414589433716,
+        4.928974929987063,
+        4.376956756243816,
+        3.6626400680871996,
+        2.914386599142909
+      ]
+    }
+  ],
+  "stats": [
+    [
+      "Resolved at κ = 1",
+      "4.99379"
+    ],
+    [
+      "Uniform at κ = 1",
+      "5.73406"
+    ],
+    [
+      "Resolved D",
+      "0.100124"
+    ]
+  ],
+  "finding": "Changing the hopping changes the mass continuously. The value close to five at unit coupling depends on that choice.",
+  "setup": "At zero momentum (Γ), sum the four bond blocks and compute the lowest band curvature D along x. The effective mass is 1/(2D) in model units.",
+  "limit": "This measures how a long-wave envelope spreads. No physical mass unit or particle identity is implied.",
+  "id": "mass",
+  "index": 0,
+  "label": "Mass versus coupling",
+  "source": "solver"
+}

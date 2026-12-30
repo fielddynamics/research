@@ -1,0 +1,15 @@
+PASS no shortest center or exterior paths use a square link
+native center 0.02894251064506413 [(3.6, 12.0)]
+native free 0.013585229009402202 [(10.3, 12.0)]
+native center contrast -0.00016407442372219638
+nativeOpen center 0.02930254548774646 [(3.6, 12.0)]
+nativeOpen free 0.013773825606460377 [(10.05, 12.0)]
+nativeOpen center contrast -0.00016548714372562057
+linear center 0.030682441694334334 [(3.5500000000000003, 12.0)]
+linear free 0.01581072494150483 [(8.0, 8.4), (8.85, 12.0)]
+linear center contrast -1.1102230246251565e-16
+linearOpen center 0.03068244169433441 [(3.5500000000000003, 12.0)]
+linearOpen free 0.014507289528375569 [(7.95, 12.0)]
+linearOpen center contrast -2.498001805406602e-16
+sector residuals 0.00056137969740241 1.1851161169220789e-15
+PASS square deletion, budgets, reflection sectors, linear control, tolerance

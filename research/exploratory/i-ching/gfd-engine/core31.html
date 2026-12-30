@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD Field Lab · Inside the octahedron</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1140px,93%);font:16px/1.48 system-ui;color:#14363a;background:#f7f5ef;padding:22px 0 48px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header,small{font-size:12px;letter-spacing:.12em;color:#07655f;text-transform:uppercase;font-weight:700}
+header{border-bottom:1px solid #b0c3bf;padding-bottom:12px}
+h1,h2{font:normal clamp(34px,4vw,55px)/1.04 Georgia;letter-spacing:-.035em;margin:20px 0 6px}
+h2{font-size:30px;margin:8px 0 13px}p{max-width:89ch;margin:8px 0 14px}
+nav{justify-content:flex-start;margin:10px 0;gap:7px}button,select,.load{font:600 14px system-ui;color:#144f4c;background:#fcfbf6;border:1px solid #96b2ac;border-radius:9px;padding:9px 12px;cursor:pointer;max-width:100%}
+button:hover,.load:hover,#play{background:#10605c;color:white}input[type=file]{display:none}input{accent-color:#07655f}
+main,.lower{display:grid;grid-template-columns:1.8fr 1fr;gap:15px}
+article,aside,section{min-width:0;border-radius:16px;padding:20px}article{background:#092736;color:white}article small{color:#7aebd8}aside{background:#e1ede9}
+canvas{width:100%;display:block}#core{height:335px;cursor:grab;touch-action:none}#plot{height:96px}
+aside .row{border-bottom:1px solid #bbd2cd;padding:6px 0}b,output{font-variant-numeric:tabular-nums}aside b{font-size:18px;color:#0c5b56}
+footer,aside p,article p,section p{font-size:14px}article p{color:#c0d9dc;margin:3px 0}
+.lower{grid-template-columns:1fr 1fr;margin:20px 0}section{background:#fffdf9;border:1px solid #cfdcd6}
+#mistake{color:#9f3b1e}#space{display:flex;overflow:hidden;border-radius:6px}#space span{flex:1;padding:14px 0;background:#23675c;text-align:center;color:white}#space span:last-child{flex:3;background:#dae4df;color:#224140}
+#mass{display:block;font:normal 30px Georgia;color:#07655f;margin:8px 0}#calc{display:flex;gap:9px;align-items:center;flex-wrap:wrap}#H{flex:1;min-width:85px}
+@media(max-width:850px){main,.lower{grid-template-columns:1fr}article,aside,section{padding:14px}#core{height:300px}}
+</style>
+<header><span>GFD &nbsp; / &nbsp; Study 31</span><span id="status">Live solver</span></header>
+<h1>Inside the octahedron</h1>
+<p>Follow twelve core currents, separate circulation from through-flow and test what the four Origin components can see.</p>
+<nav>
+<select id="model" aria-label="Core model"><option value="oct">Octahedron</option><option value="corner">Octahedron + corners</option><option value="lift">Six-axis control</option><option value="native">Original 3 + 1</option></select>
+<select id="seed" aria-label="Initial field"><option value="off">A001 · adjacent</option><option value="base">A000 · central</option><option value="tile">B012 · Pascal tile</option><option value="transfer">Signed shell</option><option value="swap">Two signs swapped</option><option value="branch0">Closed field 1</option><option value="branch1">Closed field 2</option></select>
+<select id="count" aria-label="Cells"><option value="1">One cell</option><option value="2">Linked pair</option></select>
+<select id="g" aria-label="Contact"><option value="1">Unit contact</option><option value="0">Linear</option></select>
+<button id="play">Pause</button><button id="step">+ 0.01</button><button id="one">Inspect t = 1</button><button id="reset">Reset</button>
+</nav>
+<div id="mistake" role="alert"></div>
+<main>
+<article>
+<div class="row"><small>Cell 1 · drag to rotate</small><output id="time"></output></div>
+<canvas id="core" aria-label="Axial power and oriented currents"></canvas>
+<p id="legend"></p>
+<canvas id="plot" aria-label="Circulation and extra mode power over time"></canvas>
+<div class="row"><small>Last 4 time units</small><span style="color:#70ebd9">● Cycle norm</span><span style="color:#ffd076">● Extra mode power</span></div>
+</article>
+<aside><small>Live measurements</small><div id="values"></div><p id="quality"></p></aside>
+</main>
+<nav><button id="stationary">Run a closed field</button><button id="pair">Try the sign swap</button><button id="save">Export CSV</button><button id="state">Save state</button><label class="load">Load state<input id="load" type="file" accept=".json"></label></nav>
+<p id="description"></p>
+<div class="lower">
+<section><small>Geometry and reads</small><h2>Where is the void?</h2>
+<div id="space"><span>A</span><span style="background:#965421">Core</span><span style="background:#436487">B</span><span>Outside both</span></div>
+<p>Only A, the shared core and only B each occupy 1/6 of the cube. The other half lies outside both. Each tetrahedron projects onto the entire square along any cube axis.</p>
+<p>In each chamber the core reads 16 of 64 tiles directly. The 24 maximal Yang Hui addresses are two hops away. The read below is the squared norm of the instantaneous surface drive on core 1.</p>
+<b id="read"></b>
+</section>
+<section><small>Paper IV · separate calculation</small><h2>Electron mass from H</h2>
+<div id="calc"><label for="H">H</label><input id="H" type="range" min="58" max="82" value="70" step="0.1"><output id="Hval"></output></div>
+<label><input type="checkbox" id="frame" checked> Apply √(4/π)</label> · Boundary gain 16
+<output id="mass"></output><b id="difference"></b>
+<p>The paper uses the observed Hubble rate and two geometric assumptions. Changing the field does not change this calculation. Compare the mass at H = 58, 70 and 82 with the reference 9.10938 × 10⁻³¹ kg.</p>
+</section>
+</div>
+<footer>All simulation quantities are dimensionless. CSV covers the latest 10,001 samples. The state file resumes here. Simulation pauses while the tab is hidden. A short run cannot establish stability or a physical vortex.</footer>
+<script src="engine.js"></script>
+<script src="closure29.js"></script>
+<script src="surface30.js"></script>
+<script src="observe30.js"></script>
+<script src="core31.js"></script>
+<script src="stationary31.js"></script>
+<script src="observe31.js"></script>
+<script src="core31_view.js"></script>
+</html>

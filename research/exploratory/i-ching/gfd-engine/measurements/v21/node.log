@@ -1,0 +1,29 @@
+native 0 max error so far 1.6202433315848577e-16
+native 1 max error so far 5.734418148661824e-11
+native 2 max error so far 5.734418148661824e-11
+native 3 max error so far 5.734418148661824e-11
+native 4 max error so far 5.734418148661824e-11
+native 5 max error so far 5.734418148661824e-11
+native 6 max error so far 1.252726464229248e-10
+native 7 max error so far 1.252726464229248e-10
+native 8 max error so far 1.252726464229248e-10
+native 9 max error so far 1.252726464229248e-10
+native 10 max error so far 1.252726464229248e-10
+native 11 max error so far 1.252726464229248e-10
+native 12 max error so far 1.252726464229248e-10
+native 13 max error so far 1.252726464229248e-10
+native 14 max error so far 1.252726464229248e-10
+native 15 max error so far 1.252726464229248e-10
+phase 3 max error so far 1.252726464229248e-10
+phase 5 max error so far 1.252726464229248e-10
+phase 7 max error so far 1.252726464229248e-10
+{
+  events: 20,
+  loops: [
+    { net: 0.035166843627509776, winding: 3, coherent: true },
+    { net: -0.03516684362750972, winding: -3, coherent: true }
+  ],
+  center: -0.00016407444233272346,
+  powerL1: 0.000419939522536649
+}
+PASS live four-input relay full

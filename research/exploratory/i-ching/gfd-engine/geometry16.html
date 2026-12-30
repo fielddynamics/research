@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD · From closure to geometry</title>
+<style>
+:root{--ink:#13333a;--mint:#76e2c1;--teal:#087569;--orange:#ffb06c;--paper:#fffef7;--line:#c4cec4}*{box-sizing:border-box}
+body{margin:0;background:#f5f3e9;color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+main{max-width:1190px;padding:24px;margin:auto}
+header,.row,.buttons{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #a9bbb0;padding-bottom:17px}
+header,small,.label{font:600 11px/1.45 ui-monospace,monospace;color:var(--teal);letter-spacing:.11em;text-transform:uppercase}
+h1,h2,h3{font:normal 33px/1.09 Georgia,serif;letter-spacing:-.035em;margin:9px 0 14px}
+h1{font-size:clamp(37px,5vw,65px);margin:26px 0 12px}h3{font-size:27px}
+p{margin:8px 0 16px;color:#466067}.lead{font-size:18px;max-width:875px;margin-bottom:23px}
+.grid,.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.split{grid-template-columns:1.46fr 1fr}
+article,section{background:var(--paper);padding:24px;border:1px solid var(--line);border-radius:16px;min-width:0}
+.dark{background:#102f38;border-color:#102f38;color:#f3f7ee}
+.dark small,.dark .label{color:var(--mint)}.dark p{color:#c3d9d8}
+button,select{background:#f7f7ef;border:1px solid #9ab5ac;border-radius:7px;cursor:pointer;font:600 14px system-ui;padding:9px 13px;color:var(--ink)}
+button:hover,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.dark button{background:transparent;color:#fff;border-color:#658b91}
+.buttons{justify-content:flex-start;gap:7px}label{font-size:14px;font-weight:600}
+output{font:600 15px ui-monospace,monospace;color:var(--teal)}
+input{accent-color:var(--teal);width:100%;margin:8px 0 18px}
+.num{font:normal 23px/1.6 ui-monospace,monospace;letter-spacing:-.045em}small{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;border-top:1px solid #91aaa785;padding-top:14px;margin-top:15px}
+.caption{font-size:14px;margin-bottom:0}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.key span:before{content:"";border-top:3px solid var(--mint);display:inline-block;width:17px;margin:0 6px 4px 0}
+.key span+span:before{border-color:var(--orange);border-top-style:dashed}
+svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.box{background:#e9f1e7;border-radius:10px;padding:15px 16px;margin:18px 0 0}.box p{font-size:14px;margin:0}
+table{border-collapse:collapse;text-align:right;width:100%;margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #cbd5cc;padding:9px 4px}th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;color:var(--teal);font-weight:600}details{margin:12px 0}
+footer{margin:22px 0;color:#53696d;font-size:13px}
+@media(max-width:840px){main{padding:18px 14px}.split,.grid{grid-template-columns:1fr}article,section{padding:18px}h2{font-size:28px}.lead{font-size:16px}.num{font-size:18px}header{font-size:10px}.key{font-size:12px;gap:9px}button,select{padding:8px;font-size:13px}#atlas button{font-size:12px}th,td{font-size:12px;padding:7px 2px}small{font-size:10px}}
+input{box-sizing:border-box}.dark input{accent-color:#76e2c1}.dark output{color:#a6ead5}.dark button:hover{background:#20555a}
+#cloud{width:100%;height:268px;display:block;cursor:grab;touch-action:pan-y}
+.legend{font:12px system-ui;display:flex;justify-content:center;gap:20px;color:#536166}
+.legend b{font-size:18px;color:#0b7769}.legend span+span b{color:#bd572d}
+.inline{display:flex;align-items:center;gap:10px;margin:10px 0}
+.inline input{flex:1;margin:0}
+#dots{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:16px 0}
+#dots div{text-align:center;font:12px ui-monospace,monospace}
+#dots i{display:block;width:32px;height:32px;margin:0 auto 4px;border-radius:100%;border:1px solid #467577;background:#67c8b2}
+@media(max-width:600px){.dark,.grid article,section{padding:16px}.num{font-size:17px}.stats{gap:5px}#cloud{height:224px}.row{gap:6px}}
+</style></head>
+<body><main>
+<header><span>GFD &nbsp; / &nbsp; Field Lab 16</span><span>I Ching &nbsp; · &nbsp; Yang Hui &nbsp; · &nbsp; Acoustic geometry</span></header>
+<h1>From closure to geometry</h1>
+<p class="lead">Internal motion changes the speed of an external wave. Follow a crest as it becomes a trough, then check whether the same geometry governs two internal clocks and a gravitational source.</p>
+<div class="split">
+<article class="dark">
+<div class="row"><span class="label">01 &nbsp; / &nbsp; Free release · nonlinear replay</span><button id="export">Export CSV</button></div>
+<h2>Release a standing wave</h2>
+<div class="key"><span>Power change by layer</span><span>Initial profile</span></div>
+<div id="wave"></div>
+<div class="row"><div class="buttons"><button id="play">Play</button><button id="reset">Reset</button></div><label>Model time &nbsp; <output id="t"></output></label></div>
+<input id="step" type="range" min="0" max="32" value="25" aria-label="Release time">
+<div id="readout" class="stats"></div>
+<p class="caption">Sixteen periodic layers, power 6 per pair. The initial modulation is 1%. Each dot is a layer of the full field. The line between samples guides the eye.</p>
+</article>
+<article><div class="label">02 &nbsp; / &nbsp; Propagation · live</div>
+<h2>What sets the speed?</h2>
+<p>Change the power of a uniform background in a separate calculation. The internal tiles can adjust to the twist of a passing wave.</p>
+<div class="row"><label for="power">Power per pair</label><output id="Q"></output></div>
+<input id="power" type="range" min="1" max="12" value="6">
+<div class="row"><label for="k">Wave number</label><select id="k"><option>0.0125</option><option>0.05</option><option>0.1</option><option>0.2</option><option selected>0.4</option></select></div>
+<div id="speeds"></div>
+<div class="box"><small>Acoustic metric</small><p id="summary"></p></div>
+<p class="caption">Freezing the internal response raises the predicted speed. The actual mode approaches the relaxed speed at long wavelengths.</p>
+</article>
+</div>
+<div class="grid">
+<article><div class="label">03 &nbsp; / &nbsp; Signed Pascal orbit · live</div>
+<h2>Where do the 24 words land?</h2>
+<p>Each signed word gives a site on the diamond lattice. Drag the projection to rotate it. The edges join words that swap adjacent exponent values.</p>
+<div class="row"><label for="depth">Depth <output id="depthVal"></output></label><button id="rotate">Rotate</button></div>
+<input type="range" min="3" max="10" value="3" id="depth">
+<canvas id="cloud" aria-label="Projection of the 24 signed Pascal sites"></canvas>
+<div class="legend"><span><b>●</b> Positive word</span><span><b>●</b> Negative word</span></div>
+<div id="coords" class="stats"></div>
+<p class="caption" id="orbitText"></p>
+</article>
+<article><div class="label">04 &nbsp; / &nbsp; Contact geometry · live</div>
+<h2>Will one vacancy persist?</h2>
+<p>All twelve B contacts start with equal radius. The native dynamics allow their radii to separate. Each disk shows one contact and its radius.</p>
+<div class="row"><label for="dir">Drive direction</label><select id="dir"><option value="1,0,0">1 · 0 · 0</option><option value="1,1,1">1 · 1 · 1</option><option value="1,2,3">1 · 2 · 3</option></select></div>
+<div id="dots"></div>
+<div class="row"><label for="elapsed">Model time</label><output id="elapsedVal"></output></div>
+<input id="elapsed" type="range" min="0" max="40" value="20">
+<div id="radii" class="stats"></div><div class="box"><small>Conditional settlement</small><p id="flux"></p></div>
+<p class="caption">The disks use a complex preparation on the active tiles. The flux comparison uses the separate uniform face drive and an assumed work law. Neither calculation enforces a shared vacancy during evolution.</p>
+</article>
+</div>
+<section>
+<div class="label">05 &nbsp; / &nbsp; Static response · saved 3D scan</div>
+<h2>What reaches a distant cell?</h2>
+<div class="grid"><div><div id="kernel"></div>
+<div class="legend"><span><b>●</b> Signed contact</span><span><b>●</b> Axial current magnitude</span></div></div>
+<div><p>Hold a weak drive fixed and compute its static response along a lattice axis. The scalar signal falls rapidly. The current response changes sign when the detector turns from parallel to transverse.</p>
+<div class="row"><label for="distance">Separation</label><output id="distVal"></output></div>
+<input type="range" min="0" max="5" value="3" id="distance">
+<div class="stats" id="kernels"></div><p id="dipole" class="caption"></p></div></div>
+<p class="caption">The two source types use different normalizations. Compare their distance dependence. The current tensor has a dipole contribution, which falls as 1/r³. The calculation supplies no attractive 1/r potential.</p>
+</section>
+<div class="grid">
+<article><div class="label">06 &nbsp; / &nbsp; TIME · two clocks</div>
+<h3>Do the clocks agree?</h3>
+<p>Two beats of the signed field share a background. A common clock multiplier would preserve their frequency ratio.</p>
+<table><thead><tr><th>Power</th><th>Even</th><th>Odd</th><th>Ratio</th></tr></thead><tbody id="beats"></tbody></table>
+<p class="caption">In a separate isolated launch, each of the six TIME sign targets retains the same 1/9 overlap power. They are nonorthogonal, so those fractions cannot be added.</p></article>
+<article><div class="label">07 &nbsp; / &nbsp; 21-channel closure</div>
+<h3>Does repetition equalize gain?</h3>
+<p>The ratio of squared volume to mean gain raised to 21 equals one for equal transmission. Its base-10 logarithm would then be zero.</p>
+<table><thead><tr><th>Passes</th><th>Recorded</th><th>Free</th><th>Parity bound</th></tr></thead><tbody id="gains"></tbody></table>
+<p class="caption">The parity bound applies to recorded transfer with interposed operations that respect trigram exchange. Free evolution keeps all amplitudes between readings.</p></article>
+</div>
+<footer>GFD · Study 16 &nbsp; / &nbsp; Dimensionless model units. The release, static scan and 21-channel data are reproduced by geometry16_data.py. The other controls run locally.</footer></main>
+<script src="engine.js"></script>
+<script src="mass.js"></script>
+<script src="collective.js"></script>
+<script src="geometry16.js"></script>
+<script src="geometry16_data.js"></script>
+<script src="geometry16_view.js"></script>
+</body></html>

@@ -1,0 +1,43 @@
+test.js
+PASS Hadamard frame and solid intersection
+PASS Walsh inverse, prefix powers and signed return on all 15 basis states
+PASS Exact signed transfer at pi/4 and reverse evolution
+PASS Hermiticity and local conservation across all sizes
+PASS Pairs transfer probability only when coupled and source-to-origin cubic moment matches W
+PASS Nonlinear TIME-bias current slopes, symmetry controls and reversibility
+PASS Session round-trip and invalid state rejection
+7 test groups passed
+solver_test.js
+PASS DOP853 sample error 2.491851991965182e-13
+PASS norm drift 1.5987211554602254e-14
+PASS energy drift 4.973799150320701e-14
+PASS nonlinear checkpoint resumes the same trajectory
+PASS nonlinear reversal 1.4258674845166498e-15
+PASS norm drift 5.471179065352771e-13
+PASS energy drift 4.837374945054762e-11
+PASS near capacity subdivision error 8.455008481222888e-13
+PASS near capacity reversal 1.6978576926830134e-12
+PASS unresolved near-capacity trajectory rolls back
+17 cells, g = omega = 0 ms per 0.1 step 7.38
+PASS norm drift 5.329070518200751e-15
+PASS energy drift 1.5987211554602254e-14
+PASS 17-cell reversal 2.3479724158959924e-16
+17 cells, g = omega = 1 ms per 0.1 step 60.11
+PASS norm drift 1.7763568394002505e-14
+PASS energy drift 3.552713678800501e-15
+PASS 17-cell reversal 2.0468241388832006e-15
+PASS norm drift 8.117950756059145e-13
+PASS energy drift 1.035971308738226e-11
+PASS two-cell reversal at maximum settings 3.9751091191078357e-13
+PASS malformed configurations, snapshots and durations rejected, legacy return restored
+renderer_test.js
+Renderer checks passed
+interface_test.js
+PASS direct midplane clipping, rank 13, W compression, 24 permutations and zero coupling on all ports
+PASS zero-mean child pair distinguishes the two lifts at first order
+PASS reciprocal directed links and cell-wise current balance on both 17-cell clusters
+PASS v1 migration, explicit v2 settings and invalid port rejection
+interface_view_test.js
+Interface matrices, picking, phases and signed flux passed
+core25_test.js
+Passed 7439 comparisons including regional balance. Max error 5.0029140327007005e-8

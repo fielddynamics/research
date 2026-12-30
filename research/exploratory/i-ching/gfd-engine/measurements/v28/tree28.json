@@ -1,0 +1,150 @@
+{
+  "witness": {
+    "errors": {
+      "conjugacy": 2.0975913475624616e-15,
+      "sitePower": 1.3877787807814457e-16,
+      "parentAmplitude": 2.6120072479666875e-15
+    },
+    "power": 0.0402552185460186,
+    "differencePower": 6.075904099142251e-06,
+    "duplicateRatio": 9.673410998778572e-34
+  },
+  "probes": 441,
+  "rows": [
+    {
+      "t": 0.75,
+      "grades": [
+        {
+          "size": 1,
+          "power": 0.03792329563277026,
+          "logSeparate": -1.4210939283768524,
+          "logConditional": -1.4210939283768524
+        },
+        {
+          "size": 4,
+          "power": 0.1420582904508321,
+          "logSeparate": -6.4585958370653485,
+          "logConditional": -6.763417309680745
+        },
+        {
+          "size": 16,
+          "power": 0.2838867673752946,
+          "logSeparate": -42.59946860423997,
+          "logConditional": -67.04853528789445
+        }
+      ],
+      "logColumns": -35.67651550664353,
+      "logSeparate": -50.479158369682175,
+      "logConditional": -75.23304652595205,
+      "logVolume": -75.23304657263202
+    },
+    {
+      "t": 1.0,
+      "grades": [
+        {
+          "size": 1,
+          "power": 0.02714660668457587,
+          "logSeparate": -1.5662844493261865,
+          "logConditional": -1.5662844493261865
+        },
+        {
+          "size": 4,
+          "power": 0.173173752457183,
+          "logSeparate": -6.353235727638718,
+          "logConditional": -6.616838085825861
+        },
+        {
+          "size": 16,
+          "power": 0.435743092689355,
+          "logSeparate": -37.5676460245015,
+          "logConditional": -54.439785955687206
+        }
+      ],
+      "logColumns": -32.90613040752105,
+      "logSeparate": -45.4871662014664,
+      "logConditional": -62.62290849083925,
+      "logVolume": -62.62290849230128
+    },
+    {
+      "t": 1.25,
+      "grades": [
+        {
+          "size": 1,
+          "power": 0.021127053152682335,
+          "logSeparate": -1.6751610750621935,
+          "logConditional": -1.6751610750621935
+        },
+        {
+          "size": 4,
+          "power": 0.20438497594130323,
+          "logSeparate": -6.303553195771997,
+          "logConditional": -6.669510071642146
+        },
+        {
+          "size": 16,
+          "power": 0.5627190993927197,
+          "logSeparate": -34.59141254554164,
+          "logConditional": -48.64565515839515
+        }
+      ],
+      "logColumns": -31.963551002477104,
+      "logSeparate": -42.570126816375826,
+      "logConditional": -56.99032630509949,
+      "logVolume": -56.99032630539832
+    },
+    {
+      "t": 1.5,
+      "grades": [
+        {
+          "size": 1,
+          "power": 0.0266589694731703,
+          "logSeparate": -1.5741566426478064,
+          "logConditional": -1.5741566426478064
+        },
+        {
+          "size": 4,
+          "power": 0.21367337978837753,
+          "logSeparate": -5.765195365321931,
+          "logConditional": -6.0605256188644825
+        },
+        {
+          "size": 16,
+          "power": 0.7296838374945681,
+          "logSeparate": -32.26814937250601,
+          "logConditional": -41.65046132659385
+        }
+      ],
+      "logColumns": -30.326168695393555,
+      "logSeparate": -39.607501380475746,
+      "logConditional": -49.28514358810614,
+      "logVolume": -49.28514358810697
+    },
+    {
+      "t": 2.0,
+      "grades": [
+        {
+          "size": 1,
+          "power": 0.1244232121712493,
+          "logSeparate": -0.905098590887249,
+          "logConditional": -0.905098590887249
+        },
+        {
+          "size": 4,
+          "power": 0.23411593853409768,
+          "logSeparate": -5.050660644549611,
+          "logConditional": -5.215244934723695
+        },
+        {
+          "size": 16,
+          "power": 0.7606563340757087,
+          "logSeparate": -27.41466916396917,
+          "logConditional": -37.26854398564811
+        }
+      ],
+      "logColumns": -27.45538380009564,
+      "logSeparate": -33.37042839940603,
+      "logConditional": -43.38888751125905,
+      "logVolume": -43.38888751127211
+    }
+  ]
+}

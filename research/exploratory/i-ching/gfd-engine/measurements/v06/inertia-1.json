@@ -1,0 +1,84 @@
+{
+  "label": "Uniform · inertia",
+  "x": [
+    0.25,
+    0.5,
+    0.75,
+    0.95,
+    1,
+    1.05,
+    1.25,
+    1.5,
+    2,
+    3
+  ],
+  "xlabel": "Port coupling κ",
+  "ylabel": "Band mass m*",
+  "series": [
+    {
+      "name": "Parent only",
+      "values": [
+        12.59083232061,
+        6.87116856748,
+        4.96944308265,
+        4.17181274613,
+        4.02269853453,
+        3.88796135825,
+        3.45834083569,
+        3.08550228828,
+        2.62806631852,
+        2.19794120351
+      ]
+    },
+    {
+      "name": "Frozen",
+      "values": [
+        12.92944957576,
+        7.33731663413,
+        5.42589908745,
+        4.60073676602,
+        4.4438203394,
+        4.30110514925,
+        3.83886285723,
+        3.42585408738,
+        2.89520459978,
+        2.3490819061
+      ]
+    },
+    {
+      "name": "With memory",
+      "values": [
+        16.93284253509,
+        9.56188007676,
+        7.03605360303,
+        5.94242679888,
+        5.73406421816,
+        5.54441458943,
+        4.92897492999,
+        4.37695675624,
+        3.66264006809,
+        2.91438659914
+      ]
+    }
+  ],
+  "stats": [
+    [
+      "Parent power",
+      "77.50%"
+    ],
+    [
+      "Frozen m*",
+      "4.44382"
+    ],
+    [
+      "Full m*",
+      "5.73406"
+    ]
+  ],
+  "finding": "At κ = 1, allowing the child response to vary with energy increases the frozen band mass by 29.0%.",
+  "setup": "Two periodic cells, g = ω = 0. Keep 72 parent amplitudes and solve for the response of 192 child contrasts. Freeze that response in energy or retain its derivative.",
+  "limit": "This measures curvature near Γ in lattice units. It does not establish a particle rest mass.",
+  "id": "inertia",
+  "index": 1,
+  "source": "inertia.py"
+}

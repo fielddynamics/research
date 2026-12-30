@@ -1,0 +1,59 @@
+core_read
+PASS 6 oriented axes, 12 adjacent octahedral centres, 4 coplanar poles
+(1, 1, 3, 3) sink weights (4, -2, 2)
+(1, 3, 1, 3) sink weights (4, -1, 1)
+(1, 3, 3, 1) sink weights (8, -5, 1)
+(3, 1, 1, 3) sink weights (2, 1, 1)
+(3, 1, 3, 1) sink weights (4, -1, 1)
+(3, 3, 1, 1) sink weights (4, -1/2, 1/2)
+PASS unique positive combination, base 16, BBP integral and curvatures
+PASS 18 integer schedules, conditional arrival minimum and reversed-axis control
+line_orbits
+PASS line graph: two 12-cycles, augmented graph connected on 24, exact quadratic intertwiner
+PASS 24 square lifts, TIME rotation R, conjugate fibers, triangle orientation reversal
+doubled XOR 1 weights [4, -2, -1, -1] residual in (1,i√2) (0, 0)
+doubled XOR 2 weights [4, -1, -2, -1] residual in (1,i√2) (-4, -2)
+doubled XOR 3 weights [4, -1, -1, -2] residual in (1,i√2) (0, -6)
+bbp_filter
+PASS 18 schedules, arbitrary real base L>1. Unique match ((3, 1, 1, 3), (2, 1, 1), 16)
+PASS joint quarter-turn and far pole criterion for positive real weights
+PASS both primitive families, all reduced 1 < t/u with t ≤ 20
+PASS exact integral π, endpoint slope −15, positive base-81 control > 4
+mirror_test
+Verified 6 TIME returns, 2 balanced paths and 24 engine launches.
+pole_audit
+PASS TIME silence and two cancelled pairs force a one-parameter polynomial
+PASS a single additional missing child forces L=16. Six-slot control L=4096
+PASS 56 minors, all signed supports through five taps, both admissible bases
+PASS complete angular cone and minimal support [((3, 4, 5), (sqrt(2), 1, sqrt(2)))]
+PASS independent six-clock far-neighbor and 18 integer quarter-turn tests
+PASS 24 signed edges and two directed monotone balanced chains {(1, 2, 3, 6): 1, (1, 4, 5, 6): -1}
+core_dynamics
+PASS exact energy 1,5,2 triple and signed currents for both chambers, four faces
+PASS symbolic silent slot 2 fixes ratio 4. Attenuated taps [4, 0, 0, -2, -1, -1, 0, 0]
+PASS bbp engine preset matches all three signed eigenvectors
+PASS live JS states, powers, currents and two turns. Ratio 3 leaves tap 2 = -1/2
+CONTROL g=1. Maximum normalized trace drift over one turn 1.1427922
+PASS wrong auxiliary gives gap 5. Nonlinear transfer alone never feeds the base
+PASS live folded quadratures and nonlinear read on a fourfold faster sampling grid
+core_team
+Cube / core / signed orientation
+7320 1236 1
+7540 1456 -1
+7310 2135 -1
+7640 2465 1
+7510 4153 1
+7620 4263 -1
+PASS dual incidence, ranks 1/3/3/5, alternating six-cycle and complement reconstruction
+PASS TIME silence and weighted closure exclude the third harmonic and give q = 1/sqrt(2)
+PASS seven certified 32-digit hexadecimal blocks compared with 17000-bit mpmath through offset 4096
+PASS all 332 octal transitions. Last pair (3,2), word 032. Signed face coverage times 209, 332, 99, 36.
+g=0 d/b=3 q=0.652413707837 q^-8=30.465996 max weight error 1 step-halving change 1.15e-13
+g=0 d/b=4 q=0.707106781187 q^-8=16 max weight error 3.35e-14 step-halving change 1.56e-13
+g=0 d/b=5 q=0.744432098872 q^-8=10.6022801 max weight error 1 step-halving change 1.95e-13
+g=1 d/b=3 q=0.663263937066 q^-8=26.6998563 max weight error 1 step-halving change 1.04e-13
+g=1 d/b=4 q=0.712138846713 q^-8=15.1175908 max weight error 0.196 step-halving change 1.27e-13
+g=1 d/b=5 q=0.745769195619 q^-8=10.4511595 max weight error 1 step-halving change 1.63e-13
+PASS notebook desktop and mobile, both paths, contact, ratio, digits, 332-step walk
+Desktop, mobile, views, intervention, rewind, ten benchmarks, interface maps, weight/current export, CSV vs CLI, landmark, lattice and state round-trip passed
+PASS standalone bridge, all 64 addresses present, angle, port, loop, time, mobile width

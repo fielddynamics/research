@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD · Lattice measurements</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--fg:#f3f6fb;--sub:#aec1d4;--line:#2a394b;--a:#60e3df;--b:#ffc079}
+body{margin:0;font:15px/1.54 system-ui,sans-serif;background:radial-gradient(ellipse at 82% 0,#14263a,#080f19 70%);min-height:100vh;color:var(--fg)}
+main{max-width:1060px;margin:auto;padding:35px 30px}header,nav,.row,.metrics,.key{display:flex;align-items:center;gap:16px}
+header{color:var(--a);font-size:12px;font-weight:700;letter-spacing:.15em}
+h1{font-size:clamp(27px,4vw,40px);line-height:1.17;letter-spacing:-.035em;margin:22px 0 10px}
+p{margin:8px 0 19px;color:var(--sub);max-width:90ch}b{color:var(--fg)}
+nav{gap:10px;border-bottom:1px solid var(--line);margin:0 0 19px}button,select{font:inherit;color:var(--fg);cursor:pointer}
+nav button{background:none;min-height:50px;padding:8px 14px;border:none;border-bottom:3px solid transparent;color:var(--sub);font-weight:550}
+nav .on{border-color:var(--a);color:var(--a)}
+section{border:1px solid var(--line);border-radius:14px;background:#0d1724;padding:20px 24px;overflow:hidden}
+.row{justify-content:space-between;flex-wrap:wrap}h2{font-size:19px;margin:0;letter-spacing:-.02em}
+.key{font-size:13px;color:var(--sub);flex-wrap:wrap}
+.key span:before{content:"";display:inline-block;width:16px;vertical-align:middle;border-top:3px solid var(--a);margin-right:6px}.key span+span:before{border-color:var(--b)}
+.metrics{gap:16px;align-items:flex-start;margin-top:13px}
+.metrics div{flex:1;font-size:13px;color:var(--sub)}
+.metrics strong{display:block;font-weight:550;font-size:clamp(19px,3vw,26px);font-variant-numeric:tabular-nums;color:var(--fg)}
+.metrics div:first-child strong{color:var(--a)}.metrics div:nth-child(2) strong{color:var(--b)}
+select{padding:8px 11px;background:#17293b;border:1px solid #3f5369;border-radius:7px;font-size:14px;max-width:100%}
+canvas{display:block;width:100%;height:clamp(235px,32vh,330px);margin:6px 0}
+label{display:block;color:var(--sub);font-size:13px}input{accent-color:var(--a);width:100%;margin:13px 0 6px}
+output{color:var(--fg);font-variant-numeric:tabular-nums}
+.track{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:15px 0;border-block:1px solid var(--line)}
+footer{margin-top:22px;font-size:13px;color:#95aec6;border-top:1px solid var(--line);padding-top:16px}
+#note{margin-top:18px}details{color:var(--sub);font-size:14px}summary{color:var(--fg);cursor:pointer}
+@media(max-width:650px){main{padding:20px 12px}section{padding:16px 12px}nav button{font-size:13px;padding:8px 5px}nav{gap:4px;justify-content:space-between}.row,.key{gap:10px}.track{gap:12px;grid-template-columns:1fr}.metrics{display:grid;grid-template-columns:1fr 1fr}.key{font-size:12px}}
+</style>
+<main>
+<header><svg width="29" height="33" viewBox="0 0 44 46" fill="none" stroke-width="1.8"><path d="M22 2 41 13 41 34 22 44 3 34 3 13Z M3 34 22 23 41 34 M22 2V23" stroke="#93a9bd"/><path d="M22 2 3 34 41 34Z" stroke="#60e3df"/><path d="M22 44 3 13 41 13Z" stroke="#ffc079"/></svg> GFD &nbsp; / &nbsp; LATTICE MEASUREMENTS</header>
+<h1>Which observations distinguish the models?</h1>
+<p>Two interface laws can give the same long-wave spreading rate. Compare their predictions for signals that are sensitive to individual tiles.</p>
+<nav><button class="on">Signed transfer</button><button>Packet preparation</button><button>Band crossing</button></nav>
+<section>
+<div class="row"><h2 id="title"></h2><select id="pick" aria-label="Experiment setting"></select></div>
+<div id="summary" class="metrics"></div>
+<canvas id="plot" aria-label="Comparison of model measurements"></canvas>
+<div class="key" id="key"></div>
+</section>
+<p id="note"></p>
+<div class="track" id="track">
+<label>Model time &nbsp; <output id="now"></output><input type="range" id="time" min="0" max="200" value="100"></label>
+<label>Preparation error in power &nbsp; <output id="pct"></output><input type="range" id="purity" min="0" max="200" value="50"></label>
+</div>
+<p id="bound"></p>
+<details><summary>Method and limits</summary><p id="method"></p></details>
+<footer>All quantities use model units. The two optional interactions are off. Pair curves run locally from Field Lab v3. Packet and spectrum results are precomputed from the periodic lattice.</footer>
+</main>
+<script>/*ENGINE*/</script>
+<script>
+const data=/*DATA*/
+const $=id=>document.getElementById(id),plot=$('plot'),g=plot.getContext('2d')
+const a='#60e3df',b='#ffc079'
+let tab=0,curves=[]
+const pick=$('pick')
+const fmt=v=>Math.abs(v)<1e-10?'0':(+v).toFixed(4)
+function stats(...values){$('summary').innerHTML=values.map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('')}
+function chart(xs,series,top,unit,labels,axis,cursor=-1){
+ const w=plot.clientWidth,h=plot.clientHeight,r=window.devicePixelRatio||1
+ plot.width=w*r;plot.height=h*r;g.scale(r,r)
+ const left=64,right=w-18,base=h-48,X=v=>left+(v-xs[0])/(xs.at(-1)-xs[0])*(right-left),Y=v=>base-v/top*(base-20)
+ g.textAlign='right';g.font='12px system-ui';g.fillStyle='#a9bdcf'
+ for(let i=0;i<=4;i++){
+  const v=top*i/4
+  g.fillText(+(v.toPrecision(4))+unit,left-7,Y(v)+4)
+  g.strokeStyle='#2b3d51';g.beginPath();g.moveTo(left,Y(v));g.lineTo(right,Y(v));g.stroke()
+ }
+ g.textAlign='center'
+ for(let i=0;i<=4;i++){const x=xs[0]+i*(xs.at(-1)-xs[0])/4;g.fillText(+x.toFixed(3),X(x),base+18)}
+ g.fillText(axis,(right+left)/2,h-4)
+ series.forEach((s,j)=>{
+  g.strokeStyle=g.fillStyle=[a,b][j];g.lineWidth=j?2:3
+  g.setLineDash(j?[6,5]:[]);g.beginPath();s.forEach((v,i)=>g.lineTo(X(xs[i]),Y(v)));g.stroke();g.setLineDash([])
+  if(xs.length<=20)s.forEach((v,i)=>{g.beginPath();g.arc(X(xs[i]),Y(v),3,0,7);g.fill()})
+  if(cursor>=0){g.beginPath();g.arc(X(xs[cursor]),Y(s[cursor]),4.5,0,7);g.fill()}
+ })
+ $('key').innerHTML=labels.map(t=>'<span>'+t+'</span>').join('')
+}
+function compute(){
+ if(tab!==0)return
+ curves=[0,+pick.value].map(idx=>{
+  const c=data.controls[idx],e=new GFD.Engine({count:2,interface:c.law,kappa:+c.kappa,seed:'opposite'})
+  return Array.from({length:201},(_,i)=>{if(i)e.step(.01);return 100*e.measure().cells[1]/e.reference.norm})
+ })
+}
+function draw(){
+ $('track').hidden=tab!==0
+ $('track').style.display=tab===0?'grid':'none'
+ $('bound').hidden=tab!==0
+ if(tab===0){
+  const k=+$('time').value,p=curves[0][k],eps=+$('purity').value/10000,c=data.controls[+pick.value]
+  const low=100*Math.max(0,Math.sqrt(p/100*(1-eps))-Math.sqrt(eps))**2
+  $('now').value=(k/100).toFixed(2);$('pct').value=(eps*100).toFixed(2)+'%'
+  stats(['Resolved power',fmt(p)+'%'],['Uniform power',fmt(curves[1][k])+'%'],['Resolved D','0.100124'],['Uniform D',(+c.D).toFixed(6)])
+  chart(curves[0].map((_,i)=>i/100),curves,Math.ceil(Math.max(...curves[0])),'%',['Resolved, κ = 1','Uniform, κ = '+(+c.kappa).toFixed(4)],'Model time',k)
+  $('note').innerHTML='A signed pattern in opposite chambers has zero average in every parent patch. The uniform interface cannot carry it. The resolved interface transfers power into the second cube. The chart shows ideal transfer.'
+  $('bound').innerHTML='<b>'+(low>eps*100?'Separated':'Bounds overlap')+'</b> at this time. With the selected preparation error, resolved transfer is at least '+low.toFixed(3)+'% and uniform transfer is at most '+(eps*100).toFixed(3)+'%.'
+  $('method').textContent='The matched uniform coupling was fitted only to the curvature D. The error slider gives a worst-case bound for power outside the unit signed input. It does not alter the ideal curves. This bound assumes norm-preserving linear dynamics, ideal couplings and exact power measurement.'
+ }else if(tab===1){
+  const rows=data.launch.filter(r=>r.law==='resolved'&&+r.periods===512&&r.input===pick.value),r=rows.at(-1)
+  stats(['Final width',fmt(r.width)],['Free width',fmt(r.free_width)],['Lowest band',(+r.lowest_band_share*100).toPrecision(5)+'%'],['Width error',(100*Math.abs(r.width/r.free_width-1)).toFixed(3)+'%'])
+  chart(rows.map(r=>+r.t),[rows.map(r=>+r.width),rows.map(r=>+r.free_width)],Math.ceil(Math.max(...rows.map(r=>+r.width),9.2)),'',['Full lattice','Free-particle reference'],'Model time')
+  $('note').textContent='The envelope starts with nominal width 8. Its internal tile amplitudes determine which bands participate. A fixed zero-momentum eigenvector reproduces the free width closely. Many other inputs excite several bands.'
+  $('method').textContent='Full 264-band evolution for 1,024 planes with periodic boundaries, uniform in the two transverse directions. Markers show the measured times. The curves join samples. The initial pattern is repeated under a broad Gaussian envelope, except for the exact-band preparation which varies with wave number.'
+ }else{
+  const rows=data.cuts.filter(r=>r.law==='resolved'&&r.axis===pick.value)
+  stats(['Linked phase','π'],['Offset phase','0'],['Pair gap','≈ 0'],['With detuning','0.01207'])
+  chart(rows.map(r=>+r.displacement),[rows.map(r=>+r.gap)],.026,'',['Lowest two bands · energy gap'],'Displacement along '+pick.value)
+  $('note').textContent='At (π/2, 0.36, 0) two bands meet. The gap opens across the line in x and z. Moving along y preserves the crossing. A small loop around the line gives a π geometric phase. The offset control gives zero.'
+  $('method').textContent='The line occurs for both interface laws. The plotted points are direct diagonalizations for resolved coupling. The detuning control adds +0.01 and −0.01 to the two sublattices. This is an extra perturbation outside the standard model. This band contact alone cannot identify light or particle spin.'
+ }
+}
+function select(i){
+ tab=i
+ document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',i===j))
+ $('title').textContent=['Power in the receiving cube','Width of a broad packet','Band separation near the crossing'][i]
+ const opts=[[['2','Match the spreading rate'],['1','Match the coupling']],[['fixed_gamma','Fixed Γ pattern'],['exact_band','Exact lowest band'],['equal_tiles','Equal tile amplitudes'],['origin','Field Origin'],['beam','Directional origin'],['pulse','TetB contrast'],['opposite','Opposite chambers'],['transfer','Signed transfer'],['tile','Single tile'],['vortex','Vortex']],[['x','Across · x'],['y','Along · y'],['z','Across · z']]][i]
+ pick.replaceChildren(...opts.map(([value,name])=>new Option(name,value)))
+ compute();draw()
+}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>select(i))
+pick.onchange=()=>{compute();draw()};$('time').oninput=$('purity').oninput=window.onresize=draw
+select(0)
+</script></html>

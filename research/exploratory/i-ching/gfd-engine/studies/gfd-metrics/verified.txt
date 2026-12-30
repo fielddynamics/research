@@ -1,0 +1,12 @@
+resolved PASS exact coefficient symmetries
+resolved PASS spectra, line, phase, packet repeat, preparation and box convergence
+uniform PASS exact coefficient symmetries
+uniform PASS spectra, line, phase, packet repeat, preparation and box convergence
+PASS matched D and signed-power transfer vs independent exponentiation, all four ports
+contamination fraction 0 resolved lower bound 0.03512813472672047 uniform upper bound 0
+contamination fraction 0.001 resolved lower bound 0.024245136472517637 uniform upper bound 0.001
+contamination fraction 0.0025 resolved lower bound 0.018821256082952514 uniform upper bound 0.0025
+contamination fraction 0.005 resolved lower bound 0.013512942599597013 uniform upper bound 0.005
+contamination fraction 0.008 resolved lower bound 0.009453884156825009 uniform upper bound 0.008
+contamination fraction 0.01 resolved lower bound 0.0074797471220218355 uniform upper bound 0.01
+Strict separation for contamination less than 0.008705580976327416

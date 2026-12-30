@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD · Oscillators and AQUAL</title>
+<style>
+:root{--ink:#13333a;--mint:#76e2c1;--teal:#087569;--orange:#ffb06c;--paper:#fffef7;--line:#c4cec4}*{box-sizing:border-box}
+body{margin:0;background:#f5f3e9;color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+main{max-width:1190px;padding:24px;margin:auto}
+header,.row,.buttons{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #a9bbb0;padding-bottom:17px}
+header,small,.label{font:600 11px/1.45 ui-monospace,monospace;color:var(--teal);letter-spacing:.11em;text-transform:uppercase}
+h1,h2,h3{font:normal 33px/1.09 Georgia,serif;letter-spacing:-.035em;margin:9px 0 14px}
+h1{font-size:clamp(37px,5vw,65px);margin:26px 0 12px}h3{font-size:27px}
+p{margin:8px 0 16px;color:#466067}.lead{font-size:18px;max-width:875px;margin-bottom:23px}
+.grid,.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.split{grid-template-columns:1fr 1fr}
+article,section{background:var(--paper);padding:24px;border:1px solid var(--line);border-radius:16px;min-width:0}
+.dark{background:#102f38;border-color:#102f38;color:#f3f7ee}
+.dark small,.dark .label{color:var(--mint)}.dark p{color:#c3d9d8}
+button,select{background:#f7f7ef;border:1px solid #9ab5ac;border-radius:7px;cursor:pointer;font:600 14px system-ui;padding:9px 13px;color:var(--ink)}
+button:hover,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.dark button{background:transparent;color:#fff;border-color:#658b91}
+.buttons{justify-content:flex-start;gap:7px}label{font-size:14px;font-weight:600}
+output{font:600 15px ui-monospace,monospace;color:var(--teal)}
+input{accent-color:var(--teal);width:100%;margin:8px 0 18px}
+.num{font:normal 23px/1.6 ui-monospace,monospace;letter-spacing:-.045em}small{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;border-top:1px solid #91aaa785;padding-top:14px;margin-top:15px}
+.caption{font-size:14px;margin-bottom:0}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.key span:before{content:"";border-top:3px solid var(--mint);display:inline-block;width:17px;margin:0 6px 4px 0}
+.key span+span:before{border-color:var(--orange);border-top-style:dashed}
+svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.box{background:#e9f1e7;border-radius:10px;padding:15px 16px;margin:18px 0 0}.box p{font-size:14px;margin:0}
+table{border-collapse:collapse;text-align:right;width:100%;margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #cbd5cc;padding:9px 4px}th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;color:var(--teal);font-weight:600}details{margin:12px 0}
+footer{margin:22px 0;color:#53696d;font-size:13px}
+@media(max-width:840px){main{padding:18px 14px}.split,.grid{grid-template-columns:1fr}article,section{padding:18px}h2{font-size:28px}.lead{font-size:16px}.num{font-size:18px}header{font-size:10px}.key{font-size:12px;gap:9px}button,select{padding:8px;font-size:13px}#atlas button{font-size:12px}th,td{font-size:12px;padding:7px 2px}small{font-size:10px}}
+.grid{grid-template-columns:1.17fr 1fr}canvas{width:100%;height:auto;display:block}
+section{margin:16px 0}.num{font-size:20px}.dark .num{color:white}
+select{max-width:100%}.stats small{letter-spacing:.05em}.wrap{overflow:auto}
+#curve{font-family:monospace}#desc{min-height:3em}
+@media(max-width:840px){.grid{grid-template-columns:1fr}.num{font-size:16px}.lead{font-size:16px}}
+</style></head><body><main>
+<header><span>Hadamard Field Lab &nbsp; / &nbsp; Study 23</span><button id="reset">Reset view</button></header>
+<h1>From the oscillator to AQUAL</h1>
+<p class="lead">Two chamber laws agree at a shared local drive. What happens when the core turns, and how much of that motion can a static gravitational field register?</p>
+<div class="grid">
+<article class="dark"><small>01 &nbsp; / &nbsp; The angular signal</small><h2>Opposite loop directions</h2>
+<canvas width="960" height="398" id="maps" aria-label="Quadrupole and degree-three pattern viewed from an oblique angle"></canvas>
+<div class="row"><span>Teal &nbsp; +</span><span>Orange &nbsp; −</span><span>Dark &nbsp; 0</span></div>
+<p class="caption">Unit angular shapes, each normalized to its own peak. The lowest-degree extension matching the shell samples combines both. Swapping the winding labels reverses their coefficients.</p>
+<div class="stats"><div><small>Degree 2</small><div class="num" id="second"></div></div><div><small>Degree 3</small><div class="num" id="third"></div></div><div><small>Product</small><div class="num" id="prod"></div></div></div>
+</article>
+<article><small>Study 22 &nbsp; / &nbsp; 17 cells</small><h2>Does the sign carry through?</h2>
+<label>Snapshot &nbsp;<select id="time"><option value="0">8.25</option><option value="1">10.00</option><option value="2">12.00</option></select></label>
+<p>Hold the winding labels fixed at time 8.25. Use the two angular shapes as a proposed potential on the inner sphere. Their interaction produces a dipole along the x axis.</p>
+<table><tbody id="match"></tbody></table>
+<div class="box"><p id="test"></p></div>
+<p class="caption">Only compare the signs. The potential coefficient at radius 2 and the engine energy moment have different units. Across all three samples neither sign convention works with a single constant scale.</p>
+</article></div>
+<section><small>02 &nbsp; / &nbsp; Static field on radii 1 to 8</small><div class="row"><h2>What changes the flux?</h2>
+<select id="mode" aria-label="Response"><option value="fixed">Quadrupole · fixed source</option><option value="monopole">Quadrupole · fixed potentials</option><option value="dipole">Proof 29 · induced quadrupole</option><option value="induced1">Mixed · induced dipole</option><option value="cubic">Cubic harmonic · degree 4</option></select></div>
+<svg id="curve" viewBox="0 0 840 190" role="img" aria-label="Second-order radial coefficient versus radius"></svg>
+<input type="range" id="radius" min="0" max="700" value="100" aria-label="Radius">
+<div class="row"><output id="read"></output><output id="flux"></output></div><p id="desc"></p>
+<p class="caption">Each curve gives the coefficient of the second-order term for a unit boundary shape. The base solution already has unit radial flux per solid angle. The two mean-response tests use the same first-order quadrupole.</p></section>
+<div class="split"><article><small>03 &nbsp; / &nbsp; Common drive</small><h2>Two routes to μ</h2>
+<label>Drive &nbsp;<select id="drive"></select></label>
+<table><tbody id="vote"></tbody></table>
+<p>At equal local drive the transduced interior response and the flywheel gain divided by two coincide. With feedback active, the isolated 3+1 cell sees a larger effective drive than its external setting.</p>
+<p class="caption">Each response law is part of its oscillator definition. A physical field model must still identify the drive and the source.</p></article>
+<article><small>04 &nbsp; / &nbsp; Resolved dynamics</small><h2>Can a stationary state survive?</h2>
+<table><tbody id="speeds"></tbody></table>
+<p>Each parent amplitude is spread equally over its four children. The two stationary flywheel states at half response both develop differences among children under the resolved, isolated GFD cell equation.</p>
+<div class="box"><p>Every nonzero state in this nine-dimensional uniform family leaves it with relative speed at least <b id="floor"></b> per model time. This test leaves open nonuniform states and effective dynamics after averaging.</p></div>
+</article></div>
+<footer>Study 23 · GFD model units · Computed samples from the Python reference engine and a static perturbation solver · See AQUAL23.md for equations, assumptions and source links.</footer>
+</main><script src="study23_data.js"></script><script src="study23_view.js"></script></body></html>

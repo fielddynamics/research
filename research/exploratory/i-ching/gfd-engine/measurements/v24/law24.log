@@ -1,0 +1,6 @@
+PASS native isolated 132, two-amplitude comparison, energy/power drift < 5e-9
+Reduction amplitude error 2.6223129309863913e-12 second solve max change 1.2117862269178659e-11
+PASS native two depth-2 root tests [{'word': 0, 'time': 8.25, 'norm': 0.3550049979511758, 'rms': 0.07246509175984735, 'lower': 0.0675687183821869, 'upper': 0.26199534207472164, 'mu': 0.06964487062830577, 'transverse': 0.009924871373900152, 'localError': 9.189532858805889e-18}, {'word': 1, 'time': 8.25, 'norm': 0.30573605713587887, 'rms': 0.062408111329442253, 'lower': 0.058742126179127135, 'upper': 0.23414843717076203, 'mu': 0.06048726409559837, 'transverse': 0.008306276949890976, 'localError': 1.0417371955916405e-17}]
+PASS barrier off local mismatch 0.16666666666666666
+PASS one to 24 equal-radius contacts with arbitrary record phases, both equality limits
+PASS 100 nonuniform complex contacts, strict bounds and nonzero residual

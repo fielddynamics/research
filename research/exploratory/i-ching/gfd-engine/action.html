@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD · The cost of closure</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4eb;color:#182e37;margin:0 auto;width:min(1136px,92%);font:16px/1.5 system-ui,sans-serif;padding:28px 0 60px}
+header,nav,.spread,.strip,label{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #849994;padding-bottom:14px}small,header{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#126459}
+h1,h2{font:normal clamp(40px,5vw,67px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:25px 0 12px}h2{font-size:29px;margin:8px 0 15px;letter-spacing:-.025em}p{margin:8px 0 16px}section>p,.note{color:#465e62;font-size:15px}
+.intro{font-size:18px;max-width:920px}button,select{color:inherit;cursor:pointer;font:inherit;padding:8px 16px;border:1px solid #b0bdb7;border-radius:5px;background:#fffef9}
+nav{justify-content:start;padding:9px 0 18px;gap:6px}button[aria-pressed=true]{background:#124f4b;color:white;border-color:#124f4b}button:hover{border-color:#126459}
+main{display:grid;grid-template-columns:1.75fr 1fr;gap:18px;align-items:start}section,aside{background:#fffef9;padding:24px;border:1px solid #c6cec7;border-radius:9px;min-width:0}
+.strip{border-block:1px solid #d7ddd4;padding:14px 0;margin:12px 0;gap:8px}.strip b{font:500 clamp(18px,2.1vw,27px) ui-monospace,monospace;letter-spacing:-.05em;display:block}
+label{font-weight:600;font-size:15px;margin-top:10px}output{color:#176861;font-variant-numeric:tabular-nums}input{width:100%;accent-color:#18675c;cursor:pointer;margin:10px 0 16px}svg{display:block;width:100%}
+#grid{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:10px auto 14px;max-width:343px}#grid span{display:grid;place-items:center;aspect-ratio:1;background:#eeefe8;border-radius:3px;font:15px monospace}
+#grid .axis{color:#56686a;background:none;font-size:12px}#grid .positive{background:#0e7065;color:white}#grid .negative{background:#bd512d;color:white}#grid .edge{outline:3px solid #172d36;outline-offset:-2px}
+#tip{font:14px/1.6 ui-monospace,monospace;background:#edf2ea;padding:10px;border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #d2d9d5}td:last-child,th:last-child{text-align:right}tr.best{background:#d5f3e7;color:#05584d;font-weight:bold}
+[hidden]{display:none!important}.foot{margin-top:20px;padding:16px 0;border-top:1px solid #899e99;font-size:14px;color:#41575b}
+@media(max-width:810px){main{grid-template-columns:1fr}section,aside{padding:16px}body{padding-top:16px}.intro{font-size:16px}button,select{padding:8px;font-size:14px}.strip small{letter-spacing:0;font-size:10px}.strip b{font-size:16px}header{font-size:10px}nav{gap:5px}}
+</style></head>
+<body>
+<header><span>GFD &nbsp; / &nbsp; Field lab &nbsp; 11</span><span>One cell &nbsp;·&nbsp; 2 × 64 + 4</span></header>
+<h1>The cost of closure</h1>
+<p class="intro">A field can return to its starting shape after moving power between chambers. Does the least costly return select π? Change the quantity that counts as cost and see which field wins.</p>
+<nav aria-label="Experiment"><button aria-pressed="true">Full exchange</button><button>Energy minimum</button><button>Cost per swing</button><button>I Ching routes</button></nav>
+<main><section>
+<small id="kicker"></small><h2 id="title"></h2>
+<div id="plot"></div><div id="stats" class="strip" aria-live="polite"></div>
+<div id="contact"><label for="g">Contact strength g <output id="gv"></output></label><input id="g" type="range" min="0" max="2" step=".25" value="0"></div>
+<div id="mix" hidden><label for="p">Odd mode power <output id="pv"></output></label><input id="p" type="range" min="1" max="99" value="50"></div>
+<div id="route" hidden><label for="x">Chamber coherence <output id="xv"></output></label><input id="x" type="range" min="-100" max="100" value="100"><label for="weights">Route amplitudes <select id="weights"><option>4, 2, 1</option><option>1, 1, 1</option></select></label></div>
+<p id="finding"></p><small id="limit"></small>
+</section>
+<aside><small>Recovered launch direction</small><h2>The 64 hexagrams</h2>
+<p class="note">Lower trigram down, upper trigram across. Select a square to inspect the word and its Chinese Pascal multiplicity.</p>
+<div id="grid"></div><div id="tip" aria-live="polite"></div>
+<p class="note" id="match"></p>
+</aside></main>
+<div class="foot"><strong>How the comparison works.</strong> A ray treats fields differing only by a common phase as identical. Length uses unit-normalized fields with that phase removed. The real-time action is stationary on solutions and unbounded below over arbitrary paths. Every linear solution has zero action. The extra criteria here test what can select a moving solution. All calculations run locally from the resolved Hamiltonian with zero depth penalty.</div>
+<script src="engine.js"></script><script src="memory.js"></script><script src="circulation.js"></script><script src="action.js"></script><script src="action_view.js"></script>
+</body></html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD · Closure clocks</title>
+<style>
+:root{--ink:#13333a;--mint:#76e2c1;--teal:#087569;--orange:#ffb06c;--paper:#fffef7;--line:#c4cec4}*{box-sizing:border-box}
+body{margin:0;background:#f5f3e9;color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+main{max-width:1190px;padding:24px;margin:auto}
+header,.row,.buttons{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #a9bbb0;padding-bottom:17px}
+header,small,.label{font:600 11px/1.45 ui-monospace,monospace;color:var(--teal);letter-spacing:.11em;text-transform:uppercase}
+h1,h2,h3{font:normal 33px/1.09 Georgia,serif;letter-spacing:-.035em;margin:9px 0 14px}
+h1{font-size:clamp(37px,5vw,65px);margin:26px 0 12px}h3{font-size:27px}
+p{margin:8px 0 16px;color:#466067}.lead{font-size:18px;max-width:875px;margin-bottom:23px}
+.grid,.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.split{grid-template-columns:1fr 1fr}
+article,section{background:var(--paper);padding:24px;border:1px solid var(--line);border-radius:16px;min-width:0}
+.dark{background:#102f38;border-color:#102f38;color:#f3f7ee}
+.dark small,.dark .label{color:var(--mint)}.dark p{color:#c3d9d8}
+button,select{background:#f7f7ef;border:1px solid #9ab5ac;border-radius:7px;cursor:pointer;font:600 14px system-ui;padding:9px 13px;color:var(--ink)}
+button:hover,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.dark button{background:transparent;color:#fff;border-color:#658b91}
+.buttons{justify-content:flex-start;gap:7px}label{font-size:14px;font-weight:600}
+output{font:600 15px ui-monospace,monospace;color:var(--teal)}
+input{accent-color:var(--teal);width:100%;margin:8px 0 18px}
+.num{font:normal 23px/1.6 ui-monospace,monospace;letter-spacing:-.045em}small{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;border-top:1px solid #91aaa785;padding-top:14px;margin-top:15px}
+.caption{font-size:14px;margin-bottom:0}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.key span:before{content:"";border-top:3px solid var(--mint);display:inline-block;width:17px;margin:0 6px 4px 0}
+.key span+span:before{border-color:var(--orange);border-top-style:dashed}
+svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.box{background:#e9f1e7;border-radius:10px;padding:15px 16px;margin:18px 0 0}.box p{font-size:14px;margin:0}
+table{border-collapse:collapse;text-align:right;width:100%;margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #cbd5cc;padding:9px 4px}th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;color:var(--teal);font-weight:600}details{margin:12px 0}
+footer{margin:22px 0;color:#53696d;font-size:13px}
+@media(max-width:840px){main{padding:18px 14px}.split,.grid{grid-template-columns:1fr}article,section{padding:18px}h2{font-size:28px}.lead{font-size:16px}.num{font-size:18px}header{font-size:10px}.key{font-size:12px;gap:9px}button,select{padding:8px;font-size:13px}#atlas button{font-size:12px}th,td{font-size:12px;padding:7px 2px}small{font-size:10px}}
+input{box-sizing:border-box}.dark input{accent-color:#76e2c1}.dark output{color:#a6ead5}.dark button:hover{background:#20555a}
+@media(min-width:900px){.split{grid-template-columns:1.72fr 1fr}.dark{display:flex;flex-direction:column;justify-content:space-between}}
+.stats .num{font-size:clamp(16px,2.1vw,22px)}
+select{max-width:100%}
+#event{font:normal 31px Georgia,serif;color:var(--teal);margin:12px 0}
+#event.partial{color:#aa5120}
+dl{margin:12px 0}dl div{display:flex;justify-content:space-between;gap:9px;border-bottom:1px solid var(--line);padding:7px 0;font-size:15px}
+dd{font:600 15px/1.5 monospace;margin:0}
+tr.active{background:#dceee4}
+#plot text{fill:#c2d6d6;font:14px system-ui}
+@media(max-width:600px){#plot text{font-size:20px}.stats small{letter-spacing:0}.stats .num{font-size:16px}dl div,dd{font-size:14px}}
+</style></head><body><main>
+<header><span>GFD &nbsp; / &nbsp; Hadamard Field Lab</span><span>18 &nbsp; · &nbsp; Closure clocks</span></header>
+<h1>Two clocks, one cell</h1>
+<p class="lead">A signed pattern travels from chamber B to A. A second clock beats on other tiles in the same cell. If time slows equally for both, how many reference intervals should one handoff take?</p>
+<div class="split">
+<article class="dark">
+<div class="row"><small>Live evolution &nbsp; / &nbsp; 132 amplitudes</small><button id="csv">Export CSV ↓</button></div>
+<div class="key"><span>Signed power in A</span><span>Reference beat</span></div>
+<svg id="plot" viewBox="0 0 660 245" role="img" aria-label="Fraction transferred and normalized reference beat versus model time"></svg>
+<div class="row"><div class="buttons"><button id="play">Play</button><button id="reset">Reset</button></div><label for="step">Model time &nbsp;<output id="time"></output></label></div>
+<input type="range" min="0" max="160" value="80" id="step" aria-label="Model time">
+<div class="stats" id="read"></div>
+<p class="caption">The mint curve tracks the 24 alternating signs. The orange curve reads interference between two modes outside the contacts. Both readings are normalized.</p>
+</article>
+<article>
+<small>01 &nbsp; / &nbsp; Isolated cell</small>
+<h2>Change the load</h2>
+<div class="row"><label for="radius">Contact radius R</label><select id="radius"></select></div>
+<p class="caption">Total power 32 &nbsp;·&nbsp; Energy 152<br>Changing R redistributes these fixed budgets.</p>
+<p id="event" aria-live="polite"></p>
+<dl id="metrics"></dl>
+<div class="buttons"><button id="native" aria-pressed="true">Native rate</button><button id="half" aria-pressed="false">Both at ½ speed</button></div>
+<div class="box"><p id="explain"></p></div>
+</article></div>
+<div class="grid">
+<section>
+<small>02 &nbsp; / &nbsp; Saved scan · 17 cells</small>
+<h2>Open the ports</h2>
+<p>Send the signed pattern alone. At the first peak in the original A chamber, some power has already moved to neighboring cells.</p>
+<table><thead><tr><th>Radius</th><th>Peak time</th><th>In A</th><th>Outside</th></tr></thead><tbody id="ports"></tbody></table>
+<p class="caption">The selected radius is highlighted. Nearby loads on opposite sides of the isolated threshold give similar partial peaks here.</p>
+</section>
+<section>
+<small>03 &nbsp; / &nbsp; Saved scan · I Ching register</small>
+<h2>Three snapshots</h2>
+<p>Rotate four pairs at fixed R = 0.5. Each occupied word retains its power and Chinese Pascal multiplicity of 105.</p>
+<div class="row"><label for="mark">Phase mark</label><output id="markValue"></output></div>
+<input type="range" min="0" max="12" value="6" id="mark">
+<div class="stats" id="work"></div>
+<p class="caption" id="dimension"></p>
+<details><summary>Does the signal pass through the core?</summary><p class="caption" id="origin"></p></details>
+</section>
+<section>
+<small>04 &nbsp; / &nbsp; Saved scan · Local rates</small>
+<h2>Near a persistent source</h2>
+<p>Launch a weak probe at two distances. Compare the first peak at each site with its own vacuum baseline.</p>
+<div class="row"><label for="phase">Probe phase</label><output id="phaseValue"></output></div>
+<input type="range" min="0" max="12" value="0" id="phase">
+<dl id="local"></dl>
+<p class="caption">The near clock slows more. Its rate also depends on the probe phase. A shared time change alone would preserve relative clock rates.</p>
+</section>
+<section>
+<small>05 &nbsp; / &nbsp; Saved scan · Motion</small>
+<h2>Release from rest</h2>
+<p>A clock gradient interpreted as gravity predicts an inward acceleration. Positive values here point outward along the bond.</p>
+<div class="buttons"><button id="real" aria-pressed="true">Phase 0°</button><button id="quarter" aria-pressed="false">Phase 90°</button></div>
+<dl id="motion"></dl>
+<p class="caption">These two centroids shift through local power exchange. Their excess transport at release is zero. A separate test with directly linked tiles gives outward excess transport for both probes.</p>
+</section>
+</div>
+<section>
+<small>Control &nbsp; / &nbsp; Saved scan · Phase average</small>
+<h2>Reverse one pair at the near site</h2>
+<p>Flip both signs at a single ordered contact and use that same pattern at the receiver. Average the power over all launch phases before locating the peak. Try (0,1) and (1,0).</p>
+<div class="row"><label for="pair">Reversed contact</label><select id="pair"></select></div>
+<div class="stats" id="pairData"></div>
+<div class="box"><p id="pairNote"></p></div>
+</section>
+<section style="margin-top:16px">
+<small>06 &nbsp; / &nbsp; Saved scan · Periodic lattice</small>
+<h2>Does the clock shift reach far enough?</h2>
+<div class="row"><label for="wave">Axial wavenumber k</label><select id="wave"></select></div>
+<div class="stats" id="response"></div>
+<p>Both clocks see the same stationary energy perturbation. Their fractional rate responses C have opposite signs. A Newtonian potential would require a nonzero limit of k²C at long wavelengths.</p>
+<div class="box"><p id="pole"></p></div>
+</section>
+<footer>Study 18 &nbsp; / &nbsp; All times and distances are in model units. Readouts are defined by the experiment. These tests find a delay in a particular process and do not establish gravitational time dilation or determine G.</footer>
+</main>
+<script src="engine.js"></script><script src="closure18.js"></script><script src="clock18_data.js"></script><script src="orientation18.js"></script><script src="clock18_view.js"></script>
+</body></html>

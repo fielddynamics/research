@@ -1,0 +1,1200 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GFD 11 · What does optimal field closure select?</title><style>
+body{color:#1b353c;background:#faf9f3;font:17px/1.6 system-ui,sans-serif;margin:0 auto;width:91%;max-width:890px;padding:35px 0}section{padding:18px 0 32px}h1,h2,h3{font:normal 2.7em/1.13 Georgia,serif;letter-spacing:-.025em;margin:30px 0 16px}h2{font-size:2em;margin-top:1.6em}h3{font-size:1.55em}a{color:#14665d;text-underline-offset:3px}pre{overflow:auto;background:#e9efea;border-left:3px solid #227267;padding:17px;font-size:15px}code{overflow-wrap:anywhere}table{font-size:15px;border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{text-align:left;padding:8px;border-bottom:1px solid #cad2c9}th{background:#e5ede8}nav{display:flex;gap:14px;flex-wrap:wrap}nav a,small{font-weight:600;font-size:13px;color:#14665d}small{letter-spacing:.12em}section+section{border-top:1px solid #b3c5bd}math[display=block]{display:block;overflow-x:auto} @media(max-width:600px){body{font-size:16px}h1{font-size:2.1em}h2{font-size:1.7em}}@media print{section+section{page-break-before:always}nav{display:none}pre{white-space:pre-wrap}}
+</style><nav><a href="#ACTION">Overview</a><a href="#STATIONARY">Action</a><a href="#GROUND">Energy</a><a href="#TRANSFER_OPT">Shortest exchange</a><a href="#ACTION_AUDIT">Efficiency</a><a href="#ROUTE_ACTION">I Ching routes</a><a href="#EXCHANGE_PORTS">Two cells</a></nav><section id="ACTION"><small>GFD 11 &nbsp; / &nbsp; OVERVIEW</small><h1 id="what-does-optimal-field-closure-select">What does optimal field
+closure select?</h1>
+<p><strong>GFD Field Lab 11 · Six studies of the resolved
+cell</strong></p>
+<p>The native real-time action has no minimum. The isolated linear cell
+does have a sharp geometric result. Among periodic fields, the least
+path length per unit swing of chamber power is <strong>π</strong>. The
+only fields attaining this efficiency lie in the two modes built from
+the 24 signed Pascal addresses. A full transfer is the largest swing in
+that family.</p>
+<p>This distinguishes the <strong>initial field</strong> from a
+<strong>number measured along its orbit</strong>. In the full exchange,
+start in chamber B with the recovered pattern of positive, negative and
+zero amplitudes. π measures the length of its return path after removing
+global phase. It also equals the geometric phase modulo a full turn in
+that case. The two measurements separate when contact forces are
+enabled.</p>
+<p>Open <strong>GFD-Action.html</strong> to compare the four objectives.
+In <strong>Hadamard-Field-Lab.html</strong> choose <strong>Experiments →
+Optimal closure</strong> for raw samples and export. These are
+dimensionless mathematical results for the engine.</p>
+<h2 id="one-comparison-that-changes-the-answer">One comparison that
+changes the answer</h2>
+<p>A ray is a field shape up to global phase at fixed total power. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+be its Fubini–Study length, using the horizontal part of the velocity of
+a unit vector. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+be the maximum minus the minimum of the fraction of total power in A
+during one cycle. Over all linear periodic rays with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D&gt;0</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≥</mo><mi>π</mi><mi>D</mi><mi>.</mi></mrow><annotation encoding="application/x-tex"> L\geq\pi D. </annotation></semantics></math></p>
+<p>The inequality follows from phase recurrence in any finite unitary
+system. The GFD-specific question is which modes can meet it. The <a
+href="#ACTION_AUDIT">independent equality proof</a> uses a reflection of
+all 132 coordinates, including the origins. Stacking three necessary
+conditions gives rank at least 130. The two surviving directions have
+energies 1 and 5. Their spatial signs are exactly the alternating Yang
+Hui pattern.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quantity minimized</th>
+<th>Result in the isolated cell</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Real-time action over admissible paths</td>
+<td>Unbounded below, even at fixed endpoints and power. All linear
+solutions give zero.</td>
+</tr>
+<tr class="even">
+<td>Energy at total power 6</td>
+<td>At zero contact the minimum is −55.580223. The field has constant
+chamber powers and zero signed projection.</td>
+</tr>
+<tr class="odd">
+<td>Length of any moving periodic ray</td>
+<td>Infimum zero as the swing shrinks.</td>
+</tr>
+<tr class="even">
+<td>Length per unit swing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">L/D</annotation></semantics></math></td>
+<td>Minimum π. Every moving mixture of the two signed modes ties.</td>
+</tr>
+<tr class="odd">
+<td>Length per squared swing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><msup><mi>D</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L/D^2</annotation></semantics></math></td>
+<td>Minimum π. Only complete signed exchange, up to phase and choice of
+time origin.</td>
+</tr>
+<tr class="even">
+<td>Length with complete B to A transfer and return required</td>
+<td>Minimum π, with one possible launch direction in B.</td>
+</tr>
+</tbody>
+</table>
+<p>The last four rows use the isolated linear Hamiltonian at zero depth
+penalty. Changing the metric convention rescales all lengths. Dividing
+by the squared swing rewards larger signals. More generally <em>any</em>
+exponent greater than one selects complete exchange. The engine supplies
+no preference for that exponent.</p>
+<p>For instance, assigning 10% of the power to the odd mode gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">D=0.6</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>1.884955592</mn></mrow><annotation encoding="application/x-tex">L=1.884955592</annotation></semantics></math>.
+Assigning 50% gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D=1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>3.141592654</mn></mrow><annotation encoding="application/x-tex">L=3.141592654</annotation></semantics></math>.
+Both cost the same per unit swing. Minimizing energy instead removes the
+oscillation. This is why an energy search alone cannot produce the
+proposed clock.</p>
+<h2 id="a-calculation-with-the-target-removed">A calculation with the
+target removed</h2>
+<p>The engine uses 16 subchannels on each of four faces, with two
+independent chamber amplitudes per address and four shared origin
+components. The physical time stepper is unchanged. The calculation in
+action.js proceeds as follows.</p>
+<ol type="1">
+<li>Read the two diagonal chamber blocks
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math>,
+cross block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+and origin blocks
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P,Q</annotation></semantics></math>
+from the assembled Hamiltonian. A shortest full exchange must satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Xb=0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>b</mi><mo>=</mo><mi>E</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">Bb=Eb</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+formed by stacking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>,</mo><mi>P</mi><mi>V</mi><mo>,</mo><mi>A</mi><mi>V</mi><mo>−</mo><mi>V</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">Q,PV,AV-VB</annotation></semantics></math>.</li>
+<li>Stack
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><msup><mi>B</mi><mi>j</mi></msup></mrow><annotation encoding="application/x-tex">X B^j</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">j=0,1,2,3</annotation></semantics></math>.
+Numerical ranks are 38, 57, 60, 63. Recover the single remaining launch
+direction and check the block equations directly. A <a
+href="#TRANSFER_OPT">separate exact calculation</a> splits by the
+singular values of the cross block.</li>
+<li>Launch that direction at power 6. Bracket current reversals, refine
+the event times by bisection, verify both full transfer and return to
+the same ray, then integrate the projected speed by Simpson quadrature.
+The first transfer and return occur at 0.7853981634 and 1.5707963268 in
+model time.</li>
+<li>Compare against the six-line register. Two trigrams label each
+hexagram. Corresponding lines yield three digits with binary weights 4,
+2 and 1. The 24 distinct-digit words each have one reflected Yang Hui
+parity hit and multinomial coefficient 105. The recovered signs agree at
+every address up to one overall sign. Flipping that sign leaves the ray
+unchanged.</li>
+</ol>
+<p>As a control, action_test.js evaluates the solver in a separate
+JavaScript context that denies access to Math.PI, the direct and inverse
+trigonometric functions, and the entire Pascal lookup table. It recovers
+exactly the same launch vector and length
+<strong>3.1415926535897887</strong>. A reference value is used only to
+check the result. The optional geometric phase display calculation and
+the independent analytical proofs use ordinary angle conventions.</p>
+<h2 id="which-action-is-native">Which action is native?</h2>
+<p>The repository's <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/unified-closure-action/unification/UNIFIED_CLOSURE_ACTION.md">unified
+closure study</a> varies constitutive response and static potentials.
+Its interface minimization glues shared traces. Those variables do not
+determine a time path through the 64 addresses. The companion <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/unified-closure-action/pi_sweep_extension/PI_SWEEP_GRAVITY_BRIDGE.md">octal
+sweep</a> treats addressing separately.</p>
+<p>Here “native action” means the canonical real action giving the
+resolved engine equation,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mover><mi>z</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>∂</mi><mi>E</mi><mi>/</mi><mi>∂</mi><mover><mi>z</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">i\dot z=\partial E/\partial\bar z</annotation></semantics></math>.
+Its integrand is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo>Im</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>z</mi><mo>†</mo></msup><mover><mi>z</mi><mo accent="true">̇</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-\operatorname{Im}(z^\dagger\dot z)-E(z)</annotation></semantics></math>.
+In linear evolution the first term equals the energy point by point. The
+<a href="#STATIONARY">fixed-endpoint variation</a> explains the saddle.
+The <a href="#GROUND">energy proof</a> uses a spectral bound and convex
+contact cost to cover every complex preparation at power up to 6 and
+contact strength 0 through 2.</p>
+<p>The <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/WORK_METRIC_FROM_THE_CONSERVED_NORM.md">I
+Ching work metric</a> motivates the Euclidean norm under diagonal
+independent records and a norm-preserving Walsh read. Removing phase,
+measuring length and choosing a chamber detector are additional
+decisions. <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/gravity/pascal-selection/README.md">Study
+20</a> identified a signed volume and a limitation of a 36-coordinate
+read. The present search retains the child amplitudes and derives the
+sign from equality in a transport bound. It makes no assumption that an
+isolated conservative system relaxes to that state.</p>
+<h2 id="where-the-result-changes">Where the result changes</h2>
+<ul>
+<li><strong>Nonlinear contact.</strong> At strength 1 and power 6 the
+same launch gives length 3.143839456, action 3.191654690 and geometric
+phase 3.318734360 radians. A shortest geodesic between opposite chambers
+cannot be attained for positive contact at regular nonzero power. The
+nonlinear infimum remains open.</li>
+<li><strong>Intercell coupling.</strong> A <a
+href="#EXCHANGE_PORTS">resolved neighbour</a> prevents the exact
+length-π local exchange for any positive coupling on all four ports.
+Uniform coupling leaves the signed pattern invisible to that interface.
+These are equality tests, without a claim about the next-best path.</li>
+<li><strong>I Ching routes.</strong> The <a href="#ROUTE_ACTION">six
+dual paths</a> tie on native linear energy and action for the specified
+launches. With 4, 2, 1 used as amplitudes, maximizing the fourth-order
+coefficient of return fidelity selects 1456 and equal in-phase chambers.
+Equal route weights restore the tie. The interactive table shows the
+score divided by 21 compared with the integer table in that
+chapter.</li>
+<li><strong>Digits and timing.</strong> The earlier clock experiment
+extracts digits from a measured angle using an observer's numerical
+rule. The variational results here do not supply BBP deposits, an octal
+decoder or an autonomous sequence of vertex visits.</li>
+</ul>
+<p>The open physical question is whether a specified source and detector
+make strong chamber contrast worth its cost. One falsifiable test would
+couple an independent receiving cell, measure the signal in that
+receiver, and compare the preparations at fixed source power across
+ports. If the optimum moves with the readout, the claimed selection
+belongs to that apparatus.</p>
+<h2 id="reproduce">Reproduce</h2>
+<p>Run from the source directory with Node, Python, NumPy, SciPy and
+SymPy. Browser tests additionally use Playwright and Chromium.</p>
+<pre><code>python -B bundle.py
+node action_test.js
+node experiments.js action 0 --csv
+python -B stationary.py
+python -B ground.py
+python -B transfer_opt.py
+python -B action_audit.py
+python -B route_action.py
+python -B exchange_ports.py
+python -B action_browser_test.py
+python -B research_browser_test.py</code></pre>
+<p>The archive includes four action experiment CSVs, the proof checks
+and the offline applications. The following six chapters give the
+assumptions and independent calculations.</p>
+<a href="#ACTION">Back to overview ↑</a></section><section id="STATIONARY"><small>GFD 11 &nbsp; / &nbsp; ACTION</small><h1 id="is-the-real-time-action-minimized">Is the real-time action
+minimized?</h1>
+<p><strong>No.</strong> For the native complex Hamiltonian flow the
+action is stationary on trajectories. At fixed time and endpoints it has
+no lower bound. A half-turn does appear in the <em>geometric phase</em>
+of the linear signed transfer. Other preparations or nonlinear coupling
+change that phase.</p>
+<p>Run <code>python -B stationary.py</code> in this directory. The test
+reconstructs the 132-coordinate matrix from the tetrahedral tiles,
+checks both signs of a fixed-endpoint variation and compares
+derivatives, energy, integrated action and geometric phase with the live
+solver.</p>
+<h2 id="which-action">Which action?</h2>
+<p>The earlier <a
+href="https://github.com/fielddynamics/research/tree/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/unified-closure-action">unified
+closure action</a> generates static constitutive responses. This test
+concerns time evolution in the resolved engine.</p>
+<p>Use the canonical complex symplectic structure implied by the engine
+equation. Each chamber has 16 subchannels × 4 faces. The four origin
+coordinates are included in the state
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>.
+For each contact pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i,j</annotation></semantics></math>
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">r^2=(|z_i|^2+|z_j|^2)/2</annotation></semantics></math>.
+With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>r</mi><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">F(r)=-\log(1-r)-r-r^2/2</annotation></semantics></math>,
+the energy and a real action are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><msup><mi>z</mi><mo>†</mo></msup><mi>H</mi><mi>z</mi><mo>+</mo><mn>4</mn><mi>g</mi><munder><mo>∑</mo><mi>e</mi></munder><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>r</mi><mi>e</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>S</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mo>Im</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>z</mi><mo>†</mo></msup><mover><mi>z</mi><mo accent="true">̇</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>E</mi><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ E=z^\dagger H z+4g\sum_e F(r_e),\qquad
+ S=\int_0^T[-\operatorname{Im}(z^\dagger\dot z)-E]\,dt.
+</annotation></semantics></math></p>
+<p>Varying both real components with endpoints fixed gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>S</mi><mo>=</mo><mn>2</mn><mo>Re</mo><mo>∫</mo><mi>δ</mi><msup><mi>z</mi><mo>†</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mover><mi>z</mi><mo accent="true">̇</mo></mover><mo>−</mo><msub><mi>∂</mi><mover><mi>z</mi><mo accent="true">‾</mo></mover></msub><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\delta S=2\operatorname{Re}\int\delta z^\dagger(i\dot z-\partial_{\bar z}E)\,dt</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>′</mi><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F&#39;=r^2/(1-r)</annotation></semantics></math>,
+a contact contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>r</mi><msub><mi>z</mi><mi>i</mi></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g r z_i/(1-r)</annotation></semantics></math>
+to the gradient at each incident coordinate. This reproduces the
+nonlinear engine exactly for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r&lt;1</annotation></semantics></math>.
+The linear model omits the barrier. A fixed-norm constraint would allow
+an additional real scalar multiplier along
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>,
+changing its phase convention.</p>
+<h2 id="why-a-minimum-fails-even-over-finite-times">Why a minimum fails
+even over finite times</h2>
+<p>Take any admissible fixed-power path
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mi>z</mi><mo>†</mo></msup><mi>z</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P=z^\dagger z&gt;0</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T&gt;0</annotation></semantics></math>.
+Multiplication by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mi>m</mi><mi>t</mi><mi>/</mi><mi>T</mi></mrow></msup><annotation encoding="application/x-tex">e^{2\pi i m t/T}</annotation></semantics></math>
+preserves its endpoints, contacts and energy at every instant. Its
+action changes by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mi>π</mi><mi>m</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">-2\pi m P</annotation></semantics></math>
+for every integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>.
+Both signs are unbounded. An endpoint term cannot cure this.</p>
+<p>There is also a relative-phase obstruction. In the linear model write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msqrt><mi>P</mi></msqrt><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><mi>H</mi><mi>t</mi></mrow></msup><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z(t)=\sqrt P e^{-iHt}w(t)</annotation></semantics></math>.
+The energy cancels identically in the action. For orthonormal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>
+let</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><mi>a</mi><mo>+</mo><mi>h</mi><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mi>m</mi><mi>t</mi><mi>/</mi><mi>T</mi></mrow></msup><mi>b</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>h</mi><mo>=</mo><mi>ϵ</mi><msup><mo>sin</mo><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>t</mi><mi>/</mi><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mn>0</mn><mo>&lt;</mo><mi>ϵ</mi><mo>&lt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ w(t)=\sqrt{1-h^2}\,a+h e^{2\pi i m t/T} b,\qquad
+ h=\epsilon\sin^2(\pi t/T),\quad 0&lt;\epsilon&lt;1.
+</annotation></semantics></math></p>
+<p>Each path has the same endpoints as the solution with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">w=a</annotation></semantics></math>,
+and the coefficient of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+remains positive real. Even in this single phase convention the integral
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>−</mi><mn>3</mn><mi>π</mi><mi>m</mi><mi>P</mi><msup><mi>ϵ</mi><mn>2</mn></msup><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">S=-3\pi mP\epsilon^2/4</annotation></semantics></math>.
+With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">m=\pm1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\epsilon\to0</annotation></semantics></math>,
+the paths approach the solution in value and first derivative from
+opposite sides in action. Every nonzero linear trajectory is a saddle.
+With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+unbounded, the same example works for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g&gt;0</annotation></semantics></math>
+by choosing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>
+in the two signed modes of Core Dynamics and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>&lt;</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">P&lt;24</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≤</mo><msqrt><mrow><mi>P</mi><mi>/</mi><mn>24</mn></mrow></msqrt><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r\le\sqrt{P/24}&lt;1</annotation></semantics></math>
+and the barrier integral is bounded independently of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>.
+The trigonometric test functions exhibit competitors only. They set no
+period for the engine.</p>
+<h2 id="restricting-to-actual-solutions">Restricting to actual
+solutions</h2>
+<p>The initial condition already fixes the solution. Substitution of the
+equation of motion yields</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><mi>g</mi><munder><mo>∑</mo><mi>e</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>2</mn><msubsup><mi>r</mi><mi>e</mi><mn>3</mn></msubsup></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>r</mi><mi>e</mi></msub></mrow></mfrac><mo>−</mo><mn>4</mn><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>r</mi><mi>e</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>g</mi><munder><mo>∑</mo><mi>e</mi></munder><munder><mo>∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>3</mn></mrow></munder><mfrac><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow><mi>k</mi></mfrac><msubsup><mi>r</mi><mi>e</mi><mi>k</mi></msubsup><mspace width="0.222em"></mspace><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ L_{\mathrm{sol}} = g\sum_e \left(\frac{2r_e^3}{1-r_e}-4F(r_e)\right)
+ =2g\sum_e\sum_{k\ge3}\frac{k-2}{k}r_e^k\ \ge 0 .
+</annotation></semantics></math></p>
+<p>Every linear trajectory gives zero. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g&gt;0</annotation></semantics></math>,
+any sustained contact costs positive action. The isolated unit-coupling
+base eigenmode
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>2</mn></msub><annotation encoding="application/x-tex">C_2</annotation></semantics></math>
+has zero contact and stays an exact zero-action solution at every power.
+Even a search over freely chosen initial states with ray closure admits
+this trivial return. This comparison uses the displayed action in the
+engine's phase convention. Time-dependent rephasing changes the kinetic
+term by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>P</mi><mover><mi>θ</mi><mo accent="true">̇</mo></mover></mrow><annotation encoding="application/x-tex">-P\dot\theta</annotation></semantics></math>.</p>
+<h2 id="where-a-half-turn-survives">Where a half-turn survives</h2>
+<p>In the I Ching six-line labeling, take the signed 24-word Pascal
+shell
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>χ</mi><annotation encoding="application/x-tex">\chi</annotation></semantics></math>
+from Native Clock. At unit coupling the chamber-even and chamber-odd
+signed modes have energies 1 and 5. For odd power fraction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>p</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;p&lt;1</annotation></semantics></math>,
+their relative phase first returns when the gap 4 completes one cycle.
+At that time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>,
+the geometric phase is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mo>arg</mo><mo stretchy="false" form="prefix">⟨</mo><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo><mo>−</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mfrac><mrow><mo>Im</mo><mo stretchy="false" form="prefix">⟨</mo><mi>z</mi><mo>,</mo><mover><mi>z</mi><mo accent="true">̇</mo></mover><mo stretchy="false" form="postfix">⟩</mo></mrow><mi>P</mi></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mi>−</mi><mi>T</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>4</mn><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>p</mi><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mrow><mn>2</mn><mi>π</mi></mrow><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \gamma=\arg\langle z(0),z(T)\rangle -
+ \int_0^T \frac{\operatorname{Im}\langle z,\dot z\rangle}{P}\,dt
+ =-T+(1+4p)T=2\pi p\pmod{2\pi}.
+</annotation></semantics></math></p>
+<p>Rephasing cancels between the two terms modulo a full turn. The
+one-chamber launch enforces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p=1/2</annotation></semantics></math>,
+giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>.
+A pure energy mode stays on one ray. The formula distinguishes the
+geometric phase from the vector's overall phase, the action and a
+traversal through digits.</p>
+<p>The live check finds a return from successive chamber-power extrema
+with no target period, verifies unit ray overlap and compares the
+integral against the phase of a closed product of successive overlaps.
+Values for the signed launch at power 6 are</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Contact strength</th>
+<th style="text-align: right;">Return time</th>
+<th style="text-align: right;">Action</th>
+<th style="text-align: right;">Geometric phase in radians, represented
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>2</mn><mi>π</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,2\pi)</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td style="text-align: right;">1.570796327</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3.141592654</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td style="text-align: right;">1.575811539</td>
+<td style="text-align: right;">3.191654690</td>
+<td style="text-align: right;">3.318734360</td>
+</tr>
+</tbody>
+</table>
+<p>The second row is numerical. Both rows use all 132 coordinates. A
+half-turn in the first row follows from equal weights and linear
+evolution. Neither the shell labeling nor the action establishes a
+universal optimal initial state.</p>
+<a href="#ACTION">Back to overview ↑</a></section><section id="GROUND"><small>GFD 11 &nbsp; / &nbsp; ENERGY</small><h1 id="which-state-minimizes-the-native-energy">Which state minimizes
+the native energy?</h1>
+<p>For an isolated fine cell at zero depth penalty
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\omega=0</annotation></semantics></math>),
+the unique energy minimum up to global phase is <strong>stationary in
+ray space</strong>. It has positive amplitudes on both 64-tile chambers
+and the scalar origin, zero on the three directional origins, and zero
+signed projection. This holds for the entire contact range
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>g</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0\le g\le2</annotation></semantics></math>
+and squared norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>Q</mi><mo>≤</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">0&lt;Q\le6</annotation></semantics></math>,
+including the engine's standard signed transfer norm. Energy
+minimization is a separate initial-state test from stationarity of the
+time-dependent action.</p>
+<h2 id="the-shell-matters-even-when-its-sign-cancels">The shell matters
+even when its sign cancels</h2>
+<p>Use the six-line and Chinese Pascal construction. Pair the two
+trigrams into three digits
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">c,u,k</annotation></semantics></math>,
+then set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>c</mi><mo>⊕</mo><mi>u</mi><mo>⊕</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">f=c\oplus u\oplus k</annotation></semantics></math>.
+The one-hit reflected parity test selects exactly the tiles with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">f,c,u</annotation></semantics></math>
+distinct. Their two possible faces at fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">c,u</annotation></semantics></math>
+have opposite orientation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>χ</mi><mo>=</mo><msub><mi>ε</mi><mrow><mi>c</mi><mi>u</mi><mi>k</mi><mi>f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\chi=\varepsilon_{cukf}</annotation></semantics></math>.
+Both have identical amplitude in the minimum. The field occupies every
+selected address but gives zero overlap with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>χ</mi><annotation encoding="application/x-tex">\chi</annotation></semantics></math>
+in each chamber. In fact it is orthogonal to each signed face column
+separately, since swapping
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">c,u</annotation></semantics></math>
+reverses its sign at fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>.</p>
+<h2 id="a-lower-bound-on-the-full-complex-state-space">A lower bound on
+the full complex state space</h2>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+for the 132-coordinate matrix,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+for the diagonal projector onto the 48 selected tiles, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>r</mi><mi>e</mi><mn>2</mn></msubsup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">r_e^2=(|z_i|^2+|z_j|^2)/2</annotation></semantics></math>
+for each of 24 contact pairs. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>r</mi><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">F(r)=-\log(1-r)-r-r^2/2</annotation></semantics></math>
+the native energy is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>z</mi><mo>†</mo></msup><mi>H</mi><mi>z</mi><mo>+</mo><mn>4</mn><mi>g</mi><munder><mo>∑</mo><mi>e</mi></munder><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>r</mi><mi>e</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E(z)=z^\dagger H z+4g\sum_e F(r_e).
+</annotation></semantics></math></p>
+<p>On
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le x&lt;1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>x</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(\sqrt{x})</annotation></semantics></math>
+is convex with derivative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>x</mi></msqrt><mi>/</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msqrt><mi>x</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\sqrt{x}/[2(1-\sqrt{x})]</annotation></semantics></math>.
+Use the tangent at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x=r^2</annotation></semantics></math>
+for every pair and set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>g</mi><mi>r</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d=gr/(1-r)</annotation></semantics></math>.
+For every feasible state of squared norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msup><mi>z</mi><mo>†</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo>+</mo><mi>d</mi><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>z</mi><mo>+</mo><mn>96</mn><mi>g</mi><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>48</mn><mi>d</mi><msup><mi>r</mi><mn>2</mn></msup><mo>≥</mo><mi>Q</mi><mi>λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>96</mn><mi>g</mi><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>48</mn><mi>d</mi><msup><mi>r</mi><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+E(z)\ge z^\dagger(H+dD)z+96gF(r)-48dr^2
+\ge Q\lambda(d)+96gF(r)-48dr^2,
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lambda(d)</annotation></semantics></math>
+is the lowest eigenvalue of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>+</mo><mi>d</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">H+dD</annotation></semantics></math>.
+It suffices to find a ground eigenvector with every radius equal to the
+chosen
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.</p>
+<h2 id="why-six-amplitudes-suffice">Why six amplitudes suffice</h2>
+<p>Tie corresponding entries of the chambers and partition their tiles
+by the equality patterns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>c</mi><mo>=</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">f=c=u</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>c</mi><mo>≠</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">f=c\ne u</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>u</mi><mo>≠</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">f=u\ne c</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mi>u</mi><mo>≠</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">c=u\ne f</annotation></semantics></math>,
+and all distinct. Append the scalar origin and leave the directional
+origins zero. The six indicator columns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+have squared lengths
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mo>,</mo><mn>24</mn><mo>,</mo><mn>24</mn><mo>,</mo><mn>24</mn><mo>,</mo><mn>48</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s=(8,24,24,24,48,1)</annotation></semantics></math>.
+Direct multiplication gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo>+</mo><mi>d</mi><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>P</mi><mo>=</mo><mi>P</mi><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(H+dD)P=PA(d)</annotation></semantics></math>
+with</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>8</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>3</mn><mo>+</mo><mi>d</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>12</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A(d)=\begin{pmatrix}
+3&amp;-3&amp;0&amp;0&amp;0&amp;-1/2\\
+-1&amp;-3&amp;0&amp;0&amp;-8&amp;-1/2\\
+0&amp;0&amp;3&amp;-1&amp;-2&amp;0\\
+0&amp;0&amp;-1&amp;-3&amp;0&amp;0\\
+0&amp;-4&amp;-1&amp;0&amp;-3+d&amp;0\\
+-4&amp;-12&amp;0&amp;0&amp;0&amp;0
+\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>This restriction is symmetric after conjugation by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>s</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{diag}(\sqrt{s})</annotation></semantics></math>.
+Its ground vector has strictly positive entries by Perron–Frobenius
+applied to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>I</mi><mo>−</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">10I-A(d)</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mn>5</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">0\le d\le5/8</annotation></semantics></math>.</p>
+<p>The restriction contains the full ground state throughout this
+interval. Exact integer elimination in ground.py verifies that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mi>H</mi><mo>+</mo><mn>927</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">100H+927I</annotation></semantics></math>
+is positive definite and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>H</mi><mo>+</mo><mn>18</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">2H+18I</annotation></semantics></math>
+has one negative eigenvalue and zero nullity. Adding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>D</mi><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">dD\succeq0</annotation></semantics></math>
+keeps the second eigenvalue above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">-9</annotation></semantics></math>.
+The trial vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>46</mn><mo>,</mo><mn>148</mn><mo>,</mo><mn>15</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>92</mn><mo>,</mo><mn>218</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">P(46,148,15,3,92,218)^T</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">d=5/8</annotation></semantics></math>
+gives the upper bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>72161408</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mo>⋅</mo><mn>1002036</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mi>−</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">-72161408/(8\cdot1002036)&lt;-9</annotation></semantics></math>
+on the restricted lowest eigenvalue. Decreasing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+preserves this inequality. Thus the full minimum eigenvalue is simple
+and lies strictly between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>9.27</mn></mrow><annotation encoding="application/x-tex">-9.27</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">-9</annotation></semantics></math>.</p>
+<h2 id="finding-the-shift-without-a-phase-target">Finding the shift
+without a phase target</h2>
+<p>The minimum of affine Rayleigh quotients makes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lambda(d)</annotation></semantics></math>
+concave. Simplicity gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>48</mn><mi>r</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">\lambda&#39;(d)=48r(d)^2/Q</annotation></semantics></math>
+by eigenvalue differentiation, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(d)</annotation></semantics></math>
+is the common shell amplitude at norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>Q</mi></msqrt><annotation encoding="application/x-tex">\sqrt Q</annotation></semantics></math>.
+Consequently
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(d)</annotation></semantics></math>
+is nonincreasing. At the upper endpoint,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mi>/</mi><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>≤</mo><mfrac><mn>6</mn><mn>48</mn></mfrac><mfrac><mn>0.27</mn><mrow><mn>5</mn><mi>/</mi><mn>8</mn></mrow></mfrac><mo>=</mo><mn>0.054</mn><mo>&lt;</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mi>/</mi><mn>21</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+r(5/8)^2\le\frac{6}{48}\frac{0.27}{5/8}=0.054 &lt; (5/21)^2.
+</annotation></semantics></math></p>
+<p>Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mi>/</mi><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mi>/</mi><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mn>5</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">gr(5/8)/(1-r(5/8))&lt;5/8</annotation></semantics></math>.
+There is a unique solution of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>g</mi><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d=gr(d)/(1-r(d))</annotation></semantics></math>
+by monotonicity, including
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g=0</annotation></semantics></math>.
+Bisection supplies the shift. Both energy inequalities are equalities at
+this vector. Simplicity proves uniqueness up to phase. The native
+evolution is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><mi>λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi></mrow></msup><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z(t)=e^{-i\lambda(d)t}z(0)</annotation></semantics></math>,
+giving zero bond current and zero projective speed.</p>
+<h2 id="cost-of-preparing-the-signed-clock">Cost of preparing the signed
+clock</h2>
+<p>The two normalized signed columns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>χ</mi><mi>A</mi></msub><mi>/</mi><msqrt><mn>24</mn></msqrt><mo>,</mo><msub><mi>χ</mi><mi>B</mi></msub><mi>/</mi><msqrt><mn>24</mn></msqrt></mrow><annotation encoding="application/x-tex">\chi_A/\sqrt{24},\chi_B/\sqrt{24}</annotation></semantics></math>
+span an invariant subspace of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>+</mo><mi>d</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">H+dD</annotation></semantics></math>
+with symmetric and antisymmetric eigenvalues
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>d</mi><mo>,</mo><mn>5</mn><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">1+d,5+d</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+is the squared norm of that projection (the engine's signed metric), the
+same tangent bound gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>E</mi><mo>min</mo></msub><mo>≥</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>d</mi><mo>−</mo><mi>λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>S</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E(z)-E_{\min}\ge (1+d-\lambda(d))S.
+</annotation></semantics></math></p>
+<p>Each unit of signed power costs more than 10 in these model units.
+Even restricting preparations to this span, the minimum uses equal,
+in-phase chamber amplitudes. It attains the linear lower bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+there and minimizes the contact sum by convexity. The exchanging
+preparation puts all power in B, at higher energy.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">Q=6</annotation></semantics></math></th>
+<th style="text-align: right;">Global energy</th>
+<th style="text-align: right;">Ground frequency</th>
+<th style="text-align: right;">Signed-span minimum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>+</mo><mn>96</mn><mi>g</mi><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mrow><mi>Q</mi><mi>/</mi><mn>48</mn></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q+96gF(\sqrt{Q/48})</annotation></semantics></math></th>
+<th style="text-align: right;">B launch
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>Q</mi><mo>+</mo><mn>48</mn><mi>g</mi><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mrow><mi>Q</mi><mi>/</mi><mn>24</mn></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">3Q+48gF(\sqrt{Q/24})</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g=0</annotation></semantics></math></td>
+<td style="text-align: right;">−55.580223</td>
+<td style="text-align: right;">−9.263371</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g=1</annotation></semantics></math></td>
+<td style="text-align: right;">−55.103665</td>
+<td style="text-align: right;">−9.137001</td>
+<td style="text-align: right;">7.940283</td>
+<td style="text-align: right;">21.271065</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">g=2</annotation></semantics></math></td>
+<td style="text-align: right;">−54.651364</td>
+<td style="text-align: right;">−9.019713</td>
+<td style="text-align: right;">9.880565</td>
+<td style="text-align: right;">24.542129</td>
+</tr>
+</tbody>
+</table>
+<p>Run <code>python ground.py</code> with NumPy and Node. In addition to
+the exact matrix checks, it compares ten numerical minima with the live
+engine's energy, signed power and complex evolution over 0.37 model time
+units. Coupled cells, nonzero depth penalties and constrained traversal
+problems require separate bounds.</p>
+<a href="#ACTION">Back to overview ↑</a></section><section id="TRANSFER_OPT"><small>GFD 11 &nbsp; / &nbsp; SHORTEST EXCHANGE</small><h1 id="a-shortest-exchange-recovers-the-signed-pascal-shell">A shortest
+exchange recovers the signed Pascal shell</h1>
+<p>In the isolated refined cell with default hopping, ω = 0 and g = 0,
+start with any nonzero complex state supported in chamber B. Require
+complete transfer into A and a return to the launch ray. The four
+origins must be empty at those events. Allow any elapsed time. Minimize
+the <strong>length of the path of rays</strong> over solutions of the
+native equations.</p>
+<p>The minimum is <strong>π</strong>. The unique minimizing launch ray
+has profile <strong>χ</strong>, up to overall scale and phase. The proof
+uses the full two chambers of 64 addresses each plus the four origins.
+There is no imposed period, sign pattern or traversal tape.</p>
+<p>This is a conditional variational result. The round trip through the
+opposite chamber and the metric are extra choices. The real Hamiltonian
+action is a separate functional. A stationary ray has zero length if the
+transfer requirement is dropped.</p>
+<h2 id="length-and-the-equality-condition">Length and the equality
+condition</h2>
+<p>For a state z of constant norm let u = z/‖z‖. Use the Fubini–Study
+convention</p>
+<pre><code>L = ∫ ‖u′ − u ⟨u,u′⟩‖ dt.</code></pre>
+<p>Normalize this way so an infinitesimal horizontal displacement on the
+unit sphere has its usual Euclidean length. Doubling the metric's length
+convention doubles the answer. Removing the instantaneous global phase
+makes the lift horizontal. For a fixed unit launch b, the overlap
+magnitude x = |⟨b,u⟩| then satisfies |x′| ≤ √(1−x²) ‖u′‖ by projecting b
+off u. Each leg joins orthogonal rays and costs at least</p>
+<pre><code>∫₀¹ dx/√(1−x²) = π/2.</code></pre>
+<p>Equality requires a shortest great-circle arc in the horizontal lift.
+Indeed its endpoints are orthogonal even as real unit vectors and its
+length equals their spherical distance. The first leg, up to a common
+phase, must take the form</p>
+<pre><code>u = cos θ b + i sin θ a</code></pre>
+<p>for fixed unit profiles b in B and a in A, with θ increasing from the
+B pole to the A pole. If only orthogonality is required, any equally
+weighted pair of distinct eigenenergies generates such a trip. Complete
+chamber separation is what makes the profile test restrictive.</p>
+<h2 id="recovering-the-launch-from-the-native-matrix">Recovering the
+launch from the native matrix</h2>
+<p>Write the two chamber diagonal blocks as A, the cross block from B to
+A as V, and the origin rows as [P Q]/2. In block equations a and b
+denote 64-vectors. The arc has empty origins throughout. Evaluating the
+initially empty chamber derivative at each end gives</p>
+<pre><code>Vb = −σa,    Vᵀa = −σb,    σ &gt; 0.</code></pre>
+<p>The two endpoint speeds coincide by reciprocity. Zero speed would
+leave the launch on a stationary ray by uniqueness. Comparing the
+remaining components along the arc gives constant speed σ and</p>
+<pre><code>Aa = E a,    Ab = E b,    Pa = Qb = 0.</code></pre>
+<p>In particular a and b share the same diagonal energy because there is
+only one overall phase. Set d = σ² and stack the following matrices
+vertically into X.</p>
+<pre><code>Q
+PV
+AV − VA
+VᵀV − dI</code></pre>
+<p>Both Xb and XAb must vanish. The exact computation obtains the
+spectrum of VᵀV and certifies the ranks of the stacked matrices [X; XA]
+using integer null vectors and modular minors via ranks.py.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">d</th>
+<th style="text-align: right;">multiplicity</th>
+<th style="text-align: right;">stacked rank</th>
+<th style="text-align: right;">remaining dimension</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">excluded by transfer</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The sole primitive kernel vector obeys Ab = 3b, Vb = −2b. Comparing
+only after recovery gives b = ±χ, the six-line I Ching and Yang Hui
+register. Pair the two trigram bits at each position into digits i,j,k.
+Exactly one odd reflected Pascal hit selects the 24 distinct-digit
+addresses, each with multinomial 105. The recovered relative signs are
+the alternating signs of (i,j,k,i XOR j XOR k). The absolute orientation
+is free.</p>
+<p>Direct substitution gives the state proportional to</p>
+<pre><code>exp(−3it) (i sin(2t) χ, cos(2t) χ, 0).</code></pre>
+<p>It reaches A first at π/4 and returns to the initial ray at π/2. Its
+speed is 2. This proves attainment and uniqueness of the minimizing ray.
+A global phase remains at return. The argument establishes neither a
+fastest possible arbitrary transfer nor a preferred sequence of
+digits.</p>
+<h2 id="why-positive-contact-strength-spoils-equality">Why positive
+contact strength spoils equality</h2>
+<p>Fix a finite nonzero norm R and a regular solution inside the contact
+domain. The native contact term is diagonal, phase independent and
+vanishes at zero amplitude. The endpoint cross equations are unchanged.
+In the interior the two diagonal equations along a putative geodesic
+must now have the same instantaneous phase rate. Projecting onto a and b
+gives</p>
+<pre><code>⟨a,Aa⟩ + h_a(sin θ) = ⟨b,Ab⟩ + h_b(cos θ),</code></pre>
+<p>where h_v(s) is the expectation in unit v of the contact diagonal
+evaluated at Rsv. For g &gt; 0 it is nonnegative and vanishes at s = 0.
+Taking both endpoint limits and subtracting forces h_a(1) + h_b(1) = 0.
+Thus both profiles vanish on every contact. Their dynamics reduce to the
+linear equations above, whose only saturating profile occupies all
+contacts. This contradiction excludes attainment for g &gt; 0. It gives
+no uniform gap above π.</p>
+<p>Run <code>python -B transfer_opt.py</code> to recover the profile and
+integrate all 132 complex coordinates at squared norm 6. The first
+positive-to-negative crossing of chamber A's power derivative locates
+the transfer. The code verifies complete exchange before doubling the
+measured length by chamber symmetry. π is used only in final checks.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">g</th>
+<th style="text-align: right;">first transfer</th>
+<th style="text-align: right;">round-trip length</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.785398163397</td>
+<td style="text-align: right;">3.141592653590</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.785553862889</td>
+<td style="text-align: right;">3.141732330283</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.786021776798</td>
+<td style="text-align: right;">3.142151955796</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.787905769739</td>
+<td style="text-align: right;">3.143839456042</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.795646066955</td>
+<td style="text-align: right;">3.150737777197</td>
+</tr>
+</tbody>
+</table>
+<p>These are trajectories of the recovered profile. The positive-g rows
+are feasible lengths without a claim of global optimality. The earlier
+weighted clock still measures π because it tracks population angle
+alone. Here the changing relative phase contributes to length as
+well.</p>
+<a href="#ACTION">Back to overview ↑</a></section><section id="ACTION_AUDIT"><small>GFD 11 &nbsp; / &nbsp; EFFICIENCY</small><h1 id="what-if-we-remove-the-transfer-requirement">What if we remove
+the transfer requirement?</h1>
+<p>Consider <strong>all</strong> periodic rays in the isolated linear
+cell with zero depth penalty. Fix the power and allow any period.
+Measure the chamber A power fraction over one return. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+be its maximum minus its minimum. No endpoints, signs, time scale or
+transfer fraction are prescribed. Require
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D&gt;0</annotation></semantics></math>
+so the detector sees a change.</p>
+<p>For the projective length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+in <a href="#TRANSFER_OPT">the shortest exchange study</a>, the sharp
+bound is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≥</mo><mi>π</mi><mi>D</mi><mi>.</mi></mrow><annotation encoding="application/x-tex"> L\ge\pi D. </annotation></semantics></math></p>
+<p>Only the signed Pascal pair attains equality, and every nontrivial
+mix of those two modes attains it on the first cycle. This supplies an
+independent test of the equality case at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D=1</annotation></semantics></math>.
+The normalization changes what is optimal.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Objective over periodic rays with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D&gt;0</annotation></semantics></math></th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+alone</td>
+<td>Infimum zero. Arbitrarily small oscillations suffice.</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">L/D</annotation></semantics></math></td>
+<td>Minimum π. The signed plane is selected, with any nonzero
+contrast.</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><msup><mi>D</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L/D^2</annotation></semantics></math></td>
+<td>Minimum π. Only the full signed exchange survives, up to time
+translation and phase.</td>
+</tr>
+</tbody>
+</table>
+<p>More generally
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><msup><mi>D</mi><mi>s</mi></msup></mrow><annotation encoding="application/x-tex">L/D^s</annotation></semantics></math>
+has infimum zero for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s&lt;1</annotation></semantics></math>
+and minimum π at full exchange for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s&gt;1</annotation></semantics></math>.
+An exponent greater than one rewards large signals. This choice is an
+added objective. The <a href="#STATIONARY">canonical action</a> vanishes
+on all these linear solutions. None of these ratios is its value.</p>
+<h2 id="why-the-bound-is-universal">Why the bound is universal</h2>
+<p>Take a normalized solution of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mover><mi>z</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>H</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">i\dot z=Hz</annotation></semantics></math>
+for any finite Hermitian matrix and any orthogonal detector projector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.
+A ray return after
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+implies that each occupied energy has the form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>0</mn></msub><mo>+</mo><mn>2</mn><mi>π</mi><mi>k</mi><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">E_0+2\pi k/T</annotation></semantics></math>
+with integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>.
+Combine any degenerate components and write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>k</mi></msub><annotation encoding="application/x-tex">p_k</annotation></semantics></math>
+for the power of the resulting unit direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>k</mi></msub><annotation encoding="application/x-tex">u_k</annotation></semantics></math>.
+Phase recurrence forces the integer spacings. There is no supplied
+period. Projective speed is the standard deviation of energy, giving</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mrow><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mo>,</mo><mspace width="2.0em"></mspace><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>k</mi></mrow></munder><msub><mi>p</mi><mi>j</mi></msub><msub><mi>p</mi><mi>k</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">L=2\pi\sqrt{\operatorname{Var}(k)},\qquad
+\operatorname{Var}(k)=\sum_{j&lt;k}p_j p_k (k-j)^2.</annotation></semantics></math></p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>
+be the unit states at the detector maximum and minimum, separated by
+time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.
+The difference
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msup><mi>x</mi><mo>†</mo></msup><mo>−</mo><mi>y</mi><msup><mi>y</mi><mo>†</mo></msup></mrow><annotation encoding="application/x-tex">xx^\dagger-yy^\dagger</annotation></semantics></math>
+has two possibly nonzero eigenvalues
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>x</mi><mo>†</mo></msup><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\pm\sqrt{1-|x^\dagger y|^2}</annotation></semantics></math>
+by its rank, trace and trace of its square. Its trace against
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+is at most the positive one. Therefore</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>≤</mo><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>x</mi><mo>†</mo></msup><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>4</mn><munder><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>k</mi></mrow></munder><msub><mi>p</mi><mi>j</mi></msub><msub><mi>p</mi><mi>k</mi></msub><msup><mo>sin</mo><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi><mi>/</mi><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>4</mn><munder><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>k</mi></mrow></munder><msub><mi>p</mi><mi>j</mi></msub><msub><mi>p</mi><mi>k</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D^2\le 1-|x^\dagger y|^2
+=4\sum_{j&lt;k}p_jp_k\sin^2(\pi(k-j)t/T)
+\le4\sum_{j&lt;k}p_jp_k(k-j)^2.
+</annotation></semantics></math></p>
+<p>For equality all occupied pairs must have unit gap in integer labels.
+Hence exactly two directions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u,v</annotation></semantics></math>
+occur and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+is the first return. If the second direction has power
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>p</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;p&lt;1</annotation></semantics></math>,
+the detector signal is sinusoidal with range</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>4</mn><msqrt><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>u</mi><mo>†</mo></msup><mi>P</mi><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">D=4\sqrt{p(1-p)}\,|u^\dagger P v|.</annotation></semantics></math></p>
+<p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>2</mn><mi>P</mi><mo>−</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">R=2P-I</annotation></semantics></math>
+preserves norm and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mo>†</mo></msup><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u^\dagger v=0</annotation></semantics></math>,
+equality is equivalent to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>u</mi><mo>†</mo></msup><mi>R</mi><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|u^\dagger Rv|=1</annotation></semantics></math>.
+After a phase choice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>R</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">v=Ru</annotation></semantics></math>.
+This argument uses neither a GFD ansatz nor an imposed visit to the
+opposite chamber.</p>
+<h2 id="what-is-specific-to-this-matrix">What is specific to this
+matrix?</h2>
+<p>Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+on the first 64 of the 132 coordinates. The other chamber and all four
+origins lie in the complement. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi><mo>=</mo><mi>R</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">u,v=Ru</annotation></semantics></math>
+are both eigenvectors of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+are simultaneous eigenvectors of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mi>R</mi><mi>H</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">K=RHR</annotation></semantics></math>.
+Both are killed by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>H</mi><mi>j</mi></msup></mrow><annotation encoding="application/x-tex">CH^j</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">j\ge0</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>H</mi><mi>K</mi><mo>−</mo><mi>K</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">C=HK-KH</annotation></semantics></math>.</p>
+<p>Stacking these constraints up to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">j=0,1,2</annotation></semantics></math>
+gives ranks <strong>84, 118, 130</strong> modulo 1009 after clearing
+denominators. Thus at most two independent complex vectors survive. Two
+exact independent witnesses are the chamber-even and chamber-odd
+columns</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>χ</mi><mo>,</mo><mi>χ</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msqrt><mn>48</mn></msqrt><mo>,</mo><mspace width="2.0em"></mspace><mi>v</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>χ</mi><mo>,</mo><mi>−</mi><mi>χ</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msqrt><mn>48</mn></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex"> u=(\chi,\chi,0)/\sqrt{48},\qquad v=(\chi,-\chi,0)/\sqrt{48}. </annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>χ</mi><annotation encoding="application/x-tex">\chi</annotation></semantics></math>
+is the orientation of the 24 distinct-digit I Ching words with Yang Hui
+multiplicity 105. The native matrix gives energies 1 and 5 respectively
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>u</mi><mo>=</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">Ru=v</annotation></semantics></math>.
+Distinct energies force these directions in every saturating pair. All
+four origins and all other modes are excluded by the calculation. In
+this plane
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>2</mn><msqrt><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt></mrow><annotation encoding="application/x-tex">D=2\sqrt{p(1-p)}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>π</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">L=\pi D</annotation></semantics></math>.
+As
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+approaches zero the length goes to zero while every orbit still returns.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p=1/2</annotation></semantics></math>
+the detector spans the entire unit interval.</p>
+<p>Run <code>python -B action_audit.py</code> for the exact rank
+certificate, 250 numerical harmonic and detector checks, and six return
+integrations using consecutive power extrema. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">p=0.1</annotation></semantics></math>
+the measured
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>,</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(D,L)</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.6</mn><mo>,</mo><mn>1.884955592</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.6,1.884955592)</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">p=0.5</annotation></semantics></math>
+it is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>3.141592654</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,3.141592654)</annotation></semantics></math>.
+The bound applies to autonomous linear unitary dynamics. Nonlinear
+trajectories need a separate argument.</p>
+<a href="#ACTION">Back to overview ↑</a></section><section id="ROUTE_ACTION"><small>GFD 11 &nbsp; / &nbsp; I CHING ROUTES</small><h1 id="which-i-ching-route-closes-most-closely">Which I Ching route
+closes most closely?</h1>
+<p><strong>All six tie on linear energy, real-time action and projective
+speed.</strong> A different question does distinguish the BBP route
+1456. Which launch stays closest to its starting ray for a sufficiently
+short time? With 4, 2, 1 as amplitudes, the answer depends on the
+coherence between chambers.</p>
+<h2 id="exact-ties">Exact ties</h2>
+<p>Use the six paths from Heaven to Earth. For each permutation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b,c)</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2,4)</annotation></semantics></math>
+turn off lines
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">c,a,b</annotation></semantics></math>.
+The dual route is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>,</mo><mn>7</mn><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b,a+b,7-a)</annotation></semantics></math>.
+Each successive ordered pair labels a hexagram. Pair the corresponding
+trigram lines bottom first into three base-four digits
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>,</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">i,j,k</annotation></semantics></math>.
+The engine address is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>⊕</mo><mi>j</mi><mo>⊕</mo><mi>k</mi><mo>,</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i\oplus j\oplus k,i,j)</annotation></semantics></math>.
+The three addresses lie in the Yang Hui shell with coefficient 105. All
+have the same sign within each route.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+embed the three addresses in both chambers of one isolated fine cell,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\omega=0</annotation></semantics></math>.
+Direct integer multiplication gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mo>*</mo></msup><mi>H</mi><mi>X</mi><mo>=</mo><msub><mi>I</mi><mn>6</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>X</mi><mo>*</mo></msup><msup><mi>H</mi><mn>2</mn></msup><mi>X</mi><mo>=</mo><mn>18</mn><msub><mi>I</mi><mn>6</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">X^*HX=I_6,\qquad X^*H^2X=18I_6.</annotation></semantics></math></p>
+<p>Thus at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g=0</annotation></semantics></math>,
+<strong>every</strong> unit launch on any one of these six-dimensional
+supports has energy 1 and constant projective speed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>17</mn></msqrt><annotation encoding="application/x-tex">\sqrt{17}</annotation></semantics></math>,
+by conservation of both moments. All have <a href="#STATIONARY">zero
+action on the trajectory</a>. Even at positive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+the initial energy ties at matching intensities because the six tiles
+belong to distinct contact pairs. For equal amplitudes along a route,
+the six launches are related by permutations of tetrahedral labels with
+matching orthogonal origin transformations. These preserve
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+and the contact pairs. All symmetry-invariant return measurements then
+tie for the entire evolution.</p>
+<p>Conversely, the <a href="#TRANSFER_OPT">shortest complete
+exchange</a> uses the signed profile on all 24 tiles. Its projection
+onto any one route has power fraction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>24</mn><mo>=</mo><mn>1</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">3/24=1/8</annotation></semantics></math>.
+The signs identify an orientation class of three routes. Neither power
+nor sign singles out 1456. The six disjoint triples cover 18 of the 24
+signed tiles.</p>
+<h2 id="a-conditional-selection-by-short-time-return">A conditional
+selection by short-time return</h2>
+<p>Take amplitudes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msqrt><mn>21</mn></msqrt></mrow><annotation encoding="application/x-tex">w=(4,2,1)/\sqrt{21}</annotation></semantics></math>
+from the numbers of lost subsets of remaining solid lines, as in the
+six-path construction. Using these counts as amplitudes is a choice.
+Launch
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>X</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mi>w</mi><mo>,</mo><mi>v</mi><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z=X(uw,vw)</annotation></semantics></math>
+with complex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>u</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|u|^2+|v|^2=1</annotation></semantics></math>.
+Define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn><mo>Re</mo><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>u</mi><mo accent="true">‾</mo></mover><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=2\operatorname{Re}(\bar u v)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>j</mi></msub><mo>=</mo><msup><mi>z</mi><mo>*</mo></msup><msup><mi>H</mi><mi>j</mi></msup><mi>z</mi></mrow><annotation encoding="application/x-tex">m_j=z^*H^jz</annotation></semantics></math>.
+The linear return fidelity obeys</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>z</mi><mo>*</mo></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><mi>t</mi><mi>H</mi></mrow></msup><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mn>17</mn><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mfrac><mrow><msub><mi>m</mi><mn>4</mn></msub><mo>−</mo><mn>4</mn><msub><mi>m</mi><mn>3</mn></msub><mo>+</mo><mn>3</mn><mo>⋅</mo><msup><mn>18</mn><mn>2</mn></msup></mrow><mn>12</mn></mfrac><msup><mi>t</mi><mn>4</mn></msup><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>6</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">|z^* e^{-itH} z|^2
+=1-17t^2+\frac{m_4-4m_3+3\cdot18^2}{12}t^4+O(t^6).</annotation></semantics></math></p>
+<p>The first distinguishing coefficient is determined by the score
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>21</mn><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mn>4</mn></msub><mo>−</mo><mn>4</mn><msub><mi>m</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>A</mi><mo>+</mo><mi>B</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">21(m_4-4m_3)=A+B x</annotation></semantics></math>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Route</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th>Strict maximum for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1236</td>
+<td style="text-align: right;">15522</td>
+<td style="text-align: right;">172</td>
+<td>−1 ≤ x &lt; 0</td>
+</tr>
+<tr class="even">
+<td>1456</td>
+<td style="text-align: right;">15378</td>
+<td style="text-align: right;">460</td>
+<td>3/5 &lt; x ≤ 1</td>
+</tr>
+<tr class="odd">
+<td>2135</td>
+<td style="text-align: right;">15522</td>
+<td style="text-align: right;">188</td>
+<td>0 &lt; x &lt; 1/2</td>
+</tr>
+<tr class="even">
+<td>2465</td>
+<td style="text-align: right;">15378</td>
+<td style="text-align: right;">428</td>
+<td>never</td>
+</tr>
+<tr class="odd">
+<td>4153</td>
+<td style="text-align: right;">15426</td>
+<td style="text-align: right;">380</td>
+<td>1/2 &lt; x &lt; 3/5</td>
+</tr>
+<tr class="even">
+<td>4263</td>
+<td style="text-align: right;">15426</td>
+<td style="text-align: right;">332</td>
+<td>never</td>
+</tr>
+</tbody>
+</table>
+<p>At the three interior breakpoints the leading scores tie. For each
+fixed coherence away from the ties, the strict winner persists for all
+sufficiently small positive times by analyticity. The calculation gives
+no common duration over the open intervals. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math>,
+the route with greatest retention is 1456. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math>,
+including a single-chamber launch, 1236 and 2135 tie for the highest
+fourth-order coefficient.</p>
+<p><strong>Optimizing coherence as well as route.</strong> All six
+slopes are positive. The fourth-order objective over the entire
+normalized chamber pair therefore selects
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math>,
+which requires
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u=v</annotation></semantics></math>
+up to their common normalization and phase. Its unique route is 1456
+with score 15838. The next best score is 15806. This removes the need to
+specify chamber coherence in advance if optimizing this coefficient. The
+linear energy is identical across the whole search.</p>
+<p>This selects one route given a preparation family and a retention
+criterion. It does not generate the signed BBP deposits, their clock, or
+an infinite digit traversal. Compare the oriented current test, which
+depends on the sign convention for circulation.</p>
+<p>Run <code>python -B route_action.py</code> for the exact projections,
+symmetry checks, score envelopes and 24 independent JavaScript
+trajectories. At time 0.01 the engine gives 1236, 2135, 4153 and 1456 at
+the respective sample coherences −1, 0.25, 0.55 and 1.</p>
+<a href="#ACTION">Back to overview ↑</a></section><section id="EXCHANGE_PORTS"><small>GFD 11 &nbsp; / &nbsp; TWO CELLS</small><h1 id="a-resolved-neighbour-spoils-the-shortest-exchange">A resolved
+neighbour spoils the shortest exchange</h1>
+<p>Connect two refined cells by any one of the four ports. Set ω = g =
+0. Use the <a href="#TRANSFER_OPT">same ray length and round trip</a> as
+for the isolated cell. The lower bound π for a return via an orthogonal
+ray survives. Whether a native solution attains it depends on the
+interface.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Required transfer</th>
+<th>Resolved interface</th>
+<th>Uniform interface</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B₀ to A₀ with the neighbour empty at both ends, κ &gt; 0</td>
+<td>Impossible at length π</td>
+<td>Local χ attains π</td>
+</tr>
+<tr class="even">
+<td>Both B chambers to both A chambers, κ = 1</td>
+<td>Impossible at length π</td>
+<td>Any nonzero combination of the two B copies of χ attains π</td>
+</tr>
+<tr class="odd">
+<td>Entire cell 1 to cell 0, κ &gt; 0</td>
+<td>Impossible at length π</td>
+<td>Impossible at length π</td>
+</tr>
+</tbody>
+</table>
+<p>Here “both” allows arbitrary complex profiles in the direct sum,
+including launches on just one site. These exclusions concern equality.
+They give no positive gap and do not exclude longer paths.</p>
+<h2 id="local-transfer">Local transfer</h2>
+<p>On an equality arc the entire state stays in the span of its
+endpoints. For a transfer confined to cell 0 the projected equations
+therefore coincide with those of the isolated cell. The unique candidate
+has signed Pascal profile χ on B₀ and then A₀. The intercell map kills
+the B₀ profile. On the A₀ profile it sends amplitude into B₁ with
+squared norm ratio κ²/9 for the resolved bond, zero for the uniform
+bond. The ratio at unit coupling follows from the integer area matrix as
+3456/(36² × 24). The resolved neighbour cannot remain empty. In fact the
+neighbour power fraction from the B₀ launch begins as κ²t⁴/9 + O(t⁶),
+since the first hop has amplitude rate 2, the second has rate κ/3, and
+the initial field is real up to phase.</p>
+<h2 id="collective-transfer">Collective transfer</h2>
+<p>Order the full 264 coordinates by chamber across cells, then the
+eight origins. Use the diagonal chamber blocks A and B, cross block V
+from B to A and origin rows [P Q]. The base triangle switches sides in
+the port identification, so the same-chamber couplings also enter A and
+B. Geodesic equality requires</p>
+<pre><code>Bb = E b,   VᵀV b = σ² b,    σ &gt; 0,
+X b = 0,    X = stack(Q, PV, AV − VB).</code></pre>
+<p>Stack X, XB, XB² and XB³. The resulting matrix has 128 columns. At κ
+= 1 the resolved rank is 127 on each port. The sole candidate b = (χ,0)
+has Vb = −2b but Vᵀb has a nonzero second component. Thus the
+singular-vector equation fails. The same argument holds outside a
+possible finite set of κ values because a rank-127 minor is polynomial
+in κ and nonzero at 1, and the candidate remains in the kernel for every
+κ. The uniform rank at 1 is 126. Both copies of χ satisfy all equations,
+since the bond annihilates each signed profile on either side.</p>
+<h2 id="whole-cell-transfer">Whole-cell transfer</h2>
+<p>Now A denotes one entire isolated Hamiltonian and V the cross block
+from cell 1 to cell 0. The same argument requires b in the image of Vᵀ
+and (AV − VA)b = 0. For each port, (AV − VA)Vᵀ has the full rank of V,
+namely 13 resolved and 4 uniform. Hence the restriction of AV − VA to
+that image is injective. Rescaling V by any nonzero κ preserves the
+ranks.</p>
+<p>Run <code>python -B exchange_ports.py</code>. The test reconstructs
+the bond from integer overlap counts, checks every entry against the
+JavaScript engine at κ = 1 and checks the leading leakage numerically at
+t = 0.001. Rank lower bounds use nonzero minors modulo 1,000,003.
+Explicit null vectors and the exact ranks of the small port matrices
+give the matching upper bounds. No period or digit sequence enters the
+tests.</p>
+<a href="#ACTION">Back to overview ↑</a></section></html>

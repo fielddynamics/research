@@ -1,0 +1,4 @@
+PASS OPENBLAS_NUM_THREADS=1 python -B lattice24.py
+Verified the twelve root hexagons against nonzero H blocks, rank-three frame, quadratic-potential control, four views, initial slope, energy and power.
+First slope −0.012543901225733366. At t=1 all twelve sums exceed 1e−10 in magnitude. First sum −0.012343867994365314.
+Maximum sampled absolute changes 3.88e−13 at second tolerance and 1.48e−8 at depth four.

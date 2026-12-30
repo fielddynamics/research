@@ -1,0 +1,7 @@
+resolved (0, 1, 2) [3.18303985e-05 2.12846965e-04 1.47540790e-03 1.84170894e-03]
+resolved (0, 1, 0) [9.92126756e-17 1.05026495e-16 1.81233725e-17 4.60248824e-18]
+PASS resolved 36 non-backtracking triples through order 15
+uniform (0, 1, 2) [5.90710339e-17 5.62466002e-17 7.84020297e-18 4.80752974e-19]
+uniform (0, 1, 0) [5.90710051e-17 5.62801047e-17 7.85053561e-18 5.06694201e-19]
+PASS uniform 36 non-backtracking triples through order 15
+PASS end amplitude C2 = (2/229635) chi t^8 + O(t^9), C2/S5 tends to 16 chi/(9 sqrt(2)) on every resolved distinct triple

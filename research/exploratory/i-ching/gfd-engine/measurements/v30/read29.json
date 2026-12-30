@@ -1,0 +1,36 @@
+{
+  "originRank": 4,
+  "originTileNullity": 124,
+  "walsh": {
+    "word": {
+      "closureError": 2.5018537765542006e-17,
+      "complexForceError": 3.037019781341264e-15,
+      "naiveMu": 1.5469181606780271,
+      "naiveResidual2": 36.0,
+      "naiveFixedMuResidual2": 36.136855435415576,
+      "naiveMaxRadiusAtFourFifths": 1.1313708498984762
+    },
+    "singerTile": {
+      "closureError": 2.5018537765542006e-17,
+      "complexForceError": 2.955603816701357e-15,
+      "naiveMu": 1.5469181606780271,
+      "naiveResidual2": 39.0,
+      "naiveFixedMuResidual2": 39.13685543541558,
+      "naiveMaxRadiusAtFourFifths": 1.1313708498984762
+    }
+  },
+  "singerAndOrigin": {
+    "rank": 46,
+    "nullity": 86,
+    "power": 31.36,
+    "mu": 5,
+    "projectedResidual2": [
+      0,
+      0
+    ],
+    "fullResidual2": [
+      0,
+      25.6
+    ]
+  }
+}

@@ -1,0 +1,1156 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GFD 10 · From a tile to a clock</title><style>
+body{color:#1b353c;background:#faf9f3;font:17px/1.6 system-ui,sans-serif;margin:0 auto;width:91%;max-width:890px;padding:35px 0}section{padding:18px 0 32px}h1,h2,h3{font:normal 2.7em/1.13 Georgia,serif;letter-spacing:-.025em;margin:30px 0 16px}h2{font-size:2em;margin-top:1.6em}h3{font-size:1.55em}a{color:#14665d;text-underline-offset:3px}pre{overflow:auto;background:#e9efea;border-left:3px solid #227267;padding:17px;font-size:15px}code{overflow-wrap:anywhere}table{font-size:15px;border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{text-align:left;padding:8px;border-bottom:1px solid #cad2c9}th{background:#e5ede8}nav{display:flex;gap:14px;flex-wrap:wrap}nav a,small{font-weight:600;font-size:13px;color:#14665d}small{letter-spacing:.12em}section+section{border-top:1px solid #b3c5bd}math[display=block]{display:block;overflow-x:auto} @media(max-width:600px){body{font-size:16px}h1{font-size:2.1em}h2{font-size:1.7em}}@media print{section+section{page-break-before:always}nav{display:none}pre{white-space:pre-wrap}}
+</style><nav><a href="#NATIVE">Overview</a><a href="#NATIVE_LINES">Line interactions</a><a href="#ADJACENCY_AUDIT">Locality audit</a><a href="#NATIVE_CLOCK">Exchange clock</a><a href="#CLOCK_AUDIT">Precision</a><a href="#NATIVE_WALK">Free transfer</a><a href="#EVENT_OCCUPANCY">Occupancy</a></nav><section id="NATIVE"><small>GFD 10 &nbsp; / &nbsp; OVERVIEW</small><h1 id="what-a-gfd-cell-generates-on-its-own">What a GFD cell generates
+on its own</h1>
+<p><strong>Field Lab 10 · Six-agent study of the I Ching register, Yang
+Hui triangle and resolved GFD dynamics</strong></p>
+<p>A single excited tile can reveal a regular clock. In the 24 signed
+positions of the Pascal register, precisely 1/24 of the launch power
+follows a closed two-mode exchange. The linear exchange angle at its
+first opposite extremum is π. This permits an independent high-precision
+calculation of the octal walk. A separate experiment shows that the
+freely evolving field does not concentrate on the resulting sequence of
+tiles.</p>
+<p>Open <strong>GFD-Native-Clock.html</strong> to compare the
+trajectories. In <strong>Hadamard-Field-Lab.html → Experiments → Native
+dynamics</strong>, select one of four experiments. The first three can
+replace the session with their initial state for 3D inspection. The last
+exports the interval certificate and decoded steps in JSON.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Finding</th>
+<th>What the observer supplies</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Do adjacent lines interact?</td>
+<td>Yes. All 96 surface hops per chamber change one position or two
+adjacent positions. The diagonal and interchamber terms also couple
+distant positions.</td>
+<td>Which tile powers to group by octal increment</td>
+</tr>
+<tr class="even">
+<td>Does the cell have a clock?</td>
+<td>Yes. A signed projection of a single eligible tile oscillates with
+angular rate 4 in the isolated linear model.</td>
+<td>Projection onto the signed Pascal records</td>
+</tr>
+<tr class="odd">
+<td>Does it generate eight BBP slots?</td>
+<td>The isolated signed exchange repeats up to phase after two ticks.
+Its within-chamber currents vanish.</td>
+<td>The earlier eight-slot result used an additional mode and calibrated
+measurement</td>
+</tr>
+<tr class="even">
+<td>Can the time law reproduce the digits?</td>
+<td>Yes. All 332 transitions matched the archived walk.</td>
+<td>High-precision solution of the event equation, base-eight
+conversion, addition and memory</td>
+</tr>
+<tr class="odd">
+<td>Does power visit the requested tiles?</td>
+<td>No concentrated traversal. Mean target power is below 3.122% for
+every isolated linear launch at the 332 specified ticks.</td>
+<td>The target labels are used only to score free evolution</td>
+</tr>
+</tbody>
+</table>
+<p>These results describe a dimensionless mathematical model. The
+computation does not establish historical intent, a physical digit
+generator or an experimental law of nature.</p>
+<h2 id="a-narrow-clock-inside-a-broad-signal">1. A narrow clock inside a
+broad signal</h2>
+<p>The engine has 16 subchannels on each of four faces, with separate
+chamber A and B amplitudes and four Field Origin amplitudes. No
+Hamiltonian coefficient, coupling, frequency or extra oscillator was
+introduced for this study.</p>
+<p>Write a hexagram as lower and upper trigrams (a,b), bottom line
+first, with solid lines worth 4, 2 and 1. Pair bits of matching height
+into digits 2aᵢ+bᵢ. The resulting three digits c,u,k index tile
+16f+4c+u, where f=c XOR u XOR k. The Yang Hui construction selects the
+24 words with one odd hit in the four reflected triangle entries. These
+also have maximal odd multinomial weight 105. Permutation parity of
+(c,u,k,f) supplies the sign χ. Other positions get zero.</p>
+<p>With P consisting of the two normalized copies of χ in the two
+chambers, the isolated operator at zero rotation and contact
+satisfies</p>
+<pre><code>H P = P K,      K = [ 3  −2 ]
+                    [−2   3 ].</code></pre>
+<p>The eigenvalues 1 and 5 differ by 4. Because H is Hermitian, the
+coefficients P* z obey the same two-mode equation even when the rest of
+the state is excited. A single unit input on a signed position in B
+projects to (0,±1/√24). Its signed power difference, divided by its
+initial signed power, is</p>
+<pre><code>Dχ(t) = −cos(4t).</code></pre>
+<p><strong>The clock survives a much simpler launch than the prepared
+BBP signal.</strong> The other 23/24 of the power explains why the first
+whole-cell peak differs. A single tile outside the signed set cannot
+activate this projection under isolated symmetric dynamics. A swap of
+two unused labels fixes the launch while negating the signed component.
+<a href="#CLOCK_AUDIT">Single-tile checks</a> cover every tile in each
+chamber with and without contact.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source and environment</th>
+<th style="text-align: right;">First total extremum</th>
+<th style="text-align: right;">First signed extremum</th>
+<th style="text-align: right;">Initial signed power</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One B tile, word 123</td>
+<td style="text-align: right;">0.443143</td>
+<td style="text-align: right;">0.785398</td>
+<td style="text-align: right;">1/24</td>
+</tr>
+<tr class="even">
+<td>All 24 signed positions</td>
+<td style="text-align: right;">0.785398</td>
+<td style="text-align: right;">0.785398</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>Default pulse</td>
+<td style="text-align: right;">0.524867</td>
+<td style="text-align: right;">No signed signal</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>One B tile, contact 1</td>
+<td style="text-align: right;">0.436691</td>
+<td style="text-align: right;">0.777731</td>
+<td style="text-align: right;">1/24</td>
+</tr>
+<tr class="odd">
+<td>Signed positions, contact 1</td>
+<td style="text-align: right;">0.787906</td>
+<td style="text-align: right;">0.787906</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>Signed positions, empty neighbour at port 1</td>
+<td style="text-align: right;">0.783114</td>
+<td style="text-align: right;">0.783005</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>These are source-cell measurements. The event search brackets changes
+in the derivative, then bisects 40 times. Halving the search step from
+0.05 to 0.025 shifted the measured times by at most 5.87 × 10⁻¹⁴ across
+the six controls. No π-based sampling grid enters the search.</p>
+<p>For the fully signed transfer, the contact barrier preserves complete
+exchange but changes its speed. The <a href="#NATIVE_CLOCK">nonlinear
+calculation</a> gives a phase-weighted integral that still equals π. It
+needs a phase-sensitive observer. The unweighted product 4T moves from
+3.141593 at zero contact to 3.151623 at contact 1. The initial curvature
+rate remains 4. Uniform and resolved neighbours differ because the
+former cancel the signed child sums.</p>
+<p>The factor π at half a sinusoidal cycle is shared with other two-mode
+oscillators. The GFD-specific result is the exact embedding of this pair
+into the signed 24-position register and its visibility from one
+tile.</p>
+<h2
+id="local-hops-and-an-adjacent-only-interaction-are-different-tests">2.
+Local hops and an adjacent-only interaction are different tests</h2>
+<p>There are 24 top-only, 48 middle–top and 24 bottom–middle undirected
+hops per chamber. At zero rotation none of these changes the two outside
+positions together. However, 48 of 96 interchamber hops change all
+three. Even within a chamber, the tile energy is</p>
+<pre><code>Hᵢᵢ = 1 + 2[c = k].</code></pre>
+<p>A direct comparison of the first and last digits cannot be written as
+a sum of two adjacent-pair functions. See the <a
+href="#NATIVE_LINES">matrix and one-port proof</a>.</p>
+<p>The earlier adjacent-line selection was a condition on a detector. To
+look for it in evolving powers, sum both chamber powers for each tile,
+then group by increment d=(b−a) mod 8. Call the resulting shares
+g₀,…,g₇. These bits include carries. They differ from the three paired
+digits labelling an individual tile.</p>
+<p>For fixed middle bit, test how much the effect of changing the top
+bit depends on the bottom bit. The adjacent-only form
+g(d)=h(top,middle)+k(middle,bottom) holds exactly when both differences
+vanish.</p>
+<pre><code>Δ₀ = −g₀ + g₁ + g₄ − g₅
+Δ₁ = −g₂ + g₃ + g₆ − g₇.</code></pre>
+<p>In the isolated signed exchange, g=(0,4,4,2,4,2,4,4)/24 at all times.
+The two residuals are 1/4 and −1/12. This clock does not make the
+measured digit weights adjacent-only.</p>
+<p>Project these weights through the signed response C(a,d)=χ(a,(a+d)
+mod 8). With vertices listed 0 through 7, the BBP target is
+(0,4,0,0,−2,−1,−1,0). For the unbiased signed launch into an initially
+empty one-port neighbour, the <a href="#NATIVE_LINES">port
+symmetries</a> forbid any simultaneous match to adjacent-only structure
+and a nonzero multiple of this target at any time. This result includes
+symmetric contact.</p>
+<p>The <a href="#ADJACENCY_AUDIT">independent audit</a> also treats 64
+single-tile inputs and all 24 distinct port orders of a four-cell chain.
+It excludes each property separately in the linear runs at every nonzero
+algebraic model time and at the first eight isolated-clock ticks. The
+latter required a separate proof because the reference times nπ/4 are
+transcendental. There are (64 + 24 × 4) × 8 = 1,280 certified checks.
+Isolated coincidences at other transcendental times, other preparations
+and other detectors remain open.</p>
+<h2 id="calculating-an-address-versus-moving-power">3. Calculating an
+address versus moving power</h2>
+<p>The <a
+href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/BOOK_OF_CHANGES_AND_PI.md">original
+research</a> reads π in base eight. Starting at its integer part 3, add
+the successive octal digits modulo eight. Each pair of consecutive
+vertices specifies one of 64 hexagrams. The prior vertex study used BBP
+digits as the input. This release computes them a second way.</p>
+<h3 id="timing-route">Timing route</h3>
+<p>The simulation checks the signed reduction against all 132
+coordinates. Rescale time by the derived rate Ω. The normalized linear
+imbalance satisfies D″=−D in this variable. Its velocity starts at zero
+with slope one. The event solver uses its power-series recurrence and
+integer error bounds to bracket the first positive velocity zero. The
+resulting dimensionless angle ΩT begins</p>
+<pre><code>3.110375524210264302151423…  in base eight.</code></pre>
+<p>The event solver never loads the BBP digit routine. The independent
+comparison runs after decoding. The two calculations agree through 384
+octal places, including every transition up to full coverage. The new
+code reproduces the first complete 32 face activations at step 15 and
+full pair coverage at step 332.</p>
+<p>A 332-digit octal prefix has 996 data bits. Given the exact rate 4, a
+symmetric measurement error in T would have to stay below about 3.13 ×
+10⁻³⁰² to guarantee this prefix. The notebook uses exact arithmetic on
+the model equation. A floating-point peak time, a stopwatch or an
+imprecisely calibrated physical oscillator cannot by itself justify that
+digit record. <a href="#CLOCK_AUDIT">Precision audit</a>.</p>
+<h3 id="physical-route">Physical route</h3>
+<p>Run one free cell with no measurement feedback, switching or
+resetting. At tick n, score the share of total power on both copies of
+the nth target tile. For one tile launch, the target wins outright at
+seven of 332 ticks. The fully signed launch has 24 equal peaks and no
+unique winner.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Initial state</th>
+<th style="text-align: right;">Mean target power</th>
+<th style="text-align: right;">Unique peaks on target</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Signed shell</td>
+<td style="text-align: right;">1.45582%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>One tile 123</td>
+<td style="text-align: right;">1.51234%</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="odd">
+<td>Numerically optimal state for mean power</td>
+<td style="text-align: right;">3.11134%</td>
+<td style="text-align: right;">35</td>
+</tr>
+</tbody>
+</table>
+<p>The optimized state is allowed to know every target in advance. The
+average of all 332 target projectors, each propagated back to launch
+time, bounds every normalized initial state. A separate integer
+certificate puts its largest eigenvalue below 0.03122. Thus <strong>even
+a specially chosen initial state cannot concentrate the field along the
+recorded walk on this clock grid</strong>. The 35 peak wins are for one
+optimizer and do not bound other weak encodings. See the <a
+href="#EVENT_OCCUPANCY">fixed-tick proof</a>.</p>
+<p>Even at arbitrary observation times, <a href="#NATIVE_WALK">the
+independent transfer calculation</a> limits mean target occupancy to at
+most 58.1782% in the isolated linear model. It also gives a simple
+obstruction at the first transition. A symmetry fixes the first target
+122 and exchanges the next requested tile 301 with 031. Starting on 122
+makes those two readings equal, so the requested next tile cannot stand
+out uniquely. This tie survives symmetric contact.</p>
+<h2 id="what-is-still-missing">4. What is still missing?</h2>
+<p>The strongest positive result is a signed clock that is observable
+from a single local excitation. The strongest negative result is the
+quantitative separation between a clock-derived address and the actual
+distribution of power. The archived traversal needs a way to keep track
+of a digit place, carry to the next vertex and retain the result. The
+signed transfer's projective state alone returns after two extrema. It
+cannot supply that memory to a fixed phase-invariant detector.</p>
+<p>A useful next experiment is to look for memory in a connected,
+asymmetric cluster. A convincing dynamical result would have to produce
+the next address from the current field without access to the prefix,
+the target digit or a programmed switch. A scoring copy of the archive
+can remain separate. A comparison against a reversed and a shuffled walk
+would test whether any improvement depends on order. The existing
+results concern the specified observations, so they leave that broader
+question open.</p>
+<h2 id="reproduction">Reproduction</h2>
+<p>Six agents worked in two groups. The first derived the hopping, clock
+and free-transfer claims. The second challenged those results with
+asymmetric chains, individual tiles, independent timing bounds and an
+optimization over the entire initial-state space. The lab combines these
+checks with the same resolved numerical solver as the previous
+release.</p>
+<p>Use Node.js and Python with NumPy, SciPy, mpmath and SymPy. Browser
+checks use Playwright and Chromium.</p>
+<pre><code>python -B bundle.py
+node native_test.js
+node native_test.js --csv &gt; occupancy.csv
+node experiments.js native 0 --csv
+node experiments.js native 3
+python -B native_browser_test.py
+python -B research_browser_test.py</code></pre>
+<p>The six research scripts are native_lines.py, adjacency_audit.py,
+native_clock.py, clock_audit.py, native_walk.py and event_occupancy.py.
+The release includes their outputs and the new solver and browser logs.
+The comprehensive historical suite remains available through
+verify.py.</p>
+<a href="#NATIVE">Back to overview ↑</a></section><section id="NATIVE_LINES"><small>GFD 10 &nbsp; / &nbsp; LINE INTERACTIONS</small><h1 id="does-the-gfd-cell-enforce-adjacent-line-interactions">Does the
+GFD cell enforce adjacent-line interactions?</h1>
+<p><strong>The unrotated surface hops within a chamber change only
+neighboring subsets of the three paired lines. The full Hamiltonian also
+couples the two outside lines.</strong> For the signed transfer on a
+single port, an exact symmetry obstruction prevents a particular power
+read from being both additive on adjacent lines and proportional to BBP
+with nonzero signal. These statements involve different tests of
+locality.</p>
+<h2 id="which-positions-change">Which positions change?</h2>
+<p>In the I Ching atlas, pair each lower bit with the corresponding
+upper bit as 2 × lower + upper. Call the bottom, middle and top digits
+c,u,k. Their XOR is the missing label f. The 64 physical tile indices
+per chamber are 16f+4c+u.</p>
+<p>At zero rotation, count nonzero off-diagonal entries in the isolated
+Hamiltonian, counting each undirected edge once. The changed positions
+are</p>
+<table>
+<thead>
+<tr class="header">
+<th>Positions updated</th>
+<th style="text-align: right;">Within each chamber</th>
+<th style="text-align: right;">Crossing chambers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Top</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr class="even">
+<td>Middle and top</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>Bottom and middle</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>All three</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">48</td>
+</tr>
+</tbody>
+</table>
+<p>The table omits edges to the four origin components, which have no
+paired-line address. It gives a genuine local <em>update</em> rule
+within one chamber. A sum of adjacent pair operators would be more
+restrictive. In particular its diagonal would be h(c,u)+k′(u,k). Instead
+the engine's on-site coefficient is</p>
+<pre><code>Hᵢᵢ = 1 + 2[f=u] = 1 + 2[c=k].</code></pre>
+<p>At any fixed middle digit, comparing outside digits 0 and 1 gives
+diagonal values 3,1,1,3 with mixed difference 4. The diagonal alone
+excludes that operator decomposition. At nonzero depth rotation the
+added diagonal is constant on tiles, so the same difference survives.
+The off-diagonal counts above only concern zero rotation.</p>
+<h2 id="from-line-pairs-to-an-octal-digit">From line pairs to an octal
+digit</h2>
+<p>For digit d define g(d) by summing a tile observable over the eight
+starts a with upper trigram b=(a+d) mod 8. The three bits of d include
+carries and differ from a list of independent line flips. At fixed
+middle bit, the two outside-line mixed differences are</p>
+<pre><code>Δ₀ = −g(0)+g(1)+g(4)−g(5)
+Δ₁ = −g(2)+g(3)+g(6)−g(7).</code></pre>
+<p>Both vanish exactly when g is the sum of a bottom–middle and a
+middle–top function. The on-site coefficient above gives
+g=(16,10,12,14,8,14,12,10) with differences (−12,4). This checks the
+generator. To check an actual evolving state use tile powers below.</p>
+<h2 id="a-one-port-no-go-result">A one-port no-go result</h2>
+<p>Launch the existing unbiased signed transfer into a cell attached to
+one empty neighbour through port p. Use the output matrix
+C(a,d)=χ(a,(a+d) mod 8), and set w=Cg. Let g sum the instantaneous tile
+powers over starts, using one chamber, either cell, or a fixed linear
+combination of these groups. Origin components are excluded. Let
+b=(0,4,0,0,−2,−1,−1,0) in vertex order 0 through 7.</p>
+<p>The six permutations fixing p relabel all three digits, permute f
+accordingly, and act by signed rotations or reflections on the three
+origin axes. They preserve both the isolated generator and port
+coupling. They also permute the contact pairs, preserving the barrier.
+Applying a permutation to the initial state multiplies it by the
+permutation sign. By uniqueness of the evolution, this remains true at
+each time on its interval of existence, including for symmetric contact
+and depth rotation.</p>
+<p>Any word missing at least two of the three unmarked labels is fixed
+by swapping those two. Its amplitude must equal its negative, hence
+vanish. The remaining 42 records form seven orbits of size six, each of
+constant power within a chamber. Let M(d,j) count the starts whose
+paired word lies in orbit j at increment d. Then g=Mv for seven orbit
+powers v, and w=CMv. This linear envelope need not all be accessible
+through evolution.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Port</th>
+<th style="text-align: right;">Rank of CM</th>
+<th>Restriction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0 or 3</td>
+<td style="text-align: right;">2</td>
+<td>g(d)=g(−d mod 8), so w(a)=w(7−a)</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td style="text-align: right;">5</td>
+<td>2Δ₀=−3w₁−2w₂−3w₃−6w₄−5w₅</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td style="text-align: right;">5</td>
+<td>2Δ₀=w₁−2w₂−3w₃−2w₄−w₅</td>
+</tr>
+</tbody>
+</table>
+<p>For ports 0 and 3, the permutation swapping 1 and 2 exchanges the two
+trigrams and reverses the increment. A nonzero multiple of b violates
+this symmetry. For ports 1 and 2, the displayed row identities follow by
+multiplying the seven columns of M. If w=λb then Δ₁=w₃=0 but Δ₀ equals
+5λ/2 or 9λ/2. Thus <strong>no nonzero multiple of b can satisfy both
+locality tests</strong>. Merely observing a silent Wind slot is
+insufficient. The identities are linear, so a temporal sum or average of
+these powers obeys the same obstruction for a fixed port.</p>
+<p>The claim applies to this power-to-digit mapping and the specified
+sign-symmetric launch. Different relative phases, independently
+controlled drives, several marked ports and other observations require
+separate tests. The absence of BBP from this joint read does not
+prohibit a different BBP detector.</p>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B native_lines.py</code>.
+The script enumerates the surface updates, verifies the identities using
+integers, and checks the relabelling of the actual engine matrices,
+contact pairs and live trajectories at time 0.7 for 16 pair
+configurations and all six stabilizer permutations.</p>
+<a href="#NATIVE">Back to overview ↑</a></section><section id="ADJACENCY_AUDIT"><small>GFD 10 &nbsp; / &nbsp; LOCALITY AUDIT</small><h1 id="asymmetric-chains-and-single-tile-launches">Asymmetric chains
+and single-tile launches</h1>
+<p><strong>Breaking the one-port symmetry does not automatically give an
+adjacent-line read.</strong> In the linear engine we tested all 64
+single-tile launches and all 24 open four-cell chains with three
+different ports. For each case the power read fails both the adjacency
+test and BBP proportionality at every nonzero algebraic time. A separate
+enclosure establishes failure on the eight reference ticks nπ/4 for
+n=1,…,8. At other transcendental times an isolated coincidence remains
+possible. The results exclude either exact property persisting over any
+interval.</p>
+<h2 id="the-observation">The observation</h2>
+<p>Use the resolved reciprocal matrices at unit coupling, zero rotation,
+zero contact. For an isolated cell launch one tile in chamber B. For the
+chains use the three-port geometry with a signed transfer in cell 0,
+other cells empty. Launch normalization cancels. Relabelling all four
+symbols as in the port covariance proof carries the 012 chain to all 24
+orders, with at most an overall sign on the launch. The same
+relabellings reduce the 64 single-tile inputs to five classes by
+equality of the three paired digits.</p>
+<p>Observe each cell on its own. Sum both chamber powers at each address
+(a,b), then group by digit d=(b−a) mod 8 to form the eight-vector g.
+This measurement uses no origin power. The labels d inherit carries.
+They differ from the three paired digits of an individual tile.</p>
+<ul>
+<li><a href="#NATIVE_LINES">Adjacent-line additivity</a> requires both
+mixed differences Dg to vanish.</li>
+<li>With C the signed digit table and b=(0,4,0,0,−2,−1,−1,0) in vertex
+order, every multiple of b satisfies (22 I−bbᵀ) Cg=0 because
+bᵀb=22.</li>
+</ul>
+<p>For this test the two conditions are separate. Neither condition is
+reached at the times certified below. Other detectors, time-dependent
+interventions, nonlinear contacts and coherent mixing of different cells
+lie outside this calculation.</p>
+<h2 id="integer-moments-and-algebraic-times">Integer moments and
+algebraic times</h2>
+<p>The intended rational Hamiltonian has M=36H integral.
+adjacency_audit.py checks the exported matrices against this scaling and
+uses the integer matrices for all certificates. For real launch z define
+vⱼ=Mʲz. At even order n the vector of site-power derivatives at zero,
+multiplied by 36ⁿ, is</p>
+<pre><code>Σⱼ (−1)^(n/2+j) binom(n,j) vⱼ ⊙ vₙ₋ⱼ .</code></pre>
+<p>The odd derivatives vanish. Applying the two linear tests to these
+vectors gives the first nonzero orders.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Launch</th>
+<th>Observation</th>
+<th style="text-align: right;">Outer differences</th>
+<th style="text-align: right;">BBP perpendicular residual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Single tile</td>
+<td>56 inputs with a≠b</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Single tile</td>
+<td>8 inputs with a=b</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td>Signed chain</td>
+<td>Cell 0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Signed chain</td>
+<td>Cell 1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td>Signed chain</td>
+<td>Cell 2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td>Signed chain</td>
+<td>Cell 3</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table>
+<p>Each test therefore has a component that is a nonzero analytic
+function. In particular even in the far cell both effects occur already
+at order 16 in power. The earlier GFD propagation result gives order 8
+in the signed base amplitude.</p>
+<p>There is a stronger exact-time consequence. Each scalar component of
+the unnormalized tests is a finite sum of exp(−iλt) with algebraic
+coefficients and distinct algebraic energy differences λ. This follows
+by spectral decomposition of the rational symmetric matrix and grouping
+equal frequencies. By the Lindemann–Weierstrass theorem, exponentials of
+distinct algebraic numbers are linearly independent over algebraic
+coefficients. Thus at any nonzero real algebraic t, including every
+nonzero rational time, a nontrivial component of this form cannot
+vanish. This argument gives no quantitative separation from zero. It
+concerns exact mathematical evolution, independent of floating-point
+step errors.</p>
+<h2 id="a-separate-certificate-at-the-reference-clock-ticks">A separate
+certificate at the reference clock ticks</h2>
+<p>The preceding theorem does not apply to nπ/4. These are the <a
+href="#NATIVE_CLOCK">isolated signed exchange ticks</a>. We also use
+them as a reference grid for chains and for single tiles without a
+signed clock. They need not be extrema of a general trajectory. The
+following numbers are minima across the indicated launches and eight
+samples, rounded for display. The first column measures ‖Dg‖₂, the
+second measures ‖(I−bbᵀ/22)Cg‖₂, both divided by the sum of g.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th style="text-align: right;">Outer residual</th>
+<th style="text-align: right;">BBP residual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Isolated tile</td>
+<td style="text-align: right;">0.008606</td>
+<td style="text-align: right;">0.017379</td>
+</tr>
+<tr class="even">
+<td>Chain cell 0</td>
+<td style="text-align: right;">0.119095</td>
+<td style="text-align: right;">0.104637</td>
+</tr>
+<tr class="odd">
+<td>Chain cell 1</td>
+<td style="text-align: right;">0.050074</td>
+<td style="text-align: right;">0.021617</td>
+</tr>
+<tr class="even">
+<td>Chain cell 2</td>
+<td style="text-align: right;">0.028810</td>
+<td style="text-align: right;">0.045708</td>
+</tr>
+<tr class="odd">
+<td>Chain cell 3</td>
+<td style="text-align: right;">0.059925</td>
+<td style="text-align: right;">0.030786</td>
+</tr>
+</tbody>
+</table>
+<p>The verification uses exact integers for the exclusion, with floating
+point only for this display table. The time grid is a control input for
+this audit. The generated-clock experiment runs separately.</p>
+<ol type="1">
+<li>Set S=10⁴⁶. The Machin formula π/4=4 atan(1/5)−atan(1/239),
+truncated after 48 terms in each alternating series and floored at scale
+S, gives a time error below 2/S.</li>
+<li>The Hamiltonian row norm and spectral norm are at most 17. Over one
+reference tick the matrix argument has norm below 14. Use 128 Taylor
+terms after the constant. The scalar Taylor integral remainder on the
+imaginary axis bounds the operator error by 14¹²⁹/129! &lt; 10⁻⁶⁹.</li>
+<li>Each real and imaginary component of each term is floored once with
+absolute error below 1/S. Across at most 528 complex entries its
+Euclidean error is below 33/S per term. Propagating a single such error
+through the later recurrence multiplies the summed error by at most
+exp(14) &lt; 1.3 × 10⁶. The total error per step from rounding is below
+128 × 33 × 1.3 × 10⁶ / S.</li>
+<li>The computed state norm is checked below 6 at each tick. Hence the
+time error contributes at most 6 × 17 × 2/S per tick. Unitary
+propagation simply adds the error bounds over eight ticks, giving state
+error below 10⁻³⁴. The total absolute power error is below 10⁻³⁰ by
+Cauchy–Schwarz. The code requires a component of each integer-scaled
+test larger than 10⁻²⁷ before normalization, well above this bound even
+after multiplying by the test matrices.</li>
+</ol>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B adjacency_audit.py</code>.
+The script checks all 1,280 sampled cell and time combinations as well
+as the integer derivatives.</p>
+<a href="#NATIVE">Back to overview ↑</a></section><section id="NATIVE_CLOCK"><small>GFD 10 &nbsp; / &nbsp; EXCHANGE CLOCK</small><h1 id="the-exchange-clock-before-bbp-preparation">The exchange clock
+before BBP preparation</h1>
+<p><strong>The standard signed transfer produces equally spaced extrema
+without a prescribed sampling period.</strong> On the full isolated-cell
+parameter range, the normalized chamber power difference alternates
+between −1 and +1. The period depends on contact strength, and the
+projective state returns after just two ticks. A fixed observation of
+those states cannot produce an eight-slot BBP pattern or the 332-step
+octal walk.</p>
+<h2 id="exact-reduction-from-132-amplitudes">Exact reduction from 132
+amplitudes</h2>
+<p>Use the existing fine-cell transfer launch with zero bias and zero
+phase. The signed Yang Hui shell χ has 24 entries of magnitude one, with
+opposite signs in each pair of unresolved children. It is constructed
+from the six I Ching lines in the signed register study. The engine puts
+χ/2 in B, zero in A and zero at the origin. Its squared norm is 6. This
+is a specified signed excitation. The dynamics are not claimed to
+generate the initial signs.</p>
+<p>Write the chamber fields as Aχ and Bχ. The Hamiltonian restricts to
+diagonal 3 and off-diagonal −2 on these two columns. The depth operator
+contributes only a common diagonal 2ω, since all parent means vanish.
+Every active contact sees radius |A| or |B|, so after removing the
+common phase the equations are</p>
+<pre><code>i A′ = −J B + g |A| A/(1−|A|)
+i B′ = −J A + g |B| B/(1−|B|),     J = 2.</code></pre>
+<p>This restriction also holds with empty neighbours through uniform
+interfaces, whose cross blocks annihilate the signed columns. Resolved
+interfaces need not preserve it.</p>
+<h2 id="extrema-from-conservation">Extrema from conservation</h2>
+<p>Put N=|A|²+|B|²=1/4, p=|A|², r=√p, s=√(N−p). The normalized imbalance
+is D=(2p−N)/N. Define</p>
+<pre><code>F(r) = −ln(1−r) − r − r²/2
+Δ = F(√N) − F(r) − F(s).</code></pre>
+<p>The energy after subtracting the common diagonal and dividing by 24
+is −2J Re(A<em>B) + 2g[F(r)+F(s)]. Conservation gives Re(A</em>B)=−gΔ/J.
+Since p′=−2J Im(A*B),</p>
+<pre><code>(p′)² = 4J²p(N−p) − 4g²Δ².</code></pre>
+<p>The derivative of F(√p) equals √p/[2(1−√p)]. It increases from zero
+to 1/2. Integrating this derivative gives 0 ≤ Δ ≤ min(p,N−p)/2.
+Consequently gΔ/(Jrs) ≤ 1/2 for 0≤g≤2, so no intermediate turning point
+is possible. The endpoints are regular reversals because the empty
+amplitude has nonzero derivative there. Swapping A and B leaves the
+equations unchanged. After a complete transfer the state is the swapped
+launch up to phase, so the same interval repeats.</p>
+<p>With p=N sin²θ the time between opposite extrema is</p>
+<pre><code>T = (1/J) ∫₀^{π/2} [1 − (gΔ/(Jrs))²]^(−1/2) dθ.</code></pre>
+<p>In the interior Δ is positive. Hence T strictly increases with g≥0 in
+the tested range. At g=0, D=−cos(2Jt), so T=π/(2J). The initial
+curvature rate Ω=√(−D″(0)/D(0)) equals 2J at every contact strength
+because A′(0)=iJB(0). Changing the time unit rescales Ω and T inversely.
+Changing g/J changes the dimensionless product ΩT.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Contact g</th>
+<th style="text-align: right;">ΩT from conserved energy</th>
+<th style="text-align: right;">Ω times measured quadrature integral</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3.141592653590</td>
+<td style="text-align: right;">3.141592653590</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">3.142215451557</td>
+<td style="text-align: right;">3.141592653590</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">3.144087107190</td>
+<td style="text-align: right;">3.141592653589</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.151623078957</td>
+<td style="text-align: right;">3.141592653586</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3.182584267819</td>
+<td style="text-align: right;">3.141592653573</td>
+</tr>
+</tbody>
+</table>
+<p>The last column uses q(t)=|Im(A*B)|/(|A||B|) on the first interval,
+extended by 1 at its endpoints. The same signed tile in both chambers
+supplies that relative-phase measurement. The equation for p′ gives θ′=J
+q(t) throughout the exchange. Thus Ω ∫₀ᵀ q(t) dt = π exactly. This is
+the angle swept by a complete transfer, and requires a phase-sensitive
+detector. No denominator, base conversion, digit storage or traversal
+rule is generated by this identity.</p>
+<h2 id="what-the-clock-can-distinguish">What the clock can
+distinguish</h2>
+<p>At every other extremum the state returns up to phase. All fixed
+global-phase-invariant observations of the extremal states are therefore
+periodic with period dividing two. In particular all within-chamber
+currents vanish because each chamber is a single real shape times a
+scalar. The original three-mode detector reduces to √2[cos(4t)−1] at
+g=0, and samples 0 and −2√2 alternately at every g. The slower component
+needed in the prepared BBP experiment is absent.</p>
+<p>The following independent controls use the first stationary point of
+the <em>source</em> chamber imbalance divided by the initial norm, not a
+clock fitted to the trajectory. For the pulse and tile these are
+whole-chamber powers, summing all 64 tiles in each chamber. They include
+components orthogonal to χ. A detector projecting onto χ before taking
+powers can give a different clock on the same trajectory. The
+whole-chamber pulse and tile have initial curvature rates √12 and √32
+respectively. The BBP preset explicitly occupies an additional mode.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Launch</th>
+<th style="text-align: right;">First stationary time</th>
+<th style="text-align: right;">Normalized source imbalance there</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Signed transfer, resolved pair</td>
+<td style="text-align: right;">0.783114</td>
+<td style="text-align: right;">0.965843</td>
+</tr>
+<tr class="even">
+<td>Signed transfer, uniform pair</td>
+<td style="text-align: right;">0.785398</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>Default pulse</td>
+<td style="text-align: right;">0.524867</td>
+<td style="text-align: right;">−0.436222</td>
+</tr>
+<tr class="even">
+<td>Single signed tile</td>
+<td style="text-align: right;">0.443143</td>
+<td style="text-align: right;">0.100958</td>
+</tr>
+<tr class="odd">
+<td>Prepared three-mode BBP</td>
+<td style="text-align: right;">0.785398</td>
+<td style="text-align: right;">−1/9</td>
+</tr>
+</tbody>
+</table>
+<p>Run <code>python -B native_clock.py</code> for integer identities, an
+independent quadrature and the full engine. Event detection uses
+derivative sign changes on steps of 0.002 and 40 bisections. It receives
+no value of π. A second integration uses 256 subintervals of the
+measured first exchange for composite Simpson quadrature of q. Across
+the five isolated contact tests the weighted angle differs from π by at
+most 1.7×10⁻¹¹. Peak sampled energy drift was below 4.5×10⁻¹⁰. Finite
+precision does not certify an unlimited number of octal digits.</p>
+<a href="#NATIVE">Back to overview ↑</a></section><section id="CLOCK_AUDIT"><small>GFD 10 &nbsp; / &nbsp; PRECISION</small><h1 id="a-one-tile-clock-and-the-precision-cost-of-reading-it">A
+one-tile clock and the precision cost of reading it</h1>
+<p><strong>One local excitation suffices to reveal the exchange clock if
+it overlaps the signed Pascal pattern.</strong> This result concerns the
+measured projection. The original two-mode signed preparation is
+unnecessary for that particular observation in an isolated linear cell.
+The sign mask remains part of the detector.</p>
+<h2 id="the-64-address-test">The 64-address test</h2>
+<p>Let P contain the two unnormalized 132-vectors (χ,0,0) and (0,χ,0).
+The entries of χ are the alternating Yang Hui records, nonzero on 24
+positions out of 64. At zero contact and rotation the real symmetric
+chamber operator obeys</p>
+<pre><code>Pᵀ P = 24 I,     Pᵀ H = [[3,−2],[−2,3]] Pᵀ.</code></pre>
+<p>Consequently y=Pᵀz/√24 evolves as a closed pair even when z has power
+elsewhere. A unit-amplitude tile j in chamber B gives y(0)=(0,χⱼ/√24).
+For each of the 24 signed positions the observed power is exactly 1/24
+of the total. Its imbalance, divided by this initial projected power, is
+−cos(4t). The sign reverses for a launch in A. The first opposite
+extremum is at π/4. This explains why the same single tile can have its
+first <strong>total</strong> imbalance extremum near 0.443143 and its
+first <strong>signed</strong> extremum near 0.785398.</p>
+<p>On each of the remaining 40 addresses at least two of the four labels
+are absent from the paired word. Swapping those two labels fixes the
+tile but reverses both columns of P. The swap commutes with H and
+permutes the contact pairs. Uniqueness of the initial-value solution
+forces the signed projection to remain zero, even under the symmetric
+contact law. Breaking this symmetry can invalidate the argument.</p>
+<p>At contact g=1 the initial signed fraction on a signed tile is still
+1/24, but the linear projection ceases to be autonomous. With the
+engine's single-tile amplitude 0.75, the projected power at t=0.7 is
+0.97053339 of its initial value. This control differs from the <a
+href="#NATIVE_CLOCK">pure signed launch</a>, which remains in the
+two-mode space at nonzero contact.</p>
+<h2 id="from-the-first-extremum-to-an-octal-prefix">From the first
+extremum to an octal prefix</h2>
+<p>For the linear isolated exchange define scaled time x=Ωt, Ω=4 from
+the verified eigenvalue gap. The normalized B-launch imbalance satisfies
+D″=−D, D(0)=−1 and D′(0)=0, in x units. Its velocity starts as
+x−x³/6+x⁵/120−…. It is positive on (0,2] by the first two terms, and
+negative at 4 by the series enclosure. Zeros are simple by uniqueness.
+Starting from any zero gives the same solution up to scale and
+translation, so successive zeros are more than two scaled units apart.
+The crossing in (2,4) is unique.</p>
+<p>The engine's integer recurrence in native_flow.js brackets this
+crossing. With scale S and grid point x=X/S the positive series
+magnitudes satisfy</p>
+<pre><code>t₀ = X,     tⱼ = tⱼ₋₁ x²/[(2j)(2j+1)].</code></pre>
+<p>Flooring to integers at each step loses less than one unit in the
+first step. From j=2 onward the multiplier is at most 16/20. Thus
+cumulative error per term stays below 5 units. Once a floored magnitude
+vanishes, the alternating tail starting there is bounded by its first
+true magnitude, also below 5. The safety radius 5(j+1) covers all
+accumulated errors. The solver bisects only on certified signs and
+reports digits when both endpoints have identical prefixes.</p>
+<p>As an independent check the audit brackets 16 atan(1/5) − 4
+atan(1/239) by exact rational alternating sums. The tangent addition
+formula and the angle range identify this quantity as π. Its bracket
+lies inside the event solver's intervals at 1, 16, 332 and 384 octal
+places. All 384 octal places also agree with the separate BBP digit
+extractor. The first 332 vertex transitions, including full coverage at
+step 332, agree exactly.</p>
+<h2 id="numerical-precision-is-part-of-the-readout">Numerical precision
+is part of the readout</h2>
+<p>For a scaled event angle X and n octal places, let k=floor(8ⁿX). A
+symmetric absolute error strictly below</p>
+<pre><code>min(X − k/8ⁿ, (k+1)/8ⁿ − X)</code></pre>
+<p>guarantees an unchanged prefix. The rational bounds certify the
+following margins for X=π. The last column gives the smallest integer m
+such that an error bound of 2⁻ᵐ suffices.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Octal places</th>
+<th style="text-align: right;">Symmetric angle margin</th>
+<th style="text-align: right;">m</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8.91 × 10⁻⁶</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2.78 × 10⁻⁸</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1.22 × 10⁻¹⁶</td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">4.68 × 10⁻¹⁴²</td>
+<td style="text-align: right;">470</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">192</td>
+<td style="text-align: right;">7.39 × 10⁻¹⁷⁵</td>
+<td style="text-align: right;">579</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">209</td>
+<td style="text-align: right;">5.79 × 10⁻¹⁹⁰</td>
+<td style="text-align: right;">629</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">332</td>
+<td style="text-align: right;">1.25 × 10⁻³⁰¹</td>
+<td style="text-align: right;">1000</td>
+</tr>
+</tbody>
+</table>
+<p>With Ω exactly 4, the last margin corresponds to a timing error below
+approximately 3.13 × 10⁻³⁰². This is the precision required for this
+direct full-prefix timing protocol. Other algorithms can compute digits
+without measuring one event to that tolerance. High precision here comes
+from solving a verified two-mode equation in integer arithmetic. The
+ordinary numerical trajectory does not measure hundreds of digits.
+Converting the resulting scalar to octal, accumulating vertices and
+storing the path are additional operations. A state sampled at
+successive extrema of the isolated signed exchange just alternates
+between chambers.</p>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B clock_audit.py</code> for
+integer operator checks, six permutation tests, 256 live tile launches,
+independent angle enclosures and the digit and traversal comparison.</p>
+<a href="#NATIVE">Back to overview ↑</a></section><section id="NATIVE_WALK"><small>GFD 10 &nbsp; / &nbsp; FREE TRANSFER</small><h1 id="can-occupancy-alone-follow-the-octal-addresses">Can occupancy
+alone follow the octal addresses?</h1>
+<p><strong>A single isolated linear cell cannot concentrate all its
+power successively on the prescribed addresses, even at arbitrary
+observation times.</strong> Here a vertex pair (a,b) labels one tile in
+each chamber of the 132-amplitude model. Its occupancy is their summed
+power. Origin power counts in the normalization. We use the octal digit
+schedule solely to score this experiment, after constructing bounds for
+every address pair.</p>
+<h2 id="symmetry-at-the-first-transition">Symmetry at the first
+transition</h2>
+<p>The first two digits are both 1. They specify 3→4 and 4→5, with
+paired words 122 and 301. A simultaneous label swap 0↔︎3 fixes the first
+word and exchanges 301 with 031. Such swaps preserve H and the contact
+pairs when the vector origin is transformed by the corresponding
+tetrahedral orthogonal map. Thus an initially localized 122 launch gives
+identical powers on 301 and 031 at all times. A unique largest power at
+301 is impossible. The tie persists with the symmetric contact and depth
+terms. The script checks four combinations of those controls in the live
+solver.</p>
+<p>Across the 331 successive changes on the archived walk, 200 requested
+destinations have at least one companion under permutations fixing the
+source. Even if an external rule requires the next lower trigram to
+equal the previous upper trigram, 78 ties remain. This count assumes
+restarting from each localized source. An evolving superposition need
+not retain that stabilizer.</p>
+<h2 id="a-uniform-upper-bound-with-no-restart">A uniform upper bound
+with no restart</h2>
+<p>Set contact and depth strengths to zero. The unitary evolution
+commutes with chamber swap accompanied by reversal of the vector origin.
+In each sector s=±1 a tile is the unit column eᵢˢ with its two entries
+proportional to (1,s). For a launch on eᵢˢ, the entire trajectory lies
+in the span of successive powers of H on that vector. Projection of eⱼˢ
+onto this span bounds squared transition amplitude from above for all
+times.</p>
+<p>The script calculates these projections exactly by integer Lanczos
+recurrence with 2H, verifying orthogonality and termination. The five
+orbit representatives cover all addresses under tetrahedral
+permutations. Over all 4,032 distinct ordered pairs both sector bounds
+are below 0.967. For 122→301 the bound is below 0.326. Orthogonality of
+the sectors allows any initial chamber ratio.</p>
+<p>More strongly choose arbitrary times tₖ, arbitrary normalized initial
+state and any list of addresses iₖ. Within a sector form the matrix of
+columns exp(iHtₖ)eᵢₖˢ. The sum of the requested occupancies is at most
+the largest eigenvalue of its Gram matrix. Each Gram entry is a
+transition over a time difference, so its absolute value is bounded by
+the square root of the projection bound above. Reciprocity allows taking
+the smaller bound between directions. Round the amplitude bounds upward
+to millionths to form a nonnegative matrix A. With mⱼ the number of
+occurrences of address j, its repeated-index majorant acts on
+address-constant vectors by A diag(m). For any positive vector z its
+largest eigenvalue is bounded by the largest component ratio (A
+diag(m)z)ᵢ / zᵢ. The script uses integer power iteration to choose z and
+exact rational comparisons. Taking the larger sector bound gives the
+following limits.</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Schedule</th>
+<th style="text-align: right;">Exact upper bound on mean power, rounded
+up</th>
+<th style="text-align: right;">Numerical spectral estimate of upper
+bound</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>All 332 archived samples</td>
+<td style="text-align: right;">0.581782</td>
+<td style="text-align: right;">0.398956</td>
+</tr>
+<tr class="even">
+<td>Any first visit to each of 64 tiles</td>
+<td style="text-align: right;">0.582309</td>
+<td style="text-align: right;">0.400748</td>
+</tr>
+</tbody>
+</table>
+<p>The numerical column substitutes the sum of absolute spectral
+projector entries for the amplitude bound. It agrees with the
+independent Lanczos projection calculation for the corresponding
+reachable spaces. Neither column is an achieved power. Bounds apply even
+to adaptive observation times without interventions. They permit
+low-power encodings, sign detectors and winner rules on general
+launches. They do not exclude driven or nonlinear traversal.</p>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B native_walk.py</code>.</p>
+<a href="#NATIVE">Back to overview ↑</a></section><section id="EVENT_OCCUPANCY"><small>GFD 10 &nbsp; / &nbsp; OCCUPANCY</small><h1 id="does-the-field-visit-the-requested-tiles-on-its-own-clock">Does
+the field visit the requested tiles on its own clock?</h1>
+<p><strong>At the 332 evenly spaced exchange ticks, no initial state of
+the isolated linear cell can put even 3.122% of its total power on the
+requested tiles on average.</strong> The digits supply the scoring rule
+only. They do not enter the Hamiltonian, the event spacing or either lab
+launch. The optimized control deliberately uses the entire record. A
+single normalized state evolves continuously, without resets.</p>
+<p>This test fixes the interval to the signed Pascal exchange
+half-period T. The <a href="#NATIVE_WALK">arbitrary-time test</a> covers
+nonuniform and adaptive timing, with a weaker concentration bound. Here
+contact and depth terms are zero. The 24 single-tile launches with
+nonzero signed overlap also give this spacing on their signed
+projection. Arbitrary launches may lack that clock component, in which
+case these times are only an external sampling grid.</p>
+<h2 id="optimum-over-all-launches">Optimum over all launches</h2>
+<p>Write Pⱼ for the rank-two projection onto the same hexagram address
+in both chambers, with zero on the origin. Let jₙ be the nth requested
+tile, U = exp(−iHT), N = 332. Then the mean requested occupancy for a
+unit initial state z is</p>
+<pre><code>z* S z,    S = (1/N) Σₙ₌₁ᴺ (Uⁿ)* P_{jₙ} Uⁿ .</code></pre>
+<p>The top eigenvalue is the exact optimum, even allowing the initial
+state to be chosen with foreknowledge of the entire schedule. A common
+time offset changes S by unitary conjugation. Reversing the sequence
+gives a matrix unitarily conjugate to its complex conjugate because H
+and the projections are real. Therefore the entire spectrum is
+unchanged. The optimization by itself cannot select a direction of
+time.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Schedule</th>
+<th style="text-align: right;">Numerically optimized mean power</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Archived octal walk</td>
+<td style="text-align: right;">3.11133635%</td>
+</tr>
+<tr class="even">
+<td>Reversed order</td>
+<td style="text-align: right;">3.11133635%</td>
+</tr>
+<tr class="odd">
+<td>One permutation with the same tile counts, seed 79</td>
+<td style="text-align: right;">3.20312105%</td>
+</tr>
+</tbody>
+</table>
+<p>The single shuffle is an order control. It provides no
+population-level inference.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Launch</th>
+<th style="text-align: right;">Mean requested power</th>
+<th style="text-align: right;">Unique maxima</th>
+<th style="text-align: right;">Maxima including ties</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Signed transfer</td>
+<td style="text-align: right;">1.45582329%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">116</td>
+</tr>
+<tr class="even">
+<td>Lab single tile 123</td>
+<td style="text-align: right;">1.51234049%</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="odd">
+<td>Leading eigenvector of S</td>
+<td style="text-align: right;">3.11133635%</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">35</td>
+</tr>
+</tbody>
+</table>
+<p>The live JavaScript experiment finds the first extremum of the signed
+transfer independently, then repeats that interval for each launch. The
+first two power traces agree with direct diagonalization at all 332
+samples within 10⁻⁹ absolute error. A numerical tie uses a power
+tolerance of 10⁻¹⁰. Optimizing mean power differs from maximizing the
+number of winners. The universal bound concerns mean power, and leaves
+open weak winner encodings on other launches.</p>
+<h2 id="certificate-for-the-upper-bound">Certificate for the upper
+bound</h2>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B event_occupancy.py</code>.
+Only the final comparison uses a floating-point eigensolver. The bound
+is established by the following integer checks.</p>
+<ol type="1">
+<li>Use M=2H, an integer symmetric matrix with absolute row sums at most
+32. For T=π/4 the step is exp(−iMπ/8). Machin's identity and 40 terms of
+each alternating arctangent series certify an approximation to π/8
+within 2⁻¹⁰⁰. This supplies an independent interval for the scoring
+calculation after the clock has been derived.</li>
+<li>Evaluate the degree-100 Taylor polynomial by matrix Horner
+recurrence at scale L=2¹⁰⁰. The operator norm of the exponent is below
+13. Along the imaginary axis the exponential has unit modulus, giving
+the remainder bound 13¹⁰¹/101! by the integral form of Taylor's theorem.
+Rounding down each real and imaginary part costs at most 187/L in
+Frobenius norm per stage. These errors amplify by a sum bounded by
+exp(13) &lt; 3¹³. Including the angle uncertainty, total error is below
+10⁻¹².</li>
+<li>Round to nearest at scale Q=2²⁹. The operator norm cost is at most
+94/Q. Hence the one-step error is below ε=2⁻²². Apply this matrix
+repeatedly, rounding products at the same scale. The nth power error is
+below 3nε by induction, using 1+3Nε &lt; 2 as a norm bound for prior
+powers. The code checks row and column squared norms before integer
+products to preclude overflow via Cauchy–Schwarz.</li>
+<li>Form the score matrix G for those approximate powers with each
+summand rounded to nearest, incurring at most another 94/Q in its mean.
+A numerical Cholesky factor suggests a factor of 0.031118 I − G. An
+integer check verifies that the rounded factor times its adjoint has
+residual with absolute row sums below 10⁻⁶. Thus the exact score for
+approximate powers has top eigenvalue below 0.031118 + 10⁻⁶ + 94/Q &lt;
+0.17641².</li>
+<li>View the projected states stacked over time and divided by √N as a
+single observation operator. Replacing the approximate powers by the
+true ones increases its operator norm by at most 3Nε. Therefore the
+actual mean score is bounded by (0.17641 + 3Nε)² &lt; 0.03122.</li>
+</ol>
+<a href="#NATIVE">Back to overview ↑</a></section></html>

@@ -1,0 +1,119 @@
+{
+  "mu": 10.0,
+  "cyclic_correction": 1.1305700574977537e-11,
+  "residual": 2.4513794079123364e-13,
+  "rows": [
+    {
+      "background": "vacuum",
+      "t": 0.6283185307179586,
+      "mean": 0.016364822158675147,
+      "smallest": 1.079011196553002e-11,
+      "largest": 0.10187445795599709,
+      "log10_shape": -46.84452187014864,
+      "chamber_conjugate_fraction": 0.0,
+      "projected_conjugate_norm": 0.0,
+      "signed_power": 0.008642139926825117,
+      "signed_mixed_fraction": 1.2254819076651782e-30
+    },
+    {
+      "background": "vacuum",
+      "t": 0.7853981633974483,
+      "mean": 0.023615279469910853,
+      "smallest": 6.2351667592004e-10,
+      "largest": 0.13649892620747464,
+      "log10_shape": -38.70478740433211,
+      "chamber_conjugate_fraction": 0.0,
+      "projected_conjugate_norm": 0.0,
+      "signed_power": 0.027016640246656284,
+      "signed_mixed_fraction": 4.435505439646316e-30
+    },
+    {
+      "background": "vacuum",
+      "t": 1.0,
+      "mean": 0.030288735801481698,
+      "smallest": 9.58302079918734e-09,
+      "largest": 0.17280384552615347,
+      "log10_shape": -30.729812579794807,
+      "chamber_conjugate_fraction": 0.0,
+      "projected_conjugate_norm": 0.0,
+      "signed_power": 0.08050739913998681,
+      "signed_mixed_fraction": 8.57082566672343e-31,
+      "dense_error": 1.0985295235096292e-12
+    },
+    {
+      "background": "vortex",
+      "t": 0.6283185307179586,
+      "mean": 0.020382992085992577,
+      "smallest": 1.091528443865921e-11,
+      "largest": 0.1318424002815712,
+      "log10_shape": -48.402460044378145,
+      "chamber_conjugate_fraction": 0.1453911597445021,
+      "projected_conjugate_norm": 8.477530202945991e-16,
+      "signed_power": 0.026733549295914788,
+      "signed_mixed_fraction": 0.9967207323029648
+    },
+    {
+      "background": "vortex",
+      "t": 0.7853981633974483,
+      "mean": 0.03563317278423095,
+      "smallest": 4.763514076821375e-10,
+      "largest": 0.30045242202784433,
+      "log10_shape": -42.146666275946025,
+      "chamber_conjugate_fraction": 0.19784315248816273,
+      "projected_conjugate_norm": 4.490347773431453e-15,
+      "signed_power": 0.05912449805636606,
+      "signed_mixed_fraction": 0.9519536009817234
+    },
+    {
+      "background": "vortex",
+      "t": 1.0,
+      "mean": 0.06261081920876163,
+      "smallest": 5.54870956995268e-09,
+      "largest": 0.7589052589314815,
+      "log10_shape": -37.082588633866024,
+      "chamber_conjugate_fraction": 0.20541820422302384,
+      "projected_conjugate_norm": 2.6039842160818957e-15,
+      "signed_power": 0.14863691727384426,
+      "signed_mixed_fraction": 0.6587602777931332,
+      "dense_error": 3.9728412972168795e-12,
+      "raw_relative_change": 7.159101031398825e-12
+    },
+    {
+      "background": "reversed",
+      "t": 0.6283185307179586,
+      "mean": 0.020385554532808627,
+      "smallest": 1.091420748561294e-11,
+      "largest": 0.13188067079901472,
+      "log10_shape": -48.40379494537517,
+      "chamber_conjugate_fraction": 0.12462170176536426,
+      "projected_conjugate_norm": 8.205826624733616e-16,
+      "signed_power": 0.02674022766065359,
+      "signed_mixed_fraction": 0.996730731549557
+    },
+    {
+      "background": "reversed",
+      "t": 0.7853981633974483,
+      "mean": 0.035641411746910295,
+      "smallest": 4.762172159289558e-10,
+      "largest": 0.30062838319983126,
+      "log10_shape": -42.14913513123292,
+      "chamber_conjugate_fraction": 0.17935197666262698,
+      "projected_conjugate_norm": 4.549306423716783e-15,
+      "signed_power": 0.059154413981175165,
+      "signed_mixed_fraction": 0.9519676128857184
+    },
+    {
+      "background": "reversed",
+      "t": 1.0,
+      "mean": 0.06262666678649399,
+      "smallest": 5.544746050765972e-09,
+      "largest": 0.7592595492386479,
+      "log10_shape": -37.085816338108756,
+      "chamber_conjugate_fraction": 0.19387223323354846,
+      "projected_conjugate_norm": 2.5868509432936785e-15,
+      "signed_power": 0.14876202917304246,
+      "signed_mixed_fraction": 0.6588793149180495,
+      "dense_error": 3.3864458526933655e-12
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+stationary {'multiplier': 0, 'detailRatio': np.float64(2.5774275235597335), 'quadratic': np.float64(-2.36595744680851), 'cubic': [np.float64(0.42693755948928475), np.float64(0.3816740422837778), np.float64(0.36906851230792154)], 'axisOverDiagonal': np.float64(1.1567975734897749)}
+max residual 1.7253468909243617e-15
+constrained {'multiplier': 10.474065144799338, 'detailRatio': np.float64(0.24999999999999997), 'quadratic': np.float64(-0.29319961226752367), 'cubic': [np.float64(0.0003614039310303066), np.float64(0.0003164405603752036), np.float64(0.00030785427562545257)], 'axisOverDiagonal': np.float64(1.1739448162480766)}
+max residual 8.308365683182479e-16
+tuned {'multiplier': 13.324777288542373, 'detailRatio': np.float64(0.19354909632211126), 'quadratic': np.float64(8.864436962241484e-16), 'cubic': [np.float64(0.00016166684429687396), np.float64(0.00014026684784108917), np.float64(0.00013567703551290073)], 'axisOverDiagonal': np.float64(1.1915564316814837)}
+max residual 6.628164792561326e-16
+PASS descent witness, exact saddle and cubic separation, fixed power and tuned controls

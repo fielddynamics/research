@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{booktabs,calc,array,longtable,microtype,tikz,titlesec,fancyhdr}
+\usepackage[top=23mm,bottom=22mm,left=20mm,right=20mm,headheight=25pt,headsep=18pt]{geometry}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{006C67}
+\definecolor{ink}{HTML}{192F43}
+\definecolor{rust}{HTML}{AE4720}
+\definecolor{light}{HTML}{DAE9E9}
+\definecolor{muted}{HTML}{456175}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Four faces and the dynamics of 64 addresses},pdfauthor={GFD research notes}}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\color{ink}\bfseries\fontsize{19}{22}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{sea}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\def\partname{RESEARCH NOTE}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\labelit}[1]{{\sffamily\bfseries\footnotesize\color{sea}#1}}
+\fancyhead[L]{\labelit{GFD \quad / \quad FIELD CLOSURE}}
+\fancyhead[R]{\labelit{\partname}}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Four faces and 64 addresses \quad / \quad GFD sources e686fec}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .6pt\hfill}}
+\raggedbottom
+\newcommand{\src}[2]{\href{https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/#1}{#2}}
+\newcommand{\page}[2]{\clearpage\renewcommand{\partname}{#1}\section{#2}}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\begin{document}\color{ink}
+\renewcommand{\partname}{RESEARCH NOTE}
+{\fontsize{26}{29}\selectfont\bfseries Four faces, sixteen subchannels each\par}
+\vspace{5pt}
+{\large What moves on the 64 GFD addresses, what the coupling polynomial measures, and what it takes to start a circulating current.\par}
+
+\begin{center}
+\begin{minipage}{.42\linewidth}
+\centering
+\begin{tikzpicture}\input{face}\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{.54\linewidth}
+\subsection{The TIME face, $f=0$}
+The two digits inside each tile give its channel and subchannel. The central channel contains 00 through 03. The other three point toward the three spatial tips.
+
+The six tinted tiles carry alternating aperture signs. The line joins a 12-edge cycle of the shared-edge graph. Its signed current sum measures a component of circulation on this face.
+
+\textcolor{rust}{\textbf{A concrete prediction.}} In the nonlinear model, a real offset on 00 through 03 reverses this current's initial slope when its sign is reversed. The three other slopes vanish initially.
+\end{minipage}
+\end{center}
+
+\subsection{What follows from existing GFD equations}
+The 64-address read has one mean and $3+12+48$ details. A threefold turn fixing TIME retains $1+4+16$ details. The signed trace is $17+4s$. The shared-edge dynamics in Study 19 supply additional information. At the required refinement, the signed pattern has model frequencies 1 and 5 in the two chamber parities. An initially empty signed pattern stays empty in linear evolution.
+
+\subsection{What requires a proposed interaction}
+We place the Study 22 pair energy directly on the 24 signed tiles, with no extra aperture coordinates. We also test a continuous version of the three-level echo from Test 83. At unit clock strength the ordinary TetB load reaches a sampled signed power share of $8.25\%$ through time 32. Energy excludes a pure signed background for that input.
+
+\subsection{What the clock test decides}
+For a deliberately prepared opposite-chamber background the TIME perturbation grows. A halved seed at each depth gives $\gamma\Delta T\to\ln 2$ in the linearized crossing experiment. The independent bare echo does not enforce it. The two intervals answer different experimental questions.
+
+\vfill
+{\small\sffamily\color{muted}All times use dimensionless Study 19 units. The derivation assumes one complex amplitude per tile on each surface. Physical clock calibration remains open.}
+
+\page{01 / REGISTER}{From six lines to three sweeps}
+Write $X_{fcu}$ for a face, its primary channel, and its secondary subchannel. For a face opposite tip $f$, the central child has label $f$ at both stages. The other three labels follow the corresponding corners. Each face has $4^2$ descendants. Pairing the two chamber surfaces by inversion gives the same 64 labels on each side. The values on paired tiles may differ.
+
+\subsection{A reversible I Ching dictionary}
+Pair corresponding lower and upper trigram bits with weights two and one. Write the resulting digits as $i,j,k$. Use the reversible change
+\[
+ (f,c,u)=(i\oplus j\oplus k,i,j),\qquad (i,j,k)=(c,u,f\oplus c\oplus u).
+\]
+On the 24 distinct triples the missing label is $f$. The \src{research/gravity/tetrad-comparisons/README.md}{Study 21} footprint centroid has barycentric weights $(13,7,4)/24$ on $i,j,k$. The largest exceeds one half. Undo the corner map at $i$ to get $(2,14,8)/24$, selecting $j$ next. Geometry therefore picks exactly this tile for the centroid. The XOR extension on the remaining 40 words is a choice.
+
+\subsection{Two routes to the polynomial}
+On each face the pointing operator has diagonal $(-1)^{[c=f]+[u=f]}$. Ten positive and six negative entries give $1+\mathrm{tr}(I+sQ_{\rm face})=17+4s$. The six aperture tiles per face are all positive pointing, with three positive and three negative aperture signs. Pointing alone cannot resolve them.
+
+For the second route use the mean projection $P_j$ on each prefix of length $j$, broadcast back to all descendants. Thus $P_0$ is the global mean and $P_3=I$. Write $D_j=P_j-P_{j-1}$. The identity $P_iP_j=P_{\min(i,j)}$ gives mutually orthogonal details. A simultaneous three-cycle of the spatial labels has one fixed prefix at every depth. Its orbit counts are $(4^j+2)/3$.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Sweep & Resolved addresses & New details & Invariant details\\\midrule
+Face & 4 & 3 & 1\\
+Channel & 16 & 12 & 4\\
+Subchannel & 64 & 48 & 16\\\bottomrule
+\end{tabular}
+\end{center}
+For rotation average $Q$, $\mathrm{tr}\,Q(D_1+sD_2+D_3)=1+4s+16$. Hence $64=1+3f(4,1)$. The signed trace changes across the phases $s=-1,0,1$. The 64 addresses persist throughout. Weighted averages using radial solid angles give the same ranks. We use equal-area coordinates for the Hamiltonian below.
+
+\vfill
+\small\src{proofs/recursive-triforce-closure/README.md}{Proof 23, geometric labels and pointing}\quad
+\src{proofs/recursive-field-closure-response/PROOF_26.md}{Proof 26, recursive contrasts}
+\normalsize
+
+\page{02 / TRANSPORT}{The 64-address equation and its memory}
+The polynomial fixes a read. To fix motion we import the dimensionless shared-edge Hamiltonian from \src{research/gravity/native-transfer/refine.py}{Study 19}. This choice is testable. In each chamber use the 64 triangles of \src{proofs/recursive-triforce-closure/README.md}{Proof 23}. Join all triangles sharing an entire edge, including across chambers. For siblings add the two-site Laplacian of strength $\kappa$. Between different parents use hopping $-2$. Each central primary parent shares its original origin coupling equally in amplitude among four children, with factor $1/2$.
+
+Let $L$ be the within-parent Laplacian, $B$ the within-surface hopping across parents and $C$ the cross-surface hopping in inversion-paired order. For parity $\sigma=\pm1$ the normalized field $X_\sigma=(X_A+\sigma X_B)/\sqrt2$ obeys
+\[
+ i\dot X_\sigma=H_\sigma X_\sigma+G_\sigma z_\sigma,\quad
+ i\dot z_\sigma=G_\sigma^*X_\sigma,\qquad
+ H_\sigma=\kappa L+B+\sigma C.
+\]
+Use $v_f$ in the order $(+++),(+--),(-+-),(--+)$. The row of $G_+$ is $-[f=c]/\sqrt2$, and that of $G_-$ is $[f=c]v_f^T/\sqrt2$. The former couples to the scalar origin and the latter to three polar components. The full comparison has $2\times64+4=132$ coordinates. Our reconstructed matrix matches every entry of the original refinement after reordering.
+
+\subsection{Eliminate the origin exactly}
+\[
+\boxed{i\dot X_\sigma=H_\sigma X_\sigma+G_\sigma z_\sigma(0)
+ -iG_\sigma G_\sigma^*\int_0^t X_\sigma(a)\,da.}
+\]
+Thus a 64-component equation is exact in each parity, with memory of rank one or three. Giving identical surface data different origin states changes the first derivative. This rules out universal instantaneous closure on that surface alone. For the linear problem the equivalent local equation is $\ddot X+iH_\sigma\dot X+G_\sigma G_\sigma^*X=0$ with the initial derivative specified above.
+
+\subsection{A signed pattern that closes exactly}
+Set $k=f\oplus c\oplus u$ and $\chi_{fcu}=\varepsilon_{cukf}$, zero on repeats. Direct edge counts give $L\chi=\chi$, $B\chi=2\chi$, $C\chi=-2\chi$, $G_\sigma^*\chi=0$. Sibling sums vanish. At $\kappa=1$ the frequencies are $3-2\sigma$. Starting in TetB only, the signed power fraction in TetA is $\sin^2(2t)$, first reaching unity at $\pi/4$. The orthogonal complement is invariant by Hermiticity, so linear transport cannot prepare this background from zero signed projection.
+
+\page{03 / COUPLING}{Which part of the read can drive a field?}
+The \src{research/nuclear/shell-closure-lab/test-83-unified-response/README.md}{Test 83 radial action} at equal dyadic shell spacing gives a normalized logarithmic curvature $P_1+P_2+I$. Its complementary depth operator is
+\[
+ N=2I-P_1-P_2=D_2+2D_3,\qquad
+ N(2I-N)=D_2,\qquad e^{-i\pi N}=I-2D_2.
+\]
+Mix the identity and this echo with amplitude weights $(1+s)/2$ and $(1-s)/2$. Remove the common line and retain the rotation invariants. The resulting operator has trace $17+4s$. The intermediate trace 17 is a balanced mixture. Free evolution halfway to the echo gives real contrast trace $1-16=-15$.
+
+\subsection{A direct obstruction to uniqueness}
+The generators $N$ and $D_2$ have identical echoes at $\pi$ but different rates on the finest grade. Even the entire echo matrix leaves the intermediate dynamics undetermined. For either chamber parity $[H_\sigma,N]$ has rank 32 at unit strength. Running the sweep concurrently with transport and reading a frozen snapshot give different evolutions.
+
+\subsection{A specific nonlinear completion on the existing tiles}
+For each ordered pair $(c,u)$ with $c\ne u$, pair the two faces $f\notin\{c,u\}$. They are the two aperture incidences in one chamber. Apply Study 22's full-sensitivity law on each of these twelve pairs per side. For a pair $(a,b)$ define
+\[
+ r^2=(|a|^2+|b|^2)/2,\qquad q(r)=r/(1-r),\qquad
+ D(r)=-r-\log(1-r)-r^2/2.
+\]
+Write $H$ for the full Study 19 matrix and $\mathcal N=\mathrm{diag}(N,N,0_4)$. For strength $g$ and relative clock rate $\omega$ the candidate is
+\[
+\boxed{i\dot\Psi=(H+\omega\mathcal N)\Psi+gF(\Psi),\quad F_{a,b}=q(r)(a,b).}
+\]
+The force vanishes elsewhere. The conserved energy is $\Psi^*(H+\omega\mathcal N)\Psi+4g\sum D(r)$ by complex differentiation. Global phase symmetry conserves squared norm. For $g>0$ the barrier prevents a finite-energy trajectory from reaching $r=1$.
+
+\textbf{Assumptions.} Study 19 fixes $H$ at the tested $\kappa=1$. Using $N$ continuously, setting $\omega=1$, and placing the pair energy on refined tiles are separate hypotheses. The \src{research/gravity/aperture-source/source.py}{Study 22 interaction} originally used independent aperture variables. We use $g=1$ below and keep $\omega=0$ as a control. In a pure parity sector the nonlinear equation may be written for one physical chamber with its other copy fixed by $X_B=\sigma X_A$.
+
+\subsection{The same model directly on a single register}
+Set $X=X_A$, $X_B=\sigma X$, and $z_\sigma(0)=0$, with the opposite origin sector empty. Oddness of $F$ under a global sign preserves this condition. For physical per-tile amplitudes the complete equation becomes
+\[
+ i\dot X=(H_\sigma+\omega N)X+g F_{64}(X)
+ -iG_\sigma G_\sigma^*\int_0^t X(a)\,da.
+\]
+Here $F_{64}$ uses twelve pairs. The memory vanishes on the sector of page 6. A TetB-only start requires both chambers because it mixes parities and the force is nonlinear.
+
+\page{04 / BACKGROUND}{Can an ordinary load prepare the orbit?}
+Load only TetB with $Y_{fcu}=x_{f\oplus c}/2$, $x=(0,1,0,-1)$, leaving TetA and the origin empty. This is the norm-preserving uniform lift of the usual lateral load to four descendants. Here $D_2Y=Y$, whereas $D_3\chi=\chi$. The ordinary load already occupies some aperture tiles. It has zero initial signed projection.
+
+\subsection{Exact nonlinear source}
+Let $a_B=\chi^*X_B/24$. Among the twelve TetB contacts four have both magnitudes $1/2$ and eight have one nonzero magnitude $1/2$. Their gains are $1$ and $q_*=1/(\sqrt8-1)$. The linear term drops out of $\dot a_B(0)$ by orthogonality. In the higher-radius class the signed sum is $4$ and in the lower class it is $-4$. Thus
+\[
+ \boxed{\dot a_B(0)=-i d,\qquad d=(1-q_*)/6=0.07551364\ldots}
+\]
+The two gain classes no longer cancel under unequal pair gains. The result holds at any $\omega$. A common scalar gain would leave the cancellation intact.
+
+\subsection{The exact obstruction to a pure background}
+The input norm squared is 8. Its energy divided by 8 is
+\[
+ 1+\omega+2D(1/2)+4D(1/\sqrt8)=1.21713947\ldots+\omega .
+\]
+For a state entirely on the two signed copies, the least linear energy per squared norm is $1+2\omega$. Across 24 pairs $\sum r^2=4$, and $D(\sqrt y)$ is convex since its derivative is $q(\sqrt y)/2$. Jensen's inequality gives
+\[
+ E_{\rm signed}/8\ \ge\ 1+2\omega+12D(1/\sqrt6)=1.39703821\ldots+2\omega .
+\]
+For $\omega\ge0$ the gap is strict. By continuity and compactness the trajectory stays a positive distance from this whole norm-matched signed family. Both signed copies at amplitude $1/2$ would also require norm squared 12.
+
+\subsection{Independent full-state integration}
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$\omega$ & Peak signed fraction & Time & Peak contact radius\\\midrule
+0 & 4.61323\% & 13.38 & 0.57453\\
+1 & 8.24845\% & 18.93 & 0.59954\\\bottomrule
+\end{tabular}
+\end{center}
+These are separate maxima at 3,201 sample times from 0 to 32. The fraction is $3(|a_A|^2+|a_B|^2)$. DOP853 at two tolerances gave component differences below $3\times10^{-9}$. The signed fraction is a projection, independent of the loop-current test on page 8.
+
+\begin{center}\input{power}\end{center}
+\page{05 / STABILITY}{Which signed background amplifies TIME?}
+Prepare $X_A=\chi/2$, $X_B=\sigma X_A$ and zero origin. Both chambers rotate at $\Omega_\sigma=4-2\sigma+2\omega$. The result follows from $q(1/2)=1$ and $N\chi=2\chi$. The following perturbations preserve chamber parity and change sign under an odd permutation of the spatial labels fixing face 0. They include a local TIME phase. They do not exhaust all perturbations.
+
+\subsection{Exact reduction from 64 to seven amplitudes}
+Each nonzero orbit in this reflection-odd space has six members. The seven representatives, in order, are
+\[
+ 012,\quad102,\quad112,\quad120,\quad121,\quad122,\quad123.
+\]
+The digits here mean $fcu$. Let $U$ put $+1$ at each representative and extend with the permutation sign. Then $U^TU=6I$, $G_\sigma^*U=0$, and the signed vector has coordinates $(-1,1,0,-1,0,0,1)$. Use $h=U^TH_\sigma U/6$. To reproduce the calculation, for $\sigma=-1$,
+\[
+ h=\begin{pmatrix}
+ 1&-2&2&0&0&0&-2\\-2&3&2&0&0&0&0\\2&2&1&2&0&0&2\\
+ 0&0&2&3&-1&0&-2\\0&0&0&-1&3&-1&-1\\
+ 0&0&0&0&-1&3&0\\-2&0&2&-2&-1&0&1
+ \end{pmatrix}.
+\]
+Put $p=(0,0,0,1,1,1,1)^T$, $P=pp^T/4$, and $S=\mathrm{diag}(1,1,0,1,0,0,1)$. The restricted $N$ is $2I-P$. With $e_j$ the one-based coordinate vectors, let
+\[
+ R=e_2e_2^T+e_4e_4^T+(e_1-e_7)(e_1-e_7)^T/2 .
+\]
+For real and imaginary perturbations $x,y$ in the rotating frame, differentiation of the pair gain gives
+\[
+ \dot x=A y,\qquad \dot y=-B x,\qquad
+ A=h-(4-2\sigma)I+S-\omega P,\qquad B=A+2R .
+\]
+The squared exponents are eigenvalues of $-AB$. With $\omega=0$ the equal-chamber branch has six negative roots and a zero. The opposite branch has one positive root, five negative roots and a zero. Exact isolation and both matrices appear in \texttt{stability.txt}. Restrict this statement to the specified symmetry sector.
+
+\page{06 / CLOCK}{Does the echo enforce a doubling interval?}
+For the opposite branch remove the zero factor from $\det(xI+AB)$ to obtain $p_\omega(x)$. At zero clock strength it is
+\[
+ x^6+133x^5+4061x^4+45723x^3+200376x^2+237270x-55776.
+\]
+For $\omega\ge0$ every nonconstant coefficient stays positive. The constant is $-6(17\omega+28)(61\omega+332)$. Thus there is exactly one positive root $\gamma^2$. The remaining squared rates are real since $-A$ is positive semidefinite at zero clock strength and increases by $\omega P$. Use the symmetric product $\sqrt{-A}\,B\sqrt{-A}$ for the nonzero spectrum. See \texttt{sweeps.txt} for the full polynomial.
+
+\subsection{An independently specified clock}
+The isolated depth echo is $T_{\rm echo}=\pi/\omega$. It is a candidate interval, even though simultaneous hopping changes the actual return. At $\omega=1$, $\gamma=0.51048953$ and $\gamma T_{\rm echo}=1.60375015$. Equality to $\ln 2$ can be fitted near $\omega=2.55337469$. The coupling polynomial does not select that value.
+
+In fact, for nonzero algebraic $\omega>0$ the positive rate is algebraic. Equality would give $2^{i\omega/\gamma}=-1$, contradicting the Gelfond--Schneider theorem because the exponent is algebraic and nonreal. This rules out exact equality for this bare echo under these assumptions.
+
+\subsection{A clock based on observing the TIME phase}
+In separate trials give the TIME incidences phase $10^{-3}2^{-m}$ and detect a relative phase $10^{-3}$. Divide each occupied representative by its sign. Compare the first with the mean of the other three occupied representatives. The linearized response is a positive multiple of $\cosh(\gamma t)$ plus five bounded cosines for the two rates tested. The exact phase resolvents are in \texttt{clock.txt}. Consequently the linearized crossing times satisfy
+\[
+ T_m=\frac{m\ln2-\ln C}{\gamma}+o(1),\qquad
+ \gamma(T_m-T_{m-1})\longrightarrow\ln2 ,
+\]
+where $C>0$ is the growing exponential coefficient. The table tests the full nonlinear seven-variable evolution with the same threshold.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$\omega$ & $\gamma$ & $T_{15}$ & $T_{16}$ & $\gamma(T_{16}-T_{15})$\\\midrule
+0 & 0.446987 & 35.63691 & 37.18765 & 0.693164\\
+1 & 0.510490 & 31.44400 & 32.80185 & 0.693165\\\bottomrule
+\end{tabular}
+\end{center}
+This is a difference between trials. The seed ratio supplies the two. A ratio $b$ in $(0,1)$ gives $-\ln b$ by the same argument. Neither the seed schedule nor a physical duration follows from the face count.
+
+\begin{center}\input{timing}\end{center}
+\page{07 / CIRCULATION}{A test that distinguishes one face}
+\subsection{Two signals worth separating}
+Pair the incidences at fixed $c,u$. Let $R_c$ sum each pair, $M$ sum the other two entries in each ordered-pair row, and $v$ be the signed triangle $1\to2\to3\to1$. For $E_0$ the TIME face mask, $v^TMR_c\chi/6=0$ and $v^TMR_cE_0\chi/6=1$. This read detects phase contrast before cancellation. It is linear in the amplitudes.
+
+The probability current on a bond is instead $J_{i\to j}=-2\operatorname{Im}(\bar\Psi_i H'_{ij}\Psi_j)$ with $H'=H+\omega\mathcal N$. It satisfies $d|\Psi_i|^2/dt=-\sum_j J_{i\to j}$. Sum it on the marked cycle drawn on page 1. In local two-digit labels, follow
+\[
+ 10\to12\to03\to21\to20\to23\to01\to32\to30\to31\to02\to13\to10.
+\]
+Use simultaneous XOR translation of all three digits to orient the other faces. This is a cycle component of the graph current. It does not establish persistent fluid rotation.
+
+\subsection{A real input that selects TIME}
+For the unmarked load, exchanging labels 1 and 3 reverses the loop and multiplies the state by $-1$. Current is unchanged by the global sign. The TIME loop sum must vanish, and translations give the same result on the other faces. Add a real $b$ to the four TetB tiles with $f=c=0$. The initial signed projection and every initial current still vanish.
+
+Write $g_1,g_2,g_3=(1/2,0,-1/2)$. On each step from corner $i$ to the next corner $j$ the two aperture gains equal $q_{ij}$. The three gains in cyclic order are $q_*,q_*,1$. The linear contributions to the loop slope cancel. The two within-parent bonds per step contribute a common multiple of $q_{ij}(g_j^2-g_i^2)$, summing to zero. The other two bonds have magnitude $2+\omega/16$ and give $2b(2+\omega/16)q_{ij}(g_i-g_j)$. Hence
+\[
+ \boxed{\dot{\mathcal J}_0(0)=-24bd(1+\omega/32),\quad
+ \dot{\mathcal J}_{1,2,3}(0)=0.}
+\]
+At $b=1/8$, $\omega=1$ the slope is $-0.23362032$. Changing the bias sign reverses it. Omitting the pair force gives zero initial slope.
+
+\subsection{Why the physical input route matters}
+Starting with the ordinary load and an origin vector $-ib(1,1,1,1)/2$ gives the same initial TetB central drive rate on TIME, with additional coupling in TetA. At $t=10^{-4}$, $b=1/8$, $\omega=1$, the numerical ratios $\mathcal J_f/t^2$ are $(-0.234,0.258,-0.516,0.258)$. This control also excites spatial faces. A mechanism for isolated central loading remains open.
+\subsection{A discriminating experiment}
+Use the same lateral load in four trials. Apply the same bias to one central channel at a time. In an orientation transported by the even XOR permutations, the slope moves to the selected face. Swapping the two nonzero lateral signs or reversing the central bias reverses the slope. A common bias on every face gives equal oriented slopes. This tests the assignment of pair energy to tiles without requiring clock calibration. The prediction concerns the onset of current. Persistence and autonomous selection require separate tests.
+\end{document}

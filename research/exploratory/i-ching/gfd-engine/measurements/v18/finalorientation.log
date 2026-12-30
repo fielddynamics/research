@@ -1,0 +1,13 @@
+PASS port stabilizer on the source and both quadrature operators
+Matched pairs (0, 1, 2) [np.float64(-102.42169800145362), np.float64(-102.42169800189771), np.float64(-102.42169800345202)]
+Matched pairs (3, 6, 9) [np.float64(688.5458532088772), np.float64(688.5458532079891), np.float64(688.5458532082112)]
+Matched pairs (4, 5, 7, 8, 10, 11) [np.float64(312.0510581384739), np.float64(312.051058138807), np.float64(312.05105813936206), np.float64(312.05105813936206), np.float64(312.0510581398062), np.float64(312.0510581384739)]
+JS phase-averaged peak time error -1 -3.79375686584384e-09
+{'pair': 'none', 'site': 1, 'vac': np.float64(0.7563505350816443), 'vacPower': np.float64(0.9161697244354439), 'time': np.float64(0.7565735432684055), 'power': np.float64(0.9156012002490533), 'ppm': np.float64(294.76075226986256)} {'pair': 'none', 'site': 1, 'vac': np.float64(0.7563505720589813), 'vacPower': np.float64(0.9161699634879614), 'time': np.float64(0.7565735852239391), 'power': np.float64(0.915601442055267), 'ppm': np.float64(294.76731584787694)}
+JS phase-averaged peak time error 0 -1.5833692339522557e-09
+{'pair': '0,1', 'site': 1, 'vac': np.float64(0.7554114992872971), 'vacPower': np.float64(0.401281961863322), 'time': np.float64(0.7553341366824596), 'power': np.float64(0.4010681103321653), 'ppm': np.float64(-102.42169800145362)} {'pair': '0,1', 'site': 1, 'vac': np.float64(0.7554115513903452), 'vacPower': np.float64(0.401282085149706), 'time': np.float64(0.7553341926273985), 'power': np.float64(0.401068234328161), 'ppm': np.float64(-102.41660406973274)}
+JS phase-averaged peak time error 3 -5.079324982007501e-10
+{'pair': '1,0', 'site': 1, 'vac': np.float64(0.7554115129787552), 'vacPower': np.float64(0.4012819961985307), 'time': np.float64(0.7559320068273641), 'power': np.float64(0.4009966944012024), 'ppm': np.float64(688.5458532088772)} {'pair': '1,0', 'site': 1, 'vac': np.float64(0.7554115513910371), 'vacPower': np.float64(0.40128208514990726), 'time': np.float64(0.7559320511712874), 'power': np.float64(0.4009967848696121), 'ppm': np.float64(688.5536596097363)}
+JS phase-averaged peak time error 4 -1.4091793535518611e-09
+{'pair': '1,2', 'site': 1, 'vac': np.float64(0.7554115086966356), 'vacPower': np.float64(0.4012819795799941), 'time': np.float64(0.7556473092390632), 'power': np.float64(0.4010397170259392), 'ppm': np.float64(312.0510581384739)} {'pair': '1,2', 'site': 1, 'vac': np.float64(0.7554115513907003), 'vacPower': np.float64(0.40128208514980857), 'time': np.float64(0.7556473570952571), 'power': np.float64(0.4010398238132479), 'ppm': np.float64(312.05786977572814)}
+PASS opposite rate shifts after averaging over phase

@@ -1,0 +1,94 @@
+Building offline app and running solver, renderer and integration tests
+PASS Hadamard frame and solid intersection
+PASS Walsh inverse, prefix powers and signed return on all 15 basis states
+PASS Exact signed transfer at pi/4 and reverse evolution
+PASS Hermiticity and local conservation across all sizes
+PASS Pairs transfer probability only when coupled and source-to-origin cubic moment matches W
+PASS Nonlinear TIME-bias current slopes, symmetry controls and reversibility
+PASS Session round-trip and invalid state rejection
+7 test groups passed
+PASS DOP853 sample error 1.5763240617030458e-13
+PASS norm drift 2.0694557179012918e-13
+PASS energy drift 1.9326762412674725e-12
+PASS nonlinear checkpoint resumes the same trajectory
+PASS nonlinear reversal 4.377588590108151e-14
+PASS norm drift 4.476419235288631e-13
+PASS energy drift 5.383071766118519e-11
+PASS near capacity subdivision error 1.0350860359688274e-12
+PASS near capacity reversal 2.34595659028572e-12
+PASS unresolved near-capacity trajectory rolls back
+17 cells, g = omega = 0 ms per 0.1 step 4.08
+PASS norm drift 3.552713678800501e-15
+PASS energy drift 4.440892098500626e-15
+PASS 17-cell reversal 3.817189930713841e-16
+17 cells, g = omega = 1 ms per 0.1 step 17.70
+PASS norm drift 8.348877145181177e-14
+PASS energy drift 6.430411758628907e-13
+PASS 17-cell reversal 3.3950894270262963e-14
+PASS norm drift 2.7107205369247822e-12
+PASS energy drift 8.050449196161935e-11
+PASS two-cell reversal at maximum settings 1.651672626704983e-12
+PASS malformed configurations, snapshots and durations rejected, legacy return restored
+Renderer checks passed
+PASS six built-in checks, CLI samples, direct resume, output protection and invalid inputs
+PASS state copies, history selection, cell-0 flux and conservation guards
+[
+  {
+    "name": "Hadamard return",
+    "error": 1.0864758323975163e-15,
+    "tolerance": 1e-10,
+    "passed": true
+  },
+  {
+    "name": "Signed transfer",
+    "error": 2.220446049250313e-16,
+    "tolerance": 1e-10,
+    "passed": true
+  },
+  {
+    "name": "Recursive read",
+    "error": 1.7763568394002505e-15,
+    "tolerance": 1e-10,
+    "passed": true
+  },
+  {
+    "name": "Four-port transport",
+    "error": 6.458907020334692e-11,
+    "tolerance": 1e-7,
+    "passed": true
+  },
+  {
+    "name": "Signed excitation",
+    "error": 2.1586377130233814e-9,
+    "tolerance": 1e-7,
+    "passed": true
+  },
+  {
+    "name": "TIME current",
+    "error": 1.3294930884281615e-9,
+    "tolerance": 1e-7,
+    "passed": true
+  }
+]
+PASS return  1 cells  g=0  max amplitude error 4.16e-17  energy drift 5.55e-17
+PASS coarse  1 cells  g=0  max amplitude error 8.44e-17  energy drift 1.11e-16
+PASS fine    1 cells  g=0  max amplitude error 4.09e-16  energy drift 1.78e-15
+PASS coarse  2 cells  g=0  max amplitude error 1.62e-16  energy drift 2.64e-16
+PASS fine    2 cells  g=0  max amplitude error 5.67e-16  energy drift 1.07e-14
+PASS coarse  5 cells  g=0  max amplitude error 2.22e-16  energy drift 4.44e-16
+PASS fine    5 cells  g=0  max amplitude error 5.23e-16  energy drift 0
+PASS coarse 17 cells  g=0  max amplitude error 2.26e-16  energy drift 1.78e-15
+PASS fine   17 cells  g=0  max amplitude error 9.25e-16  energy drift 8.53e-14
+PASS fine   17 cells  g=1.25  max amplitude error 2.54e-12  energy drift 1.25e-12
+PASS signed orbit  r=0.975  max amplitude error 4.14e-12
+PASS rollback after step budget exhaustion
+PASS Stage IX cell and four unfiltered Bloch channels
+PASS GFD64 matrix, ordered contacts and 64 atlas labels
+PASS GFD64 unbiased runs, largest absolute face-loop sum 1.64e-14
+PASS GFD64 omega=0  peak 4.61322816% at 13.38  max error 5.35e-10 percentage points
+PASS GFD64 omega=1  peak 8.24845314% at 18.93  max error 5.01e-09 percentage points
+coarse matrix matches 1296 entries
+fine matrix matches 17424 entries
+nonlinear maximum error vs DOP853 4.802034087384882e-13
+Desktop, mobile, views, intervention, rewind, six benchmarks, CSV vs CLI, landmark, lattice and state round-trip passed
+All requested checks passed

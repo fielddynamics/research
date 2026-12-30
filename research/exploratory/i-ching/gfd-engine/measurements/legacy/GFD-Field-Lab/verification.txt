@@ -1,0 +1,12 @@
+PASS Hadamard frame and solid intersection
+PASS Walsh inverse, prefix powers and signed return on all 15 basis states
+PASS Exact signed transfer at pi/4 and reverse evolution
+PASS Hermiticity and local conservation across all sizes
+PASS Pairs transfer probability only when coupled and source-to-origin cubic moment matches W
+PASS Nonlinear TIME-bias current slopes, symmetry controls and reversibility
+PASS Session round-trip and invalid state rejection
+7 test groups passed
+coarse matrix matches 1296 entries
+fine matrix matches 17424 entries
+nonlinear maximum error vs DOP853 1.9069085061420868e-08
+Playwright Chromium · Desktop, mobile, modes, addressing, intervention, landmark, lattice and state round-trip passed

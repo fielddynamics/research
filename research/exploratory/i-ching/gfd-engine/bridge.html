@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six lines, two modes · GFD</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,sans-serif;color:#112f3f;background:#f3f6f4;margin:0}
+main{max-width:1230px;margin:auto;padding:32px 3vw}
+header,section,.key,.row,.controls,.tiles{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}
+article{background:white;border:1px solid #d3dfde;border-radius:14px;padding:clamp(14px,2vw,30px);min-width:0}
+.grid{display:grid;grid-template-columns:36% 1fr;gap:20px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.14;margin:.35em 0}
+h1{font-size:clamp(34px,4.2vw,54px)}
+h2{font-size:30px}
+p{font-size:14px;color:#3d5964;margin:12px 0}
+small,.cap{font:bold 11px/1.6 system-ui;letter-spacing:.095em;color:#00665f;text-transform:uppercase}
+button,select{font:inherit;font-size:14px;cursor:pointer;border:1px solid #bbcfcf;background:white;color:inherit;border-radius:6px;min-height:34px}
+button:hover,select:hover{border-color:#085951}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cc7138;outline-offset:2px}
+header button{border-radius:22px;padding:6px 20px}
+#register{display:grid;grid-template-columns:repeat(9,1fr);align-items:center;text-align:center;gap:3px;margin:18px auto 10px;max-width:352px}
+#register button{min-height:0;aspect-ratio:1;border:0;background:#edf2f3;line-height:1;padding:0;border-radius:4px}
+#register .pos{background:#056761;color:white}
+#register .neg{background:#b44526;color:white}
+#register button:hover,#register [aria-pressed=true]{outline:2px solid #102f3d;outline-offset:0;box-shadow:inset 0 0 0 2px white}
+code{font:12px ui-monospace,monospace}
+.tiles{flex-wrap:nowrap;gap:14px;margin-top:20px;border-top:1px solid #d3dfde;padding-top:18px}
+#lines{display:flex;flex-direction:column-reverse;gap:2px}
+#lines button{height:17px;min-height:17px;display:flex;gap:6px;border:0;width:78px;align-items:center;padding:1px 4px}
+#lines button:hover{background:#edf2f3}
+#lines i{background:#102f3d;height:7px;flex:1}
+#lines button:nth-child(4){margin-bottom:5px}
+.key{font-size:12px;gap:13px;color:#3d5964}
+.key b{font-size:18px}
+.controls{align-items:end;gap:10px;background:#f3f6f4;padding:12px;border-radius:8px;margin:19px 0 13px}
+.controls label{flex:1;font-size:12px;font-weight:600;display:grid;gap:5px;min-width:125px}
+.controls label:last-child{min-width:75px;flex:.6}
+#chart{display:block;width:100%}
+input{accent-color:#036760;width:100%;margin:0}
+#time{width:90.5%;margin-left:7%;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.stats div{border-top:1px solid #c9dbda;padding-top:11px}
+.stats span{display:block;font-size:12px;color:#3d5964}
+.stats b{font-size:clamp(15px,1.6vw,23px);font-weight:500;font-variant-numeric:tabular-nums}
+summary{cursor:pointer;color:#056761;font-weight:600;font-size:14px}
+details{margin:20px 0}
+#formula{background:#103343;color:white;border-radius:8px;text-align:center;font:20px/1.5 Georgia;padding:12px}
+#read{font:14px/1.6 ui-monospace,monospace}
+@media(max-width:940px){.grid{grid-template-columns:1fr}main{padding:18px}#register{margin-left:0}article{padding:18px}.controls{padding:8px}header{gap:0}#chart text{font-size:19px}}
+</style>
+<main>
+<header><div><small>GFD &nbsp; / &nbsp; Independent cell experiment</small><h1>Six lines, two modes</h1></div><button id="reset">Reset experiment</button></header>
+<p style="margin:0 0 24px">Read the signed addresses, then reverse their shared phase and compare two runs of the GFD engine.</p>
+<div class="grid">
+<article>
+<div class="cap">01 &nbsp; / &nbsp; I Ching × Yang Hui</div>
+<h2>The signed shell</h2>
+<p>Rows show lower trigrams, columns upper trigrams. Choose an address or toggle a line below. Read from the bottom up.</p>
+<div id="register"></div>
+<div class="key"><span style="color:#056761"><b>+</b> 12 positive</span><span style="color:#b44526"><b>−</b> 12 negative</span><span>40 zero</span></div>
+<div class="tiles"><div id="lines"></div><div id="read" aria-live="polite"></div></div>
+<p id="hit"></p>
+<p>The grid inspects one address. The experiment uses all 24 signed records together.</p>
+</article>
+<article>
+<div class="cap">02 &nbsp; / &nbsp; Full engine × cube prediction</div>
+<h2>One loop, two signs</h2>
+<p>Reverse the Pascal sign while keeping the base fixed. The graph shows the difference between the two currents. Select a neighbor to test the isolated law.</p>
+<div class="controls">
+<label>Cell setup<select id="setup"><option value="single">Isolated</option><option value="uniform">Uniform pair</option><option value="resolved">Resolved pair</option></select></label>
+<label>Base angle <output id="angleValue" style="display:inline"></output><input id="angle" type="range" min="-180" max="180" value="0" step="1"></label>
+<label>Loop<select id="loop"></select></label>
+</div>
+<div class="key"><span style="color:#056761">━━ Cube prediction</span><span style="color:#b44526">● Engine samples</span><span id="stamp"></span></div>
+<svg id="chart" role="img" aria-label="Current difference over one model period" viewBox="0 0 600 244"></svg>
+<input id="time" type="range" min="0" max="256" value="64" aria-label="Model time">
+<div class="stats"><div><span>Cube prediction</span><b id="expected"></b></div><div><span>Measured ΔJ</span><b id="actual"></b></div><div><span>Parent difference</span><b id="parent"></b></div></div>
+<p id="explain"></p>
+<div id="formula"></div>
+</article></div>
+<details><summary>How the signs and measurements are constructed</summary>
+<p>Each pair of corresponding lines forms a digit, twice the lower bit plus the upper bit. The four reflected Pascal entries count absent digits. One odd entry leaves one missing face. Append it and take the permutation sign in the order 0, 1, 2, 3. The address grid uses this convention independently of historical hexagram numbers.</p>
+<p>The selected base is cos θ W + sin θ Z. W is the unit outer base and Z the unit central base. Each has opposite signs on the two chambers. Add or subtract the unit signed pattern S and divide by √2. Each cell has 132 complex amplitudes. Every run starts with an empty neighbor if connected, unit coupling on port 0 and zero vacancy and depth terms. Time and current are in model units.</p>
+<p>The parent difference is the norm of the difference in projected amplitudes across all cells. The pair experiments keep the isolated prediction as a reference. Their loops need not agree. The cube calculation identifies a two-dimensional sector of the isolated linear model.</p></details>
+</main>
+<script src="engine.js"></script>
+<script src="memory.js"></script>
+<script src="circulation.js"></script>
+<script src="bridge_pair.js"></script>
+<script>
+'use strict'
+const el=id=>document.getElementById(id), atlas=Circulation.pascal()
+const tri=['Earth','Mountain','Water','Wind','Thunder','Fire','Lake','Heaven']
+const bits=i=>i.toString(2).padStart(3,'0')
+const names=['A','B'].flatMap(t=>[0,1,2,3].map(f=>t+f))
+for(const name of names)el('loop').add(new Option(name))
+const nodes=[]
+for(let a=-1;a<8;a++)for(let b=-1;b<8;b++){
+  const n=a*8+b
+  if(a<0||b<0){
+    const axis=document.createElement('code')
+    axis.textContent=a===b?'':bits(Math.max(a,b))
+    el('register').append(axis)
+  }else{
+    const btn=document.createElement('button'), sign=atlas[n].sign
+    btn.className=sign===1?'pos':sign===-1?'neg':''
+    btn.textContent=sign===1?'+':sign===-1?'−':''
+    btn.title=tri[a]+' below '+tri[b]+' · sign '+sign
+    btn.setAttribute('aria-label',btn.title)
+    btn.onclick=()=>inspect(n)
+    el('register').append(btn)
+    nodes.push(btn)
+  }
+}
+let current,series
+function inspect(n){
+  current=n
+  const r=atlas[n], face=r.tile>>4
+  nodes.forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+  el('read').innerHTML=tri[n>>3]+' below '+tri[n&7]+'<br>'+r.bits.slice(0,3)+' / '+r.bits.slice(3)+'<br>Word '+r.word+' · Tile '+r.tile.toString(4).padStart(3,'0')+'<br>Weight '+r.weight+' · χ '+(r.sign>0?'+1':r.sign)
+  el('hit').textContent=r.sign?'One odd entry. Missing face '+face+'. The contact partner is word '+r.word.slice(0,2)+face+' with the opposite sign.':r.hits+' odd entries. A repeated digit puts this word outside the signed shell.'
+  Array.from(el('lines').children).forEach((b,i)=>{
+    b.innerHTML=r.bits[i]==='1'?'<i></i>':'<i></i><i></i>'
+    b.setAttribute('aria-pressed',r.bits[i]==='1')
+  })
+}
+for(let i=0;i<6;i++){
+  const b=document.createElement('button')
+  b.setAttribute('aria-label','Toggle line '+(i+1)+' from bottom')
+  b.onclick=()=>inspect(current^(32>>i))
+  el('lines').append(b)
+}
+function simulate(){
+  const setup=el('setup').value, angle=Number(el('angle').value), t=angle*Math.PI/180
+  const config=setup==='single'?{count:1}:{count:2,interface:setup,port:0}
+  const [a,b]=[1,-1].map(s=>Bridge.launch(config,s,t))
+  el('angleValue').textContent=angle+'°'
+  el('explain').textContent=setup==='single'?'The two signs give identical site powers and parent histories. Each of the eight loops follows the same curve.':setup==='uniform'?'The uniform port cancels the signed field. It changes the common field, so the loop can depart from the isolated prediction.':'A resolved port transmits child detail. Watch the parent difference and switch loops to compare the faces.'
+  el('formula').textContent=angle===0?'ΔJ = sin³(t) / √2':'ΔJ = [cos θ sin³ t − √3 sin θ sin t cos² t] / √2'
+  series=Array.from({length:257},(_,k)=>{
+    const time=k*Math.PI/128
+    if(k)for(const e of [a,b])e.step(Math.PI/128)
+    const [p,q]=[a,b].map(e=>Memory.project(e))
+    return {t:time, expected:(Math.cos(t)*Math.sin(time)**3-Math.sqrt(3)*Math.sin(t)*Math.sin(time)*Math.cos(time)**2)/Math.SQRT2,
+      parent:Math.sqrt(p.x.reduce((s,v,i)=>s+(v-q.x[i])**2+(p.y[i]-q.y[i])**2,0)),
+      measured:names.map((_,i)=>a.ring(0,i>>2,i&3)-b.ring(0,i>>2,i&3))}
+  })
+  draw()
+}
+function draw(){
+  const n=+el('time').value,l=el('loop').selectedIndex,row=series[n]
+  const x=i=>42+543*i/256, scale=Math.max(.8,...series.map(r=>Math.abs(r.measured[l]))), y=v=>112-92*v/scale
+  let g=''
+  for(let j=0;j<=4;j++){
+    const pos=x(64*j)
+    g+='<path stroke="#dce6e7" d="M'+pos+' 15v192"/><text fill="#3d5964" text-anchor="middle" x="'+pos+'" y="233">'+['0','π/2','π','3π/2','2π'][j]+'</text>'
+  }
+  for(const v of [scale,0,-scale])g+='<path stroke="#cedbdd" d="M42 '+y(v)+'h543"/><text y="'+(y(v)+6)+'" fill="#3d5964">'+v.toFixed(1)+'</text>'
+  g+='<polyline fill="none" stroke="#056761" stroke-width="3" points="'+series.map((r,i)=>x(i)+','+y(r.expected)).join(' ')+'"/>'
+  series.forEach((r,i)=>{if(i%4===0)g+='<circle cx="'+x(i)+'" cy="'+y(r.measured[l])+'" r="2.8" fill="#b44526"/>'})
+  el('chart').innerHTML=g+'<path stroke="#12303f" d="M'+x(n)+' 10v198"/><circle cx="'+x(n)+'" cy="'+y(row.measured[l])+'" fill="white" stroke="#12303f" stroke-width="3" r="6"/>'
+  el('stamp').textContent='t = '+row.t.toFixed(3)
+  const format=v=>Math.abs(v)<1e-12?'0.00000':v.toFixed(5)
+  el('actual').textContent=format(row.measured[l])
+  for(const k of ['expected','parent'])el(k).textContent=format(row[k])
+}
+function reset(){
+  el('time').value=64;el('angle').value=0
+  el('setup').selectedIndex=el('loop').selectedIndex=0
+  inspect(29);simulate()
+}
+el('time').oninput=el('loop').onchange=draw
+el('angle').oninput=el('setup').onchange=simulate
+el('reset').onclick=reset
+reset()
+</script></html>

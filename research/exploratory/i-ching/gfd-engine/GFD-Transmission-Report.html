@@ -1,0 +1,1041 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GFD 27 · Transmission and gravity</title><style>
+body{color:#1b353c;background:#faf9f3;font:17px/1.6 system-ui,sans-serif;margin:0 auto;width:91%;max-width:890px;padding:35px 0}section{overflow-wrap:anywhere;padding:18px 0 32px}h1,h2,h3{font:normal 2.7em/1.13 Georgia,serif;letter-spacing:-.025em;margin:30px 0 16px}h2{font-size:2em;margin-top:1.6em}h3{font-size:1.55em}a{color:#14665d;text-underline-offset:3px}pre{overflow:auto;background:#e9efea;border-left:3px solid #227267;padding:17px;font-size:15px}code{overflow-wrap:anywhere}table{font-size:15px;border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{text-align:left;padding:8px;border-bottom:1px solid #cad2c9}th{background:#e5ede8}nav{display:flex;gap:14px;flex-wrap:wrap}nav a,small{font-weight:600;font-size:13px;color:#14665d}small{letter-spacing:.12em}section+section{border-top:1px solid #b3c5bd}math[display=inline]{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}math[display=block]{display:block;overflow-x:auto} @media(max-width:600px){body{font-size:16px}h1{font-size:2.1em}h2{font-size:1.7em}}@media print{section+section{page-break-before:always}nav{display:none}pre{white-space:pre-wrap}}
+</style><nav><a href="#TRANSMISSION27">Overview</a><a href="#RANK27">Prefactor</a><a href="#CHANNEL27">Contrasts</a><a href="#ALPHA27">Alpha</a><a href="#SERIAL27">Serial read</a><a href="#ROTOR27">Vortex</a><a href="#SOURCE27">Source</a></nav><section id="TRANSMISSION27"><small>GFD 27 &nbsp; / &nbsp; OVERVIEW</small><h1 id="does-native-transmission-give-the-paper-07-coupling">Does native
+transmission give the Paper 07 coupling?</h1>
+<p><strong>The 21 contrasts are real features of the address algebra.
+The tested dynamics do not enforce the proposed serial transmission
+law.</strong> We can recover the factor 17/13 with a chosen readout.
+Retaining the measured mixing breaks the product rule, even if an
+external controller supplies the proposed cycle.</p>
+<p><a
+href="https://github.com/fielddynamics/research/blob/main/papers/07-dual-tetrad-topology-field-origin/v7/Dual_Tetrad_Gravity_And_The_Field_Origin.tex#L987-L1075">Paper
+07 v7, Result 1</a> proposes the dimensionless tree-level strength</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>e</mi></msub><mo>=</mo><mfrac><mrow><mi>G</mi><msubsup><mi>m</mi><mi>e</mi><mn>2</mn></msubsup></mrow><mrow><mi>ℏ</mi><mi>c</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><mrow><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn></mrow></mfrac><mspace width="0.167em"></mspace><msup><mi>α</mi><mrow><mn>1</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>16</mn></mrow></msup><mo>=</mo><mfrac><mn>17</mn><mn>13</mn></mfrac><msup><mi>α</mi><mn>21</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\gamma_e=\frac{Gm_e^2}{\hbar c}
+=\frac{(3+1)^2+1}{3(3+1)+1}\,\alpha^{1+4+16}
+=\frac{17}{13}\alpha^{21}.
+</annotation></semantics></math></p>
+<p>The target is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.749756</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>45</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.749756\times10^{-45}</annotation></semantics></math>
+with CODATA 2022 α, or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.749832</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>45</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.749832\times10^{-45}</annotation></semantics></math>
+with the paper's
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>28</mn><mi>/</mi><mn>3837</mn></mrow><annotation encoding="application/x-tex">28/3837</annotation></semantics></math>.
+The two numbers are benchmarks. We use neither to construct the
+Hamiltonian, choose probes or find power peaks. This study tests the
+tree-level mechanism and leaves the loop model aside.</p>
+<h2 id="a-falsifiable-prediction">A falsifiable prediction</h2>
+<p><a
+href="https://github.com/fielddynamics/research/blob/main/proofs/hadamard-gravity/README.md">Proof
+35</a> supplies a physical question we can test. Let C move each
+contrast to its successor in a 21-cycle and let D multiply each by a
+complex amplitude. Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>21</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>20</mn></munderover><msub><mi>D</mi><mrow><mi>j</mi><mi>j</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(CD)^{21}=\left(\prod_{j=0}^{20}D_{jj}\right)I.
+</annotation></semantics></math></p>
+<p>A single blocked input must extinguish <strong>every</strong> return.
+For an intensity perturbation of the outer grades, the slope of returned
+power is 17 times its unperturbed value. The signed slope on a
+transparent reference is 13. Their quotient gives the desired factor
+times the power product. The geometric mean power must still equal
+α.</p>
+<p>We first let the engine propagate freely, then deliberately supply
+the cycle and restart the signal after every hop. For a positive control
+we additionally discard all off-diagonal amplitudes. These are different
+experiments.</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test at model time 1</th>
+<th style="text-align: right;">Result</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Native power on the prescribed forward edges</td>
+<td style="text-align: right;">4.533%</td>
+<td>Reverse edges carry exactly as much</td>
+</tr>
+<tr class="even">
+<td>Native power off the diagonal</td>
+<td style="text-align: right;">82.479%</td>
+<td>The proposed diagonal device mixes inputs</td>
+</tr>
+<tr class="odd">
+<td>Native squared determinant</td>
+<td style="text-align: right;">2.383 × 10⁻⁶³</td>
+<td>Product of squared singular values</td>
+</tr>
+<tr class="even">
+<td>Routed slope divided by 13</td>
+<td style="text-align: right;">1.764 × 10⁻²⁷</td>
+<td>All 21 single-block trials leave power</td>
+</tr>
+<tr class="odd">
+<td>Forced diagonal slope divided by 13</td>
+<td style="text-align: right;">4.951 × 10⁻⁵⁸</td>
+<td>Every single block extinguishes the return</td>
+</tr>
+</tbody>
+</table>
+<p>The slope rows use an equal incoherent input mixture. The exact
+integer calculation in <a href="#SERIAL27">Serial read</a> shows why the
+discrepancy persists near zero time. The routed power and every
+single-block power start at order 42. The forced diagonal power starts
+at order 66. The squared determinant starts at order 142. These are
+three distinct functions of time.</p>
+<h2 id="from-the-six-lines-to-21-inputs">From the six lines to 21
+inputs</h2>
+<p>Each chamber retains four faces with sixteen subchannels each. In the
+I Ching register the six binary lines label 64 addresses. Grouping them
+into three ordered pairs gives (face, channel, subchannel). This
+encoding makes the calculation reproducible. It makes no historical
+claim about the order in which the text was composed.</p>
+<p>The Chinese Pascal or Yang Hui subset table
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mn>1</mn><mrow><mi>j</mi><mo>⊆</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">P_{ij}=1_{j\subseteq i}</annotation></semantics></math>
+is the parity of the binomial coefficient for the six-bit indices.
+Summing over common submasks gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>j</mi><mo stretchy="true" form="postfix">|</mo></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>P</mi><mi>T</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>⊆</mo><mi>i</mi><mo>∩</mo><mi>k</mi></mrow></munder><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>j</mi><mo stretchy="true" form="postfix">|</mo></mrow></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>i</mi><mo>∩</mo><mi>k</mi><mo stretchy="true" form="postfix">|</mo></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(P\,\mathrm{diag}((-2)^{|j|})P^T)_{ik}
+=\sum_{j\subseteq i\cap k}(-2)^{|j|}
+=(-1)^{|i\cap k|}.
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>j</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|j|</annotation></semantics></math>
+counts set bits. After a digit permutation this is the threefold Walsh
+matrix for the four-element field. The 63 nonconstant frequencies group
+into triples under common multiplication by a nonzero field element.
+Summing each triple and dividing by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>192</mn></msqrt><annotation encoding="application/x-tex">\sqrt{192}</annotation></semantics></math>
+gives an orthonormal 64 by 21 matrix Q. Ordering triples by the last
+nonzero slot gives grade sizes 1, 4, 16. The construction verifies the
+cyclic order separately, including its physical address permutation.</p>
+<p>The outer grades define a projector E of trace 17. Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>E</mi><mo>−</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>17</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">\mathrm{tr}(2E-I)=17-4=13</annotation></semantics></math>.
+These traces select masks. In <a href="#CHANNEL27">Contrasts</a> the
+invariant sectors for this projection have dimensions 1, 6, 4 and 10.
+Even though a four-dimensional sector exists, the four middle-grade
+contrasts are not that invariant sector.</p>
+<h2 id="an-obstruction-at-every-read-time">An obstruction at every read
+time</h2>
+<p>Use the resolved periodic pair, four ports, unit hopping and zero
+crystal momentum. The two cells each have 132 complex coordinates. Let H
+be the real symmetric vacuum Hamiltonian and let</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>i</mi><mi>t</mi><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mrow><msub><mi>A</mi><mn>1</mn></msub><mo>,</mo><msub><mi>B</mi><mn>0</mn></msub></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>Q</mi><mi>T</mi></msup><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>Q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A(t)=[\exp(-itH)]_{A_1,B_0},\qquad K(t)=Q^T A(t)Q.
+</annotation></semantics></math></p>
+<p>Exchanging sites and chambers and reversing the three polar Origin
+components leaves H invariant. This exchanges the two measured chambers
+without changing their internal labels. Transposition also leaves the
+propagator invariant. Together these facts give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msup><mi>A</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">A=A^T</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><msup><mi>K</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">K=K^T</annotation></semantics></math>
+for every time.</p>
+<p>For any single cycle of length 21, the forward and reverse edges are
+disjoint. The sums of squared amplitudes on those two sets are equal.
+Consequently</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>j</mi></munder><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>K</mi><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>j</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>≤</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false" form="postfix">∥</mo><mi>K</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_j |K_{C(j),j}|^2\le \tfrac12\|K\|_F^2.
+</annotation></semantics></math></p>
+<p>This rules out any nonzero one-way shift times a diagonal in the same
+real basis at the two ends. It does not exclude different input and
+output bases, a driven protocol, a nonreciprocal carrier or an
+additional direction register. The proof concerns this particular vacuum
+response. A directed read would need its own dynamics.</p>
+<h2 id="a-joint-read-that-works-with-mixing">A joint read that works
+with mixing</h2>
+<p>There is a way to keep the entire measured K and still recover the
+trace factor. Launch all 21 independent contrasts in separate trials,
+retain complex phases, then measure the squared volume of the columns.
+Equivalently, apply K to the highest exterior power of the contrast
+space. For a diagonal intensity mask Y and small e, multiplicativity of
+determinants gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>Y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>K</mi><msqrt><mrow><mi>I</mi><mo>+</mo><mi>e</mi><mi>Y</mi></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mo>det</mo><mi>K</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>+</mo><mi>e</mi><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>F</mi><msub><mi>′</mi><mi>Y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mo>det</mo><mi>K</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F_Y(e)=|\det(K\sqrt{I+eY})|^2
+      =|\det K|^2\det(I+eY),\qquad
+F&#39;_Y(0)=|\det K|^2\mathrm{tr}(Y).
+</annotation></semantics></math></p>
+<p>This holds even for a mixing matrix. Taking the E slope over the
+transparent U slope therefore gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mrow><mi mathvariant="normal">j</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mfrac><mn>17</mn><mn>13</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">|</mo><mo>det</mo><mi>K</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>=</mo><mfrac><mn>17</mn><mn>13</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>21</mn></munderover><msub><mi>σ</mi><mi>i</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+B_{\mathrm{joint}}=\frac{17}{13}|\det K|^2
+=\frac{17}{13}\left(\prod_{i=1}^{21}\sigma_i(K)^2\right).
+</annotation></semantics></math></p>
+<p>At time 1 a five-point numerical derivative gives 17.000000 for the
+normalized E slope and 13.000000 for the reference. The calibrated
+result is <strong>3.1160 × 10⁻⁶³</strong>. Its geometric mean power
+before calibration is 0.00104221. The measured α is about 0.00729735.
+Individual gains need not be equal for the product rule to hold.</p>
+<p>This is a possible collective measurement, with a precise extra
+assumption. An alternating multilinear observable of 21 vectors in 21
+dimensions must be proportional to their determinant. Repeating any one
+vector in another slot kills the signal, just as blocking a column does.
+The current solver propagates one complex field. The 24-word sign
+pattern is a single vector in that field. There is no established
+detector that performs the alternating measurement on 21 distinct inputs
+or couples it to the oscillator. The engine computes this quantity as a
+diagnostic.</p>
+<h2 id="can-the-clock-select-the-value">Can the clock select the
+value?</h2>
+<p>The product
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mo>det</mo><mi>K</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">V=|\det K|^2</annotation></semantics></math>
+is a candidate observable. It is invariant under orthonormal basis
+changes inside fixed subspaces. It differs from the product of
+individual column powers when the received columns overlap. Keeping all
+64 output components instead gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>†</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\det[(AQ)^\dagger(AQ)]</annotation></semantics></math>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Read rule</th>
+<th style="text-align: right;">Time</th>
+<th style="text-align: right;">log₁₀ V</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unit model time</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−62.623</td>
+</tr>
+<tr class="even">
+<td>Signed Yang Hui power peak</td>
+<td style="text-align: right;">1.549424</td>
+<td style="text-align: right;">−48.513</td>
+</tr>
+<tr class="odd">
+<td>Mean projected power peak</td>
+<td style="text-align: right;">1.816799</td>
+<td style="text-align: right;">−46.099</td>
+</tr>
+<tr class="even">
+<td>First target crossing found by fitting V</td>
+<td style="text-align: right;">1.899080</td>
+<td style="text-align: right;">−44.757</td>
+</tr>
+<tr class="odd">
+<td>Double model time</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">−43.389</td>
+</tr>
+</tbody>
+</table>
+<p>The first two power maxima detected by their respective derivative
+scans were stable under fourfold step refinement. These clock proposals
+adapt the peak protocol to the same vacuum link. The grade product
+crosses the measured-α benchmark near 1.89908, 2.22115 and 2.27318. The
+grid may miss additional crossings. At the first one, moving 0.01 later
+raises V by 40%. Changing to the orientation frame leaves 13.5% of the
+target. Applying the joint read and fitting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><msup><mi>α</mi><mn>21</mn></msup></mrow><annotation encoding="application/x-tex">V=\alpha^{21}</annotation></semantics></math>
+moves the first match to 1.89121.</p>
+<p>A different way to see the exponent is to weaken all four link
+amplitudes by a factor h. A single hop is linear in h to leading order.
+Where its integrated 21 by 21 coefficient has full rank, the determinant
+power scales as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>21</mn></msup><annotation encoding="application/x-tex">(h^2)^{21}</annotation></semantics></math>.
+At time 1 the final halving gives slopes close to 21 for V and 1 for
+both mean and signed power against squared hopping. This explains how a
+21st power can appear without identifying a per-link electromagnetic
+coupling.</p>
+<h2 id="what-survives-in-the-other-tests">What survives in the other
+tests?</h2>
+<ul>
+<li><a href="#RANK27">Prefactor</a> uses the dual tetrad's scalar and
+triplet. Equal weights plus a shared extra scalar give 17/13. On an open
+resolved link at time 0.5 even the upper bound on the full to spatial
+power ratio is below 1.176.</li>
+<li><a href="#ALPHA27">Fine structure</a> reconstructs a candidate 137
+measurements on 132 independent amplitudes. Its additional fraction
+requires a weighting rule. The local Origin power depends on launch and
+time.</li>
+<li><a href="#ROTOR27">Vortex</a> tests a circulating background and its
+reversal. Mean gain rises, yet the normalized product falls by more than
+six orders of magnitude at time 1. The signed launch mixes
+strongly.</li>
+<li><a href="#SOURCE27">Source</a> finds a rank-one long-range
+susceptibility under imposed phase forcing of the real oscillator. The
+signed Yang Hui state has <strong>zero</strong> overlap with that pole.
+The AQUAL flux law needs an independently normalized source, a
+compatible field and a reciprocal coupling to probes.</li>
+</ul>
+<p>The most direct next experiment is to <strong>measure transfer from a
+localized, freely evolving excitation to the identified soft phase
+mode</strong>. Use the five nonzero overlap components as a positive
+drive control and the signed pattern as a null control. Remove the
+external drive, track the integrated source and outgoing flux through
+increasing radii, then compare matched probes with different internal
+states. A persistent response would still need the same coupling in
+source and probe experiments before it could determine
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>g</mi><mn>2</mn></msup><mi>/</mi><mi>κ</mi></mrow><annotation encoding="application/x-tex">g^2/\kappa</annotation></semantics></math>
+in the scalar action.</p>
+<h2 id="reproduce">Reproduce</h2>
+<p>Open GFD-Transmission.html to inspect the matrices. The Field Lab's
+Transmission track has one live experiment and seven saved scans. Run
+the checks in README. The browser solver launches 21 states. Its
+amplitudes are checked for reciprocity and its powers against the
+independent Python eigensum at 74 times. A complex elimination with row
+pivoting verifies the singular-value product. Six further scripts check
+the counts, sector algebra, local coupling, serial derivative, vortex
+tangent flow and source susceptibility. The release includes their
+numerical evidence.</p>
+<a href="#TRANSMISSION27">Back to overview ↑</a></section><section id="RANK27"><small>GFD 27 &nbsp; / &nbsp; PREFACTOR</small><h1 id="does-the-origin-split-fix-the-transmission-ratio">Does the
+Origin split fix the transmission ratio?</h1>
+<p><strong>Equal weighting gives 17/13. The native two-cell power ratio
+varies with time.</strong> Even allowing an arbitrary common extra
+nonnegative power, the ratio at half a time unit is strictly below 17/13
+for both interfaces and every port.</p>
+<h2 id="which-objects-have-dimensions-17-and-13">Which objects have
+dimensions 17 and 13?</h2>
+<p>Apply the counting prescription in Paper 07 v7 (lines 1015 and
+1065–1068) to the Study 26 Origin. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+be its four coordinates,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+the spatial triplet and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+a separate scalar copy. The spaces of general maps
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>→</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">V\to V</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>→</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">V\to D</annotation></semantics></math>
+have dimensions 16 and 12. Appending
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+to each gives 17 and 13. This interpretation assumes unconstrained maps
+and an additional scalar. The scalar already inside
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+does not supply a second independent copy. These dimensions also differ
+in meaning from the signed trace 13 on 21 contrasts.</p>
+<p>For a quadratic weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q=\mathrm{diag}(a,b,b,b)</annotation></semantics></math>
+on each output column, give the additional scalar the same weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+as the Origin scalar. The ratio of traces is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mn>3</mn><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>a</mi></mrow><mrow><mn>12</mn><mi>b</mi><mo>+</mo><mi>a</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{4(a+3b)+a}{12b+a}.</annotation></semantics></math></p>
+<p>The actual coupling Gram matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mi>T</mi></msup><mi>W</mi><mo>=</mo><mn>8</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">W^T W=8I</annotation></semantics></math>
+gives 17/13. The negative third Origin moment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>W</mi><mi>T</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>+</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>W</mi><mo>=</mo><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>24</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-W^T(L+B)W=\mathrm{diag}(24,8,8,8)</annotation></semantics></math>
+gives 9/5. Both respect the split. These are two local quadratic forms.
+A transmitted power needs a propagation experiment.</p>
+<h2 id="four-unit-launches-and-one-receiver">Four unit launches and one
+receiver</h2>
+<p>Use the two-cell Hamiltonian with one link at unit coupling, zero
+detuning and zero contact strength. This also gives the linearization at
+zero amplitude. Launch each left Origin basis state separately. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">K(t)</annotation></semantics></math>
+be the right-from-left Origin block of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>i</mi><mi>t</mi><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\exp(-itH)</annotation></semantics></math>.
+Sum the four received scalar powers into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+and the twelve spatial powers into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.
+With an extra common power
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c\ge0</annotation></semantics></math>
+the ratio is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>c</mi></msub><mo>=</mo><mfrac><mrow><mi>S</mi><mo>+</mo><mi>P</mi><mo>+</mo><mi>c</mi></mrow><mrow><mi>P</mi><mo>+</mo><mi>c</mi></mrow></mfrac><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mi>S</mi><mrow><mi>P</mi><mo>+</mo><mi>c</mi></mrow></mfrac><mo>≤</mo><msub><mi>R</mi><mn>0</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">R_c=\frac{S+P+c}{P+c}=1+\frac{S}{P+c}\le R_0.</annotation></semantics></math></p>
+<p>The exact first nonzero block for port
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>i</mi><msup><mi>t</mi><mn>3</mn></msup></mrow><mn>9</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><msub><mi>T</mi><mi>p</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><msub><mi>T</mi><mi>p</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">K(t)=\frac{it^3}{9}(-1,T_p)^T(1,T_p)+O(t^4),</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>p</mi></msub><annotation encoding="application/x-tex">T_p</annotation></semantics></math>
+is the tetrahedral sign row in the reference model. All sixteen entries
+have leading power
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>6</mn></msup><mi>/</mi><mn>81</mn></mrow><annotation encoding="application/x-tex">t^6/81</annotation></semantics></math>.
+The leading amplitude matrix has <strong>rank one</strong>. An input
+orthogonal to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><msub><mi>T</mi><mi>p</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,T_p)</annotation></semantics></math>
+has no transmission at this order. Adding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><msup><mi>t</mi><mn>6</mn></msup><mi>/</mi><mn>81</mn></mrow><annotation encoding="application/x-tex">c=t^6/81</annotation></semantics></math>
+matches one leading entry by construction.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Interface</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mn>0</mn></msub><annotation encoding="application/x-tex">R_0</annotation></semantics></math>
+through order two</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><msup><mi>t</mi><mn>6</mn></msup><mi>/</mi><mn>81</mn></mrow></msub><annotation encoding="application/x-tex">R_{t^6/81}</annotation></semantics></math>
+through order two</th>
+<th>Certified
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mn>0</mn></msub><annotation encoding="application/x-tex">R_0</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">t=1/2</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Resolved</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>3</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>229</mn><mi>/</mi><mn>360</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">4/3-(229/360)t^2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mi>/</mi><mn>13</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1541</mn><mi>/</mi><mn>2028</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">17/13-(1541/2028)t^2</annotation></semantics></math></td>
+<td>[1.175860596556, 1.175860596557]</td>
+</tr>
+<tr class="even">
+<td>Uniform</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>3</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1753</mn><mi>/</mi><mn>4320</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">4/3-(1753/4320)t^2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mi>/</mi><mn>13</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>116549</mn><mi>/</mi><mn>219024</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">17/13-(116549/219024)t^2</annotation></semantics></math></td>
+<td>[1.211716278795, 1.211716278796]</td>
+</tr>
+</tbody>
+</table>
+<p>Each expansion has remainder
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(t^4)</annotation></semantics></math>
+since powers are even. The finite-time bounds exclude the target for
+every common
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c\ge0</annotation></semantics></math>
+at that time. This tests a specific weak transmission observable. A
+prescribed static stiffness, a different collective measurement or a
+selected observation time would require its own derivation.</p>
+<h2 id="verification">Verification</h2>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B rank27.py</code>. The
+script takes integer powers of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>36</mn><mi>H</mi></mrow><annotation encoding="application/x-tex">36H</annotation></semantics></math>
+at all four ports. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>n</mi></msub><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>H</mi><mi>n</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>R</mi><mi>L</mi></mrow></msub><mi>/</mi><mi>n</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">M_n=(H^n)_{RL}/n!</annotation></semantics></math>
+each entry's eighth-order power coefficient is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>M</mi><mn>4</mn><mn>2</mn></msubsup><mo>−</mo><mn>2</mn><msub><mi>M</mi><mn>3</mn></msub><msub><mi>M</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">M_4^2-2M_3M_5</annotation></semantics></math>
+using entrywise products. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">t=1/2</annotation></semantics></math>
+it sums through degree 49 in exact arithmetic. Symmetry bounds the
+spectral norm of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">H/2</annotation></semantics></math>
+by the maximum absolute row sum 8.5. Unitarity in the integral remainder
+bounds each amplitude error by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>=</mo><msup><mn>8.5</mn><mn>50</mn></msup><mi>/</mi><mn>50</mn><mi>!</mi><mo>&lt;</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>18</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\epsilon=8.5^{50}/50!&lt;10^{-18}</annotation></semantics></math>.
+The per-entry power error is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>ϵ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\epsilon(2+\epsilon)</annotation></semantics></math>.
+The script propagates these bounds through the ratio before rounding
+outwards.</p>
+<a href="#TRANSMISSION27">Back to overview ↑</a></section><section id="CHANNEL27"><small>GFD 27 &nbsp; / &nbsp; CONTRASTS</small><h1 id="do-21-contrasts-act-as-separate-channels">Do 21 contrasts act as
+separate channels?</h1>
+<p>At zero momentum and unit resolved hopping, use the periodic vacuum
+response from B0 to A1 in COLLECTIVE_READ. Use the same orthonormal
+contrast frame Q at both ends, so that the compressed transfer is K(t) =
+Qᵀ U(t)[A1,B0] Q. The smallest subspaces preserved at
+<strong>every</strong> read time have these dimensions.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Frame</th>
+<th style="text-align: right;">Yang Hui</th>
+<th style="text-align: right;">Other swap-odd</th>
+<th style="text-align: right;">Swap-even</th>
+<th style="text-align: right;">Dimension of generated matrix
+algebra</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Orientation</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">233</td>
+</tr>
+<tr class="even">
+<td>Grade</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4 + 10</td>
+<td style="text-align: right;">153</td>
+</tr>
+</tbody>
+</table>
+<p>This classifies the compressed transfers. The full 21-space can lose
+amplitude to the omitted direction. A singular vector decomposition at
+one time can still give 21 input and output directions. It cannot
+establish 21 successive physical transmissions.</p>
+<h2 id="exact-certificate">Exact certificate</h2>
+<ol type="1">
+<li>All 24 permutations of the four labels commute with the periodic
+Hamiltonian when lifted to both sites, including their tetrahedral
+action on the Origin triplet. Exchanging sites and chambers together and
+reversing the triplet is also a symmetry, so the transfer block is
+symmetric under transpose.</li>
+<li>The order-three permutation of nonzero labels fixes a 22-dimensional
+space. Swapping labels 1 and 2 exchanges the trigrams, preserves both
+contrasts and leaves 7 odd dimensions. The sign representation occurs
+once on the 64 tiles. Only triples of distinct labels can support it,
+since every other triple has an odd stabilizer. Those distinct triples
+are one orbit with alternating vector χ. This isolates χ from the other
+six odd dimensions. In the grade frame averaging over all 24
+permutations further splits the even part into 4 invariant-label
+dimensions and their 10-dimensional complement.</li>
+<li>To exclude further common invariant pieces, use the integer frame D
+from GRAVITY_UNITS and dual (DᵀD)⁻¹Dᵀ. Clear the dual denominator and
+form the first eight compressed powers of 36H using that dual on the
+left and D on the right. Apart from nonzero scalar factors these are the
+Taylor coefficients of K in the D basis. A common invariant subspace
+must be preserved by each coefficient.</li>
+<li>Form two matrices by summing the eight powers with weights 1 and n
+respectively for n from 1 to 8. Starting at identity, multiply
+independent words on the right by either matrix. Elimination modulo 1009
+certifies at least 233 or 153 independent integer matrices, hence at
+least that many over the complex numbers. These equal the sums of
+squared sector dimensions above, the symmetry upper bounds. Thus the
+generated algebra contains every matrix within each sector,
+independently. In particular there is no finer splitting. This argument
+concerns the family over time, without assuming that two numerical
+sample times determine it.</li>
+</ol>
+<h2 id="one-signed-launch">One signed launch</h2>
+<p>On the four copies of χ ordered A0, B0, A1, B1 the full Hamiltonian
+restricts exactly to</p>
+<pre><code>3 I + [ 0  -2    0   2/3 ]
+      [-2   0    0    0  ]
+      [ 0   0    0   -2  ]
+      [2/3  0   -2    0  ]</code></pre>
+<p>The shortest route B0 → A0 → B1 → A1 gives amplitude i4t³/9 at
+leading order and power 16t⁶/81. The signed launch therefore samples
+just one of the contrast sectors. The 24 occupied words give eight orbit
+directions in the orientation frame. That shell is not invariant under
+the whole transfer family, since no sum of 1, 6 and 14 equals 8.</p>
+<h2 id="testing-the-proposed-count">Testing the proposed count</h2>
+<p>Both involutions in NORM_AUDIT have rank 21, positive projector rank
+17 and trace 13. Their normalized signed expectations are −1 for Heaven
+and +1 for grade. Hence neither trace measures the response of χ. Let P±
+be the two eigenspace projectors of each involution. The cross column
+below gives ‖P+ K P−‖²_F. The excluded column gives ‖(I−QQᵀ) U[A1,B0]
+Q‖²_F. These are sums across unit inputs.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Frame</th>
+<th style="text-align: right;">Time</th>
+<th style="text-align: right;">Signed power</th>
+<th style="text-align: right;">Cross</th>
+<th style="text-align: right;">Excluded</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Orientation</td>
+<td style="text-align: right;">π/4</td>
+<td style="text-align: right;">0.02701664</td>
+<td style="text-align: right;">0.01948942</td>
+<td style="text-align: right;">0.03823600</td>
+</tr>
+<tr class="even">
+<td>Grade</td>
+<td style="text-align: right;">π/4</td>
+<td style="text-align: right;">0.02701664</td>
+<td style="text-align: right;">0.10223370</td>
+<td style="text-align: right;">0.01906267</td>
+</tr>
+<tr class="odd">
+<td>Orientation</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.08050740</td>
+<td style="text-align: right;">0.03701222</td>
+<td style="text-align: right;">0.04390645</td>
+</tr>
+<tr class="even">
+<td>Grade</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.08050740</td>
+<td style="text-align: right;">0.12449332</td>
+<td style="text-align: right;">0.02613257</td>
+</tr>
+</tbody>
+</table>
+<p>The two 17/4 splits both mix. In grade the four-dimensional negative
+space differs from the four-dimensional label-invariant sector. Neither
+the trace ratio nor an intensity raised to power 21 follows from this
+single launch. The exterior volume read remains a separate
+observable.</p>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B channel27.py</code> in
+this directory.</p>
+<a href="#TRANSMISSION27">Back to overview ↑</a></section><section id="ALPHA27"><small>GFD 27 &nbsp; / &nbsp; ALPHA</small><h1 id="does-a-local-transmission-determine-α">Does a local transmission
+determine α?</h1>
+<p><a
+href="https://github.com/fielddynamics/research/blob/main/papers/07-dual-tetrad-topology-field-origin/v7/Dual_Tetrad_Gravity_And_The_Field_Origin.tex#L1306-L1466">Paper
+07 v7, Result 5 and the rate argument</a> proposes</p>
+<pre><code>1/α_P = 1 + 2k(k² + 1) + 1/[k(k+d)] = 137 + 1/28 = 3837/28.</code></pre>
+<p>Here k = 4 and d = 3 from the tetrahedron. The paper counts an
+Origin, eight sites with 16 transition entries plus one existence
+condition each, and an additive cycle fraction. In the usual matrix
+space, requiring a nonzero determinant selects an open subset. It does
+not add a coordinate.</p>
+<p><strong>α_P = 0.00729736773521 exceeds the reciprocal of <a
+href="https://physics.nist.gov/cgi-bin/cuu/Value?alphinv">CODATA
+2022</a> by 2.078956 ppm.</strong> The inverse misses 137.035999177(21)
+by −0.000284891286, about 13,566 quoted standard uncertainties. No
+theoretical uncertainty is assigned here. Evaluating (c/rₑ)/(mₑc²/h)
+divided by 2π with CODATA quantities gives 137.035999175. Since rₑ =
+αℏ/(mₑc), that check reuses α through the radius. It cannot
+independently validate the count.</p>
+<h2 id="a-conditional-geometric-reconstruction">A conditional geometric
+reconstruction</h2>
+<p>Using the isolated engine, take all 128 surface coordinates, the
+eight distinct nonzero row directions of the surface–Origin coupling W
+as probes of the four Origin coordinates, and one scalar Origin probe.
+This is a proposed mapping of the counts. The surface tiles have no
+established identification with vierbein matrix entries.</p>
+<p>The two sets of four unit directions form orthonormal bases.
+Consequently the 137-row measurement matrix R satisfies RᵀR = diag(I₁₂₈,
+3, 2, 2, 2). Its trace is 137 and its rank is <strong>132</strong>.
+Repeated readings carry extra weight. They supply no extra independent
+linear state coordinates.</p>
+<p>As a separate candidate for 28 channels, form all unordered pairs of
+these eight directions. Normalize their squared inner products by the
+sum over pairs. Twelve same-basis pairs have weight zero and sixteen
+cross-basis pairs have weight 1/16. The mean is 1/28 for <em>any</em>
+normalized distribution over 28 entries. These pairs differ from the
+paper's geometric elements. Adding that mean to the trace reproduces the
+proposal exactly. Choosing to add them, and then reciprocating, requires
+an extra rule.</p>
+<h2 id="a-direct-test-without-a-fitted-time-or-gain">A direct test
+without a fitted time or gain</h2>
+<p>In the isolated linear cell at unit coupling, let K(t) take the 128
+surface inputs to the four Origin outputs of exp(−itH). An equal
+incoherent mixture of unit surface launches delivers Tr(KK†)/128. Since
+WᵀW = 8I, this mean starts as t²/4 + O(t⁴). The power eigenvalues are
+those of K†K, including at least 124 zeros.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th style="text-align: right;">Single eigenvalue</th>
+<th style="text-align: right;">Triply repeated eigenvalue</th>
+<th style="text-align: right;">Mean Origin power</th>
+<th style="text-align: right;">Mean scalar power</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td style="text-align: right;">0.075640</td>
+<td style="text-align: right;">0.076637</td>
+<td style="text-align: right;">0.002387</td>
+<td style="text-align: right;">0.000591</td>
+</tr>
+<tr class="even">
+<td>0.5</td>
+<td style="text-align: right;">0.744815</td>
+<td style="text-align: right;">0.846606</td>
+<td style="text-align: right;">0.025661</td>
+<td style="text-align: right;">0.005819</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">0.725368</td>
+<td style="text-align: right;">0.830840</td>
+<td style="text-align: right;">0.025140</td>
+<td style="text-align: right;">0.005667</td>
+</tr>
+</tbody>
+</table>
+<p>The mean passes through α_P between the first two times by
+continuity. Selecting that time from the desired value would calibrate
+the result. The signed launch (χ,χ,0) is an exact eigenvector at energy
+one and sends zero power into the Origin at all times. This rules out a
+universal positive transmission for that detector over all surface
+launches. The cell alone supplies no electromagnetic identification or
+unique clock for this read.</p>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B alpha27.py</code> for the
+numerical values and checks of the Gram matrix, dark launch and
+unitarity. The TeX source examined had blob ID
+<code>e0e51757dc4fcc2fa7c67fb5ce0926a78775e949</code>.</p>
+<a href="#TRANSMISSION27">Back to overview ↑</a></section><section id="SERIAL27"><small>GFD 27 &nbsp; / &nbsp; SERIAL READ</small><h1 id="does-a-forced-cycle-return-the-proof-35-response">Does a forced
+cycle return the Proof 35 response?</h1>
+<p>Even with the Singer route supplied, <strong>blocking one direction
+leaves power in every one of 21 trials</strong> at each sampled time.
+Removing all off-diagonal amplitudes restores complete extinction and
+the trace formula. That removal changes the device.</p>
+<h2 id="measurement">Measurement</h2>
+<p>Use unit hopping and zero momentum in the resolved periodic vacuum,
+with physical addresses ordered (f,c,u). In the <a
+href="https://github.com/fielddynamics/research/blob/main/proofs/hadamard-gravity/proof.tex">Proof
+35</a> contrast order, let K = Qᵀ exp(−itH)[A1,B0] Q. Test T = K and a
+control T = diag(K) retaining only the complex diagonal. Each step
+applies a mask, transmits, then advances by C. The projection, relaunch
+into B0 and routing are imposed at every step. One uninterrupted
+evolution for 21t is a different experiment.</p>
+<p>For mask Y use R(e) = [C T (I + eY)^{1/2}]²¹ and measure the total
+output power for a unit launch. The table gives the equal incoherent
+average F = ‖R‖²_F / 21. This average extends the measurement to a
+mixing device where input choice matters. E is one except at positions
+1, 4, 14 and 16 where it is zero. U = 2E − I. The transparent reference
+T = I has F′_U = 13 exactly. The calibrated response B is F′_E / 13. The
+two middle slope columns give F′_Y / F at e = 0.</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>t</th>
+<th style="text-align: right;">Routed F</th>
+<th style="text-align: right;">E slope</th>
+<th style="text-align: right;">U slope</th>
+<th style="text-align: right;">Routed B</th>
+<th style="text-align: right;">Diagonal B</th>
+<th style="text-align: right;">Blocked F / F, min to max</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>π/4</td>
+<td style="text-align: right;">1.78652e−26</td>
+<td style="text-align: right;">14.22022</td>
+<td style="text-align: right;">7.44045</td>
+<td style="text-align: right;">1.95421e−26</td>
+<td style="text-align: right;">1.94576e−64</td>
+<td style="text-align: right;">0.0009773 to 1.09428</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td style="text-align: right;">1.58740e−27</td>
+<td style="text-align: right;">14.44683</td>
+<td style="text-align: right;">7.89366</td>
+<td style="text-align: right;">1.76407e−27</td>
+<td style="text-align: right;">4.95070e−58</td>
+<td style="text-align: right;">0.00007894 to 2.58301</td>
+</tr>
+<tr class="odd">
+<td>π/2</td>
+<td style="text-align: right;">2.56030e−24</td>
+<td style="text-align: right;">15.85892</td>
+<td style="text-align: right;">10.71785</td>
+<td style="text-align: right;">3.12335e−24</td>
+<td style="text-align: right;">8.70732e−51</td>
+<td style="text-align: right;">0.001854 to 0.98846</td>
+</tr>
+<tr class="even">
+<td>π</td>
+<td style="text-align: right;">2.42274e−16</td>
+<td style="text-align: right;">16.77581</td>
+<td style="text-align: right;">12.55162</td>
+<td style="text-align: right;">3.12642e−16</td>
+<td style="text-align: right;">3.77937e−46</td>
+<td style="text-align: right;">0.00003575 to 3.22509</td>
+</tr>
+</tbody>
+</table>
+<p>Each block zeros one input column of T on every pass. At t = 1,
+blocking input 9 increases the return, consistent with removing
+destructive interference. At the same time the coherent signed launch
+χ/√24 gives B = 7.85764e−29. The unperturbed matrix differs from its
+best scalar approximation by 99.51% in relative Frobenius norm. The
+determinant power |det K|² = 2.38282e−63 differs from both the routed F
+and the diagonal F = 3.78583e−58.</p>
+<p>For the diagonal control every launch gives F = ∏ᵢ |Kᵢᵢ|², slopes 17
+and 13 and B = (17/13)F. Using that same device in both slopes would
+cancel F. Recovering the Paper 07 strength still requires the geometric
+mean of those intensities to equal α.</p>
+<h2 id="short-time-certificate">Short-time certificate</h2>
+<p>Let W = √192 Q and J = Wᵀ (36H)[A1,B0] W / 192, both integer
+matrices. For A = CJ the leading term in the routed return is (−it/36)²¹
+A²¹. Direct integer powers have nonzero off-diagonal entries. Even after
+deleting any one input column, each resulting power is nonzero. Thus the
+routed and all blocked mean powers start at order 42. For the diagonal
+control nine amplitudes start at order one. The other twelve have
+vanishing linear coefficient and nonzero quadratic coefficient from Wᵀ
+[(36H)²][A1,B0] W. Its mean power starts at order 66.</p>
+<p>For R = A²¹ compute D = 2∂ₑR by starting at (I,0) and iterating (R,D)
+↦ (AR, A(D + YR)). Then F′_Y / F = Re tr(R†D) / ‖R‖²_F. With the integer
+leading matrix, the limiting E slope is exactly a rational number with
+value 14.78191833 to eight decimals. This excludes an identity in time.
+Isolated coincidences remain possible.</p>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B serial27.py</code>. The
+JSON includes the rational coefficients, all single-block ratios and
+individual launches. For the finite-time tests, direct matrix
+exponentiation and five-point intensity differences at spacing 0.0001
+independently check the eigensum and derivative recurrence. The E slopes
+for all 21 launches and χ agree within relative tolerance 10⁻⁸.</p>
+<a href="#TRANSMISSION27">Back to overview ↑</a></section><section id="ROTOR27"><small>GFD 27 &nbsp; / &nbsp; VORTEX</small><h1 id="what-does-a-circulating-background-change">What does a
+circulating background change?</h1>
+<p>At one model time unit the standing vortex more than doubles the mean
+projected power gain. <strong>The channels become even less
+alike.</strong> Their normalized volume falls by over six orders of
+magnitude relative to vacuum. The signed launch also loses its role as
+an isolated channel.</p>
+<h2 id="a-symmetry-that-filters-phase-mixing">A symmetry that filters
+phase mixing</h2>
+<p>Use the resolved periodic primitive pair at zero momentum, unit
+coupling and contact strength one. Perturb the rotating solution at μ =
+10 in its co-rotating frame. Take the full 528-dimensional real Jacobian
+of the stationary equation and multiply it on the left by the map (x,y)
+↦ (y,−x). Exponentiate this generator on all 42 quadratures of the 21
+contrasts in B₀, with no intermediate projection. In A₁ the raw
+64-complex-coordinate response to a complex input u has the form</p>
+<pre><code>A u + B conjugate(u).</code></pre>
+<p>For the digit permutation g sending (0,1,2,3) to (0,3,1,2), extend
+the action to both sites and the corresponding Origin triplets. The
+Hamiltonian and contact law respect g. Let ω = exp(2πi/3). Whenever gz =
+ωz, the combined operation g/ω fixes the background. The tangent flow
+therefore commutes with this operation. Both contrast frames are fixed
+by g, so the projected response must commute with multiplication by 1/ω.
+Since ω is nonreal, <strong>QᵀB vanishes</strong>. The argument also
+works for the conjugate character. This cyclic symmetry permits mixing
+<em>among</em> the 21 contrasts.</p>
+<p>The computed carrier is within 1.14 × 10⁻¹¹ of its projection onto
+the ω character. We use that projection, whose stationary residual is
+below 2.5 × 10⁻¹³. At time one the unprojected carrier changes the full
+tangent result by less than 8 × 10⁻¹² in relative Frobenius norm.</p>
+<h2 id="power-and-volume">Power and volume</h2>
+<p>Let K be the projected 42 × 42 real map and p its squared singular
+values. We report their mean m and the normalized volume R = |det K| /
+m²¹. Its base-ten logarithm is half the sum of log₁₀(p/m). This equals
+zero for equal gains. For a complex-linear map |det K| equals the
+squared modulus of the complex determinant. No time or gain was fitted.
+The first time is one carrier period and the next two match the vacuum
+test.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Background</th>
+<th style="text-align: right;">Time</th>
+<th style="text-align: right;">m</th>
+<th style="text-align: right;">log₁₀ R</th>
+<th style="text-align: right;">Conjugate share in A₁</th>
+<th style="text-align: right;">Signed power outside χ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Vacuum</td>
+<td style="text-align: right;">π/5</td>
+<td style="text-align: right;">0.016365</td>
+<td style="text-align: right;">−46.845</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Vortex</td>
+<td style="text-align: right;">π/5</td>
+<td style="text-align: right;">0.020383</td>
+<td style="text-align: right;">−48.402</td>
+<td style="text-align: right;">14.54%</td>
+<td style="text-align: right;">99.67%</td>
+</tr>
+<tr class="odd">
+<td>Vacuum</td>
+<td style="text-align: right;">π/4</td>
+<td style="text-align: right;">0.023615</td>
+<td style="text-align: right;">−38.705</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Vortex</td>
+<td style="text-align: right;">π/4</td>
+<td style="text-align: right;">0.035633</td>
+<td style="text-align: right;">−42.147</td>
+<td style="text-align: right;">19.78%</td>
+<td style="text-align: right;">95.20%</td>
+</tr>
+<tr class="odd">
+<td>Vacuum</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.030289</td>
+<td style="text-align: right;">−30.730</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Vortex</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.062611</td>
+<td style="text-align: right;">−37.083</td>
+<td style="text-align: right;">20.54%</td>
+<td style="text-align: right;">65.88%</td>
+</tr>
+<tr class="odd">
+<td>Reversed vortex</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.062627</td>
+<td style="text-align: right;">−37.086</td>
+<td style="text-align: right;">19.39%</td>
+<td style="text-align: right;">65.89%</td>
+</tr>
+</tbody>
+</table>
+<p>The conjugate share is ‖B‖² / (‖A‖² + ‖B‖²) in Frobenius norm before
+projection. After projection ‖QᵀB‖ stays below 5 × 10⁻¹⁵. The last
+column measures the fraction of projected power orthogonal to χ for a
+unit signed launch, averaged over its two quadratures. At time one that
+launch delivers 0.148637 total projected power on the vortex, versus
+0.080507 in vacuum.</p>
+<p>These finite-time perturbation gains depend on the background and
+detector. The tested vortex supplies no equal-gain explanation of α²¹.
+This experiment does not determine a stiffness ratio or a static
+gravitational response.</p>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B rotor27.py</code>. The
+script checks time reversal at the generator, compares log volumes from
+singular values and LU, and at time one compares the sparse exponential
+action to a dense exponential. Their absolute Frobenius difference stays
+below 5 × 10⁻¹².</p>
+<a href="#TRANSMISSION27">Back to overview ↑</a></section><section id="SOURCE27"><small>GFD 27 &nbsp; / &nbsp; SOURCE</small><h1
+id="can-the-oscillator-use-the-21-transmissions-as-a-scalar-source">Can
+the oscillator use the 21 transmissions as a scalar source?</h1>
+<p><strong>An imposed phase drive reaches one long-range combination of
+the 21 contrasts. The alternating Yang Hui launch has zero overlap with
+it.</strong> Neither a scalar matter charge nor its strength follows
+from the local oscillator gain.</p>
+<h2 id="measure-the-pole-at-the-same-two-ports">Measure the pole at the
+same two ports</h2>
+<p>Use the real periodic carrier of power six per pair with unit hopping
+and contact strength. Let X place the 21 orthonormal Singer columns on
+B0 and Y place them on A1. Impose a static force Xc in the phase
+equation and read Yᵀ times the displacement. This choice fixes the sign
+by solving Bδ = Xc. Write k for the magnitude of the Bloch vector.</p>
+<p>The phase operator B has a simple zero at the unit vector u and
+curvature β = 0.1003951050. The amplitude operator A has a gap. The two
+limits follow from the spectral decomposition and the equality Xᵀu = Yᵀu
+= a by exchange symmetry.</p>
+<pre><code>R = lim k² Yᵀ B(k)⁻¹ X = aaᵀ/β
+    lim k² Yᵀ A(k)⁻¹ X = 0</code></pre>
+<p>The first limit has rank one and eigenvalue 0.88446342. A unit source
+and unit read along u itself yield 1/β = 9.960645. All numbers below
+include the k² factor and use the first coordinate axis.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>k</th>
+<th>First phase singular value</th>
+<th>Second</th>
+<th>First amplitude singular value</th>
+<th>Signed χ to χ, real part</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td>0.883463</td>
+<td>7.576 × 10⁻⁴</td>
+<td>7.819 × 10⁻³</td>
+<td>−1.054 × 10⁻⁶</td>
+</tr>
+<tr class="even">
+<td>0.01</td>
+<td>0.884453</td>
+<td>7.432 × 10⁻⁶</td>
+<td>7.910 × 10⁻⁵</td>
+<td>−1.059 × 10⁻⁸</td>
+</tr>
+<tr class="odd">
+<td>0.001</td>
+<td>0.884463</td>
+<td>7.430 × 10⁻⁸</td>
+<td>7.911 × 10⁻⁷</td>
+<td>−1.059 × 10⁻¹⁰</td>
+</tr>
+</tbody>
+</table>
+<h2 id="which-contrasts-couple">Which contrasts couple?</h2>
+<p>The carrier is invariant under simultaneously adding a common GF(4)
+element to all three address coordinates. Summing those four
+translations kills every Walsh character whose frequency coordinates do
+not sum to zero. The surviving projective lines number (4²−1)/3 = 5. In
+zero-based Singer order the signed overlaps are</p>
+<table>
+<thead>
+<tr class="header">
+<th>Index</th>
+<th>7</th>
+<th>9</th>
+<th>14</th>
+<th>15</th>
+<th>18</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>a</td>
+<td>−0.145735</td>
+<td>+0.040167</td>
+<td>+0.182634</td>
+<td>−0.175998</td>
+<td>+0.040167</td>
+</tr>
+</tbody>
+</table>
+<p>The normalized alternating launch is exactly (q₉−q₁₈)/√2. Odd label
+exchange reverses χ while preserving u, forcing the cancellation. This
+excludes a monopole for that launch even though its <a
+href="#CHANNEL27">finite-time power</a> is nonzero. The adjacent
+overlaps at 14 and 15 have opposite signs. Their product divided by β
+gives −0.320167, the only nonzero entry along the cyclic shift in R.
+This is a signed susceptibility in the specified frame. Changing the
+relative phase of a source or read reverses its sign.</p>
+<p>Weight the grade counts by the measured diagonal residues. The 17
+positive directions sum to 0.552226 and the four negative directions to
+0.332237. The positive trace divided by the signed trace gives
+<strong>2.510248</strong>. Equal weights would give 17/13. This test
+concerns a particular pole and grade assignment. A single mode can
+mediate scalar exchange but its rank alone says nothing about the
+microscopic origin of its coupling.</p>
+<h2 id="what-is-missing-from-a-gravity-law">What is missing from a
+gravity law?</h2>
+<p>The contact identity gives μ(x) = x/(1+x) in a local conjugate drive.
+The AQUAL construction also needs compatible gradients, collective work
+and an independent matter source. Its flux has zero derivative at zero
+drive, whereas the carrier phase has positive linear stiffness. The
+trial phase stencil even gives opposite flux signs across consecutive
+cuts at time four for every positive drive scale. That test concerns a
+transient. The free rotor balance separately forces zero mean net phase
+source for bounded perturbation power under closed boundaries.</p>
+<p>For example, in a dimensionless linear work convention with density
+κ|∇φ|²/(8π) + gρφ, a source and probe with the same coupling see
+strength g²/κ. Rescaling φ changes g and κ while preserving this ratio.
+Establishing it would require a normalized matter density, a source
+vertex and a reciprocal probe response. The imposed drives here supply
+none of these identifications.</p>
+<p>If one assigns g²/κ = G mₑ²/(ℏc) = (17/13)α²¹ using the serial
+intensity assumptions, the <a href="#ALPHA27">Paper 07 value</a> α =
+28/3837 gives 1.74983236 × 10⁻⁴⁵ and G_tree = 6.66676759 × 10⁻¹¹ m³ kg⁻¹
+s⁻². Using the CODATA 2022 α instead gives 6.66647654 × 10⁻¹¹ in those
+units. These conditional conversions enter only after the solves.</p>
+<p>Run <code>OPENBLAS_NUM_THREADS=1 python -B source27.py</code>. The
+test checks the integer translation projection, the normalized signed
+launch, both gaps above the soft sector and the predicted residue along
+three axes and (1,2,3).</p>
+<a href="#TRANSMISSION27">Back to overview ↑</a></section></html>

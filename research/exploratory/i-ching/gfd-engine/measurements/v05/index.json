@@ -1,0 +1,240 @@
+[
+  {
+    "file": "autonomy-0",
+    "label": "Does signed power pick TIME?",
+    "samples": 121,
+    "source": "solver",
+    "setup": "One cell, ω = 0. Compare a scalar origin pulse and a real TetB contrast with uniform children at g = 1. Repeat the contrast at g = 0. No signed orbit or phase kick is supplied."
+  },
+  {
+    "file": "autonomy-1",
+    "label": "Move the hidden child pattern",
+    "samples": 121,
+    "source": "solver",
+    "setup": "At g = 1, ω = 0, add a real child pattern with zero parent mean to the same TetB contrast. Move the preferred child label through 0–3. A fifth control follows the face label instead."
+  },
+  {
+    "file": "circulation-0",
+    "label": "Hidden stationary current",
+    "samples": 121,
+    "source": "solver",
+    "setup": "Project B012 and B003 onto the isolated energy-5 eigenspace. Combine in quadrature and normalize. Unit hopping, g = ω = 0. Reverse the phase or keep only the first real column."
+  },
+  {
+    "file": "circulation-1",
+    "label": "Opening the second cube",
+    "samples": 121,
+    "source": "solver",
+    "setup": "Project B012 and B003 onto the isolated energy-5 eigenspace. Combine in quadrature and normalize. Unit hopping, g = ω = 0. Attach an empty neighbor on port 0."
+  },
+  {
+    "file": "closure-0",
+    "label": "Child detail and projection",
+    "samples": 121,
+    "source": "solver",
+    "setup": "Start the same TetB contrast on a primary pair and a resolved pair. Project the refined state back onto normalized parent averages, keeping all four origins per cell."
+  },
+  {
+    "file": "closure-1",
+    "label": "Does closure select κ?",
+    "samples": 25,
+    "source": "solver",
+    "setup": "Start a scalar origin pulse in a pair at port 0. Vary only the hopping between cells. Check all 72 × 72 entries of the compressed Hamiltonian for both refined laws at every rate."
+  },
+  {
+    "file": "closure-2",
+    "label": "TIME clock · ω = 0",
+    "samples": 7,
+    "source": "solver",
+    "setup": "One prepared opposite signed cell, g = 1, ω = 0. Change the TIME phase kick to 0.001 qᵐ radians in separate trials. Record the first relative phase crossing of 0.001."
+  },
+  {
+    "file": "closure-3",
+    "label": "TIME clock · ω = 1",
+    "samples": 7,
+    "source": "solver",
+    "setup": "One prepared opposite signed cell, g = 1, ω = 1. Change the TIME phase kick to 0.001 qᵐ radians in separate trials. Record the first relative phase crossing of 0.001."
+  },
+  {
+    "file": "feedback-0",
+    "label": "Linear memory control",
+    "samples": 41,
+    "source": "solver",
+    "setup": "17 open cells, unit scalar source at √3 and an infinitesimal central probe. Unit resolved links and zero depth term. Vacancy g = 0. Both launch phases give identical norms."
+  },
+  {
+    "file": "feedback-1",
+    "label": "Nonlinear response",
+    "samples": 41,
+    "source": "solver",
+    "setup": "17 open cells, unit scalar source at √3 and an infinitesimal central probe. Unit resolved links and zero depth term. Vacancy g = 1. Each curve subtracts a matched source-free run."
+  },
+  {
+    "file": "gauge-0",
+    "label": "Gauge change vs state change",
+    "samples": 121,
+    "source": "solver",
+    "setup": "One refined cell, TetB contrast. Compare the original state, a joint phase change of sites and links, and rephasing only the initial state."
+  },
+  {
+    "file": "gauge-1",
+    "label": "Reverse the imposed phase",
+    "samples": 121,
+    "source": "solver",
+    "setup": "One refined cell, TetB contrast. Impose a static phase on B010 → B012 and its conjugate in reverse. The native control uses real hopping."
+  },
+  {
+    "file": "gauge-2",
+    "label": "Energy slope and current",
+    "samples": 73,
+    "source": "solver",
+    "setup": "Scan the B010 → B012 link with a fixed TetB preparation. Differentiate the initial energy per radian and compare to the initial bond current. The third curve is the later TIME loop sum."
+  },
+  {
+    "file": "gravity-0",
+    "label": "Linear control",
+    "samples": 41,
+    "source": "solver",
+    "setup": "17 open cells, unit scalar source and a ±10⁻⁵ scalar probe at the central origin. Unit resolved coupling, depth term off. Source at √3. Probe phase 90°. Vacancy g = 0."
+  },
+  {
+    "file": "gravity-1",
+    "label": "Near source · √3",
+    "samples": 41,
+    "source": "solver",
+    "setup": "17 open cells, unit scalar source and a ±10⁻⁵ scalar probe at the central origin. Unit resolved coupling, depth term off. Vacancy g = 1. Source at √3."
+  },
+  {
+    "file": "gravity-2",
+    "label": "Outer source · √8",
+    "samples": 41,
+    "source": "solver",
+    "setup": "17 open cells, unit scalar source and a ±10⁻⁵ scalar probe at the central origin. Unit resolved coupling, depth term off. Vacancy g = 1. Source at √8."
+  },
+  {
+    "file": "gravity-3",
+    "label": "Distance scaling",
+    "samples": 41,
+    "source": "solver",
+    "setup": "17 open cells, unit scalar source and a ±10⁻⁵ scalar probe at the central origin. Unit resolved coupling, depth term off. In phase, vacancy g = 1. Compare √3 and √8."
+  },
+  {
+    "file": "inertia-0",
+    "label": "Resolved · inertia",
+    "samples": 10,
+    "source": "inertia.py",
+    "setup": "Two periodic cells, g = ω = 0. Keep 72 parent amplitudes and solve for the response of 192 child contrasts. Freeze that response in energy or retain its derivative."
+  },
+  {
+    "file": "inertia-1",
+    "label": "Uniform · inertia",
+    "samples": 10,
+    "source": "inertia.py",
+    "setup": "Two periodic cells, g = ω = 0. Keep 72 parent amplitudes and solve for the response of 192 child contrasts. Freeze that response in energy or retain its derivative."
+  },
+  {
+    "file": "light-0",
+    "label": "Resolved · crossing",
+    "samples": 33,
+    "source": "spectral.py",
+    "setup": "Cuts through k = (π/2, 0.36, 0) on the periodic lattice. Unit hopping. Both optional terms off."
+  },
+  {
+    "file": "light-1",
+    "label": "Resolved · near Γ",
+    "samples": 22,
+    "source": "spectral.py",
+    "setup": "Lowest band near zero momentum. The straight guide matches the edge endpoint. The rank test examines all 264 bands at 29 momenta."
+  },
+  {
+    "file": "light-2",
+    "label": "Uniform · crossing",
+    "samples": 33,
+    "source": "spectral.py",
+    "setup": "Cuts through k = (π/2, 0.36, 0) on the periodic lattice. Unit hopping. Both optional terms off."
+  },
+  {
+    "file": "light-3",
+    "label": "Uniform · near Γ",
+    "samples": 22,
+    "source": "spectral.py",
+    "setup": "Lowest band near zero momentum. The straight guide matches the edge endpoint. The rank test examines all 264 bands at 29 momenta."
+  },
+  {
+    "file": "mass-0",
+    "label": "Mass versus coupling",
+    "samples": 10,
+    "source": "solver",
+    "setup": "At zero momentum (Γ), sum the four bond blocks and compute the lowest band curvature D along x. The effective mass is 1/(2D) in model units."
+  },
+  {
+    "file": "mass-1",
+    "label": "Orthogonal input",
+    "samples": 161,
+    "source": "solver",
+    "setup": "Start with the scalar origins and subtract their projection onto the lowest mode. Both sublattices repeat periodically. Total norm is one, κ = 1 and ω = 0. Occupancy uses the fixed linear Γ eigenvector."
+  },
+  {
+    "file": "mass-2",
+    "label": "Scalar origin",
+    "samples": 161,
+    "source": "solver",
+    "setup": "Excite the two scalar origins equally. Both sublattices repeat periodically. Total norm is one, κ = 1 and ω = 0. Occupancy uses the fixed linear Γ eigenvector."
+  },
+  {
+    "file": "mass-3",
+    "label": "Equal tiles",
+    "samples": 161,
+    "source": "solver",
+    "setup": "Give all 256 tiles equal real amplitudes, leaving the two origins empty. Both sublattices repeat periodically. Total norm is one, κ = 1 and ω = 0. Occupancy uses the fixed linear Γ eigenvector."
+  },
+  {
+    "file": "mass-4",
+    "label": "TetB contrast",
+    "samples": 161,
+    "source": "solver",
+    "setup": "Repeat the unbiased TetB contrast. Both sublattices repeat periodically. Total norm is one, κ = 1 and ω = 0. Occupancy uses the fixed linear Γ eigenvector."
+  },
+  {
+    "file": "mass-5",
+    "label": "Prepared eigenmode",
+    "samples": 161,
+    "source": "solver",
+    "setup": "Prepare the lowest linear Γ eigenvector. Both sublattices repeat periodically. Total norm is one, κ = 1 and ω = 0. Occupancy uses the fixed linear Γ eigenvector."
+  },
+  {
+    "file": "memory-0",
+    "label": "Pair · predict from parent history",
+    "samples": 61,
+    "source": "solver",
+    "setup": "Two cells, port 0, resolved links, unit norm, κ = 1, g = ω = 0. Every 0.05 time units, compare all 72 complex parent coordinates. Cards show peak vector errors. Start with uniform-child TetB contrast."
+  },
+  {
+    "file": "memory-1",
+    "label": "Pair · signed child input",
+    "samples": 61,
+    "source": "solver",
+    "setup": "Two cells, port 0, resolved links, unit norm, κ = 1, g = ω = 0. Every 0.05 time units, compare all 72 complex parent coordinates. Cards show peak vector errors. Start with the opposite signed Pascal shell."
+  },
+  {
+    "file": "register-0",
+    "label": "Six lines and the Yang Hui triangle",
+    "samples": 7,
+    "source": "solver",
+    "setup": "Read each six-line pattern bottom first. Pair lower and upper bits to make three base-four digits. Count odd entries at the four reflected locations of the Chinese Pascal triangle through row 7."
+  },
+  {
+    "file": "spin-0",
+    "label": "Resolved · Berry phase",
+    "samples": 12,
+    "source": "spectral.py",
+    "setup": "Lowest-band loops around (π/2, 0.36, 0), sampled at 32 points. The control shifts the larger loop by 0.15 along x. The two sublattices receive ±δ."
+  },
+  {
+    "file": "spin-1",
+    "label": "Uniform · Berry phase",
+    "samples": 12,
+    "source": "spectral.py",
+    "setup": "Lowest-band loops around (π/2, 0.36, 0), sampled at 32 points. The control shifts the larger loop by 0.15 along x. The two sublattices receive ±δ."
+  }
+]

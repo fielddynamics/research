@@ -1,0 +1,1453 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GFD 22 · Four currents around the core</title><style>
+body{color:#1b353c;background:#faf9f3;font:17px/1.6 system-ui,sans-serif;margin:0 auto;width:91%;max-width:890px;padding:35px 0}section{padding:18px 0 32px}h1,h2,h3{font:normal 2.7em/1.13 Georgia,serif;letter-spacing:-.025em;margin:30px 0 16px}h2{font-size:2em;margin-top:1.6em}h3{font-size:1.55em}a{color:#14665d;text-underline-offset:3px}pre{overflow:auto;background:#e9efea;border-left:3px solid #227267;padding:17px;font-size:15px}code{overflow-wrap:anywhere}table{font-size:15px;border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{text-align:left;padding:8px;border-bottom:1px solid #cad2c9}th{background:#e5ede8}nav{display:flex;gap:14px;flex-wrap:wrap}nav a,small{font-weight:600;font-size:13px;color:#14665d}small{letter-spacing:.12em}section+section{border-top:1px solid #b3c5bd}math[display=inline]{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}math[display=block]{display:block;overflow-x:auto} @media(max-width:600px){body{font-size:16px}h1{font-size:2.1em}h2{font-size:1.7em}}@media print{section+section{page-break-before:always}nav{display:none}pre{white-space:pre-wrap}}
+</style><nav><a href="#SQUARE22">Overview</a><a href="#ONSET22">Exact onset</a><a href="#PORTS22">Ports</a><a href="#RECEIVER22">Receivers</a><a href="#ABLATION22">Removing the loop</a><a href="#CLOCK22">Clocks</a><a href="#GRAVITY22">Gravity</a></nav><section id="SQUARE22"><small>GFD 22 &nbsp; / &nbsp; OVERVIEW</small><h1 id="four-currents-around-the-core">Four currents around the
+core</h1>
+<p><strong>Four physical currents in the central cell carry an exact
+comparison of two pairs of input bits.</strong> With synchronized
+launches their oriented sum vanishes for every even word. Every odd word
+produces a nonzero sum at sufficiently small positive time. Later, in
+specific windows, all four edges carry current around the loop in one
+direction. The first common pulse occurs near model time 1.96 on three
+lattice sizes.</p>
+<p>The same comparison still reaches the downstream pair when we remove
+all four links. The two observations answer different questions. The
+loop can report a relation in the field. These links are dispensable for
+transmitting that relation in this experiment. We have yet to observe
+the field restoring the result to a new standard sender, selecting a
+completion time for both answers, or generating a universal
+gravitational clock shift.</p>
+<p>Open <strong>GFD-Square.html</strong> at time 8.25 and select
+<strong>Reflect inputs</strong>. The input changes from 0001 to 0010.
+The four currents reverse together while the answer stays odd. Try
+<strong>First pulse</strong> to see how the direction changes with time.
+The full <strong>Hadamard Field Lab → Experiments → Core
+circulation</strong> includes a live solution for 0001 and seven saved
+comparisons.</p>
+<h2 id="the-experiment">The experiment</h2>
+<p>The <a
+href="https://github.com/fielddynamics/research/tree/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/pascal-synthesis">six-line
+and Yang Hui construction</a> pairs the corresponding bits of two
+trigrams to form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">c,u,k</annotation></semantics></math>.
+Each digit ranges from zero to three. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>c</mi><mo>⊕</mo><mi>u</mi><mo>⊕</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">f=c\oplus u\oplus k</annotation></semantics></math>.
+Each chamber has 16 subchannels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(c,u)</annotation></semantics></math>
+on four faces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>.
+Two chambers and four Origin components give 132 complex amplitudes per
+cell.</p>
+<p>The four reflected Pascal tests count the digits absent from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(c,u,k)</annotation></semantics></math>.
+Exactly one absence selects 24 words, all with multinomial coefficient
+105. Use the alternating sign
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>χ</mi><mo>=</mo><msub><mi>ε</mi><mrow><mi>c</mi><mi>u</mi><mi>k</mi><mi>f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\chi=\varepsilon_{cukf}</annotation></semantics></math>
+on these words. Orientation is an additional convention. The I Ching and
+Chinese Pascal triangle supply the register and support. The GFD model
+supplies the interface and dynamics.</p>
+<p>Keep the Study 21 launch. In order from the right, bits
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>0</mn></msub><mo>,</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><msub><mi>b</mi><mn>2</mn></msub><mo>,</mo><msub><mi>b</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">b_0,b_1,b_2,b_3</annotation></semantics></math>
+label sites 11, 12, 14 and 15. Each starts in chamber B at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>χ</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\chi/4</annotation></semantics></math>.
+A one reverses the signs at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math>
+for sites 11 and 14 or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c=0</annotation></semantics></math>
+for sites 12 and 15. All other sites start empty. The two pairs feed 3
+and 4, which meet at 0. We inspect the center and the initially empty
+receivers 1 and 2.</p>
+<p>The standard run evolves the resolved diamond lattice with unit
+hopping, no depth penalty and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mover><mi>z</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>H</mi><mi>z</mi><mo>+</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">i\dot z=Hz+N(z)</annotation></semantics></math>.
+At each paired contact
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>j</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">e=(j,j&#39;)</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>j</mi></msub><mo>=</mo><mi>g</mi><mfrac><msub><mi>r</mi><mi>e</mi></msub><mrow><mn>1</mn><mo>−</mo><msub><mi>r</mi><mi>e</mi></msub></mrow></mfrac><msub><mi>z</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>r</mi><mi>e</mi><mn>2</mn></msubsup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mrow><mi>j</mi><mi>′</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+N_j=g\frac{r_e}{1-r_e}z_j,\qquad r_e^2=(|z_j|^2+|z_{j&#39;}|^2)/2.
+</annotation></semantics></math></p>
+<p>The standard strength is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g=1</annotation></semantics></math>.
+The linear control takes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g=0</annotation></semantics></math>.
+Initial power is six and initial energy matches across messages within
+each run. No reset, angular drive, potential, imposed lapse or threshold
+enters the evolution. All quantities are in model units.</p>
+<h2 id="a-two-bit-comparison-inside-the-octahedron">A two-bit comparison
+inside the octahedron</h2>
+<p>Two reflection-fixed sets of addresses have exactly eight edges
+between them, forming two squares. In the engine geometry the tile
+centers of the first square lie at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">x=-2/3</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>±</mi><mn>1</mn><mi>/</mi><mn>6</mn><mo>,</mo><mi>±</mi><mn>1</mn><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(y,z)=(\pm1/6,\pm1/6)</annotation></semantics></math>
+around the negative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+tip. The four shared edges give the actual couplings
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">H_{ij}=-2</annotation></semantics></math>.
+The tiles start empty and have repeated digits. The alternating launch
+shell contains none of them.</p>
+<p>Consider the order A001, B223, A110, B332 and back to A001. Each
+oriented current is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>−</mi><mn>2</mn><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>Im</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>z</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><msub><mi>z</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">J_{ij}=-2H_{ij}\operatorname{Im}(\bar z_i z_j)/6</annotation></semantics></math>.
+Call their sum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.
+For synchronized inputs define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mn>0</mn></msub><mo>⊕</mo><msub><mi>b</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mn>1</mn></msub><mo>⊕</mo><msub><mi>b</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+s=(b_0\oplus b_3)-(b_1\oplus b_2).
+</annotation></semantics></math></p>
+<p>If the two diagonal comparisons agree then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s=0</annotation></semantics></math>.
+If they disagree then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">s=\pm1</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>s</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|s|</annotation></semantics></math>
+is the parity of all four bits. The <a href="#ONSET22">exact
+calculation</a> gives, for every regular time,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>s</mi><msub><mi>F</mi><mrow><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">t</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>C</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mfrac><mn>299</mn><mn>26572050</mn></mfrac><mspace width="0.167em"></mspace><mi>s</mi><mspace width="0.167em"></mspace><msup><mi>t</mi><mn>11</mn></msup><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>12</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_w(t)=s F_{\mathrm{wt}(w)}(t),\qquad
+C_w(t)=-\frac{299}{26572050}\,s\,t^{11}+O(t^{12}).
+</annotation></semantics></math></p>
+<p>Only weights one and three require nonzero envelopes. They are
+identical throughout the linear control. In the nonlinear run they
+generally differ. The mirror square at the opposite tip starts at order
+15. Both leading coefficients follow from integer powers of the native
+Hamiltonian, including a check on the first possible nonlinear
+correction.</p>
+<p>A <strong>directed loop</strong> is a stronger event. Every edge must
+have the same current sign and magnitude above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><annotation encoding="application/x-tex">10^{-10}</annotation></semantics></math>.
+Each resolved event winds by one turn, positive or negative. The exact
+signed-sum identity does not guarantee a directed loop at every time.
+Four aligned currents imply a nonzero sum, so no synchronized even input
+can produce a directed event. This four-edge circuit differs from the
+twelve-edge TIME loop in Study 21.</p>
+<h2 id="can-the-loop-flag-its-own-arrival">Can the loop flag its own
+arrival?</h2>
+<p>We searched from 0 to 2.5 on grids spaced 0.002 and 0.001, bracketed
+changes of sign in the weakest directed current minus the floor and
+solved for the crossing times using dense integration output. Every odd
+input belongs to one of two symmetry classes represented by 0001 and
+0111. Taking the intersection of their first overlapping directed
+intervals gives the following results. The two numerical checks agree
+within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math>
+in timing. Extremely short undetected events between samples remain
+possible.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Lattice</th>
+<th style="text-align: right;">First common start</th>
+<th style="text-align: right;">End</th>
+<th style="text-align: right;">Successful samples over 0–12</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>17 cells</td>
+<td style="text-align: right;">1.960712</td>
+<td style="text-align: right;">2.079672</td>
+<td style="text-align: right;">32 / 241</td>
+</tr>
+<tr class="even">
+<td>41 cells</td>
+<td style="text-align: right;">1.956500</td>
+<td style="text-align: right;">2.075719</td>
+<td style="text-align: right;">27 / 241</td>
+</tr>
+<tr class="odd">
+<td>83 cells</td>
+<td style="text-align: right;">1.956498</td>
+<td style="text-align: right;">2.075720</td>
+<td style="text-align: right;">29 / 241</td>
+</tr>
+<tr class="even">
+<td>17 cells, linear</td>
+<td style="text-align: right;">1.989518</td>
+<td style="text-align: right;">2.085842</td>
+<td style="text-align: right;">43 / 241</td>
+</tr>
+</tbody>
+</table>
+<p>The last column uses the coarser 0.05 grid and requires correct
+classification of every input at the same sample. The 83-cell sweep uses
+the seven exact word orbits. The other three sweeps use all sixteen
+words.</p>
+<p>On the 17-cell nonlinear run a floor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math>
+narrows the first common interval to 2.023799–2.035628. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup><annotation encoding="application/x-tex">10^{-5}</annotation></semantics></math>
+no common pulse is detected through 2.5. <strong>A turn provides a
+one-sided signal.</strong> A silent square could have an even input, an
+early observation or a weak odd signal. Calling silence a completed even
+answer requires a timing mechanism or a second positive event.</p>
+<p>We selected 8.25 <strong>after examining</strong> the synchronized
+17-cell grid, maximizing the weakest odd edge among fully passing
+samples. At that time every odd input has directed current magnitude at
+least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.17</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">8.17\times10^{-5}</annotation></semantics></math>
+on every edge. The 41- and 83-cell runs also pass there. Across offsets
+of the second input pair from 0° to 180° in 15° steps, nine of thirteen
+settings give sixteen correct answers at 8.25. The other four give
+fourteen. The 90° setting gives only fourteen at both 8.20 and 8.30, and
+admits false positive events elsewhere. A successful sample does not
+establish phase locking.</p>
+<h2 id="does-it-generate-the-next-input-or-gravity">Does it generate the
+next input or gravity?</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#PORTS22">Outgoing ports</a></td>
+<td>One instantaneous drive still distinguishes all 16 inputs at time
+12. Neither output has collapsed to a standard two-state message.</td>
+</tr>
+<tr class="even">
+<td><a href="#RECEIVER22">Downstream receivers</a></td>
+<td>With the two sites in one phase convention a three-sector read
+passes at 7.70. Allowing independent phases gives a passing comparison
+at 10.30.</td>
+</tr>
+<tr class="odd">
+<td><a href="#ABLATION22">Remove the loop</a></td>
+<td>Without its four links the center still passes at 3.60 and the
+independent-phase comparison first passes at 10.05. Removing these links
+changes sums of amplitudes. Circulation measures differences.</td>
+</tr>
+<tr class="even">
+<td><a href="#CLOCK22">Thirteen clocks</a></td>
+<td>At site 13 the nearby input bits explain over 99% of the across-word
+variation of both the signed deficit and the mean marked deficit. Every
+input gives both faster and slower marked clocks.</td>
+</tr>
+<tr class="odd">
+<td><a href="#GRAVITY22">Energy geometry</a></td>
+<td>The energy difference between opposite winding groups has zero total
+and dipole by symmetry. The quadrupole changes sign. Linear interference
+also produces it.</td>
+</tr>
+</tbody>
+</table>
+<p>The clock experiment imposes a second exact constraint. For a weak
+chamber-transfer probe, the initial quadratic coefficient of its power
+is independent of the field. A differentiable increasing change of time
+acting alone on the entire vacuum transfer curve would have to have unit
+rate at every start. This would leave the later peaks unchanged,
+contradicting the measured shifts. A smaller shared contribution mixed
+with other interactions remains unidentified. The geometry test measures
+an energy distribution, with no inference of acceleration or a
+gravitational constant.</p>
+<p><strong>The next distinguishing experiment</strong> would look for a
+complementary physical event for even inputs, including 0000 and 1111,
+and test whether either event launches the same two standard outputs
+under changes in phase, lattice size and timing. A second pulse detector
+would still leave the task of showing that a native interface actually
+uses the event.</p>
+<h2 id="reproduction">Reproduction</h2>
+<p>The JavaScript solver reconstructs the four edges and independently
+evolves 16 aligned words, two phase-offset words and two linear
+controls. Across 4,820 states the largest normalized edge error against
+the Python DOP853 traces was below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.7</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5.7\times10^{-12}</annotation></semantics></math>,
+with identical directed event labels. The archive includes the chapter
+audits, timing logs and eight CSV exports in the evidence folder.</p>
+<pre><code>export OPENBLAS_NUM_THREADS=1
+for f in onset22 ports22 receiver22 ablation22 clock22 gravity22
+do
+    python -B &quot;$f.py&quot;
+done
+python -B square22_data.py
+python -B timing22_data.py
+node square22_test.js --full
+node experiments.js --check
+python -B bundle.py
+python -B square22_browser_test.py
+python -B research_browser_test.py</code></pre>
+<a href="#SQUARE22">Back to overview ↑</a></section><section id="ONSET22"><small>GFD 22 &nbsp; / &nbsp; EXACT ONSET</small><h1 id="why-does-the-central-square-read-parity">Why does the central
+square read parity?</h1>
+<p><strong>The signed sum of the four physical currents factors exactly
+into a difference of two binary parities and an amplitude that depends
+on time and input weight.</strong> This holds at every regular time for
+the synchronized four-leaf preparation. The magnitude of this sum can
+separate odd and even words when both odd amplitudes are large enough.
+Direction can reverse without changing parity.</p>
+<h2 id="which-four-edges">Which four edges?</h2>
+<p>Start with the six-line and Yang Hui preparation. At the center let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+exchange tetrahedral labels 0 and 1, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+exchange 2 and 3. A tile is fixed by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+if its three address digits all lie in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,1\}</annotation></semantics></math>.
+A tile fixed by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+uses only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{2,3\}</annotation></semantics></math>.
+There are 16 of each across both chambers. Exhaustively checking the
+central Hamiltonian, exactly eight edges connect these sets. They form
+two disjoint four-edge squares with every coupling equal to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Square</th>
+<th>Ordered indices</th>
+<th>Ordered chamber and tile</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>First</td>
+<td>1, 107, 20, 126</td>
+<td>A001, B223, A110, B332</td>
+</tr>
+<tr class="even">
+<td>Chamber exchange</td>
+<td>65, 43, 84, 62</td>
+<td>B001, A223, B110, A332</td>
+</tr>
+</tbody>
+</table>
+<p>The count refers only to edges between those fixed sets. For either
+square with ordered amplitudes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b,c,d)</annotation></semantics></math>,
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>a</mi><mo>−</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">L=a-c</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>b</mi><mo>−</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">Q=b-d</annotation></semantics></math>.
+Summing the normalized currents around it gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mfrac><mn>4</mn><mn>6</mn></mfrac><mo>Im</mo><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>a</mi><mo accent="true">‾</mo></mover><mi>b</mi><mo>+</mo><mover><mi>b</mi><mo accent="true">‾</mo></mover><mi>c</mi><mo>+</mo><mover><mi>c</mi><mo accent="true">‾</mo></mover><mi>d</mi><mo>+</mo><mover><mi>d</mi><mo accent="true">‾</mo></mover><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>4</mn><mn>6</mn></mfrac><mo>Im</mo><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>L</mi><mo accent="true">‾</mo></mover><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C=\frac46\operatorname{Im}(\bar a b+\bar b c+\bar c d+\bar d a)
+=\frac46\operatorname{Im}(\bar L Q).
+</annotation></semantics></math></p>
+<p>The factor six is the total launch power. This oriented sum can be
+nonzero while individual currents oppose each other. A directed loop
+requires all four currents to share a sign.</p>
+<h2 id="two-independent-binary-comparisons">Two independent binary
+comparisons</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>0</mn></msub><mo>,</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><msub><mi>b</mi><mn>2</mn></msub><mo>,</mo><msub><mi>b</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">b_0,b_1,b_2,b_3</annotation></semantics></math>
+be the input bits from the right at sites 11, 12, 14 and 15, and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+count the ones. Define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><msub><mi>b</mi><mn>0</mn></msub><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub><mo>−</mo><msub><mi>b</mi><mn>2</mn></msub><mo>−</mo><msub><mi>b</mi><mn>3</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>D</mi><mo>=</mo><msub><mi>b</mi><mn>0</mn></msub><mo>−</mo><msub><mi>b</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub><mo>−</mo><msub><mi>b</mi><mn>3</mn></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
+R=b_0+b_1-b_2-b_3,\qquad D=b_0-b_1+b_2-b_3,
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>D</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mn>0</mn></msub><mo>−</mo><msub><mi>b</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mn>1</mn></msub><mo>−</mo><msub><mi>b</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mn>0</mn></msub><mo>⊕</mo><msub><mi>b</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mn>1</mn></msub><mo>⊕</mo><msub><mi>b</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+RD=(b_0-b_3)^2-(b_1-b_2)^2
+=(b_0\oplus b_3)-(b_1\oplus b_2).
+</annotation></semantics></math></p>
+<p>These are comparisons of <strong>diagonally opposite inputs</strong>
+in the two-by-two arrangement. Their difference vanishes exactly when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+is even. It takes values
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1,-1</annotation></semantics></math>
+for odd words.</p>
+<p>For a word
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>,
+the signed launch gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>S</mi><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x(Sw)=-Sx(w)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>U</mi><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x(Uw)=-Ux(w)</annotation></semantics></math>
+for the central field
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+by equivariance. Under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+the two
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>-fixed
+vertices exchange and the two
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>-fixed
+vertices remain in place. Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+is unchanged and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+reverses sign as functions of the word. Under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+the roles reverse. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>,</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">L,Q</annotation></semantics></math>
+transform like
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>,</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">R,D</annotation></semantics></math>
+respectively.</p>
+<p>If an even word is fixed by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>,
+one difference is zero. An even word fixed by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">SU</annotation></semantics></math>
+has both differences zero. These cases cover every even word. The four
+weight-one words are one orbit and the four weight-three words are
+another. Within each orbit, both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">RD</annotation></semantics></math>
+flip sign under either generator. Consequently</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>R</mi><mi>D</mi><mspace width="0.167em"></mspace><msub><mi>F</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><msub><mi>C</mi><mn>0001</mn></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>F</mi><mn>3</mn></msub><mo>=</mo><msub><mi>C</mi><mn>0111</mn></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
+C_w(t)=RD\,F_k(t),\qquad
+F_1=C_{0001},\quad F_3=C_{0111},
+</annotation></semantics></math></p>
+<p>where the even envelopes can be set to zero. For a linear propagator
+the field is affine in the four bits. The only affine functions with the
+two transformation laws of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>,</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">L,Q</annotation></semantics></math>
+are multiples of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>,</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">R,D</annotation></semantics></math>,
+respectively. Thus <strong>the linear control has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><msub><mi>F</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">F_1=F_3</annotation></semantics></math>
+for all times</strong>. The nonlinear equations can separate them.</p>
+<p>At time 8.25 on 17 cells the first square has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><mi>−</mi><mn>0.000510692</mn></mrow><annotation encoding="application/x-tex">F_1=-0.000510692</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>3</mn></msub><mo>=</mo><mi>−</mi><mn>0.000595671</mn></mrow><annotation encoding="application/x-tex">F_3=-0.000595671</annotation></semantics></math>.
+The linear control gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.000849330</mn></mrow><annotation encoding="application/x-tex">-0.000849330</annotation></semantics></math>
+for both. The gap between the two nonlinear envelopes diagnoses
+information retained beyond the single parity answer.</p>
+<h2 id="exact-onset">Exact onset</h2>
+<p>Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>18</mn><mi>H</mi></mrow><annotation encoding="application/x-tex">M=18H</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>4</mn><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v=4z(0)</annotation></semantics></math>.
+Both are integral. For each difference, the following table gives the
+projected integer power
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>M</mi><mi>n</mi></msup><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>i</mi></msub><mo>−</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>M</mi><mi>n</mi></msup><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">(M^nv)_i-(M^nv)_j</annotation></semantics></math>,
+with all lower signed orders zero.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Difference</th>
+<th style="text-align: right;">First path length</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></th>
+<th style="text-align: right;">Integer difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 minus 20</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>309049344</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">309049344 R</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>107 minus 126</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4852224</mn><mi>D</mi></mrow><annotation encoding="application/x-tex">-4852224 D</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>65 minus 84</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">8</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>226385362944</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">-226385362944 R</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>43 minus 62</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3627970560</mn><mi>D</mi></mrow><annotation encoding="application/x-tex">3627970560 D</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>First path lengths follow by replacing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">M,v</annotation></semantics></math>
+with their entrywise absolute values. Multiply each final column by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>i</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>⋅</mo><msup><mn>18</mn><mi>n</mi></msup><mi>n</mi><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(-it)^n/(4\cdot18^n n!)</annotation></semantics></math>
+to obtain the leading term. For the first square this gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>23</mn><mi>/</mi><mn>7290</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>R</mi><msup><mi>t</mi><mn>6</mn></msup><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>7</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L=-(23/7290)Rt^6+O(t^7)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>13</mn><mi>i</mi><mi>/</mi><mn>2430</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>D</mi><msup><mi>t</mi><mn>5</mn></msup><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>6</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q=(13i/2430)Dt^5+O(t^6)</annotation></semantics></math>.</p>
+<p>The contact force is a locally Lipschitz diagonal multiplier along
+the trajectory. At minimum path length every step must move to another
+coordinate, so no diagonal insertion contributes. For 65 minus 84 the
+seven-step term cancels. At order eight a single contact insertion can
+contribute its value at launch. Only the initial support has nonzero
+contact multiplier, uniformly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">g/3</annotation></semantics></math>.
+A shortest seven-step path cannot revisit that support, as the remaining
+path would then be shorter than seven. The sole possible insertion
+therefore multiplies the canceled seven-step contribution by a common
+factor. Time variation adds at least one further order. This proves that
+the table also gives the stated native leading terms.</p>
+<p>Combining the two differences in each square gives the following
+normalized current sums, valid for either contact setting as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">t\to0^+</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mi>−</mi><mfrac><mn>299</mn><mn>26572050</mn></mfrac><mi>R</mi><mi>D</mi><mspace width="0.167em"></mspace><msup><mi>t</mi><mn>11</mn></msup><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>12</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>C</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mi>−</mi><mfrac><mn>13</mn><mn>520812180</mn></mfrac><mi>R</mi><mi>D</mi><mspace width="0.167em"></mspace><msup><mi>t</mi><mn>15</mn></msup><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>16</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_{\mathrm{first}}=-\frac{299}{26572050}RD\,t^{11}+O(t^{12}),\qquad
+C_{\mathrm{exchange}}=-\frac{13}{520812180}RD\,t^{15}+O(t^{16}).
+</annotation></semantics></math></p>
+<p>Run <strong>OPENBLAS_NUM_THREADS=1 python -B onset22.py</strong>. The
+checks cover all words on 17, 41 and 83 cells for the integer powers,
+control the integer range and verify both squares. A linear matrix
+exponential and independent nonlinear integrations check the symmetry
+identities, the short-time estimates and both odd amplitudes at time
+8.25 on 17 cells.</p>
+<a href="#SQUARE22">Back to overview ↑</a></section><section id="PORTS22"><small>GFD 22 &nbsp; / &nbsp; PORTS</small><h1 id="what-does-the-center-actually-send">What does the center
+actually send?</h1>
+<p><strong>A single outgoing bond still distinguishes all sixteen inputs
+at time 12.</strong> The two outputs together carry substantial
+variation within each parity. A receiver with access to the entire
+instantaneous drive could use a library of known signals to distinguish
+the inputs. A much simpler receiver that measures one filtered norm
+faces a quantitative limit.</p>
+<h2 id="the-native-coupling">The native coupling</h2>
+<p>Use the aligned four-leaf preparation of Study 21 on 17 cells. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>w</mi></msub><annotation encoding="application/x-tex">x_w</annotation></semantics></math>
+be the center's 132 complex amplitudes for word
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+at a fixed time. The contributions to the equations at the two unused
+neighbors are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>w</mi></msub><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>6</mn></msqrt></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>H</mi><mrow><mn>1</mn><mo>,</mo><mn>0</mn></mrow></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>H</mi><mrow><mn>2</mn><mo>,</mo><mn>0</mn></mrow></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>x</mi><mi>w</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+y_w=\frac{1}{\sqrt6}
+\begin{pmatrix}H_{1,0}\\H_{2,0}\end{pmatrix}x_w .
+</annotation></semantics></math></p>
+<p>Only the 26 structurally active rows are retained. The normalization
+divides by the initial field norm. This is an instantaneous term in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mover><mi>z</mi><mo accent="true">̇</mo></mover></mrow><annotation encoding="application/x-tex">i\dot z</annotation></semantics></math>,
+in inverse model time. The actual neighbor also evolves internally and
+can feed back. We keep every connection intact and measure the term
+passively.</p>
+<p>The resolved interface at each port has rank 13. It samples exactly
+one first digit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+of the I Ching tile labels, 0 on the first link and 1 on the second. The
+Yang Hui launch mark flips one whole group of constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>.
+Hence, on <strong>one</strong> link, the ideal marked and unmarked
+source templates differ by at most a global sign in their instantaneous
+drives. Comparing two links retains their relative phase.</p>
+<p>For a centered pure A-chamber signed shell
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>χ</mi><annotation encoding="application/x-tex">\chi</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+denote its normalized joint drive. Marking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c=0</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+by negating the first link. Marking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">-q</annotation></semantics></math>.
+The two links have equal norm by reflection, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mo>†</mo></msup><mi>q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p^\dagger q=0</annotation></semantics></math>.
+A pure B-chamber signed shell at this center contributes zero to both
+links at launch because its facing patches have repeated digits. This
+statement concerns the instantaneous center geometry. Internal evolution
+can subsequently change the drive.</p>
+<p>Under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>01</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S=(01)</annotation></semantics></math>
+the outgoing links swap and their tile labels transform together. The
+ideal unmarked drive is odd and the relative-sign drive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+is even. Thus 0000, whose field is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>-odd,
+has zero projection onto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+for every regular time. Over all words and sampled times through 12, the
+largest observed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>q</mi><mo>†</mo></msup><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><mi>y</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">|q^\dagger y|/\|y\|</annotation></semantics></math>
+for nonzero outputs was 0.29121. No sample reproduced the marked
+direction of this candidate alphabet.</p>
+<h2 id="distinguishability-versus-regeneration">Distinguishability
+versus regeneration</h2>
+<p>Compare two drives with arbitrary common phase per word using</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>y</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>−</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>y</mi><mo>†</mo></msup><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+d(y,v)^2=\|y\|^2+\|v\|^2-2|y^\dagger v|.
+</annotation></semantics></math></p>
+<p>For a joint read there is one overall phase and a shared reference
+between links. We keep the magnitude of the drives. The within-class
+diameter measures departure from identical emissions up to phase. A zero
+diameter in each class and a positive distance between classes would
+give two standardized outputs at that time.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Drives at time 12</th>
+<th style="text-align: right;">Minimum across parity</th>
+<th style="text-align: right;">Maximum within parity</th>
+<th style="text-align: right;">Minimum over all distinct pairs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Link to 1</td>
+<td style="text-align: right;">0.013364</td>
+<td style="text-align: right;">0.046739</td>
+<td style="text-align: right;">0.013364</td>
+</tr>
+<tr class="even">
+<td>Links to 1 and 2</td>
+<td style="text-align: right;">0.021818</td>
+<td style="text-align: right;">0.066099</td>
+<td style="text-align: right;">0.021818</td>
+</tr>
+</tbody>
+</table>
+<p>Across the 241 samples, the within-class diameter always equals or
+exceeds the minimum across parity. This rules out the exact two-output
+condition at these samples. It leaves open selective reads and the
+effect of accumulating signals over time.</p>
+<h2 id="a-bound-on-every-passive-linear-filter-followed-by-one-norm">A
+bound on every passive linear filter followed by one norm</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+be any complex linear map of operator norm at most one. It may mix both
+output links and use any number of output coordinates. At a fixed time
+define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>y</mi><msup><mi>y</mi><mo>†</mo></msup><msub><mo stretchy="false" form="postfix">⟩</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>−</mo><mo stretchy="false" form="prefix">⟨</mo><mi>y</mi><msup><mi>y</mi><mo>†</mo></msup><msub><mo stretchy="false" form="postfix">⟩</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>B</mi><mn>2</mn></msup><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mrow><msub><mi>λ</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><msub><mi>λ</mi><mi>i</mi></msub><mo>,</mo><mi>−</mi><munder><mo>∑</mo><mrow><msub><mi>λ</mi><mi>i</mi></msub><mo>&lt;</mo><mn>0</mn></mrow></munder><msub><mi>λ</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\Delta=\langle y y^\dagger\rangle_{\mathrm{odd}}-
+       \langle y y^\dagger\rangle_{\mathrm{even}},\qquad
+B^2=\max\left(\sum_{\lambda_i&gt;0}\lambda_i,
+               -\sum_{\lambda_i&lt;0}\lambda_i\right)
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\lambda_i</annotation></semantics></math>
+are the eigenvalues of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>.
+Each mean uses eight preparations. The absolute difference of the means
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>L</mi><mi>y</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\|Ly\|^2</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>L</mi><mo>†</mo></msup><mi>L</mi><mi>Δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><msup><mi>B</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\mathrm{tr}(L^\dagger L\Delta)|\le B^2</annotation></semantics></math>,
+since the diagonal of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>L</mi><mo>†</mo></msup><mi>L</mi></mrow><annotation encoding="application/x-tex">L^\dagger L</annotation></semantics></math>
+in the eigenbasis is between zero and one. If every member of one class
+exceeds every member of the other in norm by at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g&gt;0</annotation></semantics></math>,
+the corresponding difference of mean squares is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>g</mi><mn>2</mn></msup><annotation encoding="application/x-tex">g^2</annotation></semantics></math>.
+Thus <strong>any such amplitude gap obeys
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>≤</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">g\le B</annotation></semantics></math></strong>,
+in either ordering.</p>
+<p>For linear evolution the drives are affine in four independent input
+signs, making the outer product at most quadratic. Averaging against the
+product of all four signs gives exactly zero, hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B=0</annotation></semantics></math>.
+This also precludes two distinct phase-independent standard output
+vectors under linear evolution. Distinct vectors modulo phase have
+different rank-one outer products.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Available drives</th>
+<th style="text-align: right;">Largest sampled bound</th>
+<th style="text-align: right;">Bound at time 12</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Link to 1</td>
+<td style="text-align: right;">0.001648</td>
+<td style="text-align: right;">0.001611</td>
+</tr>
+<tr class="even">
+<td>Links to 1 and 2</td>
+<td style="text-align: right;">0.002492</td>
+<td style="text-align: right;">0.002381</td>
+</tr>
+</tbody>
+</table>
+<p>Even a filter selected separately at each sample cannot reach a 0.010
+amplitude gap on these drives. The figure is an experimental benchmark
+in the stated units. The bound does not apply to comparing multiple
+norms, adding a reference signal, memory, or nonlinear evolution inside
+the receiving cell. The small four-input signal and the larger pairwise
+distances answer different questions.</p>
+<p>Run <strong>OPENBLAS_NUM_THREADS=1 python -B ports22.py</strong>. The
+audit checks support, rank, launch signs, reflection identities,
+agreement under tenfold solver tolerance refinement, and a
+matrix-exponential linear control.</p>
+<a href="#SQUARE22">Back to overview ↑</a></section><section id="RECEIVER22"><small>GFD 22 &nbsp; / &nbsp; RECEIVERS</small><h1 id="what-reaches-the-next-cells">What reaches the next cells?</h1>
+<p><strong>Two initially empty neighbors of the center can jointly
+recover parity.</strong> Even observers without a shared phase reference
+can compare their records. One receiver alone retains enough detail to
+distinguish all sixteen inputs with a time-specific library. That
+finding limits how much of the transmission can be described as a
+regenerated bit.</p>
+<h2 id="from-one-center-to-a-pair-of-sites">From one center to a pair of
+sites</h2>
+<p>Use the four-leaf launch on 17 or 41 cells. The input words mark the
+first paired I Ching digit of the alternating Yang Hui shell. They enter
+cells 3 and 4 from the outer shell. On the smaller tree their only route
+to cells 1 and 2 passes through cell 0. On the larger lattice more paths
+are possible. This study measures the accumulated field in the receiving
+cells. The <a href="#PORTS22">port study</a> measures the instantaneous
+coupling that drives them.</p>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>01</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S=(01)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>23</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">U=(23)</annotation></semantics></math>
+for permutations acting on all the tile labels. The spatial reflection
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+exchanges sites 1 and 2, whereas
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+fixes each. Put their 128-tile records in the same labeling,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mi>z</mi><mrow><mn>1</mn><mo>,</mo><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></mrow></msub><mi>/</mi><msqrt><mn>6</mn></msqrt><mo>,</mo><mspace width="2.0em"></mspace><mi>y</mi><mo>=</mo><mi>S</mi><msub><mi>z</mi><mrow><mn>2</mn><mo>,</mo><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></mrow></msub><mi>/</mi><msqrt><mn>6</mn></msqrt><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>+</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mi>/</mi><mn>2</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>q</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>+</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>y</mi><mi>/</mi><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+x=z_{1,\mathrm{tiles}}/\sqrt6,\qquad y=S z_{2,\mathrm{tiles}}/\sqrt6,
+\qquad p=(I+U)x/2,\quad q=(I+U)y/2.
+</annotation></semantics></math></p>
+<p>In these coordinates the full
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+operation simply exchanges
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>.
+Consider three of the four joint symmetry sectors,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mfrac><mrow><mo stretchy="false" form="postfix">∥</mo><mi>p</mi><mo>+</mo><mi>q</mi><mo stretchy="false" form="postfix">∥</mo></mrow><msqrt><mn>2</mn></msqrt></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>B</mi><mo>=</mo><mfrac><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>−</mo><mi>p</mi><mo>−</mo><mi>q</mi><mo stretchy="false" form="postfix">∥</mo></mrow><msqrt><mn>2</mn></msqrt></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><mo>=</mo><mfrac><mrow><mo stretchy="false" form="postfix">∥</mo><mi>p</mi><mo>−</mo><mi>q</mi><mo stretchy="false" form="postfix">∥</mo></mrow><msqrt><mn>2</mn></msqrt></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A=\frac{\|p+q\|}{\sqrt2},\qquad
+B=\frac{\|x+y-p-q\|}{\sqrt2},\qquad
+C=\frac{\|p-q\|}{\sqrt2}.
+</annotation></semantics></math></p>
+<p>They correspond to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>+</mi><mo>+</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>+</mi><mo>−</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mo>+</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(++),(+-),(-+)</annotation></semantics></math>
+respectively. For synchronized sources, each even word is invariant
+under at least one of the input permutations
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>,</mo><mi>U</mi><mo>,</mo><mi>S</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">S,U,SU</annotation></semantics></math>.
+The alternating orientation supplies a minus sign under either
+reflection and a plus sign under their product. These identities persist
+by equivariance.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symmetry fixing the input</th>
+<th>Constraint at the receivers</th>
+<th>Vanishing sectors</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">y=-x</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p=q=0</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">A,C</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">SU</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>U</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">y=Ux</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>,</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">B,C</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>Thus <strong>at most one</strong> of the three amplitudes can be
+nonzero for an even word. The center rule
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(A,B)</annotation></semantics></math>
+extends directly. Taking the median of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">A,B,C</annotation></semantics></math>
+uses the same exact zeros and can recover a signal earlier when one
+channel is weak. Both choices require the two site phases in a common
+convention.</p>
+<p>An alternative with independent unknown phases is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><munder><mo>min</mo><mi>θ</mi></munder><mo stretchy="false" form="postfix">∥</mo><mi>p</mi><mo>−</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mi>q</mi><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><msqrt><mrow><mo stretchy="false" form="postfix">∥</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mi>q</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>−</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>p</mi><mo>†</mo></msup><mi>q</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D=\min_\theta\|p-e^{i\theta}q\|
+ =\sqrt{\|p\|^2+\|q\|^2-2|p^\dagger q|}.
+</annotation></semantics></math></p>
+<p>For even inputs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+are equal, opposite or both zero, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D=0</annotation></semantics></math>.
+This comparison still requires coherence <em>within</em> each receiver
+and joint access to the projected vectors. Its normalization is a
+distance between two site records, whereas
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">A,B,C</annotation></semantics></math>
+are norms of orthogonal components of the paired record. Equal numerical
+cutoffs therefore need not represent equal noise tolerances.</p>
+<h2 id="exact-leading-order">Exact leading order</h2>
+<p>The center has a fifth-order signal. At both receiver sites the first
+possible amplitude appears three coordinate steps later. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>18</mn><mi>H</mi></mrow><annotation encoding="application/x-tex">M=18H</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>4</mn><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v=4z(0)</annotation></semantics></math>,
+the absolute path count
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>M</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>j</mi></msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|M|^j|v|</annotation></semantics></math>
+vanishes there through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">j=7</annotation></semantics></math>
+on both graphs. The contact force is diagonal along the orbit. A term
+involving this diagonal needs at least one more step to reach the
+receivers. The leading term is independent of contact strength.</p>
+<p>Use the integer vectors at sites 1 and 2 of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>M</mi><mn>8</mn></msup><mi>v</mi></mrow><annotation encoding="application/x-tex">M^8v</annotation></semantics></math>
+in place of their fields, then divide by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>⋅</mo><msup><mn>18</mn><mn>8</mn></msup><mo>⋅</mo><mn>8</mn><mi>!</mi></mrow><annotation encoding="application/x-tex">4\cdot18^8\cdot8!</annotation></semantics></math>
+and include the normalization above. The common propagation phase
+cancels. For every odd input the exact result is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi><mo>,</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mn>8</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>K</mi></msqrt><mo>,</mo><msqrt><mi>L</mi></msqrt><mo>,</mo><msqrt><mi>K</mi></msqrt><mo>,</mo><msqrt><mrow><mn>2</mn><mi>K</mi></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>9</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+(A,B,C,D)=t^8(\sqrt K,\sqrt L,\sqrt K,\sqrt{2K})+O(t^9),
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mfrac><mn>110963</mn><mn>80996710233600</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mo>=</mo><mfrac><mn>27653</mn><mn>26998903411200</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+K=\frac{110963}{80996710233600},\qquad
+L=\frac{27653}{26998903411200}.
+</annotation></semantics></math></p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+the minimum over phase is Lipschitz in the two input vectors, so their
+ninth-order errors stay ninth order in the distance. The integer audit
+checks all sixteen words. The leading signal can arise through linear
+propagation alone.</p>
+<h2 id="how-much-can-each-read-recover">How much can each read
+recover?</h2>
+<p>The table shows the first sample where the score exceeds 0.010 on all
+odd words and stays at or below it on all even words. Each passing
+interval lasts through the final sample at 12. Times use a 0.05 grid.
+The last row instead uses the minimum distance across the 120 pairs of
+distinct input words in a single receiver, allowing an independent phase
+for every word.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Read</th>
+<th style="text-align: right;">17 cells</th>
+<th style="text-align: right;">41 cells</th>
+<th style="text-align: right;">17 cells, second pair 90° ahead</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(A,B)</annotation></semantics></math></td>
+<td style="text-align: right;">11.60</td>
+<td style="text-align: right;">10.45</td>
+<td style="text-align: right;">None</td>
+</tr>
+<tr class="even">
+<td>Median of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">A,B,C</annotation></semantics></math></td>
+<td style="text-align: right;">7.70</td>
+<td style="text-align: right;">7.85</td>
+<td style="text-align: right;">None</td>
+</tr>
+<tr class="odd">
+<td>Independent-phase distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math></td>
+<td style="text-align: right;">10.30</td>
+<td style="text-align: right;">9.30</td>
+<td style="text-align: right;">None</td>
+</tr>
+<tr class="even">
+<td>Single-site
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>p</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\|p\|</annotation></semantics></math></td>
+<td style="text-align: right;">None</td>
+<td style="text-align: right;">None</td>
+<td style="text-align: right;">None</td>
+</tr>
+<tr class="odd">
+<td>Site 1, all sixteen full tile records</td>
+<td style="text-align: right;">6.95</td>
+<td style="text-align: right;">6.95</td>
+<td style="text-align: right;">7.60</td>
+</tr>
+</tbody>
+</table>
+<p>At time 12 on 17 aligned cells the minimum odd median is 0.016740 and
+the minimum odd
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+is 0.013585. Site 1 alone has minimum full-record separation 0.023180.
+On both aligned graphs every sampled interval spanning the odd values of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>p</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\|p\|</annotation></semantics></math>
+also contains an even value. Even two cutoffs enclosing the odd values
+would fail. Other local measurements remain possible.</p>
+<p>The quarter-cycle control changes the relative phase of the
+<strong>senders</strong>. Eliminating sensitivity to receiver reference
+phases cannot undo that preparation change. The full site still
+distinguishes every input in the offset experiment at late times, while
+the three joint rules fail. A measurement tailored to each observation
+time could infer parity by first recovering the original word. A
+physical mechanism for performing that lookup or relaunching a standard
+waveform remains to be derived.</p>
+<p>Run <strong>OPENBLAS_NUM_THREADS=1 python -B receiver22.py</strong>
+to repeat the exact path calculation, symmetry checks and sampled
+tests.</p>
+<a href="#SQUARE22">Back to overview ↑</a></section><section id="ABLATION22"><small>GFD 22 &nbsp; / &nbsp; REMOVING THE LOOP</small><h1 id="does-transmission-require-the-four-edge-loop">Does transmission
+require the four-edge loop?</h1>
+<p><strong>The center and both downstream receivers retain a readable
+parity relation when the four square couplings are removed.</strong> In
+the 17-cell experiment, the downstream comparison first clears its
+threshold slightly earlier after deletion. This establishes that these
+four links are dispensable for these particular measurements. It does
+not exclude a role for other loops.</p>
+<h2 id="what-changes-in-the-intervention">What changes in the
+intervention</h2>
+<p>Use the 16 synchronized four-leaf launches of Study 21. At the
+center, tile indices 1 and 20 in A connect to 107 and 126 in B. Each of
+the four links has matrix element
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math>.
+Set just these entries and their transposes to zero. Keep every diagonal
+term, contact pair, exterior interface and initial field unchanged. This
+intervention changes the Hamiltonian. Both systems conserve power and
+their respective energies, and the energies agree at launch because the
+center starts empty.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msub><mi>e</mi><mn>1</mn></msub><mo>+</mo><msub><mi>e</mi><mn>20</mn></msub></mrow><annotation encoding="application/x-tex">a=e_1+e_{20}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><msub><mi>e</mi><mn>107</mn></msub><mo>+</mo><msub><mi>e</mi><mn>126</mn></msub></mrow><annotation encoding="application/x-tex">b=e_{107}+e_{126}</annotation></semantics></math>,
+supported at the center. Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>−</mo><msub><mi>H</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><msup><mi>b</mi><mi>T</mi></msup><mo>+</mo><mi>b</mi><msup><mi>a</mi><mi>T</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H_{\mathrm{open}}-H_{\mathrm{intact}}=2(ab^T+ba^T).
+</annotation></semantics></math></p>
+<p>Both vectors are invariant under the two lattice reflections
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>01</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S=(01)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>23</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">U=(23)</annotation></semantics></math>.
+The change couples only the joint even sector. In linear evolution every
+other sector has exactly the same generator and initial data. Over all
+words and samples the maximum absolute change in a center tile after
+projecting away the joint even sector is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.19</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.19\times10^{-15}</annotation></semantics></math>
+in the linear control. It reaches
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.61</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5.61\times10^{-4}</annotation></semantics></math>
+with contact interactions. These are unnormalized field amplitudes.
+Nonlinear evolution can mix the sectors of a state without breaking the
+symmetries of the equations.</p>
+<p>The orientation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>→</mo><mn>107</mn><mo>→</mo><mn>20</mn><mo>→</mo><mn>126</mn><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1\to107\to20\to126\to1</annotation></semantics></math>
+gives the intact loop current sum divided by total power</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mfrac><mn>4</mn><mn>6</mn></mfrac><mo>Im</mo><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>−</mo><msub><mi>z</mi><mn>20</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>*</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mn>107</mn></msub><mo>−</mo><msub><mi>z</mi><mn>126</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C=\frac{4}{6}\operatorname{Im}\left[(z_1-z_{20})^*(z_{107}-z_{126})\right].
+</annotation></semantics></math></p>
+<p>This observable uses the two <strong>differences</strong>. The
+Hamiltonian contribution of the four edges uses the two
+<strong>sums</strong>. The difference expression can still be calculated
+after opening the square. It would then measure a correlation. The
+actual current on every removed edge is exactly zero because its
+coupling vanishes.</p>
+<h2 id="the-first-arrivals">The first arrivals</h2>
+<p>An integer walk count on the nonzero support of the two matrices
+gives identical counts to every center coordinate through step five, and
+to both receivers through step eight. The first walk counts that differ
+are at steps six and nine, respectively. Removing an edge can only
+decrease these unsigned counts. Hence no shortest arrival to the center
+at order five or to the downstream pair at order eight uses the square.
+A bounded diagonal contact term cannot contribute at a shortest arrival
+order. The leading propagation coefficients therefore survive
+deletion.</p>
+<h2 id="finite-time-results">Finite-time results</h2>
+<p>At each sampled time take the smallest odd-word score. The largest
+even-word score remains below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><annotation encoding="application/x-tex">10^{-10}</annotation></semantics></math>.
+The read passes when the former exceeds 0.010. The center uses the
+smaller of the two Study 21 projection norms. Sites 1 and 2 use the <a
+href="#RECEIVER22">comparison allowing independent phases</a>. The table
+gives the first passing time, the downstream score at time 12, and the
+central power averaged over odd words minus the average over even words
+at time 12.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Contact force</th>
+<th>Links</th>
+<th style="text-align: right;">Center first</th>
+<th style="text-align: right;">Downstream first</th>
+<th style="text-align: right;">Downstream score</th>
+<th style="text-align: right;">Central power contrast</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>On</td>
+<td>Intact</td>
+<td style="text-align: right;">3.60</td>
+<td style="text-align: right;">10.30</td>
+<td style="text-align: right;">0.013585</td>
+<td style="text-align: right;">−0.000164074</td>
+</tr>
+<tr class="even">
+<td>On</td>
+<td>Removed</td>
+<td style="text-align: right;">3.60</td>
+<td style="text-align: right;">10.05</td>
+<td style="text-align: right;">0.013774</td>
+<td style="text-align: right;">−0.000165487</td>
+</tr>
+<tr class="odd">
+<td>Off</td>
+<td>Intact</td>
+<td style="text-align: right;">3.55</td>
+<td style="text-align: right;">8.00</td>
+<td style="text-align: right;">0.015811</td>
+<td style="text-align: right;">Below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><annotation encoding="application/x-tex">10^{-10}</annotation></semantics></math>
+in magnitude</td>
+</tr>
+<tr class="even">
+<td>Off</td>
+<td>Removed</td>
+<td style="text-align: right;">3.55</td>
+<td style="text-align: right;">7.95</td>
+<td style="text-align: right;">0.014507</td>
+<td style="text-align: right;">Below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><annotation encoding="application/x-tex">10^{-10}</annotation></semantics></math>
+in magnitude</td>
+</tr>
+</tbody>
+</table>
+<p>With the contact force, both tests pass at every sample from their
+first success through time 12. The intact linear downstream read passes
+from 8.00 through 8.40 and again from 8.85 through 12. These times are
+on a 0.05 grid. A threshold crossing depends on the field amplitude and
+the chosen threshold. Its earlier occurrence after deletion does not
+measure a faster causal speed.</p>
+<p>The linear field permits both readouts, which involve nonlinear
+comparisons. A local power contrast across all four inputs vanishes in
+either linear control by the degree argument of Study 21. Its
+persistence under nonlinear evolution after opening the loop establishes
+a four-input effect independent of those four links.</p>
+<p>Run <strong>OPENBLAS_NUM_THREADS=1 python -B ablation22.py</strong>.
+The audit checks matrix support and reflection sectors, budgets at unit
+intervals, the linear matrix exponential, and the opened nonlinear
+solution at tenfold tighter integration tolerance.</p>
+<a href="#SQUARE22">Back to overview ↑</a></section><section id="CLOCK22"><small>GFD 22 &nbsp; / &nbsp; CLOCKS</small><h1 id="can-orientation-averaging-reveal-a-common-clock">Can orientation
+averaging reveal a common clock?</h1>
+<p><strong>At the start of a tick the transfer rate is fixed by the
+chamber coupling, whatever the field. Later, the first peak can
+shift.</strong> On the four-leaf relay, all sixteen words slow the
+average of twelve marked clocks. Every word also speeds up at least one
+of them. The average and the signed clock disagree by at least 249.7
+parts per million.</p>
+<h2 id="an-exact-constraint-at-the-start-of-every-tick">An exact
+constraint at the start of every tick</h2>
+<p>At any regular time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+launch a unit perturbation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+into B, with all other perturbation entries zero. Read the matching
+projection in A at elapsed time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>.
+The resolved cell has no contact pair spanning the two chambers. The
+derivative of the nonlinear contact force in A therefore vanishes on
+this initial perturbation. The first derivative of the A signal comes
+entirely from the fixed hopping block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><annotation encoding="application/x-tex">H_{AB}</annotation></semantics></math>.
+The same statement holds for the orthogonal quadrature
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">iv</annotation></semantics></math>.
+Averaging the two projected powers gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>v</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>v</mi><mo>†</mo></msup><msub><mi>H</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><msup><mi>h</mi><mn>2</mn></msup><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>h</mi><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P_v(t,h)=|v^\dagger H_{AB}v|^2 h^2+O(h^3).
+</annotation></semantics></math></p>
+<p>On the 24 signed Yang Hui tiles of the six-line I Ching register use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>χ</mi><mi>/</mi><msqrt><mn>24</mn></msqrt></mrow><annotation encoding="application/x-tex">v=\chi/\sqrt{24}</annotation></semantics></math>
+and then reverse both signs at one ordered contact
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(c,u)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≠</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">c\ne u</annotation></semantics></math>.
+There are twelve such marks. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msqrt><mn>24</mn></msqrt><mi>v</mi></mrow><annotation encoding="application/x-tex">y=\sqrt{24}v</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>18</mn><msub><mi>H</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></mrow><annotation encoding="application/x-tex">M=18H_{AB}</annotation></semantics></math>,
+exact integer products
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mi>T</mi></msup><mi>M</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">y^TMy</annotation></semantics></math>
+give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>864</mn></mrow><annotation encoding="application/x-tex">-864</annotation></semantics></math>
+for the signed clock and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>576</mn></mrow><annotation encoding="application/x-tex">-576</annotation></semantics></math>
+for every marked clock. Dividing by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mo>⋅</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">18\cdot24</annotation></semantics></math>
+and squaring gives coefficients <strong>4 and 16/9</strong>,
+respectively, the same on every background as in vacuum.</p>
+<p>Suppose one differentiable increasing clock
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+alone changes every vacuum transfer curve to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mi>v</mi><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>τ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_v^{\mathrm{vac}}(\tau(t+h)-\tau(t))</annotation></semantics></math>.
+Its initial quadratic coefficient is multiplied by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>′</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\tau&#39;(t)^2</annotation></semantics></math>.
+Both coefficients are nonzero, hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\tau&#39;(t)=1</annotation></semantics></math>
+at every allowed start. Such a clock can add a constant offset only.
+This excludes a pure change of time for these entire curves with the
+original injection and readout. It leaves open a common component
+accompanied by changes in the transfer law, or a different clock made
+from collective modes.</p>
+<h2 id="the-full-set-of-contact-marks">The full set of contact
+marks</h2>
+<p>Use the synchronized four-leaf experiment, with all bonds intact. At
+time 10 start weak probes at site 13 on the 17-cell boundary. The
+tangent integrator continues to evolve the field during a tick. For each
+probe find the first power maximum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>,
+then calculate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>6</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi></mrow></msub><mi>/</mi><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">10^6(1-T_{\mathrm{vac}}/T)</annotation></semantics></math>
+in ppm. Positive values indicate a later peak.</p>
+<p>Calibrate each probe separately. The signed vacuum time is 0.778074.
+Marked vacuum times split into three groups near 0.775059, 0.777882 and
+0.781273 because the boundary distinguishes orientations. Average the
+<strong>twelve calibrated deficits</strong> with equal weights. This is
+an average over the labels at a fixed site. The site and its
+surroundings are not rotated. The spread below is the population
+standard deviation across marks.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th style="text-align: right;">Signed</th>
+<th style="text-align: right;">Mark mean</th>
+<th style="text-align: right;">Spread</th>
+<th style="text-align: right;">Fastest deficit</th>
+<th style="text-align: right;">Slowest deficit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0000</td>
+<td style="text-align: right;">127.76</td>
+<td style="text-align: right;">532.90</td>
+<td style="text-align: right;">328.30</td>
+<td style="text-align: right;">−130.41</td>
+<td style="text-align: right;">1167.50</td>
+</tr>
+<tr class="even">
+<td>0001</td>
+<td style="text-align: right;">61.03</td>
+<td style="text-align: right;">371.75</td>
+<td style="text-align: right;">564.36</td>
+<td style="text-align: right;">−526.61</td>
+<td style="text-align: right;">1150.77</td>
+</tr>
+<tr class="odd">
+<td>0011</td>
+<td style="text-align: right;">9.86</td>
+<td style="text-align: right;">259.58</td>
+<td style="text-align: right;">823.90</td>
+<td style="text-align: right;">−985.54</td>
+<td style="text-align: right;">1452.58</td>
+</tr>
+<tr class="even">
+<td>0100</td>
+<td style="text-align: right;">134.31</td>
+<td style="text-align: right;">548.07</td>
+<td style="text-align: right;">325.15</td>
+<td style="text-align: right;">−113.28</td>
+<td style="text-align: right;">1179.85</td>
+</tr>
+<tr class="odd">
+<td>0101</td>
+<td style="text-align: right;">64.87</td>
+<td style="text-align: right;">382.96</td>
+<td style="text-align: right;">565.88</td>
+<td style="text-align: right;">−462.68</td>
+<td style="text-align: right;">1199.59</td>
+</tr>
+<tr class="even">
+<td>0110</td>
+<td style="text-align: right;">67.41</td>
+<td style="text-align: right;">385.68</td>
+<td style="text-align: right;">582.87</td>
+<td style="text-align: right;">−564.29</td>
+<td style="text-align: right;">1202.86</td>
+</tr>
+<tr class="odd">
+<td>0111</td>
+<td style="text-align: right;">13.97</td>
+<td style="text-align: right;">269.21</td>
+<td style="text-align: right;">834.11</td>
+<td style="text-align: right;">−989.31</td>
+<td style="text-align: right;">1463.19</td>
+</tr>
+<tr class="even">
+<td>1100</td>
+<td style="text-align: right;">141.56</td>
+<td style="text-align: right;">563.74</td>
+<td style="text-align: right;">309.34</td>
+<td style="text-align: right;">−93.77</td>
+<td style="text-align: right;">1191.72</td>
+</tr>
+<tr class="odd">
+<td>1101</td>
+<td style="text-align: right;">71.95</td>
+<td style="text-align: right;">397.35</td>
+<td style="text-align: right;">578.30</td>
+<td style="text-align: right;">−497.07</td>
+<td style="text-align: right;">1169.09</td>
+</tr>
+<tr class="even">
+<td>1111</td>
+<td style="text-align: right;">18.94</td>
+<td style="text-align: right;">279.49</td>
+<td style="text-align: right;">841.03</td>
+<td style="text-align: right;">−960.10</td>
+<td style="text-align: right;">1462.02</td>
+</tr>
+</tbody>
+</table>
+<p>Reflection
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>01</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(01)</annotation></semantics></math>
+fixes site 13 and exchanges the bits within each pair simultaneously. It
+permutes the twelve marks and preserves the signed power. The ten rows
+above cover all sixteen words exactly. For 0001 even the best single
+constant deficit misses some probe by at least 838.69 ppm, half the
+range.</p>
+<h2 id="which-information-drives-the-variation">Which information drives
+the variation?</h2>
+<p>For uniformly weighted words, decompose either scalar deficit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d(w)</annotation></semantics></math>
+in the four-bit Walsh basis. The coefficient for mask
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+is the mean of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">t</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">D</mi></mrow><mspace width="0.167em"></mspace><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">d(w)(-1)^{\mathrm{wt}(k\,\mathrm{AND}\,w)}</annotation></semantics></math>.
+The sum of squared coefficients over all nonzero masks equals the
+variance across messages. Cells 11 and 12 carry the rightmost two bits
+and share a neighbor, site 3, with the clock site 13. Masks 1, 2 and 3
+span the mean-zero functions of those two bits. Mask 15 is four-bit
+parity.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Read</th>
+<th style="text-align: right;">Mean over words (ppm)</th>
+<th style="text-align: right;">Variance fraction from nearby pair</th>
+<th style="text-align: right;">Fraction from parity</th>
+<th style="text-align: right;">Odd minus even (ppm)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Signed</td>
+<td style="text-align: right;">70.32</td>
+<td style="text-align: right;">99.108%</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.96</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6.96\times10^{-8}</annotation></semantics></math></td>
+<td style="text-align: right;">−0.02264</td>
+</tr>
+<tr class="even">
+<td>Mark mean</td>
+<td style="text-align: right;">396.61</td>
+<td style="text-align: right;">99.160%</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.68</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.68\times10^{-8}</annotation></semantics></math></td>
+<td style="text-align: right;">−0.02589</td>
+</tr>
+</tbody>
+</table>
+<p>The nearby pair alone predicts almost all message-dependent variation
+at this location and start time. The fractions exclude the mean. They
+measure statistical dependence in this ensemble, without identifying a
+propagation path. The tiny parity contrast includes nonlinearities of
+the peak measurement itself. It does not identify a gravitational
+source. A decomposition into a shared clock shift plus independent
+interactions would require an independent law fixing those
+interactions.</p>
+<p>Run <strong>OPENBLAS_NUM_THREADS=1 python -B clock22.py</strong>. The
+audit checks the integer products, contact map, reflection and Walsh
+identities. A direct run of reflected word 0010 with a global phase
+rotation and tighter solver tolerances agrees with the predicted
+deficits within 0.001 ppm. Switching off the contact term for the tick
+recovers the vacuum deficit within the same tolerance. The three
+original probes reproduce the Study 21 values.</p>
+<a href="#SQUARE22">Back to overview ↑</a></section><section id="GRAVITY22"><small>GFD 22 &nbsp; / &nbsp; GRAVITY</small><h1 id="what-energy-pattern-accompanies-a-directed-loop">What energy
+pattern accompanies a directed loop?</h1>
+<p><strong>Reversing the observed winding separates two angular patterns
+of energy.</strong> The handed difference has zero monopole and dipole.
+Its first allowed spatial moment is a quadrupole. The unsigned parity
+comparison permits an axial dipole. Neither creates extra total energy.
+This is a statement about the finite model and the selected
+preparations.</p>
+<h2 id="orientation-and-magnitude">Orientation and magnitude</h2>
+<p>At time 8.25 on the aligned 17-cell lattice, classify the sixteen
+launches by the four directed currents on the central square
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>→</mo><mn>107</mn><mo>→</mo><mn>20</mn><mo>→</mo><mn>126</mn><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1\to107\to20\to126\to1</annotation></semantics></math>.
+All four currents have the same sign for each odd word. The even words
+have zero circulation sum. Label the two directions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>,
+with zero for no directed loop. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>j</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>b</mi><mi>j</mi></msub></msup></mrow><annotation encoding="application/x-tex">\sigma_j=(-1)^{b_j}</annotation></semantics></math>,
+numbering bits from the right, starting at zero. The labels at this time
+obey</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mfrac><mrow><msub><mi>σ</mi><mn>0</mn></msub><msub><mi>σ</mi><mn>3</mn></msub><mo>−</mo><msub><mi>σ</mi><mn>1</mn></msub><msub><mi>σ</mi><mn>2</mn></msub></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>s</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>σ</mi><mn>0</mn></msub><msub><mi>σ</mi><mn>1</mn></msub><msub><mi>σ</mi><mn>2</mn></msub><msub><mi>σ</mi><mn>3</mn></msub></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+s=\frac{\sigma_0\sigma_3-\sigma_1\sigma_2}{2},
+\qquad |s|=\frac{1-\sigma_0\sigma_1\sigma_2\sigma_3}{2}.
+</annotation></semantics></math></p>
+<p>Thus the sign uses a difference of two pair correlations. Its
+absolute value is the four-bit parity read. Keep these labels fixed for
+all later measurements, even if the loop changes. There are four words
+of each handedness, and eight with zero label.</p>
+<p>Use the Study 21 energy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E_i(w,t)</annotation></semantics></math>,
+with half of each bond assigned to each endpoint. Define two differences
+of means</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>w</mi></munder><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>E</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>4</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>P</mi><mi>i</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>w</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>E</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>8</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D_i=\sum_w s(w)E_i(w,t)/4,\qquad
+P_i=\sum_w (2|s(w)|-1) E_i(w,t)/8.
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+compares positive and negative winding groups.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+compares odd and even groups. Both sum to zero because all words start
+with equal energy and conserve it. These contrasts leave the common
+launch energy undetermined as a candidate gravitational source.</p>
+<h2 id="a-quadrupole-fixed-by-the-lattice">A quadrupole fixed by the
+lattice</h2>
+<p>The within-pair swap
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+sends
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,y,z)</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>−</mi><mi>z</mi><mo>,</mo><mi>−</mi><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,-z,-y)</annotation></semantics></math>.
+The branch swap
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+sends it to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,z,y)</annotation></semantics></math>.
+The aligned I Ching and Yang Hui launch transforms under each reflection
+by a word permutation and a common minus sign. The sign cancels from
+energy. Both permutations reverse
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+and preserve
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>s</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|s|</annotation></semantics></math>.
+Consequently
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+changes sign under each spatial reflection and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+is unchanged.</p>
+<p>Every site fixed by either reflection has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D_i=0</annotation></semantics></math>,
+including the center, the four nearest cells and clock site 13. The
+entire 17-site pattern has just two free values
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msub><mi>D</mi><mn>6</mn></msub></mrow><annotation encoding="application/x-tex">a=D_6</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><msub><mi>D</mi><mn>11</mn></msub></mrow><annotation encoding="application/x-tex">b=D_{11}</annotation></semantics></math>.
+In lattice coordinates</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msubsup><mi>z</mi><mi>i</mi><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>y</mi><mi>i</mi><mn>2</mn></msubsup></mrow><mn>4</mn></mfrac><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mi>a</mi></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>x</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>b</mi></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>x</mi><mi>i</mi></msub><mo>≤</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+D_i=\frac{z_i^2-y_i^2}{4}
+\begin{cases}
+a &amp; x_i&gt;0,\\
+b &amp; x_i\le 0.
+\end{cases}
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>i</mi></msub><annotation encoding="application/x-tex">z_i</annotation></semantics></math>
+is the spatial coordinate. The discrete Fourier transform with kernel
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>i</mi><mi>k</mi><mo>⋅</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\exp(-i k\cdot x)</annotation></semantics></math>
+is exactly</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>D</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>i</mi><msub><mi>k</mi><mi>x</mi></msub></mrow></msup><mo>+</mo><mi>b</mi><msup><mi>e</mi><mrow><mn>2</mn><mi>i</mi><msub><mi>k</mi><mi>x</mi></msub></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mo>cos</mo><mn>2</mn><msub><mi>k</mi><mi>z</mi></msub><mo>−</mo><mo>cos</mo><mn>2</mn><msub><mi>k</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\widehat D(k)=2(a e^{-2ik_x}+b e^{2ik_x})(\cos 2k_z-\cos 2k_y).
+</annotation></semantics></math></p>
+<p>The constant and linear terms vanish. The quadrupole difference
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>y</mi><mi>i</mi><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>z</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>D</mi><mi>i</mi></msub><mo>=</mo><mi>−</mi><mn>16</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q=\sum_i(y_i^2-z_i^2)D_i=-16(a+b)</annotation></semantics></math>
+need not vanish. By contrast the dipole of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+can point along
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and its corresponding quadrupole difference is zero. The same symmetry
+restrictions apply to the instantaneous energy flux into each site. We
+compute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>Q</mi><mo accent="true">̇</mo></mover><annotation encoding="application/x-tex">\dot Q</annotation></semantics></math>
+from these fluxes and audit local continuity against the equations of
+motion.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th style="text-align: right;">Handed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></th>
+<th style="text-align: right;">Handed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>Q</mi><mo accent="true">̇</mo></mover><annotation encoding="application/x-tex">\dot Q</annotation></semantics></math></th>
+<th style="text-align: right;">Parity dipole
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sum_i x_i P_i</annotation></semantics></math></th>
+<th style="text-align: right;">Parity center
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>0</mn></msub><annotation encoding="application/x-tex">P_0</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8.25</td>
+<td style="text-align: right;">−0.00480350</td>
+<td style="text-align: right;">+0.04387988</td>
+<td style="text-align: right;">+0.00002417</td>
+<td style="text-align: right;">+0.00003284</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td style="text-align: right;">+0.02074075</td>
+<td style="text-align: right;">+0.02181550</td>
+<td style="text-align: right;">+0.00001035</td>
+<td style="text-align: right;">−0.00001823</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td style="text-align: right;">−0.00766468</td>
+<td style="text-align: right;">−0.02001639</td>
+<td style="text-align: right;">−0.00015227</td>
+<td style="text-align: right;">−0.00011956</td>
+</tr>
+</tbody>
+</table>
+<h2 id="distinguishing-interference-from-a-source">Distinguishing
+interference from a source</h2>
+<p>With the contact force disabled the matrix exponential gives the same
+direction labels at 8.25 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>−</mi><mn>0.04938987</mn></mrow><annotation encoding="application/x-tex">Q=-0.04938987</annotation></semantics></math>.
+The summed absolute parity energy difference falls below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><annotation encoding="application/x-tex">10^{-10}</annotation></semantics></math>.
+This follows from the degree of the read. In linear evolution a
+quadratic energy can contain products of two source signs, including the
+terms in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>.
+Its projection on the product of all four signs vanishes
+identically.</p>
+<p>A central loop can therefore accompany an anisotropic energy pattern
+even by linear interference. The group comparison does not establish
+that the loop caused the pattern. A <a href="#CLOCK22">clock</a> at site
+13 that respects
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>,
+including the signed shell or the mean over the twelve marks, also has
+exactly zero handed mean difference. An individual oriented mark can
+distinguish reflections. This test supplies neither a universal clock
+response nor a force law. The finite Fourier expression describes a
+source contrast and cannot by itself establish or rule out a long-range
+propagator.</p>
+<p>Run <strong>OPENBLAS_NUM_THREADS=1 python -B gravity22.py</strong> to
+reproduce the direction labels, energy and flux moments, Fourier checks
+and linear control.</p>
+<a href="#SQUARE22">Back to overview ↑</a></section></html>

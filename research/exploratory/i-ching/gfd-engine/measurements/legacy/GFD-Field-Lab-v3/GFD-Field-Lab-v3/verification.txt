@@ -1,0 +1,140 @@
+Building offline app and running solver, renderer and integration tests
+PASS Hadamard frame and solid intersection
+PASS Walsh inverse, prefix powers and signed return on all 15 basis states
+PASS Exact signed transfer at pi/4 and reverse evolution
+PASS Hermiticity and local conservation across all sizes
+PASS Pairs transfer probability only when coupled and source-to-origin cubic moment matches W
+PASS Nonlinear TIME-bias current slopes, symmetry controls and reversibility
+PASS Session round-trip and invalid state rejection
+7 test groups passed
+PASS DOP853 sample error 2.491851991965182e-13
+PASS norm drift 1.5987211554602254e-14
+PASS energy drift 4.973799150320701e-14
+PASS nonlinear checkpoint resumes the same trajectory
+PASS nonlinear reversal 1.4258674845166498e-15
+PASS norm drift 5.471179065352771e-13
+PASS energy drift 4.837374945054762e-11
+PASS near capacity subdivision error 8.455008481222888e-13
+PASS near capacity reversal 1.6978576926830134e-12
+PASS unresolved near-capacity trajectory rolls back
+17 cells, g = omega = 0 ms per 0.1 step 3.14
+PASS norm drift 5.329070518200751e-15
+PASS energy drift 1.5987211554602254e-14
+PASS 17-cell reversal 2.3479724158959924e-16
+17 cells, g = omega = 1 ms per 0.1 step 26.18
+PASS norm drift 1.7763568394002505e-14
+PASS energy drift 3.552713678800501e-15
+PASS 17-cell reversal 2.0468241388832006e-15
+PASS norm drift 8.117950756059145e-13
+PASS energy drift 1.035971308738226e-11
+PASS two-cell reversal at maximum settings 3.9751091191078357e-13
+PASS malformed configurations, snapshots and durations rejected, legacy return restored
+Renderer checks passed
+PASS direct midplane clipping, rank 13, W compression, 24 permutations and zero coupling on all ports
+PASS zero-mean child pair distinguishes the two lifts at first order
+PASS reciprocal directed links and cell-wise current balance on both 17-cell clusters
+PASS v1 migration, explicit v2 settings and invalid port rejection
+Interface matrices, picking, phases and signed flux passed
+PASS ten built-in checks, CLI samples, direct resume, output protection and invalid inputs
+PASS state copies, history selection, cell-0 flux and conservation guards
+[
+  {
+    "name": "Hadamard return",
+    "error": 1.0864758323975163e-15,
+    "tolerance": 1e-10,
+    "passed": true
+  },
+  {
+    "name": "Signed transfer",
+    "error": 2.220446049250313e-16,
+    "tolerance": 1e-10,
+    "passed": true
+  },
+  {
+    "name": "Recursive read",
+    "error": 1.7763568394002505e-15,
+    "tolerance": 1e-10,
+    "passed": true
+  },
+  {
+    "name": "Four-port transport",
+    "error": 6.458907020334692e-11,
+    "tolerance": 1e-7,
+    "passed": true
+  },
+  {
+    "name": "Signed excitation",
+    "error": 6.105066674422233e-9,
+    "tolerance": 1e-7,
+    "passed": true
+  },
+  {
+    "name": "TIME current",
+    "error": 1.3294930884281615e-9,
+    "tolerance": 1e-7,
+    "passed": true
+  },
+  {
+    "name": "Resolved transfer",
+    "error": 3.582914520627867e-11,
+    "tolerance": 1e-7,
+    "passed": true
+  },
+  {
+    "name": "Signed channel",
+    "error": 7.654332723205926e-11,
+    "tolerance": 1e-7,
+    "passed": true
+  },
+  {
+    "name": "Received circulation",
+    "error": 3.54745537389789e-8,
+    "tolerance": 1e-7,
+    "passed": true
+  },
+  {
+    "name": "TIME phase reversal",
+    "error": 2.239428073536054e-8,
+    "tolerance": 1e-7,
+    "passed": true
+  }
+]
+PASS return  1 cells  g=0  max amplitude error 4.16e-17  energy drift 5.55e-17
+PASS coarse  1 cells  g=0  max amplitude error 8.44e-17  energy drift 1.11e-16
+PASS fine    1 cells  g=0  max amplitude error 4.09e-16  energy drift 1.78e-15
+PASS coarse  2 cells  g=0  max amplitude error 1.62e-16  energy drift 2.64e-16
+PASS fine    2 cells  g=0  max amplitude error 5.67e-16  energy drift 1.07e-14
+PASS coarse  5 cells  g=0  max amplitude error 2.22e-16  energy drift 4.44e-16
+PASS fine    5 cells  g=0  max amplitude error 5.23e-16  energy drift 0
+PASS coarse 17 cells  g=0  max amplitude error 2.26e-16  energy drift 8.88e-16
+PASS fine   17 cells  g=0  max amplitude error 9.25e-16  energy drift 8.53e-14
+PASS fine   17 cells  g=1.25  max amplitude error 2.49e-12  energy drift 3.98e-13
+PASS signed orbit  r=0.975  max amplitude error 4.24e-12
+PASS rollback after step budget exhaustion
+PASS Stage IX cell and four unfiltered Bloch channels
+PASS GFD64 matrix, ordered contacts and 64 atlas labels
+PASS GFD64 unbiased runs, largest absolute face-loop sum 1.58e-14
+PASS GFD64 omega=0  peak 4.61322816% at 13.38  max error 5.15e-10 percentage points
+PASS GFD64 omega=1  peak 8.24845313% at 18.93  max error 2.79e-09 percentage points
+PASS exact 2/3 overlap, parent compression, rank 13, 49 links, 24 symmetries
+PASS resolved port 0  g=0  state 3.26e-16  energy drift 3.55e-15  continuity 6.11e-16
+PASS resolved port 0  g=1.25  state 7.07e-16  energy drift 3.55e-15  continuity 9.16e-16
+PASS resolved port 1  g=0  state 5.54e-16  energy drift 1.78e-15  continuity 8.05e-16
+PASS resolved port 1  g=1.25  state 6.52e-16  energy drift 3.55e-15  continuity 8.05e-16
+PASS resolved port 2  g=0  state 4.19e-16  energy drift 3.55e-15  continuity 9.16e-16
+PASS finer output intervals on port 2  final error 6.71e-15  energy drift 4.62e-14
+PASS resolved port 2  g=1.25  state 4.26e-12  energy drift 7.94e-12  continuity 9.16e-16
+PASS resolved port 3  g=0  state 6.21e-16  energy drift 3.55e-15  continuity 3.61e-16
+PASS resolved port 3  g=1.25  state 5.47e-16  energy drift 3.55e-15  continuity 7.08e-16
+PASS uniform port 3  g=0  state 8.4e-16  energy drift 3.55e-15  continuity 8.12e-16
+PASS resolved 5 cells  g=0  state 6.59e-16  energy drift 1.42e-14  continuity 7.39e-16
+PASS resolved 17 cells  g=1.25  state 8.73e-13  energy drift 8.53e-14  continuity 1.03e-15
+PASS opposite seed  P1/t² → 2/3  P1(1)=0.4215376167  uniform P1(1)≈0
+PASS exact power series through degree 9, four ports, signed input, TIME phase and receiver loops
+coarse matrix matches 1296 entries
+fine matrix matches 17424 entries
+nonlinear maximum error vs DOP853 7.139598217464246e-13
+Desktop, mobile, views, intervention, rewind, ten benchmarks, interface maps, weight/current export, CSV vs CLI, landmark, lattice and state round-trip passed
+All requested checks passed
+PASS 1,024 tile pairs and both interface weight tables
+PASS exact power series through degree 9, four ports, signed input, TIME phase and receiver loops

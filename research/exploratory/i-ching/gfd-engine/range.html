@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD · Does a closed field attract?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ea;color:#112f34;font:16px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:25px 24px 50px}nav,header,.row,.options{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,.label,small{color:#146b62;font:bold 11px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}nav{border-bottom:1px solid #acb9af;padding-bottom:16px}h1,h2{font:normal clamp(36px,5vw,65px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:26px 0 12px}h2{font-size:30px;margin:9px 0 14px}p{margin:7px 0 16px;color:#425c62;max-width:850px}.intro{font-size:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}article,section{background:#fffef7;border:1px solid #c4cfc5;border-radius:16px;padding:24px;min-width:0}.dark{background:#102f37;color:white;border-color:#102f37}.dark .label,.dark small{color:#83e3c6}.dark p{color:#c6d9d6}.options{justify-content:flex-start;gap:10px 24px;padding:8px 0}button,select{border-radius:7px;border:1px solid #99b6ac;background:#fffef7;color:inherit;font:600 14px system-ui;padding:8px 12px;cursor:pointer}button{background:#126c62;color:white;border-color:#126c62}button:disabled{opacity:.55;cursor:wait}label{font-size:14px;font-weight:600}input{accent-color:#146b62;vertical-align:middle;width:150px}canvas{width:100%;display:block;touch-action:pan-y;cursor:grab;height:290px}svg{width:100%;display:block;overflow:visible}output,b,td{font-variant-numeric:tabular-nums}output{font:600 14px monospace;color:#13695f}.num{font:normal 23px/1.7 ui-monospace,monospace;letter-spacing:-.04em}small{display:block;font-size:10px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid #89a19e70;padding-top:14px;margin-top:10px}.key{display:flex;gap:16px;font-size:13px;color:#405c61;margin:12px 0;flex-wrap:wrap}.key span:before{content:"";display:inline-block;width:17px;border-top:3px solid #108272;margin:0 6px 3px 0}.key span:nth-child(2):before{border-color:#cb5a34;border-top-style:dashed}.caption,details{font-size:14px;line-height:1.55}.caption{margin:14px 0 0}summary{cursor:pointer;color:#116558;font-weight:bold}details{margin-top:15px}table{width:100%;border-collapse:collapse}td,th{padding:5px;text-align:right;border-bottom:1px solid #d8ded6}.dark b{color:#ffb98f}.dark output{color:#86e2c6}#state{color:#13695f;font-size:13px}.bar{background:linear-gradient(90deg,#436374,#76e5ca,#ffc06c);height:4px;border-radius:5px;margin:4px 0 9px}.foot{font-size:13px;color:#586d70;margin:22px 0}.dark button{background:transparent;border-color:#658587}.dark button:hover{background:#146b62}
+@media(max-width:800px){main{padding:18px 14px}.grid{grid-template-columns:1fr}article,section{padding:18px}.num{font-size:18px}nav{font-size:10px}.intro{font-size:16px}canvas{height:235px}.options{gap:10px}h2{font-size:26px}input{width:120px}td,th{font-size:12px}button,select{padding:7px}}
+</style>
+<main>
+<nav><span>GFD &nbsp; / &nbsp; Field Lab 14</span><span>64 addresses &nbsp; · &nbsp; 2 chambers &nbsp; · &nbsp; 4 origins</span></nav>
+<h1>Does a closed field attract?</h1>
+<p class="intro">Start with the 24 signed Yang Hui addresses. Follow their influence across a lattice of Hadamard cells, then compare a moving probe with its path in vacuum.</p>
+<div class="options">
+<label>Open lattice &nbsp;<select id="depth"><option value="2">17 cells</option><option value="3">41 cells</option><option value="4">83 cells</option><option value="5" selected>147 cells</option><option value="6">239 cells</option><option value="7">363 cells</option></select></label>
+<label>Time <input type="range" min="1" max="40" value="40" id="time"> <output id="now">2.00</output></label>
+<button id="play">Play</button><button id="save">Export CSV</button><span id="state" role="status"></span>
+</div>
+<div class="grid">
+<article class="dark">
+<header><div class="label">01 &nbsp; / &nbsp; Spatial response</div><div class="row"><button id="mode">Show scalar</button><button id="spin">Rotate</button></div></header>
+<h2 id="count">Building the lattice…</h2>
+<canvas id="map" aria-label="Rotatable diamond lattice colored by phase-averaged response"></canvas>
+<div id="legend"><div class="bar"></div><div class="row"><small>10⁻¹² or lower</small><small>Local rate · log scale</small><small>1</small></div></div><p class="caption" id="scalar"></p>
+<p class="caption">Each dot is a cell with 132 complex amplitudes. The lines carry the resolved couplings. Drag horizontally to inspect the geometry.</p>
+</article>
+<article>
+<div class="label">02 &nbsp; / &nbsp; Distance test</div><h2>How far does it reach?</h2>
+<div class="key"><span>Mean local rate</span><span>1/r from first shell</span></div>
+<div id="profile"></div>
+<div class="metrics" id="shell"></div>
+<p class="caption">Distance is measured from the source. Each point averages cells at the same radius. The dashed curve is a comparison only. An outward pulse takes time to reach distant cells.</p>
+<details><summary>Inspect shell values</summary><table><thead><tr><th>Distance</th><th>Cells</th><th>Mean rate</th><th>1/r</th></tr></thead><tbody id="values"></tbody></table></details>
+</article></div>
+<section>
+<header><div><div class="label">03 &nbsp; / &nbsp; Moving probe &nbsp; · &nbsp; Separate 17-cell run</div><h2>Follow the acceleration</h2></div>
+<label>Compare <select id="compare"><option value="tiles">Matched tiles</option><option value="phase">Probe phases</option></select></label><label>Launch <select id="direction"><option value="1">Inward</option><option value="-1">Outward</option></select></label></header>
+<div class="grid"><div><div id="motionKey" class="key"><span>Phase 0°</span><span>Phase 90°</span></div><div id="motion"></div></div>
+<div><p id="explain">The two probes start with the same density and velocity. Only their phase differs. The graph subtracts the matched vacuum acceleration. Positive points outward.</p>
+<div id="motionStats" class="metrics"></div><p class="caption" id="motionText" role="status">Calculating differential motion…</p></div></div>
+</section>
+<div class="grid">
+<article><div class="label">04 &nbsp; / &nbsp; A constraint at every time</div><h2>Can a 1/r tail persist?</h2>
+<p>For this signed source, the sum of squared local rates has a fixed upper bound. A 1/r profile would eventually exceed any fixed bound as more cells are included.</p>
+<div class="key"><span>Cost of 0.2/r</span><span>Upper bound</span></div><div id="budget"></div>
+<p class="caption">Exact site counts through 24 bonds. The coefficient 0.2 illustrates the growth. The bound applies to the chosen local probe, including its time average.</p></article>
+<article><div class="label">05 &nbsp; / &nbsp; Interpretation</div><h2>What the probe measures</h2>
+<p>The rate is the initial frequency change of a weak local probe, averaged over its phase. It measures a contact interaction. A Newtonian gravitational potential would need a long-range component and a common effect on freely moving probes.</p>
+<p>Here the differential acceleration depends on probe phase. A centroid can also move as a packet changes shape. No gravitational constant enters the simulation.</p>
+<details open><summary>Reproduce this setup</summary><p>Place the 24 alternating amplitudes ±½ on central B. Use power 6, contact strength 1, port coupling 1 and no depth penalty. Each cell uses a normalized restriction of the lowest periodic mode. Compare opposite probe amplitudes ±10⁻⁵ for motion. All quantities are in model units.</p></details></article>
+</div>
+<div class="foot">GFD · Study 14 &nbsp; / &nbsp; Offline solver · The lattice runs in this browser. The packet and geometric bound use independent controls.</div>
+</main>
+<script src="engine.js"></script>
+<script src="mass.js"></script>
+<script src="probe.js"></script>
+<script src="memory.js"></script>
+<script src="circulation.js"></script>
+<script src="source.js"></script>
+<script src="packet.js"></script>
+<script src="range_study.js"></script>
+<script src="range_view.js"></script>
+</html>

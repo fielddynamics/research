@@ -1,0 +1,78 @@
+{
+  "paper": {
+    "inverseFraction": "3837/28",
+    "alphaFraction": "28/3837",
+    "inverse": 137.03571428571428,
+    "alpha": 0.007297367735209799,
+    "codata2022Inverse": 137.035999177,
+    "codata2022Uncertainty": 2.1e-08,
+    "inverseErrorInReportedUncertainties": -13566.251701442005,
+    "alphaErrorPPM": 2.078956476525562,
+    "inverseErrorPPM": -2.078952154427327,
+    "inverseFromRates": 137.03599917500011
+  },
+  "localRead": {
+    "rows": 137,
+    "rank": 132,
+    "gramMultiplicities": {
+      "1": 128,
+      "2": 3,
+      "3": 1
+    },
+    "unorderedPairs": 28,
+    "nullPairs": 12,
+    "activePairWeight": 0.0625,
+    "meanPairWeight": 0.03571428571428571,
+    "inverseByChosenRule": 137.03571428571428
+  },
+  "surfaceToOrigin": [
+    {
+      "time": 0.0,
+      "powerEigenvalues": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "extraZeros": 124,
+      "meanOriginPower": 0.0,
+      "meanScalarPower": 0.0
+    },
+    {
+      "time": 0.1,
+      "powerEigenvalues": [
+        0.07563967495079313,
+        0.07663661328411242,
+        0.07663661328411243,
+        0.07663661328411252
+      ],
+      "extraZeros": 124,
+      "meanOriginPower": 0.0023871055843994573,
+      "meanScalarPower": 0.0005909349605530713
+    },
+    {
+      "time": 0.5,
+      "powerEigenvalues": [
+        0.7448154243512186,
+        0.8466064825008428,
+        0.8466064825008431,
+        0.8466064825008434
+      ],
+      "extraZeros": 124,
+      "meanOriginPower": 0.025661209936357406,
+      "meanScalarPower": 0.005818870502743895
+    },
+    {
+      "time": 1.0,
+      "powerEigenvalues": [
+        0.7253677666325862,
+        0.8308403419785669,
+        0.8308403419785673,
+        0.8308403419785674
+      ],
+      "extraZeros": 124,
+      "meanOriginPower": 0.025139756191939748,
+      "meanScalarPower": 0.0056669356768170795
+    }
+  ]
+}

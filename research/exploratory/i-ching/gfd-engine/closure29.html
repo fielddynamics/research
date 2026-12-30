@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD 29 · Field closure</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f5ee;color:#162f38;margin:0 auto;width:min(1120px,93%);font:16px/1.52 system-ui,sans-serif;padding:24px 0 44px}
+header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+header{border-bottom:1px solid #a9b9b6;padding-bottom:13px}
+small,header{font:700 12px/1.5 system-ui;letter-spacing:.13em;color:#236760;text-transform:uppercase}
+h1,h2{font:normal clamp(36px,4vw,56px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:21px 0 8px}h2{font-size:28px;margin:0 0 10px}
+p{margin:8px 0 14px;max-width:90ch}main{display:grid;grid-template-columns:1.5fr 1fr;gap:25px;margin:4px 0 25px}
+figure{margin:0;background:#102b38;color:#f1f5ed;border-radius:15px;padding:20px;align-self:start}
+figcaption,button,label,footer{font:500 14px/1.45 system-ui}figcaption{color:#bcd9d9}figure small{color:#8dd4cc}
+button{cursor:pointer;background:transparent;border:1px solid #a4bbb5;border-radius:22px;color:inherit;padding:7px 13px}
+button:hover{border-color:#084d4e}button[aria-pressed=true]{color:white;background:#146863;border-color:#146863}
+nav{justify-content:start;gap:6px;padding:9px 0 16px}
+input{accent-color:#ffbe57;width:100%;margin:8px 0 9px}
+canvas{display:block;width:100%;height:245px;cursor:crosshair}
+#metrics{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:15px 0}
+#metrics div{border-top:1px solid #a4bbb5;font-size:14px;padding-top:8px}b{display:block;font:normal 28px Georgia,serif;color:#08665c}
+#note{border-left:3px solid #ce842e;background:#fff3dc;padding:12px 15px;font-size:15px;margin:8px 0 0}
+#panel{padding:18px 22px;background:#e3eee9;border-radius:10px}#panel p{margin:0}
+#t{font-variant-numeric:tabular-nums}footer{margin-top:18px;color:#45646b}
+@media(max-width:800px){main{display:block}figure{padding:15px;margin-bottom:18px}header{font-size:10px}body{padding-top:14px}b{font-size:25px}button{padding:6px 11px}canvas{height:210px}}
+</style>
+<header>GFD &nbsp; / &nbsp; Study 29 <span>Field closure &nbsp; · &nbsp; Live solver</span></header>
+<h1>Can a field move while its powers stand still?</h1>
+<p>Each tile has an amplitude and a phase. If all amplitudes rotate at one common rate, the field keeps its shape. Compare that condition with a return, a circulation and two connected cells.</p>
+<nav id="runs" aria-label="Solver preparation"></nav>
+<main>
+<figure>
+<div class="line"><small>Change since launch</small><output id="t"></output></div>
+<canvas id="plot" aria-label="Shape distance and change in power distribution against model time"></canvas>
+<input type="range" min="0" max="96" step="1" value="48" id="tick" aria-label="Sample time">
+<div class="line"><figcaption><span style="color:#6ce1ce">● Shape distance</span> &nbsp; <span style="color:#ffc766">● Power change</span></figcaption><button id="play">Play</button></div>
+</figure>
+<section>
+<small id="kind"></small>
+<h2 id="title"></h2>
+<div id="metrics"></div>
+<p id="note"></p>
+</section>
+</main>
+<small>Six algebra tests</small>
+<nav id="tests" aria-label="Choose a study"></nav>
+<section id="panel" aria-live="polite"><h2 id="headline"></h2><p id="detail"></p></section>
+<footer>The solver removes one common phase when comparing shapes. Power change is half the sum of absolute changes in normalized tile and Origin powers. The shape speed is the norm of the force left after removing a single rotation, divided by the field norm. The display flags values below 10⁻⁹ as numerically stationary. The exact condition is zero. All times are in model units.</footer>
+<script src="engine.js"></script>
+<script src="mass.js"></script>
+<script src="closure29.js"></script>
+<script src="team29_data.js"></script>
+<script src="closure29_view.js"></script>
+</html>

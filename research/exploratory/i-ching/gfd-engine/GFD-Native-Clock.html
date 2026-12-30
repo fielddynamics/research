@@ -1,0 +1,1373 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From a tile to a clock · GFD 10</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#122f3a;font:16px/1.55 system-ui,sans-serif;--teal:#08685e;--warm:#ab471e}main{width:min(1130px,94%);margin:36px auto}header{max-width:820px}h1,h2{font:normal clamp(31px,4vw,44px)/1.08 Georgia,serif;letter-spacing:-.034em;margin:12px 0 14px}h1{font-size:clamp(45px,6vw,77px)}header p{font-size:18px;margin-bottom:24px}small,label,summary{font:700 12px/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}section{padding:clamp(16px,3vw,32px);border-radius:16px;background:#fffefa;border:1px solid #d6dcd4;margin-bottom:18px}p{margin:11px 0}.grid{display:grid;grid-template-columns:1fr 1.16fr;gap:4%;align-items:center}.grid>*{min-width:0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}button,select{color:inherit;font:600 15px/1.3 system-ui;cursor:pointer;padding:10px 12px;border-radius:8px;background:white;border:1px solid #aabdb6;max-width:100%}button[aria-pressed=true],button:hover{background:#09685e;color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cc7733}input{width:100%;accent-color:var(--teal);margin:12px 0}figure{margin:0}figcaption,footer,.note{font-size:14px;color:#486169}figcaption{text-align:center}svg{display:block;width:100%}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}.stats div,output{min-width:0;background:#edf3ee;border-radius:9px;padding:11px}.stats small{letter-spacing:.025em;display:block}.stats b{display:block;font:normal clamp(18px,2.2vw,25px)/1.4 Georgia,serif}output,code,.mono{font:15px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}output{display:block}.gray{color:#62798d}.green{color:var(--teal)}.orange{color:var(--warm)}.scope{background:#102f39;color:#fcf9ee}.scope small{color:#86dfbc}.scope p{color:#dce9e6}.scope output{background:#1f4551;color:#dbfff0;letter-spacing:.05em}.scope b{color:#f2ca80}.scope label{color:#b9edda}.scope h2{max-width:22ch}.heat{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:auto;max-width:444px}.heat span{aspect-ratio:1;display:grid;place-items:center;border-radius:5px;font:14px ui-monospace,monospace}.heat .target{outline:3px solid #bf531e;z-index:1}.heat .peak{box-shadow:inset 0 0 0 2px #142f3d}a{color:var(--teal)}summary{cursor:pointer}details{margin-top:16px}#ledger{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}#ledger b,#ledger span{text-align:center;padding:5px 0;font:13px ui-monospace,monospace}#ledger span{border-radius:5px;background:#d9ede9}.callout{border-left:4px solid #b85629;padding:1px 13px;background:#fbf3e6;margin:13px 0}mark{background:#ffdfa1;color:#153340;border-radius:4px;padding:2px 1px}@media(max-width:780px){main{margin:21px auto}.grid{grid-template-columns:1fr;gap:18px}.stats small{font-size:10px}.stats div{padding:8px}.row{gap:6px}button,select{font-size:14px;padding:9px}#ledger span{font-size:11px}.heat span{font-size:11px}.heat{gap:3px}}
+</style>
+<main>
+<header><small>GFD &nbsp; / &nbsp; Field Lab 10 &nbsp; · &nbsp; Native dynamics</small>
+<h1>From a tile to a clock</h1>
+<p>Launch one tile of the Hadamard cell. Watch a regular exchange appear in the signed Pascal component, then test whether the field follows the I Ching addresses read from its timing.</p></header>
+<section>
+<small>01 &nbsp; / &nbsp; Live 132-amplitude cell</small><h2>One launch, two different readings</h2>
+<div class="row"><label for="case">Excitation</label><select id="case"><option value="tile">One tile · 123</option><option value="transfer">Signed shell · 24 tiles</option><option value="pulse">Pulse · zero signed overlap</option><option value="tileContact">One tile · contact g = 1</option><option value="contact">Signed shell · contact g = 1</option><option value="pair">Signed shell · resolved pair</option></select></div>
+<div class="grid"><div><p>The engine uses 16 subchannels on each of four faces in both chambers. It measures chamber A power minus chamber B power. One detector sums every tile. The other first projects onto the 24 signed records selected by Yang Hui’s triangle.</p><p id="about"></p>
+<p class="note">Each difference is divided by its own initial power. The signed share tells you how much of the initial state that detector sees. Neither detector drives the cell.</p></div>
+<figure><svg id="wave" viewBox="0 0 510 246" role="img" aria-label="Whole and signed chamber imbalance"></svg><figcaption><b class="gray">Whole chamber</b> &nbsp; / &nbsp; <b class="green">Signed projection</b> · model time</figcaption>
+<div class="stats"><div><small>Whole peak</small><b id="totalPeak"></b></div><div><small>Signed peak</small><b id="signedPeak"></b></div><div><small>Signed share</small><b id="share"></b></div></div></figure></div>
+</section>
+<section class="grid">
+<div><small>02 &nbsp; / &nbsp; A locality test</small>
+<h2>Which lines interact?</h2>
+<p>Within one chamber, a direct hop changes at most two adjacent paired lines. The energy also compares the two outside positions. To test the resulting field, group tile power by octal increment and measure the effect of flipping two bits together.</p>
+<label for="event" id="eventLabel">Extremum</label><input id="event" type="range" min="0" max="8" value="1">
+<div id="outcome" class="callout"></div>
+<p class="note">Use the excitation control above to change this test. Sampling uses peaks and troughs of the whole source cell.</p></div>
+<figure><div id="ledger"></div><figcaption>Share of tile power by octal increment, in percent</figcaption>
+<svg id="mixed" viewBox="0 0 480 218" role="img" aria-label="Two adjacent and two outside-line interactions"></svg><figcaption>Mixed differences · outer lines in orange at each middle bit</figcaption>
+</figure></section>
+<section class="scope grid"><div><small>03 &nbsp; / &nbsp; Read the exact linear clock</small>
+<h2>Where the octal digits enter</h2>
+<p>For this separate calculation, the solver verifies that the signed part of the isolated linear cell evolves in just two dimensions. It obtains the rate from the matrix and brackets the first positive turning time T using integer arithmetic.</p>
+<p><b>Rate × T</b> is the angle of a half cycle. The calculation supplies no value of π. A separate reader converts that angle into octal digits.</p></div>
+<div><output id="digits">Solving the reduced equation…</output><p id="precision"></p><p id="check"></p><p>The digit conversion, memory and modulo-eight addition are operations of the reader. The simulation never uses the target sequence to steer the field.</p></div>
+</section>
+<section id="trajectory" hidden><small>04 &nbsp; / &nbsp; The physical test</small>
+<h2>Does the field go where the clock points?</h2>
+<div class="grid"><div>
+<p>Starting at 3, add each octal digit modulo eight. The previous and next vertices give the lower and upper trigrams. Compare this target with the power in each of the 64 address pairs at that tick.</p>
+<div class="row"><label for="launch">Linear launch</label><select id="launch"><option value="tile">One tile · 123</option><option value="transfer">Signed shell</option><option value="pulse">Pulse</option></select></div>
+<label for="tick" id="tickLabel">Tick</label>
+<input type="range" id="tick" min="1" max="332" value="2">
+<div class="row"><button id="prev" aria-label="Previous tick">←</button><button id="next" aria-label="Next tick">→</button><button data-n="15">15</button><button data-n="209">209</button><button data-n="332">332</button></div>
+<output id="reading"></output>
+<div class="stats"><div><small>Target power</small><b id="target"></b></div><div><small>Peak power</small><b id="peak"></b></div><div><small>Tied peaks</small><b id="ties"></b></div></div>
+</div><figure><div id="heat" class="heat"></div><figcaption>Lower trigram by row, upper by column. Shading shows relative tile power. <b class="orange">Orange</b> marks the target. A dark rim marks the strongest tiles. Cell labels are three paired digits.</figcaption></figure></div>
+<p class="callout" id="score"></p>
+<details><summary>What is being compared?</summary><p>Every trial evolves freely in a single linear cell. It uses a fixed reference tick measured in the signed transfer. At tick n the target is the ordered vertex pair for the nth octal place. Each tile’s power is summed over both chambers and divided by total initial norm. A tie is counted when the difference from the peak is at most 10⁻⁹ of total power. The engine does not intervene between samples.</p></details></section>
+<footer>Dimensionless GFD model · See NATIVE.md for exact statements, control runs and limitations. &nbsp; <a href="https://github.com/fielddynamics/research/blob/e686fecbb87e65bce987c3232f1fdd295163cbb7/research/exploratory/i-ching/BOOK_OF_CHANGES_AND_PI.md">Original π research</a></footer>
+</main>
+<script>
+/* GFD Field Lab | independent browser and Node numerical kernel */
+const GFD = (() => {
+'use strict'
+const D=[0,1,2,3], S=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]]
+const times=(v,s)=>v.map(x=>x*s), plus=(a,b)=>a.map((x,i)=>x+b[i])
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0)
+const avg=vs=>times(vs.reduce(plus),1/vs.length)
+const tips=S.concat(S.map(x=>times(x,-1)))
+const axes=[[1,0,0],[0,1,0],[0,0,1]]
+const core=axes.concat(axes.map(x=>times(x,-1)))
+const loop=[4,6,3,9,8,11,1,14,12,13,2,7]
+const W=[[0,2,2,1],[2,0,2,1],[2,2,0,1],[1,1,1,6]]
+const val=(x,y,i)=>x[i]*x[i]+y[i]*y[i]
+function sign(w){
+  if(new Set(w).size!==4)return 0
+  let a=1
+  for(let i=0;i<4;i++)for(let j=0;j<i;j++)if(w[j]>w[i])a=-a
+  return a
+}
+// Child labels travel with the similarity, including the central inversion.
+function triangle(side,f,children){
+  const other=D.filter(i=>i!==f)
+  let t=other.map(i=>tips[side*4+i])
+  for(const k of children){
+    const center=avg(t)
+    t=t.map(p=>k===f ? plus(times(center,1.5),times(p,-.5)) : avg([p,t[other.indexOf(k)]]))
+    t=t.map(p=>p.map(x=>Math.round(4*x)/4))
+  }
+  return t
+}
+function topology(mode){
+  const nodes=[], edges=new Map(), pairs=[], ports=[[],[]]
+  function add(i,j,w){
+    if(i>j){const tmp=i;i=j;j=tmp}
+    let key=i*256+j
+    edges.set(key,(edges.get(key)||0)+w)
+  }
+  if(mode==='return'){
+    const links=[-.22111131923252178,-1.1230145733166992,-.4068205315359477]
+    ;[[0,0,0],...core,...tips].forEach((pos,i)=>{
+      nodes.push({pos,side:i<7?-1:i<11?0:1,kind:i===0?'Origin':i<7?'Core':'Corner',label:i===0?'O':i<7?['+X','+Y','+Z','−X','−Y','−Z'][i-1]:'AB'[i>=11?1:0]+((i-7)%4)})
+      add(i,i,i<7?1:i<11?0:2)
+      if(i)add(0,i,links[i<7?0:i<11?1:2])
+    })
+    core.forEach((p,i)=>{
+      core.forEach((q,j)=>{if(i<j&&!dot(p,q))add(1+i,1+j,-.5)})
+      tips.forEach((q,j)=>{if(dot(p,q)===1)add(1+i,7+j,-Math.sqrt(3)/2)})
+    })
+  }else{
+    const n=mode==='fine'?4:1, size=16*n, shared=new Map()
+    const parent=(s,f,c)=>Array.from({length:n},(_,u)=>s*size+f*4*n+c*n+u)
+    for(const side of [0,1])for(const f of D)for(const c of D){
+      if(n===4&&f===0) for(const u of D)if(c!==u)
+        pairs.push(D.filter(i=>i!==c&&i!==u).map(i=>parent(side,i,c)[u]))
+      for(let u=0;u<n;u++){
+        const tri=triangle(side,f,n===1?[c]:[c,u])
+        const i=nodes.length
+        nodes.push({tri,pos:avg(tri),side,f,c,u,kind:'Tile',label:'AB'[side]+' · '+f+c+(n===4?u:''),chi:n===4?sign([c,u,f^c^u,f]):0})
+        for(let j=0;j<3;j++){
+          const key=[tri[j].join(),tri[(j+1)%3].join()].sort().join('|')
+          if(!shared.has(key))shared.set(key,[])
+          for(const a of shared.get(key)){
+            if(Math.floor(i/n)===Math.floor(a/n)){
+              add(i,i,1);add(a,a,1);add(i,a,-1)
+            }else add(i,a,-Math.sqrt(n))
+          }
+          shared.get(key).push(i)
+        }
+        if(f===c)[1,...tips[4*(1-side)+f]].forEach((v,k)=>add(i,size*2+k,-v/Math.sqrt(n)))
+      }
+    }
+    for(const s of [0,1])for(const i of D){
+      ports[s][i]=D.filter(f=>f!==i).map(f=>parent(s,f,i))
+      ports[s][i].push(parent(1-s,i,i))
+    }
+    for(const k of D)nodes.push({side:-1,pos:[0,0,0],kind:'Origin',label:['O · scalar','O · X','O · Y','O · Z'][k]})
+  }
+  return {nodes,pairs,ports,edges:[...edges].map(([k,w])=>[k>>8,k%256,w]).filter(e=>e[2])}
+}
+// Develop the port into the plane S_i.p = 1. The physical hinge stays
+// fixed and the lateral apex S_i unfolds to -S_f. The other cell is
+// its central reflection after projecting away the bond displacement.
+function sectionBounds(node,i){
+  const vertices=node.tri.map(p=>{
+    const apex=(dot(S[i],p)-1)/2
+    return p.map((v,d)=>v-apex*(S[i][d]+S[node.f][d]))
+  })
+  // Barycentric coordinates in units of 1/12. All coordinates are exact.
+  return D.filter(j=>j!==i).map(j=>{
+    const q=vertices.map(p=>3*(1-dot(S[j],p)))
+    return [Math.min(...q),Math.max(...q)]
+  })
+}
+function overlap(a,b){
+  // The reflected section sends q to 8-q in the plane sum(q)=12.
+  // Inclusion-exclusion clips the lower-bounded simplex at its upper bounds.
+  let radius=12
+  const widths=[]
+  for(let d=0;d<3;d++){
+    const lo=Math.max(a[d][0],8-b[d][1]),hi=Math.min(a[d][1],8-b[d][0])
+    if(hi<=lo)return 0
+    widths.push(hi-lo)
+    radius-=lo
+  }
+  const [x,y,z]=widths,sq=t=>Math.max(t,0)**2
+  const area=sq(radius)-sq(radius-x)-sq(radius-y)-sq(radius-z)
+    +sq(radius-x-y)+sq(radius-x-z)+sq(radius-y-z)-sq(radius-x-y-z)
+  return area/(a[0][1]-a[0][0])**2
+}
+function cluster(count,port=0){
+  const sites=[[0,0,0]],bonds=[]
+  if(!D.includes(port))throw Error('Invalid port')
+  if(count>1)for(const i of count===2?[port]:D){
+    sites.push(S[i]); bonds.push([0,sites.length-1,i])
+  }
+  if(count===17)for(const i of D)for(const j of D)if(i!==j){
+    sites.push(plus(S[i],times(S[j],-1)))
+    bonds.push([sites.length-1,i+1,j])
+  }
+  return {sites,bonds}
+}
+function read64(x,y,off){
+  // Squared powers in nested means. Each parent holds its normalized sum.
+  let a=Array.from(x.slice(off,off+64)),b=Array.from(y.slice(off,off+64)),power=[]
+  for(let n=64;n>=1;n/=4){
+    power.unshift(dot(a,a)+dot(b,b))
+    if(n>1)for(const v of [a,b]){
+      for(let i=0;i<n/4;i++)v[i]=(v[4*i]+v[4*i+1]+v[4*i+2]+v[4*i+3])/2
+      v.length=n/4
+    }
+  }
+  return power.map((p,i)=>Math.max(0,p-(power[i-1]||0)))
+}
+function walsh(v,depth=Math.round(Math.log(v.length)/Math.log(4))){
+  if(![4,16,64].includes(v.length)||!Number.isInteger(depth)||depth<0||4**depth>v.length)throw Error('Invalid four-way register')
+  const a=Array.from(v)
+  for(let d=v.length/4;depth>0;depth--,d/=4)for(let j=0;j<a.length;j+=4*d)for(let k=j;k<j+d;k++){
+    const [r,s,t,u]=[a[k],a[k+d],a[k+2*d],a[k+3*d]]
+    a[k]=(r+s+t+u)/2;a[k+d]=(r+s-t-u)/2;a[k+2*d]=(r-s+t-u)/2;a[k+3*d]=(r-s-t+u)/2
+  }
+  return a
+}
+const defaults={mode:'fine',count:1,kappa:1,omega:0,g:0,seed:'pulse',bias:0,phase:0,interface:'resolved',port:0}
+// Isometry from four antipodal-pair amplitudes into the even dark sector.
+// Apply to real and imaginary parts separately. See FOLDED.md.
+function foldedLift(a){
+  const mean=(a[0]+a[1]+a[2]+a[3])/4
+  const v=a.map(x=>mean/Math.sqrt(48)+(x-mean)/8)
+  const z=new Float64Array(132)
+  for(const f of D)for(const c of D)for(const u of D){
+    const j=16*f+4*c+u
+    let value=2*sign([c,u,f^c^u,f])*v[c]
+    if(f===c)for(const t of D)value+=sign([f,u,t,f^u^t])*v[t]
+    z[j]=z[j+64]=value
+  }
+  return z
+}
+const preparations={
+  fine:['whirl','reverseWhirl','tile102','tile230','bbp','axis','helix','hidden','bridge','pulse','vortex','origin','beam','tile','transfer','opposite'],
+  coarse:['pulse','vortex','origin','beam','tile'],
+  return:['corner','core','origin','vortex']
+}
+// Fehlberg 7(8), 13 internal stages followed by the eighth-order weights.
+// Store only nonzero entries so stage assembly is a sequence of vector additions.
+const rk=[
+  [],[2/27],[1/36,1/12],[1/24,0,1/8],[5/12,0,-25/16,25/16],
+  [1/20,0,0,1/4,1/5],[-25/108,0,0,125/108,-65/27,125/54],
+  [31/300,0,0,0,61/225,-2/9,13/900],
+  [2,0,0,-53/6,704/45,-107/9,67/90,3],
+  [-91/108,0,0,23/108,-976/135,311/54,-19/60,17/6,-1/12],
+  [2383/4100,0,0,-341/164,4496/1025,-301/82,2133/4100,45/82,45/164,18/41],
+  [3/205,0,0,0,0,-6/41,-3/205,-3/41,3/41,6/41],
+  [-1777/4100,0,0,-341/164,4496/1025,-289/82,2193/4100,51/82,33/164,12/41,0,1],
+  [0,0,0,0,0,34/105,9/35,9/35,9/280,9/280,0,41/840,41/840]
+].map(row=>row.flatMap((v,i)=>v?[[i,v]]:[]))
+// Project a threefold phase seed to the triplet near 1.414 by shifted inverse iteration.
+let vortexCache
+function vortexPair(){
+  if(vortexCache)return vortexCache
+  const e=new Engine({seed:'origin'}),hand=1
+  const n=132
+  if(e.stride!==n)throw Error('Resolved cell required')
+  const a=Array.from({length:n},(_,i)=>Float64Array.from({length:n},(_,j)=>e.weight(i,j)-(i===j?1.414:0)))
+  const order=Array.from({length:n},(_,i)=>i)
+  for(let j=0;j<n;j++){
+    let p=j
+    for(let i=j+1;i<n;i++)if(Math.abs(a[i][j])>Math.abs(a[p][j]))p=i
+    if(Math.abs(a[p][j])<1e-12)throw Error('Singular shift')
+    ;[a[p],a[j]]=[a[j],a[p]]
+    ;[order[p],order[j]]=[order[j],order[p]]
+    for(let i=j+1;i<n;i++){
+      const f=a[i][j]/=a[j][j]
+      for(let k=j+1;k<n;k++)a[i][k]-=f*a[j][k]
+    }
+  }
+  function solve(q){
+    const r=order.map(i=>q[i])
+    for(let i=0;i<n;i++)for(let j=0;j<i;j++)r[i]-=a[i][j]*r[j]
+    for(let i=n-1;i>=0;i--){
+      for(let j=i+1;j<n;j++)r[i]-=a[i][j]*r[j]
+      r[i]/=a[i][i]
+    }
+    return r
+  }
+  let x=Array(n).fill(0),y=x.slice()
+  x[68]=1;x[72]=x[76]=-.5;y[72]=Math.sqrt(3)*hand/2;y[76]=-y[72]
+  for(let k=0;k<8;k++){
+    x=solve(x);y=solve(y)
+    const norm=Math.hypot(...x,...y)
+    x=x.map(v=>v/norm);y=y.map(v=>v/norm)
+  }
+  return vortexCache={x,y}
+}
+class Engine{
+  constructor(o={}){
+    if(!o||typeof o!=='object'||Array.isArray(o)||Object.keys(o).some(k=>!Object.hasOwn(defaults,k)))throw Error('Invalid configuration')
+    const c=this.config={...defaults,...o}
+    if(c.mode==='return'&&!Object.hasOwn(o,'seed'))c.seed='corner'
+    if(!['fine','coarse','return'].includes(c.mode)||![1,2,5,17].includes(c.count))throw Error('Unknown geometry')
+    if(!preparations[c.mode].includes(c.seed)||['hidden','bbp','whirl','reverseWhirl','tile102','tile230'].includes(c.seed)&&(c.bias||c.phase)||c.seed==='bridge'&&(c.count!==2||c.bias||c.phase))throw Error('Incompatible initial state')
+    for(const [key,min,max] of [['g',0,2],['omega',0,3],['kappa',0,3],['bias',-.5,.5],['phase',-180,180]])
+      if(!Number.isFinite(c[key])||c[key]<min||c[key]>max)throw Error('Invalid '+key)
+    if(!['resolved','uniform'].includes(c.interface))throw Error('Invalid interface')
+    if(c.mode==='return')c.count=1
+    if(c.mode!=='fine')c.interface='uniform'
+    if(c.mode!=='fine')c.omega=c.g=0
+    this.local=topology(c.mode)
+    this.stride=this.local.nodes.length
+    this.cells=cluster(c.count,c.port)
+    this.length=this.stride*c.count
+    this.pairs=[]
+    this.x=new Float64Array(this.length);this.y=new Float64Array(this.length)
+    this.time=0
+    this.build()
+    this.prepare()
+    this.reference=this.measure()
+    if(!Number.isFinite(this.reference.energy))throw Error('Preparation exceeds capacity')
+    this.initial=this.snapshot()
+  }
+  // Positive overlap before multiplication by -kappa. Rows and columns
+  // follow local.ports[0][i].flat() and local.ports[1][i].flat().
+  portWeights(i=this.config.port){
+    if(!D.includes(i)||this.config.mode==='return')throw Error('Invalid port')
+    const {nodes,ports}=this.local
+    if(this.config.mode==='coarse')return W.map(row=>row.map(w=>w/9))
+    if(this.config.interface==='uniform')return W.flatMap(row=>D.map(()=>row.flatMap(w=>D.map(()=>w/36))))
+    const section=ports[0][i].flat().map(k=>sectionBounds(nodes[k],i))
+    return section.map(a=>section.map(b=>overlap(a,b)))
+  }
+  build(){
+    const {config:c,local:L,stride:n,length:m}=this
+    const rows=Array.from({length:m},()=>new Map())
+    function add(i,j,v){
+      rows[i].set(j,(rows[i].get(j)||0)+v)
+      if(i!==j)rows[j].set(i,(rows[j].get(i)||0)+v)
+    }
+    for(let t=0;t<m;t+=n){
+      for(const [i,j,v] of L.edges)add(t+i,t+j,v)
+      for(const [i,j] of L.pairs)this.pairs.push([t+i,t+j])
+      if(c.omega)for(let i=0;i<128;i++)for(let j=i;j<(i|15)+1;j++)
+        add(t+i,t+j,c.omega*((i===j?2:0)-1/16-((i>>2)===(j>>2)?.25:0)))
+    }
+    this.interfaces=[]
+    const kernels=[]
+    for(const [a,b,i] of this.cells.bonds){
+      const links=[],weights=kernels[i]??=this.portWeights(i)
+      const p=L.ports[0][i].flat(),q=L.ports[1][i].flat()
+      for(let j=0;j<p.length;j++)for(let k=0;k<q.length;k++)if(weights[j][k]){
+        const x=a*n+p[j],y=b*n+q[k],v=-c.kappa*weights[j][k]
+        add(x,y,v);links.push([x,y,v])
+      }
+      this.interfaces.push(links)
+    }
+    const index=[],value=[],ptr=[0]
+    this.maxRow=0
+    for(const row of rows){
+      let total=0
+      for(const [j,v] of row)if(v){index.push(j);value.push(v);total+=Math.abs(v)}
+      this.maxRow=Math.max(this.maxRow,total);ptr.push(index.length)
+    }
+    this.H={ptr:Int32Array.from(ptr),j:Int32Array.from(index),v:Float64Array.from(value)}
+    this.scratch=Array.from({length:6},()=>new Float64Array(m))
+  }
+  prepare(){
+    const {x,y,config:c}=this
+    if(c.mode==='return'){
+      if(c.seed==='vortex')for(let i=0;i<4;i++){x[7+i]=S[i][0]/Math.sqrt(8);y[7+i]=S[i][1]/Math.sqrt(8)}
+      else if(c.seed==='core')x[1]=1
+      else if(c.seed==='origin')x[0]=1
+      else x[7]=1
+      return
+    }
+    const w=c.mode==='fine'?64:16,n=w/16
+    if(c.seed==='whirl'||c.seed==='reverseWhirl'){
+      const v=vortexPair()
+      x.set(v.x);y.set(c.seed==='whirl'?v.y:v.y.map(q=>-q))
+    }else if(c.seed==='tile102')x[116]=1
+    else if(c.seed==='tile230')x[91]=1
+    else if(c.seed==='axis'||c.seed==='helix'){
+      if(c.seed==='axis')x.set(foldedLift([1,0,0,0]))
+      else{
+        x.set(foldedLift([0,1,-.5,-.5].map(t=>t/Math.sqrt(3))))
+        y.set(foldedLift([0,0,.5,-.5]))
+      }
+      for(let i=0;i<128;i++){
+        const {f,c:j,side}=this.local.nodes[i]
+        if(f!==0)continue
+        const p=c.phase*Math.PI/180,re=x[i]+(side&&j===0?c.bias:0),im=y[i]
+        x[i]=Math.cos(p)*re-Math.sin(p)*im
+        y[i]=Math.sin(p)*re+Math.cos(p)*im
+      }
+    }else if(c.seed==='hidden'){
+      const p=hiddenPair(),scale=Math.sqrt(dot(p.x,p.x)+dot(p.y,p.y))
+      x.set(p.x.map(a=>a/scale));y.set(p.y.map(a=>a/scale))
+    }else if(c.seed==='bridge'){
+      // Unit-norm difference of the centre and one corner on the outgoing base.
+      const base=this.local.ports[0][c.port][3]
+      x[base[c.port]]=Math.SQRT1_2
+      x[base[c.port^1]]=-Math.SQRT1_2
+    }else if(c.seed==='origin')x[w*2]=1
+    else if(c.seed==='beam'){x.set([.5,.5,.5,.5],2*w)}
+    else for(let i=0;i<2*w;i++){
+      const {side,f,c:j,u,chi}=this.local.nodes[i]
+      let re=0,im=0
+      if(c.seed==='pulse')re=side*[0,1,0,-1][f^j]/Math.sqrt(n)
+      if(c.seed==='vortex'&&side&&j!==f){
+        const t=D.filter(k=>k!==j).indexOf(f)*2*Math.PI/3
+        re=Math.cos(t)/Math.sqrt(3*n);im=Math.sin(t)/Math.sqrt(3*n)
+      }
+      // Prepared 1, 5 and 2 eigenmodes. The evolution and current operator are unchanged.
+      if(c.seed==='bbp'){
+        re=side?0:2*chi/Math.sqrt(48*18)
+        if(f===j)im=(side?4:-4)*(u===f?3:1)/Math.sqrt(96*18)
+      }
+      if(c.seed==='transfer'&&side)re=.5*chi
+      if(c.seed==='opposite')re=(side?-1:1)*.5*chi
+      if(c.seed==='tile'&&i===w+Math.floor(w/16)*1+(n===4?2:0))re=.75
+      if(side&&f===0&&j===0)re+=c.bias
+      let p=f===0?c.phase*Math.PI/180:0
+      x[i]=Math.cos(p)*re-Math.sin(p)*im
+      y[i]=Math.sin(p)*re+Math.cos(p)*im
+    }
+    if(!dot(x,x)&&!dot(y,y))throw Error('Select a compatible preparation')
+  }
+  multiply(a,b,r,s){
+    const {ptr,j,v}=this.H
+    for(let i=0;i<this.length;i++){
+      let p=0,q=0
+      for(let k=ptr[i];k<ptr[i+1];k++){p+=v[k]*a[j[k]];q+=v[k]*b[j[k]]}
+      r[i]=p;s[i]=q
+    }
+  }
+  // Evaluate the degree 17 exponential by Horner recurrence.
+  linear(dt){
+    const {x,y}=this
+    let [a,b,r,s]=this.scratch
+    a.set(x);b.set(y)
+    for(let k=17;k>=1;k--){
+      this.multiply(a,b,r,s)
+      const f=dt/k
+      for(let i=0;i<x.length;i++){
+        const v=r[i]
+        r[i]=x[i]+f*s[i];s[i]=y[i]-f*v
+      }
+      const p=a,q=b
+      a=r;b=s;r=p;s=q
+    }
+    x.set(a);y.set(b)
+  }
+  pairKick(dt){
+    if(!this.config.g)return
+    const {x,y}=this
+    for(const [i,j] of this.pairs){
+      let r=Math.sqrt((val(x,y,i)+val(x,y,j))/2)
+      if(r>=1)throw Error('Capacity reached. Reduce the initial amplitude.')
+      const angle=this.config.g*dt*r/(1-r),a=Math.cos(angle),b=Math.sin(angle)
+      for(const k of [i,j]){const prev=x[k];x[k]=a*prev+b*y[k];y[k]=a*y[k]-b*prev}
+    }
+  }
+  // Reject a trial before evaluating a singular force. Only accepted
+  // high-order endpoints are copied to x,y. No norm or energy projection.
+  trial(h,tol2){
+    const {x,y,kx,ky,pairs,length:n}=this
+    const [a,b]=this.scratch
+    for(let k=0;k<=13;k++){
+      a.set(x);b.set(y)
+      for(const [j,w] of rk[k]){
+        const u=kx[j],v=ky[j],f=h*w
+        for(let i=0;i<n;i++){a[i]+=f*u[i];b[i]+=f*v[i]}
+      }
+      const r=kx[k],s=ky[k]
+      if(k<13){
+        this.multiply(b,a,r,s)
+        for(let i=0;i<n;i++)s[i]=-s[i]
+      }
+      for(let p=0;p<pairs.length;p++){
+        const i=pairs[p][0],j=pairs[p][1]
+        const rho=Math.sqrt((val(a,b,i)+val(a,b,j))/2)
+        if(!(rho<1))return Infinity
+        const f=this.config.g*rho/(1-rho)
+        if(Math.abs(h)*f>.6)return Infinity
+        if(k<13){
+          r[i]+=f*b[i];r[j]+=f*b[j]
+          s[i]-=f*a[i];s[j]-=f*a[j]
+        }
+      }
+    }
+    let err=0
+    for(let i=0;i<n;i++){
+      const dx=kx[0][i]+kx[10][i]-kx[11][i]-kx[12][i]
+      const dy=ky[0][i]+ky[10][i]-ky[11][i]-ky[12][i]
+      err+=dx*dx+dy*dy
+    }
+    const ratio=err*(h*41/840)**2/tol2
+    if(ratio<=1){x.set(a);y.set(b)}
+    return ratio
+  }
+  step(dt){
+    if(!Number.isFinite(dt)||Math.abs(dt)>1000||!Number.isFinite(this.time+dt)||(dt&&this.time+dt===this.time))throw Error('Invalid duration')
+    if(!dt)return
+    const {x,y,length:n}=this
+    if(!this.config.g){
+      const steps=Math.ceil(Math.abs(dt)*this.maxRow/.8)
+      for(let i=0;i<steps;i++)this.linear(dt/steps)
+    }else{
+      if(!this.kx){
+        this.kx=Array.from({length:13},()=>new Float64Array(n))
+        this.ky=Array.from({length:13},()=>new Float64Array(n))
+      }
+      const [,,,,bx,by]=this.scratch
+      bx.set(x);by.set(y)
+      const tol2=Math.max(Number.MIN_VALUE,(dot(x,x)+dot(y,y))*(2e-13)**2)
+      const cap=Math.min(.8/this.maxRow,1/120)
+      let left=Math.abs(dt),h=Math.min(left,cap),budget=Math.ceil(512+left*1200)
+      try{
+        while(left>0){
+          if(--budget<0||left-h===left)throw Error('Capacity or accuracy limit. Reduce the initial amplitude.')
+          const ratio=this.trial(Math.sign(dt)*h,tol2)
+          if(ratio<=1)left-=h
+          const scale=Number.isFinite(ratio)?Math.max(.2,.9*ratio**(-1/16)):.25
+          h=Math.min(left,cap,h*Math.min(3,scale))
+        }
+      }catch(e){x.set(bx);y.set(by);throw e}
+    }
+    this.time+=dt
+  }
+  weight(i,l){
+    const {ptr,j,v}=this.H
+    for(let k=ptr[i];k<ptr[i+1];k++)if(j[k]===l)return v[k]
+    return 0
+  }
+  current(i,j,w=this.weight(i,j)){return -2*w*(this.x[i]*this.y[j]-this.y[i]*this.x[j])}
+  ring(cell,side,face){
+    if(this.stride!==132&&this.stride!==134)return null
+    const offset=cell*this.stride+side*64,mask=face*21
+    return loop.reduce((s,k,i)=>s+this.current(offset+(k^mask),offset+(loop[(i+1)%12]^mask)),0)
+  }
+  measure(){
+    const {x,y,stride:n}=this
+    const [a,b]=this.scratch
+    this.multiply(x,y,a,b)
+    let energy=dot(x,a)+dot(y,b),maxR=0,signed=0
+    const power=[0,0,0],cells=this.cells.sites.map(()=>0)
+    for(let start=0;start<x.length;start+=n){
+      const sr=[0,0],si=[0,0]
+      for(let j=0;j<n;j++){
+        const {side,chi}=this.local.nodes[j],k=start+j,v=val(x,y,k)
+        cells[start/n]+=v
+        power[side<0?2:side]+=v
+        if(chi){sr[side]+=chi*x[k];si[side]+=chi*y[k]}
+      }
+      signed+=(dot(sr,sr)+dot(si,si))/24
+    }
+    for(const [i,j] of this.pairs){
+      let r=Math.sqrt((val(x,y,i)+val(x,y,j))/2)
+      maxR=Math.max(maxR,r)
+      if(this.config.g){
+        const barrier=r<.001?r**3*(1/3+r*(1/4+r*(1/5+r*(1/6+r/7)))):-Math.log1p(-r)-r-r*r/2
+        energy+=4*this.config.g*barrier
+      }
+    }
+    const flux=this.interfaces.map(links=>links.reduce((t,[i,j,w])=>t+this.current(i,j,w),0))
+    return {time:this.time,norm:power[0]+power[1]+power[2],energy,power,cells,flux,maxR,signed}
+  }
+  snapshot(){return {version:2,config:{...this.config},time:this.time,x:Array.from(this.x),y:Array.from(this.y)}}
+  static from(data){
+    if(!data||![1,2].includes(data.version)||!data.config||typeof data.config!=='object'||Array.isArray(data.config)||!Number.isFinite(data.time)||data.time+.01===data.time)throw Error('Unrecognized snapshot')
+    const c={...data.config}
+    if(data.version===1){
+      c.interface='uniform';c.port=0
+      if(c.mode==='return'&&c.seed==='pulse')c.seed='corner'
+    }else if(!Object.hasOwn(c,'interface')||!Object.hasOwn(c,'port'))throw Error('Missing interface or port')
+    const e=new Engine(c)
+    for(const k of ['x','y']){
+      if(!Array.isArray(data[k])||data[k].length!==e.length)throw Error('Invalid state vector')
+      for(const a of data[k])if(!Number.isFinite(a)||Math.abs(a)>=1e4)throw Error('Invalid state vector')
+      e[k].set(data[k])
+    }
+    e.time=data.time;e.reference=e.measure()
+    if(!e.reference.norm||!Number.isFinite(e.reference.energy))throw Error('State outside model domain')
+    e.initial=e.snapshot()
+    return e
+  }
+}
+  // Compute the entire eigenspace. No current or target vector enters elimination.
+  function basis5(){
+    const e=new Engine(),n=e.length
+    const a=Array.from({length:n},(_,i)=>Float64Array.from({length:n},(_,j)=>e.weight(i,j)-(i===j?5:0)))
+    const pivots=[],free=[]
+    for(let j=0;j<n;j++){
+      const r=pivots.length
+      let best=r
+      for(let i=r+1;i<n;i++)if(Math.abs(a[i][j])>Math.abs(a[best][j]))best=i
+      if(Math.abs(a[best][j])<1e-9){free.push(j);continue}
+      const row=a[best],pivot=row[j]
+      a[best]=a[r];a[r]=row
+      for(let k=j;k<n;k++)row[k]/=pivot
+      for(let i=0;i<n;i++)if(i!==r){
+        const f=a[i][j]
+        for(let k=j;k<n;k++)a[i][k]-=f*row[k]
+      }
+      pivots.push(j)
+    }
+    if(free.length!==6)throw Error('Unexpected eigenspace dimension')
+    const basis=[]
+    for(const j of free){
+      const u=new Float64Array(n)
+      u[j]=1
+      pivots.forEach((col,i)=>u[col]=-a[i][j])
+      for(const v of basis){
+        const d=dot(v,u)
+        for(let i=0;i<n;i++)u[i]-=d*v[i]
+      }
+      const scale=Math.sqrt(dot(u,u))
+      basis.push(u.map(x=>x/scale))
+    }
+    return basis
+  }
+  function hiddenPair(){
+    const v=basis5()
+    const column=j=>Float64Array.from({length:132},(_,i)=>v.reduce((s,u)=>s+u[i]*u[j],0))
+    return {x:column(70),y:column(67)} // B012 and B003
+  }
+return {Engine,foldedLift,basis5,hiddenPair,D,S,tips,core,triangle,topology,cluster,read64,walsh,plus,times,avg,dot,val,loop}
+})()
+if(typeof module!=='undefined')module.exports=GFD
+
+</script>
+<script>
+/* Exact sampled parent evolution for a linear GFD cell or open pair.
+   Each matrix is generated once from basis impulses, independently of the trial. */
+const Memory=(()=>{
+  'use strict'
+  const {Engine,dot}=typeof module==='undefined'?GFD:require('./engine')
+  const complex=n=>({x:new Float64Array(n),y:new Float64Array(n)})
+  const norm=z=>dot(z.x,z.x)+dot(z.y,z.y)
+  function project(z,remove=false){
+    const p=complex(z.x.length/132*36)
+    for(const k of ['x','y']){
+      const a=z[k],b=p[k]
+      for(let i=0,j=0;i<a.length;j++){
+        if(i%132<128){
+          const v=(a[i]+a[i+1]+a[i+2]+a[i+3])/2
+          b[j]=v
+          if(remove)for(let l=0;l<4;l++)a[i+l]-=v/2
+          i+=4
+        }else{
+          b[j]=a[i]
+          if(remove)a[i]=0
+          i++
+        }
+      }
+    }
+    return p
+  }
+  // Accumulate a complex matrix-vector product, columns stored consecutively.
+  function accumulate(next,m,v){
+    const n=next.x.length
+    for(let j=0,k=0;j<v.x.length;j++){
+      const a=v.x[j],b=v.y[j]
+      for(let i=0;i<n;i++,k++){
+        next.x[i]+=m.x[k]*a-m.y[k]*b
+        next.y[i]+=m.y[k]*a+m.x[k]*b
+      }
+    }
+  }
+  function kernel(cfg={},steps=60,dt=.05,recover=false){
+    const e=new Engine(cfg)
+    if(e.stride!==132||e.config.g||e.config.count>2||!Number.isInteger(steps)||steps<1||
+       steps>240||!Number.isFinite(dt)||dt<=0||dt>.25)throw Error('Require a linear refined cell or pair, 1–240 steps and 0 < dt ≤ 0.25')
+    const n=e.config.count*36
+    // Optional child readout for zero initial detail. A separate invariant
+    // hidden initial condition can be superposed without changing p.
+    const detail=recover?Array.from({length:steps},()=>complex(n*e.length)):null
+    function propagate(col){
+      const result=[]
+      for(let l=0;l<steps;l++){
+        e.step(dt)
+        result.push(project(e,true)) // retain only Q U z as the next impulse
+        if(detail&&col!==undefined){
+          detail[l].x.set(e.x,col*e.length)
+          detail[l].y.set(e.y,col*e.length)
+        }
+      }
+      return result
+    }
+    const matrices=Array.from({length:steps},()=>complex(n*n))
+    for(let j=0;j<n;j++){
+      e.x.fill(0);e.y.fill(0);e.time=0
+      const base=Math.floor(j/36)*132,local=j%36
+      if(local<32)e.x.fill(.5,base+4*local,base+4*local+4)
+      else e.x[base+96+local]=1
+      propagate(j).forEach((col,l)=>{
+        matrices[l].x.set(col.x,j*n)
+        matrices[l].y.set(col.y,j*n)
+      })
+    }
+    function prepare(z){
+      if(![z.x,z.y].every(a=>a?.length===e.length&&a.every(Number.isFinite)))throw Error('Invalid initial field')
+      e.x.set(z.x);e.y.set(z.y);e.time=0
+      const p=project(e,true)
+      return {p,drive:norm(e)>0?propagate():null}
+    }
+    // Only parent amplitudes and the independently specified initial drive enter.
+    function solve({p,drive},lags=steps-1){
+      if(!Number.isInteger(lags)||lags<0||lags>=steps)throw Error('Invalid memory length')
+      const history=[p]
+      for(let t=0;t<steps;t++){
+        const next=complex(n)
+        if(drive){next.x.set(drive[t].x);next.y.set(drive[t].y)}
+        for(let l=0;l<=Math.min(t,lags);l++){
+          accumulate(next,matrices[l],history[t-l])
+        }
+        history.push(next)
+      }
+      return history
+    }
+    function forcedDetail(history,t){
+      if(!detail||!Number.isInteger(t)||t<0||t>steps||t>=history.length)throw Error('Unavailable detail response')
+      const out=complex(e.length)
+      for(let l=0;l<t;l++)accumulate(out,detail[l],history[t-l-1])
+      return out
+    }
+    return {matrices,prepare,solve,dt,steps,forcedDetail}
+  }
+  function error(a,b){
+    let s=0
+    for(let i=0;i<a.x.length;i++)s+=(a.x[i]-b.x[i])**2+(a.y[i]-b.y[i])**2
+    return Math.sqrt(s)
+  }
+  function trial(signed){
+    const seed=signed?'opposite':'pulse',cfg={count:2,interface:'resolved'}
+    const k=kernel(cfg),e=new Engine({...cfg,seed})
+    const scale=Math.sqrt(norm(e))
+    for(const v of [e.x,e.y])for(let i=0;i<v.length;i++)v[i]/=scale
+    const input=k.prepare(e),exact=k.solve(input),short=k.solve(input,5)
+    const other=signed?k.solve({...input,drive:null}):null
+    const coarse=new Engine({count:2,mode:'coarse',seed:'origin'})
+    coarse.x.set(input.p.x);coarse.y.set(input.p.y)
+    const x=[],rows=[[],[],[],[]]
+    const power=z=>100*(dot(z.x.subarray(36),z.x.subarray(36))+dot(z.y.subarray(36),z.y.subarray(36)))
+    let err=0,cut=0,miss=0
+    for(let t=0;t<=k.steps;t++){
+      if(t){e.step(k.dt);coarse.step(k.dt)}
+      const ref=project(e),baseline=signed?other[t]:coarse
+      x.push(t*k.dt)
+      ;[ref,exact[t],short[t],baseline].forEach((v,i)=>rows[i].push(power(v)))
+      err=Math.max(err,error(ref,exact[t]))
+      cut=Math.max(cut,error(ref,short[t]))
+      miss=Math.max(miss,error(ref,baseline))
+    }
+    if(!(err<1e-10&&cut>1e-4&&miss>1e-4))throw Error('Memory comparison failed')
+    const names=['Direct projection','Full history','5 lags',signed?'No initial detail':'Parent alone']
+    return {x,xlabel:'Model time',ylabel:'Receiving parent power (%)',
+      series:names.map((name,i)=>({name,values:rows[i]})),
+      stats:[['Full error',err.toExponential(2)],['5 lags error',cut.toFixed(5)],[signed?'No detail error':'Parent error',miss.toFixed(5)]],
+      setup:'Two cells, port 0, resolved links, unit norm, κ = 1, g = ω = 0. Every 0.05 time units, compare all 72 complex parent coordinates. Cards show peak vector errors. '+(signed?'Start with the opposite signed Pascal shell.':'Start with uniform-child TetB contrast.'),
+      finding:signed?'Every initial parent amplitude vanishes. The hidden signed pattern feeds the receiver through the resolved port. Removing the initial detail term gives identically zero.':'The history prediction coincides with direct projection. Keeping just five previous lags or evolving the parent Hamiltonian alone changes the answer.',
+      limit:'Only the retained part of the receiver is plotted. Full history uses a kernel computed from the fine operator. Dropping old lags need not preserve energy or stability.'}
+  }
+  return {kernel,project,norm,error,memory:[
+    {label:'Pair · predict from parent history',run:()=>trial(false)},
+    {label:'Pair · signed child input',run:()=>trial(true)}
+  ]}
+})()
+if(typeof module!=='undefined')module.exports=Memory
+
+</script>
+<script>
+/* Degenerate circulation and an independent Pascal/I Ching construction of χ. */
+const Circulation=(()=>{
+  'use strict'
+  const {Engine,dot,basis5,hiddenPair:pair}=typeof module==='undefined'?GFD:require('./engine')
+  const {norm,project}=typeof module==='undefined'?Memory:require('./memory')
+  function launch(e,p,phase=1){
+    e.x.fill(0);e.y.fill(0)
+    const scale=Math.sqrt(dot(p.x,p.x)+phase**2*dot(p.y,p.y))
+    e.x.set(p.x.map(v=>v/scale));e.y.set(p.y.map(v=>phase*v/scale))
+    e.reference=e.measure()
+    return e
+  }
+  function circulationRun(linked){
+    const p=pair(),x=[],dt=.1
+    const config=linked?[{count:2},{count:2,interface:'uniform'},{}]:[{},{},{}]
+    const trials=config.map((cfg,i)=>launch(new Engine(cfg),p,linked?1:[1,-1,0][i]))
+    const names=linked?['Resolved pair','Uniform pair','Isolated']:['+ quarter turn','− quarter turn','Real column']
+    const series=names.map(name=>({name,values:[]}))
+    let drift=0,visible=0,received=0
+    for(let k=0;k<=120;k++){
+      x.push(k*dt)
+      trials.forEach((e,i)=>{
+        if(k)e.step(dt)
+        const j=e.ring(0,1,0)
+        series[i].values.push(j)
+        if(!linked||i!==0)drift=Math.max(drift,Math.abs(j-(linked ? .1 : [.1,-.1,0][i])))
+        if(i===0){
+          visible=Math.max(visible,norm(project(e)))
+          if(linked)received=Math.max(received,e.measure().cells[1])
+        }
+      })
+    }
+    if(!(drift<1e-10&&(linked?received>1e-6:visible<1e-20)))throw Error('Circulation check failed')
+    return {x,xlabel:'Model time',ylabel:'TetB TIME loop current · cell 0',series,
+      stats:linked?[['Peak received',(100*received).toFixed(3)+'%'],['Peak parent power',(100*visible).toFixed(3)+'%'],['Control error',drift.toExponential(2)]]:
+        [['Constant current','± 1/10'],['Parent power',visible.toExponential(1)],['Current error',drift.toExponential(2)]],
+      setup:'Project B012 and B003 onto the isolated energy-5 eigenspace. Combine in quadrature and normalize. Unit hopping, g = ω = 0. '+(linked?'Attach an empty neighbor on port 0.':'Reverse the phase or keep only the first real column.'),
+      finding:linked?'The resolved port transmits a pattern that uniform averaging blocks. Coupling to the second cell changes the original current.':'A stationary density carries persistent current even though all parent amplitudes vanish. Conjugation reverses the sign. A real mode gives zero.',
+      limit:'The phase orientation is prepared. This is an oriented sum of twelve internal edge currents. It is neither a net outward flux nor evidence of spontaneous handedness.'}
+  }
+  function pascal(){
+    const triangle=[[1]]
+    for(let i=1;i<=7;i++){
+      const row=triangle[i-1]
+      triangle.push(Array.from({length:i+1},(_,j)=>(row[j-1]||0)+(row[j]||0)))
+    }
+    const rows=[]
+    for(let a=0;a<8;a++)for(let b=0;b<8;b++){
+      const word=[2,1,0].map(i=>2*(a>>i&1)+(b>>i&1))
+      const [c,u,k]=word,f=c^u^k
+      const hits=[a,7-a].reduce((s,i)=>s+[b,7-b].reduce((r,j)=>r+(triangle[i][j]&1),0),0)
+      const exponents=[0,0,0,0]
+      word.forEach((d,j)=>exponents[d]+=4>>j)
+      let left=7,weight=1
+      for(const e of exponents){weight*=triangle[left][e];left-=e}
+      let sign=hits===1?1:0
+      const order=[...word,f]
+      for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(order[i]>order[j])sign*=-1
+      const bits=(a*8+b).toString(2).padStart(6,'0')
+      rows.push({bits,word:word.join(''),tile:16*f+4*c+u,hits,weight,sign})
+    }
+    return rows
+  }
+  function atlas(){
+    const rows=pascal(),x=[0,1,2,3,4,5,6]
+    const series=['All addresses','One odd hit','Two hits','Three hits'].map((name,i)=>({name,
+      values:x.map(k=>rows.filter(r=>(!i||r.hits===i)&&r.bits.split('1').length-1===k).length)}))
+    const e=new Engine({seed:'opposite'})
+    if(rows.some(r=>r.sign!==2*e.x[r.tile]||(r.weight===105)!==(r.hits===1)))throw Error('Atlas mismatch')
+    return {x,xlabel:'Solid lines',ylabel:'Number of addresses',series,
+      stats:[['Trigram pairs','8 × 8'],['Max coefficient','105'],['Signed addresses','24']],
+      setup:'Read each six-line pattern bottom first. Pair lower and upper bits to make three base-four digits. Count odd entries at the four reflected locations of the Chinese Pascal triangle through row 7.',
+      finding:'All addresses reproduce row 6. The 24 with one odd hit also maximize the multinomial coefficient. Alternating their signs gives a state with zero parent amplitudes.',
+      limit:'The triangle identifies support. Permutation parity supplies the signs. The row counts alone determine no field Hamiltonian or clock.',atlas:rows}
+  }
+  return {basis5,pair,launch,pascal,circulation:[
+    {label:'Hidden stationary current',run:()=>circulationRun(false)},
+    {label:'Opening the second cube',run:()=>circulationRun(true)}],
+    register:[{label:'Six lines and the Yang Hui triangle',run:atlas}]}
+})()
+if(typeof module!=='undefined')module.exports=Circulation
+
+</script>
+<script>
+/* Joint register, octahedral paths and measured chamber signals. */
+const CoreLab=(()=>{
+  'use strict'
+  const {Engine,S}=typeof module==='undefined'?GFD:require('./engine')
+  const {pascal}=typeof module==='undefined'?Circulation:require('./circulation')
+  function routes(){
+    const rows=pascal(),paths=[]
+    const vertices=Array.from({length:8},()=>[0,0,0])
+    ;[4,2,1].forEach((a,i)=>{
+      vertices[a]=S[0].map((x,j)=>(x+S[i+1][j])/2)
+      vertices[7-a]=vertices[a].map(x=>-x)
+    })
+    // Complementing either trigram preserves permutation parity.
+    for(let i=0;i<64;i++){
+      const [u,v]=[i>>3,i&7].map(a=>vertices[a].map(Math.abs))
+      const cross=u.reduce((s,x,j)=>s+x*(v[(j+1)%3]-v[(j+2)%3]),0)
+      if(rows[i].sign!==-cross)throw Error('Core incidence failed')
+    }
+    for(let mask=0;mask<64;mask++){
+      const path=[1,2,3,4,5,6].filter(x=>mask>>(x-1)&1)
+      if(path.length!==4||path.filter(x=>[1,2,4].includes(x)).length!==2)continue
+      const edges=path.slice(1).map((b,i)=>rows[8*path[i]+b])
+      if(!edges[0].sign||!edges.every(r=>r.sign===edges[0].sign))continue
+      const taps=Array(8).fill(0)
+      edges.forEach((r,i)=>{taps[path[i]-1]+=4>>i;taps[path[i+1]-1]-=4>>i})
+      // Evaluate p(-1+i) in integer pairs.
+      let x=0,y=0
+      for(let i=7;i>=0;i--)[x,y]=[taps[i]-x-y,x-y]
+      paths.push({path,edges,taps,far:[x,y]})
+    }
+    return paths
+  }
+  function selected(){
+    const hits=routes().filter(r=>r.far.every(x=>!x))
+    if(hits.length!==1)throw Error('Indeterminate path')
+    return hits[0]
+  }
+  function contrast(e){
+    let d=0
+    for(let i=0;i<128;i++)d+=(i<64?1:-1)*(e.x[i]**2+e.y[i]**2)
+    return d
+  }
+  function sample(e,d0){
+    return Math.SQRT2*(2*(e.ring(0,0,0)-e.ring(0,1,0))+contrast(e)-d0)/d0
+  }
+  function detector(){
+    const replay={mode:'fine',count:1,seed:'bbp'},taps=selected().taps
+    const trials=[new Engine(replay),new Engine({...replay,g:1}),new Engine({...replay,count:2})]
+    const d0=trials.map(contrast),x=[],series=['One cell','Contact g=1','Linked cell','Path target'].map(name=>({name,values:[]}))
+    let error=0,shift=0
+    for(let n=0;n<=16;n++){
+      x.push(n)
+      const target=taps[n%8]*2**((n%8)/2)
+      series[3].values.push(target)
+      trials.forEach((e,i)=>{
+        if(n)e.step(Math.PI/4)
+        const t=sample(e,d0[i])
+        series[i].values.push(t)
+        if(!i)error=Math.max(error,Math.abs(t-target))
+        else shift=Math.max(shift,Math.abs(t-target))
+      })
+    }
+    if(!(error<1e-8&&shift>.1))throw Error('Detector check failed')
+    return {replay,x,xlabel:'Sample n · Δt = π/4',ylabel:'Unattenuated signal',series,
+      stats:[['Path',selected().path.join(' → ')],['Max error',error.toExponential(1)],['Peak change',shift.toFixed(3)]],
+      setup:'Prepare the three modes in cell 0. Read twice the TIME loop difference plus the change in chamber imbalance. Multiply by √2 divided by initial imbalance. Compare with the path weights scaled by √2 to the slot power, starting at power zero.',
+      finding:'The isolated linear trace repeats every eight samples and overlaps the path target. Contact feedback and a resolved neighbor change the trace.',
+      limit:'The launch, detector, π/4 sample interval and conversion to the BBP series are specified. The cell does not lose 15/16 of its power each turn.'}
+  }
+  function polarity(){
+    const x=[0,1,2,3],h=1e-5
+    const series=routes().map(({path,edges})=>{
+      const e=new Engine()
+      e.x.fill(0);e.y.fill(0)
+      for(const r of edges)e.x[r.tile]=e.x[64+r.tile]=1/Math.sqrt(6)
+      e.reference=e.measure()
+      e.step(h)
+      return {name:path.join(' → '),values:x.map(f=>e.ring(0,0,f)/h)}
+    })
+    return {x,xlabel:'Face · TIME = 0',ylabel:'Initial loop slope · chamber A',series,
+      stats:[['Signed edges','24'],['Balanced paths','2'],['TIME slopes','−1 / +1']],
+      setup:'From trigrams 1 to 6 choose four in increasing order, two from each tetrahedron. Require the same nonzero Pascal sign on each step. Place equal real amplitudes on the three records in both chambers. Measure J(0.00001) / 0.00001.',
+      finding:'Two paths survive. Their TIME currents start in opposite directions even with equal excitation. Both paths leave face 1 initially quiet.',
+      limit:'These are separate preparations. Reversing the orientation of the loop reverses both signs. The test gives no probability of selecting a path.'}
+  }
+  function seriesRead(){
+    const x=Array.from({length:12},(_,i)=>i+1)
+    const series=routes().map(({path,taps})=>{
+      let sum=0
+      return {name:path.join(' → '),values:x.map(k=>sum+=taps.reduce((q,b,j)=>q+b/(8*(k-1)+j+1),0)*16**(1-k))}
+    })
+    return {x,xlabel:'Completed blocks',ylabel:'Series partial sum',series,
+      stats:[['Selected',selected().path.join('')],...series.map(s=>[s.name,s.values.at(-1).toFixed(9)])],
+      setup:'Assign 4, 2, 1 units to the three directed steps. Accumulate outgoing minus incoming flow in each slot j. Sum each weight divided by 8k+j and scaled by 16⁻ᵏ from k = 0.',
+      finding:'Only 1456 cancels at −1+i. Its series integrates to π. Moving the middle two slots changes the sum even though the net flow remains zero.',
+      limit:'The binary order, assignment of flows and period-eight series rule are choices. The unmarked octahedron admits both paths.'}
+  }
+  return {routes,selected,contrast,sample,octa:[
+    {label:'Three modes and eight samples',run:detector},
+    {label:'Mirrored I Ching paths',run:polarity},
+    {label:'From path flow to π',run:seriesRead}]}
+})()
+if(typeof module!=='undefined')module.exports=CoreLab
+
+</script>
+<script>
+/* Independent event sampler and certified digit read. No supplied period or digits. */
+const CoreClock=(()=>{
+  'use strict'
+  const {Engine,S}=typeof module==='undefined'?GFD:require('./engine')
+  const lab=typeof module==='undefined'?CoreLab:require('./core_lab')
+  function velocity(e){
+    // Real diagonal contact terms cancel in the power derivative.
+    const [hx,hy]=e.scratch
+    e.multiply(e.x,e.y,hx,hy)
+    let sum=0
+    for(let j=0;j<128;j++)sum+=(j<64?2:-2)*(e.x[j]*hy[j]-e.y[j]*hx[j])
+    return sum
+  }
+  function events(ratio=4,g=0,h=.08,count=17){
+    if(![3,4,5].includes(ratio)||![0,1].includes(g)||!(h>=.01&&h<=.1)||!Number.isInteger(count)||count<2||count>40)throw Error('Invalid scan')
+    const e=new Engine({seed:'bbp',g}),scale=Math.sqrt(18/(2+ratio*ratio))
+    for(let j=0;j<e.length;j++){e.x[j]*=scale;e.y[j]*=scale*ratio/4}
+    e.reference=e.measure()
+    const initial=lab.contrast(e),samples=[]
+    function record(){
+      samples.push({time:e.time,d:lab.contrast(e),signal:lab.sample(e,initial),velocity:velocity(e)})
+    }
+    record()
+    e.step(h)
+    for(let step=0;step<5000&&samples.length<count;step++){
+      const sign=Math.sign(velocity(e)),x=e.x.slice(),y=e.y.slice(),t=e.time
+      function advance(dt){e.x.set(x);e.y.set(y);e.time=t;e.step(dt)}
+      e.step(h)
+      if(!sign||sign*velocity(e)>0)continue
+      let lo=0,hi=h
+      for(let k=0;k<40;k++){
+        const mid=(hi+lo)/2
+        advance(mid)
+        if(sign*velocity(e)>0)lo=mid
+        else hi=mid
+      }
+      advance((hi+lo)/2);record()
+      e.step(h)
+    }
+    if(samples.length<count)throw Error('Missing extremum')
+    return samples
+  }
+  function discount(samples){
+    let lo=0,hi=1
+    const p=q=>samples.slice(0,8).reduceRight((a,v)=>v.signal+q*a,0)
+    if(samples.length<8||p(0)<=0||p(1)>=0)throw Error('Unbracketed closure')
+    for(let j=0;j<54;j++){
+      const q=(lo+hi)/2
+      if(p(q)>0)lo=q
+      else hi=q
+    }
+    return (lo+hi)/2
+  }
+  function modPow16(n,m){
+    let a=16n,r=1n
+    while(n>0){
+      if(n%2)r=r*a%m
+      a=a*a%m;n=Math.floor(n/2)
+    }
+    return r%m
+  }
+  // Return digits after skipping offset hex places. Bound both truncation
+  // and the omitted tail before applying the final mask, including negatives.
+  function hex(offset=0,length=12){
+    if(!Number.isInteger(offset)||offset<0||offset>100000||
+       !Number.isInteger(length)||length<1||length>512)throw Error('Invalid digit range')
+    const b=lab.selected().taps,guard=80n,bits=BigInt(length*4)
+    const scale=1n<<(bits+guard),tail=length+24
+    let center=0n,error=0n
+    for(let k=0;k<=offset+tail;k++)for(let j=1;j<=8;j++){
+      if(!b[j-1])continue
+      const m=BigInt(k*8+j)
+      const num=k<=offset?modPow16(offset-k,m):1n
+      const den=k<=offset?m:m<<BigInt(4*(k-offset))
+      center+=BigInt(b[j-1])*scale*num/den
+      error++
+    }
+    const weight=BigInt(b.reduce((s,w)=>s+Math.abs(w),0))
+    error+=1n+scale*weight/(15n<<BigInt(4*tail))
+    const low=(center-error)>>guard
+    if(low!==(center+error)>>guard)throw Error('Uncertain last digit')
+    return (low&((1n<<bits)-1n)).toString(16).padStart(length,'0').toUpperCase()
+  }
+  function walk(){
+    // The leading series block and tail bound give 3 < integral < 4.
+    const bits=Array.from(hex(0,384),c=>parseInt(c,16).toString(2).padStart(4,'0')).join('')
+    const first=Array(64).fill(0),steps=[]
+    let a=3,size=0
+    for(let i=0;i<bits.length&&size<64;i+=3){
+      const digit=parseInt(bits.slice(i,i+3),2),b=(a+digit)%8
+      if(!first[8*a+b]){first[8*a+b]=steps.length+1;size++}
+      steps.push({a,b,digit,size})
+      a=b
+    }
+    return {first,steps}
+  }
+  function chain(ports,routing='resolved'){
+    if(!Array.isArray(ports)||ports.length!==3||ports.some((p,j)=>!Number.isInteger(p)||p<0||p>3||p===ports[j-1]))
+      throw Error('Expected three ports without backtracking')
+    // Research-only cluster. Rebuild the sparse solver on four sites without
+    // changing the lab snapshot format or the list of replayable geometries.
+    const e=new Engine({seed:'transfer',interface:routing})
+    const [a,b,c]=ports,sites=[[0,0,0]]
+    ports.forEach((p,i)=>sites.push(sites[i].map((x,k)=>x+(i===1?-1:1)*S[p][k])))
+    e.cells={sites,bonds:[[0,1,a],[2,1,b],[2,3,c]]}
+    e.length=4*e.stride;e.pairs=[]
+    e.x=new Float64Array(e.length);e.y=new Float64Array(e.length)
+    e.build();e.prepare()
+    const norm=Math.sqrt(e.measure().norm)
+    for(let j=0;j<e.length;j++)e.x[j]/=norm
+    const samples=[]
+    for(let i=0;i<=160;i++){
+      if(i)e.step(.05)
+      let x=0,y=0
+      for(let f=0;f<4;f++)for(let u=0;u<4;u++){
+        const k=3*e.stride+20*f+u,w=(u===f?3:1)/Math.sqrt(96)
+        x+=w*(e.x[k]-e.x[k+64])
+        y+=w*(e.y[k]-e.y[k+64])
+      }
+      samples.push({x,y})
+    }
+    if(Math.abs(e.measure().norm-1)>1e-10)throw Error('Chain norm drift')
+    return samples
+  }
+  return {events,discount,hex,walk,chain}
+})()
+if(typeof module!=='undefined')module.exports=CoreClock
+
+</script>
+<script>
+/* Event measurements in the existing resolved GFD solver. This module does
+   not load target digits or use the BBP preset as a clock. */
+const NativeFlow=(()=>{
+  'use strict'
+  const {Engine}=typeof module==='undefined'?GFD:require('./engine')
+  const {pascal}=typeof module==='undefined'?Circulation:require('./circulation')
+  const rows=pascal(),indices=Array.from({length:8},(_,i)=>i)
+  const sign=rows.map(v=>v.sign)
+  const table=indices.map(a=>indices.map(d=>sign[8*a+((a+d)%8)]))
+  const sum=a=>a.reduce((s,x)=>s+x,0)
+  const dot=(a,b)=>sum(a.map((x,k)=>x*b[k]))
+  function shell(){
+    // Verify the two-column reduction against every slot, including origins.
+    const e=new Engine({seed:'transfer'})
+    const b=e.x.slice(),a=new Float64Array(e.length)
+    a.set(b.subarray(64,128))
+    const [ha,hb]=e.scratch
+    e.multiply(a,b,ha,hb)
+    const j=a.findIndex(x=>x!==0)
+    const diagonal=ha[j]/a[j],coupling=hb[j]/a[j]
+    if(j<0||!coupling||b.some((x,k)=>ha[k]!==diagonal*a[k]+coupling*x||
+      hb[k]!==coupling*a[k]+diagonal*x))throw Error('Signed shell is not closed')
+    if(rows.some(r=>2*b[64+r.tile]!==r.sign))throw Error('Pascal mismatch')
+    return {diagonal,coupling,rate:2*Math.abs(coupling)}
+  }
+  // On the verified reduction the normalized imbalance obeys D''=-D
+  // in scaled time. Locate the first positive zero of its velocity by
+  // fixed-point Taylor recurrence. All arithmetic in the bracket is integer.
+  function root(count){
+    if(!Number.isSafeInteger(count)||count<1||count>512)throw Error('Use 1–512 octal places')
+    const mode=shell(),places=3*count
+    for(let guard=40;guard<=160;guard+=40){
+      const bits=BigInt(places+guard),S=1n<<bits
+      function velocity(x){
+        const square=x*x
+        let t=x,y=x
+        for(let j=1n;;j++){
+          t=(t*square)/((2n*j)*(2n*j+1n)<<2n*bits)
+          y+=j%2n?-t:t
+          if(!t){
+            // From term 2 onward, each factor is at most 16/20.
+            // Each floored term loses <5 units, omitted tail included.
+            const err=5n*(j+1n)
+            return y>err?1:y< -err?-1:0
+          }
+        }
+      }
+      let lo=2n*S,hi=4n*S
+      if(velocity(lo)!==1||velocity(hi)!==-1)throw Error('Unbracketed crossing')
+      const shift=BigInt(guard)
+      while((lo>>shift)!==(hi>>shift)){
+        const mid=(lo+hi)>>1n
+        const side=velocity(mid)
+        if(!side)break
+        if(side===1)lo=mid
+        else hi=mid
+      }
+      if((lo>>shift)===(hi>>shift)){
+        const oct=(lo>>shift).toString(8)
+        return {...mode,integer:Number(oct[0]),digits:oct.slice(1),
+          lower:String(lo),upper:String(hi),bits:Number(bits)}
+      }
+    }
+    throw Error('No common certified prefix at this precision')
+  }
+  function decode(clock){
+    const seen=new Set(),lights=new Set([clock.integer]),cycles=[]
+    let a=clock.integer
+    const steps=[...clock.digits].map((c,j)=>{
+      const digit=Number(c),b=(a+digit)%8,idx=8*a+b
+      seen.add(idx);lights.add(b)
+      if(lights.size===8){cycles.push(j+1);lights.clear()}
+      const step={n:j+1,digit,a,b,size:seen.size,word:rows[idx].word,sign:sign[idx]}
+      a=b
+      return step
+    })
+    return {steps,cycles,closure:steps.find(q=>q.size===64)?.n??null}
+  }
+  function inspect(g){
+    // x is top, y middle, z bottom. Difference between top-bit effects
+    // when the bottom bit changes at fixed middle-bit value.
+    const delta=[0,2].map(i=>-g[i]+g[i+1]+g[i+4]-g[i+5])
+    const xy=g[3]-g[2]-g[1]+g[0],yz=g[6]-g[4]-g[2]+g[0]
+    return {delta,xy,yz,weights:table.map(row=>dot(row,g))}
+  }
+  function measure(e){
+    const p=new Array(64),g=Array(8).fill(0)
+    let difference=0
+    for(let i=0;i<64;i++){
+      const k=rows[i].tile,u=e.x[k]**2+e.y[k]**2,v=e.x[k+64]**2+e.y[k+64]**2
+      difference+=u-v
+      p[i]=u+v
+      g[((i&7)-(i>>3)+8)%8]+=p[i]
+    }
+    const total=sum(g)
+    if(total<1e-14)throw Error('No tile power in the observed cell')
+    for(let d=0;d<8;d++)g[d]/=total
+    const peak=Math.max(...p),leaders=rows.flatMap((r,i)=>peak-p[i]<1e-9*total?[i]:[])
+    return {time:e.time,D:difference/e.reference.norm,tileFraction:total/e.reference.norm,
+      g,...inspect(g),leaders,peak:peak/total,
+      current:e.ring(0,0,0)-e.ring(0,1,0)}
+  }
+  function projection(e,derivative=false){
+    // Overlap with the two real signed Pascal columns on the source cell.
+    // Signed pairs have equal density-dependent diagonal shifts.
+    const [hx,hy]=e.scratch
+    if(derivative){
+      e.multiply(e.x,e.y,hx,hy)
+      if(e.config.g)for(const [i,j] of e.pairs){
+        if(i>=128)continue
+        const r=Math.sqrt((e.x[i]**2+e.y[i]**2+e.x[j]**2+e.y[j]**2)/2)
+        const shift=e.config.g*r/(1-r)
+        for(const k of [i,j]){hx[k]+=shift*e.x[k];hy[k]+=shift*e.y[k]}
+      }
+    }
+    const terms=[0,64].map(start=>{
+      let x=0,y=0,u=0,v=0
+      for(const r of rows)if(r.sign){
+        const j=start+r.tile
+        x+=r.sign*e.x[j];y+=r.sign*e.y[j]
+        if(derivative){u+=r.sign*hx[j];v+=r.sign*hy[j]}
+      }
+      return [(x*x+y*y)/24,2*(x*v-y*u)/24]
+    })
+    return {power:terms[0][0]+terms[1][0],D:terms[0][0]-terms[1][0],velocity:terms[0][1]-terms[1][1]}
+  }
+  function speed(e){
+    const [hx,hy]=e.scratch
+    e.multiply(e.x,e.y,hx,hy)
+    let v=0
+    for(let i=0;i<128;i++)v+=(i<64?2:-2)*(e.x[i]*hy[i]-e.y[i]*hx[i])
+    return v/e.reference.norm
+  }
+  // Scan without prescribed event spacing. Reuse the left state for refinement.
+  function events(config={},count=9,h=.05,read="total"){
+    if(!Number.isInteger(count)||count<2||count>64||h<.005||h>.1||!Number.isFinite(h))throw Error('Invalid event search')
+    const e=new Engine({seed:'transfer',...config})
+    if(e.stride!==132)throw Error('Use resolved cells')
+    if(!['total','signed'].includes(read))throw Error('Unknown detector')
+    const out=[],s0=projection(e).power
+    if(read==='signed'&&s0<1e-12)throw Error('No initial signed power')
+    const velocity=()=>read==='signed'?projection(e,true).velocity/s0:speed(e)
+    function record(){
+      const v=measure(e),q=projection(e)
+      out.push({...v,signedPower:q.power/e.reference.norm,signal:read==='signed'?q.D/s0:v.D})
+    }
+    if(Math.abs(velocity())<1e-13)record()
+    let previous=velocity()
+    for(let step=0;step<Math.ceil(count*3/h)&&out.length<count;step++){
+      const x=e.x.slice(),y=e.y.slice(),t=e.time
+      e.step(h)
+      const next=velocity()
+      if(Math.abs(previous)>1e-11&&previous*next<=0){
+        const rightX=e.x.slice(),rightY=e.y.slice(),rightT=e.time
+        let lo=0,hi=h
+        for(let j=0;j<40;j++){
+          const m=(lo+hi)/2
+          e.x.set(x);e.y.set(y);e.time=t;e.step(m)
+          if(velocity()*previous>0)lo=m
+          else hi=m
+        }
+        record()
+        e.x.set(rightX);e.y.set(rightY);e.time=rightT
+      }
+      previous=next
+    }
+    if(out.length<count)throw Error('Too few resolved extrema in the observation window')
+    return out
+  }
+  return {shell,root,decode,table,measure,events,inspect,projection}
+})()
+if(typeof module!=='undefined')module.exports=NativeFlow
+
+</script>
+<script>
+/* Event and occupancy data shared by the notebook, numerical checks and exports. */
+const NativeTrial=(()=>{
+  'use strict'
+  const node=typeof module!=='undefined'
+  const {Engine}=node?require('./engine'):GFD
+  const {pascal}=node?require('./circulation'):Circulation
+  const flow=node?require('./native_flow'):NativeFlow
+  const atlas=pascal()
+  function experiment(config,h=.05){
+    const e=new Engine(config),q0=flow.projection(e).power,has=q0>1e-12
+    const record=[]
+    for(let i=0;i<=160;i++){
+      if(i)e.step(.04)
+      const p=flow.projection(e)
+      record.push({t:e.time,whole:flow.measure(e).D,mode:has?p.D/q0:null,power:p.power/e.reference.norm})
+    }
+    const total=flow.events(config,9,h)
+    const signed=has?flow.events(config,9,h,'signed'):null
+    return {record,total,signed,share:q0/e.reference.norm}
+  }
+  function reference(){
+    const clock=flow.root(336),path=flow.decode(clock)
+    if(!path.closure)throw Error('Incomplete register')
+    const steps=path.steps.slice(0,path.closure)
+    const tick=flow.events({seed:'transfer'},2,.04)[1].time
+    return {clock,steps,tick}
+  }
+  function score(config,ref){
+    // The state evolves unobserved during each step. No target enters step().
+    const e=new Engine(config),ticks=[]
+    for(let j=0;j<ref.steps.length;j++){
+      e.step(ref.tick)
+      const powers=atlas.map(({tile:k})=>(e.x[k]**2+e.y[k]**2+e.x[k+64]**2+e.y[k+64]**2)/e.reference.norm)
+      const peak=Math.max(...powers),leaders=powers.filter(v=>peak-v<=1e-9).length
+      const target=ref.steps[j],idx=8*target.a+target.b
+      ticks.push({...target,powers,peak,leaders,onTarget:powers[idx],isLeader:peak-powers[idx]<=1e-9})
+    }
+    return {ticks,mean:ticks.reduce((s,v)=>s+v.onTarget,0)/ticks.length,
+      wins:ticks.filter(t=>t.isLeader&&t.leaders===1).length,tied:ticks.filter(t=>t.isLeader&&t.leaders>1).length}
+  }
+  return {experiment,reference,score}
+})()
+if(typeof module!=='undefined')module.exports=NativeTrial
+
+</script>
+<script>
+;(()=>{
+  'use strict'
+  const $=id=>document.getElementById(id),put=(id,t)=>{$(id).textContent=t}
+  const pct=x=>(100*x).toFixed(2)+'%',address=Circulation.pascal()
+  const cases={
+    tile:[{seed:'tile'},'Word 123 overlaps the signed shell. Its filtered oscillation keeps constant amplitude while the whole cell develops a more complex signal.'],
+    transfer:[{seed:'transfer'},'The signed launch lies entirely inside the two-mode system. The curves overlap. Each extremum exchanges all power between the chambers.'],
+    pulse:[{seed:'pulse'},'This launch has zero initial signed overlap. In the isolated linear cell it stays zero, so this detector supplies no clock.'],
+    tileContact:[{seed:'tile',g:1},'Contact mixes the signed component with other modes. Both its share and its timing can now change.'],
+    contact:[{seed:'transfer',g:1},'The fully signed launch still transfers completely, but the contact changes the interval between peaks.'],
+    pair:[{seed:'transfer',count:2,port:1},'A resolved neighbour at port 1 lets power leave the first cell. These two signals observe only the source cell.']
+  }
+  let run,ref,result
+  function render(){
+    const [cfg,note]=cases[$('case').value]
+    run=NativeTrial.experiment(cfg)
+    put('about',note)
+    put('totalPeak',run.total[1].time.toFixed(6))
+    put('signedPeak',run.signed?run.signed[1].time.toFixed(6):'None')
+    put('share',pct(run.share))
+    let svg='<g fill="#4d6770" font-size="13">'
+    for(const x of [-1,0,1]){
+      const y=112-94*x
+      svg+='<path stroke="#c5d4cd" d="M30 '+y+'H503"/><text x="23" y="'+(y+5)+'" text-anchor="end">'+x+'</text>'
+    }
+    for(let t=0;t<7;t++)svg+='<text x="'+(30+73*t)+'" y="232" text-anchor="middle">'+t+'</text>'
+    for(const key of run.signed?['whole','mode']:['whole']){
+      svg+='<polyline fill="none" stroke-width="'+(key==='whole'?3:2.5)+'" stroke="'+(key==='whole'?'#7b8da3':'#087468')+'" points="'+run.record.map(r=>(30+73*r.t)+','+(112-94*r[key])).join(' ')+'"/>'
+    }
+    $('wave').innerHTML=svg+'</g>'
+    interactions()
+  }
+  function interactions(){
+    const i=+$('event').value,v=run.total[i]
+    put('eventLabel',(i?'Extremum '+i:'Launch')+' · t = '+v.time.toFixed(5))
+    $('ledger').innerHTML=v.g.map((x,d)=>'<b>'+d.toString(2).padStart(3,'0')+'</b>').join('')+
+      v.g.map(x=>'<span style="background:rgba(8,104,94,'+(.04+.5*x/Math.max(...v.g))+')">'+(100*x).toFixed(1)+'</span>').join('')
+    const diff=[v.xy,v.yz,...v.delta],max=Math.max(.01,...diff.map(Math.abs)),scale=117/max
+    const names=['Top + middle','Middle + bottom','Outer · middle 0','Outer · middle 1']
+    let s='<g font-size="15" fill="#314e57"><path d="M277 7 V210" stroke="#9aaba8"/>'
+    diff.forEach((x,k)=>{
+      const y=17+49*k
+      s+='<text x="0" y="'+(y+19)+'">'+names[k]+'</text><rect x="'+(277+scale*Math.min(0,x))+'" y="'+y+'" width="'+(Math.abs(x)*scale)+'" height="27" rx="3" fill="'+(k<2?'#147467':'#ad491f')+'"/><text text-anchor="end" x="477" y="'+(y+19)+'">'+(Math.abs(x)<1e-7?'0.0000':x.toFixed(4))+'</text>'
+    })
+    $('mixed').innerHTML=s+'</g>'
+    const residual=Math.hypot(...v.delta)
+    put('outcome',residual<1e-9?'Both outside differences vanish here to numerical precision. One sample cannot establish an interaction law.':'An adjacent-only read requires both orange values to vanish. Their combined magnitude here is '+residual.toFixed(5)+'.')
+  }
+  $('case').onchange=render;$('event').oninput=interactions;render()
+  function view(n){
+    n=Math.max(1,Math.min(result.ticks.length,n))
+    $('tick').value=n
+    const r=result.ticks[n-1]
+    put('tickLabel','Tick '+n+' · '+r.size+' distinct pairs')
+    put('reading',r.a+' + '+r.digit+' → '+r.b+' (mod 8) · word '+r.word)
+    put('target',pct(r.onTarget));put('peak',pct(r.peak));put('ties',r.leaders)
+    const labels=Array.from({length:8},(_,i)=>'<span>'+i+'</span>')
+    let html='<span></span>'+labels.join('')
+    r.powers.forEach((p,i)=>{
+      if(i%8===0)html+=labels[i>>3]
+      const intensity=Math.sqrt(p/r.peak)
+      const cls=(r.peak-p<=1e-9?'peak ':'')+(i===8*r.a+r.b?'target':'')
+      html+='<span title="'+pct(p)+'" class="'+cls+'" style="background:rgba(5,97,85,'+(.04+.93*intensity)+');color:'+(intensity>.59?'white':'#153540')+'">'+address[i].word+'</span>'
+    })
+    $('heat').innerHTML=html
+  }
+  function launch(){
+    result=NativeTrial.score({seed:$('launch').value},ref)
+    put('score','Over '+result.ticks.length+' ticks, average target power is '+pct(result.mean)+'. The target is the unique strongest pair '+result.wins+' times and shares the peak '+result.tied+' times.')
+    view(+$('tick').value)
+  }
+  $('launch').onchange=launch
+  $('tick').oninput=()=>view(+$('tick').value)
+  $('prev').onclick=()=>view(+$('tick').value-1)
+  $('next').onclick=()=>view(+$('tick').value+1)
+  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>view(+b.dataset.n))
+  setTimeout(()=>{
+    ref=NativeTrial.reference()
+    const c=ref.clock
+    put('digits',c.integer+'.'+c.digits.slice(0,48)+'…  (base 8)')
+    put('precision','Rate '+c.rate+' · measured T ≈ '+ref.tick.toFixed(9)+'. The first 332 octal places require 996 fractional bits of data. The exact model calculation uses extra precision.')
+    const check=CoreClock.walk().steps
+    const matches=ref.steps.filter((s,j)=>s.a===check[j]?.a&&s.b===check[j]?.b&&s.digit===check[j]?.digit).length
+    put('check','Independent BBP verification · '+matches+' of '+check.length+' transitions agree. A single measured interval at ordinary precision cannot supply that many digits.')
+    $('tick').max=ref.steps.length;launch()
+    $('trajectory').hidden=false
+  },10)
+})()
+
+</script>
+</html>

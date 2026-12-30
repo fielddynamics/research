@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD 12 · Circulation on the TIME face</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091722;color:#eaf4f3;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1180px;width:93%;margin:auto;padding:24px 0 48px}
+header,.row,label,.keys,.buttons{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+header,small,.caption{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#7ae7d5}
+header{border-bottom:1px solid #34505b;padding-bottom:16px}h1,h2{font:normal 54px/1.07 Georgia,serif;letter-spacing:-.03em;margin:22px 0 12px}h2{font-size:29px;margin-top:10px}p{color:#b1c5d0;margin:7px 0 14px}.intro{max-width:890px;font-size:17px}
+button,select{border:1px solid #48717b;background:#183747;color:#f7fcfc;cursor:pointer;border-radius:6px;padding:9px 14px;font:inherit}button:hover,select:hover{border-color:#83f1db}button[aria-pressed=true],.primary{background:#86ebd6;color:#0c2c30;border-color:#86ebd6}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:21px 0 14px}input{width:100%;accent-color:#80edd8;margin:14px 0;cursor:pointer}output{color:#a6f7e5}
+.stage,.lower{display:grid;gap:18px;grid-template-columns:1.18fr 1fr}
+section,aside{padding:23px;background:#112635;border:1px solid #294653;border-radius:12px;min-width:0}section.face{background:radial-gradient(circle at 50% 55%,#163441,#0b1d2a 70%);padding:16px}
+.keys{justify-content:center;text-align:center;font-size:13px;color:#cbd9de}.keys b{margin-right:3px}.mint{color:#78f1d8}.coral{color:#ff996b}.dim{color:#93aebe}
+canvas{width:100%;display:block;max-height:500px;aspect-ratio:600/490}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:19px 0 14px;padding:16px 0;border-block:1px solid #2d4e60}.metrics b{display:block;font:500 clamp(20px,2.1vw,30px)/1.3 ui-monospace,monospace;letter-spacing:-.05em}small{font-size:11px}
+#bonds{display:flex;align-items:stretch;gap:4px;height:80px;margin-top:14px;background:linear-gradient(transparent 49%,#6e8c99 49%,#6e8c99 51%,transparent 51%)}
+#bonds span{flex:1;position:relative}#bonds i{width:100%;position:absolute;border-radius:2px}#bonds em{position:absolute;top:80px;width:100%;text-align:center;font-size:11px;color:#97b3c1}
+.buttons{justify-content:flex-start;margin:12px 0 17px}.buttons button{font-size:14px}
+#detail{min-height:76px;margin-top:29px}.lower{grid-template-columns:1fr 1fr;margin-top:18px}
+label{font-weight:550}table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0}th,td{text-align:right;padding:9px 3px;border-bottom:1px solid #365361}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:#8faebd}
+aside p,.lower p{font-size:15px}.end{font-size:14px;color:#92aebd;margin-top:19px}strong{color:#ebf8fa}
+@media(max-width:880px){.stage,.lower{grid-template-columns:1fr}canvas{max-width:590px;margin:auto}h1{font-size:40px}section,aside{padding:18px}button{font-size:14px;padding:8px}#detail{min-height:0}header{font-size:10px}.metrics b{font-size:19px}.keys{font-size:12px;gap:6px}small{letter-spacing:0;font-size:10px}main{padding-top:14px}.intro{font-size:15px}table{font-size:13px}}
+</style></head><body><main>
+<header><span>GFD &nbsp; / &nbsp; Field lab 12</span><span>16 subchannels × 4 faces</span></header>
+<h1>Circulation on the TIME face</h1>
+<p class="intro">Follow the twelve bonds around the centre of TetB. A prepared vortex persists. A pulse on one real tile can also bring every current into alignment for a short time.</p>
+<nav aria-label="Field preparation">
+<button data-seed="whirl" aria-pressed="true">Vortex +</button><button data-seed="reverseWhirl">Vortex −</button>
+<button data-seed="tile102">One tile · 102</button><button data-seed="tile230">One tile · 230</button><button data-seed="transfer">Signed exchange</button>
+</nav>
+<div class="stage">
+<section class="face"><div class="row"><small>TetB &nbsp; / &nbsp; Face 0</small><small id="state"></small></div>
+<canvas id="face" width="1200" height="980" aria-label="16 triangular tiles with phase hands and directed bond currents"></canvas>
+<div class="keys"><span><b class="mint">●</b> Forward</span><span><b class="coral">●</b> Reverse</span><span>◷ Phase</span><span>Shading ∝ amplitude</span></div>
+</section>
+<aside><small id="case"></small><h2 id="heading"></h2>
+<p id="summary"></p>
+<div class="metrics"><div><small>Winding</small><b id="wind"></b></div><div><small>Forward</small><b id="forward"></b></div><div><small>Loop sum</small><b id="current"></b></div></div>
+<label for="time">Model time <output id="tv"></output></label><input type="range" min="0" max="10" value="0" step=".001" id="time">
+<div class="buttons"><button class="primary" id="play">Pause</button><button id="start">Start at zero</button><button id="event">Show event</button><select aria-label="Playback speed" id="speed"><option value="0.04">Slow</option><option value="0.35" selected>Normal</option><option value="1">Fast</option></select></div>
+<small>Current by bond &nbsp;·&nbsp; relative scale</small><div id="bonds"></div>
+<p id="detail"></p>
+</aside></div>
+<div class="lower">
+<section><small>01 &nbsp; / &nbsp; Chamber exchange</small><h2>What does the receiver prefer?</h2>
+<p>Mix the two signed Pascal modes. The isolated meter rewards large fluctuations. The second cell measures actual power across a resolved port.</p>
+<label for="p">Odd mode share <output id="pv"></output></label><input type="range" id="p" min="0" max="100" value="50">
+<table><tbody id="meter"></tbody></table>
+<p id="meterNote"></p>
+</section>
+<section><small>02 &nbsp; / &nbsp; Optional contact</small><h2>Two local response curves</h2>
+<p>Read the phase shift and the stiffness of opposite signed chambers. Invert the research formulas for μ independently of the launch amplitude.</p>
+<label for="amp">Tile amplitude <output id="av"></output></label><input type="range" id="amp" min="5" max="75" value="60">
+<table><thead><tr><th>Observable</th><th>Measured x</th><th>Inferred μ</th></tr></thead><tbody id="response"></tbody></table>
+<p id="curv"></p><p>These inputs are local frequency measurements. A gravitational interpretation would require a relation to acceleration.</p>
+</section>
+<section><small>03 &nbsp; / &nbsp; Periodic lattice</small><h2>Which sources reach long range?</h2>
+<label for="law">Interface <select id="law"><option value="resolved">Resolved</option><option value="uniform">Uniform</option></select></label>
+<table><thead><tr><th>Source</th><th>Field</th><th>Intensity</th></tr></thead><tbody id="pole"></tbody></table>
+<p id="edge"></p><p>Numbers are the coefficients of the inverse squared momentum response at the band edge. A field source and an intensity source are separate assumptions.</p>
+</section>
+<section><small>04 &nbsp; / &nbsp; Open cluster</small><h2>Does one constant fit?</h2>
+<p>A weak probe samples a unit source at a neighbouring origin. The trial coupling is the induced axial acceleration times distance squared, divided by source power. Positive points towards the source.</p>
+<button id="probe">Run 17-cell test</button><p id="wait" role="status"></p>
+<table hidden id="gt"><thead><tr><th>Time</th><th>In phase</th><th>Quarter turn</th></tr></thead><tbody id="trial"></tbody></table>
+<p>Contact strength g = 1. The lattice has no calibration to SI mass, distance or time. This experiment tests a candidate readout for G.</p>
+</section>
+</div>
+<p class="end">The TIME view uses one isolated linear cell with 132 complex amplitudes. Brightness shows relative amplitude across this face. Dots illustrate bond direction, with speed scaled within each frame. The phase winding uses principal increments in the native real hopping convention. A node or ambiguous half-turn leaves it undefined. All computations run locally.</p>
+</main>
+<script src="engine.js"></script><script src="memory.js"></script><script src="circulation.js"></script><script src="action.js"></script><script src="mass.js"></script><script src="probe.js"></script><script src="gravity_pole.js"></script><script src="selection.js"></script><script src="vortex_view.js"></script>
+</body></html>

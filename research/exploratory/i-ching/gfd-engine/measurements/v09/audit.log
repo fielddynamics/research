@@ -1,0 +1,49 @@
+=== seven_read ===
+PASS exact 7 x 8 coordinates, TIME-silent weight sums (0, None, 5/2, 9/2, 3/4, 15/4, -5/4)
+PASS six routes span the closed child space, kernel [1, -1, -1, 1, 1, -1]
+PASS 1456 gives pure pi, 1236 gives a mixed constant
+PASS all eight slot sums independently within 1e-80
+=== octal_traffic ===
+PASS six signed Walsh coefficients and 16 disjoint modular decoder coefficients
+plus admissible [2, 4, 6, 5, 4, 5, 6, 4] signed [0, 4, 4, 2, 4, 2, 4, 4]
+signed minor 4
+PASS plus rank 5 one-step labels 7 stream states 8
+xor admissible [2, 4, 8, 4, 4, 8, 4, 2] signed [0, 4, 4, 4, 4, 4, 4, 0]
+PASS xor rank 2 one-step labels 4 stream states 4
+plus histogram [43, 48, 35, 37, 45, 47, 40, 37] all-start signed read [0, 21, 1, 5, -6, -16, -5, 0]
+original single-start signed total 8
+reverse single-start signed total 17
+sorted single-start signed total 3
+xor histogram [43, 48, 35, 37, 45, 47, 40, 37] all-start signed read [0, 0, 6, -6, -6, 6, 0, 0]
+original single-start signed total 0
+reverse single-start signed total 0
+sorted single-start signed total 0
+=== chain_phase ===
+PASS S4 covariance of all pair generators and endpoint projections
+PASS inaccessible power 9/13, corrected E5 norm squared 13/4, exact averaged detector
+orientation +1 t 33.511988 relative residual 0.096635 C2/S5 -0.4636-4.3345i S1/S5 919.2193+1279.7566i modal power fraction 0.990247
+orientation -1 t 57.779633 relative residual 0.034301 C2/S5 0.1149-3.8482i S1/S5 -56.6976+93.6633i modal power fraction 0.076232
+=== port_read ===
+PASS 1 entrances, reachable dimension 126 S5 lost 9/13 peak averaged error 1.1546319456101628e-14
+PASS 2 entrances, reachable dimension 130 S5 lost 3/8 peak averaged error 2.2648549702353193e-14
+PASS 3 entrances, reachable dimension 132 S5 lost 0 peak averaged error 6.661338147750939e-15
+PASS 4 entrances, reachable dimension 132 S5 lost 0 peak averaged error 6.661338147750939e-15
+=== exposure ===
+PASS 36 live chains, reference t = 6.05 all-time max residual 6.048254640604146e-18
+PASS weighted raw complex read, max residual 5.3455455357960257e-17
+PASS six route columns, adjacent interactions select ['1456', '2465'] increasing 1456
+PASS symmetric digit weights have relative error at least sqrt(15/22)
+PASS no nonzero proportional read among the first 332 digit histogram prefixes
+=== orbit_engine ===
+PASS 22 orbit directions, seven oriented planes, four shell planes, two shared-read null directions
+PASS cumulative parent ranks, chamber sign 1 [1, 2, 3, 4, 5, 5]
+PASS cumulative parent ranks, chamber sign -1 [1, 2, 3, 4, 5, 6]
+PASS live parent power at t=1, even contrast, odd contrast, folded column and signed mode [8.60616858e-02 2.27879196e-01 7.75515502e-33 1.43417546e-33]
+=== vertex_read ===
+PASS cube current lifting, BBP path coordinates [0, -1, 4, 1, -5, 1]
+PASS 6 observed engine traces, |reference| at t=4 0.0009859571688417244 max complex recovery error 1.4217791915866692e-15
+PASS 1456 and 1456 + one third of the alternating column are indistinguishable in vertex weights and endpoint magnitude
+PASS column times [311, 172, 219, 192, 141, 209, 159, 332] rank five at step 209, known support False
+PASS column times [0, 99, 52, 82, 116, 209, 74, 332] rank five at step 209, known support True
+Signed synthesis of 4b at 209 [1, 3, 4, 5, 6] [5, -6, 5, 3, 6]
+PASS the first-visit sign sum cancels at coverage

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD · Recursive relay</title>
+<style>
+:root{--ink:#13333a;--mint:#76e2c1;--teal:#087569;--orange:#ffb06c;--paper:#fffef7;--line:#c4cec4}*{box-sizing:border-box}
+body{margin:0;background:#f5f3e9;color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+main{max-width:1190px;padding:24px;margin:auto}
+header,.row,.buttons{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #a9bbb0;padding-bottom:17px}
+header,small,.label{font:600 11px/1.45 ui-monospace,monospace;color:var(--teal);letter-spacing:.11em;text-transform:uppercase}
+h1,h2,h3{font:normal 33px/1.09 Georgia,serif;letter-spacing:-.035em;margin:9px 0 14px}
+h1{font-size:clamp(37px,5vw,65px);margin:26px 0 12px}h3{font-size:27px}
+p{margin:8px 0 16px;color:#466067}.lead{font-size:18px;max-width:875px;margin-bottom:23px}
+.grid,.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.split{grid-template-columns:1fr 1fr}
+article,section{background:var(--paper);padding:24px;border:1px solid var(--line);border-radius:16px;min-width:0}
+.dark{background:#102f38;border-color:#102f38;color:#f3f7ee}
+.dark small,.dark .label{color:var(--mint)}.dark p{color:#c3d9d8}
+button,select{background:#f7f7ef;border:1px solid #9ab5ac;border-radius:7px;cursor:pointer;font:600 14px system-ui;padding:9px 13px;color:var(--ink)}
+button:hover,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.dark button{background:transparent;color:#fff;border-color:#658b91}
+.buttons{justify-content:flex-start;gap:7px}label{font-size:14px;font-weight:600}
+output{font:600 15px ui-monospace,monospace;color:var(--teal)}
+input{accent-color:var(--teal);width:100%;margin:8px 0 18px}
+.num{font:normal 23px/1.6 ui-monospace,monospace;letter-spacing:-.045em}small{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;border-top:1px solid #91aaa785;padding-top:14px;margin-top:15px}
+.caption{font-size:14px;margin-bottom:0}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.key span:before{content:"";border-top:3px solid var(--mint);display:inline-block;width:17px;margin:0 6px 4px 0}
+.key span+span:before{border-color:var(--orange);border-top-style:dashed}
+svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.box{background:#e9f1e7;border-radius:10px;padding:15px 16px;margin:18px 0 0}.box p{font-size:14px;margin:0}
+table{border-collapse:collapse;text-align:right;width:100%;margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #cbd5cc;padding:9px 4px}th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;color:var(--teal);font-weight:600}details{margin:12px 0}
+footer{margin:22px 0;color:#53696d;font-size:13px}
+@media(max-width:840px){main{padding:18px 14px}.split,.grid{grid-template-columns:1fr}article,section{padding:18px}h2{font-size:28px}.lead{font-size:16px}.num{font-size:18px}header{font-size:10px}.key{font-size:12px;gap:9px}button,select{padding:8px;font-size:13px}#atlas button{font-size:12px}th,td{font-size:12px;padding:7px 2px}small{font-size:10px}}
+.grid{grid-template-columns:1.16fr 1fr}.dark{background:#102d37}.dark button:hover,.dark button[aria-pressed=true]{background:#76e2c1;color:#102d37;border-color:#76e2c1}
+#atlas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:15px 0}
+#atlas button{font:600 15px/1.4 ui-monospace,monospace;padding:8px 3px}#atlas span{display:block;font-size:12px;font-weight:400}
+#atlas .miss{border-color:#c04a27;box-shadow:inset 0 -3px #c04a27}
+#atlas button[aria-pressed=true]{outline:2px solid #164344;outline-offset:1px}
+#diagram,#plot,#wheel{font-family:ui-monospace,monospace}
+.row strong{font-weight:500;font-size:17px}#wheel{max-width:310px;margin:auto}
+#time{margin:16px 0}h2{margin-top:14px}#play{min-width:76px}
+#score{font-size:24px}.dark .num{color:#fff}.stats small{letter-spacing:.04em}
+section{margin:16px 0}.notes{display:grid;grid-template-columns:1fr 1fr;gap:13px 32px}.notes p{margin-bottom:6px}
+@media(max-width:840px){.grid,.notes{grid-template-columns:1fr}.dark .stats{gap:4px}article,section{padding:15px}#atlas button{font-size:14px}#atlas span{font-size:11px}.num{font-size:16px}.buttons{gap:5px}}
+</style></head>
+<body><main>
+<header><span>Hadamard Field Lab &nbsp; / &nbsp; Study 21</span><div class="buttons"><button id="reset">Reset</button><button id="csv">Export CSV</button></div></header>
+<h1>Can a field pass a record on?</h1>
+<p class="lead">Four senders, two intermediate cells and one center. Follow the field through two levels without clearing it. Try a phase shift, then look for a change in the direction of the TIME current.</p>
+<div class="row"><div class="buttons"><button id="play">Play</button><label for="time">Time &nbsp;<output id="timeOut"></output></label></div>
+<div class="buttons"><label for="phase">Second pair</label><select id="phase"><option value="native">Aligned</option><option value="phase">Quarter turn ahead</option></select></div></div>
+<input id="time" aria-label="Model time" type="range" min="0" max="240" value="229">
+<div class="grid">
+<article class="dark">
+<div class="row"><small>01 &nbsp; / &nbsp; Paths through 17 cells</small><strong id="word"></strong></div>
+<svg viewBox="0 0 520 266" id="diagram" role="img" aria-label="Selected paths from the four senders to the center"></svg>
+<div class="stats"><div><small>Symmetric</small><div class="num" id="plus"></div></div><div><small>Antisymmetric</small><div class="num" id="minus"></div></div><div><small>Center read</small><div class="num" id="decision"></div></div></div>
+<p class="caption">The two intermediate numbers measure the part unchanged by reflecting the two input labels. The center splits that part by branch symmetry. Both components must exceed 0.010 to read odd.</p>
+</article>
+<article><small>02 &nbsp; / &nbsp; All input words</small>
+<h2 id="score"></h2>
+<p class="caption">Choose a word. Each number is its smaller center amplitude. An orange line marks an incorrect parity read.</p>
+<div id="atlas"></div>
+<div class="box"><p id="meaning"></p></div>
+</article></div>
+<div class="split">
+<article><div class="row"><small>03 &nbsp; / &nbsp; Center TIME ring</small>
+<select id="chamber" aria-label="Chamber"><option value="B">Chamber B</option><option value="A">Chamber A</option></select></div>
+<div class="row"><h2 id="ring"></h2><output id="turns"></output></div>
+<svg id="wheel" viewBox="0 0 290 248" role="img" aria-label="Twelve directed edge currents"></svg>
+<div class="buttons"><button id="direct">0011 at 11.45</button><button id="reverse">1100 at 11.45</button></div>
+<p class="caption">Arrows show current along the ordered ring. Teal follows the positive direction, orange the reverse. A directed loop requires all twelve currents to agree. Winding counts signed phase turns around the ring. The presets restore aligned launches.</p>
+</article>
+<article class="dark"><small>04 &nbsp; / &nbsp; Across all sixteen words</small>
+<h2>When does the read work?</h2>
+<div class="key"><span>Lowest odd</span><span>Highest even</span></div>
+<svg id="plot" viewBox="0 0 460 224" role="img" aria-label="Parity scores over 12 model time units"></svg>
+<p id="compare"></p><p class="caption" id="power"></p></article></div>
+<section><small>05 &nbsp; / &nbsp; Independent controls</small><h2>Which parts of the model matter?</h2>
+<p>Aligned inputs unless marked. Each row shows the lowest odd and highest even scores at the selected time. The first pass uses all words or their exact symmetry classes.</p>
+<table><thead><tr><th>Experiment</th><th>Odd min</th><th>Even max</th><th>First pass</th></tr></thead><tbody id="checks"></tbody></table>
+<p class="caption">The linear control passes too. The decoder uses two norms and a threshold. The equations contain no instruction to evaluate that rule or to write the answer into a fresh sender.</p></section>
+<section><small>06 &nbsp; / &nbsp; Six research tests</small><h2>From registration to gravity</h2>
+<p>These reference runs have fixed times and inputs. The first three use a separate two-sender launch.</p>
+<div id="findings" class="notes"></div></section>
+<footer>GFD · Open diamond lattice · 132 complex amplitudes per cell · 16 subchannels × 4 faces in each chamber and four Origin components · Saved samples every 0.05 model units · All quantities dimensionless.</footer>
+</main><script src="tree21_data.js"></script>
+<script src="team21_data.js"></script>
+<script src="current21_data.js"></script>
+<script src="relay21_view.js"></script>
+</body></html>

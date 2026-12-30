@@ -1,0 +1,92 @@
+{
+  "label": "Uniform · Berry phase",
+  "x": [
+    0,
+    0.001,
+    0.002,
+    0.003,
+    0.004,
+    0.005,
+    0.006,
+    0.008,
+    0.01,
+    0.012,
+    0.015,
+    0.02
+  ],
+  "xlabel": "Sublattice offset δ",
+  "ylabel": "Absolute phase / π",
+  "series": [
+    {
+      "name": "Radius 0.05",
+      "values": [
+        1,
+        0.86307482776,
+        0.73524173184,
+        0.62245821796,
+        0.52671949966,
+        0.4471987209,
+        0.38176496209,
+        0.28371384802,
+        0.21646125328,
+        0.16916549095,
+        0.1214994424,
+        0.07604239417
+      ]
+    },
+    {
+      "name": "Radius 0.025",
+      "values": [
+        1,
+        0.73539425321,
+        0.52696145101,
+        0.38204177003,
+        0.28399755649,
+        0.21673990767,
+        0.1694346095,
+        0.11004398562,
+        0.07627172472,
+        0.05557741541,
+        0.03710766545,
+        0.02160814211
+      ]
+    },
+    {
+      "name": "Offset loop",
+      "values": [
+        0,
+        0.00057359828,
+        0.00114337027,
+        0.00170556721,
+        0.00225659204,
+        0.00279306724,
+        0.00331189376,
+        0.00428587202,
+        0.00516081702,
+        0.0059252608,
+        0.00685441885,
+        0.0078439929
+      ]
+    }
+  ],
+  "stats": [
+    [
+      "Linked at δ = 0",
+      "π"
+    ],
+    [
+      "Offset at δ = 0",
+      "0"
+    ],
+    [
+      "2π rotation",
+      "+I"
+    ]
+  ],
+  "finding": "A linked loop changes the sign of a transported eigenvector. Two lattice half-turns restore the original state.",
+  "setup": "Lowest-band loops around (π/2, 0.36, 0), sampled at 32 points. The control shifts the larger loop by 0.15 along x. The two sublattices receive ±δ.",
+  "limit": "The offset is an imposed symmetry test. The loop phase depends on the path once symmetry is broken. A π phase alone cannot identify spin ½.",
+  "id": "spin",
+  "index": 1,
+  "source": "spectral.py"
+}

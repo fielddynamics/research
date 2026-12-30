@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD · Record transfer</title>
+<style>
+:root{--ink:#13333a;--mint:#76e2c1;--teal:#087569;--orange:#ffb06c;--paper:#fffef7;--line:#c4cec4}*{box-sizing:border-box}
+body{margin:0;background:#f5f3e9;color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+main{max-width:1190px;padding:24px;margin:auto}
+header,.row,.buttons{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #a9bbb0;padding-bottom:17px}
+header,small,.label{font:600 11px/1.45 ui-monospace,monospace;color:var(--teal);letter-spacing:.11em;text-transform:uppercase}
+h1,h2,h3{font:normal 33px/1.09 Georgia,serif;letter-spacing:-.035em;margin:9px 0 14px}
+h1{font-size:clamp(37px,5vw,65px);margin:26px 0 12px}h3{font-size:27px}
+p{margin:8px 0 16px;color:#466067}.lead{font-size:18px;max-width:875px;margin-bottom:23px}
+.grid,.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.split{grid-template-columns:1fr 1fr}
+article,section{background:var(--paper);padding:24px;border:1px solid var(--line);border-radius:16px;min-width:0}
+.dark{background:#102f38;border-color:#102f38;color:#f3f7ee}
+.dark small,.dark .label{color:var(--mint)}.dark p{color:#c3d9d8}
+button,select{background:#f7f7ef;border:1px solid #9ab5ac;border-radius:7px;cursor:pointer;font:600 14px system-ui;padding:9px 13px;color:var(--ink)}
+button:hover,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.dark button{background:transparent;color:#fff;border-color:#658b91}
+.buttons{justify-content:flex-start;gap:7px}label{font-size:14px;font-weight:600}
+output{font:600 15px ui-monospace,monospace;color:var(--teal)}
+input{accent-color:var(--teal);width:100%;margin:8px 0 18px}
+.num{font:normal 23px/1.6 ui-monospace,monospace;letter-spacing:-.045em}small{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;border-top:1px solid #91aaa785;padding-top:14px;margin-top:15px}
+.caption{font-size:14px;margin-bottom:0}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.key span:before{content:"";border-top:3px solid var(--mint);display:inline-block;width:17px;margin:0 6px 4px 0}
+.key span+span:before{border-color:var(--orange);border-top-style:dashed}
+svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.box{background:#e9f1e7;border-radius:10px;padding:15px 16px;margin:18px 0 0}.box p{font-size:14px;margin:0}
+table{border-collapse:collapse;text-align:right;width:100%;margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #cbd5cc;padding:9px 4px}th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;color:var(--teal);font-weight:600}details{margin:12px 0}
+footer{margin:22px 0;color:#53696d;font-size:13px}
+@media(max-width:840px){main{padding:18px 14px}.split,.grid{grid-template-columns:1fr}article,section{padding:18px}h2{font-size:28px}.lead{font-size:16px}.num{font-size:18px}header{font-size:10px}.key{font-size:12px;gap:9px}button,select{padding:8px;font-size:13px}#atlas button{font-size:12px}th,td{font-size:12px;padding:7px 2px}small{font-size:10px}}
+input{box-sizing:border-box}.dark input{accent-color:#76e2c1}.dark output{color:#a6ead5}.dark button:hover{background:#20555a}
+@media(min-width:900px){.split{grid-template-columns:1.68fr 1fr}}
+.bits{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.bits span,.bits button{text-align:center;font:600 15px/1.6 monospace;padding:7px 0;border-radius:6px}
+.bits span{background:#1f444b;color:#95b6b9}
+.bits .target{color:#102f38;background:#76e2c1}.bits .risk{color:#102f38;background:#ffb06c}
+.bits button:disabled{opacity:.35;cursor:default}
+.dark .row{margin:16px 0 8px}
+.dark p{margin:8px 0}
+#cards small{font-size:12px}
+#result{color:var(--mint);font:normal 29px Georgia,serif;margin-top:20px}
+.stats .num{font-size:20px}
+.controls .row{margin:16px 0 6px}
+.controls input{margin-bottom:6px}
+#scope{color:#476469;font-size:14px}
+#plot text{fill:#34545a;font:14px system-ui}
+#plot{margin:14px auto 10px}
+.bar{display:grid;grid-template-columns:105px 1fr 85px;gap:10px;align-items:center;font-size:14px;margin:15px 0}
+.bar b{text-align:right;font:600 14px monospace}
+.rail{position:relative;height:16px;background:#e3eae3;border-radius:3px}
+.rail:after{content:'';position:absolute;left:32%;border-left:1px solid #39525a;top:-3px;height:22px}
+.rail i{position:absolute;height:100%;border-radius:3px}
+th,td{font-size:14px}
+@media(max-width:630px){.bits span,.bits button{font-size:12px}.bits{gap:3px}.bar{grid-template-columns:85px 1fr 72px;font-size:12px}.stats .num{font-size:16px}#plot text{font-size:21px}#cards small{font-size:10px}th,td{font-size:12px}}
+</style></head><body><main>
+<header><span>GFD &nbsp; / &nbsp; Hadamard Field Lab</span><span>19 &nbsp; · &nbsp; Record transfer</span></header>
+<h1>What two neighbors can read</h1>
+<p class="lead">Send a message hidden in 24 signed tiles. Each neighbor can confuse it with a different message. Combine their readings to see when the uncertainty disappears.</p>
+<div class="split">
+<article class="dark">
+<small>01 &nbsp; / &nbsp; Ambiguity at two ports</small>
+<h2 id="headline">Three bits in the field</h2>
+<p class="caption">Mint marks the sent message. Orange marks another message whose error bounds overlap it. Dim labels are distinguishable.</p>
+<div id="cards"></div>
+<div id="result" aria-live="polite"></div>
+<p class="caption" id="caption"></p>
+</article>
+<article class="controls">
+<small>17 cells &nbsp; / &nbsp; Saved trajectories</small>
+<div class="row"><label for="length">Independent bits</label><select id="length"><option value="3">3 bits · 8 messages</option><option value="2">2 bits · 4 messages</option><option value="1">1 bit · 2 messages</option></select></div>
+<label>Sent message</label><div class="bits" id="words"></div>
+<div class="row"><label for="time">Model time</label><output id="now"></output></div>
+<input type="range" id="time" min="0" max="120" value="11">
+<div class="buttons"><button id="play">Play</button><button id="jump">First joint read</button><button id="reset">Reset</button></div>
+<div class="row"><label for="error">Error per read</label><output id="eps"></output></div>
+<input id="error" min="1" max="50" type="range" value="10">
+<div class="row"><label for="frames">Snapshots</label><select id="frames"><option value="1">One</option><option value="3">Three · Δt 0.15</option></select></div>
+<p id="scope">Each snapshot has its own unknown phase. The detector compares all allowed message pairs.</p>
+</article></div>
+<section>
+<div class="row"><small>02 &nbsp; / &nbsp; Worst pair over time</small><button id="csv">Export CSV ↓</button></div>
+<h2>When can every message be recovered?</h2>
+<p>The solid line uses both neighbors. The dotted line uses port 0 alone. A read succeeds above the orange error threshold. The time slider moves the vertical marker.</p>
+<svg id="plot" viewBox="0 0 900 205" role="img" aria-label="Minimum message separation against model time"></svg>
+<div class="stats" id="stats"></div>
+<p class="caption">Combining reads is an offline comparison. The engine does not send an instant reply or enforce a common registration time.</p>
+</section>
+<div class="grid">
+<section>
+<small>03 &nbsp; / &nbsp; Resolution</small>
+<h2>From children to faces</h2>
+<p>Four child amplitudes form a parent by summing and dividing by two. Repeat that operation to read the face.</p>
+<table><thead><tr><th>Read</th><th>Separation now</th><th>First read</th></tr></thead><tbody id="layers"></tbody></table>
+<p class="caption">A dash means no successful sample through time 3. The central and face sums vanish by symmetry for every message here.</p>
+</section>
+<section>
+<small>04 &nbsp; / &nbsp; Independent clocks</small>
+<h2>Does the outside clock slow?</h2>
+<p id="clocktext"></p>
+<div id="bars"></div>
+<div class="row"><small>Faster ←</small><small>Rate deficit · ppm</small><small>→ Slower</small></div>
+<div class="box"><p id="conclusion"></p></div>
+<details><summary>How the clocks are calibrated</summary><p class="caption">A weak probe starts in chamber B while the message travels. Average its projected A power over probe phase, then time its first peak. Compare with the same probe on the empty lattice. These peaks are partial. Their times describe the entire run, independently of the time slider.</p></details>
+</section>
+</div>
+<section>
+<div class="row"><small>05 &nbsp; / &nbsp; One physical receiver · 3 bits</small><select id="size" aria-label="Junction lattice"><option value="41">41 cells</option><option value="83">83 cells</option></select></div>
+<h2>Where the two routes meet</h2>
+<p>Follow the two paths around a six-bond loop. Cell 21 receives the signal three bonds from the source. This test uses only the tiles at that cell. Each cut removes one link in both directions.</p>
+<div class="row"><label for="noise">Junction error per snapshot</label><select id="noise"><option value=".001">0.1%</option><option value=".005" selected>0.5%</option><option value=".01">1%</option></select></div>
+<table><thead><tr><th>Open paths</th><th>Best child separation</th><th>First child read</th><th>First parent read</th></tr></thead><tbody id="junction"></tbody></table>
+<div class="box"><p id="junctionNote"></p></div>
+<p class="caption">This separate scan takes one snapshot every 0.05 time units through time 8. A dash means no sample cleared the threshold. The detector uses all eight messages.</p>
+</section>
+<footer>Study 19 &nbsp; / &nbsp; Fixed power 6 and contact radius 0.5. Time and energy are in model units. The 64-address I Ching register and Yang Hui parity select the signed support. The receiver and its noise bound are experimental choices.</footer>
+</main>
+<script src="engine.js"></script><script src="records19_data.js"></script><script src="records19.js"></script><script src="junction19_data.js"></script><script src="junction19_large.js"></script><script src="records19_view.js"></script>
+</body></html>

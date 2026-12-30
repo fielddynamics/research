@@ -1,0 +1,67 @@
+PASS selection 0 Vortex from one tile 321 samples solver
+PASS selection 1 Persistent vortex 121 samples solver
+PASS selection 2 Power fluctuations 39 samples solver
+PASS selection 3 Local response 31 samples solver
+PASS selection 4 Gravity test 17 samples solver
+PASS selection 5 Receiving cell 100 samples solver
+PASS selection 6 Gravity at a band edge 5 samples solver
+PASS action 0 Shortest exchange 129 samples solver
+PASS action 1 Energy minimum 101 samples solver
+PASS action 2 Cost per swing 99 samples solver
+PASS action 3 Nonlinear contact 9 samples solver
+PASS native 0 Clock inside one tile 161 samples solver
+PASS native 1 Contact and clock drift 8 samples solver
+PASS native 2 Adjacent and outer lines 17 samples solver
+PASS native 3 From an extremum to 64 pairs 332 samples solver
+PASS octa 0 Three modes and eight samples 17 samples solver
+PASS octa 1 Mirrored I Ching paths 4 samples solver
+PASS octa 2 From path flow to π 12 samples solver
+PASS folded 0 Four hidden coordinates 129 samples solver
+PASS folded 1 Circulation and reversal 129 samples solver
+PASS folded 2 Pascal signs and base correction 129 samples solver
+PASS folded 3 Transmission to an empty cell 201 samples solver
+PASS folded 4 Nonlinear leakage 121 samples solver
+PASS folded 5 Open all four ports 101 samples solver
+PASS effective 0 Single cube · parent history 61 samples solver
+PASS effective 1 Resolved pair · parent history 61 samples solver
+PASS effective 2 Uniform pair · parent history 61 samples solver
+PASS realization 0 Single cube · general launch 81 samples solver
+PASS realization 1 Resolved pair · general launch 81 samples solver
+PASS realization 2 Uniform pair · general launch 81 samples solver
+PASS realization 3 Vacancy law · when hidden signs return 81 samples solver
+PASS quotient 0 Five coordinates for eight currents 73 samples solver
+PASS quotient 1 When the Pascal sign returns 121 samples solver
+PASS memory 0 Pair · predict from parent history 61 samples solver
+PASS memory 1 Pair · signed child input 61 samples solver
+PASS inertia 0 Resolved · inertia 10 samples inertia.py
+PASS inertia 1 Uniform · inertia 10 samples inertia.py
+PASS circulation 0 Hidden stationary current 121 samples solver
+PASS circulation 1 Opening the second cube 121 samples solver
+PASS autonomy 0 Does signed power pick TIME? 121 samples solver
+PASS autonomy 1 Move the hidden child pattern 121 samples solver
+PASS feedback 0 Linear memory control 41 samples solver
+PASS feedback 1 Nonlinear response 41 samples solver
+PASS register 0 Six lines and the Yang Hui triangle 7 samples solver
+PASS mass 0 Mass versus coupling 10 samples solver
+PASS mass 1 Orthogonal input 161 samples solver
+PASS mass 2 Scalar origin 161 samples solver
+PASS mass 3 Equal tiles 161 samples solver
+PASS mass 4 TetB contrast 161 samples solver
+PASS mass 5 Prepared eigenmode 161 samples solver
+PASS light 0 Resolved · crossing 33 samples spectral.py
+PASS light 1 Resolved · near Γ 22 samples spectral.py
+PASS light 2 Uniform · crossing 33 samples spectral.py
+PASS light 3 Uniform · near Γ 22 samples spectral.py
+PASS spin 0 Resolved · Berry phase 12 samples spectral.py
+PASS spin 1 Uniform · Berry phase 12 samples spectral.py
+PASS gravity 0 Linear control 41 samples solver
+PASS gravity 1 Near source · √3 41 samples solver
+PASS gravity 2 Outer source · √8 41 samples solver
+PASS gravity 3 Distance scaling 41 samples solver
+PASS gauge 0 Gauge change vs state change 121 samples solver
+PASS gauge 1 Reverse the imposed phase 121 samples solver
+PASS gauge 2 Energy slope and current 73 samples solver
+PASS closure 0 Child detail and projection 121 samples solver
+PASS closure 1 Does closure select κ? 25 samples solver
+PASS closure 2 TIME clock · ω = 0 7 samples solver
+PASS closure 3 TIME clock · ω = 1 7 samples solver

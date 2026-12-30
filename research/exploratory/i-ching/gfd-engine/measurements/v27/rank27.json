@@ -1,0 +1,60 @@
+{
+  "forms": {
+    "dimensions_with_scalar": [
+      17,
+      13
+    ],
+    "gram_diagonal": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "negative_third_diagonal": [
+      24,
+      8,
+      8,
+      8
+    ],
+    "gram_ratio": "17/13",
+    "negative_third_ratio": "9/5"
+  },
+  "ports": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "leading_amplitude_rank": 1,
+  "power_t6_per_entry": "1/81",
+  "resolved": {
+    "scalar_t8": "-2209/4860",
+    "spatial_t8": "-1751/1620",
+    "ratio_t2": "-229/360",
+    "ratio_t2_with_extra_t6_over_81": "-1541/2028",
+    "at_half": {
+      "scalar": 6.419374015374904e-05,
+      "spatial": 0.00036502628451495897,
+      "amplitude_error_bound": 9.72459253514872e-19,
+      "ratio_bounds_times_1e12": [
+        1175860596556,
+        1175860596557
+      ]
+    }
+  },
+  "uniform": {
+    "scalar_t8": "-204097/524880",
+    "spatial_t8": "-172543/174960",
+    "ratio_t2": "-1753/4320",
+    "ratio_t2_with_extra_t6_over_81": "-116549/219024",
+    "at_half": {
+      "scalar": 8.83617367160344e-05,
+      "spatial": 0.0004173591998634527,
+      "amplitude_error_bound": 9.72459253514872e-19,
+      "ratio_bounds_times_1e12": [
+        1211716278795,
+        1211716278796
+      ]
+    }
+  }
+}

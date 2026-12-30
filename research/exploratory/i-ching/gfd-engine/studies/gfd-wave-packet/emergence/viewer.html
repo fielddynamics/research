@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GFD · Wave packet experiment</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#edf6ff;--muted:#a9bdd2;--line:#294052;--blue:#6be3f1;--gold:#ffc172}
+body{margin:0;background:radial-gradient(ellipse at top right,#142b3c,#080e16 72%);color:var(--ink);font:15px/1.45 system-ui,sans-serif;min-height:100vh}
+main{width:min(100%,1040px);margin:auto;padding:32px 26px}
+header{display:flex;align-items:center;gap:12px;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:2px}
+h1{font-size:clamp(26px,4vw,39px);letter-spacing:-.035em;line-height:1.12;margin:20px 0 12px}
+p{color:var(--muted);margin:8px 0 22px;max-width:81ch}
+.controls,.stats,.charthead,.transport{display:flex;align-items:center;gap:18px}
+.controls label{flex:1;font-size:13px;color:var(--muted)}
+select,button{border:1px solid #354d62;border-radius:8px;color:var(--ink);font:inherit;background:#172636;padding:10px 12px;cursor:pointer}
+select{display:block;width:100%;margin-top:6px;font-size:15px}
+section{margin:22px 0;border-radius:14px;border:1px solid var(--line);background:#0c1622;overflow:hidden}
+.charthead{padding:18px 22px 0;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.charthead b{font-weight:600}
+.legend{display:flex;gap:16px;font-size:13px}
+.legend span:before{content:"";display:inline-block;vertical-align:middle;margin-right:7px;width:19px;border-top:3px solid var(--blue)}
+.legend span+span:before{border-top:2px dashed var(--gold)}
+canvas{width:100%;height:clamp(245px,35vh,360px);display:block}
+.transport{padding:13px 22px;background:#111f2d;border-block:1px solid var(--line)}
+input{accent-color:var(--blue);flex:1;min-width:40px}
+button{background:var(--blue);font-weight:700;color:#061620;padding:7px 15px;min-width:82px}
+output{font:14px ui-monospace,monospace}
+.stats{padding:18px 22px;gap:10px}
+.stats div{flex:1;color:var(--muted);font-size:13px}
+.stats strong{display:block;font-size:clamp(17px,2.4vw,24px);font-weight:550;color:var(--ink);font-variant-numeric:tabular-nums}
+.stats div:first-child strong{color:var(--blue)}
+.stats div:nth-child(2) strong{color:var(--gold)}
+details{padding:14px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;color:var(--ink)}
+table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:7px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+@media(max-width:600px){main{padding:20px 14px}.controls{gap:10px;flex-wrap:wrap}.controls label:first-child{flex-basis:100%}select{font-size:14px;padding:9px}.stats{display:grid;grid-template-columns:1fr 1fr;padding:14px}.charthead{padding:14px 14px 0}.transport{padding:12px;gap:8px}button{min-width:68px;padding:7px}.legend{font-size:12px}td,th{font-size:12px;padding:5px 1px}}
+</style>
+<main>
+<header><svg width="32" height="33" viewBox="0 0 44 46" fill="none" stroke-width="1.7"><path d="M22 2 41 13 41 34 22 44 3 34 3 13Z M3 34 22 23 41 34 M22 2V23" stroke="#708aa1"/><path d="M22 2 3 34 41 34Z" stroke="#61e3ea"/><path d="M22 44 3 13 41 13Z" stroke="#ffae56"/></svg>GFD &nbsp; / &nbsp; FIELD LAB</header>
+<h1>How a wave packet spreads</h1>
+<p>Compare a packet moving through the Hadamard lattice with a free-particle prediction. Both lines use the same starting envelope. The prediction uses the curvature of the lowest energy band, measured independently of the packet.</p>
+<div class="controls">
+<label>Interface law<select id="law"><option value="0">Resolved tiles</option><option value="1">Uniform averages</option></select></label>
+<label>Starting width σ<select id="sigma"><option>4</option><option selected>8</option><option>12</option></select></label>
+<label>Initial motion<select id="motion"><option value="0">At rest</option><option value="0.18">Moving right</option></select></label>
+</div>
+<section>
+<div class="charthead"><b>Power per lattice plane</b><div class="legend"><span>GFD lattice</span><span>Free particle</span></div></div>
+<canvas id="chart" aria-label="Lattice power and Gaussian prediction along the x axis"></canvas>
+<div class="transport"><button id="play">Replay</button><input id="time" aria-label="Model time" type="range" min="0" max="120" value="120"><output id="clock"></output></div>
+<div class="stats"><div>Lattice width<strong id="actual"></strong></div><div>Predicted width<strong id="pred"></strong></div><div>Width difference<strong id="error"></strong></div><div>Lattice center<strong id="center"></strong></div></div>
+</section>
+<p id="readout"></p>
+<details><summary>When does the cube become visible in the motion?</summary>
+<p>At small wave numbers the three directions agree. Shorter waves resolve the lattice. Each value is the energy shift divided by the squared wave number. A perfectly quadratic, direction-independent band would give the same value everywhere.</p>
+<table><thead><tr><th>Wave number</th><th>Edge</th><th>Face diagonal</th><th>Body diagonal</th></tr></thead><tbody id="rays"></tbody></table></details>
+<details><summary>What was simulated?</summary><p>The 3D diamond lattice repeats the four couplings of the Field Lab engine. Each period contains two complete fields, or 264 complex amplitudes. This packet is uniform across each transverse plane and occupies only the lowest band. The calculation uses 384 planes with periodic boundaries and stores 121 times. The chart shows the central region.</p>
+<p>The packet evolves under the full lattice dispersion. The dashed line replaces that dispersion with E₀ + Dk². Its width is √(σ² + (Dt/σ)²) and its center travels at 2Dk₀, with k₀ equal to 0 or 0.18. The band eigenvectors vary slightly with wave number, so even the initial physical width can differ slightly from σ.</p>
+<p>Coupling is one. Both optional interactions are off. Quantities are dimensionless. The effective mass describes dispersion within this model. It has no measured value in kilograms.</p></details>
+</main>
+<script>
+const data=/*DATA*/
+const $=id=>document.getElementById(id)
+const canvas=$('chart'),g=canvas.getContext('2d')
+let timer=null
+function draw(){
+ const band=data[+$('law').value],sigma=+$('sigma').value,k=+$('motion').value,index=+$('time').value
+ const run=band.runs.find(r=>r.k0===k&&r.sigma===sigma)
+ const [mu,sd,center,width,tv,y]=run.frames[index]
+ $('clock').textContent='t = '+3*index
+ $('actual').textContent=sd.toFixed(4)
+ $('pred').textContent=width.toFixed(4)
+ $('error').textContent=(100*Math.abs(sd/width-1)).toFixed(3)+'%'
+ $('center').textContent=(Math.abs(mu)<1e-8?0:mu).toFixed(4)
+ $('readout').textContent='Spreading coefficient D = '+band.D.toFixed(6)+' · Effective mass = '+band.mass.toFixed(4)+' in model units. The predicted center is '+center.toFixed(4)+'.'
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=window.devicePixelRatio||1
+ canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);g.setTransform(d,0,0,d,0,0)
+ const top=22,bot=h-44,left=47,right=w-20,x=i=>left+(right-left)*(i+48)/96
+ const max=1.14/(sigma*Math.sqrt(2*Math.PI)),v=a=>bot-a/max*(bot-top)
+ g.font='12px system-ui';g.fillStyle='#97afc6';g.lineWidth=1
+ g.textAlign='right'
+ for(let i=0;i<=4;i++){
+  const q=max*i/4
+  g.fillText((q*100).toFixed(1)+'%',left-7,v(q)+4)
+  g.strokeStyle='#253749';g.beginPath();g.moveTo(left,v(q));g.lineTo(right,v(q));g.stroke()
+ }
+ g.textAlign='center'
+ for(let j=-48;j<=48;j+=w<500?24:12)g.fillText(j,x(j),bot+18)
+ g.fillText('Position along x',.5*(left+right),h-6)
+ g.beginPath()
+ for(let j=-48;j<=48;j++)g.lineTo(x(j),v(y[j+96]))
+ g.strokeStyle='#6be3f1';g.lineWidth=3.5;g.stroke()
+ const fade=g.createLinearGradient(0,top,0,bot)
+ fade.addColorStop(0,'#64e3ff50');fade.addColorStop(1,'#64e3ff04')
+ g.lineTo(right,bot);g.lineTo(left,bot);g.closePath();g.fillStyle=fade;g.fill()
+ g.beginPath()
+ for(let j=-48;j<=48;j+=.125)g.lineTo(x(j),v(Math.exp(-.5*((j-center)/width)**2)/(Math.sqrt(2*Math.PI)*width)))
+ g.setLineDash([7,6]);g.strokeStyle='#ffc172';g.lineWidth=2;g.stroke()
+ if(!timer)$('play').textContent=index===120?'Replay':'Play'
+}
+function update(){
+ $('rays').innerHTML=data[+$('law').value].rays.map(row=>'<tr>'+row.map((v,i)=>'<td>'+(i?v.toFixed(6):v)+'</td>').join('')+'</tr>').join('')
+ draw()
+}
+function pause(){clearInterval(timer);timer=null;draw()}
+$('play').onclick=()=>{
+ if(timer)return pause()
+ if(+$('time').value===120)$('time').value=0
+ $('play').textContent='Pause'
+ timer=setInterval(()=>{if(+$('time').value>=120)return pause();$('time').stepUp();draw()},60)
+ draw()
+}
+$('time').oninput=pause
+for(const id of ['sigma','motion','law'])$(id).onchange=update
+window.onresize=draw
+update()
+</script>
+</html>

@@ -1,0 +1,74 @@
+<div id="gfd-hex64">
+<style>
+#gfd-hex64 {color:var(--foreground);container-type:inline-size}
+#gfd-hex64 .hg-atlas {display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;align-items:center;margin:12px 0}
+#gfd-hex64 .hg-coordinate {text-align:center;font-size:12px}
+#gfd-hex64 .hg-cell {display:grid;min-width:0;border-radius:8px;min-height:38px;background:var(--muted)}
+#gfd-hex64 .hg-face {background:color-mix(in srgb,var(--viz-series-1) 20%,var(--background))}
+#gfd-hex64 .hg-time {background:color-mix(in srgb,var(--viz-series-2) 37%,var(--background))}
+#gfd-hex64 .hg-detail {display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:10px}
+#gfd-hex64 .hg-lines {width:37px;display:grid;gap:3px}
+#gfd-hex64 .hg-lines span {height:4px;background:currentColor}
+#gfd-hex64 .hg-lines span:nth-child(3){margin-bottom:3px}
+#gfd-hex64 .hg-lines .hg-yin {background:linear-gradient(to right,currentColor 43%,transparent 43% 57%,currentColor 57%)}
+#gfd-hex64 .hg-legend {display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px}
+#gfd-hex64 .hg-swatch {height:13px;width:13px;border-radius:3px;display:inline-block;margin-left:6px}
+#gfd-hex64 .hg-tile-label {font:500 13px ui-monospace,monospace}
+@container(max-width:460px){#gfd-hex64 .hg-atlas{gap:2px} #gfd-hex64 .hg-cell{min-height:43px} #gfd-hex64 .hg-tile-label{font-size:11px}}
+</style>
+<h3>64 hexagrams by trigram pair</h3>
+<div class="hg-detail tabular-nums" aria-live="polite">
+<div class="hg-lines" aria-hidden="true"></div>
+<div><strong class="hg-title"></strong><div class="hg-bits text-small"></div></div>
+<div><strong class="hg-address"></strong><div class="hg-status text-small"></div></div>
+<div class="hg-reads text-small"></div>
+</div>
+<div class="hg-atlas tabular-nums" role="group" aria-label="Rows are lower trigrams, columns are upper trigrams. Each tile gives the three paired digits."></div>
+<div class="hg-legend"><span class="hg-swatch hg-time"></span>6 TIME incidences <span class="hg-swatch hg-face"></span>18 spatial incidences <span class="hg-swatch" style="background:var(--muted)"></span>40 repeated digits</div>
+<script>
+(()=>{
+const root=document.getElementById("gfd-hex64"), get=s=>root.querySelector(s);
+const names=["Earth","Mountain","Water","Wind","Thunder","Fire","Lake","Heaven"];
+const grid=get(".hg-atlas"),bits=x=>x.toString(2).padStart(3,"0");
+const cells=[];
+function label(s){const x=document.createElement("div");x.className="hg-coordinate";x.textContent=s;grid.append(x)}
+label("↓ →");
+for(let b=0;b<8;b++)label(bits(b));
+for(let i=0;i<64;i++){
+ const a=i>>3,b=i&7;
+ if(!b)label(bits(a));
+ const d=[2,1,0].map(k=>2*((a>>k)&1)+((b>>k)&1));
+ const distinct=new Set(d).size===3,face=d[0]^d[1]^d[2],word=d.join("");
+ let sign=distinct?1:0;
+ const seq=[...d,face];
+ for(let k=0;k<4;k++)for(let j=0;j<k;j++)if(seq[j]>seq[k])sign*=-1;
+ const walsh=face===0?-2*sign:0;
+ const box=document.createElement("div");
+ box.className="hg-cell"+(distinct?(face===0?" hg-time":" hg-face"):"");
+ const btn=document.createElement("button");
+ btn.className="btn btn-ghost viz-tile";btn.type="button";
+ const name=names[a]+" below "+names[b],status=distinct?(face===0?"TIME face 0":"Spatial face "+face):"Repeated digits";
+ const txt=document.createElement("span");txt.textContent=word;txt.className="hg-tile-label";btn.append(txt);
+ btn.setAttribute("aria-label",name+", address "+word+", "+status);
+ btn.onclick=()=>choose(i,true);
+ box.append(btn);grid.append(box);
+ cells.push({btn,a,b,word,status,name,sign,walsh})
+}
+function choose(i,save){
+ if(!Number.isInteger(i)||i<0||i>63)i=29;
+ const {a,b,word,name,status,sign,walsh}=cells[i];
+ const lines=get(".hg-lines");lines.replaceChildren();
+ for(const bit of [...(bits(a)+bits(b))].reverse()){
+ const x=document.createElement("span");if(bit==="0")x.className="hg-yin";lines.append(x)}
+ get(".hg-title").textContent=name;get(".hg-bits").textContent=bits(a)+" · "+bits(b)+" bottom up";
+ get(".hg-address").textContent="Address "+word;get(".hg-status").textContent=status;
+ const value=x=>x>0?"+"+x:String(x);
+ get(".hg-reads").textContent="Sign "+value(sign)+"   ·   Walsh "+value(walsh);
+ cells.forEach((c,j)=>c.btn.setAttribute("aria-pressed",String(i===j)));
+ if(save&&window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{index:i,name,address:word},privateContent:null}).catch(()=>{});
+}
+choose(window.openai?.widgetState?.modelContent?.index,false);
+window.addEventListener("openai:set_globals",e=>{const s=e.detail?.globals?.widgetState;if(s)choose(s.modelContent?.index,false)});
+})();
+</script>
+</div>

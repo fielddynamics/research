@@ -1,0 +1,22 @@
+PASS DOP853 sample error 2.491851991965182e-13
+PASS norm drift 1.5987211554602254e-14
+PASS energy drift 4.973799150320701e-14
+PASS nonlinear checkpoint resumes the same trajectory
+PASS nonlinear reversal 1.4258674845166498e-15
+PASS norm drift 5.471179065352771e-13
+PASS energy drift 4.837374945054762e-11
+PASS near capacity subdivision error 8.455008481222888e-13
+PASS near capacity reversal 1.6978576926830134e-12
+PASS unresolved near-capacity trajectory rolls back
+17 cells, g = omega = 0 ms per 0.1 step 8.42
+PASS norm drift 5.329070518200751e-15
+PASS energy drift 1.5987211554602254e-14
+PASS 17-cell reversal 2.3479724158959924e-16
+17 cells, g = omega = 1 ms per 0.1 step 59.35
+PASS norm drift 1.7763568394002505e-14
+PASS energy drift 3.552713678800501e-15
+PASS 17-cell reversal 2.0468241388832006e-15
+PASS norm drift 8.117950756059145e-13
+PASS energy drift 1.035971308738226e-11
+PASS two-cell reversal at maximum settings 3.9751091191078357e-13
+PASS malformed configurations, snapshots and durations rejected, legacy return restored

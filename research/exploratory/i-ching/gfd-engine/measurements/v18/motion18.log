@@ -1,0 +1,11 @@
+Clock slopes -0.00016608020523627964 -0.0001743001063296137
+Initial {'t': np.float64(0.0), 'accA': np.float64(0.0007575936423531715), 'accB': np.float64(-4.3919583880835944e-07), 'quarterA': np.float64(-0.0007575939468722481), 'quarterB': np.float64(4.3919665060343505e-07), 'posA': np.float64(0.0), 'posB': np.float64(0.0)}
+End {'t': np.float64(0.1), 'accA': np.float64(-0.6181402156082062), 'accB': np.float64(-8.807952989992149e-07), 'quarterA': np.float64(-0.17924006666634726), 'quarterB': np.float64(-1.7875638635555125e-07), 'posA': np.float64(-4.701511911471645e-06), 'posB': np.float64(-1.438156722614977e-10)}
+Direct release. Rows real, quadrature, real transport, quadrature transport [[ 7.57593642e-04 -4.39195836e-07  7.79684433e-07  3.74907216e-10]
+ [-7.57593947e-04  4.39196654e-07  1.68304540e-06  3.78332032e-10]
+ [ 0.00000000e+00  0.00000000e+00  1.22512108e-06  3.77315021e-10]
+ [ 0.00000000e+00  0.00000000e+00  1.23760751e-06  3.76781719e-10]]
+Depth 3 release error 0.0
+Depth 4 release error 0.0
+JS [-4.701493036525887e-06, -5.206845612568161e-11] [1.88749458e-11 9.17472161e-11]
+PASS rest response, transport, phase and matched vacuum controls

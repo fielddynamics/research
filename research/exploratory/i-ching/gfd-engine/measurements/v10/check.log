@@ -1,0 +1,144 @@
+=== native_clock ===
+PASS signed pair cover, Hamiltonian, zero parent means
+{'seed': 'transfer', 'g': 0} 4T 3.141592653589793 event error 4.440892098500626e-16 weighted 3.1415926535897953 energy drift 5.684341886080802e-14
+{'seed': 'transfer', 'g': 0.25} 4T 3.142215451556989 event error 6.661338147750939e-16 weighted 3.14159265358955 energy drift 8.709832854947308e-11
+{'seed': 'transfer', 'g': 0.5} 4T 3.144087107190198 event error 2.220446049250313e-16 weighted 3.141592653588809 energy drift 2.135180920959101e-12
+{'seed': 'transfer', 'g': 1} 4T 3.151623078957024 event error 1.1102230246251565e-16 weighted 3.1415926535858056 energy drift 5.636735522784875e-11
+{'seed': 'transfer', 'g': 2} 4T 3.182584267818985 event error 2.220446049250313e-16 weighted 3.141592653573207 energy drift 4.480504856019252e-10
+{'seed': 'transfer', 'omega': 1, 'g': 1} 4T 3.151623078957024 event error 1.1102230246251565e-16 weighted 3.1415926535858056 energy drift 5.6409987791994354e-11
+{'seed': 'transfer', 'count': 2} D curvature 16.00000000000001 first 4 extrema [0.78311386 1.56508558 2.34934717 3.13297606] D at first 0.9658429857969734
+{'seed': 'transfer', 'count': 2, 'interface': 'uniform'} 4T 3.141592653589793 event error 4.440892098500626e-16 weighted None energy drift 5.684341886080802e-14
+{'seed': 'pulse'} D curvature 12 first 4 extrema [0.52486697 0.74068141 1.08943351 1.25315966] D at first -0.4362224642969581
+{'seed': 'tile'} D curvature 32 first 4 extrema [0.44314318 0.80870718 1.57415187 1.92584535] D at first 0.10095831012758157
+{'seed': 'bbp'} D curvature -1.7777777777777757 first 4 extrema [0.78539816 1.57079633 2.35619449 3.14159265] D at first -0.11111111111111135
+PASS isolated transfer quadrature and event checks, prepared clock and controls
+=== clock_audit ===
+PASS exact signed projection and stabilizers, 256 live launches including nonlinear controls
+PASS independent Machin bounds inside brackets, 384 BBP digits in octal and all 332 transitions
+octal places 4 symmetric angle margin 8.9089102068e-06 error bound 2^(-17)
+octal places 8 symmetric angle margin 2.7818135228e-08 error bound 2^(-26)
+octal places 16 symmetric angle margin 1.2246467991e-16 error bound 2^(-53)
+octal places 156 symmetric angle margin 4.6823377719e-142 error bound 2^(-470)
+octal places 192 symmetric angle margin 7.3927577769e-175 error bound 2^(-579)
+octal places 209 symmetric angle margin 5.7947330399e-190 error bound 2^(-629)
+octal places 332 symmetric angle margin 1.2515440598e-301 error bound 2^(-1000)
+=== native_lines ===
+Within chamber {'uk': 48, 'cu': 24, 'k': 24}
+Cross-chamber {'k': 48, 'cuk': 48}
+On-site weights [16, 10, 12, 14, 8, 14, 12, 10] outer differences [-12, 4]
+Port 0 reversal-even, output rank 2
+Port 1 output rank 5, obstruction 5 / 2
+Port 2 output rank 5, obstruction 9 / 2
+Port 3 reversal-even, output rank 2
+PASS 16 live pair configurations, 96 symmetry checks
+=== adjacency_audit ===
+PASS chain first residual orders 0, 4, 10, 16 on all 24 port triples
+PASS tile test, outer residual order 0 for all, BBP order 0 or 2
+PASS 24 chains, 4 cells, 8 ticks. Minimum normalized residuals by cell
+[[0.11909473 0.10463665]
+ [0.05007376 0.02161702]
+ [0.02881027 0.04570801]
+ [0.05992485 0.03078605]]
+PASS 64 isolated tiles, 8 ticks. Minimum normalized residuals
+[0.00860619 0.01737888]
+=== native_walk ===
+Exact Lanczos 1 dimensions [15, 26, 26, 26, 28] max other power bound 0.9667033624644262 first 0.3061953122257667
+Exact Lanczos -1 dimensions [13, 20, 24, 24, 25] max other power bound 0.9201105001917773 first 0.32565950686765144
+Live 122 to 301 and 031 tie, max error 5.551115123125783e-17
+Stabilizer orbit sizes Counter({2: 178, 1: 131, 3: 16, 6: 6}) with overlap Counter({1: 253, 2: 78})
+Spectral envelope max 0.7672612504588165 first 0.22497136242719062 mean over 331 moves 0.18950339987432216
+Mean bound over 332 occupancies, exact rounded up 0.581782 numerical envelope 0.3989558061630132
+Mean bound over 64 occupancies, exact rounded up 0.582309 numerical envelope 0.40074799117618676
+PASS 4032 distinct transfers and 331 archived moves
+=== event_occupancy ===
+PASS certified mean target power < 0.03122 for every unit launch
+Numerical optimum, reversed, shuffled 0.031113363488311882 0.031113363488311896 0.03203121047677489
+transfer mean 0.01455823293172692 unique wins 0 maxima including ties 116
+tile mean 0.015123404868812449 unique wins 7 maxima including ties 7
+optimal mean 0.03111336348831188 unique wins 35 maxima including ties 35
+PASS Hadamard frame and solid intersection
+PASS Walsh inverse, prefix powers and signed return on all 15 basis states
+PASS Exact signed transfer at pi/4 and reverse evolution
+PASS Hermiticity and local conservation across all sizes
+PASS Pairs transfer probability only when coupled and source-to-origin cubic moment matches W
+PASS Nonlinear TIME-bias current slopes, symmetry controls and reversibility
+PASS Session round-trip and invalid state rejection
+7 test groups passed
+PASS DOP853 sample error 2.491851991965182e-13
+PASS norm drift 1.5987211554602254e-14
+PASS energy drift 4.973799150320701e-14
+PASS nonlinear checkpoint resumes the same trajectory
+PASS nonlinear reversal 1.4258674845166498e-15
+PASS norm drift 5.471179065352771e-13
+PASS energy drift 4.837374945054762e-11
+PASS near capacity subdivision error 8.455008481222888e-13
+PASS near capacity reversal 1.6978576926830134e-12
+PASS unresolved near-capacity trajectory rolls back
+17 cells, g = omega = 0 ms per 0.1 step 6.55
+PASS norm drift 5.329070518200751e-15
+PASS energy drift 1.5987211554602254e-14
+PASS 17-cell reversal 2.3479724158959924e-16
+17 cells, g = omega = 1 ms per 0.1 step 41.93
+PASS norm drift 1.7763568394002505e-14
+PASS energy drift 3.552713678800501e-15
+PASS 17-cell reversal 2.0468241388832006e-15
+PASS norm drift 8.117950756059145e-13
+PASS energy drift 1.035971308738226e-11
+PASS two-cell reversal at maximum settings 3.9751091191078357e-13
+PASS malformed configurations, snapshots and durations rejected, legacy return restored
+PASS native 0 Clock inside one tile 161 samples solver
+PASS native 1 Contact and clock drift 8 samples solver
+PASS native 2 Adjacent and outer lines 17 samples solver
+PASS native 3 From an extremum to 64 pairs 332 samples solver
+PASS octa 0 Three modes and eight samples 17 samples solver
+PASS octa 1 Mirrored I Ching paths 4 samples solver
+PASS octa 2 From path flow to π 12 samples solver
+PASS folded 0 Four hidden coordinates 129 samples solver
+PASS folded 1 Circulation and reversal 129 samples solver
+PASS folded 2 Pascal signs and base correction 129 samples solver
+PASS folded 3 Transmission to an empty cell 201 samples solver
+PASS folded 4 Nonlinear leakage 121 samples solver
+PASS folded 5 Open all four ports 101 samples solver
+PASS effective 0 Single cube · parent history 61 samples solver
+PASS effective 1 Resolved pair · parent history 61 samples solver
+PASS effective 2 Uniform pair · parent history 61 samples solver
+PASS realization 0 Single cube · general launch 81 samples solver
+PASS realization 1 Resolved pair · general launch 81 samples solver
+PASS realization 2 Uniform pair · general launch 81 samples solver
+PASS realization 3 Vacancy law · when hidden signs return 81 samples solver
+PASS quotient 0 Five coordinates for eight currents 73 samples solver
+PASS quotient 1 When the Pascal sign returns 121 samples solver
+PASS memory 0 Pair · predict from parent history 61 samples solver
+PASS memory 1 Pair · signed child input 61 samples solver
+PASS inertia 0 Resolved · inertia 10 samples inertia.py
+PASS inertia 1 Uniform · inertia 10 samples inertia.py
+PASS circulation 0 Hidden stationary current 121 samples solver
+PASS circulation 1 Opening the second cube 121 samples solver
+PASS autonomy 0 Does signed power pick TIME? 121 samples solver
+PASS autonomy 1 Move the hidden child pattern 121 samples solver
+PASS feedback 0 Linear memory control 41 samples solver
+PASS feedback 1 Nonlinear response 41 samples solver
+PASS register 0 Six lines and the Yang Hui triangle 7 samples solver
+PASS mass 0 Mass versus coupling 10 samples solver
+PASS mass 1 Orthogonal input 161 samples solver
+PASS mass 2 Scalar origin 161 samples solver
+PASS mass 3 Equal tiles 161 samples solver
+PASS mass 4 TetB contrast 161 samples solver
+PASS mass 5 Prepared eigenmode 161 samples solver
+PASS light 0 Resolved · crossing 33 samples spectral.py
+PASS light 1 Resolved · near Γ 22 samples spectral.py
+PASS light 2 Uniform · crossing 33 samples spectral.py
+PASS light 3 Uniform · near Γ 22 samples spectral.py
+PASS spin 0 Resolved · Berry phase 12 samples spectral.py
+PASS spin 1 Uniform · Berry phase 12 samples spectral.py
+PASS gravity 0 Linear control 41 samples solver
+PASS gravity 1 Near source · √3 41 samples solver
+PASS gravity 2 Outer source · √8 41 samples solver
+PASS gravity 3 Distance scaling 41 samples solver
+PASS gauge 0 Gauge change vs state change 121 samples solver
+PASS gauge 1 Reverse the imposed phase 121 samples solver
+PASS gauge 2 Energy slope and current 73 samples solver
+PASS closure 0 Child detail and projection 121 samples solver
+PASS closure 1 Does closure select κ? 25 samples solver
+PASS closure 2 TIME clock · ω = 0 7 samples solver
+PASS closure 3 TIME clock · ω = 1 7 samples solver
