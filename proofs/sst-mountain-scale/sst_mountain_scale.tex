@@ -51,19 +51,15 @@ and for two whose spheres each contain the other; small,
 environment-dependent terms remain and are sized.
 Nested envelopes telescope, each with the same Poisson constant, as
 Paper~VII's Section~IX requires; read at the four tips of an envelope's
-tetrahedron, a host field gives exactly the four ports, with a chiral
+tetrahedron, a quadratic host gives the four ports plus a trace term, with a chiral
 leak of the tide that the dual tetrad cancels. If settlement fills an object's interior with the least field energy
 compatible with its registered boundary state, the result is exactly
-the sweep: registration implies ownership's representation. The same
-law read pointwise puts in the solar-system quadrupole that Cassini
-excludes; read by ownership, the Sun's swept shell is a homoeoid in the
-mountain's anisotropic response and leaves none: GFD predicts no
-anomalous $Q_2$, with residuals below $10^{-30}$~s$^{-2}$. The closure
-surface carries the additional parent-level TetB response, as a kink
-in the field with the potential continuous. The data
-fix each sphere at its system's Jacobi radius; the action does not choose it, at least
-for a centred spherical system: every object closes, and where its
-surface sits is set by the dynamics.
+the sweep. In a constant linear response the Sun's centred uniform
+spherical shell transforms into a homoeoid and contributes no interior
+quadrupole. This cancellation depends on the shape. The potential is
+continuous across the closure surface, where its normal slope can jump.
+We adopt the Jacobi radius as a physical premise. For a centred
+spherical system in a uniform host the action selects no finite radius.
 \end{abstract}
 
 \keywords{SST, net-field rule, field object, closure boundary, Jacobi radius, balayage, four ports, preferred foliation, action, MOND, proof}
@@ -105,9 +101,9 @@ assumptions, not derived from the split. $G$ is Newton's
 constant $G_{\rm N}$ throughout; Paper~VII writes it as
 $(17/13)\,G_{\rm bare}$~\cite{NelsonVII}.
 
-Every statement is checked by the verification script (36 checks, labelled
-A1--J5 below) with two 3D solutions; the algebra is machine-checked in
-Lean~4 (15 theorems)~\cite{NelsonScript}.
+The verification script reports 36 checks (A1--J6), including
+numerical examples. The Lean~4 file checks selected algebraic steps
+(15 theorems)~\cite{NelsonScript}.
 
 % ----------------------------------------------------------------------
 
@@ -122,11 +118,15 @@ r_{J,k}^3 = \frac{GM_k}{4\Omega^2 - \kappa^2},
 $\Omega$, $\kappa$ the host's circular and epicyclic frequencies
 ($2\Omega^2$ for a flat curve). Sweep $\rho_k$ onto $\Sigma_k$ by
 harmonic measure (balayage), $\rho_k \to B_k\rho_k$: the mass is moved
-to the sphere so that the field outside is unchanged, for any shape of
-system. Balayage works onto the boundary of any regular domain, so the
-sphere can be replaced by the true, anisotropic Jacobi surface; the
-sphere is the approximation for a near-circular orbit with $r_J$ small
-against the host's scale, and Theorem~1 holds for either. The system's own interior field is
+to the sphere so that the exterior Newtonian field is unchanged.
+Indeed for an exterior point $p$, the function $1/|x-p|$ of the
+source position is harmonic throughout the ball. Its boundary average
+under harmonic measure at $x$ equals its value there. Integrating
+over the source proves equality of exterior potentials and hence of
+fields. The same argument works in a bounded domain regular for the
+Dirichlet problem, with mass supported strictly inside. Using an
+actual Hill lobe requires checking regularity near its saddles.
+The system's own interior field is
 \begin{equation}
 \nabla^2 d_k = 4\pi G\,(\rho_k - B_k\rho_k),\qquad d_k = 0 \text{ outside } \Sigma_k,
 \label{eq:d}
@@ -168,8 +168,8 @@ than Poisson's equation, and what mass its pointer carries is open
 the field outside a galaxy looks heavier). Which objects are drained
 is the net-field rule's premise,
 which names the observable a marker must measure, the growth of flux
-across empty shells~\cite{NelsonNFR}; where each surface sits is set by
-the dynamics, here the Jacobi radius. On each slice
+across empty shells~\cite{NelsonNFR}; we take each surface at
+the Jacobi radius as an additional premise. On each slice
 of the preferred foliation, harmonic measure and $\nabla^2$ are those
 of the slice's metric, so the construction is covariant under the
 foliation's symmetry. The action is
@@ -211,10 +211,9 @@ the plain law to $10^{-11}$ under two laws, which change it by 2\%
 while the $d_k$ are shared (checks A1--A5).
 \end{proof}
 
-Inside the Sun's sphere the mountain carries the galaxy's slope and
-tide, and also every neighbour's field and swept shell; the law acts
-on all of it. Neighbours read each other; only the Sun's own field is
-excluded from the law, because only the Sun owns it.
+The mountain includes the Sun's swept source and the swept sources
+of its neighbours. All the Newtonian residuals enter the total
+potential separately, including those of overlapping systems.
 
 % ----------------------------------------------------------------------
 
@@ -230,7 +229,8 @@ and its centre of mass falls with $-b$. At leading order it meets the
 NET Field through four channels: one temporal ($c_0$, the lapse: its
 clock rate) and three spatial ($b$, its free fall). The dipole term
 vanishes at the centre of mass, and the tidal term needs the object's
-extent, suppressed by $(s/r_J)^3$: $4\times10^{-17}$ at 1~AU,
+extent. For a host tidal scale $GM/r_J^3$, the tidal acceleration
+relative to $GM/s^2$ scales as $(s/r_J)^3$: $4\times10^{-17}$ at 1~AU,
 $3\times10^{-14}$ at Saturn.}
 
 \begin{proof}
@@ -264,13 +264,13 @@ $5.4\times10^{-22}$~kg\,m$^{-3}$, it is $\sim2\times10^{-19}$~m/s$^2$
 inside Saturn's orbit, tide-sized, and that density is $5\times10^{-5}$
 of the ephemeris bound on unseen mass there~\cite{Pitjev2013}.
 (b) No self-tail: the pointwise $a_0\mu$ of a system's own field is
-absent; the environment-dependent terms of (a) remain. (c) Neighbours keep their full Newtonian pull on each
-other. (d) $\gamma = 1$ at leading order, and to linear order in the
+absent; the environment-dependent terms of (a) remain. (c) Each neighbour's Newtonian residual enters the total
+potential with unit coefficient. (d) $\gamma = 1$ at leading order, and to linear order in the
 slow-motion limit the Sun carries no khronon of its own, while the
 galaxy's is flat across the solar system~\cite{NelsonKh}. (e) Outside
-its sphere a system's field is exact for any shape; inside, the
-harmonic extension of its own multipoles from $\Sigma_k$ enters the
-mountain, suppressed as in Theorem~2.}
+its sphere the sweep preserves a system's Newtonian field exactly.
+The law acts on the swept sources. In general the nonlinear host
+response needs its own solution.}
 
 \begin{proof}
 (a) checks B1--B2; (b), (c) Fig.~\ref{fig:demo} and checks G1--G3; (d), (e)
@@ -294,8 +294,9 @@ with the verifier~\cite{NelsonScript}.}
 
 \section*{Proposition 4 (the scale and the overlaps)}
 
-\emph{(a) The Sun's closure sphere is $1.44$~pc, inside the window from
-the Cassini bound ($0.058$~pc) to binding~\cite{NelsonNFR}. (b)
+\emph{(a) The Sun's closure sphere is $1.44$~pc, using the adopted
+tide. The $0.058$~pc lower scale in~\cite{NelsonNFR} uses a uniform
+ball. That Cassini estimate depends on the mass distribution. (b)
 $\alpha$~Centauri ($2\,M_\odot$, $1.34$~pc away) has $1.81$~pc: each
 sphere contains the other's centre. In the solar neighbourhood the
 spheres' reduced density is $\eta \approx 0.63$ (for Poisson-placed
@@ -316,8 +317,7 @@ Checks D1--D3 ($v = 220$~km/s at the Sun, $184$~km/s in the outer
 halo; local stellar density $0.05\,M_\odot$\,pc$^{-3}$).
 \end{proof}
 
-The data give a window; choosing the Jacobi radius within it is the
-premise of where the surface sits.
+The overlap calculation uses the assumed radii. It does not select them.
 
 % ----------------------------------------------------------------------
 
@@ -367,10 +367,11 @@ star or galaxy, closes its own envelope with the same $k = 4$
 structure, without global coordination, and that one Poisson equation
 holds at every level, $\nabla^2\Phi = k\pi\,\tfrac{k^2+1}{kd+1}\,
 G_{\rm bare}\,\rho = 4\pi G_{\rm N}\rho$ ($4\pi\cdot17/13 =
-16.433$)~\cite{NelsonVII}. In the ownership action this becomes exact:
+16.433$)~\cite{NelsonVII}. For fixed ownership we obtain the following results.
 
-\emph{(a) Nesting telescopes. For an envelope $\Sigma_j$ inside
-$\Sigma_k$, sweeping onto $\Sigma_j$ and then onto $\Sigma_k$ equals
+\emph{(a) Nesting telescopes. For strictly nested smooth
+envelopes $\Sigma_j$ inside $\Sigma_k$ and mass inside the former,
+sweeping onto $\Sigma_j$ and then onto $\Sigma_k$ equals
 sweeping onto $\Sigma_k$: $B_kB_j = B_k$. So
 \[
 \rho - B_k\rho = (\rho - B_j\rho) + (B_j\rho - B_kB_j\rho):
@@ -380,15 +381,15 @@ field, each a Poisson field with the same $4\pi G_{\rm N}$, and the
 mountain sees only the outermost shell. Inner envelopes, whatever their
 radii and shapes, are invisible above their own level.}
 
-\emph{(b) $4\pi = k\pi$ per face. The tetrahedron's rotations carry one
+\emph{(b) Four equal solid angles. The tetrahedron's rotations carry one
 face direction to all four, so its faces cut the sphere into four
 quarters of $\pi$ steradians each. The total flux through an envelope
 is $4\pi GM$ for any interior mass (Gauss). Per face it is $\pi GM$ for
-a centred monopole; in general each face's flux is $\pi GM$ plus the
-object's dipole about the sphere's centre (zero when the sphere is
-centred on the centre of mass) and the part of its quadrupole that the
-four faces can see, suppressed by $(s/R)^2$: about $10^{-8}$ for the
-planets inside the Sun's $1.44$~pc sphere. This is the Newtonian flux
+a centred monopole. In general the dipole correction vanishes
+at the centre of mass. For a source of size $s\ll R$ the visible
+quadrupole contributes at relative order $(s/R)^2$, about $10^{-8}$
+on the planetary scale for the Sun's $1.44$~pc sphere. Higher
+multipoles can also contribute to individual faces. This is the Newtonian flux
 of the system's own field; for the mountain the conserved flux is the
 constitutive one, $\oint\bar\mu\nabla\bar\Phi\cdot d\mathbf A$. The $4\pi$
 itself is Gauss's geometry, which the four faces partition.}
@@ -403,18 +404,20 @@ field $\bar\Phi = c_0 + b\cdot x + \tfrac12x\cdot Tx$ ($T$ symmetric) gives}
 \textstyle\sum_f n_f\,\bar\Phi(Rn_f) &= \tfrac43Rb \pm \tfrac{4}{3\sqrt3}R^2(T_{23}, T_{13}, T_{12}),
 \end{aligned}
 \]
-\emph{with $+$ for TetA and $-$ for TetB. The sum is the temporal port,
-the clock rate, plus the mean density inside, $\operatorname{tr}T =
-4\pi G(\rho_{\rm diffuse} + \rho_{\rm TetB})$; the traceless tide drops
+\emph{with $+$ for TetA and $-$ for TetB. The sum gives four times $c_0$
+plus the trace contribution shown above. In a smooth region with
+no swept mass the quadratic model gives $\operatorname{tr}T =
+4\pi G(\rho_{\rm diffuse} + \rho_{\rm TetB})$. The traceless tide drops
 out. Inside an envelope the mountain is not harmonic in general, so the
 trace stays. The weighted sum is the three
 spatial ports (free fall), with a chiral leak of the tide, the
 $x \leftrightarrow yz$ mixing of the Walsh-eigenmode
 proof~\cite{NelsonWalsh}. Read at both tetrahedra, the stellated
 octahedron's eight cube corners, it is $8c_0 + \tfrac43R^2\operatorname{tr}T$
-and $\tfrac83Rb$: the chiral leak cancels. For a harmonic host, a single tetrahedron reads it exactly
-through the quadrupole (a spherical 2-design), the stellated octahedron
-through the octupole (a 3-design).}
+and $\tfrac83Rb$: the chiral leak cancels. A single tetrahedron gives
+the exact spherical average through degree two (a spherical 2-design),
+the cube through degree three (a 3-design). This concerns averages.
+The quadrupole $x^2-y^2$ vanishes at all eight tips.}
 
 \emph{(d) Scale-universal, not scale-invariant. Each sphere is set by
 its own mass and its host's tide, and the same rule applies at every
@@ -426,18 +429,25 @@ radius by $\lambda$ stretches a closure radius by $\lambda^{2/3}$, and
 $a_0$ sets a scale in the law's crossover.}
 
 \begin{proof}
-(a) Lean \texttt{nested\_telescope}; 1D, $2\times10^{-16}$ (check H1).
+(a) Extend any continuous outer boundary value harmonically
+inwards. Its restriction to the inner domain is already harmonic,
+so sweeping first to the inner boundary preserves its integral.
+Thus the two outer measures agree on every continuous test.
+Lean \texttt{nested\_telescope} takes this identity as a hypothesis.
+In one dimension the two sweeps agree to $2\times10^{-16}$ (check H1).
 (b) Check H2: total $4\pi GM$; a mass $0.1R$ off-centre gives 29\% through
 the nearest face; a face-axis quadrupole gives $25.3\%$ at $0.1R$ and
-$27.4\%$ at $0.3R$; one of the other symmetry type does not show. (c)
-Lean \texttt{faces\_read\_ports} (with the unnormalised directions
-$(\pm1,\pm1,\pm1)$); checks H3--H4. (d) Checks H5--H6.
+$27.4\%$ at $0.3R$; one of the other symmetry type does not show. (c) The two tip sums follow by substitution (Lean
+\texttt{faces\_read\_ports} uses unnormalised signs, checks H3--H4).
+On unit directions the first moments vanish and the second moments
+are $\delta_{ij}/3$, as on the sphere. Opposite corners cancel all
+cubic terms. (d) Checks H5--H6.
 \end{proof}
 
 So Section~IX's ``each scale closes independently'' is the telescoping
 identity, its universal Poisson equation is the envelopes' equation at
 every level, and its $k = 4$ structure ``when interacting with external
-fields'' is the four ports, read cleanly by the dual tetrad. What is
+fields'' is the four ports, with the quadratic chiral terms cancelled by the dual tetrad. What is
 universal is closure: every object, drained or not, registers a
 pointer above its own level. The law acts on the drained host's
 mountain, not on its children's completed residuals. The four ports
@@ -462,22 +472,36 @@ the object's own potential on and outside $\Sigma_k$, settlement fills
 the interior with the least field energy
 $E = (1/8\pi G)\int|\nabla\psi|^2$ compatible with it.}
 
-\emph{Then: (a) the settled interior field is harmonic and unique
-(Dirichlet's principle); (b) it is exactly the field of the object's
-mass swept onto $\Sigma_k$, so the registered state determines $B_k$,
-and the swept density is the jump in the normal field across $\Sigma_k$;
-(c) the energy splits exactly,
+Assume a smooth bounded interior with smooth density supported
+strictly inside, and write $U_k$ for its Newtonian potential.
+
+\emph{Then (a) the settled interior potential is harmonic and unique
+by Dirichlet's principle. (b) It equals the potential of the swept
+mass. The jump in the outward normal derivative, outside minus
+inside, is $4\pi G$ times the surface density. Thus the registration
+determines $B_k\rho_k$. (c) The energy splits exactly,
 \[
 E[U_k] = E[U_k - d_k] + E[d_k],
 \]
-the residual $d_k$ being energy-orthogonal to every harmonic interior:
-what the ownership action removes from the law is precisely the object's
-interior field energy. For a mass off the centre of its sphere (any
-shape) the swept density is the Poisson kernel,
-$\sigma = M(R^2 - |a|^2)/4\pi R|x - a|^3$, and the interior completion is
-the field of the Kelvin image point.}
+since $d_k$ is energy-orthogonal to every harmonic interior.}
+
+For a sphere of radius $R$, the Poisson kernel gives the swept
+density at $|x|=R$,
+\[
+  \sigma(x)=\int_{|a|<R}\frac{R^2-|a|^2}{4\pi R|x-a|^3}\,dM(a).
+\]
+For a point mass this is one kernel times its mass. For $a\ne0$
+the harmonic completion is then the potential of the Kelvin image.
+The point example concerns the sweep alone, since the original
+point source has divergent self-energy.
 
 \begin{proof}
+The swept potential agrees with $U_k$ outside by harmonic measure,
+is continuous across the surface and is harmonic inside. Integrating
+Poisson's equation across the layer gives the jump. Integration by
+parts against any zero-trace change gives zero cross term with the
+harmonic potential. The remaining squared gradient integrates to
+zero only for the zero change. Taking $d_k$ as the change gives (c).
 (a), (c) Lean \texttt{least\_energy}: for an energy form $\beta \ge 0$
 and an interior change $v$ orthogonal to the registered field $h$,
 $\beta(h+v,h+v) = \beta(h,h) + \beta(v,v) \ge \beta(h,h)$. Checked in 1D:
@@ -505,12 +529,12 @@ arbitrary boundary data.
 
 \section*{Theorem 9 (the Cassini quadrupole)}
 
-In AQUAL and QUMOND the Sun's own field enters the law, and inside
+In AQUAL and QUMOND the Sun's own field enters the law, and near
 $r_M = \sqrt{GM/a_0} \approx 0.034$~pc it is comparable to the
 Galactic field. The combination is anisotropic and puts a quadrupole
 $\delta\Phi = \tfrac12 Q_2\,x_ix_j(e_ie_j - \delta_{ij}/3)$ into the
 planets' potential, $e$ the direction of the Galactic field. Cassini
-excluded the standard laws~\cite{Hees2014}; the latest bound, from
+constrained the choice of interpolating law~\cite{Hees2014}; the latest bound, from
 Cassini tracking with the DE440 data, is $Q_2 = (1.6 \pm 1.8)\times
 10^{-27}$~s$^{-2}$~\cite{Park2026}. Under ownership the Sun's own field
 is $d_\odot$, Poisson, and never enters the law. What the law sees of
@@ -519,7 +543,9 @@ the Sun is its mass swept onto its $1.44$~pc sphere.
 \emph{(a) The mountain's linear response about the Galactic field
 $g_e$ ($x = g_e/a_0$) is anisotropic: $\lambda_\perp = \mu$ across the
 field, $\lambda_\parallel = \mu + x\mu'$ along it, with
-$\lambda_\parallel/\lambda_\perp = 1 + 1/(1+x) = 1.4$ at the Sun.
+$\lambda_\parallel/\lambda_\perp = 1 + 1/(1+x)$, giving $1.4$
+for the adopted $x=1.5$. We hold the linear response constant
+and assume a uniform spherical shell.
 (b) Stretching along the field, $z = e z'$ with
 $e^2 = \lambda_\parallel/\lambda_\perp$, makes the operator
 $\lambda_\perp\nabla'^2$ and turns the Sun's uniform swept shell into a
@@ -530,18 +556,16 @@ the Galactic tide, $GM_\odot/r_J^3 = 4\Omega^2 - \kappa^2 =
 1.5\times10^{-30}$~s$^{-2}$ by the definition of $r_J$, which general
 relativity has too, and the trace term of Theorem~3(a). For a
 quadratic host the latter is exactly $w = (\operatorname{tr}T/6)
-(|x|^2 - R^2)$, with force $(\operatorname{tr}T/3)\,x$,
+(|x|^2 - R^2)$, with gradient $(\operatorname{tr}T/3)\,x$,
 $1.5\times10^{-31}$~s$^{-2}$: isotropic, so it adds nothing to $Q_2$.
-So GFD predicts no anomalous quadrupole at this order. The corrections,
-from the second order in the shell's field ($6\times10^{-34}$~s$^{-2}$)
-and from a closure surface that is not a sphere (a fraction of
-$GM_\odot/r_J^3$), stay below $\sim 10^{-30}$~s$^{-2}$, about a thousand
-times under the bound. This holds for the centred spherical shell in a
-constant linear response; a non-spherical surface with a non-uniform
-swept density is bounded, not computed.}
+The centred spherical shell thus adds no anomalous quadrupole in
+constant linear response. The estimated second-order scale is
+$6\times10^{-34}$~s$^{-2}$. For a non-spherical boundary,
+$GM_\odot/r_J^3$ gives a scale only. An upper bound would require
+control of the shape and swept density.}
 
 \emph{(d) The closure surface carries the additional parent-level TetB response. For a fixed
-closure surface, with jumps taken outside minus inside, the sweep
+smooth closure surface away from other sheets, with jumps taken outside minus inside, the sweep
 gives $[n\cdot\nabla d_k] = -4\pi G\sigma$ and the mountain's flux
 condition $[n\cdot\bar\mu\nabla\bar\Phi] = 4\pi G\sigma$, $\sigma$ the
 swept density. Since $\Phi = \bar\Phi + \sum d_k$,
@@ -550,7 +574,7 @@ swept density. Since $\Phi = \bar\Phi + \sum d_k$,
 \equiv 4\pi G\,\sigma_{\rm eff}:
 \]
 the potential is continuous and its slope has a kink, a phantom surface
-layer $\sigma_{\rm eff}$, the $(1-\bar\mu)$ share of the swept mass.
+layer of effective density $\sigma_{\rm eff}$ given by the jump.
 It is already in Theorem~1's field equation, as a distribution; nothing
 is added by hand. For the centred shell in the response $A$, the outside
 slope is normal (the potential is constant inside) and equal to
@@ -626,17 +650,17 @@ the native construction of a sufficient pointer and the mechanism
 that prevents repeated partitioning of a completed child.
 \item \emph{Where each closure surface sits}, here the Jacobi radius.
 It is the premise; Theorem~6 shows, in the spherical case, that it
-cannot come from minimising energy. The companion proof shows that the
-field's stagnation surface and the surface matter cannot leave are one
-surface, narrowing the premise to registration there~\cite{NelsonCS}.
+cannot come from minimising energy. The companion proof shows that in the
+circular Hill model the central lobe confines members that start
+inside it below the critical Jacobi energy~\cite{NelsonCS}. Physical
+registration there remains a premise.
 \item \emph{The drained level}: a galaxy as a pointer in its cluster,
 with the law acting inside its own accounting, and the mass its pointer
 carries.
 \item \emph{Time-dependent ownership} (mergers, stripping), and energy
 conservation across a moving closure surface.
 \item \emph{General shapes} in Theorem~6, and the exact
-non-spherical closure surface in Theorem~9 (bounded there, not
-computed).
+quadrupole for a non-spherical closure surface in Theorem~9.
 \item \emph{Relativistic order}: $\gamma = 1$ and the khronon result at
 leading and linear order only; the sweep and $d_k$ are defined on
 static slices, and their definition and variation in a dynamical

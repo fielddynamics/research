@@ -41,29 +41,29 @@
 \ead{stephen@fielddynamics.org}
 
 \begin{abstract}
-The constitutive law of Gravity Field Dynamics, $\mu(x) = x/(x+1)$,
-fits galaxies without dark matter, but applied to each star's own field
-it leaves a pull of nearly $a_0$ at every planet and an external-field
-quadrupole five times the Cassini bound. We prove that this failure is
-forced for every exchange-symmetric law with flat rotation curves. The
-rule that avoids it rests on two premises, which we state rather than
-derive. First, a drain belongs to a field, not to a body: $\mu$ acts only
+In spherical symmetry the constitutive law of Gravity Field Dynamics,
+$\mu(x)=x/(x+1)$, adds nearly $a_0$ to a star's strong Newtonian
+pull. This limiting excess is forced by exchange symmetry and
+$\mu(x)/x\to1$ at low acceleration. The external-field quadrupole
+is a separate calculation for this law in QUMOND. We examine a
+proposed alternative under three premises.
+First, a drain belongs to a field, not to a body: $\mu$ acts only
 on a field that has a drain, a galaxy's, while every body's TetB is
 enclosed in it and counted in its $GM$. Second, $\mu$ acts on that
 field's net field coarse-grained on the tidal (Jacobi) scale of each
-bound system. Given these, a field without a drain is Newton and general
-relativity with the bare $G$, and four properties are equivalent: the
+bound system. Third, we assume Newtonian gravity and general
+relativity with the bare $G$ for a drainless field. In the radial
+model four properties are equivalent: the
 law is linear, a body inside responds with the bare $G$, flux is
-conserved across empty shells, and there is no TetB share. Each is a
-rational function of $\mu$ vanishing only at $\mu = 1$, and the flux
-exponent $2(1-\mu)/(2-\mu)$ is an involution of $\mu$ that singles out
+conserved across empty shells, and there is no TetB share. Their four departures from the Newtonian
+case vanish together at $\mu=1$. The map from $\mu$ to the local flux
+slope $2(1-\mu)/(2-\mu)$ is an involution that singles out
 $x/(x+1)$ among the standard laws. A star system is a rubber sheet in its
-galaxy's field: inside it the galaxy acts only through free fall and its
-tide, about $10^{-18}$\,m\,s$^{-2}$ at Saturn, and Cassini puts the
-sheet's edge beyond $1.2 \times 10^4$\,AU, consistent with the Jacobi
-radius of $2.9 \times 10^5$\,AU. Two remote globular clusters require
-the bare $G$ at more than $8\sigma$, and bound wide binaries are
-predicted to be Newtonian to within $(s/r_J)^3$.
+galaxy's field. For the uniform-ball prescription in the adopted
+Galactic field, Cassini gives a lower scale of $1.2\times10^4$\,AU
+for the Sun, below the assumed Jacobi radius of $2.9\times10^5$\,AU.
+We estimate the residual in wide binaries and compare two choices
+of coupling for remote globular clusters.
 \end{abstract}
 
 \keywords{constitutive law, net-field rule, external field effect, MOND,
@@ -73,7 +73,7 @@ solar system, Cassini, globular clusters, wide binaries, proof}
 
 \section*{Setting}
 
-In a galaxy, the total pull $g_t$ and the Newtonian pull of the visible
+In the spherical model, the total pull $g_t$ and the Newtonian pull of the visible
 matter $g_N$ are related by $\mu(g_t/a_0)\,g_t = g_N$, with
 $\mu(x) = x/(x+1)$ the share of the field carried by TetA and $1 - \mu$
 the share carried by TetB~\cite{NelsonL2,NelsonL3,NelsonTug}. Solving,
@@ -82,13 +82,12 @@ the share carried by TetB~\cite{NelsonL2,NelsonL3,NelsonTug}. Solving,
   \label{eq:F}\\
   g_N = \frac{g_t^2}{g_t + a_0} = \mu(g_t/a_0)\,g_t. \nonumber
 \end{gather}
-The law fits the rotation curves of galaxies with one measured
-acceleration, $a_0$~\cite{Milgrom1983,SPARC}. The question this proof settles is
-\emph{which} field it acts on. AQUAL~\cite{BM1984} and
-QUMOND~\cite{Milgrom2010} apply it to the total field at every point,
-and that reading is excluded in the solar
-system~\cite{Hees2014,Hees2016}. The framework's answer, which we make
-exact, rests on three premises.
+The radial relation is also used to estimate galaxy rotation
+curves~\cite{Milgrom1983,SPARC}. Away from spherical symmetry
+AQUAL~\cite{BM1984} and QUMOND~\cite{Milgrom2010} require their own
+field equations. Solar-system tests constrain the application of
+this law to individual stars~\cite{Hees2014,Hees2016}. We study the
+following alternative.
 
 \begin{definition}[premises]
 \textbf{(D) Drain criterion.} A drain belongs to a field, not to a
@@ -119,13 +118,13 @@ the framework must meet.
 Let $m = \mu(x) \in (0,1]$. For the law~\eqref{eq:F}:
 \begin{enumerate}
 \item[(i)] \emph{Linearity.} $F$ is strictly subadditive,
-  $F(b + c) < F(b) + F(c)$, and its degree is
+  $F(b + c) < F(b) + F(c)$ for $b,c>0$, and its degree is
   $d\ln F/d\ln g_N = 1/(2 - m)$: one only at $m = 1$, one half in the deep
   field.
-\item[(ii)] \emph{Response.} A guest field $\delta$ sent through the
+\item[(ii)] \emph{Response.} An infinitesimal guest field $\delta$ sent through the
   host's law at host field $g_e$ responds with $\nu_\perp = 1/m$
   across it and $\nu_\parallel = 1/[m(2-m)]$ along it. Both exceed 1 at
-  every finite field.
+  every finite positive field.
 \item[(iii)] \emph{Flux.} Around a point mass the flux
   $\Phi = 4\pi r^2 g_t$ has local logarithmic slope $s=d\ln\Phi/d\ln r$ with
   \begin{equation}
@@ -184,16 +183,16 @@ returns $a_0$ to $0.2\%$.
 (a) The exterior Newtonian monopole depends only on total mass, however
 that mass is split between TetA and an enclosed TetB, so that term alone cannot separate them. In spherical symmetry it gives the full exterior field. Flows inside it, such as a sunspot's vortex closing
 within the Sun, conserve the enclosed mass and change the exterior only
-through multipoles $\propto r^{-(l+1)}$. (b) Under the screening law
+through potential multipoles $\propto r^{-(l+1)}$. (b) Under the screening law
 $x(1-\mu) = \mu$, the TetB share is $1/(1+x)$: about
-$4 \times 10^{-13}$ at the Sun's surface, rising to 1 only in a core of
-radius $r_B = 3a_0/(4\pi G\rho_c) \approx 3\,\mu$m at the centre, the
-ball's Field Origin. (c) Read pointwise, the screened TetB's extra mass
+$4 \times 10^{-13}$ at the Sun's surface, rising to $1/2$ at
+$r_B=3a_0/(4\pi G\rho_c)\approx3\,\mu$m in the uniform-core estimate
+and tending to one at the centre. (c) Read pointwise, the screened TetB's extra mass
 is below $a_0R_\odot^2/G \approx 9 \times 10^{17}$\,kg, or
 $4 \times 10^{-13} M_\odot$, fixed by $R_\odot$ and counted in $GM$. The
 ephemerides give $\dot{(GM)}/GM = (-5.0 \pm 4.1)\times10^{-14}$ per year,
 which radiation alone ($-6.8\times10^{-14}$) accounts
-for~\cite{Pitjeva2012}, so any TetB exchange across the surface is below
+for~\cite{Pitjeva2012}, so in the absence of compensating changes the inferred fractional exchange rate is below
 about $10^{-13}$ per year.
 \end{proposition}
 
@@ -213,7 +212,7 @@ a constant pull that no rescaling of $GM$ removes. (b) This is forced.
 For every $\mu$ with the exchange $\mu(1/x) = 1 - \mu(x)$ and the deep
 limit $\mu(u)/u \to 1$ as $u \to 0^+$, $x(1-\mu(x)) = \mu(1/x)/(1/x)
 \to 1$ as $x \to \infty$. (c) In the Milky Way's field at the Sun,
-$x \approx 1.9$, the law applied pointwise gives an external-field
+$x \approx 1.9$, the QUMOND calculation for~\eqref{eq:F} gives an external-field
 quadrupole $Q_2 \approx 4.6 \times 10^{-26}$\,s$^{-2}$, against
 Cassini's $(3 \pm 3) \times 10^{-27}$\,s$^{-2}$~\cite{Hees2014}.
 \end{proposition}
@@ -227,29 +226,32 @@ the tidal component at the Sun~\cite{Milgrom2010,NelsonBimetric}.
 
 \section*{The rubber sheet}
 
-Let $P$ be the pointer projection: replace the mass inside each sheet, a
-ball of radius $\ell$ about its centre of mass, by a uniform ball of the
-same mass. Write the field as
+Assign each mass once. For a fixed system, $P$ replaces its mass by
+a uniform ball of radius $\ell$ at its centre of mass. Newtonian
+linearity gives $g_N(\rho)=g_N(P\rho)+g_N(\rho-P\rho)$. We propose
+to apply the response to the first term alone,
 \begin{equation}
   g = F\bigl[g_N(P\rho)\bigr] + g_N(\rho - P\rho). \label{eq:split}
 \end{equation}
-By linearity of $g_N$ this is an identity; the rule is that only the
-first term, the drained host, goes through $F$, while the second, the
-sheet's own field, stays linear with the bare $G$ by (A).
+Here $F$ rescales the magnitude as in~\eqref{eq:F} while preserving
+direction, with zero mapped to zero. This is an algebraic prescription.
+Even when $g_N$ is a gradient, $\nabla\times(\nu g_N)=\nabla\nu\times
+g_N$ need not vanish.
 
 \begin{theorem}[the rubber sheet]\label{thm:sheet}
 (a) $P$ conserves mass, is idempotent, and nested projections compose:
 projecting a small ball and then a larger one containing it is the same
-as projecting the larger one. Far away, a sheet's field is its monopole
+as projecting the larger one. Far away, a sheet's field is approximated by its monopole
 at the centre of mass, with no dipole and corrections of order
 $(d/D)^2$. (b) Outside the sheet, $\rho - P\rho$ has no monopole and, about
 the centre of mass, no dipole. For a spherical sheet its field vanishes
 identically, $GM/r^2 - g_{\rm ball}(r) = 0$ for $r \ge \ell$, and is
-continuous at $\ell$; inside, it is $GM/r^2 - GMr/\ell^3$. Otherwise what
+continuous at $\ell$ for a source supported strictly inside.
+For this spherical source the interior residual is $GM_{\rm enc}(r)/r^2-GMr/\ell^3$. For a
+central point the enclosed mass is $M$ at every $r>0$. For a non-spherical source what
 remains outside is the sheet's own quadrupole and higher multipoles,
 falling as $r^{-4}$ or faster, ordinary Newtonian gravity counted once
-(for the solar system at 1\,pc, $6\times10^{-13}$ of the monopole). The
-host's field, and every galactic prediction, is unchanged.
+(for the solar system at 1\,pc, $6\times10^{-13}$ of the monopole). At fixed mass, centre and radius the projected source is unchanged.
 (c) A uniform host field drops out of every relative acceleration, and
 with pairwise antisymmetric internal forces the centre of mass falls
 with it. (d) No self-force: the term $k(p - c)$, $k = GM/\ell^3$, that
@@ -266,7 +268,10 @@ tide's, $k = 2\Omega^2$.
 \end{theorem}
 
 \begin{proof}
-(a) $P$ depends only on the mass inside its ball; expand the potential
+(a) A uniform ball preserves the total mass and its first moment.
+Repeating the projection leaves it unchanged, and replacing an entire
+child inside the parent leaves the parent's mass and centre unchanged.
+Expand the potential
 of the sheet's masses about the centre of mass. (b) The shell theorem,
 and $\sum_i m_i(p_i - c) = 0$.
 (c) The host term cancels in differences; $\sum_{ij}F_{ij} = 0$ for
@@ -276,12 +281,12 @@ $\Phi'/R = v^2/R^2$, and $\kappa^2 = R\,d\Omega^2/dR + 4\Omega^2$.
 \end{proof}
 
 \begin{proposition}[the sheet's edge]\label{prop:edge}
-The residual's anisotropic part, $|\nu_\perp - \nu_\parallel|\,GM/\ell^3$,
+In the uniform-ball linearisation the residual's anisotropic part, $|\nu_\perp - \nu_\parallel|\,GM/\ell^3$,
 is a quadrupole, $0.39\,GM/\ell^3$ at the Sun. Cassini requires
 $\ell \gtrsim 1.2 \times 10^4$\,AU, about $1.7\,r_M$ with
 $r_M = \sqrt{GM/a_0} \approx 7000$\,AU; a sheet ending at the Sun's own
-ring $x = 1$ leaves $4.5 \times 10^{-26}$\,s$^{-2}$, the pointwise reading
-again. Binding caps the edge at the Jacobi radius, $1.4$\,pc or
+scale $g_N=a_0$ gives a formal estimate of $4.5 \times
+10^{-26}$\,s$^{-2}$ by extrapolating the linear response. Binding caps the edge at the Jacobi radius, $1.4$\,pc or
 $2.9 \times 10^5$\,AU, 24 times the bound. Both scale as $M^{1/3}$, so the
 window is the same for every star at the Sun's radius. From $GM$, $\Omega$
 and $a_0$ every length is $r_M f(\pi)$ with the one group
@@ -303,18 +308,19 @@ exterior mass can contribute.
 (a) A host factor on $G$, $G \to G/\bar\mu$, is invisible to orbits,
 since Kepler's law sees only $GM$. (b) Photometric masses see it. The
 outer-halo clusters Pal~14 and Pal~4~\cite{Jordi2009,Frank2012} sit at
-$x \approx 0.13$ and $0.12$. With the bare $G$ their dispersions fit
-within $1.0\sigma$ and $0.4\sigma$; with the host factor
-($\nu \approx 8$) they are excluded at $8.9\sigma$ and $11.1\sigma$. So
-the host enters a drainless field only through free fall and tide, never
-as a factor on $G$. This test uses only Newton, since a cluster has no
-drain.
+$x \approx 0.13$ and $0.12$. With the adopted photometric masses and dispersion
+estimator~\cite{Wolf2010}, the discrepancies for bare $G$ are
+$1.0\sigma$ and $0.4\sigma$. With the host factor ($\nu\approx8$)
+they are $8.9\sigma$ and $11.1\sigma$. These comparisons depend on
+the mass and dispersion estimates.
 \end{proposition}
 
 \begin{proposition}[predictions]\label{prop:pred}
-(a) For the uniform ball with $\ell = r_J$, a bound wide binary is Newtonian to within
-$0.53(s/\ell)^3$, below $10^{-4}$ at 20\,kAU, including beyond
-$r_M \approx 10^4$\,AU. A boost growing as $s^3$ inside a cutoff would
+(a) For total mass $2\,M_\odot$ at the Sun's Galactic radius,
+$\ell=r_J\simeq 3.7\times10^5$\,AU. In linear response the extra
+relative acceleration from the uniform ball, divided by $GM/s^2$,
+is at most $0.53(s/\ell)^3$, below $10^{-4}$ at 20\,kAU. This
+estimate excludes the host tide. A boost growing as $s^3$ inside a cutoff would
 instead measure $\ell$: $15\%$ at 10\,kAU if $\ell$ sat at the Cassini
 bound. Rules that send the binary through the host's
 law give $1.17$, $1.35$ and $1.47$ at $5$, $10$ and $20$\,kAU for
@@ -329,9 +335,9 @@ the standard law's $1/(2-\mu^2)$ by $0.102$, and GFD's wins in 200 of
 \end{proposition}
 
 \begin{remark}[the vortex]
-The picture is exact fluid mechanics. Navier--Stokes is Galilean
-invariant, so a pebble in a stream sees the stream's gradient, never the
-stream: free fall and tide. An open drain sustains the steady Burgers
+A common constant boost leaves relative velocities unchanged by
+Galilean invariance. A pebble can still feel drag if it moves relative
+to the stream. An open drain sustains the steady Burgers
 vortex~\cite{Burgers1948}; with no drain the Lamb--Oseen vortex decays,
 keeping its total circulation, as a body keeps its $GM$.
 \end{remark}
@@ -344,12 +350,13 @@ motivates by elimination but does not derive. What the proof adds is
 their consequences, made exact, and the data they must meet. One
 further point remains open: an observable marker of a drained field that does
 not use its rotation curve (Theorem~\ref{thm:faces}(iii) says it must
-measure flux growth across empty shells). The covariant derivation of
-which time leg's acceleration enters $\mu$, left open
-in~\cite{NelsonSST}, is given in the mountain-scale
-proof~\cite{NelsonMS}: reading the law's term on modes longer than each
-bound system's Jacobi radius, the action gives this rule's split
-exactly. Dwarf spheroidal galaxies are not used: they are
+measure flux growth across empty shells). The mountain-scale action~\cite{NelsonMS} uses a different
+prescription. It sweeps owned mass onto a boundary by harmonic
+measure and solves a nonlinear field equation for the host. Even
+for a centred point source, a uniform spherical shell gives zero
+Newtonian field inside, whereas our ball gives $GMr/\ell^3$.
+Neither prescription derives the physical choice of boundary.
+Dwarf spheroidal galaxies are not used: they are
 supported by random motions rather than rotation, and the decode is
 defined for rotation curves. The cluster test uses a simple dispersion
 estimator~\cite{Wolf2010}; the RAR slope is sensitive to scatter and to

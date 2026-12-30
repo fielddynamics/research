@@ -49,10 +49,9 @@ symmetry $T_d$ the modes fall into two sectors: the constant mode $1$ and
 the chamber sign $xyz$ ($A_1$), and the six $T_2$ modes, three vector
 modes $x, y, z$ and three bivector modes $yz, xz, xy$. We prove four
 things. Every Walsh function is an eigenmode of a $T_d$-invariant coupling
-on the cube's corners exactly when TetA and TetB are alike; otherwise $1
-\leftrightarrow xyz$ and $x \leftrightarrow yz$, $y \leftrightarrow xz$, $z
-\leftrightarrow xy$ mix, with angles in closed form, and in the whole
-cube, with its Field Origin, the pairing holds mode by mode. The cube's
+on the cube's corners exactly when TetA and TetB are alike. Otherwise
+mixing occurs in one or both sectors. We give the angles and extend
+the block reduction to the whole cube away from the internal spectrum. The cube's
 vortices are made of $T_2$ modes. One chamber recovers four independent combinations
 of the eight Walsh coefficients. Together the chambers separate
 all eight coefficients through linear symmetric readouts. The
@@ -140,7 +139,7 @@ distinct.
 
 \section{The pairing of the grades}
 
-\begin{theorem}[The cube's corners under $T_d$]
+\begin{theorem}[Corners under $T_d$]
 \label{thm:pairing}
 \begin{enumerate}
 \item[(i)] Under $T_d$ the corners carry $2A_1 \oplus 2T_2$: $1$ and
@@ -168,16 +167,16 @@ distinct.
   $\epsilon_A = \epsilon_B$ and $h_{AA} = h_{BB}$, that is, if and only
   if $H$ is $O_h$-invariant (TetA and TetB alike). The eigenvalues are then
   $\alpha \pm \beta$ on $1, xyz$ and $\gamma \pm \delta$ on grades 1, 2.
-\item[(iv)] Otherwise $H$ mixes exactly the pairs $1 \leftrightarrow xyz$
-  and $x \leftrightarrow yz$, $y \leftrightarrow xz$, $z \leftrightarrow
-  xy$. The eigenmodes are $(\cos\theta, \sin\theta)$ in the chamber basis
-  of each block, with
+\item[(iv)] The pair $1,xyz$ mixes exactly when $\alpha_A\ne\alpha_B$.
+  The pairs $x,yz$ and $y,xz$ and $z,xy$ mix exactly when
+  $\gamma_A\ne\gamma_B$. In a chamber block with diagonal entries
+  $a,c$ and off-diagonal entry $b$, the unit vector
+  $(\cos\theta,\sin\theta)$ is an eigenvector exactly when
   \begin{equation}
-  \tan 2\theta_{A_1} = \frac{2\beta}{\alpha_A - \alpha_B},\quad
-  \tan 2\theta_{T_2} = \frac{2\delta}{\gamma_A - \gamma_B},
+  (a-c)\sin 2\theta = 2b\cos 2\theta.
   \label{eq:mixing}
   \end{equation}
-  and weight $(\cos\theta + \sin\theta)^2/2$ on the lower grade of the pair.
+  It has weight $(\cos\theta + \sin\theta)^2/2$ on the lower grade of the pair.
 \end{enumerate}
 \end{theorem}
 
@@ -188,16 +187,16 @@ equivariant. (ii) $T_d$ has two orbits of corners and four of corner pairs
 Schur, $H$ preserves the $A_1$ and $T_2$ parts and acts on $T_2$ as a
 $2\times2$ matrix tensored with $I_3$; the entries follow from row sums and,
 on $T_2$, from $\sum_{b \sim a}s_d(b) = s_d(a)$ along edges and $s_d(-a) =
--s_d(a)$. (iii) $(1, \pm1)$ are eigenvectors of a block iff its diagonal
-entries agree, i.e.\ $\epsilon_A = \epsilon_B$ and $h_{AA} = h_{BB}$:
-invariance under $-I$, which exchanges the chambers and fixes the edge and
-diagonal pairs. Under $O_h$ the grades are four inequivalent
-representations. (iv) is a real symmetric $2\times2$ eigenproblem.
+-s_d(a)$. (iii) In the normalised sum and difference basis the off-diagonal
+entry is $(a-c)/2$. Both types of block are diagonal in this basis
+exactly when $\epsilon_A=\epsilon_B$ and $h_{AA}=h_{BB}$, the conditions
+for invariance under $-I$. (iv) Project the image of the unit vector
+onto $(-\sin\theta,\cos\theta)$ and set the result to zero.
 \end{proof}
 
 This is the cube's form of a standard fact of tetrahedral chemistry: in
-$T_d$, s and f$_{xyz}$ both carry $A_1$ and mix, and p and d($t_2$) both
-carry $T_2$ and mix~\cite{Cotton1990}. Vectors and bivectors both carry
+$T_d$, s and f$_{xyz}$ both carry $A_1$ and can mix, and p and d($t_2$) both
+carry $T_2$ and can mix~\cite{Cotton1990}. Vectors and bivectors both carry
 $T_2$ only because $T_d$ has no inversion.
 
 \begin{proposition}[The whole cube]
@@ -206,13 +205,12 @@ $T_2$ only because $T_d$ has no inversion.
 \item[(i)] If TetA and TetB are alike, the whole cube has an eigenbasis whose
   corner parts are pure Walsh grades: grade 0 ($A_1$, even), 3 ($A_1$,
   odd), 1 ($T_2$, odd), 2 ($T_2$, even).
-\item[(ii)] In general the corner part $c$ of an eigenmode at energy $E$
-  satisfies $H_{\rm eff}(E)c = Ec$, with $H_{\rm eff}(E) = H_{cc} +
+\item[(ii)] For $E$ outside the spectrum of $H_{rr}$, the corner part $c$
+  of an eigenmode at $E$ satisfies $H_{\rm eff}(E)c = Ec$, with $H_{\rm eff}(E) = H_{cc} +
   H_{cr}(E - H_{rr})^{-1}H_{rc}$, where $r$ is the Field Origin's seven
   sites (its six octahedron vertices and its centre). This operator is
   $T_d$-invariant, so it has the form (\ref{eq:blocks}) with
-  $E$-dependent entries: the pairing holds mode by mode, and each mode has
-  its own angle.
+  $E$-dependent entries. At an internal eigenvalue retain the coupled equations.
 \end{enumerate}
 \end{proposition}
 
@@ -386,7 +384,9 @@ a nonzero denominator.
 \label{prop:mu}
 Let $(\cos\theta, \sin\theta)$, $0 < \theta < \pi/2$, be the bonding mode
 of the $A_1$ block (\ref{eq:blocks}). Its TetA share of amplitude is $1/(1
-+ \tan\theta)$; the antibonding mode's, $1/(1 - \cot\theta)$, lies outside $[0,1]$ when defined. With $x = g_t/a_0$:
++ \tan\theta)$; the antibonding mode's, $1/(1 - \cot\theta)$, lies outside $[0,1]$ when defined. Take $g_t,a_0>0$ and put $x=g_t/a_0$. The ratio formulae for
+$\beta/(\alpha_A-\alpha_B)$ below apply only for $\alpha_A\ne\alpha_B$,
+$x\ne1$ and $\tan\theta\ne1$.
 \begin{enumerate}
 \item[(i)] \emph{Linear reading} (corner values are field values): $\mu =
   x/(1+x)$ if and only if $\tan\theta = a_0/g_t$, the mode proportional to
@@ -403,14 +403,18 @@ of the $A_1$ block (\ref{eq:blocks}). Its TetA share of amplitude is $1/(1
   \alpha_B) = \sqrt x/(x-1)$: the bond-orbital dictionary $V_3/V_2 = (x -
   1)/(2\sqrt x)$ of the diamond lattice.
 \item[(iv)] The readings agree only at $x = 1$ ($\theta = \pi/4$, $\mu =
-  \frac12$), where TetA and TetB are alike.
+  \frac12$), which forces $\alpha_A=\alpha_B$ but places no
+  condition on $\gamma_A-\gamma_B$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
 The mode has chamber sums proportional to $\cos\theta$ and $\sin\theta$,
-and chamber weights $\cos^2\theta$ and $\sin^2\theta$; the rest is algebra
-with $\tan 2\theta = 2\tan\theta/(1 - \tan^2\theta)$ and (\ref{eq:mixing}).
+and weights $\cos^2\theta$ and $\sin^2\theta$. Solving for
+$t=\tan\theta>0$ gives $1/x$ and $1/\sqrt{x}$ respectively.
+Equation~(\ref{eq:mixing}) gives $(\alpha_A-\alpha_B)t=\beta(1-t^2)$.
+Substitution gives the stated ratios where defined. At $x=1$ both
+readings give $t=1$, so the same equation gives $\alpha_A=\alpha_B$.
 \end{proof}
 
 The expression $g_t^2/(g_t + a_0)$ in (ii) is also the right-hand side of
@@ -420,8 +424,8 @@ linked by the AQUAL identity $\mu = dF/dy$~\cite{NelsonColes}; the
 proposition uses only the partition.
 
 \begin{remark}[Which reading]
-For the cube the linear reading is the consistent one. Every readout in
-Sections~4 and~5 is linear in the corner values; Letter~3 states the
+For the cube the linear reading is the consistent one. The chamber sums and frame
+readings are linear in the corner values. Their ratios need not be. Letter~3 states the
 partition as a division of the field itself, $g_s = \mu g_t$, with general
 relativity the case $\mu = 1$~\cite{NelsonL3}; the vortex study measures the
 TetA share as $g_{\rm bar}/g_{\rm obs}$~\cite{NelsonHourglass}; and the
@@ -438,9 +442,9 @@ represents, not about $\mu$.
 \section{Remarks}
 
 \begin{remark}[What has been proved]
-The cube's corners hold the Walsh standing waves exactly when TetA and
-TetB are alike, and in rotated pairs when they differ; in the whole cube
-the pairing holds mode by mode. The cube's vortices are made of $T_2$
+All eight Walsh functions are eigenmodes exactly when TetA and
+TetB are alike. Otherwise at least one sector mixes. The whole-cube
+reduction applies outside the internal spectrum. The cube's vortices are made of $T_2$
 modes. A single chamber gives four independent combinations of the
 eight Walsh coefficients. Together the chambers separate them all.
 Among linear symmetric readouts, the scalars read $1$ and $xyz$ and give $\mu$; the frames read the
@@ -496,7 +500,7 @@ S.~Nelson,
 S.~Nelson,
 \textit{Vortices of the Stellated Octahedron},
 Field Dynamics Research (2026),
-\url{https://github.com/fielddynamics/research/tree/main/proofs/vortices-of-the-stellated-octahedron}.
+{\small\url{https://github.com/fielddynamics/research/tree/main/proofs/vortices-of-the-stellated-octahedron}.}
 
 \bibitem{NelsonForced}
 S.~Nelson,

@@ -46,9 +46,9 @@ As angular shapes the four grades are s, p, d and f. Under the stellated octahed
 
 **1. The cube's corners hold the Walsh modes exactly when TetA and TetB are alike.** For any coupling on the corners with T_d symmetry:
 - **Alike.** If TetA and TetB have equal energies and internal couplings, all eight functions are exact eigenmodes. This is the coupling algebra's case.
-- **Different.** If they differ, the modes pair up and rotate: 1 with xyz, x with yz, y with xz, z with xy. The angles are in closed form.
+- **Different.** The pair 1 and xyz mixes when the scalar block has unequal diagonal entries. The three pairs x and yz, y and xz, z and xy mix when the other block has unequal diagonal entries. At least one sector mixes if the chambers differ.
 
-This is the cube's version of the standard s–f and p–d mixing of tetrahedral chemistry. In the whole cube, with its Field Origin, the pairing holds mode by mode, each mode with its own angle.
+This is the cube's version of the standard s–f and p–d mixing of tetrahedral chemistry. For the whole cube eliminating the internal sites requires the energy to lie outside the internal spectrum.
 
 **2. The vortices are made of T₂ modes.** The constant mode and the chamber sign never circulate. On the plain cube, x + iy circulates, while x and y alone don't.
 
@@ -85,7 +85,7 @@ The linear reading matches four things in the archive:
 - Letter 3's division of the field;
 - the measured share g_bar/g_obs from the hourglass work;
 - the coupling algebra's flow share;
-- every readout in this proof.
+- the chamber sums and frame readings used in this proof.
 
 If the field is a wave's intensity instead, the mode is proportional to (√g_t, √a₀). That is the diamond lattice's bond-orbital dictionary.
 
@@ -98,7 +98,7 @@ The [`lean/`](lean/) folder proves the note in [Lean 4](https://lean-lang.org) w
   - The symmetry group T_d is built as 24 explicit maps and proved to be exactly the signed permutations that keep TetA.
   - Every symmetric T_d-invariant coupling is proved to have the six-parameter form, with its two blocks. All eight Walsh functions are eigenmodes exactly when TetA and TetB are alike.
   - The mixing angle and the weight on the lower grade are proved.
-  - For the whole cube, eliminating the Field Origin is proved to give an effective corner operator of the same form, at every energy. This holds for any set of extra sites.
+  - For the whole cube, eliminating the Field Origin is proved to give an effective corner operator of the same form for energies outside the internal spectrum. This holds for any set of extra sites.
 - **Result 2.**
   - The rotoreflection's eigenvalues on the eight modes are proved, and the winding space is proved to lie in the T₂ modes.
   - On the plain cube, x + iy is proved to be an eigenmode that turns under the quarter turn. It carries the current −8t through each of the four half-planes, while every real wave carries none.

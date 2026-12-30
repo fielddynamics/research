@@ -36,8 +36,8 @@ field, the host's tide and the orbit's turning make one effective
 potential. Its field vanishes at exactly two points, the stagnation
 points on the host's radius at the Jacobi radius, and the level through
 them defines a surface from the field alone. Because the Coriolis force
-does no work, the same surface is the one that matter below the
-critical Jacobi energy can never leave: it stays in its cell. For energies just above the saddle, the allowed region opens
+does no work, matter starting in the central lobe below the critical
+Jacobi energy remains inside it. For energies just above the saddle, the allowed region opens
 near the two stagnation points. A trajectory may pass through an
 opening, but the energy alone cannot predict whether it will. Without the host's
 tide there are no stagnation points and no boundary: the surrounding
@@ -165,24 +165,36 @@ flow is the framework's reading.
 
 \section*{Theorem 3 (the vortex)}
 
-\emph{A point vortex of circulation $\Gamma$ in a pure strain of rate
-$S$ has the streamfunction $\psi = -(\Gamma/2\pi)\ln r + Sxy$. The flow
-stagnates at two points, $a^2 = \Gamma/4\pi S$ on the diagonal, which
-are saddles of $\psi$. Fluid moves along $\psi = $ const, so the closed
-streamlines around the vortex are bounded by the separatrix through the
-stagnation points, and a parcel's fate is fixed by its $\psi$.}
+\emph{Take $\Gamma>0$ and $S>0$. A point vortex in a pure strain has
+streamfunction $\psi=-(\Gamma/2\pi)\ln r+Sxy$. The two stagnation points
+$(a,a)$, $a=\pm\sqrt{\Gamma/(4\pi S)}$, are saddles. The separatrix
+through them bounds the closed streamlines around the vortex.}
 
 \begin{proof}
-Check C1: the Hessian determinant at the stagnation point is $-4$;
-predicting 55 parcels' fates from $\psi$ alone agrees with integrating
-them in every case (14 inside, 41 outside).
+Write $c=\Gamma/(2\pi)$. Setting the two derivatives to zero gives
+$cx=Sr^2y$ and $cy=Sr^2x$, hence $x=y$ and $r^2=c/S$ away from
+the singularity. The Hessian there has zero diagonal and off-diagonal
+entries $2S$, giving determinant $-4S^2$.
+
+On each ray, $\psi=-c\ln r+(S/2)r^2\sin 2\theta$ decreases strictly
+up to $r_*=\sqrt{c/S}$. On that circle its maximum is the saddle
+value $\psi_c$, attained only at the two saddles. Each level above
+$\psi_c$ therefore has a unique inner crossing on every ray. These
+crossings form a closed streamline. Their limiting curve at $\psi_c$
+passes through the saddles.
+
+The connected component matters. For $c=S=1$ on the positive diagonal,
+$\psi=-\ln r+r^2/2$ has minimum $1/2$ at $r=1$. The level $\psi=1$
+has both an inner and an outer crossing. Check C1 samples the path
+radially towards the vortex to test membership in the inner region,
+then compares with finite trajectory integrations.
 \end{proof}
 
 This is the same structure one dimension lower: $\ln r$ for $1/r$, the
 strain for the tide, $\psi$ for $\Phi_{\rm eff}$, and the separatrix for
 $\Sigma_{\rm field}$. An eddy in a stream carries the fluid inside its
-separatrix as one unit~\cite{Batchelor1956}; a bound object carries what
-is inside its stagnation surface. The difference is the order of the
+separatrix as one unit~\cite{Batchelor1956}; the Hill test confines members starting
+inside the central lobe below the saddle energy. The difference is the order of the
 motion: fluid parcels follow $\psi$ exactly, while orbits are only
 bounded by $\Phi_{\rm eff}$, which is why Theorem~2 is an inequality.
 
@@ -201,9 +213,10 @@ Lean \texttt{orbit\_extent}; checks D1--D2.
 \end{proof}
 
 The mountain-scale proof's sphere of radius $r_J$ is therefore an outer
-bound. Its results hold for any closed surface (balayage works onto any
-regular boundary), and its Theorem~9 bounds the correction to the
-Cassini quadrupole from a surface that is not a sphere~\cite{NelsonMS}.
+bound. The sweep in the mountain-scale proof applies on regular
+domains. Using the actual lobe requires checking the boundary near
+the saddles. The centred spherical cancellation in its Theorem~9
+does not establish a quadrupole bound for this shape~\cite{NelsonMS}.
 
 % ----------------------------------------------------------------------
 

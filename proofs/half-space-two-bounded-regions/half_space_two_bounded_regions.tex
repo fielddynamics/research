@@ -58,7 +58,7 @@ channels. Every mathematical statement is proved in Lean~4 with Mathlib.
 The $(-,+,+,+)$ signature maps null directions in the local frame to
 the unit sphere $S^2$. The three identical spacelike entries give the
 spatial sector full $SO(3)$ invariance; requiring that a discrete
-four-direction set on $S^2$ introduce no net preferred spatial direction
+four-direction set on $S^2$ have zero mean and isotropic second moment
 uniquely fixes the regular tetrahedral frame with pairwise inner product
 % Lean: reference updated for this note.
 $c = -1/3$ (proved in Letter 1's supplementary note on the signature and in
@@ -85,7 +85,7 @@ To render this geometry, we sample four million points uniformly in a cube of lo
 Figure~\ref{fig1} displays the geometry that the four half-space
 inequalities produce. The rendering reveals two tetrahedral regions, one
 upright (blue) and one inverted (red), overlapping around a compact gold
-core. All three regions emerge from the same four planes defined in the
+core. All three regions follow from the four projections defined in the
 previous section. This section proves which regions must close into finite
 solids, why no others can, and identifies the composite solid they form.
 
@@ -158,9 +158,12 @@ sixteen half-space combinations of a single orthonormal tetrad.
 The two tetrahedra interpenetrate: each vertex of TetB passes through a
 face of TetA, and each vertex of TetA passes through a face of TetB.
 Their intersection is the set of points satisfying $|v_i| \leq 1$ for all
-$i$. This region has six vertices, each obtained by setting one
-$|v_i| = 1$ and solving for the remaining three under the constraint
-$\sum v_i = 0$; all twelve edges are equal in length.
+$i$. If two coordinates are strictly between their bounds, we can
+increase one and decrease the other by the same small amount, or reverse
+the change. The point is then the midpoint of a segment. At a vertex at
+least three bounds must therefore hold with equality. Since $\sum v_i=0$,
+the fourth coordinate is also $\pm1$, giving two of each sign.
+Each such choice fixes a vertex, so there are six.
 % Lean: the intersection in coordinates.
 In coordinates the intersection is $|x|+|y|+|z| \leq 1$, the convex hull of
 the six points $\pm\hat{\mathbf{e}}_j$, and each edge has length $\sqrt2$. The intersection is
@@ -246,7 +249,7 @@ f-vector sum ($V\!+\!E\!+\!F$) & $K(D\!+\!4)$ & 28 \\
 \vspace{6pt}
 
 \noindent
-The f-vector of the stellated octahedron is $(8, 12, 8)$, giving a total element count of $V + E + F = 2K + KD + 2K = K(D+4) = 28$. The alternating sum $V - E + F = 4$ equals twice the Euler characteristic of a sphere, consistent with two simplicially disjoint closed surfaces. Every entry in the table is determined by $K$ and $D$ alone. No additional parameters or geometric inputs are required.
+Counting each tetrahedron separately before subdividing any faces, the compound has f-vector $(8, 12, 8)$, giving a total element count of $V + E + F = 2K + KD + 2K = K(D+4) = 28$. The alternating sum $V - E + F = 4$ equals twice the Euler characteristic of a sphere, since each surface is counted in full, including the portions inside the other solid. Every entry in the table is determined by $K$ and $D$ alone. No additional parameters or geometric inputs are required.
 
 Each tetrahedron individually carries a $3+1$ face decomposition: one face whose normal has uniform sign and three faces with mixed signs, mirroring the $(-,+,+,+)$ Lorentz signature from which the construction began.
 
