@@ -1,0 +1,17 @@
+Walsh gate product (1, 0, 0) (0, 1, 1) => [(1, 1, 1), (2, 1, 1), (3, 1, 1)]
+uniform amplitude 0.05 mixed derivative 0.007759801420166007 Fourier (0.007759801249937651+2.2747466845208258e-14j)
+uniform amplitude 0.1 mixed derivative 0.008971599476219106 Fourier (0.008971599529828796-2.895132143935596e-14j)
+Walsh gate product (0, 1, 0) (1, 0, 1) => [(1, 1, 1), (1, 2, 1), (1, 3, 1)]
+uniform amplitude 0.05 mixed derivative 0.007759801420166007 Fourier (0.007759801684593145+4.1359030627651376e-15j)
+uniform amplitude 0.1 mixed derivative 0.008971599476219106 Fourier (0.008971599800910357-1.654361225106055e-14j)
+Walsh gate product (0, 0, 1) (1, 1, 0) => [(1, 1, 1), (2, 2, 1), (3, 3, 1)]
+uniform amplitude 0.05 mixed derivative 0.0022358749854715612 Fourier (0.0022358754917012947-1.2924697071141055e-16j)
+uniform amplitude 0.1 mixed derivative 0.0021655584942597843 Fourier (0.0021655571888517873-1.0856745539758487e-14j)
+native TIME column 0 [-1.  0.  1.  0.  0.  0.  0.]
+native TIME column 64 [ 1. -1.  1.  1.  0.  0.  0.]
+native four port squared norms
+59/2592
+211/2592
+211/2592
+211/2592
+All algebra checks passed

@@ -1,0 +1,170 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>GFD · Stellated octahedron</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060a12;color:#edf5ff;font:15px system-ui,sans-serif;--a:#52e5ec;--b:#ffbb64;--l:#243248;--s:#a3b6cb}main{max-width:1540px;margin:auto;padding:0 3vw}header,.bar,.line,.group,.legend{display:flex;align-items:center;gap:10px}header,.line{justify-content:space-between}header{padding:20px 0;border-bottom:1px solid var(--l)}h1{font-size:clamp(19px,2.1vw,31px);letter-spacing:-.035em;margin:2px 0 0}small,.tag,.mono,b{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}small,.tag{font-size:11px;letter-spacing:1.5px;color:var(--a);text-transform:uppercase}.tag{background:#112533;padding:9px 12px;border-radius:5px;letter-spacing:1px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:24px;padding-top:18px}
+#stage{position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 49%,#10233a 0,#0a1321 43%,#070c15 75%);border:1px solid #1a293b}#art{display:block;width:100%;height:clamp(515px,70vh,875px);touch-action:none;cursor:grab}#art:active{cursor:grabbing}
+.bar{padding:14px 18px;border-top:1px solid var(--l);background:#0c1421}.bar input{width:100%;min-width:30px;accent-color:var(--a)}.bar .mono{white-space:nowrap;font-size:13px}
+button,select{background:#111e2e;color:inherit;border:1px solid #2b4058;padding:9px 11px;font:inherit;font-size:13px;border-radius:8px;cursor:pointer}button:hover,select:hover,button.active{background:#183c4d;border-color:#57bacc}button:focus-visible{outline:2px solid white}#play{min-width:73px;background:var(--a);color:#081622;font-weight:bold}select{width:100%;padding:11px;margin:10px 0 5px;font-size:15px}.group{gap:7px;flex-wrap:wrap}.group button{flex:1;white-space:nowrap}
+section{padding:17px 0;border-bottom:1px solid var(--l)}section:first-child{padding-top:4px}p{font-size:13px;color:var(--s);line-height:1.55;margin:6px 0}.line{font-size:13px;color:#b9cbe0;margin-top:9px}.line b{color:#eef6ff;font-weight:500}.big{font:30px ui-monospace,monospace;letter-spacing:-.04em;color:var(--a);margin:6px 0}.legend{gap:18px;flex-wrap:wrap;font-size:12px;color:var(--s);margin:13px 0 0}.legend span:before{content:'●';margin-right:6px;color:var(--k)}#history{width:100%;height:70px;display:block}label{font-size:13px;display:flex;align-items:center;gap:7px;margin:10px 0;cursor:pointer}input{accent-color:var(--a)}#flag{color:#ffb2e1;position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#27162bf0;padding:6px 12px;font:11px monospace;white-space:nowrap;border-radius:6px}footer{padding:14px 0 20px}summary{cursor:pointer;font-size:13px;color:#cadaed}#desc{min-height:39px}#short{display:none}#short button{font-size:12px;padding:7px}
+@media(max-width:890px){main{padding:0 12px}.grid{grid-template-columns:100%;gap:12px}#art{height:clamp(420px,63vh,675px)}.tag{display:none}header{padding:13px 0}.legend{gap:8px;justify-content:space-evenly;font-size:11px}.bar{padding:10px;gap:6px}.bar .mono{font-size:11px}#short{display:flex;margin-top:10px;gap:5px}#short span{flex:1;white-space:nowrap;font-size:12px}#short b{color:var(--a)}.grid{padding-top:9px}#play{min-width:58px;padding:7px}#flag{top:4px}aside{padding:0 6px}}
+</style><main><header><div><small>GFD &nbsp; / &nbsp; Core lab</small><h1>Stellated octahedron</h1></div><span class=tag>Study 31 &nbsp;·&nbsp; 128 + 6 coordinates</span></header>
+<div id=short class=group><span>Axial <b id=mobile></b></span><button id=top>Axial view</button><button id=guide>Spiral guide</button></div>
+<div class=grid><div>
+<div id=stage><canvas id=art aria-label="Rotatable pair of tetrahedra with signed currents on the twelve core bonds"></canvas><div id=flag hidden>Illustrative spiral · outside the solver</div>
+<div class=bar><button id=play>Play</button><button id=reset aria-label="Rewind" title=Rewind>↺</button><input type=range id=slider min=0 max=400 step=1 value=12 aria-label="Simulation time"><span class=mono id=clock></span></div></div>
+<div class=legend><span style="--k:#5fe6f4">Tet A</span><span style="--k:#ffbd65">Tet B</span><span style="--k:#c7a4fc">Core</span><span style="--k:#b0ffea">Bond current</span><span style="--k:#ffde8c">TIME axis</span></div>
+<p style="text-align:center">Drag to orbit · Bright dots show tile power · Arrows show signed bond current</p></div>
+<aside><section><small>Initial state</small><select id=choice aria-label="Initial state"></select><p id=desc></p></section>
+<section><div class=line style="margin:0"><small>Axial current moment</small><b>[111]</b></div><div class=big id=value></div><canvas id=history aria-label="Axial current moment across ten simulation time units"></canvas>
+<div id=readings></div></section>
+<section><small>View</small><div class=group style="margin-top:10px"><button id=home>Oblique</button><button id=axial>Axial</button><button id=side>Side</button></div>
+<label><input type=checkbox id=names checked>Trigram labels</label><label><input type=checkbox id=shell checked>Tetrahedra and surface power</label><label><input type=checkbox id=spiral>Illustrative spiral overlay</label>
+<p id=note>The axis marks the geometry. No axial drain is assumed.</p></section>
+</aside></div>
+<footer><details><summary>Model, measurements and conventions</summary><p>One Study 31 corner cell with 128 surface tiles and six octahedral sites. Each selection runs the embedded nonlinear engine from unit power with g = 1 through t = 10. The timeline plays 401 samples. The arrows follow signed currents on the 12 core links. Dot size and glow emphasize relative power. The optional spiral is a guide to the proposed flow geometry and never changes the numerical state.</p><p>The hexagon perimeter joins successive signed axes. The two triangles join every second axis. Their signed current sums combine as (perimeter + triangles) / √3 = |a₁|² − |a₅|². Core power is the sum of the six site intensities. Inward rates sum currents from the 64 tiles of each chamber into the shared core. Negative values indicate outflow. A nonzero moment does not establish a sustained drain.</p><p>Trigram names label the cube corners, with the bottom line written first. The octahedral sites align with the six nonpolar corners in axial projection. A Fano wave is launched on the six register gates, while a core wave starts directly on the six physical axes. The TIME companions are prepared inputs.</p></details></footer></main>
+<script>/*ENGINE*/</script>
+<script>
+(()=>{
+const seeds=/*SEEDS*/, $=id=>document.getElementById(id),ctx=$('art').getContext('2d'),pi=Math.PI, tau=2*pi;
+const teal='#51e6f2',gold='#ffb953',lav='#bb9bff',mint='#87ffda',pale='#ffe88e',pink='#ff8eca';
+const order=[0,5,1,3,2,4],core=order.map(i=>GFD.core[i]),labels=['Thunder','Lake','Water','Wind','Mountain','Fire','Heaven','Earth'],bits=['100','110','010','011','001','101','111','000'],tips=bits.map(b=>[...b].map(d=>+d*2-1));
+const names=['Perimeter sum','Triangle sum','Core power','A into core','B into core'];
+names.forEach((name,i)=>$('readings').insertAdjacentHTML('beforeend','<div class=line>'+name+'<b id=n'+i+'></b></div>'));
+let samples,tiles,max,frame=12,playing=false,last=0,yaw=.32,elev=.28,turn=0;
+const fmt=n=>(Math.abs(n)<5e-7?'0.000000':(n<0?'−':'+')+Math.abs(n).toFixed(6));
+function launch(){
+ const sel=$('choice').value,seed=seeds[sel],e=Core31.launch('base',1,1,'corner');
+ e.x.set(seed[0]);e.y.set(seed[1]);samples=[];tiles=e.local.nodes.slice(0,128).map(n=>n.pos);
+ const ports=[];
+ for(let i=0;i<128;i++)for(let j=128;j<134;j++)if(e.weight(i,j))ports.push([i,j,e.weight(i,j)]);
+ for(let n=0;n<=400;n++){
+  if(n)e.step(.025);
+  const currents=[1,2].flatMap(s=>order.map((j,i)=>e.current(128+j,128+order[(i+s)%6])));
+  const powers=Array.from(e.x,(x,i)=>x*x+e.y[i]**2);
+  const sums=[0,6].map(i=>currents.slice(i,i+6).reduce((a,b)=>a+b,0));
+  const rates=[0,0];for(const [i,j,w] of ports)rates[i>>6]+=e.current(i,j,w);
+  samples.push({currents,powers,values:[...sums,powers.slice(128).reduce((a,b)=>a+b),...rates],moment:(sums[0]+sums[1])/Math.sqrt(3)});
+ }
+ max=Math.max(1e-7,...samples.map(x=>Math.abs(x.moment)));
+ $('desc').textContent=sel.startsWith('Core')?'Direct core launch. Watch the triangle and perimeter contributions.':sel.startsWith('Fano')?'Wave on six register gates. Compare the same index on the core.':sel.includes('companion')&&!sel.startsWith('Standing')?'Prepared rotation on surface A. The core starts empty.':'Balanced input on surface A. The core starts empty.';
+ frame=sel.startsWith('Core')?0:12;update()
+}
+function fit(canvas){
+ const W=canvas.clientWidth,H=canvas.clientHeight,r=Math.min(devicePixelRatio,2);
+ if(canvas.width!==Math.round(W*r)||canvas.height!==Math.round(H*r)){canvas.width=Math.round(W*r);canvas.height=Math.round(H*r)}
+ const c=canvas.getContext('2d');c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,W,H);return [c,W,H]
+}
+function history(){
+ const [c,W,H]=fit($('history')),Y=x=>H/2-x*H*.4/max;
+ c.strokeStyle='#34445b';c.beginPath();c.moveTo(0,H/2);c.lineTo(W,H/2);c.stroke();
+ c.beginPath();samples.forEach((s,i)=>c.lineTo(W*i/400,Y(s.moment)));c.strokeStyle=teal;c.lineWidth=1.5;c.stroke();
+ c.fillStyle='#ffffff';c.fillRect(W*frame/400,0,1,H);
+ c.beginPath();c.arc(W*frame/400,Y(samples[frame].moment),3,0,tau);c.fill()
+}
+function update(){
+ let s=samples[frame]; $('slider').value=frame;$('clock').textContent='t '+(frame/40).toFixed(3);
+ $('value').textContent=$('mobile').textContent=fmt(s.moment);s.values.forEach((v,i)=>$('n'+i).textContent=fmt(v));
+ $('play').textContent=playing?'Pause':'Play';history();draw()
+}
+const blend=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+function draw(){
+ const [c,W,H]=fit($('art')),narrow=W<530;
+ const size=Math.min((W-(narrow?76:152))/3.46,(H-(narrow?108:124))/3.46),x0=W/2,y0=H/2;
+ function project(p){
+   const [a,b,d]=p, x=(2*a-b-d)/Math.sqrt(6),y=(b-d)/Math.sqrt(2),z=(a+b+d)/Math.sqrt(3);
+   const X=x*Math.cos(yaw)-y*Math.sin(yaw),Y=x*Math.sin(yaw)+y*Math.cos(yaw);
+   return [x0+size*X,y0-size*(z*Math.cos(elev)+Y*Math.sin(elev)),z*Math.sin(elev)-Y*Math.cos(elev)]
+ }
+ function line(a,b,color,width,op){
+   c.globalAlpha=op;c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.globalAlpha=1
+ }
+ function point(p,r,color,op=1,glow=0){
+   c.globalAlpha=op;c.fillStyle=color;c.shadowBlur=glow;c.shadowColor=color;c.beginPath();c.arc(p[0],p[1],r,0,tau);c.fill();c.shadowBlur=0;c.globalAlpha=1
+ }
+ const v=tips.map(project),q=core.map(project),s=samples[frame];
+ const objects=[];
+ function poly(points,color,opacity){
+   for(let j=0;j<points.length;j++)for(let k=0;k<j;k++)for(let l=0;l<k;l++){
+     if(points.length===6&&[j-k,k-l,j-l].includes(3))continue;
+     let ps=[points[j],points[k],points[l]];
+     objects.push([ps.reduce((a,b)=>a+b[2],0),ps,color,opacity])
+   }
+ }
+ if($('shell').checked){poly([v[0],v[2],v[4],v[6]],teal,.065);poly([v[1],v[3],v[5],v[7]],gold,.061)}
+ poly(q,lav,.095)
+ objects.sort((a,b)=>a[0]-b[0]).forEach(([,ps,col,op])=>{
+   c.fillStyle=col;c.globalAlpha=op;c.beginPath();ps.forEach(p=>c.lineTo(p[0],p[1]));c.closePath();c.fill();c.globalAlpha=1
+ });
+ if($('shell').checked){
+   for(let i=0;i<8;i++)for(let j=0;j<i;j++)if(i%2===j%2)line(v[i],v[j],i%2?gold:teal,1.35,.52);
+   for(let i=0;i<6;i++)line(v[i],v[(i+1)%6],'#93eee6',1,.20);
+   tiles.forEach((t,i)=>{const density=Math.sqrt(s.powers[i]);point(project(t),.7+Math.min(3,density*14),i<64?teal:gold,Math.min(.9,.14+3*density),5)})
+ }
+ line(v[6],v[7],pale,6,.07);line(v[6],v[7],pale,1.4,.72);
+ if($('spiral').checked){
+   for(let k=0;k<2;k++){
+    let prev;
+    for(let j=0;j<=290;j++){
+      let f=j/290,z=2*f-1,r=(.09+.94*z*z)*size,t=tau*(3*f+k/2)+turn;
+      let pt=[x0+r*Math.cos(t),y0-size*1.49*z*Math.cos(elev)-r*Math.sin(t)*Math.sin(elev)];
+      if(prev)line(prev,pt,pink,1.5,.7);if(j%7===0)point(pt,1.7,pink,.86,4);prev=pt
+    }
+   }
+ }
+ const bonds=s.currents.map((J,i)=>[q[i%6],q[(i%6+(i<6?1:2))%6],J,i]);
+ bonds.sort((a,b)=>a[0][2]+a[1][2]-b[0][2]-b[1][2]);
+ for(const [a,b,J,i] of bonds){
+   line(a,b,lav,i<6?2.3:1.7,.62);
+   if(Math.abs(J)<1e-9)continue;
+   const intensity=Math.min(1,Math.sqrt(Math.abs(J)*160)),col=mint;
+   line(a,b,col,1.2+intensity*2,.32+intensity*.57);
+   let dir=Math.atan2(b[1]-a[1],b[0]-a[0])+(J>0?0:pi),p=blend(a,b,J>0?.60:.4);
+   c.save();c.translate(p[0],p[1]);c.rotate(dir);c.fillStyle='#e2fff5';c.beginPath();c.moveTo(5,0);c.lineTo(-5,4);c.lineTo(-5,-4);c.fill();c.restore();
+   point(blend(a,b,J>0?turn%1:1-turn%1),1+intensity*1.7,col,.9,6);
+ }
+ q.forEach((p,i)=>{point(p,4+Math.min(7,Math.sqrt(s.powers[128+order[i]])*45),lav,.86,12);point(p,2.5,'white')});
+ let boxes=[];
+ v.forEach((p,i)=>{
+   const col=i%2?gold:teal;
+   if(i>=6||$('shell').checked)point(p,narrow?4:6,col,.99,12);
+   if(!$('names').checked||(!$('shell').checked&&i<6))return;
+   const text=labels[i]+' '+bits[i];c.font='600 '+(narrow?11:13)+'px system-ui';
+   let width=c.measureText(text).width+15,dx=p[0]-x0,dy=p[1]-y0,len=Math.hypot(dx,dy)||1;
+   const clamp=(x,l,r)=>Math.max(l,Math.min(x,r));
+   let x=clamp(p[0]+dx/len*(width/2+9),width/2+3,W-width/2-3),
+       y=clamp(i>=6&&len<40?y0+(i===6?-1:1)*22:p[1]+dy/len*24,16,H-16);
+   for(let step of [0,28,-28,56,-56,84,-84,112,-112]){
+    if(y+step<15||y+step>H-15)continue;
+    if(!boxes.some(b=>Math.abs(x-b.x)<(width+b.width)/2+2&&Math.abs(y+step-b.y)<26)){y+=step;break}
+   }
+   boxes.push({x,y,width});line(p,[x,y],col,1,.7);c.fillStyle='#08111fee';c.strokeStyle='#34445b';c.beginPath();c.roundRect(x-width/2,y-12,width,24,6);c.fill();c.stroke();
+   c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';c.fillText(text,x,y)
+ })
+}
+for(const key in seeds)$('choice').add(new Option(key,key));
+$('choice').onchange=()=>{playing=false;launch()};
+$('slider').oninput=e=>{playing=false;frame=+e.target.value;update()};
+$('reset').onclick=()=>{playing=false;frame=0;update()};
+$('play').onclick=()=>{if(frame===400)frame=0;playing=!playing;last=performance.now();update()};
+function pose(y,e){yaw=y;elev=e;draw()}
+$('home').onclick=()=>pose(.32,.28);$('side').onclick=()=>pose(.16,0);
+$('top').onclick=$('axial').onclick=()=>pose(0,pi/2);
+$('guide').onclick=()=>$('spiral').click();
+for(const id of ['names','shell','spiral'])$(id).onchange=()=>{
+ const on=$('spiral').checked;$('flag').hidden=!on;$('guide').classList.toggle('active',on);
+ $('note').textContent=on?'Pink curves trace an assumed hourglass. Only green arrows show solver currents.':'The axis marks the geometry. No axial drain is assumed.';draw()
+}
+let start;
+$('art').onpointerdown=e=>{start=[e.clientX,e.clientY,yaw,elev];$('art').setPointerCapture(e.pointerId)};
+$('art').onpointermove=e=>{if(start)pose(start[2]+(e.clientX-start[0])*.009,Math.max(-pi/2,Math.min(pi/2,start[3]+(e.clientY-start[1])*.009)))};
+$('art').onlostpointercapture=()=>start=null;
+window.onresize=update;
+function animate(t){
+ if(playing&&t-last>=45){
+  frame++;turn+=.085;last=t;if(frame>=400)playing=false;update()
+ }
+ requestAnimationFrame(animate)
+}
+launch();requestAnimationFrame(animate)
+})();
+</script></html>

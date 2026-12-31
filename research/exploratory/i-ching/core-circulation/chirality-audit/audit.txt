@@ -1,0 +1,17 @@
+mirror 0.0
+r 0.3 finite-difference error 6.334685232505572e-10 max full real part 3.3306690738754696e-15 max rotating (2.886579864025407e-15+4.137960346489076j)
+r 0.4 finite-difference error 7.73245609560879e-10 max full real part 0.0995054377845387 max rotating (0.09950543778453652+0.8609857194992718j)
+rotating, chamber inversion parity 1 largest real part 0.09950543778453677
+rotating, chamber inversion parity -1 largest real part 2.4980018054066022e-15
+real slope 0.09950426227137152
+real samples excluding launch 3200 directed +,- 1859 444 also through 0 peak core 0.2738170842437574 peak imbalance 0.146447251795772
+mirror samples excluding launch 3200 directed +,- 444 1859 also through 0 peak core 0.2738170842418256 peak imbalance 0.146447251802568
+smaller slope 0.09949829743535628
+smaller samples excluding launch 3600 directed +,- 1772 452 also through 0 peak core 0.27741702606557617 peak imbalance 0.12904587236811121
+lower samples excluding launch 3200 directed +,- 0 0 also through 0 peak core 6.864505765577267e-10 peak imbalance 7.190261618550687e-14
+balanced samples excluding launch 2400 directed +,- 0 0 also through 0 peak core 0.03343996574252021 peak imbalance 1.1657341758564144e-15
+biased samples excluding launch 2400 directed +,- 0 0 also through 0 peak core 0.033439965742584905 peak imbalance 5.62499999978705e-06
+pascal samples excluding launch 3200 directed +,- 0 0 also through 0 peak core 0.0 peak imbalance 3.645872863786126e-32
+maximum |A−B sector contrasts| 5.3483240072826205e-05
+maximum fraction |imbalance| / rotating 0.1440040622623251
+All checks passed.

@@ -1,0 +1,60 @@
+Tetrahedral boundary rank 3. Signed curl loop product -1.
+Core eigenvalues -1,1,2,1,2,1. Q = m2 + m4. Joint R symmetry verified.
+Cuo applied to TIME gives (-T + 2r+ + 2r-)/3
+Squared instantaneous core drive by m for the TIME gate and companions
+[0. 0. 0. 1. 0. 0.]
+[0.  0.5 0.  0.  0.  0.5]
+[0. 1. 0. 0. 0. 0.]
+[0. 0. 0. 0. 0. 1.]
+m, sum(e*f), scaled TIME and symmetric/antisymmetric Pascal force at w0+mode
+0 [0.5      5.357023 8.909307 0.      ]
+1 [ 0.       -2.       -1.414214  0.      ]
+2 [ 0.        2.       -1.414214  0.      ]
+3 [-0.5      -2.057191  0.242641  0.      ]
+4 [-0.        2.       -1.414214  0.      ]
+5 [ 0.       -2.       -1.414214  0.      ]
+case   max core power, max Q power, max absolute perimeter sum, min/max axial moment
+gate0 [ 0.1934181  0.         0.        -0.         0.       ]
+gate1 [ 0.1049287  0.         0.        -0.         0.       ]
+gate2 [ 0.0948627  0.         0.        -0.         0.       ]
+gate3 [ 0.1958049  0.         0.        -0.         0.       ]
+gate4 [ 0.1040748  0.         0.        -0.         0.       ]
+gate5 [ 0.0935049  0.         0.        -0.         0.       ]
+TIME [ 0.0498897  0.         0.        -0.         0.       ]
+    At 0.300, A and B inward rates, axial 0.1115700598602824 -0.0995960272398062 0.0
+    Inward rate range and reversals 0 -0.14649558569351698 0.21891751010194332 30
+    Inward rate range and reversals 1 -0.17621843114734506 0.1151235902462857 32
+CuoTIME [ 0.0498897  0.         0.        -0.         0.       ]
+    At 0.300, A and B inward rates, axial 0.11157005986028244 -0.09959602723980619 0.0
+    Inward rate range and reversals 0 -0.14649558569351684 0.2189175101019433 30
+    Inward rate range and reversals 1 -0.17621843114734506 0.11512359024628568 32
+standing [ 4.96456e-02  2.20000e-06  0.00000e+00 -0.00000e+00  0.00000e+00]
+positive [0.0489027 0.000203  0.0420535 0.        0.048731 ]
+    At 0.300, A and B inward rates, axial 0.11097382159577114 -0.09947832817636185 0.03712707954991894
+    Inward rate range and reversals 0 -0.15250101585210682 0.21861489687639596 30
+    Inward rate range and reversals 1 -0.1714976504896074 0.11395181853686072 32
+negative [ 0.0489027  0.000203   0.0420535 -0.048731   0.       ]
+    At 0.300, A and B inward rates, axial 0.11097382159577113 -0.09947832817636185 -0.03712707954991893
+    Inward rate range and reversals 0 -0.15250101585210665 0.218614896876396 30
+    Inward rate range and reversals 1 -0.17149765048960736 0.11395181853686068 32
+core1 [1.000000e+00 0.000000e+00 8.660254e-01 4.193000e-04 1.000000e+00]
+core2 [ 1.         1.         0.8660254 -0.         0.       ]
+core4 [ 1.         1.         0.8660254 -0.         0.       ]
+core5 [ 1.000000e+00  0.000000e+00  8.660254e-01 -1.000000e+00 -4.193000e-04]
+TIME_eps1 [4.98737e-02 4.90000e-06 4.20400e-04 0.00000e+00 4.84500e-04]
+   initial contrast, peak to initial ratio 0.009900990099009915 0.04893069610941141
+TIME_eps2 [4.98895e-02 0.00000e+00 4.20000e-06 0.00000e+00 4.90000e-06]
+   initial contrast, peak to initial ratio 9.999000099990084e-05 0.04896306398694591
+TIME_eps3 [0.0498897 0.        0.        0.        0.       ]
+   initial contrast, peak to initial ratio 9.999990000011049e-07 0.04896341547543352
+TIME_eps4 [0.0498897 0.        0.        0.        0.       ]
+   initial contrast, peak to initial ratio 9.999999900004465e-09 0.048963416258323574
+standing_eps1 [4.96353e-02 5.50000e-06 5.53940e-03 0.00000e+00 6.39860e-03]
+   initial contrast, peak to initial ratio 0.1315082054167681 0.04865547273013185
+standing_eps2 [4.96455e-02 2.20000e-06 5.91500e-04 0.00000e+00 6.83200e-04]
+   initial contrast, peak to initial ratio 0.014042145483309343 0.04865376430133787
+standing_eps3 [4.96456e-02 2.20000e-06 5.95000e-05 0.00000e+00 6.88000e-05]
+   initial contrast, peak to initial ratio 0.0014132135633715404 0.04865374253233098
+standing_eps4 [4.96456e-02 2.20000e-06 6.00000e-06 0.00000e+00 6.90000e-06]
+   initial contrast, peak to initial ratio 0.00014141135623751966 0.0486537423123584
+Max norm and energy errors [6.10622664e-15 7.55435048e-10]

@@ -1,0 +1,36 @@
+first abs deviation [(1e-08, np.float64(262.55)), (1e-06, None), (0.0001, None), (0.01, None), (0.1, None)]
+first flag disagreement None
+t<= 160 max error all 2.263202958374677e-10 waist 2.1925256749044664e-13
+t<= 200 max error all 2.512237085028346e-10 waist 9.9237230846011e-13
+t<= 240 max error all 1.1004144262471982e-09 waist 2.8492697892908148e-11
+t<= 255 max error all 2.232346751895875e-09 waist 8.062853466481168e-11
+t<= 280 max error all 2.019249735751849e-07 waist 5.906501589908464e-09
+t<= 300 max error all 2.019249735751849e-07 waist 9.889733934564937e-09
+eps 1e-08
+160 first forward, reverse None None counts 0 0
+200 first forward, reverse None None counts 0 0
+240 first forward, reverse 211.95000000000002 234.495 counts 3 1
+255 first forward, reverse 211.95000000000002 234.495 counts 3 6
+300 first forward, reverse 211.95000000000002 234.495 counts 248 220
+earliest event [ 2.11950000e+02  2.02235357e-01  1.39210787e+00  9.37293071e-02
+  2.20181394e-05  1.02449897e-04  2.59369016e-04 -5.66368532e-04
+ -3.09209221e-03 -2.60863754e-03  3.79313772e+00 -6.42087023e-06]
+eps 1e-06
+160 first forward, reverse None None counts 0 0
+200 first forward, reverse None None counts 0 0
+240 first forward, reverse 211.95000000000002 234.495 counts 3 1
+255 first forward, reverse 211.95000000000002 234.495 counts 3 6
+300 first forward, reverse 211.95000000000002 234.495 counts 248 220
+earliest event [ 2.11950000e+02  2.02235357e-01  1.39210787e+00  9.37293071e-02
+  2.20181394e-05  1.02449897e-04  2.59369016e-04 -5.66368532e-04
+ -3.09209221e-03 -2.60863754e-03  3.79313772e+00 -6.42087023e-06]
+eps 0.0001
+160 first forward, reverse None None counts 0 0
+200 first forward, reverse None None counts 0 0
+240 first forward, reverse None 234.495 counts 0 1
+255 first forward, reverse None 234.495 counts 0 6
+300 first forward, reverse 261.72 234.495 counts 243 217
+earliest event [ 2.34495000e+02  6.81326427e-01  1.12728688e+00  1.09141010e-01
+ -2.75312185e-04 -1.84018235e-04 -2.36940470e-03  5.92818846e-03
+  1.29269014e-02  1.52511812e-02  3.78517467e+00 -1.09412010e-04]
+longest sample run 40

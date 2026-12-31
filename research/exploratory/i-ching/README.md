@@ -1,8 +1,8 @@
 # The I Ching and the Architecture of Field Closure
 
 > **[Start here · Latest I Ching research and DDEE index](DDEE/README.md)**<br>
-> **Study 36 · Cuo and Zong.** Both Pascal inputs send two thirds of the first off-axis arrival into rotating modes. Neither forms a directed core loop in the symmetric five-cell model. The TIME triple produces loops in 229 of 400 samples.<br>
-> [Read the proof](gfd-engine/CLASSICAL36.md) · [Open the offline lab](gfd-engine/GFD-Cuo-Zong.html) · [See the measurements](gfd-engine/data36/)
+> **Study 36 · TIME pulse follow-up.** A single tile produces two brief intervals of circulation on all twelve core bonds. The current between the triangles reverses while the sense of rotation stays the same.<br>
+> [Read the 41-page companion](core-circulation/companion/GFD-Circulation-in-the-Octahedral-Core.pdf) · [Browse the diagrams](core-circulation/companion/README.md) · [Watch the pulse](core-circulation/time-pulse/TIME-pulse.mp4) · [Check the measurements](core-circulation/README.md)
 
 ### From eight trigrams to 64 records, 21 spectral directions and the arithmetic of gravity
 
@@ -287,6 +287,8 @@ A valuable next calculation is to instrument the native flywheel Hamiltonian ove
 | Starting point | Contents |
 |---|---|
 | [Current research brief](DDEE/README.md) | Latest findings, corrections, open questions and experiments in reverse order |
+| [Circulation in the Octahedral Core](core-circulation/companion/README.md) | Book, chapter-by-chapter figure index, manuscript and build instructions |
+| [Simulation follow-ups](core-circulation/README.md) | Pulse, reversal, chirality, spatial transport, source and action tests, replication and data |
 | [BOOK_OF_CHANGES_AND_PI.md](BOOK_OF_CHANGES_AND_PI.md) | Geometry, BBP selection, π walk and historical context |
 | [HEXAGRAMS_AND_THE_CLOSURE_READ.md](HEXAGRAMS_AND_THE_CLOSURE_READ.md) | Order-three read, projective directions and Proofs 23–26 |
 | [ICHING_FINITE_FIELD_RECIPROCITY.md](ICHING_FINITE_FIELD_RECIPROCITY.md) · [FROBENIUS_RECIPROCAL_TOWER.md](FROBENIUS_RECIPROCAL_TOWER.md) | Finite fields, Walsh incidence, reciprocal edges and norm tower |

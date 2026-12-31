@@ -1,0 +1,590 @@
+\thispagestyle{empty}
+\pdfbookmark[0]{Circulation in the Octahedral Core}{cover}
+\vspace*{20pt}
+{\sffamily\bfseries\color{accent}GRAVITY FIELD DYNAMICS\qquad /\qquad COMPANION\par}
+\vspace{12pt}
+{\sffamily\bfseries\color{ink}\fontsize{32}{35}\selectfont
+Circulation in the\\Octahedral Core\par}
+\vspace{16pt}
+{\centering\includegraphics[width=178bp]{art/emblem.pdf}\par}
+\vfill
+{\sffamily\large\color{ink}A single pulse on the TIME face\par}
+\vspace{5pt}{\color{accent}\hrule height .6pt}
+\vspace{5pt}
+{\sffamily\color{soft}A research companion to Volume I\quad$\cdot$\quad Field Closure of the Tetrad\par}
+\unit{contents}{Contents}{Companion}{Contents}{}
+\begingroup
+\setlength{\parskip}{2.3pt}
+\crw{pre}{Preface $\cdot$ Where a pulse can go}
+\chap{one}{1. The geometry of a reading}
+\crw{a}{The eight trigrams}
+\crw{b}{Two tetrahedra in one cube}
+\crw{c}{What the Hadamard table recovers}
+\crw{d}{Sixteen triangles on a face}
+\crw{e}{Two trigrams at one address}
+\crw{f}{The signed Pascal shell}
+\chap{two}{2. How the core carries current}
+\crw{g}{The two sides of the core}
+\crw{h}{From amplitude to current}
+\crw{i}{The equations of one cell}
+\crw{j}{The six waves of the hexagon}
+\crw{k}{What a turn preserves}
+\crw{l}{How to recognise a vortex}
+\chap{three}{3. A pulse on the TIME face}
+\crw{m}{The sixteen launches}
+\crw{n}{The mirror experiment}
+\crw{o}{Two short intervals}
+\crw{p}{The current across the waist}
+\crw{q}{Which mechanism is sufficient?}
+\crw{r}{From the core to an exterior field}
+\chap{sources}{Sources and scope}
+\endgroup
+\vfill
+{\small\sffamily\color{soft}Page numbers follow the PDF. Each entry links to its first page.}
+\unit{pre}{Where a pulse can go}{Preface}{Where a pulse can go}{Preface}
+A triangle lights up on one face of a tetrahedron. The face has sixteen such triangles, and the light marks the only one to receive a pulse. At the first instant the current on every bond is zero.
+
+A little later, more power crosses some bonds than others. This is easy to understand. The neighbours of the bright triangle have begun to respond. Something harder to explain happens later still. Seen from one end of the cube, the current runs anticlockwise round a hexagon and round both of the triangles inside it. Where did the sense of turn come from?
+
+The first clue is the position of the pulse. Moving it to the next triangle can reverse the whole effect. Spreading the pulse evenly over the face removes the preference altogether. From a distance the three preparations might all be described as an excitation of the TIME face. An account of the motion has to keep the distinction between them.
+
+\barquote{The two pulses have the same power. A mirror exchanges the places where they start.}
+
+This companion to Stephen Nelson's \emph{Field Closure of the Tetrad} follows one example through three calculations. We find an address in a cube, work out how to measure a current and follow the pulse through an isolated model cell. The numerical evidence comes from the GFD Field Lab. The lengths, times and powers throughout are model quantities.
+
+The mathematics needed at the outset is the scalar product of two vectors. When the argument reaches complex numbers, a clock hand will give us a way to see what the phase of an amplitude means.
+\clearpage
+\kicker{The solid}
+\fig{solid}{1}{Two regular tetrahedra share the green octahedron. Open blue circles belong to TetA and solid orange circles to TetB. The dashed line passes through the opposite tips labelled 000 and 111.}
+The drawing uses the corner convention of Volume I. Its top tip is 000. The earlier mobile illustration labelled that same tip 111. Complementing all three digits translates between the two drawings. The tile numbers in the experiment stay the same. Looking down from this tip will give the same sense of turn in every current diagram. A view from the other end would reverse every clockwise and anticlockwise label.
+\unit{one}{The geometry of a reading}{CHAPTER 1}{The Geometry of a Reading}{Chapter 1}
+\begin{chapterresults}
+Eight corners give us two ways to divide the cube. Four belong to each tetrahedron. If we choose an axis through opposite tips, two lie on the axis and the other six surround it. The same corners answer two different questions about the cell.
+
+\barquote{A reading can tell us which face was struck and still lose the position of the blow.}
+\partrow{b}{Two sets of four}{Within each set every pair of vertices is the same distance apart. Each set therefore determines a regular tetrahedron.}
+\partrow{c}{Field closure on the cube}{A reading on one tetrahedron combines pairs of coefficients. The other reading separates them. Together they recover all eight.}
+\partrow{e}{Sixty-four addresses}{Two trigrams and three successive choices among four possibilities can label the same record. A change of coordinates takes us from one description to the other.}
+\partrow{f}{Six positions on the TIME face}{At depth three, assigning three binary weights to different destinations gives a set of 24 addresses. Six of them lie on the face where the pulse begins.}
+\end{chapterresults}
+\sect{a}{1}{The eight trigrams}
+A broken line and an unbroken line will serve as two signs. Write 0 for the broken line and 1 for the unbroken one. We read a trigram from the bottom upwards and write the bottom line first. Thunder has one unbroken line at the bottom. Its label is therefore 100.
+
+\fig{trigrams}{1.1}{Each lower trigram reverses all three lines of the one above it. The upper row has an even number of unbroken lines. The lower row has an odd number.}
+In his 1703 account of binary arithmetic, Leibniz discussed the correspondence between two signs and the figures of the \emph{I Ching}. A correspondence of signs leaves us free to choose the order of the digits. Our choice keeps the three lines in view as we move from a figure to a point.
+
+For a digit \(b\), put \(x=1-2b\). A zero then places a point at \(+1\) on a coordinate axis and a one places it at \(-1\). Applying this rule to the three places gives
+\[
+  000\longmapsto(1,1,1),\qquad
+  100\longmapsto(-1,1,1).
+\]
+Changing one line moves the point along an edge. Changing all three takes it through the centre to the opposite corner. That is why the members of each column of Figure 1.1 will stand opposite one another in the cube.
+\sect{b}{2}{Two tetrahedra in one cube}
+\textbf{Theorem 1.1 (The two tetrahedra, Volume I, Proof 4).}
+With each coordinate equal to \(+1\) or \(-1\), the four corners with \(xyz=+1\) form a regular tetrahedron. The remaining four form its image under inversion through the centre.
+
+Two distinct three-bit strings of the same parity differ in an even number of places. There are only three places, so they differ in exactly two. Each change contributes \(2^2\) to the squared separation. Every distance within the set is therefore \(\sqrt{4+4}=2\sqrt2\). The four points cannot lie in one plane, since a plane admits at most three mutually equidistant points. This proves the first statement. Reversing all three signs reverses the product, which proves the second.\hfill\(\square\)
+
+\fig{two}{1.2}{The open points give the four tips of TetA. The solid points give the four opposite tips of TetB. The cube stays in the same position in both drawings.}
+The intersection is particularly simple. If \(v\) is a tip of TetA, its opposite face lies in the plane \(v\cdot x=-1\). TetB supplies the opposite inequality. Taken together, the eight bounds require
+\[
+                 |x_1|+|x_2|+|x_3|\leq 1.
+\]
+Indeed, the largest of the eight signed sums takes the sign of each coordinate. The solid cut out by this inequality has its six vertices at the centres of the cube faces.
+\cont{Looking along a diagonal}
+The line through Earth and Heaven has direction \((1,1,1)\). It passes through the centre of the triangular face opposite each of those tips. In the model these are the two TIME faces. We shall use the name to locate a face long before we ask whether a physical clock could read anything there.
+
+\fig{complement}{1.3}{In the view from 000 the six other corners alternate between the tetrahedra. Across each diameter, all three lines change. The two tips on the axis project to the centre.}
+The route from Thunder to Lake changes the middle line. From Lake to Water it changes the bottom one. Each step round the perimeter changes one line, so a step changes tetrahedron. Two steps bring us back to the same tetrahedron a third of a turn further round.
+
+For opposite points we can record the operation in one line. The symbol \(\oplus\) adds the corresponding bits and discards carries. A pair of equal bits gives zero and a pair of unequal bits gives one. Thus
+\[
+ 100\oplus011=010\oplus101=001\oplus110=111.
+\]
+Each diameter picks out a pair. The same pairs will tell us precisely which readings we lose when we keep only one tetrahedron.
+\sect{c}{3}{What the Hadamard table recovers}
+Give each corner a real reading \(F\). The mean of the eight readings is one quantity we can keep. To detect a difference between the two tetrahedra, give the four readings on TetB a minus sign before adding. With \(S_A,S_B\) the two sums, these first two coefficients are
+\[
+ a_0=\frac{S_A+S_B}{8},\qquad
+ a_{xyz}=\frac{S_A-S_B}{8}.
+\]
+For example, if all four readings on TetA are 5 and those on TetB are 1, the mean is 3 and the contrast is 2. Adding the contrast to the mean returns 5. Subtracting it returns 1.
+
+For an arbitrary record we need six more sign patterns. All eight are the products
+\[
+              1,\ x,\ y,\ z,\ yz,\ zx,\ xy,\ xyz .
+\]
+Multiplying two different patterns leaves at least one sign which occurs to an odd power. Summing over that coordinate gives zero. A pattern multiplied by itself gives one at every corner. This is the orthogonality behind the Walsh transform.
+
+\begin{aside}{The four signs on TetA}
+The first four patterns, with the tips in the order 000, 011, 101, 110, give the Hadamard table
+\[
+ H_4=\begin{pmatrix}
+ 1&1&1&1\\1&1&-1&-1\\
+ 1&-1&1&-1\\1&-1&-1&1
+ \end{pmatrix},\qquad H_4H_4^{\mathsf T}=4I.
+\]
+Two different rows agree twice and disagree twice. This is the same count that gave all six edges equal length.
+\end{aside}
+On TetA the product \(xyz\) is always one. Consequently \(yz=x\) there. A reading of \(x\) cannot tell how much came from \(yz\). TetB supplies precisely the missing comparison.
+\cont{How the second reading completes the first}
+Let \(p\) be any of \(1,x,y,z\) and put \(p'=xyz\,p\). Its partner is respectively \(xyz,yz,zx,xy\). The coefficient \(a_p\) is the mean of \(pF\) over all eight sites. We can instead form a mean on each tetrahedron separately,
+\[
+ A_p=\tfrac14\sum_{\mathrm{TetA}} pF,\qquad
+ B_p=\tfrac14\sum_{\mathrm{TetB}} pF.
+\]
+Because \(p'=p\) on TetA and \(p'=-p\) on TetB, these measurements give
+\[
+ A_p=a_p+a_{p'},\qquad B_p=a_p-a_{p'}.
+\]
+Adding and subtracting now recovers both unknowns. In particular, if \(A_x=7\) and \(B_x=3\), then \(a_x=5\) and \(a_{yz}=2\). Each of the other three pairs is recovered in the same way.
+
+\textbf{Theorem 1.2 (Paired inversion, Volume I, Proof 17).}
+The four readings on each tetrahedron determine all eight Walsh coefficients of a scalar record on the cube. Either tetrahedron alone determines four combinations.\hfill\(\square\)
+
+To put the record back together, multiply each sign pattern by its coefficient and add. In the example, if all the other coefficients vanish, the reading at any corner is
+\[
+                    F(x,y,z)=5x+2yz.
+\]
+At \(000\) this gives \(5+2=7\). Crossing to \(001\) changes the sign of \(z\) alone and gives \(5-2=3\).
+
+This is the sense in which the record closes. We can reconstruct what was there. The distinction will matter when we give a complex amplitude to a small triangle. Recovering that amplitude at a given instant tells us nothing yet about how rapidly it can change.
+
+The engine keeps both sides of a pair. It also makes many more measurements than the eight readings in this example. To see where the extra places come from, we can put the cube aside for a moment and look at just one of its tetrahedral faces.
+\sect{d}{4}{Sixteen triangles on a face}
+Number the four tips of TetA from 0 to 3 in the order used for \(H_4\). A face takes its number from the tip opposite it. Face 0 therefore has vertices 1, 2 and 3. The three edge midpoints on this face lie at the negative coordinate axes. They are also three vertices of the shared octahedron.
+
+\fig{split}{1.4}{Joining three midpoints gives four triangles. Repeating the operation in each of them gives sixteen. The green triangle in the middle drawing is the part of the face shared with the octahedron.}
+The first division supplies the channel \(c\). Channel 1 sits at tip 1, and similarly for 2 and 3. The central, inverted triangle takes the missing label 0. The next division gives the subchannel \(u\). Its labels travel with the small copy of the original triangle, including its inversion.
+
+An address \((f,c,u)\) records the face and the two choices. Thus \code{A012} means TetA, face 0, channel 1, subchannel 2. There are
+\[
+       4\text{ faces}\times4\text{ channels}
+         \times4\text{ subchannels}=64
+\]
+addresses per chamber. Inverting through the centre gives each triangle a partner with the same address on TetB. There are 64 pairs and 128 individual surface readings.
+
+A face can now carry the same total power in sixteen quite different ways, even if we restrict ourselves to preparations with just one occupied tile. Our experiment will compare all sixteen.
+\cont{The coupling polynomial}
+The middle triangle points the other way. Inside it, a second inversion restores the original orientation. There are three choices at each division which preserve orientation and one which reverses it. At the second level we therefore have
+\[
+ 3\times3+1\times1=10\quad\hbox{with the face},
+ \qquad 3+3=6\quad\hbox{against}.
+\]
+The difference is four. In Volume I this count accompanies the coupling polynomial \(1+sK+K^2\) at \(K=4\).
+
+The same three numbers enter a comparison of readings. Four children have one average and three independent differences. Keeping the differences and passing the average upwards gives sixteen groups at the finest comparison, four at the next and one at the last. The differences account for \(3(16+4+1)=63\) numbers. Adding the final mean restores the sixty-fourth.
+
+\begin{aside}{Why the numbers 21, 17 and 13 recur}
+Cycle the labels \(1,2,3\) around tip 0. At each level just one group stays in place, the one reached by choosing zero at every earlier division. Its three outer children must agree in a rotationally invariant record. This leaves one contrast with the central child. Other groups move in triples. Specifying three contrasts in the first group determines the other two groups by rotation.
+
+Thus \(n\) groups give \(1+3(n-1)/3=n\) invariant contrasts. At our three levels the counts are 1, 4 and 16. Giving the middle level weight \(s\) makes the trace
+\[
+                 1+4s+16=17+4s.
+\]
+At \(s=1\) every contrast survives. At zero, four disappear. At \(s=-1\) those four change sign and can be recovered by a second sign change.
+\end{aside}
+The trace counts signs as well as dimensions. The operator with trace 13 still acts on all 21 contrasts. A trace alone cannot specify a rate of transfer between chambers. We shall meet a second way to find the 21 contrasts when we write an address as two trigrams.
+\sect{e}{5}{Two trigrams at one address}
+An upper and a lower trigram supply six bits. Pair the lines at equal heights. Each pair has four possible values. For the engine we store a pair of bits \((a_i,b_i)\) as \(2a_i+b_i\). Across the three heights we obtain the digits \((c,u,k)\), where
+\[
+              k=f\oplus c\oplus u,\qquad
+              f=c\oplus u\oplus k .
+\]
+These operations act on the two bits of each digit separately. The second equality undoes the first. Both the hexagram and the tile address therefore label exactly 64 possibilities.
+
+For \code{A012} we get \((c,u,k)=(1,2,3)\). Writing these digits as \(01,10,11\) and reading across the first and second bits gives the trigrams \(011\) and \(101\), Wind and Fire.
+
+\fig{orbit}{1.5}{The operation \(R(a,b)=(b,a\oplus b)\) carries 012 to 031 to 023. Reflecting the labels 2 and 3 gives the second set. The arrows record a permutation of addresses.}
+A second application of \(R\) gives \((a\oplus b,a)\). A third returns the starting pair. Only \((000,000)\) is fixed by one step. The other 63 addresses come in 21 triples.
+
+Each triple has one mean and two ways to depart from it. Over the complex numbers those departures can be chosen to turn by \(+120^\circ\) and \(-120^\circ\) per step. Including the fixed address gives \(22+21+21=64\).
+\cont{What a gate measures}
+There is a convenient way to write this turn. Use the four symbols \(0,1,\omega,\omega^2\), with \(1+1=0\) and \(\omega^2=1+\omega\). They form the field \(\ff_4\). The symbol for the bit pair is \(a_i+\omega b_i\). Multiplication by \(\omega\) gives
+\[
+ \omega(a_i+\omega b_i)=b_i+\omega(a_i+b_i),
+\]
+the same permutation as before. The field symbol \(\omega\) here differs from a complex phase.
+
+For a nonzero triple \(q\) of field symbols, consider the test \(q\cdot x=0\), where \(x\) is the field version of \((c,u,k)\). Two coordinates can be chosen freely and the third is then fixed. Sixteen addresses pass. Multiplying \(q\) by either nonzero power of \(\omega\) leaves the test unchanged. We have 21 distinct tests.
+
+Give a passing address weight 3 and any other address weight \(-1\). This is a gate. Its weights add to zero. Two distinct tests give independent equations. Solving both leaves just one coordinate free, hence four shared addresses. Twelve pass the first test alone, twelve the second alone, and the other 36 fail both. The scalar product of the two gate columns is therefore
+\[
+       4\cdot9-24\cdot3+36=0 .
+\]
+A column has squared length \(16\cdot 3^2+48=192\). Dividing by \(\sqrt{192}\) gives a unit vector. We can read the amplitude in any one of these directions by taking a scalar product, just as on the cube.
+
+Each gate is unchanged by \(R\). Together with the constant they account for the entire 22-dimensional fixed space.
+
+\begin{aside}{A face and a gate}
+The test 111 asks whether \(c\oplus u\oplus k=0\), which selects face 0. The gate gives equal weight to every tile on that face and negative weight to the rest. The pulse on \code{A012} occupies one tile alone. The two preparations have different symmetries.
+\end{aside}
+\cont{The arithmetic of changing lines}
+There is one way to change no lines of a hexagram, six ways to change one, and fifteen ways to change two. Counting the remaining possibilities gives the sixth row of the arithmetic triangle,
+\[
+              1+6+15+20+15+6+1=64.
+\]
+{\centering\includegraphics[width=166pt]{art/yang.pdf}\par}
+{\small The Chinese arithmetic triangle in the tradition of Zhu Shijie's \emph{Jade Mirror of the Four Elements} (1303). The GFD archive preserves this reproduction. The date of this printing is unknown.\par}
+
+In the 1790s Jiao Xun connected the sixth power of a binomial with the hexagrams. Our next count comes from a different row. It will give us a way of picking out six particular tiles on a triangular face.
+\sect{f}{6}{The signed Pascal shell}
+In the Chinese arithmetic tradition the familiar triangle of binomial coefficients appears in Yang Hui's work of 1261. A useful feature for us emerges when we mark just its odd entries. In row seven all eight survive.
+
+\fig{pascal}{1.6}{Odd entries in the first eight rows are green. On the right, the three binary weights in seven go to three different bins. The fourth receives zero.}
+To see why, keep only the parity of a coefficient. Squaring a sum then removes the cross terms, because each comes twice. Since \(7=4+2+1\),
+\[
+ (1+x)^7\equiv(1+x^4)(1+x^2)(1+x)\pmod 2.
+\]
+Every power from zero to seven occurs once on the right. With four variables the same calculation gives
+\[
+ (x_0+x_1+x_2+x_3)^7\equiv
+ \prod_{b\in\{4,2,1\}}(x_0^b+x_1^b+x_2^b+x_3^b)\pmod 2.
+\]
+Each weight can go to any of four destinations. The three choices give a word \((f,c,u)\). Its exponents tell us which bits went to each bin, so different words give different terms. This accounts for all \(4^3=64\) odd multinomial entries in this layer.
+\cont{Which six tiles carry a sign?}
+Sending the three weights to different bins gives the pattern \((4,2,1,0)\) in some order. Its coefficient is \(7!/(4!\,2!\,1!)=105\). Combining any two positive weights in one bin increases the factorial in the denominator, so these 24 arrangements give the largest coefficients among the odd entries.
+
+Fixing \(f=0\) leaves three choices for \(c\) and two for \(u\). All six words have distinct digits. The missing digit is \(k=f\oplus c\oplus u\). The engine assigns the sign \(\chi\) of the permutation \((c,u,k,f)\) to a word with four distinct entries and zero otherwise. For 012 the list is \((1,2,3,0)\). It takes three swaps to bring the zero to the front, giving \(\chi=-1\).
+
+\fig{sixes}{1.7}{The digits inside each tile are \(c,u\). On the left the six shaded tiles have exactly one zero digit. On the right the six coloured tiles have distinct nonzero digits. Blue carries \(-1\) and orange \(+1\).}
+The two sixes are disjoint. Our pulse sits in the blue tile 12 at the upper left of the signed group. The drawing predicts which nearby tile a mirror will exchange with it. It remains to define a current whose reversal that mirror could reveal.
+\unit{two}{How the core carries current}{CHAPTER 2}{How the Core Carries Current}{Chapter 2}
+\begin{chapterresults}
+A current can run all the way round the projected hexagon and leave no net moment about its axis. The reason lies in the six other bonds of the octahedron. Three form a triangle above the centre and three form another below it. Their contribution can cancel the perimeter exactly.
+\barquote{Looking down the axis puts twelve bonds on the page. Following only the six outside ones can give the wrong answer.}
+\partrow{h}{The current on one bond}{A phase difference gives the direction of transfer. The reverse direction has precisely the opposite current, so the isolated cell conserves total power.}
+\partrow{j}{The axial moment}{Of the six waves on the ring, just two contribute to its net signed moment. Their powers enter with opposite signs.}
+\partrow{l}{A test for coherent circulation}{The winding measures how far the phase has turned. Checking each bond in turn tells us whether the current ever doubles back along the way.}
+\end{chapterresults}
+\sect{g}{1}{The two sides of the core}
+The three positive unit axes lie in the plane \(x+y+z=1\). The three negative axes lie in the parallel plane \(x+y+z=-1\). Viewed from 000 the first triangle is nearer to us. We shall call it upper and the other lower.
+
+\fig{project}{2.1}{The green path alternates between the two levels. Viewed along the diagonal, that path becomes a regular hexagon. The thin lines close the two triangles.}
+The six sites in order round the picture are
+\[
+            +x,\ -z,\ +y,\ -x,\ +z,\ -y.
+\]
+For example, the projections of \(+x\) and \(-z\) have squared length \(2/3\) and scalar product \(1/3\). Their angle is therefore \(60^\circ\). The same calculation holds for each pair of neighbours. Opposite sites share a diameter and have no direct bond.
+
+The path which visits all six sites this way is a Petrie polygon. Its vertices lie alternately above and below the central plane. A flat slice through the middle would meet the edges at their midpoints.
+
+Each site has four neighbours. The six steps of length one round the list form the perimeter. Six steps of length two give the triangles. These are all \(6\times4/2=12\) bonds. We can now give a precise meaning to a current along any of them.
+\sect{h}{2}{From amplitude to current}
+Represent an amplitude by a clock hand. Its length is \(|z|\), the square of that length is the power at the site, and its angle is the phase. If all the hands turn together through the same angle, the differences between them stay unchanged.
+
+\fig{phase}{2.2}{The blue hand sets the reference direction. The orange hand turns anticlockwise. For unit amplitudes and a bond of weight \(-1/2\), a quarter turn gives the largest positive current.}
+The evolution rule uses a real symmetric matrix \(H\). An off-diagonal entry \(H_{ij}\) says how strongly sites \(i\) and \(j\) couple. In the equation \(i\dot z=Hz\) the letter \(i\) before the derivative denotes the imaginary unit. Differentiating the power at site \(i\) gives
+\[
+ \frac{d|z_i|^2}{dt}
+ =2\operatorname{Re}(\overline z_i\dot z_i)
+ =2\sum_j H_{ij}\operatorname{Im}(\overline z_i z_j).
+\]
+A positive current leaving a site must lower its power. With that choice of sign the outward current is
+\[
+   J_{i\to j}=-2H_{ij}\operatorname{Im}(\overline z_i z_j).
+\]
+Exchanging the two sites conjugates the product and reverses the sign. Every loss from one site is a gain at another. Summing over the cell leaves the total unchanged.
+
+All twelve internal bonds have weight \(-1/2\). On them the current is the product of the hand lengths times the sine of the phase difference.
+\sect{i}{3}{The equations of one cell}
+The two surfaces carry 128 complex amplitudes, collected in a column \(z\). The six core amplitudes make a second column \(q\). The isolated cell in Study 31, with its corner coupling enabled, obeys
+\[
+ \begin{aligned}
+ i\dot z &= S z+B^{\mathsf T}q+N(z),\\
+ i\dot q &= B z+Kq .
+ \end{aligned}
+\]
+Here \(S\) joins surface tiles along shared edges. It includes direct links between the chambers. The matrix \(B\) reads the surfaces into the core. Its transpose sends the response back along the same links. The matrix \(K\) acts on the octahedron alone.
+
+On the core each site has a diagonal entry of one and four bonds of weight \(-1/2\). A surface contact has its own rule. For each designated pair of incident tiles \(i,j\) the power sets a radius
+\[
+ r=\sqrt{\frac{|z_i|^2+|z_j|^2}{2}}.
+\]
+Below capacity, \(r<1\), the two entries receive the additional terms
+\[
+       N_i=g\frac{r}{1-r}z_i,\qquad
+       N_j=g\frac{r}{1-r}z_j .
+\]
+In the main run \(g=1\). This real multiplier changes the phase rate. Its direct contribution to the power derivative vanishes, since \(\overline z_i N_i\) is real. Later, the changed phases affect currents on adjoining bonds.
+
+At the first instant the only occupied site is \code{A012}. The core equation gives \(\dot q(0)=-iBz(0)\). Even with an empty core, a nonzero read can therefore start its motion. To see which parts can move independently we need the geometry of this read.
+\cont{The original four readings and the extra two}
+One way to examine six numbers is to form their mean and take three differences between opposite points. The difference in the \(x\) direction compares \(+x\) with \(-x\), and the other two do the same on their respective axes.
+
+What would these four measurements miss? Give the two \(x\) sites the value 1, the two \(y\) sites the value \(-1\) and the two \(z\) sites zero. The mean and all three differences vanish. The pattern is plainly present. The three pair values may have any sum of zero, leaving two independent quantities.
+
+\begin{aside}{A map from four readings to six}
+At a core site with position vector \(r_j\), put one row of a matrix \(U\) equal to
+\[
+             U_j=(1/\sqrt6,\ r_j^{\mathsf T}/\sqrt2).
+\]
+The constant column has six equal entries. Each spatial column has two opposite entries and four zeros. These four columns are perpendicular and have unit length. Thus \(U^{\mathsf T}U=I_4\). The projector \(Q=I_6-UU^{\mathsf T}\) keeps the two missing patterns.
+\end{aside}
+Study 31 uses \(B=UW+QJ_{\rm tile}\). The four rows of \(W\) are the earlier scalar and vector read. The incidence matrix \(J_{\rm tile}\) records which selected tiles touch each axial vertex. The projection keeps just the part of that second reading the first one missed.
+
+The coefficient of the extra term is set to one in the corner model. That is a choice of dynamics. We can remove it while keeping the octahedron intact. In the next calculation we shall recognise the two missing patterns from their motion round the hexagon.
+\sect{j}{4}{The six waves of the hexagon}
+Number the sites \(0,\ldots,5\) in the order of Figure 2.1. A wave of index \(m\) gives the hand at site \(j\) the angle \(2\pi mj/6\). A whole tour advances it by \(m\) full turns. Indices differing by six give identical samples, so we have just six waves.
+
+\textbf{Theorem 2.1 (Axial current, six-site core).}
+For the twelve bonds of weight \(-1/2\), write \(a_m\) for the coefficient of the normalised wave of index \(m\). The signed moment about \([111]\), with the convention below, is exactly
+\[
+                  M_{111}=|a_1|^2-|a_5|^2.
+\]
+
+\fig{modes}{2.3}{At left the two inner triangles carry current against the perimeter. At right all twelve arrows have the same sense about the centre. Both drawings use one unit of core power.}
+The left-hand case is especially instructive. Each perimeter step advances the phase by \(120^\circ\). A triangle edge takes two steps, advancing the phase by \(240^\circ\). Their sines have equal sizes and opposite signs. Six contributions of each kind cancel.
+
+For \(m=1\) the two angles are \(60^\circ\) and \(120^\circ\). Now both sines are positive. We can prove the formula for any superposition of the six waves by keeping track of the two step lengths.
+\cont{Adding the currents}
+Let \(J_s\) be the sum of the six forward currents with step \(s\), taking subscripts modulo six. A bond contributes its current times the projection of \(r_j\times r_{j+s}\) onto the unit diagonal. For example, \((+x)\times(-z)=+y\), which has projection \(1/\sqrt3\). Every forward bond for \(s=1,2\) gives the same projection. Thus
+\[
+ M_{111}=\frac{J_1+J_2}{\sqrt3},\qquad
+ J_s=\sum_{j=0}^5\operatorname{Im}(\overline q_j q_{j+s}).
+\]
+Write the amplitude at each site as the sum
+\[
+ q_j=\frac1{\sqrt6}\sum_{m=0}^5 a_m\exp(2\pi i mj/6).
+\]
+Multiplying two waves and summing over \(j\) cancels the different indices. Their relative phases run round a regular polygon whose vectors sum to zero. Equal indices contribute six identical terms, cancelling the factor \(1/6\). We are left with
+\[
+          J_s=\sum_{m=0}^5 |a_m|^2\sin(2\pi ms/6).
+\]
+For indices \(0,1,2,3,4,5\) the two sines add to \(0,\sqrt3,0,0,0,-\sqrt3\) respectively. This proves Theorem 2.1.\hfill\(\square\)
+
+Indices 2 and 4 repeat after three steps, so each opposite pair agrees. Both means vanish. These two independent waves therefore span exactly the space selected by \(Q\). They can carry local cycles while the moment vanishes.
+
+The moment is a signed measure of current on this graph. To interpret it as mechanical angular momentum would require a physical mass, a length scale and a relation between the amplitude and moving matter.
+\sect{k}{5}{What a turn preserves}
+Consider the difference between a turn of the labels and a turn of the phase. In the cell a cyclic relabelling of the three nonzero digits permutes the tiles. The corresponding spatial rotation cycles the three upper sites and the three lower sites separately. The linear bonds and the contact rule are unchanged by this combined operation.
+
+\textbf{Theorem 2.2 (Symmetric launch, Study 34).}
+If both surfaces and the core are unchanged by this turn at the start, the isolated cell has zero axial moment throughout its evolution below capacity.
+
+Rotating a solution gives another solution with the same initial data. The force is locally Lipschitz below capacity, so the solution is unique. It follows that the rotated solution is the original one. The three upper amplitudes are equal to one another and so are the three lower amplitudes. The current within either triangle is zero. Successive perimeter currents alternate in sign because the two amplitudes occur in reverse order. Their sum vanishes.\hfill\(\square\)
+
+This explains the silent result of exciting the 111 gate alone. The same argument applies to a uniform pulse on either TIME face and even to equal pulses on just the three positions 012, 031 and 023.
+
+\begin{aside}{The other two possibilities}
+Let \(\zeta=\exp(2\pi i/3)\). On one triangle, the equally weighted triples \((1,\zeta,\zeta^2)\) and \((1,\zeta^2,\zeta)\) have opposite currents. They differ from a triple of three ones only in their phases. Preparing either order supplies a handed input. Exciting just one tile leaves all phase differences to develop under the equations.
+\end{aside}
+\cont{What the classical operations select}
+The opposite hexagram, \emph{Cuo Gua}, flips all six lines. The inverted hexagram, \emph{Zong Gua}, reverses their order. Both operations undo themselves when repeated. The first has a particularly simple action on the gates of Chapter 1.
+
+Flipping the two bits of each pair adds the same nonzero field symbol to all three coordinates. A gate test \(q\cdot x=0\) is unchanged precisely when \(q_1+q_2+q_3=0\). There are sixteen solutions to this last equation, including zero. Removing zero and grouping the remaining solutions in triples gives five unchanged labels.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Gate labels & Count & Unchanged by Cuo\\\midrule
+General nonbinary labels &12&0\\
+Odd binary labels &4&0\\
+Even nonzero binary labels &3&3\\
+Pascal pair &2&2\\\midrule
+All labels&21&5\\\bottomrule
+\end{tabular}
+\end{center}
+To read the table, scale each label so that its last nonzero entry is 1. Seven labels now use only 0 and 1. Of these, the three with two ones have zero sum in the field. The four with an odd number of ones have sum 1.
+
+The two nonbinary exceptions are represented by \((\omega,\omega^2,1)\) and \((\omega^2,\omega,1)\). In the convention of Study 36 the difference of their unnormalised gate columns divided by four is the signed Pascal pattern \(\chi\). This connects two ways of finding the same 24 addresses.
+
+For the normalised TIME gate \(T\), the complement \(C\) gives
+\[
+                  CT=(-T+2r_++2r_-)/3,
+\]
+where \(r_+\) and \(r_-\) are the two orthonormal rotating companions, with phases chosen as in the hexagon audit. Each receives power \(4/9\). The operation makes both senses of rotation available in equal measure. The sign of a later current requires another piece of information.
+\sect{l}{6}{How to recognise a vortex}
+A photograph of arrows can be misleading. The total current moment may be large because a few strong bonds outweigh the others. To know whether the current makes a complete circuit we have to look at every step.
+
+For a loop of nonzero amplitudes define the phase advance along a bond to be the principal angle of \(\overline q_j q_k\), between \(-\pi\) and \(\pi\), with the upper endpoint included. Adding these advances and dividing by \(2\pi\) gives the winding \(w\). On returning to the starting amplitude the total change is a whole number of turns.
+
+\fig{wind}{2.4}{The six positions on the left are equally spaced. The measured phases at \(t=53.05\) on the right are far from equally spaced. Sites 0 and 1 are separated by just \(7.5^\circ\) in phase.}
+We use a stringent operational definition. A coherent episode requires winding \(+1\) on all three loops or \(-1\) on all three. Every one of the twelve bond currents must point in that same sense. We require each site power to exceed \(10^{-7}\) and each absolute current to exceed \(10^{-9}\) in model units.
+
+These cutoffs keep an almost empty site or an ambiguous arrow from deciding the result. The test concerns a discrete vortex on six occupied sites. It leaves the field between those sites unspecified.
+\unit{three}{A pulse on the TIME face}{CHAPTER 3}{A Pulse on the TIME Face}{Chapter 3}
+\begin{chapterresults}
+The pulse at \code{A012} starts with no current. Twice in a run of 80 time units, the three loops wind together and every one of the twelve currents agrees. The first group of samples begins at \(t=53.025\). A run ending at ten would miss both.
+\barquote{The same turn can accompany two opposite directions of flow across the waist.}
+\partrow{m}{Which tiles respond}{Six of the sixteen single-tile launches give a measurable axial moment. They occupy exactly the signed Pascal positions on this face.}
+\partrow{o}{When the loops agree}{The three windings and twelve current signs agree at 45 of 32,001 readings. Two independent integrations give matching core amplitudes at their common sample times.}
+\partrow{p}{Where the power goes}{Both episodes carry power into the core from TetA and out towards TetB. Inside the octahedron, the net current between the triangles changes direction from one episode to the other.}
+\end{chapterresults}
+\sect{m}{1}{The sixteen launches}
+For each run we put a real amplitude of one on a single tile of face 0 in TetA and zero everywhere else. All the initial currents vanish. The engine then evolves freely. We keep the same bond weights and the same contact law as we move the pulse from one tile to the next.
+
+\fig{map}{3.1}{The omitted first digit is the face number 0. Blue tiles give the positive first peak and orange tiles its negative. The colour here reports the measured response. The ten uncoloured tiles gave no resolved axial moment.}
+Over the first ten time units the largest absolute moment for the ten uncoloured launches was below \(5\times10^{-17}\). For each of the other six it reached \(0.016600\), to the precision shown, at the sample \(t=0.58\).
+
+The central tile 00 sends more than a fifth of the initial power into the core at one instant, yet its axial moment remains zero to numerical precision. The amount arriving in the core cannot by itself tell us whether the field turns.
+\sect{n}{2}{The mirror experiment}
+The pulse at \code{A012} picks tip 1 and then tip 2. A reflection interchanges tips 2 and 3 and takes the pulse to \code{A013}. The TIME axis stays fixed. What had been an anticlockwise journey round it is now clockwise.
+
+\fig{mirror}{3.2}{The first two units of model time. Reflection takes the blue curve for A012 into the orange curve for A013. The two launches have equal initial power.}
+There is a short way to predict the blank places in Figure 3.1. If the two chosen digits agree, or if either is zero, at most one of the three nonzero labels has been singled out. Exchanging the other two leaves the launch unchanged. Yet the reflection reverses the moment. The only value equal to its own negative is zero.
+
+There are six ordered ways to choose two distinct nonzero labels. A third of a turn takes 012 to 031 and then 023. The reflected set contains 013, 032 and 021. The symmetry of the equations relates the six traces. It takes a measurement or a further calculation to show that any one of them is nonzero.
+
+That distinction resolves the question of handedness. The initial phase is real everywhere, but the location already distinguishes two mirror images. No externally imposed rotating wave is needed for this response.
+\sect{o}{3}{Two short intervals}
+The sample at \(t=0.58\) gives a large positive moment. On three of the six perimeter bonds, however, the current runs backwards. Neither of the two triangles has a complete turn of phase. A search for the largest axial moment in the first ten units would have picked a poor picture of the very effect we wanted to see.
+
+\fig{first}{3.3}{Arrow width increases with the magnitude of the bond current. At left, several orange arrows return against the prevailing moment. At right, every arrow advances round the centre.}
+The moments in Figure 3.3 are nearly equal. The first is \(0.016600\) and the second is \(0.016272\). In the second picture the smallest current is about \(0.000249\). It is well clear of the threshold used to determine its sign.
+
+There is a direct way to check the phase at the second instant. In site order the six advances in degrees are
+\[
+ 7.50,\quad134.23,\quad38.85,\quad118.34,\quad13.49,\quad47.60 .
+\]
+Within rounding error they add to \(360^\circ\). Taking two steps at a time gives the upper triangle advances of \(141.73^\circ\), \(157.18^\circ\) and \(61.09^\circ\). They add to a full turn as well. The lower triangle completes its own turn. This is what the single number \(M_{111}\) could not decide.
+\cont{How long the arrows agree}
+The longer calculation records the core every \(0.0025\) time units from zero through 80. Including the starting point gives 32,001 samples. The perimeter passes the winding and current tests at 259 of them. Requiring both triangles to pass at the same time leaves 45.
+
+\fig{events}{3.4}{The vertical quantity is the least of the twelve signed forward currents, multiplied by 1,000. Wherever the curve lies above zero every bond runs forwards. The shaded samples also pass the power and winding checks. The two vertical scales differ.}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+ & First sample & Last sample & Count\\\midrule
+First interval &53.0250&53.0925&28\\
+Second interval&76.1575&76.1975&17\\\bottomrule
+\end{tabular}
+\end{center}
+Both episodes turn anticlockwise when viewed from the positive diagonal. The endpoints in the table are sample times. The record cannot settle the exact instant at which a current changed sign between readings.
+
+The ten-unit survey answered which tiles could produce a moment. The eighty-unit calculation answered when three complete circuits could coexist for one of those tiles. It gives no estimate of the long-run frequency of these events.
+\sect{p}{4}{The current across the waist}
+At \(t=53.05\) all six perimeter currents point forward. But following the perimeter takes us alternately down and up. The current across the waist is therefore a difference between two sums. A circuit can carry power from one level to the other if its upward and downward steps have unequal strengths.
+
+\fig{pulse}{3.5}{The recorded core at \(t=53.05\), seen from 000. The positive axes form the upper triangle. The step from \(-y\) to \(+x\) is the strongest rising perimeter current.}
+Let \(j_k\) denote the forward perimeter current leaving site \(k\), starting at \(+x\) and counting from zero. The odd sites lie below the centre. The net upward rate is
+\[
+ J_{\rm waist}=(j_1+j_3+j_5)-(j_0+j_2+j_4).
+\]
+The rising bonds carry \(0.009727\) together. The falling bonds carry \(0.002547\). The difference is \(+0.007180\) in units of power per unit model time.
+\cont{A reversal inside the core}\label{waist}
+Applying the same calculation at \(t=76.18\) gives a small negative result. The upward and downward rates have almost balanced. The sense of circulation remains the same.
+
+\fig{exchange}{3.6}{The central arrow represents the net current between levels. Its direction reverses between the two observations. The six individual crossing bonds are combined in this drawing.}
+Let \(P_c=\sum_j|q_j|^2\) be the power stored in the core. The twelve internal currents cancel in the sum of its derivatives. Only links to the two surfaces remain. With the signs chosen for transfer from A through the core towards B,
+\[
+    \dot P_c=J_{A\to c}-J_{c\to B}.
+\]
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+\(t\)& A into core & Core into B & \(\dot P_c\)\\\midrule
+53.05 &0.016852&0.045430&\(-0.028578\)\\
+76.18 &0.012168&0.008466&\(+0.003702\)\\\bottomrule
+\end{tabular}
+\end{center}
+The core releases stored power in the first example and gains it in the second. Either surface can couple to both levels. Following the surface rates alone would have missed the reversal inside the core. Even a simultaneous inflow and outflow cannot identify a unique path taken by the power.
+\sect{q}{5}{Which mechanism is sufficient?}
+A natural explanation for the alignment might be that the contact force locks the phases together. Setting \(g=0\) removes that force. Then the 134 amplitudes obey a linear equation and we can solve it by finding the normal modes once.
+
+If \(Hv_n=\lambda_n v_n\) with orthonormal modes \(v_n\), an initial state \(Z(0)\) evolves as
+\[
+ Z(t)=\sum_n\langle v_n,Z(0)\rangle
+              \exp(-i\lambda_n t)\,v_n .
+\]
+The phase of each mode advances at its own rate. The combinations that reinforce one another now can oppose one another later.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Contact law & First group & Second group\\\midrule
+Active & \(53.0250\) to \(53.0925\) & \(76.1575\) to \(76.1975\)\\
+Removed & \(52.9375\) to \(53.0100\) & \(64.1250\) to \(64.1375\)\\\bottomrule
+\end{tabular}
+\end{center}
+The same twelve-bond test finds 36 aligned samples in the linear control. Interference is sufficient for a brief episode. The contact force changes its timing. A claim that the force is necessary would fail this comparison.
+
+\begin{aside}{An independent check}
+The Field Lab advanced the 134 complex amplitudes with its own integrator. A second calculation rebuilt the matrix from the tile geometry and used the DOP853 method. The largest absolute difference in any core amplitude at the common samples through \(t=80\) was \(3.54\times10^{-11}\) or less. This checks the numerical solution of the stated equations. A physical test of the equations is a separate matter.
+\end{aside}
+\cont{What the 21 gates can explain}
+A second proposal in the GFD research separates two effects that the pulse experiment measures together.
+
+Of the 21 gate directions, the proposal routes 19 into rotating states in the same register. It routes the two Pascal directions into the partner register. Suppose each gate retains amplitude \(\cos\theta\) in its original direction, and that a clock operation assigns weight \(s\) to the four odd binary labels on page 26 and weight 1 to the other seventeen. This grouping uses the gate labels. Matching the trace on page 12 does not by itself identify the two groups of four. For one step, projecting the evolution back onto the starting gates gives the determinant
+\[
+ \det T_A=(\cos\theta)^{21}\exp[-i\phi(17+4s)] .
+\]
+The product of the retained amplitudes explains the exponent 21. Adding the phase weights explains the trace. Where the determinant is nonzero, the magnitudes of the slopes of its phase with respect to the clock angle \(\phi\) are 17 and 13 at \(s=0,-1\).
+
+If one sets \(\cos^2\theta=\alpha\), the fine-structure constant, the squared modulus is \(\alpha^{21}\). The ratio of slopes is \(17/13\). Multiplying those results gives the dimensionless factor proposed in the GFD gravity research.
+
+The determinant measures the return of a whole set of independent inputs. The current in Figure 3.5 comes from one input. The pulse run uses neither the equal mixing angles nor the clock operation above. It cannot supply their values.
+
+The distinction matters for the word \emph{throat}. The Pascal pair is a two-dimensional route chosen in the gate construction. The waist in Figure 3.6 is a set of six physical graph bonds. An identification would have to reproduce the signed current on those bonds, including its reversal.
+\cont{A check on the proposed field equation}
+The eight cube labels can be arranged as one scalar, three vectors, three oriented area elements and one volume element. A Clifford product supplies the signs that make perpendicular unit vectors anticommute. Ordinary multiplication of the register values commutes. The extra multiplication law is a hypothesis about how spatial derivatives act.
+
+One proposed implementation couples a transverse wave to an internal mode. Suppose the spatial term alone gives the wave frequency \(d=\pm c|k|\), and the internal mode has no spatial derivative. Let \(h\) be a constant mixing frequency. In the absence of the added clock shift, this two-dimensional part of the linear equation has matrix
+\[
+ \begin{pmatrix}d&h\\h&0\end{pmatrix}.
+\]
+Subtracting \(\nu\) from each diagonal entry and setting the determinant to zero gives
+\[
+ \nu^2-d\nu-h^2=0,\quad
+ \nu_\pm=\frac{d\pm\sqrt{d^2+4h^2}}{2}.
+\]
+At long wavelength the wave number \(k\) tends to zero. The frequencies tend to \(\pm|h|\). A free Maxwell wave would have frequency tending to zero. For nonzero mixing this particular implementation fails that test.
+
+A related proposal adds the local energy \(g\sum_x|\psi_x|^4/2\). Around an occupied uniform mode it permits interactions between the TIME gate and complementary spatial gates. A preference in energy for a pure sense of turn is insufficient to establish that a conservative trajectory will reach it. If a reduced energy depends only on the two mode powers, its equations change their phases while preserving both powers.
+
+These tests concern proposed extensions of the register. The contact force actually used in the experiment is the paired response on page~\pageref{i}.
+\sect{r}{6}{From the core to an exterior field}
+A spiral narrowing towards the centre would be a statement about the field at a succession of radii. All six vertices of the octahedron have the same distance from the TIME axis, \(\sqrt{2/3}\). The calculation can resolve a turn at that radius and transfer between the two levels. It cannot measure the shape of a narrowing spiral in between.
+
+\fig{hourglass}{3.7}{The upper and lower triangles supply six measured values at a time. The dashed curves at right illustrate the hourglass hypothesis. Their radius and pitch have been chosen for the drawing.}
+A stronger simulation would add independently evolving sites at several radii and heights. The total current across each new boundary would have to agree with the rate of change of the power inside it. An interpolation through six measured points could give an attractive spiral without passing that test.
+
+There is a further obstacle to a stationary drain. In an isolated cell the core holds at most the total initial power. Its mean rate of accumulation over time \(T\) is
+\[
+          \frac{P_c(T)-P_c(0)}{T}.
+\]
+This tends to zero as \(T\) grows. Persistent circulation is compatible with that fact. A sustained net sink needs an account of where the power goes and how it is replenished.
+\cont{What two enclosing surfaces can tell us}
+Could a change of phase rate near the core have a gravitational effect? We need a measurement outside the source.
+
+In the aquadratic Lagrangian theory, usually called AQUAL, a static potential \(\Phi\) obeys an equation of the form
+\[
+ \nabla\cdot\left[\mu\left(\frac{|\nabla\Phi|}{a_0}\right)
+                       \nabla\Phi\right]=4\pi G\rho .
+\]
+Here \(\rho\) is the matter density, \(a_0\) an acceleration scale and \(\mu\) a specified response. Integrating over a shell with no matter in it shows that the outward flux through the outer surface must equal that through the inner surface.
+
+Study 35 made a separate test with 83 coupled cells. It used a trial clock potential and the response \(\mu(s)=s/(1+s)\) in a discrete flux measurement. A calibrated static source gave the same flux across both enclosing surfaces. For the evolving clock signal the mean outer flux over eight time units was only 17.3 per cent of the inner value. That particular readout failed the static source test.
+
+Even a steady sink needs care. At constant density a fixed flow through spheres of area \(4\pi r^2\) gives \(v_r=-C/r^2\). A parcel in this flow accelerates at
+\[
+             v_r\,\frac{dv_r}{dr}=-\frac{2C^2}{r^5}.
+\]
+Newton's inverse square applies to the acceleration itself.
+
+To establish gravity we would need a physical clock, a law coupling its rate to moving bodies and a common acceleration for different probes.
+
+Return to the pulse on one of sixteen triangles. Its mirror has exactly the same power. Knowing \emph{where} the pulse began lets us predict which way the core will turn at the first large peak.
+\unit{sources}{Sources and scope}{Closing pages}{Sources and Scope}{Sources}
+\subsection*{Geometry and field closure}
+Stephen Nelson, \emph{Gravity Field Dynamics}, Volume I, \emph{Field Closure of the Tetrad}, corrected edition. Chapters 3 and 4 give the cube convention, the Hadamard readings and the coupling polynomial. The relevant arguments are Proofs 4, 17, 23, 26 and 37. The chamber containing 000 has \(xyz=+1\). Every axial view in this companion looks from that end.
+
+The cover retains the Volume I series emblem. The geometry and data figures were drawn for this companion. The historical plate comes from the \emph{Chinese Triangle and the I Ching} synthesis in the GFD research archive.
+
+\subsection*{The triangle and the trigrams}
+Zhu Shijie, \emph{Siyuan yujian} (1303). The diagram and its relation to the earlier Chinese method are discussed in \href{https://math.ntnu.edu.tw/~horng/letter/hpmletter22\%282\%29.pdf\#page=5}{\textit{HPM Newsletter} 22(2), p.~5, figure 3}. The parity diagram on page~\pageref{f} was computed directly from binomial coefficients.
+
+G.~W. Leibniz, \emph{Explication de l'arithmétique binaire}, \emph{Mémoires de l'Académie royale des sciences}, year 1703, pp.~85--89. On Jiao Xun's binomial reading, see Andrea Bréard, \href{https://doi.org/10.1177/20966083251411941}{\emph{Incognito}, figure 2 and notes 32--35}. The finite-field coordinates, the association with spatial axes and the dynamical tests are modern constructions.
+
+\subsection*{The exterior test}
+J.~Bekenstein and M.~Milgrom, \emph{Does the missing mass problem signal the breakdown of Newtonian gravity?}, \emph{The Astrophysical Journal} \textbf{286} (1984), 7--14. The numerical comparison of enclosing surfaces comes from the GFD Field Lab, Study 35, \emph{Do the three neighbors produce a static exterior field?}
+\cont{The numerical record}
+The GFD research collection under \emph{Exploratory research / I Ching} contains the underlying studies. The following short route identifies the results used here. The numbered experiments are research studies, distinct from the proof numbers in Volume I.
+
+\subsection*{The cell and the two comparisons}
+Study 31, \emph{What does the octahedral core add?}, defines the six-site extension and its control variants. The present experiment uses the corner variant, one isolated cell and zero depth penalty. Study 34, \emph{Where the gate decomposition meets the TIME vortex}, gives the address conversion and the invariant input test.
+
+Study 35, \emph{A two-mode throat and a graded determinant}, supplies the constructed gate operator. Study 36, \emph{Cuo, Zong and the four gate blocks}, fixes the field convention. The separate action audit tests the transverse frequency calculation. The six-site hexagon audit derives the moment in Theorem 2.1.
+
+\subsection*{Repeating the pulse}
+The accompanying data archive contains the code and observations. The launch table gives the signed peak and sample time for each tile. The long run begins at index \(16f+4c+u=6\) in TetA with the remaining 133 amplitudes zero. The independent calculation uses relative tolerance \(2\times10^{-12}\) and absolute tolerance \(2\times10^{-13}\).
+
+The high-resolution file retains the six complex core amplitudes, the two surface rates and the winding tests. The independent integrator reports 32,001 times. The engine comparison uses the 3,201 common times. The waist calculation on pages~\pageref{p} and~\pageref{waist} uses the same six recorded amplitudes at each instant.
+
+All reported times refer to the equations of the model. The tests give numerical evidence about this cell. They supply no laboratory calibration of its clock or of a gravitational coupling.

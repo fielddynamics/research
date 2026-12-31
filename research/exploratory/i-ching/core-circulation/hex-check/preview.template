@@ -1,0 +1,32 @@
+<style>
+#interactive{position:absolute;visibility:hidden;top:0;left:0;right:0;margin:auto}
+body.running #interactive{position:static;visibility:visible}
+body.running #preview{display:none}
+#preview{max-width:630px;padding:0 12px 18px;margin:auto}
+#preview h1{font-size:clamp(20px,5vw,28px)}
+#preview header{padding:14px 0}
+#preview input{position:absolute;opacity:0;pointer-events:none}
+#preview .tabs{display:flex;gap:8px;margin:12px 0}
+#preview label{margin:0;justify-content:center;flex:1;padding:9px 0;border:1px solid #34465a;background:#101b2c;border-radius:8px}
+#p0:checked ~ .tabs label[for=p0],#p1:checked ~ .tabs label[for=p1],#p2:checked ~ .tabs label[for=p2]{background:#103844;color:#93faff;border-color:#389ca3}
+#preview .picture{background:radial-gradient(ellipse at center,#142b41,#080f1b 72%);border-radius:12px;overflow:hidden;border:1px solid #223245}
+#preview svg{width:100%;height:auto;display:block}
+#preview .p1,#preview .p2,#guideinfo{display:none}
+#p1:checked ~ .picture .p0,#p2:checked ~ .picture .p0{display:none}
+#p1:checked ~ .picture .p1,#p2:checked ~ .picture .p2,#p2:checked ~ #guideinfo{display:block}
+#preview .snapshot{color:#ddeafb;padding:10px 12px;font-size:13px;border-top:1px solid #293951;background:#0c1726}
+#preview .snapshot b{float:right;color:var(--a)}
+#preview .stats{display:flex;justify-content:space-between;gap:8px;margin:12px 0 14px}
+#preview .stats b{display:block;color:white;font-size:16px;margin-top:3px}
+#preview .stats span{color:#aebfd0;font-size:12px}
+#preview #guideinfo{color:#ffaad8}
+</style>
+<div id=preview><header><div><small>GFD &nbsp; / &nbsp; Core lab</small><h1>Stellated octahedron</h1></div><small>t = 0.300</small></header>
+<input type=radio id=p0 name=still checked><input type=radio id=p1 name=still><input type=radio id=p2 name=still>
+<div class=tabs><label for=p0>Oblique</label><label for=p1>Axial</label><label for=p2>Spiral guide</label></div>
+<div class=picture>/*VECTORS*/<div class=snapshot>Positive TIME companion<b>Snapshot</b></div></div>
+<p id=guideinfo>The pink spiral is an illustration, separate from the simulation.</p>
+<div class=stats><span>Axial moment<b>+0.037127</b></span><span>A into core<b>+0.110974</b></span><span>B into core<b>−0.099478</b></span></div>
+<p>Arrows show signed current on the 12 core bonds. The simulation starts with a prepared rotation.</p>
+<p><strong>For playback and free rotation</strong>, download this HTML file and open it in a browser with JavaScript enabled. This preview shows a recorded frame.</p>
+</div>

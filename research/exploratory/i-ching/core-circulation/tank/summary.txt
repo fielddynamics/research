@@ -1,0 +1,48 @@
+base size 20001
+first odd norm > 0.001 152.3
+first odd norm > 0.01 177.3
+first odd norm > 0.1 208.05
+first odd norm > 1 254.70000000000002
+eps 1e-08 first aligned 211.95000000000002 longest same flow count 5
+eps 0.0001 first aligned 253.3 longest same flow count 5
+0 160 2303 0 0 peak odd, signed & absolute waist,peak waist [ 1.99725e-03 -0.00000e+00  1.32000e-06  2.49700e-05]
+160 200 775 0 0 peak odd, signed & absolute waist,peak waist [ 7.531952e-02 -6.600000e-07  4.065000e-05  2.618200e-04]
+200 240 767 1 0 peak odd, signed & absolute waist,peak waist [7.4598789e-01 9.0400000e-06 5.4094000e-04 2.9360700e-03]
+240 280 689 19 18 peak odd, signed & absolute waist,peak waist [2.00872843e+00 1.11700000e-05 1.64175400e-02 1.50095410e-01]
+280 320 263 11 6 peak odd, signed & absolute waist,peak waist [1.70821916 0.00199629 0.02538208 0.1115299 ]
+320 400 536 36 25 peak odd, signed & absolute waist,peak waist [1.65958692e+00 5.91830000e-04 3.69133700e-02 1.48488960e-01]
+400 600 1459 53 67 peak odd, signed & absolute waist,peak waist [1.74464329 0.00288185 0.0562445  0.26255556]
+600 800 320 25 19 peak odd, signed & absolute waist,peak waist [1.87821951e+00 1.24058000e-03 5.86238200e-02 2.40952810e-01]
+800 1000 373 22 33 peak odd, signed & absolute waist,peak waist [1.8766594e+00 1.1494200e-03 5.7062400e-02 2.5638010e-01]
+small size 20001
+first odd norm > 0.001 177.3
+first odd norm > 0.01 208.0
+first odd norm > 0.1 230.0
+first odd norm > 1 295.1
+eps 1e-08 first aligned 282.85 longest same flow count 4
+eps 0.0001 first aligned 282.85 longest same flow count 4
+0 160 2304 0 0 peak odd, signed & absolute waist,peak waist [ 1.9976e-04 -0.0000e+00  1.3000e-07  2.5000e-06]
+160 200 777 0 0 peak odd, signed & absolute waist,peak waist [ 7.55841e-03 -7.00000e-08  4.07000e-06  2.62200e-05]
+200 240 773 0 0 peak odd, signed & absolute waist,peak waist [2.2231671e-01 2.7200000e-06 7.4920000e-05 4.2502000e-04]
+240 280 589 0 0 peak odd, signed & absolute waist,peak waist [ 7.7800101e-01 -1.0185000e-04  3.9187200e-03  2.9328060e-02]
+280 320 592 2 2 peak odd, signed & absolute waist,peak waist [ 1.79971097e+00 -1.33909000e-03  1.58335300e-02  8.77813500e-02]
+320 400 637 2 6 peak odd, signed & absolute waist,peak waist [2.03479459e+00 3.07710000e-04 4.26200700e-02 1.85772700e-01]
+400 600 391 9 13 peak odd, signed & absolute waist,peak waist [1.97283932e+00 1.27421000e-03 4.36440200e-02 2.10597760e-01]
+600 800 389 21 16 peak odd, signed & absolute waist,peak waist [ 2.07340067e+00 -1.01795000e-03  4.25546300e-02  2.14844930e-01]
+800 1000 836 40 46 peak odd, signed & absolute waist,peak waist [ 1.88469949e+00 -1.37914000e-03  4.64898400e-02  2.41676060e-01]
+high size 20001
+first odd norm > 0.001 8.85
+first odd norm > 0.01 14.15
+first odd norm > 0.1 19.25
+first odd norm > 1 24.3
+eps 1e-08 first aligned 75.9 longest same flow count 9
+eps 0.0001 first aligned 75.9 longest same flow count 9
+0 160 968 4 9 peak odd, signed & absolute waist,peak waist [ 3.03866183e+00 -1.10286000e-03  6.68399700e-02  5.49703290e-01]
+160 200 48 7 3 peak odd, signed & absolute waist,peak waist [ 2.84768847e+00 -1.88230000e-04  9.58399900e-02  4.06776700e-01]
+200 240 21 3 0 peak odd, signed & absolute waist,peak waist [ 3.00591008 -0.00579752  0.08119783  0.28862285]
+240 280 18 0 7 peak odd, signed & absolute waist,peak waist [ 3.0297213e+00 -1.4521800e-03  1.0080227e-01  4.1821212e-01]
+280 320 86 14 5 peak odd, signed & absolute waist,peak waist [2.74816726 0.00919773 0.13514267 0.50764542]
+320 400 49 3 6 peak odd, signed & absolute waist,peak waist [ 2.88812062 -0.00722381  0.12596704  0.43535804]
+400 600 130 16 9 peak odd, signed & absolute waist,peak waist [ 2.86584255e+00 -2.36912000e-03  1.41704820e-01  7.42216510e-01]
+600 800 180 23 19 peak odd, signed & absolute waist,peak waist [3.02131963 0.00490584 0.15977972 0.77399003]
+800 1000 79 5 13 peak odd, signed & absolute waist,peak waist [ 3.0212978  -0.00622247  0.20867714  0.92328494]

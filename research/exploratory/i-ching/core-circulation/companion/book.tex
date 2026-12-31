@@ -1,0 +1,102 @@
+% A single coordinate system on every physical page. No binding offset.
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=6in,paperheight=9in,left=.75in,right=.75in,
+  top=.8in,bottom=.95in,headheight=22pt,headsep=10pt,footskip=32pt,
+  bindingoffset=0pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,longtable,array,calc}
+\usepackage[protrusion=false]{microtype}
+\usepackage{xcolor,needspace,titlesec,caption,fancyhdr,hyperref,bookmark,xurl}
+\hypersetup{hidelinks,pdftitle={Circulation in the Octahedral Core},pdfauthor={GFD Research Companion}}
+\definecolor{ink}{HTML}{152F46}
+\definecolor{accent}{HTML}{006A66}
+\definecolor{soft}{HTML}{445F70}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{\fill}
+\setlength{\textfloatsep}{14pt}
+\setlength{\intextsep}{12pt}
+\setcounter{secnumdepth}{-1}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\renewcommand{\normalsize}{\fontsize{11pt}{14pt}\selectfont
+  \abovedisplayskip=8pt \belowdisplayskip=8pt
+  \abovedisplayshortskip=4pt \belowdisplayshortskip=6pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setkeys{Gin}{width=\linewidth,height=.71\textheight,keepaspectratio}
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\renewenvironment{quote}{\par\itshape}{\par}
+\captionsetup{labelformat=empty,justification=raggedright,singlelinecheck=false,
+  font={small},margin=0pt,skip=7pt}
+\titleformat{\section}{\sffamily\bfseries\large\color{accent}\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt}{3pt}
+\titleformat{\subsection}{\bfseries\color{ink}\raggedright}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\fontsize{8.5}{10}\selectfont\color{accent}Gravity Field Dynamics}
+\let\runningchapter\empty
+\fancyhead[R]{\sffamily\fontsize{8.5}{10}\selectfont\color{soft}%
+  \ifx\runningchapter\empty\else\runningchapter\enspace\textbar\enspace\fi
+  Companion}
+\renewcommand{\headrule}{\hbox{\color{accent}\rule{\headwidth}{.5pt}}}
+\fancyfoot[C]{\sffamily\small\color{soft}\thepage}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{accent}#1\par}}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{23}{26}\selectfont
+    \color{ink}\raggedright #1\par}\vspace{6pt}}
+\newcommand{\unit}[5]{\clearpage
+  \def\runningchapter{#5}%
+  \phantomsection\label{#1}%
+  \pdfbookmark[0]{#2}{nav-#1}\kicker{#3}\heading{#4}}
+% Each proof edition opens the chapter on a single page at body size.
+\newenvironment{chapterresults}{%
+  \edef\resultpage{\thepage}\raggedright
+}{%
+  \par\clearpage
+  \ifnum\value{page}=\numexpr\resultpage+1\relax\else
+    \PackageError{monograph}{Chapter results overflow on page \resultpage}{Shorten the summaries.}%
+  \fi}
+\newcommand{\resultrow}[3]{%
+  \par\vspace{6pt plus 1fil}%
+  {\sffamily\bfseries\color{ink}%
+   \hyperref[start-#2]{\parbox[t]{\dimexpr\linewidth-89pt\relax}{%
+     \raggedright\rightskip=0pt plus 7em\parfillskip=0pt\hyphenpenalty=10000 #1}}%
+   \hfill{\small\color{accent}\hyperref[start-#2]{Proof~#3\enspace$\cdot$\enspace p.~\pageref*{start-#2}}}\par}%
+  \vspace{2pt}{\color{soft!55}\hrule height .45pt}\nobreak}
+% A bar quote between a chapter's answer and its proof summaries.
+\usepackage[most]{tcolorbox}
+\newtcolorbox{aside}[1]{breakable,enhanced,parbox=false,colback=white,colframe=accent,
+  boxrule=0pt,toprule=1.2pt,bottomrule=1.2pt,leftrule=0pt,rightrule=0pt,arc=0pt,outer arc=0pt,
+  boxsep=0pt,left=0pt,right=0pt,top=6pt,bottom=6pt,before skip=12pt,after skip=12pt,
+  before upper={{\sffamily\bfseries\color{accent}#1\par}\vspace{4pt}}}
+\newcommand{\barquote}[1]{%
+  \par\vspace{12pt}\noindent
+  \hbox{{\color{accent}\vrule width 3pt}\hskip 13pt
+    \parbox{\dimexpr\linewidth-16pt\relax}{\vspace{3pt}\raggedright\color{ink}%
+      \fontsize{15}{20}\selectfont\itshape #1\par\vspace{3pt}}}%
+  \par\vspace{2pt}}
+\newcommand{\contentsrow}[2]{\par\noindent\hyperref[#1]{#2}%
+  \nobreak\hfill\pageref*{#1}\par}
+
+\newcommand{\partrow}[3]{\par\vspace{5pt plus 1fil}{\sffamily\bfseries\color{ink}\hyperref[#1]{#2}\hfill{\small\color{accent}\hyperref[#1]{p.~\pageref*{#1}}}\par}
+\vspace{2pt}{\color{soft!55}\hrule height .45pt}\nobreak #3\par}
+\newcommand{\sect}[3]{\clearpage\phantomsection\label{#1}\pdfbookmark[1]{#3}{bm#1}\section*{#3}}
+\newcommand{\cont}[1]{\clearpage\subsection*{#1}}
+\newcommand{\fig}[3]{\par\vspace{6pt}\noindent\includegraphics[width=\linewidth]{art/#1.pdf}\par\nobreak{\small Figure #2. #3\par}\vspace{4pt}}
+\newcommand{\crw}[2]{{\sffamily\small\color{ink}\contentsrow{#1}{#2}}}
+\newcommand{\chap}[2]{\vspace{4pt}{\sffamily\bfseries\color{accent}\contentsrow{#1}{#2}}}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\itm}[1]{\textsf{\textbf{\color{ink}#1}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ex}[1]{\mathrm{e}^{#1}}
+\begin{document}
+\normalsize
+\input{body}
+\end{document}

@@ -1,0 +1,3 @@
+route [2, 9, 30, 16, 4, 15, 36, 12, 3, 13, 32, 10] projected turns around TIME -1.0000000000000002
+wide_plus {'drift': 2.1696977547946972e-11, 'center_mean': 0.232074370752008, 'center_final': 0.05829306416016211, 'maxTIME': 3.518809425344694e-32, 'caps': 1200, 'maxmean': 0.0022532343567249354, 'directed': 26, 'valid': 1181, 'winds': (array([-4., -1.,  2.,  5.]), array([  9, 606, 549,  17]))}
+wide_linear {'drift': 2.417577249502756e-11, 'center_mean': 0.22926652218193988, 'center_final': 0.055888486749822705, 'maxTIME': 4.560842849552023e-32, 'caps': 1200, 'maxmean': 0.0022378748913225188, 'directed': 16, 'valid': 1181, 'winds': (array([-4., -1.,  2.,  5.]), array([ 18, 587, 556,  20]))}
