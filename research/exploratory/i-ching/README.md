@@ -78,7 +78,7 @@ You have just given a home to every trigram.
 
 ![The eight corners of a cube. Green arrows run from Earth through Thunder and Lake to Heaven.](diagrams/introduction/04-cube.svg)
 
-*Trace the green path. At each step exactly one digit changes.*
+*Trace the green path down the front of the cube, along its base and then towards the back. At each step exactly one digit changes.*
 
 Return to the four figures we drew at the start. Joining the bottom line takes you from Earth `000` to Thunder `100`. Joining the middle line takes you to Lake `110`. Joining the top line takes you to Heaven `111`.
 
@@ -92,9 +92,9 @@ Pick any two different even corners. To get from one to the other you must chang
 
 Four points, all six distances equal. That is a regular tetrahedron. Exactly the same argument works for the odd corners.
 
-![Two views of the same cube. The even corners form the blue tetrahedron TetA and the odd corners form the orange tetrahedron TetB.](diagrams/introduction/05-tetrahedra.svg)
+![Two drawings of the same cube. TetA joins the four even corners in blue. TetB joins the four odd corners in orange. The two coloured diagonals on the front square cross at its centre.](diagrams/introduction/05-tetrahedra.svg)
 
-*The cube stays still. Only the four corners joined by coloured lines change.*
+*Find the front square in both drawings. In TetA the blue diagonal runs from Earth to Lake. In TetB the orange diagonal runs from Thunder to Water. Dashed lines show edges hidden from view.*
 
 We follow the coordinate convention of *Field Closure of the Tetrad*, Volume I. A digit 0 puts a coordinate at +1 and a digit 1 puts it at −1.
 
@@ -113,9 +113,9 @@ Put the two tetrahedra back into the same cube. Each of their eight tips sticks 
 
 What shape would you hold if you kept only the material common to both tetrahedra?
 
-![Blue and orange tetrahedra interpenetrate. Their shared teal octahedron surrounds the centre of the Earth–Heaven diagonal.](diagrams/introduction/06-core.svg)
+![The blue and orange tetrahedra inside the same cube. Two close-ups show how the centre of the front square becomes one vertex of the shared teal octahedron.](diagrams/introduction/06-core.svg)
 
-*The white point is the centre. The dashed line passes through two opposite tips. The six green points are at the centres of the six square faces of the enclosing cube.*
+*Follow the circled point through all three drawings. It sits where the two diagonals of the front square cross. The white point on the dashed Earth–Heaven line marks the centre of the whole cube.*
 
 Look at any square face of the cube. One diagonal is an edge of TetA. The other is an edge of TetB. They cross at the centre of the square. Repeat this on all six faces and you have the six vertices of the shared **octahedron**. It has twelve edges and eight triangular faces.
 

@@ -127,70 +127,145 @@ def project(points, x, y, r, az=.29, el=.31):
     return [x,y]+r*np.c_[u*cos(az)-v*sin(az), -z*cos(el)-(u*sin(az)+v*cos(az))*sin(el)]
 
 
-def frame(P):
-    for i,j in combinations(range(8),2):
-        if V[i]@V[j]==1:
-            line(P[i],P[j],faint,2.2)
+# Cabinet view. The front square has z=+1. The third coordinate
+# recedes up and right. Keep this frame fixed through figures 4–6.
+SIDE = 322
+DX, DY = .41, .27
+EYE = np.array([DY, -DX, 1.])
+EDGES = [(i,j) for i,j in combinations(range(8),2) if V[i]@V[j]==1]
+HIDDEN = int(np.argmin(V@EYE))
+assert len(EDGES)==12 and HIDDEN==5
 
 
-def tetra(P, parity, opacity=.34):
-    group = [i for i in range(8) if family(i)==parity]
-    for tri in combinations(group,3):
-        poly(P[list(tri)],sky if parity==blue else sand,alpha=opacity)
-    for i,j in combinations(group,2):
-        line(P[i],P[j],parity,2.5)
-    for i in group:
-        dot(P[i],parity,6,white if parity==blue else rust,3)
+def cabinet(points, y):
+    xbit, ybit, zbit = ((1-points)/2).T
+    return [320,y] + SIDE * np.c_[ybit+DX*zbit-(1+DX)/2, xbit-DY*zbit-(1-DY)/2]
+
+
+def cube(y):
+    p = cabinet(V,y)
+    for corners, tint in [([0,1,3,2],'#edf2f5'),([2,3,7,6],'#dce5eb'),([0,2,6,4],'#ffffff')]:
+        poly(p[corners],tint)
+    for i,j in EDGES:
+        if HIDDEN in (i,j):
+            line(p[i],p[j],'#8396a5',2.7,'8 8')
+    return p
+
+
+def outline(p):
+    for i,j in EDGES:
+        if HIDDEN not in (i,j):
+            line(p[i],p[j],sub,3.7 if i%2==j%2==0 else 3)
+
+
+def tetra(p, color, combined=False):
+    ids = [i for i in range(8) if family(i)==color]
+    assert len(ids)==4 and all(V[i]@V[j]==-1 for i,j in combinations(ids,2))
+    # Each face points away from the omitted vertex.
+    for i in ids:
+        depth = -V[i]@EYE
+        if depth>0:
+            face = [j for j in ids if j!=i]
+            poly(p[face],color,alpha=.065 if combined else .10+.16*depth)
+    for i,j in combinations(ids,2):
+        visible = any(V[k]@EYE<0 for k in ids if k not in (i,j))
+        line(p[i],p[j],color,3.3 if combined else 4.6,
+             '' if visible or combined else '10 7')
+
+
+def corners(p, active):
+    for i,pt in enumerate(p):
+        if family(i) in active:
+            dot(pt,family(i),9,white if family(i)==blue else rust,4)
+        else:
+            dot(pt,sub,5,white,2.5)
+
+
+def draw_core(q):
+    for ids in combinations(range(6),3):
+        if any(axes[i]@axes[j]==-1 for i,j in combinations(ids,2)):
+            continue
+        depth = axes[list(ids)].sum(axis=0)@EYE
+        if depth>0:
+            fill = '#60b7ab' if depth<.6 else ('#91d5c9' if depth<1.4 else mint)
+            poly(q[list(ids)],fill,teal,3,.94)
+    back = int(np.argmin(axes@EYE))
+    for i,pt in enumerate(q):
+        if axes[i]@axes[back]==0:
+            line(q[back],pt,'#47968f',2,'5 6')
+    for i,pt in enumerate(q):
+        dot(pt,teal,6 if i==back else 7,'#d5efe8' if i==back else teal,2)
 
 
 def solids():
-    P = np.array([[217,324],[217,103],[81,408],[81,187],[551,324],[551,103],[415,408],[415,187]])
-    frame(P)
-    for i,j in [(0,4),(4,6),(6,7)]:
-        arrow(P[i],P[j],teal,5,.48,17)
-    for i,p in enumerate(P):
-        x,y=p
-        dot(p,teal if i in (0,4,6,7) else sub,7)
-        dy = -25 if i%2 else 37
-        label(x,y+dy,f'{i:03b}',ink,24,True)
-        label(x,y+dy+(-29 if dy<0 else 30),names[i],sub,20)
-    save('04-cube',505,'Earth to Thunder to Lake to Heaven on three edges of the trigram cube')
+    p = cube(280)
+    outline(p)
+    path = [0,4,6,7]
+    for i,j in zip(path,path[1:]):
+        arrow(p[i],p[j],teal,6,.53,22)
+    for i,(x,y) in enumerate(p):
+        dot(p[i],teal if i in path else sub,8)
+        dx,dy = {0:(-15,-53),1:(0,-43),2:(-52,38),3:(0,-43),
+                 4:(0,37),5:(55,-40),6:(0,37),7:(16,46)}[i]
+        label(x+dx,y+dy,f'{i:03b}',ink,24,True)
+        label(x+dx,y+dy+27,names[i],sub,20)
+    save('04-cube',570,'Earth to Thunder to Lake to Heaven along three edges of the cube')
 
-    for x,c,title in [(158,blue,'TetA  ·  even'),(482,rust,'TetB  ·  odd')]:
-        P=project(V,x,179,78)
-        frame(P)
-        tetra(P,c,.65)
-        for i,(a,b) in enumerate(P):
-            if family(i)!=c:
-                continue
-            dx,dy={2:(36,6),5:(-36,6),3:(8,30),4:(-10,-19),1:(33,-10),6:(-30,29)}.get(i,(0,-16 if b<179 else 28))
-            label(a+dx,b+dy,f'{i:03b}',c,21,True)
-        label(x,389,title,c,24,True)
-    save('05-tetrahedra',419,'The two sets of four corners, shown from the same direction')
+    for top,c,title in [(0,blue,'TetA  ·  even'),(535,rust,'TetB  ·  odd')]:
+        p = cube(top+270)
+        label(320,top+37,title,c,26,True)
+        tetra(p,c)
+        outline(p)
+        corners(p,[c])
+        for i,(x,y) in enumerate(p):
+            if family(i)==c:
+                dx,dy = {0:(0,-21),1:(-49,-11),2:(57,7),3:(1,-20),
+                         4:(-2,38),5:(-55,9),6:(0,38),7:(2,38)}[i]
+                label(x+dx,y+dy,f'{i:03b}',c,24,True)
+    line([54,531],[586,531],faint,1.5)
+    save('05-tetrahedra',1065,'The six coloured edges in each cube are diagonals of its six square faces.')
 
-    P=project(V,320,296,148)
-    Q=project(axes,320,296,148)
-    for color in [blue,rust]:
-        tetra(P,color,.36)
-    for i,j in combinations(range(6),2):
-        if (j-i)!=3:
-            line(Q[i],Q[j],teal,2,'5 6')
-    # Paint the front four faces, leaving the rear bonds visible.
-    eye=np.array([2,-1,-1])/sqrt(6)*sin(.29)+np.array([0,1,-1])/sqrt(2)*cos(.29)
-    eye=eye*cos(.31)-np.ones(3)/sqrt(3)*sin(.31)
-    for ids in combinations(range(6),3):
-        if any((j-i)==3 for i,j in combinations(ids,2)): continue
-        normal=axes[list(ids)].sum(axis=0)
-        if normal@eye>0:
-            poly(Q[list(ids)],mint if normal@eye<.7 else '#86d2c4',teal,2.6,.82)
-    for p in Q: dot(p,teal,5)
-    line(P[0],P[7],ink,2,'7 7')
-    dot([320,296],ink,7,white,3)
-    label(320,31,'Earth   000',blue,23,True)
-    label(320,578,'Heaven   111',rust,23,True)
-    label(84,80,'TetA',blue,22,True)
-    label(555,511,'TetB',rust,22,True)
-    save('06-core',602,'Stellated octahedron. The shared volume is teal and the dotted diagonal is the TIME axis.')
+    p = cube(277)
+    q = cabinet(axes,277)
+    for color in (blue,rust):
+        tetra(p,color,True)
+    # Every face centre is the common midpoint of two opposite-colour diagonals.
+    for a,pt in zip(axes,q):
+        ids = np.flatnonzero(V@a==1)
+        for c in (blue,rust):
+            ends = [i for i in ids if family(i)==c]
+            assert len(ends)==2 and np.allclose(p[ends].mean(axis=0),pt)
+    draw_core(q)
+    outline(p)
+    line(p[0],p[7],ink,2.7,'7 7')
+    dot([320,277],ink,7,white,3)
+    corners(p,[blue,rust])
+    for x,y,n in [(75,100,0),(565,441,7)]:
+        label(x,y,names[n],family(n),24,True)
+        label(x,y+29,f'{n:03b}',family(n),22)
+    for x,c,title in [(186,blue,'TetA'),(307,rust,'TetB'),(428,teal,'Core')]:
+        dot([x-19,535],c,7,white if c==blue else c,3)
+        label(x,543,title,c,22,True,'start')
+    line([45,574],[595,574],faint,1.5)
+    # Isolate the front square and its corresponding vertex on the core.
+    label(165,621,'Front face',ink,24,True)
+    label(475,621,'Shared core',ink,24,True)
+    front = [0,2,6,4]
+    face = int(np.argmax(axes[:,2]))
+    assert np.allclose(V[front].mean(axis=0),axes[face])
+    square = (p[front]-q[face])*(182/SIDE)+[165,755]
+    poly(square,white,sub,3.5)
+    for i in (0,1):
+        line(square[i],square[i+2],family(front[i]),4)
+    for i,pt in zip(front,square):
+        dot(pt,family(i),7,white if family(i)==blue else rust,3)
+    assert np.allclose(square.mean(axis=0),[165,755])
+    small = (q-[320,277])*(216/SIDE)+[475,755]
+    draw_core(small)
+    for pt in [q[face],square.mean(axis=0),small[face]]:
+        dot(pt,white,12,teal,3)
+        dot(pt,ink,14,'none',2.5)
+    save('06-core',904,'Two tetrahedra in one cube. The marked face centre becomes one vertex of the teal octahedron.')
 
     # In the Volume I coordinates Thunder projects opposite +x. Rotate the view to put it on the right.
     ring=[4,6,2,3,1,5]
