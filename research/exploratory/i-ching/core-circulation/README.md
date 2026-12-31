@@ -1,6 +1,6 @@
 # Circulation in the octahedral core
 
-[Book](../GFD-Circulation-in-the-Octahedral-Core.pdf) · [Diagrams and LaTeX](companion/README.md) · [Pulse film](time-pulse/TIME-pulse.mp4) · [Download the pulse experiment](companion/GFD-Companion-Data.zip) · [DDEE research index](../DDEE/README.md)
+[Book](../GFD-Circulation-in-the-Octahedral-Core.pdf) · [With proofs · 55 pages](../GFD-Circulation-in-the-Octahedral-Core-With-Proofs.pdf) · [Diagrams and LaTeX](companion/README.md) · [Pulse film](time-pulse/TIME-pulse.mp4) · [Download the pulse experiment](companion/GFD-Companion-Data.zip) · [DDEE research index](../DDEE/README.md)
 
 ## What happens after a single pulse?
 

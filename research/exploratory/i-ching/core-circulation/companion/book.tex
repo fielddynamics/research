@@ -86,9 +86,19 @@
 
 \newcommand{\partrow}[3]{\par\vspace{5pt plus 1fil}{\sffamily\bfseries\color{ink}\hyperref[#1]{#2}\hfill{\small\color{accent}\hyperref[#1]{p.~\pageref*{#1}}}\par}
 \vspace{2pt}{\color{soft!55}\hrule height .45pt}\nobreak #3\par}
-\newcommand{\sect}[3]{\clearpage\phantomsection\label{#1}\pdfbookmark[1]{#3}{bm#1}\section*{#3}}
-\newcommand{\cont}[1]{\clearpage\subsection*{#1}}
-\newcommand{\fig}[3]{\par\vspace{6pt}\noindent\includegraphics[width=\linewidth]{art/#1.pdf}\par\nobreak{\small Figure #2. #3\par}\vspace{4pt}}
+
+\newcommand{\sect}[3]{\par\Needspace{114pt}\phantomsection\label{#1}\pdfbookmark[1]{#3}{bm#1}\section*{#3}}
+\newcommand{\cont}[1]{\par\Needspace{90pt}\subsection*{#1}}
+\newcommand{\fig}[3]{\par\smallskip\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=\linewidth]{art/#1.pdf}\par\vspace{5pt}
+{\small\raggedright\textsf{\bfseries\color{accent}Figure #2}\enspace #3\par}
+\end{minipage}\par\smallskip}
+\newcommand{\fullproof}[1]{\ifdefined\Proofs
+\par\Needspace{100pt}\begin{tcolorbox}[enhanced,breakable,colback=accent!4!white,
+colframe=accent,boxrule=0pt,sharp corners,leftrule=1.4pt,left=6pt,right=5pt,top=5pt,bottom=5pt,
+before skip=8pt,after skip=8pt,fontupper=\small]
+#1\end{tcolorbox}\fi}
+\ifdefined\Proofs\def\edition{Edition with proofs}\else\def\edition{Reading edition}\fi
 \newcommand{\crw}[2]{{\sffamily\small\color{ink}\contentsrow{#1}{#2}}}
 \newcommand{\chap}[2]{\vspace{4pt}{\sffamily\bfseries\color{accent}\contentsrow{#1}{#2}}}
 \newcommand{\rr}{\mathbb R}

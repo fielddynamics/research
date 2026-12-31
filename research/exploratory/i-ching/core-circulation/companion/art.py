@@ -1,5 +1,8 @@
 """Vector artwork for the 6 by 9 inch companion. Run in this directory."""
-import csv
+import csv,os
+from pathlib import Path
+root=Path(os.environ.get('ICHING_ROOT','../..')).resolve()
+experiment=root/'core-circulation/time-pulse'
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics
@@ -7,12 +10,12 @@ from reportlab.pdfbase.ttfonts import TTFont
 from itertools import combinations
 import numpy as np,sys,json
 from math import *
-sys.path.insert(0,'../../gfd-engine')
+sys.path.insert(0,str(root/'gfd-engine'))
 from reference.gfd64.model import tiles,chi
-sys.path.insert(0,'../../scripts')
+sys.path.insert(0,str(root/'scripts'))
 from illustrate_readme import V, axes, EDGES, EYE, HIDDEN, SIDE, cabinet, TIME_VIEW, project
 
-data=np.load('../time-pulse/highres.npz')
+data=np.load(experiment/'highres.npz')
 for face,font in [('s','Sans'),('b','Sans-Bold'),('m','SansMono')]:
  pdfmetrics.registerFont(TTFont(face,'/usr/share/fonts/truetype/dejavu/DejaVu'+font+'.ttf'))
 ink='#152f46';soft='#496473';teal='#006a66';blue='#1555ac';gold='#ab4512';orange='#c75717';sky='#dcebff';ice='#ebf4ff';peach='#ffebd9';sea='#d5f2eb';gray='#9eb7ce';white='#ffffff'
@@ -196,12 +199,14 @@ def face(x,y,w,kind):
   f,u=divmod(i,4)
   p=(np.array(tiles[i])/4+1)/2@A*w+base
   if kind=='level':
-   fill=[sea,white,white,white][f]
+   fill={6:blue,7:gold}.get(i,[sea,white,white,white][f])
   elif kind=='anti':
    fill=teal if (f==0)^(u==0) else '#f4f7f9'
   else:
    fill=blue if chi[i]==-1 else gold if chi[i]==1 else '#f4f7f9'
   path(p,soft,.54,fill,True)
+  if kind=='level' and i in [6,7]:
+   txt(*[p.mean(axis=0)[0],p.mean(axis=0)[1]-2.4],u,7.5,white,'b')
   if kind!='level':
    a,b=p.mean(axis=0)
    txt(a,b-(3 if w<180 else 3.8),str(f)+str(u),8.7 if w<180 else 11,
@@ -214,7 +219,7 @@ def face(x,y,w,kind):
   for j,off in enumerate([(0,6),(-11,-3),(11,-3)]):
    txt(*(A[j]*w+base+off),j+1,10,soft,'b')
 
-start('split',127)
+start('split',134)
 for i,title in enumerate(['1 face','4 channels','16 tiles']):
  x=48+114*i
  if i==2:face(x,30,88,'level')
@@ -223,13 +228,18 @@ for i,title in enumerate(['1 face','4 channels','16 tiles']):
   path(p,ink,1,white,True)
   if i:path((p+np.roll(p,1,axis=0))/2,teal,1.35,sea,True)
  txt(x,7,title,10.2,ink,'b')
+ if i==0:
+  for j,(xx,yy) in enumerate([(x,113),(x-43,19),(x+43,19)]):txt(xx,yy,j+1,9,ink,'b')
+ if i==1:
+  for j,(xx,yy) in enumerate([(x,53),(x,77),(x-22,40),(x+22,40)]):txt(xx,yy,j,10,teal if j==0 else ink,'b')
+ if i==2:txt(x,114,'Channel 1',9,ink,'b')
  if i<2:arrow([x+45,61],[x+69,61],teal,1.4,.82,7)
 save()
 
 start('orbit',140)
 for k,(x,arr,title,col) in enumerate([(79,['012','031','023'],'First orbit',blue),(245,['013','032','021'],'Reflected orbit',gold)]):
  p=reg(x,68,51,3,pi/2)
- if k:p=p[[0,2,1]]
+
  for j,z in enumerate(p):
   b=p[(j+1)%3]
   arrow(.76*z+.24*b,.76*b+.24*z,col,1.6,.57,7)
@@ -269,7 +279,7 @@ for x,k,title in [(81,'anti','Opposite pointing'),(243,'signed','Signed shell')]
  txt(x,6,title,9.8,ink,'b')
 save()
 
-with open('../time-pulse/summary.csv') as stream:
+with open(experiment/'summary.csv') as stream:
  survey=list(csv.DictReader(stream))[:16]
 for i,r in enumerate(survey):
  assert r['launch']==f'A0{i//4}{i%4}'
@@ -449,7 +459,7 @@ def graph(x,y,w,h,lim,t,ys,tickx,ty,box=None):
  return xx,yy
 
 start('mirror',173)
-with open('../time-pulse/trajectory.csv') as stream:
+with open(experiment/'trajectory.csv') as stream:
  rows=list(csv.DictReader(stream))
 traces=[]
 for tag in ('A012','A013'):
@@ -483,4 +493,60 @@ for i,(a,b) in enumerate([(52.97,53.14),(76.12,76.24)]):
        [[52.98,53.05,53.13],[76.13,76.18,76.23]][i],[-1,-.5,0,.3],(lo,hi))
  txt(x+61,149,f'{len(windows[i])} samples',10,ink,'b')
 txt(162,5,'Model time',9.5,ink,'b')
+save()
+
+# Corresponding heights in the lower and upper trigrams.
+start('cauldron',109)
+panel(1,4,81,101,'#eff4f6')
+for y,code in [(43,'011'),(73,'101')]:trig(41,y,code,blue,1.57)
+txt(41,12,'Cauldron',10,ink,'b')
+for k,label in enumerate(['Bottom','Middle','Top']):
+ x=199+49*k
+ panel(x-21,7,42,78,[ice,sea,ice][k])
+ txt(x,91,label,9,soft,'b')
+ for j,n in enumerate(['011'[k],'101'[k],k+1]):
+  txt(x,68-25*j,n,12,ink if j<2 else teal,'b')
+for j,v in enumerate(['Wind   a','Fire     b','2a + b']):txt(103,68-j*25,v,10.5,ink if j<2 else teal,'b','l')
+line((103,34),(318,34),soft,.7)
+save()
+
+# Leading term only. Arrows denote dependencies, not measured current.
+start('transfer',123)
+for x,y,t in [(33,106,'Launch'),(149,106,'First step'),(284,106,'Second step')]:
+ txt(x,y,t,9.8,soft,'b')
+for h,name,pale,col in [(80,'A003',sky,blue),(34,'B112',peach,gold)]:
+ arrow([58,57],[120,h],col,1.4,.82,6)
+ arrow([178,h],[247,57],teal,1.4,.84,6)
+ panel(120,h-12,58,24,pale)
+ txt(149,h-3.5,name,11,col,'b')
+ txt(86,h+(1 if h==80 else -7),'−2',10,col,'b')
+panel(4,45,56,24,sky)
+txt(32,53.5,'A012',11,blue,'b')
+panel(248,37,72,40,sea)
+txt(284,60,'Core read',10,teal,'b')
+txt(284,45,'B',11,teal,'b')
+for x,t in [(32,'1'),(149,'2i t'),(284,'Order t²')]:txt(x,5,t,10,ink,'b')
+save()
+
+# The closing illustration gets both moments from the launch record.
+start('return',172)
+txt(162,156,'A single tile on the TIME face',10.6,ink,'b')
+line((162,38),(162,141),gray,1,dash=[3,3])
+for idx,x,tx,col in [(6,100,24,blue),(7,224,300,gold)]:
+ r=survey[idx]
+ assert float(r['t_peak'])==.58
+ f,ch,u=(0,1,idx%4)
+ w=(ch,u,f^ch^u)
+ a=''.join(str(v>>1) for v in w)
+ b=''.join(str(v&1) for v in w)
+ assert a=='011' and b==('101' if idx==6 else '110')
+ trig(tx,99,b,col,1.36)
+ trig(tx,73,a,col,1.36)
+ tri=np.array([[.5,sqrt(3)/2],[0,0],[1,0]])
+ for j in range(16):
+  p=(np.array(tiles[j])/4+1)/2@tri*106+[x-53,43]
+  path(p,soft,.6,col if j==idx else ('#e7f1f5' if j<4 else white),True)
+ path(tri*106+[x-53,43],ink,1,close=True)
+ txt(x,25,r['launch'],10,col,'b')
+ txt(x,8,('%+.6f'%float(r['signed_peak'])).replace('-','−'),11.5,col,'m')
 save()

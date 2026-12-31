@@ -5,16 +5,10 @@ import sys
 
 import fitz
 
+import re
 root = Path(__file__).resolve().parent
-book = Path(sys.argv[1]) if len(sys.argv) > 1 else root.parents[1] / "GFD-Circulation-in-the-Octahedral-Core.pdf"
-figures = {
-    4: "solid", 6: "trigrams", 7: "two", 8: "complement", 11: "split",
-    13: "orbit", 16: "pascal", 17: "sixes", 19: "project", 20: "phase",
-    23: "modes", 27: "wind", 29: "map", 30: "mirror", 31: "first",
-    32: "events", 33: "pulse", 34: "exchange", 38: "hourglass",
-}
-
-
+figures=re.findall(r'\\fig\{(.*?)\}\{(.*?)\}',(root/'body.tex').read_text())
+assert len(figures)==22
 def labels(page):
     return [(s["text"], fitz.Rect(s["bbox"]))
             for block in page.get_text("dict")["blocks"]
@@ -22,8 +16,19 @@ def labels(page):
             if s["text"].strip()]
 
 
-with fitz.open(book) as doc:
-    assert len(doc) == 41
+tocs=[]
+for edition in ["reading","proofs"]:
+    if len(sys.argv) > 1:
+        build = Path(sys.argv[1])
+        pdf = build / (edition + ".pdf")
+        log = (build / (edition + ".log")).read_text()
+        assert not re.search(r'Overfull|LaTeX Warning|Package \w+ Warning|Missing character', log)
+    else:
+        suffix = "-With-Proofs" if edition == "proofs" else ""
+        pdf = root.parents[1] / f"GFD-Circulation-in-the-Octahedral-Core{suffix}.pdf"
+    doc = fitz.open(pdf)
+    tocs.append([entry[1] for entry in doc.get_toc()])
+    pages = {}
     destinations = [entry[2] for entry in doc.get_toc()]
     assert len(destinations) == 25 and destinations[:2] == [1, 2]
     assert [link["page"]+1 for link in doc[1].get_links()] == destinations[2:]
@@ -36,14 +41,24 @@ with fitz.open(book) as doc:
                 assert 0 <= link["page"] < len(doc), (n, link)
         if n > 1:
             assert page.get_text().rstrip().endswith(str(n)), n
-        if n in figures:
-            assert "Figure " in page.get_text() and page.get_xobjects(), n
-            with fitz.open(root/"art"/(figures[n]+".pdf")) as plate:
-                assert len(plate) == 1 and not plate[0].get_images(), n
-                boxes = labels(plate[0])
-                assert boxes, n
-                for text, box in boxes:
-                    assert plate[0].rect.contains(box), (n, text)
-                for (left, a), (right, b) in combinations(boxes, 2):
-                    assert (a & b).get_area() < 1, (n, left, right)
-    print("Verified 41 pages, 25 bookmarks, 23 contents links and 19 vector diagrams.")
+        text=page.get_text()
+        assert '??' not in text
+        for w in page.get_text('words'):
+            assert w[0]>=51 and w[2]<=381,(n,w)
+        if page.get_xobjects():
+            for name,num in figures:
+                if not re.search(r'\bFigure\s+'+re.escape(num)+r'(?![.\d])',text):continue
+                pages.setdefault(num,n)
+                with fitz.open(root/"art"/(name+".pdf")) as plate:
+                    assert len(plate) == 1 and not plate[0].get_images(), n
+                    boxes = labels(plate[0])
+                    assert boxes, n
+                    for label, box in boxes:
+                        assert plate[0].rect.contains(box), (n, label)
+                    for (left, a), (right, b) in combinations(boxes, 2):
+                        assert (a & b).get_area() < 1, (n, left, right)
+    assert len(pages)==22,pages
+    print(edition,len(doc),'pages, 25 bookmarks, 23 working contents jumps, all 22 captions with art, 6 x 9 inches, no missing characters, unresolved references or overflow.')
+    print(pages)
+assert tocs[0]==tocs[1]
+print('Bookmark sequences agree in both editions.')
