@@ -54,9 +54,9 @@ This companion to Stephen Nelson's \emph{Field Closure of the Tetrad} follows on
 
 The mathematics needed at the outset is the scalar product of two vectors. When the argument reaches complex numbers, a clock hand will give us a way to see what the phase of an amplitude means.
 \clearpage
-\kicker{The solid}
-\fig{solid}{1}{Two regular tetrahedra share the green octahedron. Open blue circles belong to TetA and solid orange circles to TetB. The dashed line passes through the opposite tips labelled 000 and 111.}
-The drawing uses the corner convention of Volume I. Its top tip is 000. The earlier mobile illustration labelled that same tip 111. Complementing all three digits translates between the two drawings. The tile numbers in the experiment stay the same. Looking down from this tip will give the same sense of turn in every current diagram. A view from the other end would reverse every clockwise and anticlockwise label.
+\kicker{Two tetrahedra, one cube}
+\fig{solid}{1}{Find the circled point on the front square. Two diagonals cross there, one blue edge of TetA and one orange edge of TetB. The same point is a vertex of the green octahedron. Each of the other five square faces contributes one more vertex.}
+The dashed TIME axis runs from Earth (000) through the centre to Heaven (111). To read the current diagrams, imagine looking along it from Earth. A turn that appears anticlockwise from here would look clockwise from Heaven.
 \unit{one}{The geometry of a reading}{CHAPTER 1}{The Geometry of a Reading}{Chapter 1}
 \begin{chapterresults}
 Eight corners give us two ways to divide the cube. Four belong to each tetrahedron. If we choose an axis through opposite tips, two lie on the axis and the other six surround it. The same corners answer two different questions about the cell.
@@ -85,7 +85,7 @@ With each coordinate equal to \(+1\) or \(-1\), the four corners with \(xyz=+1\)
 
 Two distinct three-bit strings of the same parity differ in an even number of places. There are only three places, so they differ in exactly two. Each change contributes \(2^2\) to the squared separation. Every distance within the set is therefore \(\sqrt{4+4}=2\sqrt2\). The four points cannot lie in one plane, since a plane admits at most three mutually equidistant points. This proves the first statement. Reversing all three signs reverses the product, which proves the second.\hfill\(\square\)
 
-\fig{two}{1.2}{The open points give the four tips of TetA. The solid points give the four opposite tips of TetB. The cube stays in the same position in both drawings.}
+\fig{two}{1.2}{Follow the front square. The blue diagonal joins 000 to 110. The orange diagonal joins 100 to 010. Each tetrahedron has one edge on every square face.}
 The intersection is particularly simple. If \(v\) is a tip of TetA, its opposite face lies in the plane \(v\cdot x=-1\). TetB supplies the opposite inequality. Taken together, the eight bounds require
 \[
                  |x_1|+|x_2|+|x_3|\leq 1.
@@ -94,7 +94,7 @@ Indeed, the largest of the eight signed sums takes the sign of each coordinate. 
 \cont{Looking along a diagonal}
 The line through Earth and Heaven has direction \((1,1,1)\). It passes through the centre of the triangular face opposite each of those tips. In the model these are the two TIME faces. We shall use the name to locate a face long before we ask whether a physical clock could read anything there.
 
-\fig{complement}{1.3}{In the view from 000 the six other corners alternate between the tetrahedra. Across each diameter, all three lines change. The two tips on the axis project to the centre.}
+\fig{complement}{1.3}{Seen from Earth, the six children form the outer hexagon. The six centres of the square faces form the smaller one. Earth and Heaven appear together in the middle.}
 The route from Thunder to Lake changes the middle line. From Lake to Water it changes the bottom one. Each step round the perimeter changes one line, so a step changes tetrahedron. Two steps bring us back to the same tetrahedron a third of a turn further round.
 
 For opposite points we can record the operation in one line. The symbol \(\oplus\) adds the corresponding bits and discards carries. A pair of equal bits gives zero and a pair of unequal bits gives one. Thus
@@ -195,7 +195,7 @@ These operations act on the two bits of each digit separately. The second equali
 
 For \code{A012} we get \((c,u,k)=(1,2,3)\). Writing these digits as \(01,10,11\) and reading across the first and second bits gives the trigrams \(011\) and \(101\), Wind and Fire.
 
-\fig{orbit}{1.5}{The operation \(R(a,b)=(b,a\oplus b)\) carries 012 to 031 to 023. Reflecting the labels 2 and 3 gives the second set. The arrows record a permutation of addresses.}
+\fig{orbit}{1.5}{The rule \(R(a,b)=(b,a\oplus b)\) sends 012 to 031 to 023 and back. Swapping 2 and 3 reflects the cycle. Each arrow changes the address we read.}
 A second application of \(R\) gives \((a\oplus b,a)\). A third returns the starting pair. Only \((000,000)\) is fixed by one step. The other 63 addresses come in 21 triples.
 
 Each triple has one mean and two ways to depart from it. Over the complex numbers those departures can be chosen to turn by \(+120^\circ\) and \(-120^\circ\) per step. Including the fixed address gives \(22+21+21=64\).
@@ -224,14 +224,14 @@ There is one way to change no lines of a hexagram, six ways to change one, and f
 \[
               1+6+15+20+15+6+1=64.
 \]
-{\centering\includegraphics[width=166pt]{art/yang.pdf}\par}
+{\centering\includegraphics[width=185pt]{art/yang.pdf}\par}
 {\small The Chinese arithmetic triangle in the tradition of Zhu Shijie's \emph{Jade Mirror of the Four Elements} (1303). The GFD archive preserves this reproduction. The date of this printing is unknown.\par}
 
 In the 1790s Jiao Xun connected the sixth power of a binomial with the hexagrams. Our next count comes from a different row. It will give us a way of picking out six particular tiles on a triangular face.
 \sect{f}{6}{The signed Pascal shell}
 In the Chinese arithmetic tradition the familiar triangle of binomial coefficients appears in Yang Hui's work of 1261. A useful feature for us emerges when we mark just its odd entries. In row seven all eight survive.
 
-\fig{pascal}{1.6}{Odd entries in the first eight rows are green. On the right, the three binary weights in seven go to three different bins. The fourth receives zero.}
+\fig{pascal}{1.6}{Green marks the odd numbers. On the right, the digits 0, 1 and 2 of the word 012 send the weights 4, 2 and 1 to separate bins. Bin 3 stays empty.}
 To see why, keep only the parity of a coefficient. Squaring a sum then removes the cross terms, because each comes twice. Since \(7=4+2+1\),
 \[
  (1+x)^7\equiv(1+x^4)(1+x^2)(1+x)\pmod 2.
@@ -260,8 +260,8 @@ A current can run all the way round the projected hexagon and leave no net momen
 \sect{g}{1}{The two sides of the core}
 The three positive unit axes lie in the plane \(x+y+z=1\). The three negative axes lie in the parallel plane \(x+y+z=-1\). Viewed from 000 the first triangle is nearer to us. We shall call it upper and the other lower.
 
-\fig{project}{2.1}{The green path alternates between the two levels. Viewed along the diagonal, that path becomes a regular hexagon. The thin lines close the two triangles.}
-The six sites in order round the picture are
+\fig{project}{2.1}{The green rim links the two levels. Filled dots mark the upper triangle and open dots the lower. Looking from Earth puts the six sites on a regular hexagon.}
+Starting on the left and moving anticlockwise, we meet
 \[
             +x,\ -z,\ +y,\ -x,\ +z,\ -y.
 \]
@@ -273,7 +273,7 @@ Each site has four neighbours. The six steps of length one round the list form t
 \sect{h}{2}{From amplitude to current}
 Represent an amplitude by a clock hand. Its length is \(|z|\), the square of that length is the power at the site, and its angle is the phase. If all the hands turn together through the same angle, the differences between them stay unchanged.
 
-\fig{phase}{2.2}{The blue hand sets the reference direction. The orange hand turns anticlockwise. For unit amplitudes and a bond of weight \(-1/2\), a quarter turn gives the largest positive current.}
+\fig{phase}{2.2}{The blue hand stays fixed. The two hands start together, drawn slightly apart for clarity. For unit amplitudes and bond weight \(-1/2\), a quarter turn anticlockwise gives the largest positive current.}
 The evolution rule uses a real symmetric matrix \(H\). An off-diagonal entry \(H_{ij}\) says how strongly sites \(i\) and \(j\) couple. In the equation \(i\dot z=Hz\) the letter \(i\) before the derivative denotes the imaginary unit. Differentiating the power at site \(i\) gives
 \[
  \frac{d|z_i|^2}{dt}
@@ -420,7 +420,7 @@ The central tile 00 sends more than a fifth of the initial power into the core a
 \sect{n}{2}{The mirror experiment}
 The pulse at \code{A012} picks tip 1 and then tip 2. A reflection interchanges tips 2 and 3 and takes the pulse to \code{A013}. The TIME axis stays fixed. What had been an anticlockwise journey round it is now clockwise.
 
-\fig{mirror}{3.2}{The first two units of model time. Reflection takes the blue curve for A012 into the orange curve for A013. The two launches have equal initial power.}
+\fig{mirror}{3.2}{Measured moments after a pulse on A012 (solid) or its mirror A013 (dashed). The first peaks occur together at \(t=0.58\).}
 There is a short way to predict the blank places in Figure 3.1. If the two chosen digits agree, or if either is zero, at most one of the three nonzero labels has been singled out. Exchanging the other two leaves the launch unchanged. Yet the reflection reverses the moment. The only value equal to its own negative is zero.
 
 There are six ordered ways to choose two distinct nonzero labels. A third of a turn takes 012 to 031 and then 023. The reflected set contains 013, 032 and 021. The symmetry of the equations relates the six traces. It takes a measurement or a further calculation to show that any one of them is nonzero.
@@ -429,7 +429,7 @@ That distinction resolves the question of handedness. The initial phase is real 
 \sect{o}{3}{Two short intervals}
 The sample at \(t=0.58\) gives a large positive moment. On three of the six perimeter bonds, however, the current runs backwards. Neither of the two triangles has a complete turn of phase. A search for the largest axial moment in the first ten units would have picked a poor picture of the very effect we wanted to see.
 
-\fig{first}{3.3}{Arrow width increases with the magnitude of the bond current. At left, several orange arrows return against the prevailing moment. At right, every arrow advances round the centre.}
+\fig{first}{3.3}{Both drawings use the same scale for arrow width. Thicker arrows carry more current. Only the six dots are sites. At left, five orange arrows run against the turn.}
 The moments in Figure 3.3 are nearly equal. The first is \(0.016600\) and the second is \(0.016272\). In the second picture the smallest current is about \(0.000249\). It is well clear of the threshold used to determine its sign.
 
 There is a direct way to check the phase at the second instant. In site order the six advances in degrees are
@@ -440,7 +440,7 @@ Within rounding error they add to \(360^\circ\). Taking two steps at a time give
 \cont{How long the arrows agree}
 The longer calculation records the core every \(0.0025\) time units from zero through 80. Including the starting point gives 32,001 samples. The perimeter passes the winding and current tests at 259 of them. Requiring both triangles to pass at the same time leaves 45.
 
-\fig{events}{3.4}{The vertical quantity is the least of the twelve signed forward currents, multiplied by 1,000. Wherever the curve lies above zero every bond runs forwards. The shaded samples also pass the power and winding checks. The two vertical scales differ.}
+\fig{events}{3.4}{The least of the twelve forward currents, multiplied by 1,000. Above zero all twelve agree. Shading marks samples that also pass the power and winding checks. Both plots use the same vertical scale.}
 \begin{center}
 \begin{tabular}{@{}lrrr@{}}\toprule
  & First sample & Last sample & Count\\\midrule
@@ -463,7 +463,7 @@ The rising bonds carry \(0.009727\) together. The falling bonds carry \(0.002547
 \cont{A reversal inside the core}\label{waist}
 Applying the same calculation at \(t=76.18\) gives a small negative result. The upward and downward rates have almost balanced. The sense of circulation remains the same.
 
-\fig{exchange}{3.6}{The central arrow represents the net current between levels. Its direction reverses between the two observations. The six individual crossing bonds are combined in this drawing.}
+\fig{exchange}{3.6}{Six dashed bonds link the two levels. The central arrow shows their net current. Power flows upwards at the first instant and downwards at the second.}
 Let \(P_c=\sum_j|q_j|^2\) be the power stored in the core. The twelve internal currents cancel in the sum of its derivatives. Only links to the two surfaces remain. With the signs chosen for transfer from A through the core towards B,
 \[
     \dot P_c=J_{A\to c}-J_{c\to B}.

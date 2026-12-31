@@ -10,7 +10,7 @@ Change the middle line next, then the top. You have passed through Lake and arri
 
 This introduction follows one question through the research programme of **Gravity Field Dynamics (GFD)**. If a pattern of lines tells us where a disturbance begins, how much can we tell about the way it will move?
 
-[Illustrated book](core-circulation/companion/GFD-Circulation-in-the-Octahedral-Core.pdf) · [Study 36 · Latest findings](DDEE/README.md) · [Watch the experiment](core-circulation/time-pulse/TIME-pulse.mp4)
+[Read the illustrated PDF · 41 pages](GFD-Circulation-in-the-Octahedral-Core.pdf) · [Study 36 · Latest findings](DDEE/README.md) · [Watch the experiment](core-circulation/time-pulse/TIME-pulse.mp4)
 
 ## Part I · An ancient language of change
 
@@ -166,7 +166,7 @@ The first gives the mean. The last gives the contrast between our two tetrahedra
 
 With all eight readings we can reconstruct all eight lights. This is one precise sense in which a record *closes*. The experiment we are building towards asks a further question. Can a changing field carry out such a read while it evolves?
 
-[Work through the inversion in the companion, pages 9–10](core-circulation/companion/GFD-Circulation-in-the-Octahedral-Core.pdf) · [The full Walsh–Hadamard calculation](HEXAGRAMS_AND_THE_CLOSURE_READ.md)
+[Work through the inversion in the companion, pages 9–10](GFD-Circulation-in-the-Octahedral-Core.pdf) · [The full Walsh–Hadamard calculation](HEXAGRAMS_AND_THE_CLOSURE_READ.md)
 
 ### 10. What the Chinese arithmetic triangle counts
 
@@ -372,7 +372,7 @@ If you try just one experiment, compare the two neighbours in the [launch table]
 
 | I would like to… | Start here |
 |---|---|
-| Read the illustrated account | [*Circulation in the Octahedral Core* · 41 pages](core-circulation/companion/GFD-Circulation-in-the-Octahedral-Core.pdf) |
+| Read the illustrated account | [*Circulation in the Octahedral Core* · 41 pages](GFD-Circulation-in-the-Octahedral-Core.pdf) |
 | Find the newest result | [DDEE research brief and study index](DDEE/README.md) |
 | See the geometry move | [Download the offline viewer](core-circulation/GFD-Stellated-Core.html) and open it locally. It starts with a prepared rotating wave. The spiral guide is optional. |
 | Repeat the single tap | [Code, data and film](core-circulation/companion/GFD-Companion-Data.zip) · [Instructions](core-circulation/time-pulse/README.md) |

@@ -1,5 +1,5 @@
 mkdir -p pages
-pdftoppm -scale-to 560 -png book.pdf pages/p
+pdftoppm -scale-to 560 -png ../../GFD-Circulation-in-the-Octahedral-Core.pdf pages/p
 python - <<'PY'
 from PIL import Image
 from pathlib import Path

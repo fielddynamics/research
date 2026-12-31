@@ -2,7 +2,7 @@
 
 **Latest — Study 36 · TIME pulse follow-up** · Field Lab v36 · Engine `c62b0f7`
 
-[Read the 41-page companion](../core-circulation/companion/GFD-Circulation-in-the-Octahedral-Core.pdf) · [Diagrams and sources](../core-circulation/companion/README.md) · [Watch the pulse](../core-circulation/time-pulse/TIME-pulse.mp4) · [Download the data and code](../core-circulation/companion/GFD-Companion-Data.zip)
+[Read the 41-page companion](../GFD-Circulation-in-the-Octahedral-Core.pdf) · [Diagrams and sources](../core-circulation/companion/README.md) · [Watch the pulse](../core-circulation/time-pulse/TIME-pulse.mp4) · [Download the data and code](../core-circulation/companion/GFD-Companion-Data.zip)
 
 **A real pulse on A012 starts with zero current.** All twelve core currents later agree for 28 samples near time 53.05 and 17 near 76.18. In both intervals the two triangles and their perimeter wind in the same sense. The net flow between the triangles changes sign. [Compare the 45 samples](../core-circulation/time-pulse/waist.csv) or [see the reversal](../core-circulation/companion/art/exchange.pdf).
 
