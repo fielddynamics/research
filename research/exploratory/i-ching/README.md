@@ -1,327 +1,385 @@
-# The I Ching and the Architecture of Field Closure
+# The I Ching and the geometry of field closure
 
-> **[Start here · Latest I Ching research and DDEE index](DDEE/README.md)**<br>
-> **Study 36 · TIME pulse follow-up.** A single tile produces two brief intervals of circulation on all twelve core bonds. The current between the triangles reverses while the sense of rotation stays the same.<br>
-> [Read the 41-page companion](core-circulation/companion/GFD-Circulation-in-the-Octahedral-Core.pdf) · [Browse the diagrams](core-circulation/companion/README.md) · [Watch the pulse](core-circulation/time-pulse/TIME-pulse.mp4) · [Check the measurements](core-circulation/README.md)
+Draw three broken lines, one above another. Join the two halves of the bottom line. In the *I Ching*, Earth has become Thunder.
 
-### From eight trigrams to 64 records, 21 spectral directions and the arithmetic of gravity
+Change the middle line next, then the top. You have passed through Lake and arrived at Heaven. Keep the four drawings somewhere handy. In a moment we will follow the very same path along the edges of a cube.
 
-*Gravity Field Dynamics (GFD) · Exploratory research · Original overview from November 2026*
+![Earth, Thunder, Lake and Heaven. At each step the newly joined line is green.](diagrams/introduction/01-change.svg)
 
-`binary geometry` · `stellated octahedron` · `π` · `Walsh–Hadamard` · `finite fields` · `field closure`
+*Read from left to right. The digits underneath each figure record its lines from the bottom up.*
+
+This introduction follows one question through the research programme of **Gravity Field Dynamics (GFD)**. If a pattern of lines tells us where a disturbance begins, how much can we tell about the way it will move?
+
+[Illustrated book](core-circulation/companion/GFD-Circulation-in-the-Octahedral-Core.pdf) · [Study 36 · Latest findings](DDEE/README.md) · [Watch the experiment](core-circulation/time-pulse/TIME-pulse.mp4)
+
+## Part I · An ancient language of change
+
+### 1. The Book of Changes
+
+The *I Ching*, or *Yijing* (易經), is a Chinese classic built around 64 figures. Each has six horizontal lines. A line can be broken, associated with **yin**, or unbroken, associated with **yang**. A figure of six lines is called a **hexagram**.
+
+The book grew over centuries. Its early layers belong to a tradition of divination. A reader would consult the text attached to a figure and sometimes to particular lines within it. Later writers explored what the figures might teach about nature, human conduct and the right time to act.
+
+Consider a familiar image from the book. Fire burns above wood. Above the fire stands a vessel in which raw ingredients become a meal. The hexagram called *Ding*, the Cauldron, brings those images together. Its lower three lines form the sign associated with Wind or Wood. Its upper three form Fire.
+
+We will return to the Cauldron several times. It gives us a way to keep our bearings as we move from a picture to a number, from a number to a place, and finally from a place to a measurement.
+
+### 2. What Leibniz recognised
+
+In 1679, the German mathematician Gottfried Wilhelm Leibniz was already working out how to do arithmetic using only two digits. The value of a digit depends on where it stands. In ordinary decimal writing the places are worth units, tens, hundreds and so on. In binary the places are worth one, two, four, eight and so on.
+
+For instance, the number five needs one four, no twos and one unit. In binary we write **101**.
+
+Leibniz described his arithmetic to Joachim Bouvet, a Jesuit scholar at the court of the Kangxi emperor in Beijing. In 1701 Bouvet sent him a diagram of the hexagrams in an arrangement associated with the eleventh-century scholar Shao Yong. The letter reached Leibniz in 1703. In his [account of binary arithmetic](BOOK_OF_CHANGES_AND_PI.md) he discussed the remarkable correspondence he saw.
+
+Give a broken line the digit 0 and a solid line the digit 1. With six places you can write every integer from 0 to 63. All 64 patterns were there.
+
+The distinction between **pattern** and **arithmetic** matters. The figures are much older than Leibniz. Reading them as place-value numbers is a particular interpretation. The traditional order in which the hexagrams appear in the book is different from the binary order we will use below.
+
+[Leibniz and Bouvet’s correspondence](https://archive.swarthmore.edu/leibniz-bouvet/index.html)
+
+### 3. A family of eight
+
+Three lines make a **trigram**. There are two choices for the bottom line, two for the middle and two for the top. That gives eight possibilities.
+
+The *Shuo Gua* (說卦), a traditional commentary on the Changes, introduces them as a family. Heaven and Earth are the parents. The six children each have one line that differs from the other two.
+
+![Heaven, Thunder, Water and Mountain above Earth, Wind, Fire and Lake. Figures in the same column have opposite lines.](diagrams/introduction/02-family.svg)
+
+*The eldest son and daughter have their distinctive line at the bottom. For the middle pair it is in the middle, and for the youngest pair it is at the top.*
+
+Look at Thunder, Water and Mountain. Their single solid line climbs from bottom to top. Read the digits in that order and you get `100`, `010` and `001`. With place values four, two and one, the three sons have numbers 4, 2 and 1.
+
+Now look at the daughters. Follow the gap in the broken line of Wind, Fire and Lake. It climbs in precisely the same way.
+
+Switch every line of Thunder and you obtain Wind. Water becomes Fire. Mountain becomes Lake. We will call two figures related in this way **complements**.
+
+[The family in the *Shuo Gua*, section 10](https://ctext.org/book-of-changes/shuo-gua/zh)
+
+### 4. The Cauldron in a table of 64
+
+Choose a lower trigram and an upper one. Each of the eight lower figures can go with any of the eight upper figures. That gives an eight-by-eight table, with each hexagram appearing once.
+
+![All 64 hexagrams. The highlighted cell is at lower trigram 011 and upper trigram 101.](diagrams/introduction/03-register.svg)
+
+*Start at row 011 and move across to column 101. The highlighted hexagram is the Cauldron.*
+
+Read its bottom three lines first. Wind is `011`, or 3. Fire is `101`, or 5. We can now give the Cauldron a short address, **(3, 5)**. The order matters. Fire below Wind lives in a different square.
+
+The *I Ching* gives us a natural reason to keep the order. In the simulation, changing the order can change the orientation of a reading. To see where that orientation comes from, we need a little geometry.
+
+## Part II · A cube inside the table
+
+### 5. Three choices of direction
+
+Imagine a room. Mark one wall of each opposite pair 0 and the other 1. A corner is where three walls meet. Name the corner by reading off their three digits in a fixed order.
+
+You have just given a home to every trigram.
+
+![The eight corners of a cube. Green arrows run from Earth through Thunder and Lake to Heaven.](diagrams/introduction/04-cube.svg)
+
+*Trace the green path. At each step exactly one digit changes.*
+
+Return to the four figures we drew at the start. Joining the bottom line takes you from Earth `000` to Thunder `100`. Joining the middle line takes you to Lake `110`. Joining the top line takes you to Heaven `111`.
+
+That is a shortest route between two opposite corners. There are six such routes. You can change any of three lines first, either of the remaining two next, and the last line is then settled. The diagram shows one of those six choices.
+
+### 6. Two tetrahedra
+
+Choose Earth and the three daughters. Count the solid lines in each. Earth has none and each daughter has two. These are the four **even** corners. Heaven and the sons have three or one. They occupy the four **odd** corners.
+
+Pick any two different even corners. To get from one to the other you must change an even number of digits. With only three digits available, that number has to be two. So each pair lies across a square face of the cube, at the same distance as every other pair.
+
+Four points, all six distances equal. That is a regular tetrahedron. Exactly the same argument works for the odd corners.
+
+![Two views of the same cube. The even corners form the blue tetrahedron TetA and the odd corners form the orange tetrahedron TetB.](diagrams/introduction/05-tetrahedra.svg)
+
+*The cube stays still. Only the four corners joined by coloured lines change.*
+
+We follow the coordinate convention of *Field Closure of the Tetrad*, Volume I. A digit 0 puts a coordinate at +1 and a digit 1 puts it at −1.
+
+| Tip | TetA · even | TetB · odd |
+|---:|---|---|
+| 0 | Earth `000` | Heaven `111` |
+| 1 | Wind `011` | Thunder `100` |
+| 2 | Fire `101` | Water `010` |
+| 3 | Lake `110` | Mountain `001` |
+
+Each row pairs opposite tips. You can turn the cube any way you like and still tell the two sets apart. Multiply the three coordinates of a corner in the original frame. The product is +1 for TetA and −1 for TetB.
+
+### 7. The solid they share
+
+Put the two tetrahedra back into the same cube. Each of their eight tips sticks out beyond the other tetrahedron. The resulting star is called the **stellated octahedron**, also known as the *stella octangula*.
+
+What shape would you hold if you kept only the material common to both tetrahedra?
+
+![Blue and orange tetrahedra interpenetrate. Their shared teal octahedron surrounds the centre of the Earth–Heaven diagonal.](diagrams/introduction/06-core.svg)
+
+*The white point is the centre. The dashed line passes through two opposite tips. The six green points are at the centres of the six square faces of the enclosing cube.*
+
+Look at any square face of the cube. One diagonal is an edge of TetA. The other is an edge of TetB. They cross at the centre of the square. Repeat this on all six faces and you have the six vertices of the shared **octahedron**. It has twelve edges and eight triangular faces.
+
+In GFD the centre is called the **Field Origin**. The model marks the Earth–Heaven diagonal as the **TIME axis**. On each tetrahedron the face opposite tip 0 is its TIME face. The line passes through the centres of both of those triangles.
+
+The cube has four body diagonals. The decision to follow this one comes from marking the two parents. What a clock might actually measure along it is a question for the experiment.
+
+### 8. Looking down the TIME axis
+
+Hold the cube with Earth nearest your eye and Heaven directly behind it. The two parents appear at the centre. The six children arrange themselves around them.
+
+![A regular hexagon of Thunder, Lake, Water, Wind, Mountain and Fire. Dashed diameters connect complementary pairs.](diagrams/introduction/07-hexagon.svg)
+
+*Follow the rim from Thunder to Lake to Water. A step changes one line. Going straight across the centre changes all three.*
+
+The two families alternate around the rim. Take every second corner and you draw one triangle. Take the other three and you draw its partner.
+
+There is a second hexagon to look for. The six vertices of the **inner octahedron** also project to a regular hexagon along this axis. These are different points in space. Three of them are nearer to you and three farther away. A circuit of the rim steps between those two levels six times.
+
+Remember those alternating steps. Near the end we will see how a current can keep going round in the same direction while the net flow between the two levels reverses.
+
+
+## Part III · How to read a cube
+
+### 9. A first Hadamard calculation
+
+Put a little light at each corner. Suppose the four lights of TetA each give a reading of 5 and the four of TetB each give 1. If you stand far enough away to see only the average, you get 3.
+
+Now set every light to 3. The average stays the same. Something visible up close has disappeared from the measurement. What else would you need to record to tell the two arrangements apart?
+
+Try giving the blue corners a plus sign and the orange corners a minus sign before averaging. For the first arrangement you get 2. For the second you get zero. That second measurement is a **contrast**.
+
+![Two readings of 5 and 1 give a mean of 3 and a contrast of 2.](diagrams/introduction/08-hadamard.svg)
+
+*For this example every corner of a given colour has the same reading. Adding the contrast to the mean recovers 5. Subtracting it recovers 1.*
+
+This is the idea behind a **Hadamard transform**. We make several readings of the same lights, changing the pattern of plus and minus signs each time.
+
+If all eight lights can vary independently, two measurements will no longer do. Compare the left side of the cube with the right, the front with the back, and the top with the bottom. That gives three more useful patterns. Multiply any two of those sign patterns corner by corner to get three further comparisons.
+
+We now have all eight. In the coordinates of the cube they are
+
+$$
+1,\quad x,\quad y,\quad z,\quad xy,\quad yz,\quad zx,\quad xyz.
+$$
+
+The first gives the mean. The last gives the contrast between our two tetrahedra. Any two different rows of signs agree at four corners and disagree at four. Their contributions to each other's readings cancel exactly. That is what **orthogonal** means here.
+
+With all eight readings we can reconstruct all eight lights. This is one precise sense in which a record *closes*. The experiment we are building towards asks a further question. Can a changing field carry out such a read while it evolves?
+
+[Work through the inversion in the companion, pages 9–10](core-circulation/companion/GFD-Circulation-in-the-Octahedral-Core.pdf) · [The full Walsh–Hadamard calculation](HEXAGRAMS_AND_THE_CLOSURE_READ.md)
+
+### 10. What the Chinese arithmetic triangle counts
+
+Suppose you start with Earth below Earth, six broken lines. How many hexagrams can you make by changing exactly two lines?
+
+There are six choices for the first and five for the second. Changing lines 2 and 5 gives the same result as changing 5 and 2. Divide by two and the answer is **15**.
+
+Look for that number in the row just above the bottom of the triangle.
+
+![The first eight rows of the arithmetic triangle. Row six reads 1, 6, 15, 20, 15, 6, 1. The next row has only odd entries.](diagrams/introduction/09-triangle.svg)
+
+*Each interior number is the sum of the two above it. Start counting rows at zero. Row six counts the ways to change zero through six lines. Its entries add to 64.*
+
+This array is widely known as Pascal's triangle. In China, Yang Hui recorded the method in 1261, crediting an earlier tradition associated with Jia Xian. Zhu Shijie included a version in his *Jade Mirror of the Four Elements* in 1303. In the 1790s Jiao Xun explicitly connected the sixth power of a binomial with the hexagrams.
+
+[See the Chinese diagram and its history](pascal-synthesis/README.md)
+
+The next step belongs to the modern GFD investigation. Look at the last row of our drawing. Every entry is odd. Seven has an unusual convenience in binary. It is exactly the sum of the three weights 4, 2 and 1, so every number from zero through seven can be made by choosing a subset of those weights in just one way.
+
+Now imagine four boxes, one for each tetrahedral tip. Give each of the three weights to a box. There are four choices each time, hence 64 possible assignments. If the weights all go to different boxes, their contents in descending order are 4, 2, 1 and 0. There are **24** such assignments, since the three weights have four, then three, then two choices.
+
+For each assignment, ask how many ways seven individual objects could have been sorted to give those totals. The answer is the four-box counterpart of the 15 we found earlier.
+
+$$
+\frac{7!}{4!\,2!\,1!\,0!}=105.
+$$
+
+All 24 share that count. To distinguish them, keep the order of the boxes too.
+
+### 11. Finding the Cauldron on a face
+
+The four boxes have a natural label. Pair the bottom line of Wind with the bottom line of Fire, then pair the two middle lines, then the two top lines. The four possible pairs `00`, `01`, `10` and `11` name boxes 0, 1, 2 and 3.
+
+| Line | Wind | Fire | Box |
+|---|---:|---:|---:|
+| Bottom | 0 | 1 | 1 |
+| Middle | 1 | 0 | 2 |
+| Top | 1 | 1 | 3 |
+
+Read down the last column. Put the weight 4 in box 1, the weight 2 in box 2 and the weight 1 in box 3.
+
+The Cauldron gives the word **123**. Box 0 is empty. Put its label last to make the ordered list `1230`. Swapping two labels reverses the orientation of a tetrahedron. We record that orientation with a sign, starting at plus for `0123`. Moving 0 from first to last takes three swaps, so the Cauldron has sign minus.
+
+![The same eight-by-eight table now shows twelve minus signs, twelve plus signs and forty blank squares. Two outlined cells are Wind below Fire and Wind below Lake.](diagrams/introduction/10-signs.svg)
+
+*All 64 places are still present. The signs pick out the 24 assignments with three distinct boxes. The two outlined neighbours have opposite signs.*
+
+How do those addresses fit on a tetrahedron? Give each face the number of its opposite tip. Join the midpoints of its edges to make four smaller triangles. Repeat inside each triangle. You now have **four faces with sixteen tiles apiece**.
+
+![Face 0 divided into sixteen triangular tiles. Tile 12 is highlighted and its mirror 13 is beside it.](diagrams/introduction/11-face.svg)
+
+*Face 0 is the TIME face. The two digits inside each tile give its first and second subdivisions. Channel 1 contains tiles 10, 11, 12 and 13.*
+
+For our three distinct box labels, the empty box tells us the face. The first two digits tell us the subdivisions. On chamber A, the Cauldron therefore sits at **A012**. Wind below Lake gives the word `132` and sits next door at **A013**.
+
+There is a rule that works even for repeated labels. Combine the three two-bit labels with **exclusive or**, written XOR. In each position equal bits give 0 and different bits give 1. For a word of three digits $c,u,k$, the face is $f=c\mathbin{\oplus}u\mathbin{\oplus}k$. Applying the same operation to $f,c,u$ returns $k$. This is why the conversion loses no addresses.
+
+The Hadamard calculation now has a larger job. Hold two box labels steady and take sums and differences across the four choices of the third. Repeat for each of the three positions. These [three sweeps](HEXAGRAMS_AND_THE_CLOSURE_READ.md) let us read a pattern across all 64 tiles.
+
+[Look up any hexagram in the 64-row table](pascal-synthesis/concordance.csv) · [See how the engine constructs the tiles](gfd-engine/reference/gfd64/model.py)
+
+### 12. A cycle of three and a count of 21
+
+Take Wind and Fire again. Compare their lines one by one. They differ at the first two places and agree at the third. The result of XOR is `110`, Lake.
+
+Keep Fire, put Lake after it and repeat. After three steps you are back where you began.
+
+![Wind and Fire at A012 lead to Fire and Lake at A031, then Lake and Wind at A023, then home.](diagrams/introduction/12-orbit.svg)
+
+*These arrows change the address we read. No time has elapsed in the simulation.*
+
+Only Earth below Earth stays fixed after one step. The other 63 addresses form 21 groups of three. Each group has a mean and two independent ways to depart from the mean. With complex amplitudes we can organise the two departures as waves that advance by a third of a turn in opposite directions.
+
+That gives the full count **22 + 21 + 21**. The 22 includes the fixed address and the means of the 21 triples. Both senses of rotation have room in the register. Measuring which one a field occupies takes an experiment.
+
+There is another way to examine the 22 unchanged readings. Separate the overall mean. The remaining 21 independent comparisons can be pictured as **gates**. Each gives positive weight to sixteen addresses and negative weight to the other 48, in proportions that cancel a uniform background. One gate singles out all sixteen tiles of the TIME face. Pulsing that gate prepares a very different field from pulsing A012 alone.
+
+We can describe seven gates with a simple rule. Write three bits to say which of the three line pairs to include in an XOR sum. A gate picks out the addresses where that sum is zero. For example, `111` uses all three pairs. We have just seen that their sum is the face number, so this gate picks out face 0. Excluding the empty choice `000` leaves seven **binary labels**. The [full set of labels](gfd-engine/GATES34.md) also allows two more values at each position.
+
+The traditional operation called *Cuo Gua* switches every line. Watch what happens when we apply it to the gates.
+
+| Gate labels | Count | Effect of switching every line |
+|---|---:|---|
+| General labels outside the binary subset | 12 | Mixes the gate with rotating waves |
+| Binary labels with an odd number of ones | 4 | Mixes the gate with rotating waves |
+| Nonzero binary labels with an even number of ones | 3 | Leaves the gate unchanged |
+| Two special labels outside the binary subset | 2 | Leaves the gate unchanged |
+
+A second operation, *Zong Gua*, turns the whole figure upside down. Each of the two special gates in the last row survives both operations unchanged. Their difference gives us a way to recognise the signs we found in the Chinese triangle.
+
+Here is where the numbers **21, 17 and 13** enter. Count all the gates and you get 21. Set the four odd binary gates aside and you have 17. Give those four a minus sign instead and the signed sum is 17 − 4 = 13. Assigning them weight $s$ gives $17+4s$, the value of the GFD coupling polynomial $1+sK+K^2$ at $K=4$.
+
+This calculation tells us what the choice of weights does. Whether the field itself chooses those weights is a separate question.
+
+[The 21 gates](tetrix-gates/README.md) · [Cuo and Zong](gfd-engine/CLASSICAL36.md) · [Why different 21-dimensional spaces need care](gfd-engine/SYNTHESIS35.md)
+
+### 13. A walk driven by the digits of π
+
+Eight corners suggest a counting system with eight digits. In base eight, π begins `3.11037552…`. Start at corner 3. Add each fractional digit in turn, wrapping round after 7. The first four moves take us through
+
+$$
+3\longrightarrow4\longrightarrow5\longrightarrow5\longrightarrow0.
+$$
+
+Every consecutive pair gives a hexagram. Even a zero digit records a visit. This walk uses ordinary addition with carries. Our cycle of three used XOR.
+
+The walk gives us a practical puzzle. Suppose a steady current is flowing along the twelve edges of the octahedron. We know how much enters or leaves at each vertex. How many readings do we need before we can work out the current everywhere?
+
+![At steps 40, 41, 99 and 332 the walk has visited 27, 28, 46 and 64 distinct hexagrams respectively.](diagrams/introduction/13-walk.svg)
+
+*The bars count different addresses visited. The text describes what we can infer about a frozen field.*
+
+The 24 signed addresses name the two directions of each of twelve bonds. At step 40 there is still an unseen triangle. A current could go round Wind, Fire and Lake without changing any measurement we have made. At **step 41** the walk reads Wind to Fire. There is our Cauldron again. The last hidden loop is broken. Conservation now lets us solve for the missing currents.
+
+Directly visiting all twelve bonds takes 99 steps. Visiting every hexagram takes 332. If the current changes while we read, the early measurements may already be out of date by the time we finish.
+
+The [comparison walks](gfd-engine/WALK32.md) include faster routes. A related [study of the Bailey–Borwein–Plouffe formula](BOOK_OF_CHANGES_AND_PI.md) asks why four particular trigrams occur in a base-sixteen expression for π under this numbering. Neither result establishes a physical clock. In the pulse experiment below, the digits of π never enter the equations of motion.
+
+
+## Part IV · When the geometry begins to move
+
+### 14. One pulse on one triangle
+
+Imagine tapping a drum once. The tap ends almost immediately. What you hear afterwards depends on where you struck it and how the rest of the skin responds.
+
+In the [GFD Field Lab](gfd-engine/README.md) we can make an equally simple preparation. Give tile A012 a single real amplitude of one. Leave every other tile and every point in the core at zero. Let the system evolve without further taps.
+
+The version used here has **64 surface amplitudes on TetA, 64 on TetB and six in the shared core**. In all, the solver advances 134 complex numbers. The six extra values tell us what happens at the vertices of the octahedron. They replace the four central readings used in the earlier 132-coordinate model.
+
+Think of each amplitude as a clock hand whose length can also change. The square of the length measures the power stored at that site. The angle is called its *phase*. Two hands can have the same length and point in different directions.
+
+The difference in angle helps decide which way power crosses a bond. For the twelve bonds inside this core, two hands pointing the same way give zero current. At fixed lengths a quarter turn gives the largest current. Exchange the hands and the current reverses.
+
+At the instant of the tap, every current is zero. As the field evolves, the hands acquire different lengths and phases. The solver keeps track of the total power, including power that leaves one chamber, spends time in the core and reaches the other chamber.
+
+[Equations of the six-site model](gfd-engine/CORE31.md) · [How the experiment was run](core-circulation/time-pulse/README.md)
+
+### 15. Which way will the core turn?
+
+Move the tap one tile, from A012 to its mirror A013. Use exactly the same initial power. Watch the **axial moment**, a signed sum that measures how strongly the currents turn about the TIME axis.
+
+![Opposite axial moments for A012 and A013. The first peaks occur at the same time and have equal magnitude.](diagrams/introduction/14-mirror.svg)
+
+*Reflection reverses the turn. Both runs begin with zero current. Positive means anticlockwise as seen from Earth.*
+
+The signs in the Chinese triangle calculation now make a prediction we can test. Among the sixteen tiles on this face, exactly six have a nonzero Pascal sign. In the [sixteen-launch survey](core-circulation/time-pulse/summary.csv) those same six produce a measurable axial moment. With our viewing convention the first large peak has the opposite sign to the Pascal label.
+
+There is a surprise if we go looking for the clearest picture of circulation. The first positive peak looks like the obvious place to stop the simulation. Look closely at the arrows.
+
+![At time 0.58 five of twelve arrows oppose the overall turn. At 53.05 all twelve agree, although the total moment is slightly smaller.](diagrams/introduction/15-bonds.svg)
+
+*The outer six edges follow the rim. The other six join the two sets of three sites into triangles. Arrow width increases with current magnitude. Crossings in the drawing are not extra sites.*
+
+At time 0.58 three rim currents and two triangle currents run backwards. A few strong currents outweigh them. At 53.05 the total moment is slightly smaller, yet every arrow agrees.
+
+We also check the phase around each closed path. Add the shortest signed angle from one hand to the next until you get back to the start. A sum of 360 degrees gives one complete turn, or **winding number one**. At 53.05 the rim and both triangles pass this test together.
+
+[Watch the arrows during this interval](core-circulation/time-pulse/TIME-pulse.mp4)
+
+### 16. Does the current pass through the waist?
+
+A turn around the axis and a flow along it are two different things. To measure the second, go back to the six steps around the rim. Three climb from the lower triangle to the upper one. Three descend. Add the rising currents and subtract the falling currents.
+
+The single tap produced two brief intervals when all twelve arrows and all three windings agreed. Here is one reading from each.
+
+![Net current between the two triangles is positive 0.007180 at time 53.05 and negative 0.000114 at 76.18.](diagrams/introduction/16-waist.svg)
+
+*The central arrow represents the sum across six bonds. It changes direction even though the field turns anticlockwise in both intervals.*
+
+In both examples, power enters the core from A and leaves towards B. How can the internal current reverse? Each chamber can reach both triangles. The core can also store power and release it later. Measuring only the inlet and outlet would have missed the reversal.
+
+The solver recorded 32,001 samples over 80 units of model time. The full test passed at 28 consecutive samples in the first interval and 17 in the second. A separate integration reproduced both intervals. Turning off the nonlinear contact force also gave brief alignments, at different times. Interference between waves is enough to produce a short episode.
+
+![Six measured sites with twelve bonds beside a proposed hourglass with dashed spiral curves.](diagrams/introduction/17-hourglass.svg)
+
+*The solver supplies the six values on the left. The curves on the right illustrate a hypothesis about the space in between.*
+
+A real test of the **hourglass vortex** would need measurements at several heights and radii. We would want to see the flow narrow towards the waist, cross it and widen again. We would also need to establish how long it persists. The [long runs on a prepared background](core-circulation/tank/README.md) found transfer in both directions.
+
+[All 45 passing samples](core-circulation/time-pulse/waist.csv) · [Independent solver checks](core-circulation/time-pulse/verified.txt) · [Tests across neighbouring cells](core-circulation/drain-audit/README.md)
+
+### 17. Can a local clock tell us about gravity?
+
+Suppose a region of the field takes longer to complete a cycle when it holds more information. Could another part of the field detect that delay? Could the difference in rates from place to place account for an attraction?
+
+These questions motivate the GFD work on time and gravity. There is a particular difficulty in designing the experiment. A clock can slow down simply because something has disturbed its mechanism. A gravitational explanation should tell us what different clocks at the same place will have in common.
+
+In one [TIME-face experiment](gfd-engine/TIME33.md), two ways of measuring phase gave rates of 1 and about 0.87 relative to their unloaded values. Only the second measurement involved a loaded contact. The split could appear before a vortex formed. In a [separate probe test](gfd-engine/ACCELERATION33.md), the changes in acceleration of two weak probes even had opposite signs at the same instant.
+
+There is a promising piece of algebra in the [oscillator research](gfd-engine/AQUAL23.md). Two oscillator constructions give the same response $x/(1+x)$ to a local drive $x$. This function also appears in a version of AQUAL, a theory that relates a gravitational field to its source.
+
+The link suggests a test. Enclose a steady source in two imaginary surfaces, one inside the other. If the space between them contains no further sources, the total outward flow measured according to the AQUAL law should be the same through both surfaces. In an [83-cell calculation](gfd-engine/AQUAL35.md) a calibrated steady source passed. For the evolving clock signal, the mean outer reading was only **17.3%** of the inner one.
+
+The result leaves a specific question for the next experiment. Is there a quantity built from the field that gives consistent readings on both surfaces and predicts the motion of different probes?
+
+The [proposed calculation of Newton’s constant](gfd-engine/SYNTHESIS35.md) faces a related test. A specially constructed coupling gives the 21-fold product and the ratio 17/13. The field still has to select the required strength of that coupling and produce a common acceleration. The current simulations establish neither.
+
+## Part V · Explore the research
+
+### 18. Where to go next
+
+If you try just one experiment, compare the two neighbours in the [launch table](core-circulation/time-pulse/summary.csv). Look for A012 and A013. Their first peaks arrive together. Their signs are opposite. You can trace the difference all the way back to the positions of two lines in the book.
+
+| I would like to… | Start here |
+|---|---|
+| Read the illustrated account | [*Circulation in the Octahedral Core* · 41 pages](core-circulation/companion/GFD-Circulation-in-the-Octahedral-Core.pdf) |
+| Find the newest result | [DDEE research brief and study index](DDEE/README.md) |
+| See the geometry move | [Download the offline viewer](core-circulation/GFD-Stellated-Core.html) and open it locally. It starts with a prepared rotating wave. The spiral guide is optional. |
+| Repeat the single tap | [Code, data and film](core-circulation/companion/GFD-Companion-Data.zip) · [Instructions](core-circulation/time-pulse/README.md) |
+| Follow the mathematics | [Chinese triangle](pascal-synthesis/README.md) · [Finite fields](ICHING_FINITE_FIELD_RECIPROCITY.md) · [Orientation](ORIENTATION_CHARACTER_AND_SEED_DUAL.md) · [Three snapshots](DENSITY_REGISTER_AND_THREE_SNAPSHOT_THEOREM.md) |
+| Compare the physical proposals | [Two-mode throat](gfd-engine/SCHUR35.md) · [Field equation](core-circulation/action-check/README.md) · [Charge and mass](core-circulation/source-audit/README.md) · [Paper IV mass check](gfd-engine/PAPER31.md) |
+| Check a calculation | [Experiment guide](core-circulation/README.md) · [Engine archive](gfd-engine/ARCHIVE.md) · [Diagram source](scripts/illustrate_readme.py) |
 
 ---
 
-In 1703, Gottfried Wilhelm Leibniz recognised his binary arithmetic in a diagram of the 64 hexagrams of the *I Ching*. Broken and unbroken lines could encode every number from zero to sixty-three. A book about change contained a complete binary address space.
-
-But what if counting is only the beginning?
-
-Place the eight trigrams at the corners of a cube. Separate the father's family from the mother's family. Two regular tetrahedra appear. Pair the trigrams to form hexagrams, and an order-three operation on their corresponding lines generates exactly 21 nonzero projective directions. Apply a Walsh transform, and those directions acquire an incidence geometry. Mark the shared zone, and a single orientation character exposes the three integers **13, 17 and 21** that recur throughout GFD.
-
-The investigation is not an attempt to derive physics from an ancient text. It is an attempt to understand why the same algebra appears in binary geometry, number theory and the proposed field-closure engine—and to identify which mathematical bridges are exact, which are conditional, and which require a physical mechanism.
-
-![Architecture of the research programme](diagrams/closure-architecture.svg)
-
-**[GFD Hadamard Field Lab](gfd-engine/)** · [Research archive and measurements](gfd-engine/ARCHIVE.md) · [Octahedral core study](gfd-engine/CORE31.md) · [Paper IV mass check](gfd-engine/PAPER31.md)
-
-**[Field closure on 64 addresses](field-closure/)** · [Hexagrams and TIME dynamics](field-closure/05-closure/GFD-hexagram-closure.pdf) · [Why the cell model has 60 amplitudes](field-closure/05-closure/) · [64-row atlas](field-closure/05-closure/cube/atlas.csv)
-
-**[320 years before Pascal · The Chinese triangle and the I Ching](pascal-synthesis/)** · [Ten-page synthesis](pascal-synthesis/Chinese-Triangle-and-the-I-Ching.pdf) · [Original Chinese diagram](pascal-synthesis/chinese-triangle.webp) · [All 64 addresses](pascal-synthesis/concordance.csv)
-
-Water below Mountain and Mountain below Water reach the same 15 in the arithmetic triangle and the same coefficient 105 in the tetrahedron. Their orientations are opposite. The synthesis follows that sign through Studies 16–22, explains why a Walsh read uncovers a directed triangle and derives a single-contact test of the proposed source mechanism.
-
-**[The I Ching and the 17 sign controls](../../gravity/hexagram-controls/)** · [Illustrated map](../../gravity/hexagram-controls/study.pdf) · [All 64 addresses](../../gravity/hexagram-controls/hexagrams.csv)
-
-Swapping the upper and lower trigrams pairs the 24 hexagrams outside the Heaven–Earth shared zone. Study 16 shows how two combinations of the Proof 35 sign controls select the two orientations in finite-field coordinates.
-
-**[How the I Ching routes 28 channels](../../gravity/trigram-routes/)** · [Illustrated report](../../gravity/trigram-routes/study.pdf) · [Detector settings](../../gravity/trigram-routes/schedule.csv)
-
-Study 17 follows a signed channel through all three Walsh sweeps by taking the field reciprocal of each endpoint. Together with XOR gates this permits a balanced read of 28 channel powers in 56 equally weighted settings. Restricting the marks to Heaven and the identity leaves six separate channel orbits.
-
-**[What crosses from TetB to TetA?](../../gravity/tetb-transfer/)** · [Illustrated report](../../gravity/tetb-transfer/study.pdf) · [Contact table](../../gravity/tetb-transfer/contacts.csv)
-
-Study 18 tests the two probes from the [TetB atlas](tetb-coordinates/). Under an explicit loading rule the filtered signals recover the four inner trigram-exchange sums. One signed difference transfers completely between chambers while remaining invisible at the ports.
-
-**[Eight vortices, one core, one throat](../../gravity/native-transfer/)** · [Eight-page report](../../gravity/native-transfer/study.pdf) · [Refinement results](../../gravity/native-transfer/refinement.csv)
-
-Study 19 finds all five independent silent patterns in the native cell. The oriented trigram contrast of Study 18 occupies one of them. On a driven eight-vortex background this contrast changes the recorded TetA occupation with exactly zero extra outlet flux. The model gives no evidence of a second physical passage.
-
-**[Does the dual tetrad select the Pascal pattern?](../../gravity/pascal-selection/)** · [Seven-page report](../../gravity/pascal-selection/study.pdf) · [All 64 words](../../gravity/pascal-selection/words.csv)
-
-Study 20 finds the 24 inner addresses at multinomial coefficient 105. The oriented volume gives their signs, stays on the inner shell after Walsh and cancels on every direct contact. A stationary field read through Study 18 fails both tests. Three separate chamber preparations can distinguish the volume from a second pattern that the fixed read misses.
-
-**[One fixed interface, three comparisons](../../gravity/tetrad-comparisons/)** · [Eight-page report](../../gravity/tetrad-comparisons/study.pdf) · [24 aperture incidences](../../gravity/tetrad-comparisons/apertures.csv)
-
-Study 21 follows each inner hexagram to its nearest hexagonal aperture vertex. The twelve pairs at the surface agree with the twelve buried pairs. Two boundary reflections generate the three comparisons from Study 20. In a proposed coupling to the 36-site cell, the signed volume is the unique static direction away from resonance. Ordinary tile inputs cannot excite it from zero.
-
-**[What drives the signed aperture mode?](../../gravity/aperture-source/)** · [Eight-page report](../../gravity/aperture-source/study.pdf) · [Mode amplitudes](../../gravity/aperture-source/response.csv)
-
-Study 22 follows the signs across the shared aperture. The outward normal and the local label order both reverse. The linear action preserves the signed amplitude. A proposed local vacancy law excites it from zero at fourth order if the contact senses the difference between its two face records and the three directional loads are distinct.
-
-**[Tetrix synthesis](tetrix-synthesis/)** · [Eight layers, 21 gates and the test at 192](tetrix-synthesis/Tetrix-synthesis.pdf) · [38 study summaries](tetrix-synthesis/trials.csv)
-
-**[The 21 gates of the hexagram register](tetrix-gates/)** · [Illustrated study](tetrix-gates/Hexagrams-and-MeV.pdf) · [Python checks](tetrix-gates/gates.py)
-
-Each linear gate reserves 16 of the 64 hexagrams. Every pair of gates shares four reserved addresses. Subtracting the common background gives 21 orthogonal contrasts. The middle Hadamard projector selects four of them, yielding the signed count $1+4s+16$.
-
-[![The 21 gate masks grouped into one coarse, four middle and sixteen fine patterns](tetrix-gates/gate-atlas.png)](tetrix-gates/)
-
-> **Core thesis:** the hexagrams provide a complete binary representation of the dual-tetrad core's candidate closure register. A threefold spectral read, a reciprocal shared-zone geometry, and the registration of standing-wave inventory may be different aspects of one field-closure mechanism. The outstanding task is to derive their composition from the native dynamics, rather than identify them merely because their dimensions agree.
-
-## 1. The book is a cube
-
-Read each trigram from bottom to top as three bits, with yang = 1 and yin = 0. For a bit vector $a=(a_1,a_2,a_3)$, place it at $s(a)=((-1)^{a_1},(-1)^{a_2},(-1)^{a_3})$.
-
-| Trigram | Name | Bits | Family |
-|---|---|---|---|
-| ☰ | Qian · Heaven | 111 | Father, TetA |
-| ☳ | Zhen · Thunder | 100 | Eldest son, TetA |
-| ☵ | Kan · Water | 010 | Middle son, TetA |
-| ☶ | Gen · Mountain | 001 | Youngest son, TetA |
-| ☷ | Kun · Earth | 000 | Mother, TetB |
-| ☴ | Xun · Wind | 011 | Eldest daughter, TetB |
-| ☲ | Li · Fire | 101 | Middle daughter, TetB |
-| ☱ | Dui · Lake | 110 | Youngest daughter, TetB |
-
-![The two tetrahedra of the trigram cube](diagrams/trigram-cube.svg)
-
-Each family has constant bit parity. Distinct members of a family differ in exactly two bits, so their distances are all $2\sqrt2$ in the sign-coordinate cube. Each family is a regular tetrahedron; their intersection is the octahedral core. Their four complementary pairs lie on the four body diagonals, meeting at the common centre, the candidate Field Origin. The Heaven–Earth diagonal is the marked TIME axis in GFD's interpretation.
-
-A single changing line flips a bit and traverses a cube edge. There are twelve such edges. The six signed coordinate directions form an octahedron. The cycle-space dimension of the connected cube graph is $12-8+1=5$. These are not approximate correspondences; they are exact properties of the chosen binary representation.
-
-**Read:** [The Book of Changes and π](BOOK_OF_CHANGES_AND_PI.md) · [The hexagrams and the closure read](HEXAGRAMS_AND_THE_CLOSURE_READ.md) · [Proof 25](../../../proofs/tetrad-flywheel-convergence/)
-
-## 2. The hexagrams are the complete address space
-
-Two trigrams form a hexagram. Write it as $(a,b)$, with $a,b\in V=\mathbb F_2^3$. The complete register is $X=V\times V$, with $8^2=64$ addresses. There are 32 pairs of the same parity and 32 of opposite parity. The labels may be viewed as a matrix, with a lower trigram indexing its row and an upper trigram indexing its column.
-
-![The complete 8 by 8 hexagram address space](diagrams/hexagram-register.svg)
-
-The modern algebraic operation on corresponding lines is
-
-$$R(a,b)=(b,a\oplus b).$$
-
-It sends $(a,b)\to(b,a\oplus b)\to(a\oplus b,a)\to(a,b)$. Thus $R^3=I$. Only $(0,0)$ is fixed. The other 63 addresses fall into 21 three-element orbits.
-
-$$\boxed{64=1+3\times21}$$
-
-![The threefold XOR cycle](diagrams/xor-orbit.svg)
-
-Pair each lower line with its corresponding upper line. Each pair is an element of $\mathbb F_4=\{0,1,\omega,\omega^2\}$ with $\omega^2=\omega+1$. Multiplication by $\omega$ sends $x+y\omega$ to $y+(x+y)\omega$. Therefore the threefold read is scalar multiplication by $\omega$ on $\mathbb F_4^3$.
-
-The nonzero orbits are precisely the points of $PG(2,4)$. Filtering by the highest nonzero corresponding pair gives grades
-
-$$21=\frac{4-1}{3}+\frac{16-4}{3}+\frac{64-16}{3}=1+4+16.$$
-
-There is a second decomposition: seven dependent-pair orbits make the Fano subplane $PG(2,2)$; fourteen independent-pair orbits make its complement. Trigram exchange fixes the seven dependent labels and swaps the other fourteen in pairs. These two decompositions illuminate different aspects of the same register.
-
-Do not confuse this operation with the geometric rotation cycling the three line positions about the Heaven–Earth axis. That rotation fixes four hexagrams and has 24 total orbits (23 after omitting zero), whereas $R$ has 22 total orbits. The physical time-face operation must select the correct action.
-
-## 3. One spectral transform, three sweeps
-
-The complete six-bit Walsh–Hadamard read can be factored in two ways, after consistently ordering its bits:
-
-$$H_{64}=H_8\otimes H_8=H_4\otimes H_4\otimes H_4=H_2^{\otimes6}.$$
-
-![Three radix-four sweeps of the hexagram register](diagrams/walsh-sweeps.svg)
-
-The first factorisation reads two trigrams; the second reads three corresponding pairs. Each radix-four stage applies the normalized $4\times4$ Walsh matrix along one coordinate, operating on sixteen groups of four. The stages commute and their complete product is a reversible, norm-preserving transform. This is an algebraic connection to [Proof 26](../../../proofs/recursive-field-closure-response/), not yet a demonstration of how the standing waves physically implement it.
-
-For the symplectic version, define $B((a,b),(c,d))=a\cdot d+b\cdot c$ over $\mathbb F_2$. Then $W_{xy}=(-1)^{B(x,y)}/8$. This differs from the ordinary Walsh read by a trigram swap on its input. It is symmetric, orthogonal, and commutes with $R$ and trigram exchange.
-
-Using a self-dual normal basis for $\mathbb F_8$, a hexagram becomes $a+\omega b\in\mathbb F_{64}$. The symplectic pairing is the binary trace of a Hermitian form over $\mathbb F_4$. On the normalized orbit basis of the invariant 22-dimensional space, the induced read is
-
-$$W_{22}=\frac18\begin{pmatrix}1&\sqrt3\,\mathbf1^T\\\sqrt3\,\mathbf1&4N-J\end{pmatrix},$$
-
-where $N$ is the Hermitian polarity incidence matrix on $PG(2,4)$ and $J$ is the all-ones matrix. Each row of $N$ contains five ones and $N^2=4I+J$. This is an exact, lossless incidence transform. Simply dropping the zero coordinate produces a different, non-orthogonal read.
-
-**Read:** [Finite-field reciprocity](ICHING_FINITE_FIELD_RECIPROCITY.md) · [Hexagrams and the closure read](HEXAGRAMS_AND_THE_CLOSURE_READ.md)
-
-## 4. Where the 13, 17 and 21 come from
-
-Begin with the marked axis $u=111$ and let $L=\{0,u\}$. The shared zone consists of equal or complementary pairs: $a\oplus b\in L$. There are 16 shared addresses; the exclusive Hamming-distance-one and distance-two zones contain 24 each.
-
-Saturating the shared zone under the threefold read gives
-
-$$U=\{(a,b):a\in L\text{ or }b\in L\text{ or }a\oplus b\in L\}.$$
-
-The three sets each have 16 addresses, and their pairwise and triple intersections all have four. Inclusion–exclusion gives $|U|=48-12+4=40=1+3\times13$. Thus the invariant shared support has rank 14, before separating the common mode.
-
-![Shared-zone saturation and orientation completion](diagrams/shared-registers.svg)
-
-The common-mode theorem identifies the unique Walsh-preserved line simultaneously shared by all marked-axis support reads:
-
-$$f(a,b)=\mathbf1_{a=0}+\mathbf1_{b=0}+\mathbf1_{a=b},\qquad \|f\|^2=30.$$
-
-It is fixed by $W$, $R$, trigram exchange $J$ and every shared-zone projector $Q_u$. Separate its projector $F=ff^T/30$, without deleting any raw address. On $\mathcal H_0=f^\perp\cap\operatorname{Fix}(R)$, the reduced shared projector $Q_u-F$ has rank 13. Adjoining the universal dependent-seed Walsh dual supplies the minimal exchange-even completion $P_u=Q_u+(I-Q_u)(I+J)/2$, of reduced rank 17.
-
-The crucial result is even simpler. Define a single orientation gate
-
-$$S_u=Q_u+(I-Q_u)J.$$
-
-It swaps the orientations of an independent plane exactly when the marked axis lies outside that plane. The contrast space carries fourteen trivial binary characters and each of the seven nontrivial characters once. For any nonzero $u$, exactly four of the seven nontrivial characters change sign. Hence
-
-$$\boxed{\dim\mathcal H_0=21,\quad\operatorname{rank}\frac{I+S_u}{2}=17,\quad\operatorname{tr}S_u=13.}$$
-
-![One orientation character, three coupling numbers](diagrams/orientation-character.svg)
-
-GFD's coupling polynomial $f(K,s)=1+sK+K^2$ at $K=4$ is recovered as a trace of the positive and negative sectors, $17+4s$. This is a structural identity, with no need to impose the three numbers separately. The shared projector of rank 13 and the signed involution of trace 13 are nevertheless different operators. A physical law must select the corresponding work observable.
-
-**Read:** [Shared-zone read](SHARED_ZONE_HEXAGRAM_READ.md) · [Walsh rotation](SHARED_ZONE_WALSH_ROTATION.md) · [Common-mode proof](COMMON_MODE_AND_SHARED_ZONE_PROOF.md) · [Orientation character](ORIENTATION_CHARACTER_AND_SEED_DUAL.md)
-
-## 5. The geometry hidden in the shared zone
-
-The 13 nonzero shared labels consist of one central orbit, six inner-ring labels and six outer-ring labels. Project the cube along the Heaven–Earth axis. Its complementary axial corners project to the centre; the remaining six project to a regular hexagon. A second ring at twice the radius reproduces the conventional thirteen-centre drawing known as Metatron's Cube.
-
-![Thirteen shared labels and four exterior dual axes](diagrams/nested-cube.svg)
-
-The eight exterior orbits are the two orientations of each of four planes avoiding the marked axis. Their four binary normals are $001,010,100,111$; the corresponding sign vectors are the vertices of a regular tetrahedron. The exterior even completion adds four directions, giving $13+4=17$.
-
-The note constructs an explicit polar-normalized isometry from the 21 orbit labels to the contrast space. The radial factor two is a conventional geometric choice, not forced by the binary algebra. The drawing does not imply physical interactions along all of its lines, and the four exterior normals are not four extra planar centres.
-
-**Read:** [Metatron shared-zone geometry](METATRON_SHARED_ZONE_GEOMETRY.md)
-
-## 6. Reciprocity, the next scale and the number 137
-
-The 21-point plane embeds into $PG(2,16)$ using the subfield tower $\mathbb F_4\subset\mathbb F_{16}$ and $\mathbb F_{64}\subset\mathbb F_{4096}$. The larger plane contains
-
-$$16^2+16+1=273=21\times13$$
-
-points. Its multiplicative quotient is cyclic of order 273; the embedded plane of order four is a subgroup of order 21. A norm map supplies a distinguished transversal of 13 points, once the field tower is chosen.
-
-More generally, mark $O=[1]$ in $PG(2,q)$. A non-origin point $[x]$ determines the pencil direction through $O$ and $[x]$, and a reciprocal direction through $O$ and $[x^{-1}]$. These directions differ: otherwise $x$ would satisfy a quadratic over $\mathbb F_q$ in a cubic extension. The ordered pair uniquely determines the point, by intersecting the line constraints or equivalently solving the reciprocal equation. The resulting bijection identifies non-origin points with the directed edges of $K_{q+1}$.
-
-For $q=16$, there are 17 pencil directions, 272 directed edges and 136 unordered reciprocal edges. Including the origin gives 137 inversion-even directions. Frobenius conjugation splits the pencil into five rational directions and six pairs of exterior directions; its composition with inversion fixes the origin and twelve directed matching edges, giving 13.
-
-![Reciprocal projective tower and Frobenius matching](diagrams/reciprocal-tower.svg)
-
-These are exact dimension and symmetry identities. They are not yet a derivation of the measured inverse fine-structure constant, $\alpha^{-1}\approx137.036$. In particular the 28 skew Walsh channels are another structural count: on $8\times8$ real matrices $W(X)=H_8 X^T H_8$, conjugate by the change of variables $Y=XH_8$ to transpose. The negative eigenspace is $\Lambda^2\mathbb R^8$, dimension 28. Its labels $(d,k)$ have $d\cdot k=1$, exactly seven sets of four. A full shift/modulation and $GL(3,2)$ symmetry average makes its channel covariance scalar, with factor $1/28$. Whether the physical response performs that average or converts it into an additive inverse gain is open.
-
-**Read:** [Reciprocal tower](FROBENIUS_RECIPROCAL_TOWER.md) · [Walsh skew channels](WALSH_SKEW_CHANNEL_ACTION.md)
-
-## 7. The coupling polynomial at the prime two
-
-The three structural values also arise from integer lattice rotations of orders three, four and six:
-
-$$\det(KI-C_n)=\Phi_n(K),\qquad n=3,4,6.$$
-
-For $K=4$ the respective cyclotomic polynomials yield 21, 17 and 13. In the Eisenstein integers $\mathbb Z[\omega]$ the prime 2 is inert, giving residue field $\mathbb F_4$. The order-three and order-six matrices reduce to the same XOR rotation mod 2 (in the specified coordinate convention); their sign difference survives mod 4. In the Gaussian integers $\mathbb Z[i]$, $2=-i(1+i)^2$ ramifies. The order-four matrix reduces to trigram swap, conjugate to the binary Sierpiński shear.
-
-This is why a binary register can preserve the 21-direction read while forgetting the root sign distinguishing TetA from TetB. Recovering the physical orientation therefore requires more than an undifferentiated binary address count.
-
-**Read:** [The coupling polynomial at two](THE_COUPLING_POLYNOMIAL_AT_TWO.md)
-
-## 8. π: the traversal of the register
-
-The eight trigrams also supply slots for a base-sixteen, period-eight series. With the historical bottom-to-top numbering, the Bailey–Borwein–Plouffe formula is
-
-$$\pi=\sum_{k=0}^{\infty}16^{-k}\left(\frac4{8k+1}-\frac2{8k+4}-\frac1{8k+5}-\frac1{8k+6}\right).$$
-
-![The four BBP coefficients and the silent TIME axis](diagrams/bbp-slots.svg)
-
-Mountain, Thunder, Fire and Lake carry weights $+4,-2,-1,-1$; the Heaven and Earth slots are silent, and the weights sum to zero. The companion work proves the selection of BBP within the stipulated rational base-16 formula family for π by requiring both axial slots silent. The slot map, base, period and line ordering are explicit premises; geometry alone does not uniquely determine arbitrary constants or orderings. The Gaussian pole $1+i$ has length $\sqrt2$ and angle $45^\circ$, the same ratios present in the cube's face diagonals.
-
-The original closure walk uses base-eight digits $d_n$ of π. Its position follows $v_n=(v_{n-1}+d_n)\bmod8$, and consecutive positions label a hexagram. The recorded implementation first covers all 64 ordered pairs at step 332 (333 indexed positions including the initial position). It is losslessly decodable: $d_n=(v_n-v_{n-1})\bmod8$. The closure statistic itself is not exceptional against random or other well-mixed digits.
-
-![Traversal versus spectral read](diagrams/traversal-vs-read.svg)
-
-The modern research provides an important discriminator: the π-driven addition uses carries, while $R$ uses XOR. In the first 20,000 digits the next-state rule agrees with $R$ on 2,504 of 19,999 transitions, close to the random rate $1/8$. **The walk traverses the register; the XOR symmetry and Walsh transform read it.** The two may ultimately be synchronized, but the π walk is not a demonstrated step-by-step FWHT. The effective physical operator connecting them is a central open problem.
-
-**Read:** [The Book of Changes and π](BOOK_OF_CHANGES_AND_PI.md) · [Closure walk synthesis](notes/circular_closure_walk_synthesis.md) · [Why π](notes/why_pi_formal_derivation.md)
-
-## 9. The standing wave and the three-snapshot theorem
-
-A new bridge to the native GFD flywheel begins not with 64 separate oscillators, but with eight complex central amplitudes $z\in\mathbb C^8$. Their density $\rho=zz^\dagger$ has 64 real Hermitian coordinates in a normalized three-qubit Pauli basis. Parseval gives
-
-$$\sum_\mu x_\mu^2=\operatorname{tr}(\rho^2)=(z^\dagger z)^2.$$
-
-This is a natural inventory register for amplitudes and coherences. Those 64 coordinates are constrained by the rank-one density; they are not 64 independent occupations. The full Hermitian dynamics conserves total norm, but the central core can exchange norm with its surroundings.
-
-A candidate threefold conjugation built from $U=(I+i(X+Y+Z))/2$ on each axis has a commutant $\operatorname{Herm}(2)\oplus\operatorname{Herm}(3)\oplus\operatorname{Herm}(3)$. It has real dimension $4+9+9=22$, or 21 at fixed trace. For $r$ independent pure snapshots, the attainable positive blocks each have rank at most $r$. The maximal fixed-trace dimension is
-
-$$d_r=\sum_{m\in\{2,3,3\}}(2m\min(m,r)-\min(m,r)^2)-1.$$
-
-![Independent snapshots unlock the 21-dimensional register](diagrams/three-snapshots.svg)
-
-One snapshot reaches a 12-dimensional stratum; two reach 19; three span the full 21-dimensional interior. Three independent snapshots are necessary and sufficient for arbitrary invariant positive targets. Three transforms of one snapshot are **not** three independent snapshots. This theorem gives a precise candidate reason a closure engine may need three registrations, independent of the three-factor FWHT.
-
-There is a further discriminator: the Walsh common line $f$ and the physical trace coordinate $e$ have squared overlap $3/10$, not one. Their orthogonal complements both have dimension 21 but are different. The induced metric of an uncorrected projection between them gives a weighted rank ratio $29/23$, not $17/13$. That counterexample identifies the transduction law that must be derived: how the native density is registered into the Walsh contrast space, with trace and norm conventions transported consistently.
-
-**Read:** [Native density and three snapshots](DENSITY_REGISTER_AND_THREE_SNAPSHOT_THEOREM.md) · [Native Walsh read](../../hadamard-null-cone-vortex-flywheel/NATIVE_WALSH_READ.md) · [Three subread closure](../../hadamard-null-cone-vortex-flywheel/THREE_SUBREAD_CLOSURE.md)
-
-## 10. Towards a single engine
-
-The following is a research architecture, not a completed derivation. In the GFD picture, the standing-wave core holds inventory; a π-driven traversal could coordinate read timing; the three Walsh sweeps transform the register; a threefold reconciliation registers spectral directions; and the Field Origin settles the dual-tetrad exchange.
-
-![Candidate closure timeline](diagrams/closure-timeline.svg)
-
-The proposed 13→17→21 sweep then resets immediately to 13, three times per closure cycle. The 333 indexed π positions are an observed traversal count under the existing convention, not yet a derived clock for these sweeps. No mathematical identity presently partitions the traversal into three physical reads. The density theorem concerns independent snapshots, not the sawtooth or the number of π steps. A successful native model must make these independent constraints agree without inserting a schedule by hand.
-
-The work metric adds another condition. The read algebra allows exchange-even and exchange-odd weights $a,b$. Its positive-to-signed weighted trace ratio is $(14a+3b)/(14a-b)$, which equals $17/13$ exactly when $a=b$. A flat orthogonal read preserves a diagonal metric only if the metric is scalar: every diagonal entry of its conjugate is the mean of all entries. This is a rigidity theorem, not a derivation that native mechanical work is diagonal in the hexagram coordinates. The density and trace distinction remains essential.
-
-With the premises of Proof 26, uniform density gain $\alpha$ over the 21 contrasts yields $\det(\alpha I_{21})=\alpha^{21}$. Equivalently an amplitude gain $\sqrt\alpha$ yields this density gain. The proposed GFD expression is
-
-$$\alpha_G=\frac{17}{13}\alpha^{21}\frac{g_e}{2},\qquad G=\alpha_G\frac{\hbar c}{m_e^2}.$$
-
-The hexagram algebra explains structural candidates for the exponent and ratio. It does not independently establish the native gain, the collective determinant as source, the electron factor, or a physical long-range gravitational action. The task is to derive that chain, not simply to reproduce the numbers.
-
-**Read:** [Work-metric rigidity](WORK_METRIC_RIGIDITY.md) · [Conserved-norm metric](WORK_METRIC_FROM_THE_CONSERVED_NORM.md) · [Proof 26](../../../proofs/recursive-field-closure-response/)
-
-## 11. What the next experiment must decide
-
-| Mathematical result | Native-action discriminator |
-|---|---|
-| Threefold XOR read has 21 nonzero orbits | Does actual time-face evolution induce $R$, rather than spatial rotation $T$? |
-| Full symplectic Walsh read is orthogonal | Does the core produce the corresponding transfer matrix with the correct trace functional? |
-| Common-line and nested 13/17 projections | Does native registration select the seed dual and common mode? |
-| Six nontrivial shared-zone principal planes have overlap cosine $1/2$ | Does the native transfer have the predicted 60° planes and dark modes? |
-| Three independent density snapshots reach all 21 contrasts | Are the three physical samples independent in the spectral blocks? |
-| Flat diagonal metric forces equal weights | Is native work registered in that metric, including core flux? |
-| π traverses all 64 addresses | Can an independently defined effective operator link the walk to the Walsh sweeps? |
-| Reciprocal and skew-channel dimensions 137 and 28 | Does a native electromagnetic response select the symmetry average and inverse-gain rule? |
-
-A valuable next calculation is to instrument the native flywheel Hamiltonian over a complete candidate cycle. Record $z(t)$, core/environment flux and the three candidate density snapshots. Extract the three invariant blocks, test their ranks, measure the induced Walsh transfer and its singular values, then evaluate the physical source functional against the 13/17 work prediction. Compare to phase-randomized and non-π control schedules, specified in advance. If the proposed operator fails, preserve the algebra and reject or revise the dynamical identification.
-
-## 12. Research map and reproduction
-
-| Starting point | Contents |
-|---|---|
-| [Current research brief](DDEE/README.md) | Latest findings, corrections, open questions and experiments in reverse order |
-| [Circulation in the Octahedral Core](core-circulation/companion/README.md) | Book, chapter-by-chapter figure index, manuscript and build instructions |
-| [Simulation follow-ups](core-circulation/README.md) | Pulse, reversal, chirality, spatial transport, source and action tests, replication and data |
-| [BOOK_OF_CHANGES_AND_PI.md](BOOK_OF_CHANGES_AND_PI.md) | Geometry, BBP selection, π walk and historical context |
-| [HEXAGRAMS_AND_THE_CLOSURE_READ.md](HEXAGRAMS_AND_THE_CLOSURE_READ.md) | Order-three read, projective directions and Proofs 23–26 |
-| [ICHING_FINITE_FIELD_RECIPROCITY.md](ICHING_FINITE_FIELD_RECIPROCITY.md) · [FROBENIUS_RECIPROCAL_TOWER.md](FROBENIUS_RECIPROCAL_TOWER.md) | Finite fields, Walsh incidence, reciprocal edges and norm tower |
-| [SHARED_ZONE_HEXAGRAM_READ.md](SHARED_ZONE_HEXAGRAM_READ.md) · [SHARED_ZONE_WALSH_ROTATION.md](SHARED_ZONE_WALSH_ROTATION.md) | Shared support, principal planes and completion |
-| [COMMON_MODE_AND_SHARED_ZONE_PROOF.md](COMMON_MODE_AND_SHARED_ZONE_PROOF.md) · [ORIENTATION_CHARACTER_AND_SEED_DUAL.md](ORIENTATION_CHARACTER_AND_SEED_DUAL.md) | Common seed, orientation character and the 13/17 identity |
-| [WALSH_SKEW_CHANNEL_ACTION.md](WALSH_SKEW_CHANNEL_ACTION.md) · [THE_COUPLING_POLYNOMIAL_AT_TWO.md](THE_COUPLING_POLYNOMIAL_AT_TWO.md) | Skew channels and cyclotomic bridge |
-| [WORK_METRIC_RIGIDITY.md](WORK_METRIC_RIGIDITY.md) · [WORK_METRIC_FROM_THE_CONSERVED_NORM.md](WORK_METRIC_FROM_THE_CONSERVED_NORM.md) | Metric selection and its limitations |
-| [DENSITY_REGISTER_AND_THREE_SNAPSHOT_THEOREM.md](DENSITY_REGISTER_AND_THREE_SNAPSHOT_THEOREM.md) | Density register, three snapshots, trace/common-mode obstruction |
-| [METATRON_SHARED_ZONE_GEOMETRY.md](METATRON_SHARED_ZONE_GEOMETRY.md) | Nested cube projection and isometric label mapping |
-| [notes/](notes/) · [scripts/](scripts/) · [figures/](figures/) | Earlier syntheses, verification code and original figures |
-| [interactive charts](interactive/) · [Paper IX manuscript](paper/Nelson_2026_GFD_Complete_Field_Closure_from_Stellated_Octahedron_Topology.pdf) | Exploratory visualisations and original historical correspondence section |
-
-From this directory in the existing repository:
-
-```bash
-python -m pip install -r scripts/finite_field_reciprocity/requirements.txt
-python -m pip install mpmath
-python scripts/verify_hexagram_closure_read.py
-python scripts/verify_prime_two.py
-python -m pytest -q scripts/finite_field_reciprocity
-python scripts/closure_walk_proof_iching.py
-```
-
-The linked notes report their own verification counts. This overview does not claim a fresh execution of the full research suite or a new formal proof. The companion [BBP proof and model tests](https://github.com/fielddynamics/dfp-gravity-field-model/tree/test/bbp-octahedron-hypothesis/gravity_field_model/engine_core/field_closure/bbp_structure) contain the fuller formula-family analysis. Earlier notes are preserved because their conjectures motivate tests; the newer exact notes take precedence where a claim was corrected.
-
----
-
-### The larger question
-
-The ancient book provides the labels; the cube supplies the geometry; finite fields supply the threefold symmetry; the Walsh transform supplies the spectral read. The density matrix offers a way to represent the inventory of a standing wave. π supplies an independently specified traversal.
-
-What remains is the physics of their synchronization.
-
-If GFD can derive that synchronization from a local Field Origin action, it would connect the smallest candidate closure register to the broader programme of recursive registration and settlement. Until then, the exact algebra stands independently of that physical interpretation. No claim is made that the historical authors encoded modern field theory, or that the shared geometry alone establishes gravity.
-
-**Background:** [GFD foundations](../../../docs/01-foundations/) · [Paper IX](../../../papers/09-complete-field-closure/) · [Great Pyramid exploratory programme](../great-pyramid/) · [Bailey, Borwein & Plouffe, 1997](https://www.ams.org/mcom/1997-66-218/S0025-5718-97-00856-9/) · [Leibniz–Bouvet correspondence](https://archive.swarthmore.edu/leibniz-bouvet/index.html)
+*The traditional figures and their names come from the Book of Changes. The coordinates, the measurements and the proposed connection to gravity belong to the modern GFD investigation.*

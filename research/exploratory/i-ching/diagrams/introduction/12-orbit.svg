@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="405" viewBox="0 0 640 405" role="img" aria-label="Wind to Fire to Lake to Wind. Arrows show relabelling.">
+<title>Wind to Fire to Lake to Wind. Arrows show relabelling.</title>
+<rect width="640" height="405" fill="#fbfaf6"/>
+<g stroke-linejoin="round" stroke-linecap="round" font-family="DejaVu Sans, sans-serif">
+<line x1="320.00" y1="65.00" x2="487.00" y2="269.00" stroke="#006a66" stroke-width="3"/>
+<polygon points="412.22,177.66 395.14,169.67 407.77,159.33" fill="#006a66" fill-opacity="1" stroke="none" stroke-width="1"/>
+<line x1="487.00" y1="269.00" x2="153.00" y2="269.00" stroke="#006a66" stroke-width="3"/>
+<polygon points="304.82,269.00 321.82,260.84 321.82,277.16" fill="#006a66" fill-opacity="1" stroke="none" stroke-width="1"/>
+<line x1="153.00" y1="269.00" x2="320.00" y2="65.00" stroke="#006a66" stroke-width="3"/>
+<polygon points="245.22,156.34 240.77,174.67 228.14,164.33" fill="#006a66" fill-opacity="1" stroke="none" stroke-width="1"/>
+<rect x="195.00" y="15.00" width="250.00" height="101.00" fill="#cdece5" rx="12"/>
+<text x="320.00" y="52.00" fill="#152f46" font-size="22" font-weight="700" text-anchor="middle">Wind → Fire</text>
+<text x="320.00" y="86.00" fill="#006a66" font-size="23" font-weight="700" text-anchor="middle">A012</text>
+<rect x="362.00" y="219.00" width="250.00" height="101.00" fill="#e5edf4" rx="12"/>
+<text x="487.00" y="256.00" fill="#152f46" font-size="22" font-weight="700" text-anchor="middle">Fire → Lake</text>
+<text x="487.00" y="290.00" fill="#006a66" font-size="23" font-weight="700" text-anchor="middle">A031</text>
+<rect x="28.00" y="219.00" width="250.00" height="101.00" fill="#e5edf4" rx="12"/>
+<text x="153.00" y="256.00" fill="#152f46" font-size="22" font-weight="700" text-anchor="middle">Lake → Wind</text>
+<text x="153.00" y="290.00" fill="#006a66" font-size="23" font-weight="700" text-anchor="middle">A023</text>
+<text x="320.00" y="374.00" fill="#152f46" font-size="23" font-weight="700" text-anchor="middle">One fixed address  +  21 triples  =  64</text>
+</g>
+</svg>
