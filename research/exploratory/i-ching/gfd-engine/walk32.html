@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD · The octal walk</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ef;color:#143537;margin:0 auto;width:min(1100px,93%);font:16px/1.48 system-ui;padding:24px 0 50px}
+h1,h2{font:normal clamp(32px,4.4vw,54px)/1.05 Georgia;letter-spacing:-.03em;margin:20px 0 6px}
+h2{font-size:29px;margin:9px 0}p{max-width:85ch;margin:8px 0 15px}
+header,nav,.line{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header,small{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#066158}
+header{border-bottom:1px solid #acc5bb;padding-bottom:12px}nav{justify-content:flex-start;margin:16px 0}
+select,button{font:600 14px system-ui;padding:8px 12px;cursor:pointer;border-radius:20px;background:#fcfbf5;border:1px solid #679e96;color:#095951}
+button:hover,button.active,#play{color:white;background:#0b655e}
+main{display:grid;grid-template-columns:1fr 1.16fr;gap:18px}
+article,section{border-radius:16px;padding:22px;min-width:0;background:#e4eeea}
+article{background:#0c2b37;color:white}article small{color:#7adccc}
+#grid{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:6px auto 12px;max-width:385px}
+#grid div{display:grid;place-items:center;font-size:13px;aspect-ratio:1;border-radius:4px}
+.cell{background:#1d3e4a;color:#7596a2}.cell.hit{background:#54717a;color:white}.cell.pos{color:#123336;background:#80e1cc}.cell.neg{color:#2d241e;background:#f5bc71}
+.cell.current{outline:2px solid white;outline-offset:1px}
+#grid svg{width:60%;height:auto}
+article p,footer{font-size:14px;margin-bottom:3px}article p{color:#d5e3e6}
+#digit{font:600 15px monospace}input{width:100%;accent-color:#0b675e;margin:12px 0 6px}
+#counts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#counts div{padding:9px 0;border-top:1px solid #abc3bc}
+strong{display:block;font:normal 26px Georgia;color:#115e58}output,b{font-variant-numeric:tabular-nums}
+#panel{margin:18px 0;background:#fffdf8;border:1px solid #d4ded9}
+#panel .line{justify-content:flex-start}#panel b{font-size:18px}
+#plot{width:100%;height:180px;display:block;margin-top:15px}footer{color:#365356}
+@media(max-width:760px){main{grid-template-columns:1fr}article,section{padding:15px}nav{gap:6px}button,select{padding:7px 10px}}
+</style>
+<header>GFD · Study 32 <span>Octal π &nbsp; / &nbsp; 64 hexagrams</span></header>
+<h1>When has the field been read?</h1>
+<p>Start at trigram 3. Add one base-eight digit at a time, wrapping at eight. Each move selects a hexagram. Follow the 24 signed records that also label directions on the octahedron.</p>
+<nav><select id="route" aria-label="Digit order"><option value="pi">π in base 8</option><option value="reverse">Reversed digits</option><option value="shortest">64-step circuit</option></select>
+<button id="play">Play</button><button id="prev" aria-label="Previous step">−</button><button id="next" aria-label="Next step">+</button><span id="jumps"></span></nav>
+<main><article>
+<div class="line"><small>Start ↓ &nbsp; End →</small><output id="digit"></output></div>
+<div id="grid"></div>
+<p><span style="color:#80e1cc">■ Positive sign</span> &nbsp; <span style="color:#f5bc71">■ Negative sign</span> &nbsp; ■ Other visit</p>
+<p>Rows and columns run from 0 to 7. The outlined move is the current step. A repeated move keeps its original color.</p>
+</article>
+<section><div class="line"><small>Walk progress</small><b id="step"></b></div>
+<input id="slider" aria-label="Step" type="range" min="1" max="332" value="99">
+<h2 id="move"></h2><p id="address"></p>
+<div id="counts"></div><p id="event"></p>
+<small>Separate launch at this address</small>
+<p id="launch"></p>
+</section></main>
+<section id="panel"><small>Continuous A012 experiment</small>
+<h2>What a sequential scan misses</h2>
+<div class="line"><select id="read" aria-label="Field read"><option value="moving">Evolving field</option><option value="frozen">Frozen at t = 0.5</option></select>
+<b style="color:#096969" id="actual"></b><b style="color:#ac531d" id="memory"></b></div>
+<canvas id="plot" aria-label="True signed core current and reconstruction from the last sample on each bond"></canvas>
+<p id="note"></p>
+<button id="csv">Download this scan</button>
+</section>
+<footer>The engine advances by 0.01 model units per step. The walk only chooses which bond to read. Unseen bonds start at zero. Rank assumes a fixed divergence-free current. The corner coupling is experimental. The separate launch uses one real amplitude 0.75 at unit contact. This is a modern mathematical encoding of the I Ching.</footer>
+<script src="engine.js"></script><script src="closure29.js"></script><script src="surface30.js"></script><script src="observe30.js"></script><script src="core31.js"></script><script src="observe31.js"></script><script src="walk32.js"></script>
+<script id="data" type="application/json">{"digits": "11037552421026430215142306305056006701632112201116021051476307200202737246166116331045051202074616150023357371243154746472206154601260515574457424156477411526655524341105711026653546113637543364230413515143375532605777271333640153375573434153766552114772265647622021370454377144445031450754710554756040017456120543576026306644406607"}</script>
+<script src="walk32_view.js"></script></html>

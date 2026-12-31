@@ -1,0 +1,69 @@
+{
+  "order": 6,
+  "fixedLabels": 3,
+  "threeCycles": 6,
+  "antisymmetricSquared": 9,
+  "minRelativeError": 0.6546536707079771,
+  "sampleErrors": [
+    {
+      "time": 0.25,
+      "bestScalarRelativeError": 0.9719959367095237
+    },
+    {
+      "time": 0.5,
+      "bestScalarRelativeError": 0.9862111383717364
+    },
+    {
+      "time": 1.0,
+      "bestScalarRelativeError": 0.9885088341942364
+    },
+    {
+      "time": 2.0,
+      "bestScalarRelativeError": 0.9870719424196895
+    }
+  ],
+  "step": [
+    "110",
+    "101"
+  ],
+  "linearEnergyPerPower": [
+    -1,
+    3
+  ],
+  "amplitude": 0.75,
+  "energyGap": 2.25,
+  "engineChecks": [
+    {
+      "model": "native",
+      "g": 0,
+      "energies": [
+        -0.5625,
+        1.6875000000000002
+      ]
+    },
+    {
+      "model": "native",
+      "g": 1,
+      "energies": [
+        -0.5598551485173084,
+        1.6901448514826918
+      ]
+    },
+    {
+      "model": "corner",
+      "g": 0,
+      "energies": [
+        -0.5625,
+        1.6875000000000002
+      ]
+    },
+    {
+      "model": "corner",
+      "g": 1,
+      "energies": [
+        -0.5598551485173084,
+        1.6901448514826918
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1385 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD · Three sectors</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ef;color:#143537;margin:0 auto;width:min(1100px,93%);font:16px/1.48 system-ui;padding:24px 0 50px}
+h1,h2{font:normal clamp(32px,4.4vw,54px)/1.05 Georgia;letter-spacing:-.03em;margin:20px 0 6px}
+h2{font-size:29px;margin:9px 0}p{max-width:85ch;margin:8px 0 15px}
+header,nav,.line{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header,small{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#066158}
+header{border-bottom:1px solid #acc5bb;padding-bottom:12px}nav{justify-content:flex-start;margin:16px 0}
+select,button{font:600 14px system-ui;padding:8px 12px;cursor:pointer;border-radius:20px;background:#fcfbf5;border:1px solid #679e96;color:#095951}
+button:hover,button.active,#play{color:white;background:#0b655e}
+main{display:grid;grid-template-columns:1fr 1.16fr;gap:18px}
+article,section{border-radius:16px;padding:22px;min-width:0;background:#e4eeea}
+article{background:#0c2b37;color:white}article small{color:#7adccc}
+article p,footer{font-size:14px;margin-bottom:3px}article p{color:#d5e3e6}
+#digit{font:600 15px monospace}input{width:100%;accent-color:#0b675e;margin:12px 0 6px}
+#counts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#counts div{padding:9px 0;border-top:1px solid #abc3bc}
+strong{display:block;font:normal 26px Georgia;color:#115e58}output,b{font-variant-numeric:tabular-nums}
+#panel{margin:18px 0;background:#fffdf8;border:1px solid #d4ded9}
+#panel .line{justify-content:flex-start}#panel b{font-size:18px}
+#plot{width:100%;height:180px;display:block;margin-top:15px}footer{color:#365356}
+@media(max-width:760px){main{grid-template-columns:1fr}article,section{padding:15px}nav{gap:6px}button,select{padding:7px 10px}}
+nav label{display:block;flex:auto;min-width:0;font-size:13px;font-weight:600}select{display:block;width:100%;margin-top:4px}
+main{grid-template-columns:1fr 1.14fr}#phases{display:block;width:100%;max-height:283px}
+.tools{margin:16px 0}.tools input{flex:1;min-width:95px;margin:0}#play{min-width:76px}
+#plot{height:135px;cursor:crosshair}#bars{display:flex;height:12px;border-radius:8px;overflow:hidden;margin:8px 0 16px}
+#labels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#labels b{display:block;font-size:20px}
+#labels div{font-size:13px;font-weight:600}#counts strong{font-size:22px}
+table{width:100%;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}td,th{padding:7px;border-bottom:1px solid #dbe4e2}
+td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}.in{color:#066158}.out{color:#973a16}
+summary{cursor:pointer}canvas{touch-action:pan-y}
+@media(max-width:760px){main{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr}select{font-size:12px;padding:8px 3px}button{font-size:12px}.tools input{order:4;flex-basis:100%}#labels b{font-size:16px}#panel nav label:last-of-type{grid-column:span 2}}
+</style>
+<header><span>GFD · Study 34</span><span>22 + 21 + 21</span></header>
+<h1>Which phases sustain a vortex?</h1>
+<p>Set the phase step along one three-address orbit. The three pure launches put the same power on each tile. Compare their currents and the rates of two clocks on the TIME face.</p>
+<nav>
+<label>Preparation<select id="mode"><option value="plus">+120° rotation</option><option value="minus">−120° rotation</option><option value="zero">Equal phase</option><option value="dual">Equal 0 and + sectors</option><option value="single">First tile only</option></select></label>
+<label>Orbit<select id="tile"></select></label>
+<label>Core<select id="model"><option value="corner">Octahedron + corners</option><option value="oct">Octahedron</option><option value="lift">3+1 lift</option></select></label>
+<label>Core inputs<select id="mask"><option value="15">All faces</option><option value="1">TIME only</option><option value="14">Without TIME</option></select></label>
+<label>Contact<select id="g"><option value="1">Nonlinear</option><option value="0">Off</option></select></label>
+<label>Cells<select id="count"><option>1</option><option>5</option></select></label>
+</nav>
+<main><article>
+<small id="orbit"></small><h2 id="title"></h2>
+<svg id="phases" viewBox="0 0 390 280" aria-label="Phase arrows and currents on the positive-axis triangle"></svg>
+<p>White hands show phase on the three positive core axes. Gold arrows show the measured bond currents. A winding requires all three to exceed 10⁻⁸ in a consistent direction.</p>
+</article>
+<section>
+<small>Sector share of total power</small>
+<div id="labels"></div><div id="bars"></div>
+<small>TIME phase speed / vacuum speed</small>
+<canvas id="plot" aria-label="Reference and contact phase rates over eight model time units"></canvas>
+<div id="counts"><div>Reference<strong id="ref"></strong></div><div>Contact<strong id="rate"></strong></div><div>Core loop frames<strong id="hits"></strong></div><div>Chamber B share<strong id="b"></strong></div></div>
+<footer id="note"></footer>
+</section></main>
+<section id="near" hidden style="margin-top:14px"><small>Local core winding · frames out of 400</small><div id="neighbors" class="line"></div>
+<footer>A global rotation permutes three neighbors and leaves the center and port 0 fixed. Select Equal phase to see local loops with zero global rotating power.</footer></section>
+<div class="line tools"><button id="play">Play</button><button id="peak">Peak loop</button><input id="slider" aria-label="Time" type="range" min="0" max="400" value="50"><output id="now"></output><button id="csv">Save trace</button></div>
+<section id="panel">
+<small>Independent gravity test · recorded runs</small>
+<h2>Do neighboring probes respond alike?</h2>
+<p>These runs use A012 → A031 → A023, amplitude 0.75, all core inputs and nonlinear contacts. The table compares changes in inward wave acceleration relative to vacuum. The final column averages the two rotations and subtracts the equal-phase response.</p>
+<nav><label>Cluster<select id="size"><option>5</option><option>17</option></select></label>
+<label>Model time<select id="sample"><option>0.5</option><option>1</option><option>1.5</option><option selected>2</option></select></label>
+<label>Neighbor probes<select id="family"><option value="tile">Individual tiles</option><option value="phase">Three phase sectors</option></select></label></nav>
+<div class="scroll"><table><thead><tr><th>Probe</th><th>Equal phase</th><th>+120°</th><th>−120°</th><th>Rotation effect</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="verdict"></p>
+<footer>Values in bond lengths per model time squared. A negative value means less inward curvature relative to the comparison run. This measurement does not track a point mass.</footer>
+</section>
+<details><summary>How to read this experiment</summary>
+<p>The I Ching register has one fixed tile and 21 triples. Each triple contributes one amplitude per sector. The six core sites contribute two triples per cell. In a cluster the rotation also permutes cells. Look for power entering the negative sector when both 0 and + are present, then turn contact off.</p>
+<p>Loop frames count any of the eight core triangles in the central cell. The graphic isolates one triangle. The clock traces are instantaneous phase responses on two pairs of tiles with the same vacuum rate. The contact probe uses a nonlinear site. The reference avoids contacts. A common rescaling would move both by the same factor.</p>
+<p>The launch controls above the graph recompute single or five-cell dynamics. The independent table below uses archived tangent integrations with no imposed gravity term. Its controls affect only the table.</p>
+</details>
+<script>
+/* GFD Field Lab | independent browser and Node numerical kernel */
+const GFD = (() => {
+'use strict'
+const D=[0,1,2,3], S=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]]
+const times=(v,s)=>v.map(x=>x*s), plus=(a,b)=>a.map((x,i)=>x+b[i])
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0)
+const avg=vs=>times(vs.reduce(plus),1/vs.length)
+const tips=S.concat(S.map(x=>times(x,-1)))
+const axes=[[1,0,0],[0,1,0],[0,0,1]]
+const core=axes.concat(axes.map(x=>times(x,-1)))
+const loop=[4,6,3,9,8,11,1,14,12,13,2,7]
+const W=[[0,2,2,1],[2,0,2,1],[2,2,0,1],[1,1,1,6]]
+const val=(x,y,i)=>x[i]*x[i]+y[i]*y[i]
+function sign(w){
+  if(new Set(w).size!==4)return 0
+  let a=1
+  for(let i=0;i<4;i++)for(let j=0;j<i;j++)if(w[j]>w[i])a=-a
+  return a
+}
+// Child labels travel with the similarity, including the central inversion.
+function triangle(side,f,children){
+  const other=D.filter(i=>i!==f)
+  let t=other.map(i=>tips[side*4+i])
+  for(const k of children){
+    const center=avg(t)
+    t=t.map(p=>k===f ? plus(times(center,1.5),times(p,-.5)) : avg([p,t[other.indexOf(k)]]))
+    t=t.map(p=>p.map(x=>Math.round(4*x)/4))
+  }
+  return t
+}
+function topology(mode){
+  const nodes=[], edges=new Map(), pairs=[], ports=[[],[]]
+  function add(i,j,w){
+    if(i>j){const tmp=i;i=j;j=tmp}
+    let key=i*256+j
+    edges.set(key,(edges.get(key)||0)+w)
+  }
+  if(mode==='return'){
+    const links=[-.22111131923252178,-1.1230145733166992,-.4068205315359477]
+    ;[[0,0,0],...core,...tips].forEach((pos,i)=>{
+      nodes.push({pos,side:i<7?-1:i<11?0:1,kind:i===0?'Origin':i<7?'Core':'Corner',label:i===0?'O':i<7?['+X','+Y','+Z','−X','−Y','−Z'][i-1]:'AB'[i>=11?1:0]+((i-7)%4)})
+      add(i,i,i<7?1:i<11?0:2)
+      if(i)add(0,i,links[i<7?0:i<11?1:2])
+    })
+    core.forEach((p,i)=>{
+      core.forEach((q,j)=>{if(i<j&&!dot(p,q))add(1+i,1+j,-.5)})
+      tips.forEach((q,j)=>{if(dot(p,q)===1)add(1+i,7+j,-Math.sqrt(3)/2)})
+    })
+  }else{
+    const n=mode==='fine'?4:1, size=16*n, shared=new Map()
+    const parent=(s,f,c)=>Array.from({length:n},(_,u)=>s*size+f*4*n+c*n+u)
+    for(const side of [0,1])for(const f of D)for(const c of D){
+      if(n===4&&f===0) for(const u of D)if(c!==u)
+        pairs.push(D.filter(i=>i!==c&&i!==u).map(i=>parent(side,i,c)[u]))
+      for(let u=0;u<n;u++){
+        const tri=triangle(side,f,n===1?[c]:[c,u])
+        const i=nodes.length
+        nodes.push({tri,pos:avg(tri),side,f,c,u,kind:'Tile',label:'AB'[side]+' · '+f+c+(n===4?u:''),chi:n===4?sign([c,u,f^c^u,f]):0})
+        for(let j=0;j<3;j++){
+          const key=[tri[j].join(),tri[(j+1)%3].join()].sort().join('|')
+          if(!shared.has(key))shared.set(key,[])
+          for(const a of shared.get(key)){
+            if(Math.floor(i/n)===Math.floor(a/n)){
+              add(i,i,1);add(a,a,1);add(i,a,-1)
+            }else add(i,a,-Math.sqrt(n))
+          }
+          shared.get(key).push(i)
+        }
+        if(f===c)[1,...tips[4*(1-side)+f]].forEach((v,k)=>add(i,size*2+k,-v/Math.sqrt(n)))
+      }
+    }
+    for(const s of [0,1])for(const i of D){
+      ports[s][i]=D.filter(f=>f!==i).map(f=>parent(s,f,i))
+      ports[s][i].push(parent(1-s,i,i))
+    }
+    for(const k of D)nodes.push({side:-1,pos:[0,0,0],kind:'Origin',label:['O · scalar','O · X','O · Y','O · Z'][k]})
+  }
+  return {nodes,pairs,ports,edges:[...edges].map(([k,w])=>[k>>8,k%256,w]).filter(e=>e[2])}
+}
+// Develop the port into the plane S_i.p = 1. The physical hinge stays
+// fixed and the lateral apex S_i unfolds to -S_f. The other cell is
+// its central reflection after projecting away the bond displacement.
+function sectionBounds(node,i){
+  const vertices=node.tri.map(p=>{
+    const apex=(dot(S[i],p)-1)/2
+    return p.map((v,d)=>v-apex*(S[i][d]+S[node.f][d]))
+  })
+  // Barycentric coordinates in units of 1/12. All coordinates are exact.
+  return D.filter(j=>j!==i).map(j=>{
+    const q=vertices.map(p=>3*(1-dot(S[j],p)))
+    return [Math.min(...q),Math.max(...q)]
+  })
+}
+function overlap(a,b){
+  // The reflected section sends q to 8-q in the plane sum(q)=12.
+  // Inclusion-exclusion clips the lower-bounded simplex at its upper bounds.
+  let radius=12
+  const widths=[]
+  for(let d=0;d<3;d++){
+    const lo=Math.max(a[d][0],8-b[d][1]),hi=Math.min(a[d][1],8-b[d][0])
+    if(hi<=lo)return 0
+    widths.push(hi-lo)
+    radius-=lo
+  }
+  const [x,y,z]=widths,sq=t=>Math.max(t,0)**2
+  const area=sq(radius)-sq(radius-x)-sq(radius-y)-sq(radius-z)
+    +sq(radius-x-y)+sq(radius-x-z)+sq(radius-y-z)-sq(radius-x-y-z)
+  return area/(a[0][1]-a[0][0])**2
+}
+function cluster(count,port=0){
+  const sites=[[0,0,0]],bonds=[]
+  if(!D.includes(port))throw Error('Invalid port')
+  if(count>1)for(const i of count===2?[port]:D){
+    sites.push(S[i]); bonds.push([0,sites.length-1,i])
+  }
+  if(count===17)for(const i of D)for(const j of D)if(i!==j){
+    sites.push(plus(S[i],times(S[j],-1)))
+    bonds.push([sites.length-1,i+1,j])
+  }
+  return {sites,bonds}
+}
+function read64(x,y,off){
+  // Squared powers in nested means. Each parent holds its normalized sum.
+  let a=Array.from(x.slice(off,off+64)),b=Array.from(y.slice(off,off+64)),power=[]
+  for(let n=64;n>=1;n/=4){
+    power.unshift(dot(a,a)+dot(b,b))
+    if(n>1)for(const v of [a,b]){
+      for(let i=0;i<n/4;i++)v[i]=(v[4*i]+v[4*i+1]+v[4*i+2]+v[4*i+3])/2
+      v.length=n/4
+    }
+  }
+  return power.map((p,i)=>Math.max(0,p-(power[i-1]||0)))
+}
+function walsh(v,depth=Math.round(Math.log(v.length)/Math.log(4))){
+  if(![4,16,64].includes(v.length)||!Number.isInteger(depth)||depth<0||4**depth>v.length)throw Error('Invalid four-way register')
+  const a=Array.from(v)
+  for(let d=v.length/4;depth>0;depth--,d/=4)for(let j=0;j<a.length;j+=4*d)for(let k=j;k<j+d;k++){
+    const [r,s,t,u]=[a[k],a[k+d],a[k+2*d],a[k+3*d]]
+    a[k]=(r+s+t+u)/2;a[k+d]=(r+s-t-u)/2;a[k+2*d]=(r-s+t-u)/2;a[k+3*d]=(r-s-t+u)/2
+  }
+  return a
+}
+const defaults={mode:'fine',count:1,kappa:1,omega:0,g:0,seed:'pulse',bias:0,phase:0,interface:'resolved',port:0}
+// Isometry from four antipodal-pair amplitudes into the even dark sector.
+// Apply to real and imaginary parts separately. See FOLDED.md.
+function foldedLift(a){
+  const mean=(a[0]+a[1]+a[2]+a[3])/4
+  const v=a.map(x=>mean/Math.sqrt(48)+(x-mean)/8)
+  const z=new Float64Array(132)
+  for(const f of D)for(const c of D)for(const u of D){
+    const j=16*f+4*c+u
+    let value=2*sign([c,u,f^c^u,f])*v[c]
+    if(f===c)for(const t of D)value+=sign([f,u,t,f^u^t])*v[t]
+    z[j]=z[j+64]=value
+  }
+  return z
+}
+const preparations={
+  fine:['whirl','reverseWhirl','tile102','tile230','bbp','axis','helix','hidden','bridge','pulse','vortex','origin','beam','tile','transfer','opposite'],
+  coarse:['pulse','vortex','origin','beam','tile'],
+  return:['corner','core','origin','vortex']
+}
+// Fehlberg 7(8), 13 internal stages followed by the eighth-order weights.
+// Store only nonzero entries so stage assembly is a sequence of vector additions.
+const rk=[
+  [],[2/27],[1/36,1/12],[1/24,0,1/8],[5/12,0,-25/16,25/16],
+  [1/20,0,0,1/4,1/5],[-25/108,0,0,125/108,-65/27,125/54],
+  [31/300,0,0,0,61/225,-2/9,13/900],
+  [2,0,0,-53/6,704/45,-107/9,67/90,3],
+  [-91/108,0,0,23/108,-976/135,311/54,-19/60,17/6,-1/12],
+  [2383/4100,0,0,-341/164,4496/1025,-301/82,2133/4100,45/82,45/164,18/41],
+  [3/205,0,0,0,0,-6/41,-3/205,-3/41,3/41,6/41],
+  [-1777/4100,0,0,-341/164,4496/1025,-289/82,2193/4100,51/82,33/164,12/41,0,1],
+  [0,0,0,0,0,34/105,9/35,9/35,9/280,9/280,0,41/840,41/840]
+].map(row=>row.flatMap((v,i)=>v?[[i,v]]:[]))
+// Project a threefold phase seed to the triplet near 1.414 by shifted inverse iteration.
+let vortexCache
+function vortexPair(){
+  if(vortexCache)return vortexCache
+  const e=new Engine({seed:'origin'}),hand=1
+  const n=132
+  if(e.stride!==n)throw Error('Resolved cell required')
+  const a=Array.from({length:n},(_,i)=>Float64Array.from({length:n},(_,j)=>e.weight(i,j)-(i===j?1.414:0)))
+  const order=Array.from({length:n},(_,i)=>i)
+  for(let j=0;j<n;j++){
+    let p=j
+    for(let i=j+1;i<n;i++)if(Math.abs(a[i][j])>Math.abs(a[p][j]))p=i
+    if(Math.abs(a[p][j])<1e-12)throw Error('Singular shift')
+    ;[a[p],a[j]]=[a[j],a[p]]
+    ;[order[p],order[j]]=[order[j],order[p]]
+    for(let i=j+1;i<n;i++){
+      const f=a[i][j]/=a[j][j]
+      for(let k=j+1;k<n;k++)a[i][k]-=f*a[j][k]
+    }
+  }
+  function solve(q){
+    const r=order.map(i=>q[i])
+    for(let i=0;i<n;i++)for(let j=0;j<i;j++)r[i]-=a[i][j]*r[j]
+    for(let i=n-1;i>=0;i--){
+      for(let j=i+1;j<n;j++)r[i]-=a[i][j]*r[j]
+      r[i]/=a[i][i]
+    }
+    return r
+  }
+  let x=Array(n).fill(0),y=x.slice()
+  x[68]=1;x[72]=x[76]=-.5;y[72]=Math.sqrt(3)*hand/2;y[76]=-y[72]
+  for(let k=0;k<8;k++){
+    x=solve(x);y=solve(y)
+    const norm=Math.hypot(...x,...y)
+    x=x.map(v=>v/norm);y=y.map(v=>v/norm)
+  }
+  return vortexCache={x,y}
+}
+class Engine{
+  constructor(o={}){
+    if(!o||typeof o!=='object'||Array.isArray(o)||Object.keys(o).some(k=>!Object.hasOwn(defaults,k)))throw Error('Invalid configuration')
+    const c=this.config={...defaults,...o}
+    if(c.mode==='return'&&!Object.hasOwn(o,'seed'))c.seed='corner'
+    if(!['fine','coarse','return'].includes(c.mode)||![1,2,5,17].includes(c.count))throw Error('Unknown geometry')
+    if(!preparations[c.mode].includes(c.seed)||['hidden','bbp','whirl','reverseWhirl','tile102','tile230'].includes(c.seed)&&(c.bias||c.phase)||c.seed==='bridge'&&(c.count!==2||c.bias||c.phase))throw Error('Incompatible initial state')
+    for(const [key,min,max] of [['g',0,2],['omega',0,3],['kappa',0,3],['bias',-.5,.5],['phase',-180,180]])
+      if(!Number.isFinite(c[key])||c[key]<min||c[key]>max)throw Error('Invalid '+key)
+    if(!['resolved','uniform'].includes(c.interface))throw Error('Invalid interface')
+    if(c.mode==='return')c.count=1
+    if(c.mode!=='fine')c.interface='uniform'
+    if(c.mode!=='fine')c.omega=c.g=0
+    this.local=topology(c.mode)
+    this.stride=this.local.nodes.length
+    this.cells=cluster(c.count,c.port)
+    this.length=this.stride*c.count
+    this.pairs=[]
+    this.x=new Float64Array(this.length);this.y=new Float64Array(this.length)
+    this.time=0
+    this.build()
+    this.prepare()
+    this.reference=this.measure()
+    if(!Number.isFinite(this.reference.energy))throw Error('Preparation exceeds capacity')
+    this.initial=this.snapshot()
+  }
+  // Positive overlap before multiplication by -kappa. Rows and columns
+  // follow local.ports[0][i].flat() and local.ports[1][i].flat().
+  portWeights(i=this.config.port){
+    if(!D.includes(i)||this.config.mode==='return')throw Error('Invalid port')
+    const {nodes,ports}=this.local
+    if(this.config.mode==='coarse')return W.map(row=>row.map(w=>w/9))
+    if(this.config.interface==='uniform')return W.flatMap(row=>D.map(()=>row.flatMap(w=>D.map(()=>w/36))))
+    const section=ports[0][i].flat().map(k=>sectionBounds(nodes[k],i))
+    return section.map(a=>section.map(b=>overlap(a,b)))
+  }
+  build(){
+    const {config:c,local:L,stride:n,length:m}=this
+    const rows=Array.from({length:m},()=>new Map())
+    function add(i,j,v){
+      rows[i].set(j,(rows[i].get(j)||0)+v)
+      if(i!==j)rows[j].set(i,(rows[j].get(i)||0)+v)
+    }
+    for(let t=0;t<m;t+=n){
+      for(const [i,j,v] of L.edges)add(t+i,t+j,v)
+      for(const [i,j] of L.pairs)this.pairs.push([t+i,t+j])
+      if(c.omega)for(let i=0;i<128;i++)for(let j=i;j<(i|15)+1;j++)
+        add(t+i,t+j,c.omega*((i===j?2:0)-1/16-((i>>2)===(j>>2)?.25:0)))
+    }
+    this.interfaces=[]
+    const kernels=[]
+    for(const [a,b,i] of this.cells.bonds){
+      const links=[],weights=kernels[i]??=this.portWeights(i)
+      const p=L.ports[0][i].flat(),q=L.ports[1][i].flat()
+      for(let j=0;j<p.length;j++)for(let k=0;k<q.length;k++)if(weights[j][k]){
+        const x=a*n+p[j],y=b*n+q[k],v=-c.kappa*weights[j][k]
+        add(x,y,v);links.push([x,y,v])
+      }
+      this.interfaces.push(links)
+    }
+    const index=[],value=[],ptr=[0]
+    this.maxRow=0
+    for(const row of rows){
+      let total=0
+      for(const [j,v] of row)if(v){index.push(j);value.push(v);total+=Math.abs(v)}
+      this.maxRow=Math.max(this.maxRow,total);ptr.push(index.length)
+    }
+    this.H={ptr:Int32Array.from(ptr),j:Int32Array.from(index),v:Float64Array.from(value)}
+    this.scratch=Array.from({length:6},()=>new Float64Array(m))
+  }
+  prepare(){
+    const {x,y,config:c}=this
+    if(c.mode==='return'){
+      if(c.seed==='vortex')for(let i=0;i<4;i++){x[7+i]=S[i][0]/Math.sqrt(8);y[7+i]=S[i][1]/Math.sqrt(8)}
+      else if(c.seed==='core')x[1]=1
+      else if(c.seed==='origin')x[0]=1
+      else x[7]=1
+      return
+    }
+    const w=c.mode==='fine'?64:16,n=w/16
+    if(c.seed==='whirl'||c.seed==='reverseWhirl'){
+      const v=vortexPair()
+      x.set(v.x);y.set(c.seed==='whirl'?v.y:v.y.map(q=>-q))
+    }else if(c.seed==='tile102')x[116]=1
+    else if(c.seed==='tile230')x[91]=1
+    else if(c.seed==='axis'||c.seed==='helix'){
+      if(c.seed==='axis')x.set(foldedLift([1,0,0,0]))
+      else{
+        x.set(foldedLift([0,1,-.5,-.5].map(t=>t/Math.sqrt(3))))
+        y.set(foldedLift([0,0,.5,-.5]))
+      }
+      for(let i=0;i<128;i++){
+        const {f,c:j,side}=this.local.nodes[i]
+        if(f!==0)continue
+        const p=c.phase*Math.PI/180,re=x[i]+(side&&j===0?c.bias:0),im=y[i]
+        x[i]=Math.cos(p)*re-Math.sin(p)*im
+        y[i]=Math.sin(p)*re+Math.cos(p)*im
+      }
+    }else if(c.seed==='hidden'){
+      const p=hiddenPair(),scale=Math.sqrt(dot(p.x,p.x)+dot(p.y,p.y))
+      x.set(p.x.map(a=>a/scale));y.set(p.y.map(a=>a/scale))
+    }else if(c.seed==='bridge'){
+      // Unit-norm difference of the centre and one corner on the outgoing base.
+      const base=this.local.ports[0][c.port][3]
+      x[base[c.port]]=Math.SQRT1_2
+      x[base[c.port^1]]=-Math.SQRT1_2
+    }else if(c.seed==='origin')x[w*2]=1
+    else if(c.seed==='beam'){x.set([.5,.5,.5,.5],2*w)}
+    else for(let i=0;i<2*w;i++){
+      const {side,f,c:j,u,chi}=this.local.nodes[i]
+      let re=0,im=0
+      if(c.seed==='pulse')re=side*[0,1,0,-1][f^j]/Math.sqrt(n)
+      if(c.seed==='vortex'&&side&&j!==f){
+        const t=D.filter(k=>k!==j).indexOf(f)*2*Math.PI/3
+        re=Math.cos(t)/Math.sqrt(3*n);im=Math.sin(t)/Math.sqrt(3*n)
+      }
+      // Prepared 1, 5 and 2 eigenmodes. The evolution and current operator are unchanged.
+      if(c.seed==='bbp'){
+        re=side?0:2*chi/Math.sqrt(48*18)
+        if(f===j)im=(side?4:-4)*(u===f?3:1)/Math.sqrt(96*18)
+      }
+      if(c.seed==='transfer'&&side)re=.5*chi
+      if(c.seed==='opposite')re=(side?-1:1)*.5*chi
+      if(c.seed==='tile'&&i===w+Math.floor(w/16)*1+(n===4?2:0))re=.75
+      if(side&&f===0&&j===0)re+=c.bias
+      let p=f===0?c.phase*Math.PI/180:0
+      x[i]=Math.cos(p)*re-Math.sin(p)*im
+      y[i]=Math.sin(p)*re+Math.cos(p)*im
+    }
+    if(!dot(x,x)&&!dot(y,y))throw Error('Select a compatible preparation')
+  }
+  multiply(a,b,r,s){
+    const {ptr,j,v}=this.H
+    for(let i=0;i<this.length;i++){
+      let p=0,q=0
+      for(let k=ptr[i];k<ptr[i+1];k++){p+=v[k]*a[j[k]];q+=v[k]*b[j[k]]}
+      r[i]=p;s[i]=q
+    }
+  }
+  // Evaluate the degree 17 exponential by Horner recurrence.
+  linear(dt){
+    const {x,y}=this
+    let [a,b,r,s]=this.scratch
+    a.set(x);b.set(y)
+    for(let k=17;k>=1;k--){
+      this.multiply(a,b,r,s)
+      const f=dt/k
+      for(let i=0;i<x.length;i++){
+        const v=r[i]
+        r[i]=x[i]+f*s[i];s[i]=y[i]-f*v
+      }
+      const p=a,q=b
+      a=r;b=s;r=p;s=q
+    }
+    x.set(a);y.set(b)
+  }
+  pairKick(dt){
+    if(!this.config.g)return
+    const {x,y}=this
+    for(const [i,j] of this.pairs){
+      let r=Math.sqrt((val(x,y,i)+val(x,y,j))/2)
+      if(r>=1)throw Error('Capacity reached. Reduce the initial amplitude.')
+      const angle=this.config.g*dt*r/(1-r),a=Math.cos(angle),b=Math.sin(angle)
+      for(const k of [i,j]){const prev=x[k];x[k]=a*prev+b*y[k];y[k]=a*y[k]-b*prev}
+    }
+  }
+  // Reject a trial before evaluating a singular force. Only accepted
+  // high-order endpoints are copied to x,y. No norm or energy projection.
+  trial(h,tol2){
+    const {x,y,kx,ky,pairs,length:n}=this
+    const [a,b]=this.scratch
+    for(let k=0;k<=13;k++){
+      a.set(x);b.set(y)
+      for(const [j,w] of rk[k]){
+        const u=kx[j],v=ky[j],f=h*w
+        for(let i=0;i<n;i++){a[i]+=f*u[i];b[i]+=f*v[i]}
+      }
+      const r=kx[k],s=ky[k]
+      if(k<13){
+        this.multiply(b,a,r,s)
+        for(let i=0;i<n;i++)s[i]=-s[i]
+      }
+      for(let p=0;p<pairs.length;p++){
+        const i=pairs[p][0],j=pairs[p][1]
+        const rho=Math.sqrt((val(a,b,i)+val(a,b,j))/2)
+        if(!(rho<1))return Infinity
+        const f=this.config.g*rho/(1-rho)
+        if(Math.abs(h)*f>.6)return Infinity
+        if(k<13){
+          r[i]+=f*b[i];r[j]+=f*b[j]
+          s[i]-=f*a[i];s[j]-=f*a[j]
+        }
+      }
+    }
+    let err=0
+    for(let i=0;i<n;i++){
+      const dx=kx[0][i]+kx[10][i]-kx[11][i]-kx[12][i]
+      const dy=ky[0][i]+ky[10][i]-ky[11][i]-ky[12][i]
+      err+=dx*dx+dy*dy
+    }
+    const ratio=err*(h*41/840)**2/tol2
+    if(ratio<=1){x.set(a);y.set(b)}
+    return ratio
+  }
+  step(dt){
+    if(!Number.isFinite(dt)||Math.abs(dt)>1000||!Number.isFinite(this.time+dt)||(dt&&this.time+dt===this.time))throw Error('Invalid duration')
+    if(!dt)return
+    const {x,y,length:n}=this
+    if(!this.config.g){
+      const steps=Math.ceil(Math.abs(dt)*this.maxRow/.8)
+      for(let i=0;i<steps;i++)this.linear(dt/steps)
+    }else{
+      if(!this.kx){
+        this.kx=Array.from({length:13},()=>new Float64Array(n))
+        this.ky=Array.from({length:13},()=>new Float64Array(n))
+      }
+      const [,,,,bx,by]=this.scratch
+      bx.set(x);by.set(y)
+      const tol2=Math.max(Number.MIN_VALUE,(dot(x,x)+dot(y,y))*(2e-13)**2)
+      const cap=Math.min(.8/this.maxRow,1/120)
+      let left=Math.abs(dt),h=Math.min(left,cap),budget=Math.ceil(512+left*1200)
+      try{
+        while(left>0){
+          if(--budget<0||left-h===left)throw Error('Capacity or accuracy limit. Reduce the initial amplitude.')
+          const ratio=this.trial(Math.sign(dt)*h,tol2)
+          if(ratio<=1)left-=h
+          const scale=Number.isFinite(ratio)?Math.max(.2,.9*ratio**(-1/16)):.25
+          h=Math.min(left,cap,h*Math.min(3,scale))
+        }
+      }catch(e){x.set(bx);y.set(by);throw e}
+    }
+    this.time+=dt
+  }
+  weight(i,l){
+    const {ptr,j,v}=this.H
+    for(let k=ptr[i];k<ptr[i+1];k++)if(j[k]===l)return v[k]
+    return 0
+  }
+  current(i,j,w=this.weight(i,j)){return -2*w*(this.x[i]*this.y[j]-this.y[i]*this.x[j])}
+  ring(cell,side,face){
+    if(this.stride!==132&&this.stride!==134)return null
+    const offset=cell*this.stride+side*64,mask=face*21
+    return loop.reduce((s,k,i)=>s+this.current(offset+(k^mask),offset+(loop[(i+1)%12]^mask)),0)
+  }
+  measure(){
+    const {x,y,stride:n}=this
+    const [a,b]=this.scratch
+    this.multiply(x,y,a,b)
+    let energy=dot(x,a)+dot(y,b),maxR=0,signed=0
+    const power=[0,0,0],cells=this.cells.sites.map(()=>0)
+    for(let start=0;start<x.length;start+=n){
+      const sr=[0,0],si=[0,0]
+      for(let j=0;j<n;j++){
+        const {side,chi}=this.local.nodes[j],k=start+j,v=val(x,y,k)
+        cells[start/n]+=v
+        power[side<0?2:side]+=v
+        if(chi){sr[side]+=chi*x[k];si[side]+=chi*y[k]}
+      }
+      signed+=(dot(sr,sr)+dot(si,si))/24
+    }
+    for(const [i,j] of this.pairs){
+      let r=Math.sqrt((val(x,y,i)+val(x,y,j))/2)
+      maxR=Math.max(maxR,r)
+      if(this.config.g){
+        const barrier=r<.001?r**3*(1/3+r*(1/4+r*(1/5+r*(1/6+r/7)))):-Math.log1p(-r)-r-r*r/2
+        energy+=4*this.config.g*barrier
+      }
+    }
+    const flux=this.interfaces.map(links=>links.reduce((t,[i,j,w])=>t+this.current(i,j,w),0))
+    return {time:this.time,norm:power[0]+power[1]+power[2],energy,power,cells,flux,maxR,signed}
+  }
+  snapshot(){return {version:2,config:{...this.config},time:this.time,x:Array.from(this.x),y:Array.from(this.y)}}
+  static from(data){
+    if(!data||![1,2].includes(data.version)||!data.config||typeof data.config!=='object'||Array.isArray(data.config)||!Number.isFinite(data.time)||data.time+.01===data.time)throw Error('Unrecognized snapshot')
+    const c={...data.config}
+    if(data.version===1){
+      c.interface='uniform';c.port=0
+      if(c.mode==='return'&&c.seed==='pulse')c.seed='corner'
+    }else if(!Object.hasOwn(c,'interface')||!Object.hasOwn(c,'port'))throw Error('Missing interface or port')
+    const e=new Engine(c)
+    for(const k of ['x','y']){
+      if(!Array.isArray(data[k])||data[k].length!==e.length)throw Error('Invalid state vector')
+      for(const a of data[k])if(!Number.isFinite(a)||Math.abs(a)>=1e4)throw Error('Invalid state vector')
+      e[k].set(data[k])
+    }
+    e.time=data.time;e.reference=e.measure()
+    if(!e.reference.norm||!Number.isFinite(e.reference.energy))throw Error('State outside model domain')
+    e.initial=e.snapshot()
+    return e
+  }
+}
+  // Compute the entire eigenspace. No current or target vector enters elimination.
+  function basis5(){
+    const e=new Engine(),n=e.length
+    const a=Array.from({length:n},(_,i)=>Float64Array.from({length:n},(_,j)=>e.weight(i,j)-(i===j?5:0)))
+    const pivots=[],free=[]
+    for(let j=0;j<n;j++){
+      const r=pivots.length
+      let best=r
+      for(let i=r+1;i<n;i++)if(Math.abs(a[i][j])>Math.abs(a[best][j]))best=i
+      if(Math.abs(a[best][j])<1e-9){free.push(j);continue}
+      const row=a[best],pivot=row[j]
+      a[best]=a[r];a[r]=row
+      for(let k=j;k<n;k++)row[k]/=pivot
+      for(let i=0;i<n;i++)if(i!==r){
+        const f=a[i][j]
+        for(let k=j;k<n;k++)a[i][k]-=f*row[k]
+      }
+      pivots.push(j)
+    }
+    if(free.length!==6)throw Error('Unexpected eigenspace dimension')
+    const basis=[]
+    for(const j of free){
+      const u=new Float64Array(n)
+      u[j]=1
+      pivots.forEach((col,i)=>u[col]=-a[i][j])
+      for(const v of basis){
+        const d=dot(v,u)
+        for(let i=0;i<n;i++)u[i]-=d*v[i]
+      }
+      const scale=Math.sqrt(dot(u,u))
+      basis.push(u.map(x=>x/scale))
+    }
+    return basis
+  }
+  function hiddenPair(){
+    const v=basis5()
+    const column=j=>Float64Array.from({length:132},(_,i)=>v.reduce((s,u)=>s+u[i]*u[j],0))
+    return {x:column(70),y:column(67)} // B012 and B003
+  }
+return {Engine,foldedLift,basis5,hiddenPair,D,S,tips,core,triangle,topology,cluster,read64,walsh,plus,times,avg,dot,val,loop}
+})()
+if(typeof module!=='undefined')module.exports=GFD
+
+</script><script>
+// Relative equilibria of the full engine. No evolution or rescaling is applied here.
+const Closure29=(()=>{
+  'use strict'
+  const node=typeof module!=='undefined',{Engine,S}=node?require('./engine'):GFD
+  function inspect(e){
+    const {x,y,length:n}=e,a=new Float64Array(n),b=new Float64Array(n)
+    e.multiply(x,y,a,b)
+    let q=0,inner=0,imag=0,peak=0
+    for(const [i,j] of e.pairs){
+      const r=Math.hypot(x[i],y[i],x[j],y[j])/Math.SQRT2
+      peak=Math.max(peak,r)
+      if(!e.config.g)continue
+      if(r>=1)throw Error('Outside contact capacity')
+      const f=e.config.g*r/(1-r)
+      for(const l of [i,j]){a[l]+=f*x[l];b[l]+=f*y[l]}
+    }
+    for(let i=0;i<n;i++){
+      q+=x[i]*x[i]+y[i]*y[i]
+      inner+=x[i]*a[i]+y[i]*b[i]
+      imag+=x[i]*b[i]-y[i]*a[i]
+    }
+    if(!(q>0&&Number.isFinite(q)))throw Error('Need a nonzero finite field')
+    const mu=inner/q
+    let balance=0,phase=0,empty=0,defect=0
+    const local=[]
+    for(let i=0;i<n;i++){
+      const u=a[i]-mu*x[i],v=b[i]-mu*y[i],r=Math.hypot(x[i],y[i])
+      a[i]=u;b[i]=v
+      const s=(u*u+v*v)/q
+      local.push(s)
+      defect+=s
+      if(r){
+        balance+=((x[i]*v-y[i]*u)/r)**2/q
+        phase+=((x[i]*u+y[i]*v)/r)**2/q
+      }else empty+=s
+    }
+    if(!Number.isFinite(defect))throw Error('Non-finite closure residual')
+    const grades=[132,134].includes(e.stride)?tree(a,b,q,e.stride):null
+    return {grades,mu,q,peak,speed:Math.sqrt(defect),balance,phase,empty,defect,local,drift:2*imag/q}
+  }
+  // Sine of the angle between two complex lines, evaluated by projection.
+  function distance(e,p){
+    if(p.x.length!==e.length||p.y.length!==e.length)throw Error('Incompatible fields')
+    let r=0,i=0,q=0,n=0,w=0
+    for(let j=0;j<e.length;j++){
+      const a=p.x[j],b=p.y[j],x=e.x[j],y=e.y[j]
+      r+=a*x+b*y;i+=a*y-b*x
+      q+=a*a+b*b;n+=x*x+y*y
+    }
+    if(!(q*n>0))throw Error('Undefined zero ray')
+    r/=q;i/=q
+    for(let j=0;j<e.length;j++){
+      w+=(e.x[j]-p.x[j]*r+p.y[j]*i)**2+(e.y[j]-p.x[j]*i-p.y[j]*r)**2
+    }
+    return Math.sqrt(w/n)
+  }
+  function signed(g=0,left=.125,right=.125){
+    const e=new Engine({seed:'origin',g})
+    e.x.fill(0)
+    for(let i=0;i<128;i++)e.x[i]=(i<64?left:right)*e.local.nodes[i].chi
+    return e
+  }
+  // Apply the same orthogonal four-face read at every internal node.
+  function tree(x,y,q,stride=132){
+    const out=[0,0,0,0,0]
+    function visit(off,n,depth){
+      if(n===1)return [x[off],y[off]]
+      const kids=S.map((_,j)=>visit(off+j*n/4,n/4,depth+1))
+      const mean=[0,0]
+      for(let k=0;k<2;k++){
+        mean[k]=kids.reduce((s,v)=>s+v[k],0)/2
+        for(let a=0;a<3;a++){
+          const d=kids.reduce((s,v,j)=>s+v[k]*S[j][a],0)/2
+          out[depth+1]+=d*d/q
+        }
+      }
+      return mean
+    }
+    for(let i=0;i<x.length;i+=stride){
+      for(const j of [i,i+64]){
+        const [u,v]=visit(j,64,0)
+        out[0]+=(u*u+v*v)/q
+      }
+      for(let j=i+128;j<i+stride;j++)out[4]+=(x[j]**2+y[j]**2)/q
+    }
+    return out
+  }
+  // Equal power in two disjoint sectors. The base pattern avoids every contact.
+  function mixed(a=.25,g=1,phase=0){
+    const e=signed(g,a,a)
+    for(let i=0;i<128;i++){
+      const {f,c,u,side}=e.local.nodes[i]
+      if(f===c){
+        const v=(side?-1:1)*a*(f===u?3:1)/Math.SQRT2
+        e.x[i]=v*Math.cos(phase);e.y[i]=v*Math.sin(phase)
+      }
+    }
+    return e
+  }
+  const a0=(155-Math.sqrt(9913))/126
+  function linked(ratio=9/8,kappa=1){
+    const mass=node?require('./mass'):Mass
+    const e=mass.periodic('resolved',kappa,1)
+    const a=a0*Math.sqrt((1+(9/8)**2)/(1+ratio**2))
+    e.x.fill(0);e.y.fill(0)
+    for(let j=0;j<2;j++)for(let i=0;i<128;i++){
+      const {side,chi}=e.local.nodes[i]
+      e.x[132*j+i]=a*chi*(side===j?1:ratio)
+    }
+    return e
+  }
+  return {inspect,distance,signed,tree,mixed,linked}
+})()
+if(typeof module!=='undefined')module.exports=Closure29
+
+</script><script>
+const Surface30=(()=>{
+const {dot}=typeof module==='undefined'?GFD:require('./engine')
+const minus = (p,q) => p.map((x,i)=>x-q[i])
+const cross = ([a,b,c],[x,y,z]) => [b*z-c*y,c*x-a*z,a*y-b*x]
+function loops(e){
+  // One dual polygon per vertex of each triangulated closed surface.
+  const rings=[]
+  for(let s=0;s<2;s++){
+    const stars=new Map()
+    for(let i=64*s;i<64*(s+1);i++)for(const p of e.local.nodes[i].tri){
+      if(!stars.has(p.join()))stars.set(p.join(),{p,tiles:[]})
+      stars.get(p.join()).tiles.push(i)
+    }
+    for(const {p,tiles} of stars.values()){
+      const ids=[tiles[0]]
+      const v=i=>minus(e.local.nodes[i].pos,p)
+      while(ids.length<=tiles.length){
+        const i=ids.at(-1)
+        const next=tiles.filter(j=>e.weight(i,j)<0 && dot(p,cross(v(i),v(j)))>0)
+        if(next.length!==1)throw Error("Invalid polygon")
+        if(next[0]===ids[0])break
+        ids.push(next[0])
+      }
+      if(ids.length!==tiles.length)throw Error("Invalid polygon")
+      if(new Set(ids).size!==ids.length)throw Error("Invalid polygon")
+      rings.push({side:'AB'[s],p,ids})
+    }
+  }
+  if(rings.length!==68)throw Error("Invalid polygon")
+  return rings
+}
+
+function measure(e,{ids}){
+  const {x,y}=e
+  const j=ids.map((i,k)=>e.current(i,ids[(k+1)%ids.length]))
+  const phases=ids.map((i,k)=>{
+    const l=ids[(k+1)%ids.length]
+    return Math.atan2(x[i]*y[l]-y[i]*x[l],x[i]*x[l]+y[i]*y[l])
+  })
+  const minPower=Math.min(...ids.map(i=>x[i]**2+y[i]**2))
+  const cut=Math.PI-Math.max(...phases.map(Math.abs))
+  const sum=v=>v.reduce((a,b)=>a+b,0)
+  const winding=minPower>1e-9 && cut>1e-7 ? Math.round(sum(phases)/(2*Math.PI)) : null
+  const through=Math.max(0,Math.min(...j),-Math.max(...j))
+  return {circulation:sum(j),winding,through,minPower,cut,j}
+}
+return {loops,measure}
+})()
+if(typeof module!=='undefined')module.exports=Surface30
+
+</script><script>
+const Observe30=(()=>{
+  'use strict'
+  const node=typeof module!=='undefined'
+  const {Engine,S,val}=node?require('./engine'):GFD
+  const closure=node?require('./closure29'):Closure29
+  const surface=node?require('./surface30'):Surface30
+  const cache=new WeakMap()
+  function launch(seed='base',count=1,g=1){
+    const tile=Number.isInteger(seed)
+    if(tile&&(seed<0||seed>127))throw Error('Invalid tile')
+    const fixed=seed==='base'||seed==='off'
+    const e=new Engine({seed:tile||fixed?'tile':seed,count,g})
+    if(tile||fixed){
+      e.x.fill(0);e.y.fill(0)
+      if(tile)e.x[seed]=.75
+      else e.x[seed==='off'?1:0]=Math.sqrt(6)
+      e.reference=e.measure();e.initial=e.snapshot()
+    }
+    return e
+  }
+  const spin=(x,y)=>[0,1,2].map(i=>{
+    const a=(i+1)%3,b=(i+2)%3
+    return 2*(x[a]*y[b]-x[b]*y[a])
+  })
+  function quartet(e,k){
+    const v=a=>[0,1,2].map(d=>(S[0][d]*a[k]+S[1][d]*a[k+1]+S[2][d]*a[k+2]+S[3][d]*a[k+3])/2)
+    return spin(v(e.x),v(e.y))
+  }
+  function read(e,projection){
+    if((e.stride!==132&&!(e.stride===134&&projection))||e.config.omega)throw Error('Use resolved cells with zero depth penalty')
+    const {x,y}=e,m=e.measure(),r=closure.inspect(e)
+    if(!cache.has(e))cache.set(e,surface.loops(e))
+    let positive=0,negative=0,focus
+    for(const poly of cache.get(e)){
+      const a=surface.measure(e,poly)
+      if(a.through>1e-8&&a.winding!==null){
+        if(a.winding>0)positive++
+        if(a.winding<0)negative++
+      }
+      if(poly.side==='A'&&poly.p.join()==='-1,-0.5,0.5')focus=a
+    }
+    const flows=[0,0],time=[0,0]
+    for(let j=128;j<e.stride;j++){
+      for(let k=e.H.ptr[j];k<e.H.ptr[j+1];k++){
+        const i=e.H.j[k],n=e.local.nodes[i]
+        if(!n||n.side<0)continue
+        const current=e.current(i,j,e.H.v[k])
+        flows[n.side]+=current
+        if(n.f===0)time[n.side]+=current
+      }
+    }
+    const [ox,oy]=projection||[x.slice(128,132),y.slice(128,132)]
+    const origin=spin(ox.slice(1),oy.slice(1))
+    const scalar=val(ox,oy,0),vector=[1,2,3].reduce((s,j)=>s+val(ox,oy,j),0)
+    let pol=0,polTime=0
+    for(let i=0;i<128;i+=4){
+      const a=Math.hypot(...quartet(e,i))
+      pol+=a
+      if(i%64<16)polTime+=a
+    }
+    return {t:e.time,power:m.norm,energy:m.energy,shapeSpeed:r.speed,polarization:pol,timePolarization:polTime,
+      positive,negative,winding:focus.winding,minFlow:focus.through,loopA:e.ring(0,0,0),loopB:e.ring(0,1,0),
+      AtoOrigin:flows[0],OriginToB:-flows[1],timeAtoOrigin:time[0],originToTimeB:-time[1],scalar,vector,
+      originSpin:Math.hypot(...origin),originX:origin[0],originY:origin[1],originZ:origin[2],outside:m.norm-m.cells[0]}
+  }
+  function* watch(e,steps=400,dt=.025){
+    if(!Number.isSafeInteger(steps)||steps<0||!Number.isFinite(dt)||dt<=0)throw Error('Invalid sampling window')
+    yield read(e)
+    for(let j=0;j<steps;j++){e.step(dt);yield read(e)}
+  }
+  return {launch,read,watch,spin,quartet}
+})()
+if(typeof module!=='undefined'){
+  module.exports=Observe30
+  if(require.main===module){
+    const [arg='base',steps='400',dt='.025',count='1',g='1']=process.argv.slice(2)
+    const e=Observe30.launch(/^\d+$/.test(arg)?Number(arg):arg,+count,+g)
+    for(const row of Observe30.watch(e,+steps,+dt)){
+      if(row.t===0)console.log(Object.keys(row).join(','))
+      console.log(Object.values(row).join(','))
+    }
+  }
+}
+
+</script><script>
+const Core31=(()=>{
+  'use strict'
+  const node=typeof module!=='undefined'
+  const {Engine,core,dot}=node?require('./engine'):GFD
+  const obs=node?require('./observe30'):Observe30
+  const U=core.map(p=>[1/Math.sqrt(6),...p.map(x=>x/Math.SQRT2)])
+  const Q=U.map((r,i)=>U.map((s,j)=>(i===j?1:0)-dot(r,s)))
+  const models=['native','lift','oct','corner']
+  function topology(local,model){
+    const nodes=local.nodes.slice(0,128).concat(core.map((pos,j)=>({pos,kind:'Core',side:-1,label:['+X','+Y','+Z','−X','−Y','−Z'][j]})))
+    const edges=local.edges.filter(([,j])=>j<128)
+    const W=Array.from({length:128},()=>[0,0,0,0])
+    for(const [i,j,w] of local.edges)if(j>=128)W[i][j-128]=w
+    for(let i=0;i<128;i++){
+      const {f,c,tri}=nodes[i]
+      if(f!==c)continue
+      const axis=core.findIndex(p=>tri.some(t=>t.every((v,k)=>p[k]===v)))
+      for(let j=0;j<6;j++)edges.push([i,128+j,dot(W[i],U[j])+(model==='corner'&&axis>=0?Q[j][axis]:0)])
+    }
+    if(model!=='lift')for(let i=0;i<6;i++){
+      edges.push([128+i,128+i,1])
+      for(let j=i+1;j<6;j++)if(!dot(core[i],core[j]))edges.push([128+i,128+j,-.5])
+    }
+    return {...local,nodes,edges}
+  }
+  // Reuse the engine's sparse builder, link kernels, adaptive integrator and energy.
+  class Axial extends Engine{
+    constructor(e,model){
+      super(e.config)
+      this.model=model
+      this.local=topology(this.local,model)
+      this.stride=134;this.length=this.stride*this.config.count
+      this.pairs=[]
+      for(const key of ['x','y']){
+        const a=this[key]=new Float64Array(this.length)
+        for(let n=0;n<this.config.count;n++){
+          const b=e[key].slice(n*132,(n+1)*132)
+          a.set(b.slice(0,128),n*134)
+          a.set(U.map(r=>dot(b.slice(128),r)),n*134+128)
+        }
+      }
+      this.build();this.time=e.time
+      this.reference=this.measure();this.initial=this.snapshot()
+    }
+    snapshot(){return this.model?{...super.snapshot(),version:31,model:this.model}:super.snapshot()}
+  }
+  function extend(e,model='oct'){
+    if(!models.includes(model)||e.stride!==132||e.config.omega)throw Error('Expected resolved field, zero depth penalty and valid core')
+    return model==='native'?e:new Axial(e,model)
+  }
+  function launch(seed='base',count=1,g=1,model='oct',port=0){
+    const e=obs.launch(seed==='swap'?'transfer':seed,count,g)
+    if(seed==='swap'){
+      e.x[70]*=-1;e.x[71]*=-1
+      e.reference=e.measure();e.initial=e.snapshot()
+    }
+    if(port!==0)return extend(Engine.from({...e.snapshot(),config:{...e.config,port}}),model)
+    return extend(e,model)
+  }
+  function restore(s){
+    if(s.version!==31)return Engine.from(s)
+    if(!s.model||s.model==='native'||!Number.isFinite(s.time))throw Error('Invalid core snapshot')
+    const e=extend(new Engine(s.config),s.model)
+    for(const k of ['x','y']){
+      if(!Array.isArray(s[k])||s[k].length!==e.length||!s[k].every(v=>Number.isFinite(v)&&Math.abs(v)<1e4))throw Error('Invalid core data')
+      e[k].set(s[k])
+    }
+    e.time=s.time;e.reference=e.measure()
+    if(!e.reference.norm||!Number.isFinite(e.reference.energy))throw Error('Invalid state or capacity')
+    e.initial=e.snapshot()
+    return e
+  }
+  function project(a){
+    return [0,1,2,3].map(k=>a.reduce((s,v,i)=>s+v*U[i][k],0))
+  }
+  return {launch,extend,restore,U,Q,project,models}
+})()
+if(typeof module!=='undefined')module.exports=Core31
+
+</script><script>
+// Discrete Helmholtz decomposition on the 12 octahedral bonds of cell zero.
+const Observe31=(()=>{
+  'use strict'
+  const node=typeof module!=='undefined'
+  const {dot,core,val}=node?require('./engine'):GFD
+  const c=node?require('./core31'):Core31
+  const obs=node?require('./observe30'):Observe30
+  const bonds=[]
+  for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)if(!dot(core[i],core[j]))bonds.push([i,j])
+  function split(flow){
+    const d=Array(6).fill(0)
+    bonds.forEach(([i,j],k)=>{d[i]+=flow[k];d[j]-=flow[k]})
+    // Eigenvalues of the unweighted graph Laplacian on odd and even contrasts.
+    const potential=d.map((x,i)=>(x-d[(i+3)%6])/8+dot(c.Q[i],d)/6)
+    const gradient=bonds.map(([i,j])=>potential[i]-potential[j])
+    const cycle=flow.map((v,k)=>v-gradient[k])
+    return {gradient,cycle}
+  }
+  function read(e){
+    const axial=e.stride===134
+    const b=[e.x,e.y].map(a=>a.slice(128,e.stride))
+    const p=axial?b.map(c.project):b
+    const out=obs.read(e,p)
+    const dark=axial?b.reduce((s,a)=>s+c.Q.reduce((t,r)=>t+dot(r,a)**2,0),0):0
+    const flow=bonds.map(([i,j])=>axial?e.current(128+i,128+j):0)
+    const {cycle,gradient}=split(flow)
+    const corePower=b[0].reduce((s,v,i)=>s+val(...b,i),0)
+    let drive=0,medial=0,shell=0
+    for(let j=128;j<e.stride;j++)for(const a of [e.x,e.y]){
+      let z=0
+      for(let k=e.H.ptr[j];k<e.H.ptr[j+1];k++)if(e.H.j[k]<128)z+=a[e.H.j[k]]*e.H.v[k]
+      drive+=z*z
+    }
+    for(let i=0;i<128;i++){
+      const {f,c,chi}=e.local.nodes[i],z=val(e.x,e.y,i)
+      if(f===c)medial+=z
+      if(chi)shell+=z
+    }
+    const second=e.stride+128
+    const receiverCycle=e.config.count>1&&axial?Math.hypot(...split(bonds.map(([i,j])=>e.current(second+i,second+j))).cycle):0
+    return {...out,receiverCycle,corePower,dark,medial,shell,drive,cycle:Math.hypot(...cycle),gradient:Math.hypot(...gradient),
+      ...Object.fromEntries(bonds.map(([i,j],k)=>['J'+i+j,flow[k]]))}
+  }
+  function* watch(e,steps=400,dt=.01){
+    if(!Number.isSafeInteger(steps)||steps<0||!Number.isFinite(dt)||dt<=0)throw Error('Invalid sampling window')
+    yield read(e)
+    for(let j=0;j<steps;j++){e.step(dt);yield read(e)}
+  }
+  return {read,split,bonds,watch}
+})()
+if(typeof module!=='undefined'){
+  module.exports=Observe31
+  if(require.main===module){
+    const [model='oct',arg='off',steps='400',dt='.01',count='1',g='1',port='0']=process.argv.slice(2)
+    const e=require('./core31').launch(/^\d+$/.test(arg)?Number(arg):arg,+count,+g,model,+port)
+    for(const row of Observe31.watch(e,+steps,+dt)){
+      if(row.t===0)console.log(Object.keys(row).join(','))
+      console.log(Object.values(row).join(','))
+    }
+  }
+}
+
+</script><script>
+// A schedule selects an address or samples an edge. It never enters the Hamiltonian.
+const Walk32=(()=>{
+  'use strict'
+  const node=typeof module!=='undefined',c=node?require('./core31'):Core31
+  const o=node?require('./observe31'):Observe31
+  const labels=[4,2,1,3,5,6]
+  const weights=o.bonds.map(([i,j])=>(i-j+6)%3===1?1:-1)
+  function record(a,b){
+    const w=[2,1,0].map(k=>2*(a>>k&1)+(b>>k&1))
+    const [c,u,k]=w,f=c^u^k
+    const i=labels.indexOf(a),j=labels.indexOf(b)
+    const bond=o.bonds.findIndex(([l,r])=>l===Math.min(i,j)&&r===Math.max(i,j))
+    return {a,b,word:w.join(''),tile:16*f+4*c+u,bond,sign:bond<0?0:weights[bond]*(i<j?1:-1)}
+  }
+  const atlas=Array.from({length:64},(_,i)=>record(i>>3,i&7))
+  function rank(seen){
+    const root=[0,1,2,3,4,5]
+    let missing=0
+    for(const [k,[i,j]] of o.bonds.entries())if(!seen.has(k)){
+      const a=root[i],b=root[j]
+      if(a===b)missing++
+      else for(let l=0;l<6;l++)if(root[l]===b)root[l]=a
+    }
+    return 7-missing
+  }
+  function walk(ds){
+    const seen=new Set(),bonds=new Set(),vertices=new Set([3])
+    let directions=0,a=3
+    return Array.from(ds,(digit,i)=>{
+      const d=Number(digit),b=(a+d)%8,id=8*a+b,r=atlas[id],fresh=!seen.has(id)
+      if(r.sign){bonds.add(r.bond);directions+=Number(fresh)}
+      seen.add(id);vertices.add(b);a=b
+      return {...r,id,d,fresh,step:i+1,vertices:vertices.size,rank:rank(bonds),bonds:bonds.size,directions,addresses:seen.size}
+    })
+  }
+  // Traverse every octahedral bond once, reverse that circuit, then finish the other 40 records.
+  function circuit(shell){
+    const edges=atlas.filter(r=>shell?r.sign&&r.a<r.b:!r.sign)
+    const stack=[3],rev=[]
+    while(stack.length){
+      const v=stack.at(-1),j=edges.findIndex(r=>r.a===v||shell&&r.b===v)
+      if(j<0)rev.push(stack.pop())
+      else{const [r]=edges.splice(j,1);stack.push(v===r.a?r.b:r.a)}
+    }
+    if(edges.length)throw Error('Disconnected')
+    return rev.reverse()
+  }
+  function shortest(){
+    const f=circuit(true),v=[...f,...f.slice(0,-1).reverse(),...circuit(false).slice(1)]
+    return v.slice(1).map((b,i)=>(b-v[i]+8)%8).join('')
+  }
+  function currents(e){
+    return o.bonds.map(([i,j])=>e.current(128+i,128+j))
+  }
+  function signed(J){return weights.reduce((s,k,i)=>s+k*J[i],0)}
+  function experiment(tile,model='corner',g=1,t=.5){
+    const e=c.launch(tile,1,g,model)
+    e.step(t)
+    const j=currents(e)
+    return {current:signed(j),cycle:Math.hypot(...o.split(j).cycle)}
+  }
+  function sample(ds,dt=.01){
+    const e=c.launch(6,1,1,'corner'),frozen=c.launch(6,1,1,'corner')
+    frozen.step(.5)
+    const reference=currents(frozen),held=Array(12).fill(0),live=held.slice()
+    return walk(ds).map(r=>{
+      e.step(dt)
+      const j=currents(e)
+      if(r.bond>=0){held[r.bond]=reference[r.bond];live[r.bond]=j[r.bond]}
+      return {...r,time:e.time,frozen:signed(reference),frozenRead:signed(held),
+        current:signed(j),latestRead:signed(live)}
+    })
+  }
+  return {atlas,walk,weights,rank,shortest,currents,signed,experiment,sample}
+})()
+if(typeof module!=='undefined')module.exports=Walk32
+
+</script><script>
+// Instantaneous relative phase speeds of two tangent probes on TIME face A.
+// Each starts with equal phases on its two sites. Choose a quadrature on
+// the contact tile so that the pair radius is unchanged to first order.
+const Lapse33=(()=>{
+  function read(e,cell=0){
+    const b=cell*e.stride
+    const q=i=>e.x[b+i]**2+e.y[b+i]**2
+    const radius=Math.sqrt((q(6)+q(54))/2)
+    return {radius,reference:1,sensitive:1-e.config.g*radius/(2*(1-radius))}
+  }
+  return {read}
+})()
+if(typeof module!=='undefined')module.exports=Lapse33
+
+</script><script>
+// Passive diagnostics of the resolved field. No rate is fed back into step().
+const Time33=(()=>{
+  'use strict'
+  const node=typeof module!=='undefined'
+  const core=node?require('./core31'):Core31
+  const o=node?require('./observe31'):Observe31
+  const w=node?require('./walk32'):Walk32
+  const clocks=node?require('./lapse33'):Lapse33
+  // Outward orientation, in +X,+Y,+Z,-X,-Y,-Z order.
+  const faces=Array.from({length:8},(_,i)=>{
+    const f=[0,1,2].map(j=>j+3*((i>>j)&1))
+    return [1,2,4,7].includes(i)?f.reverse():f
+  })
+  function start({tile=6,amp=.75,model='corner',mask=15,g=1}={}){
+    const e=core.launch(tile,1,g,model)
+    e.x[tile]=amp
+    const {ptr,j,v}=e.H
+    for(let i=0;i<e.length;i++)for(let k=ptr[i];k<ptr[i+1];k++){
+      const a=Math.min(i,j[k])
+      if(a<128&&Math.max(i,j[k])>=128&&!(mask&(1<<((a>>4)&3))))v[k]=0
+    }
+    return e
+  }
+  function read(e){
+    const {x,y}=e,J=w.currents(e)
+    let peak=0,loops=0,re=0,im=0,received=0,coreFlux=0
+    for(const f of faces){
+      const v=f.map((i,k)=>e.current(128+i,128+f[(k+1)%3]))
+      const m=Math.min(...v),M=Math.max(...v)
+      if(m>1e-8||M< -1e-8){loops++;peak=Math.max(peak,m,-M)}
+    }
+    for(let i=0;i<64;i++){
+      const j=i+64
+      received+=x[j]**2+y[j]**2
+      for(let k=128;k<134;k++)coreFlux+=e.current(k,j)
+      if(i<16){re+=x[i]*x[j]+y[i]*y[j];im+=x[i]*y[j]-y[i]*x[j]}
+    }
+    return {t:e.time,loops,peak,cycle:Math.hypot(...o.split(J).cycle),signed:w.signed(J),
+      re,im,received,coreFlux,...clocks.read(e),...Object.fromEntries(J.map((v,i)=>['j'+i,v]))}
+  }
+  function scan(config){
+    const e=start(config),rows=[read(e)]
+    let re=0,im=0,size=0,hits=0,peakIndex=0
+    for(let n=1;n<=400;n++){
+      e.step(.02)
+      const r=read(e)
+      re+=r.re;im+=r.im;size+=Math.hypot(r.re,r.im)
+      if(r.loops)hits++
+      if(r.peak>rows[peakIndex].peak)peakIndex=n
+      rows.push(r)
+    }
+    return {rows,lock:size>1e-10?Math.hypot(re,im)/size:null,hits,peakIndex}
+  }
+  function csv(rows){return [Object.keys(rows[0]).join(','),...rows.map(r=>Object.values(r).join(','))].join('\n')+'\n'}
+  return {faces,scan,csv,start,read,bonds:o.bonds}
+})()
+if(typeof module!=='undefined')module.exports=Time33
+
+</script><script>
+// Positive means z(Ri)=ζ z(i). Rotation includes cell positions.
+const Sectors34=(()=>{
+  'use strict'
+  const node=typeof module!=='undefined'
+  const core=node?require('./core31'):Core31
+  const time=node?require('./time33'):Time33
+  const p=[0,3,1,2],R=i=>16*p[i>>4]+4*p[i>>2&3]+p[i&3]
+  function orbits(n,rotate){
+    const result=[]
+    for(let i=0;i<n;i++){
+      const j=rotate(i),k=rotate(j)
+      if(rotate(k)!==i)throw Error('Expected order three')
+      if(i===j)result.push([i])
+      else if(i<j&&i<k)result.push([i,j,k])
+    }
+    return result
+  }
+  const triples=orbits(64,R),axes=[[128,130,129],[131,133,132]]
+  const cell=triples.concat(triples.map(a=>a.map(i=>i+64)),axes)
+  function globalOrbits(e){
+    const loc=e.cells.sites.map(([x,y,z])=>e.cells.sites.findIndex(a=>a[0]===y&&a[1]===z&&a[2]===x))
+    if(loc.includes(-1)||e.stride!==134)throw Error('Need a rotationally closed six-axis cluster')
+    const perm=[]
+    for(const o of cell)o.forEach((i,k)=>perm[i]=o[(k+1)%o.length])
+    return orbits(e.length,i=>134*loc[Math.floor(i/134)]+perm[i%134])
+  }
+  function powers(e,groups=cell,offset=0){
+    const out=[0,0,0],{x,y}=e,h=Math.sqrt(3)/2
+    for(const o of groups){
+      const a=o[0]+offset
+      if(o.length===1){out[0]+=x[a]**2+y[a]**2;continue}
+      const b=o[1]+offset,c=o[2]+offset
+      const dx=x[a]-.5*(x[b]+x[c]),dy=y[a]-.5*(y[b]+y[c])
+      const u=h*(y[b]-y[c]),v=h*(x[c]-x[b])
+      out[0]+=((x[a]+x[b]+x[c])**2+(y[a]+y[b]+y[c])**2)/3
+      out[1]+=((dx+u)**2+(dy+v)**2)/3
+      out[2]+=((dx-u)**2+(dy-v)**2)/3
+    }
+    return out
+  }
+  const modes={zero:[1,0,0],plus:[0,1,0],minus:[0,0,1],single:[1,1,1],dual:[1,1,0]}
+  function start({mode='plus',tile=6,count=1,g=1,amp=.75,model='corner',mask=15}={}){
+    if(!Object.hasOwn(modes,mode)||!Number.isInteger(tile)||tile<1||tile>63)throw Error('Invalid launch')
+    const e=core.launch(tile,count,g,model)
+    e.x.fill(0)
+    const [a,b,c]=modes[mode],r=amp/Math.hypot(a,b,c)
+    for(const [j,i] of [tile,R(tile),R(R(tile))].entries()){
+      e.x[i]=r*(a+(j?-.5:1)*(b+c))/Math.sqrt(3)
+      e.y[i]=r*(b-c)*[0,.5,-.5][j]
+    }
+    if(mask!==15){
+      const {ptr,j,v}=e.H
+      for(let i=0;i<e.length;i++)for(let k=ptr[i];k<ptr[i+1];k++){
+        const a=i%134,b=j[k]%134
+        if((a<128)!==(b<128)&&!(mask&(1<<((Math.min(a,b)>>4)&3))))v[k]=0
+      }
+    }
+    e.reference=e.measure()
+    if(!Number.isFinite(e.reference.energy))throw Error('Launch outside capacity')
+    return e
+  }
+  function loopCount(e,index){
+    const base=index*134+128
+    return time.faces.filter(f=>{
+      const j=f.map((a,i)=>e.current(base+a,base+f[(i+1)%3]))
+      return Math.min(...j)>1e-8||Math.max(...j)<-1e-8
+    }).length
+  }
+  function scan(config={},steps=400,dt=.02){
+    const e=start(config),global=globalOrbits(e),norm=e.reference.norm,rows=[]
+    const counts=Array(e.cells.sites.length).fill(0)
+    let hits=0,peakIndex=0
+    for(let n=0;n<=steps;n++){
+      if(n)e.step(dt)
+      const r=time.read(e)
+      const frac=x=>x.map(a=>a/norm)
+      const [fixed,plus,minus]=frac(powers(e,global))
+      const [a0,ap,am]=frac(powers(e,triples)),[b0,bp,bm]=frac(powers(e,triples,64))
+      const [o0,op,om]=frac(powers(e,axes))
+      const J=e.current(128,129)
+      const outside=1-a0-ap-am-b0-bp-bm-o0-op-om
+      const phase={}
+      for(let k=0;k<3;k++){
+        phase['x'+k]=e.x[128+k];phase['y'+k]=e.y[128+k]
+        phase['flow'+k]=e.current(128+k,128+(k+1)%3)
+      }
+      const row={...r,...phase,fixed,plus,minus,a0,ap,am,b0,bp,bm,o0,op,om,J,outside}
+      for(let i=0;i<counts.length;i++){
+        row['loops'+i]=i?loopCount(e,i):r.loops
+        if(n&&row['loops'+i])counts[i]++
+      }
+      if(n&&r.loops)hits++
+      rows.push(row)
+      if(r.peak>rows[peakIndex].peak)peakIndex=n
+    }
+    return {norm,energy:e.reference.energy,rows,hits,peakIndex,counts}
+  }
+  return {R,orbits,triples,cell,axes,globalOrbits,powers,start,scan,loopCount,modes}
+})()
+if(typeof module!=='undefined')module.exports=Sectors34
+
+</script><script>
+const Bench34={"times":[0.5,1,1.5,2],"modes":[0,1,-1],"runs":[{"count":5,"probes":"tile","h":0.002,"acc":[[[-0.00012341953905629458,0.000813334004457165,-0.0032915448277872255,0.0010086081402941687],[-0.0000030031069138981383,-0.0007180547238258329,0.0008518443943573057,0.002600637073746359],[-0.000003942749917061154,-0.0006006213835747093,0.001163872316376167,0.0028817732164685785]],[[-0.000024725700725874062,0.0002963628707314721,-0.0022497941981614034,0.000916972109933171],[-0.000005438254086058876,-0.00031729118789812494,0.000520247899592439,0.002043770244188059],[-0.0000019532417133358293,-0.00021469030221134278,0.0008544624972850468,0.0025286370624692336]],[[-0.00011417984873557385,0.0008377525062552849,-0.004210182622671477,0.0013547665217670628],[-0.00001772600465571363,-0.0005489474796313102,0.0011745357458616452,0.003217506061928277],[-0.000030178643185424976,-0.0006696489163963287,0.0015675795521305953,0.0029849794745337443]]],"even":[[0.00005396676432557061,-0.0002462763159637865,0.00006155641737078544,0.0001272611755559483],[-0.000008579022456988114,0.00028493539006111535,-0.0000044525716302635816,0.000030001079311808843],[-0.000012123192532319246,0.00015845177427087354,0.00004714870833165386,-0.0001249649479670898]],"odd":[[0.0000447270740048499,-0.0002706948177619064,0.0009801942122550367,-0.0002188972059169459],[0.000006143875284827377,0.00011582814586659262,-0.0003271439231346031,-0.000586867908870109],[0.000014112700736044573,0.00022747930709249298,-0.0003565585274227743,-0.00022817120603225538]],"drift":1.0120793092482927e-12,"vacuumMismatch":5.551115123125783e-17,"stepDifference":2.7755575615628914e-10},{"count":5,"probes":"phase","h":0.002,"acc":[[[-0.000005336906625542463,-0.0013321134536882957,0.0008313862757958201,0.004972560478250694],[-0.0001218274682524001,-0.00005423481209849516,0.000930636406334719,0.003140749260203505],[0.0001181548748092088,-0.0007678080588136247,0.0007934859745535131,-0.0003118277340623717]],[[-0.000006517837412729302,-0.0005738820437380573,0.0008392196062789273,0.004609500362714551],[-0.000044459429085312585,-0.000020116109010019183,0.0011397244545699459,0.002328523662081805],[0.00003466242650256949,-0.00035791454580195536,-0.000418476401968515,-0.0008070863463949713]],[[-0.000006528214384002307,-0.001171094136161871,0.0013676246791588982,0.006432134645797486],[-0.00014525278574691278,0.0001802256870218205,0.0011262220512367933,0.004017800860096667],[0.00009860312060484358,-0.0006560454870324639,0.0010301013363336654,-0.0007964365164187432]]],"even":[[-0.0000011861192728233414,0.0004596253637383315,0.0002720358669230927,0.0005482570260053237],[0.000026971360836287414,0.00013428960110439583,0.00020233684656865048,0.00003241300088573096],[-0.00005152210125550227,0.0002608280423964151,-0.0004876735073709379,-0.0004899336973444857]],"odd":[[5.18848563650208e-9,0.00029860604621190684,-0.0002642025364399854,-0.0009113171415414674],[0.000050396678330800096,-0.00010017089801591984,0.000006751201666576278,-0.0008446385990074309],[-0.00003197034705113705,0.00014906547061525427,-0.0007242888691510902,-0.000005324914988114049]],"drift":1.3461454173580023e-12,"vacuumMismatch":0.006295111401969186,"stepDifference":5.218626451114483e-10},{"count":17,"probes":"tile","h":0.002,"acc":[[[-0.00012537716242815022,0.0007738478440220501,-0.0032790779197836017,0.0009106444247402219],[-0.0000035672424938728202,-0.0006796911291897153,0.0008105198459733749,0.002454901753522661],[-0.000004511815942555286,-0.0005674589157219032,0.0011329254762335965,0.002816494135427413]],[[-0.00002518141749806302,0.00028100152456647653,-0.002272680999122756,0.0009730594432063218],[-0.0000057227543739703695,-0.00030467357239535864,0.0004948902988799464,0.001988564801684809],[-0.000002199054812667319,-0.0002035409072913043,0.0008218927290051109,0.0024559400326496874]],[[-0.00011502803787602489,0.0007932792646149951,-0.004184915894436351,0.0012406549211007218],[-0.000018229065248028437,-0.0005265591632424432,0.0011162947330100685,0.0031297658038715683],[-0.00003081908075819086,-0.000650125375337036,0.00153505362652899,0.0028443767562634503]]],"even":[[0.00005527243474110627,-0.00023670744943131428,0.00005027947300404812,0.0001962127574132999],[-0.000008408667317126584,0.00026407476137081437,-0.00000492733002836743,0.00010426354925552762],[-0.000011997251842873806,0.00014062577440773305,0.00004554770153345389,-0.00016633574097084424]],"odd":[[0.000044923310188980936,-0.0002561388700242593,0.0009561174476567977,-0.00013379773894720004],[0.000006253155437029034,0.0001109427954235423,-0.00031070221706506107,-0.0005706005010933796],[0.000014310012972761773,0.00022329223402286583,-0.0003565804487619395,-0.00019421836180688145]],"drift":1.7846835120849391e-12,"vacuumMismatch":1.0408340855860843e-16},{"count":17,"probes":"phase","h":0.002,"acc":[[[-0.00000618236046847261,-0.0012961347230598431,0.0008180458658559042,0.004851651107772026],[-0.00012202501765834252,-0.000018991254532516044,0.0008219322835915689,0.0029536627914906557],[0.00011750525455000299,-0.0007239440064854667,0.0007915502594019764,-0.0004409859174151163]],[[-0.000006899310007850434,-0.0005593921103963275,0.0007921980492026544,0.004553697536812766],[-0.00004459838932619614,-0.00001278088847140683,0.001089320992133172,0.002253018686690598],[0.000034329308312419184,-0.0003418866351770818,-0.00039709325414810875,-0.0008413425117906094]],[[-0.000007354409290762087,-0.0011450793588069913,0.0013342531210378445,0.006360042796235699],[-0.00014544392693977468,0.00018950038305036443,0.0010284487673376669,0.0038518930029103615],[0.00009811114222117491,-0.0006241690136387276,0.0009864769519553455,-0.0008216533154813827]]],"even":[[-9.444991808336507e-7,0.00044389898845818366,0.00024517971926434523,0.0006052190587522068],[0.00002700385952535711,0.00010735100182199485,0.00023695259614385056,0.0000987930533098238],[-0.00005128502928320594,0.000240916182077562,-0.0004968584104983579,-0.00039051199622087973]],"odd":[[2.2754964145582646e-7,0.0002928436242053319,-0.0002710275359175951,-0.0009031726297114664],[0.00005042276880678927,-0.00010114063576088563,0.000030436112397752568,-0.0007994371581098818],[-0.00003189091695437786,0.0001411411892308229,-0.0006917851030517272,-0.00000984459815461336]],"drift":2.0476953466186387e-12,"vacuumMismatch":0.006123392650154774}]}
+
+</script><script>
+;(()=>{
+  'use strict'
+  const $=id=>document.getElementById(id),lab=Sectors34
+  const names=['Earth','Mountain','Water','Wind','Thunder','Fire','Lake','Heaven']
+  const colors=['#395570','#086659','#a64020']
+  const code=i=>'A'+i.toString(4).padStart(3,'0')
+  const percent=x=>(x*100).toFixed(2)+'%'
+  let config,timer,scan
+  function field(r){
+    const coords=[[195,59],[310,220],[80,220]],currents=[r.flow0,r.flow1,r.flow2]
+    const max=Math.max(...currents.map(Math.abs),1e-12)
+    const w=currents.every(v=>v>1e-8)?1:currents.every(v=>v< -1e-8)?-1:0
+    $('title').textContent=w===1?'Winding +1':w===-1?'Winding −1':'No directed triangle here'
+    let svg='<g text-anchor="middle" font-family="system-ui">'
+    coords.forEach(([x,y],i)=>{
+      const [a,b]=coords[(i+1)%3],j=currents[i],width=1+4*Math.sqrt(Math.abs(j)/max)
+      const color=Math.abs(j)>1e-8?'#ffd487':'#527481'
+      const angle=Math.atan2(b-y,a-x)*180/Math.PI+(j<0?180:0)
+      svg+='<line x1="'+x+'" x2="'+a+'" y1="'+y+'" y2="'+b+'" stroke-width="'+width+'" stroke="'+color+'"/>'
+      if(Math.abs(j)>1e-8)svg+='<path transform="translate('+(a+x)/2+' '+(b+y)/2+') rotate('+angle+')" d="M-7 -8L10 0L-7 8Z" fill="'+color+'"/>'
+    })
+    coords.forEach(([x,y],i)=>{
+      const a=r['x'+i],b=r['y'+i],p=Math.hypot(a,b)
+      svg+='<g transform="translate('+x+' '+y+')"><circle r="36" stroke="#80d3c3" stroke-width="2" fill="#143844"/>'
+      if(p>1e-11)svg+='<g transform="rotate('+(-Math.atan2(b,a)*180/Math.PI)+')"><path stroke="#fffdf0" stroke-width="3" d="M0 0H28"/><circle cx="28" r="4" fill="white"/></g>'
+      svg+='<circle r="4" fill="#80d3c3"/><text y="'+(i?54:-44)+'" fill="white" font-size="15">+'+'XYZ'[i]+'</text></g>'
+    })
+    svg+='<text x="195" y="150" fill="#98e0d4" font-size="12">+X → +Y</text><text x="195" y="173" fill="#fff9ec" font-size="17">'+(Math.abs(r.J)<1e-11?'0':r.J.toPrecision(3))+'</text></g>'
+    $('phases').innerHTML=svg
+  }
+  function plot(n){
+    const c=$('plot'),W=c.clientWidth,H=c.clientHeight,d=devicePixelRatio||1
+    c.width=W*d;c.height=H*d
+    const ctx=c.getContext('2d');ctx.scale(d,d)
+    const low=Math.min(.8,...scan.rows.map(r=>r.sensitive))
+    const y=v=>14+(1-v)/(1-low)*(H-43),x=i=>38+i*(W-48)/400
+    ctx.font='12px system-ui';ctx.fillStyle='#365356'
+    for(const v of [low,(1+low)/2,1]){
+      ctx.fillText(v.toFixed(2),0,y(v)+4);ctx.fillStyle='#bed5cc';ctx.fillRect(x(0),y(v),x(400)-38,1);ctx.fillStyle='#365356'
+    }
+    for(let t=0;t<=8;t+=2)ctx.fillText(t,x(t*50)-3,H-7)
+    ctx.fillStyle='#087765';ctx.fillRect(x(0),13,x(400)-38,2)
+    ctx.beginPath()
+    scan.rows.forEach((r,i)=>ctx.lineTo(x(i),y(r.sensitive)))
+    ctx.strokeStyle='#ac491f';ctx.lineWidth=2;ctx.stroke()
+    ctx.fillStyle='#133f48';ctx.fillRect(x(n),4,1,H-26)
+    ctx.beginPath();ctx.arc(x(n),y(scan.rows[n].sensitive),4,0,Math.PI*2);ctx.fill()
+  }
+  function draw(){
+    const n=+$('slider').value,r=scan.rows[n],shares=[r.fixed,r.plus,r.minus]
+    $('labels').innerHTML=shares.map((x,i)=>'<div style="color:'+colors[i]+'">'+['Invariant','+120°','−120°'][i]+'<b>'+percent(x)+'</b></div>').join('')
+    $('bars').innerHTML=shares.map((x,i)=>'<span style="background:'+colors[i]+';width:'+x*100+'%"></span>').join('')
+    $('ref').textContent='1.0000'
+    $('rate').textContent=r.sensitive.toFixed(4)
+    $('now').textContent='t = '+r.t.toFixed(2)
+    $('b').textContent=percent(r.received/scan.norm)
+    $('note').textContent='Initial power '+scan.norm.toFixed(4)+' · Energy '+scan.energy.toFixed(6)+(config.count>1?' · Outside center '+percent(Math.max(0,r.outside)):'')
+    field(r);plot(n)
+  }
+  function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+  function restart(){
+    stop()
+    config={mode:$('mode').value,model:$('model').value}
+    for(const key of ['tile','mask','g','count'])config[key]=+$(key).value
+    scan=lab.scan(config)
+    const a=Walk32.atlas.find(o=>o.tile===config.tile)
+    $('orbit').textContent=[a.a,a.b,a.a^a.b].map(i=>names[i]).join(' → ')+' · χ '+a.sign
+    $('hits').textContent=scan.hits+' / 400'
+    $('near').hidden=config.count===1
+    $('neighbors').innerHTML=scan.counts.map((v,i)=>'<div>'+(i?'Port '+(i-1):'Center')+'<strong>'+v+'</strong></div>').join('')
+    $('peak').disabled=!scan.hits
+    draw()
+  }
+  for(const t of lab.triples.slice(1))$('tile').add(new Option(t.map(code).join(' → '),t[0],false,t[0]===6))
+  document.querySelectorAll('body > nav select').forEach(s=>s.onchange=restart)
+  $('slider').oninput=()=>{stop();draw()}
+  $('peak').onclick=()=>{stop();$('slider').value=scan.peakIndex;draw()}
+  $('plot').onclick=e=>{stop();$('slider').value=Math.round(400*(e.offsetX-38)/($('plot').clientWidth-48));draw()}
+  $('play').onclick=()=>{
+    if(timer)return stop()
+    if(+$('slider').value===400)$('slider').value=0
+    $('play').textContent='Pause'
+    timer=setInterval(()=>{const n=+$('slider').value+1;$('slider').value=n;draw();if(n>=400)stop()},45)
+  }
+  $('csv').onclick=()=>{
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([Time33.csv(scan.rows)],{type:'text/csv'}))
+    a.download='sector-'+Object.values(config).join('-')+'.csv';a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+  }
+  function table(){
+    const r=Bench34.runs.find(s=>s.count===+$('size').value&&s.probes===$('family').value)
+    const n=Bench34.times.indexOf(+$('sample').value)
+    const names=r.probes==='tile'?['A001','A012','A013']:['Equal phase','+120°','−120°']
+    $('rows').innerHTML=names.map((name,i)=>'<tr><td>'+name+'</td>'+[...r.acc,r.even].map(col=>{
+      const v=col[i][n]
+      return '<td class="'+(v>0?'in':'out')+'">'+(v>=0?'+':'')+v.toFixed(7)+'</td>'
+    }).join('')+'</tr>').join('')
+    const a=r.even.map(row=>row[n])
+    $('verdict').textContent=Math.max(...a)*Math.min(...a)<0?'The rotation effect changes sign between probes.':'The three probes agree in sign here. Compare the other sample times.'
+  }
+  document.querySelectorAll('#panel select').forEach(s=>s.onchange=table)
+  window.addEventListener('resize',draw)
+  table();restart()
+})()
+
+</script></html>

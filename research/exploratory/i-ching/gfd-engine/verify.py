@@ -20,6 +20,17 @@ if not __debug__:
 py = [sys.executable, '-B']
 print('Building offline app and running solver, renderer and integration tests', flush=True)
 run(*py, 'bundle.py')
+run(*py,'audit36.py')
+run('node','audit36.js')
+run('node','audit35.js','--tracks')
+run(*py,'audit35.py')
+run('node','audit34.js','--tracks')
+for name in ('gate34','cycle34','weights34','gravity34'):
+    run(*py, name+'.py')
+run('node','audit33.js')
+run(*py,'tangent33.py')
+run(*py, 'pascal32.py', '--check')
+run('node', 'walk32_test.js')
 for name in ('transfer31','void31','paper31','force31'):
     run(*py, name+'.py')
 for name in ('core31_test','throat31','pair31'):
@@ -100,6 +111,11 @@ if args.research:
 else:
     print('Skipped external research checkout comparisons', flush=True)
 if args.browser:
+    run(*py,'register36_browser_test.py')
+    run(*py, 'triad35_browser_test.py')
+    run(*py, 'sectors34_browser_test.py')
+    run(*py, 'time33_browser_test.py')
+    run(*py, 'walk32_browser_test.py')
     run(*py, 'core31_browser_test.py')
     run(*py, 'axial31_browser_test.py')
     run(*py, 'observe30_browser_test.py')

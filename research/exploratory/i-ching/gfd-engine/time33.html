@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD · TIME face 33</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ef;color:#143537;margin:0 auto;width:min(1100px,93%);font:16px/1.48 system-ui;padding:24px 0 50px}
+h1,h2{font:normal clamp(32px,4.4vw,54px)/1.05 Georgia;letter-spacing:-.03em;margin:20px 0 6px}
+h2{font-size:29px;margin:9px 0}p{max-width:85ch;margin:8px 0 15px}
+header,nav,.line{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header,small{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#066158}
+header{border-bottom:1px solid #acc5bb;padding-bottom:12px}nav{justify-content:flex-start;margin:16px 0}
+select,button{font:600 14px system-ui;padding:8px 12px;cursor:pointer;border-radius:20px;background:#fcfbf5;border:1px solid #679e96;color:#095951}
+button:hover,button.active,#play{color:white;background:#0b655e}
+main{display:grid;grid-template-columns:1fr 1.16fr;gap:18px}
+article,section{border-radius:16px;padding:22px;min-width:0;background:#e4eeea}
+article{background:#0c2b37;color:white}article small{color:#7adccc}
+article p,footer{font-size:14px;margin-bottom:3px}article p{color:#d5e3e6}
+#digit{font:600 15px monospace}input{width:100%;accent-color:#0b675e;margin:12px 0 6px}
+#counts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#counts div{padding:9px 0;border-top:1px solid #abc3bc}
+strong{display:block;font:normal 26px Georgia;color:#115e58}output,b{font-variant-numeric:tabular-nums}
+#panel{margin:18px 0;background:#fffdf8;border:1px solid #d4ded9}
+#panel .line{justify-content:flex-start}#panel b{font-size:18px}
+#plot{width:100%;height:180px;display:block;margin-top:15px}footer{color:#365356}
+@media(max-width:760px){main{grid-template-columns:1fr}article,section{padding:15px}nav{gap:6px}button,select{padding:7px 10px}}
+nav label{flex:auto;font-size:13px;font-weight:600}select{display:block;width:100%;margin-top:4px}#core{width:100%;display:block;max-height:320px}#plot{height:150px;cursor:crosshair}.tools{margin:16px 0}.tools input{flex:1;min-width:75px;margin:0}#play{min-width:72px}
+.orange{color:#a4421a}.mint{color:#087765}summary{cursor:pointer}table{width:100%;font-variant-numeric:tabular-nums;text-align:right}td,th{padding:6px;border-bottom:1px solid #ddd}#panel{overflow:auto}
+@media(max-width:760px){nav{display:grid;grid-template-columns:1fr 1fr}nav label,select{min-width:0}select{font-size:12px;padding:8px 3px}.tools input{order:4;flex-basis:100%}button{font-size:12px}}
+</style>
+<header><span>GFD / Study 33</span><span>TIME face · 16 × 4</span></header>
+<h1>Does a vortex slow both clocks?</h1>
+<p>Start with one real tile and an empty core. Follow the currents and compare two local phase rates on the same TIME face.</p>
+<nav>
+<label>Launch<select id="tile"></select></label>
+<label>Core<select id="model"><option value="corner">Octahedron + corners</option><option value="oct">Octahedron</option><option value="lift">3+1 lift · no bonds</option></select></label>
+<label>Core inputs<select id="mask"><option value="15">All face pairs</option><option value="1">TIME only</option><option value="14">Without TIME</option></select></label>
+<label>Amplitude<select id="amp"><option>0.375</option><option selected>0.75</option><option>1.125</option></select></label>
+<label>Contact<select id="g"><option value="1">Nonlinear</option><option value="0">Off</option></select></label>
+</nav>
+<main><article>
+<small id="address"></small><h2 id="title"></h2>
+<svg viewBox="0 0 360 280" aria-label="Six core sites with directed bond currents" id="core"></svg>
+<p>Gold arrows trace closed triangles. Teal arrows show other currents. Width scales with current in this frame. A triangle counts when each current around it exceeds 10⁻⁸ in the same direction.</p>
+</article><section>
+<small>Local phase speed / vacuum speed</small>
+<h2 id="result"></h2>
+<p><b class="mint" id="ref"></b> &nbsp; <b class="orange" id="contact"></b></p>
+<canvas id="plot" aria-label="Relative phase rates over eight model time units"></canvas>
+<div id="counts"><div>Frames with loops<strong id="hits"></strong></div><div>Phase locking<strong id="lock"></strong></div><div>Signed current now<strong id="signal"></strong></div><div>B power share<strong id="transfer"></strong></div></div>
+<footer>Phase locking ranges from 0 to 1 over the run. A value of 1 means a constant overlap phase whenever measurable. The rates are instantaneous probe responses. They do not drive the simulation.</footer>
+</section></main>
+<div class="line tools"><button id="play">Play</button><button id="peak">Strongest loop</button><input id="slider" aria-label="Time" type="range" min="0" max="400" value="155"><output id="now"></output><button id="csv">Save trace</button></div>
+<section id="panel"></section>
+<details><summary>What counts as a clock?</summary>
+<p>Both probes begin with equal phase on two tiles. One uses A000 and A011. The other uses A020 and A012, with a phase chosen to preserve contact occupancy to first order. Each starts with a relative phase speed of 2 in vacuum. Only the second probe touches a nonlinear contact. A common local change of time would multiply both rates equally. These diagnostics are sensitive to internal interactions and do not independently measure proper time.</p>
+<p>The I Ching address pairs two trigrams. The 24 signed records maximize the depth-three Chinese Pascal multinomial weight. Select A012 and A013 to exchange signs, then switch the core or remove the contact. The controls rerun the single-cell solver. No external clock schedule or gravitational force is applied.</p></details>
+<script src="engine.js"></script><script src="closure29.js"></script><script src="surface30.js"></script><script src="observe30.js"></script><script src="core31.js"></script><script src="observe31.js"></script><script src="walk32.js"></script><script src="lapse33.js"></script><script src="time33.js"></script><script src="bench33.js"></script><script src="time33_view.js"></script></html>

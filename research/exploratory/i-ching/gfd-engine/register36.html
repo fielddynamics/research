@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD · The two involutions</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ef;color:#143537;margin:0 auto;width:min(1100px,93%);font:16px/1.48 system-ui;padding:24px 0 50px}
+h1,h2{font:normal clamp(32px,4.4vw,54px)/1.05 Georgia;letter-spacing:-.03em;margin:20px 0 6px}
+h2{font-size:29px;margin:9px 0}p{max-width:85ch;margin:8px 0 15px}
+header,nav,.line{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header,small{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#066158}
+header{border-bottom:1px solid #acc5bb;padding-bottom:12px}nav{justify-content:flex-start;margin:16px 0}
+select,button{font:600 14px system-ui;padding:8px 12px;cursor:pointer;border-radius:20px;background:#fcfbf5;border:1px solid #679e96;color:#095951}
+button:hover,button.active,#play{color:white;background:#0b655e}
+main{display:grid;grid-template-columns:1fr 1.16fr;gap:18px}
+article,section{border-radius:16px;padding:22px;min-width:0;background:#e4eeea}
+article{background:#0c2b37;color:white}article small{color:#7adccc}
+article p,footer{font-size:14px;margin-bottom:3px}article p{color:#d5e3e6}
+input{width:100%;accent-color:#096960}
+section,details{margin-top:17px}main section{margin:0}
+svg{display:block;width:100%}svg text{fill:currentColor;font:13px system-ui}
+#lines{max-height:230px;margin:18px 0}
+#gates{display:grid;gap:12px;margin:15px 0}
+.group{display:grid;gap:6px;grid-template-columns:43px repeat(6,minmax(0,1fr));align-items:center}
+.group b{width:3em}
+.group button{padding:5px 8px;font:14px monospace;border-radius:6px}
+.group button:nth-child(8){grid-column:2}
+.group:last-child button{border-color:#985116}
+.group button.active{background:#0b655e;color:white}
+#mix{font-size:17px}#result{border-top:1px solid #abc5bc;padding-top:10px}
+#traces{cursor:pointer}
+#read{display:flex;flex-wrap:wrap;gap:22px;margin-top:15px;font-size:14px}
+#read b{font:normal 27px Georgia;display:block}
+#read div:nth-child(2){color:#057364}#read div:nth-child(3){color:#99490c}
+label,summary{font-weight:600}summary{cursor:pointer}
+output{font-variant-numeric:tabular-nums}
+.scroll{overflow:auto}table{width:100%;white-space:nowrap;border-collapse:collapse}
+th,td{padding:9px;border-bottom:1px solid #b5ccc4;text-align:right}th:first-child{text-align:left}
+#crossing{background:#f0eade}
+@media(max-width:950px){.group button{padding:6px 1px}}
+@media(max-width:790px){main{grid-template-columns:1fr}section,article{padding:15px}.group b{width:100%}button,select{padding:7px 9px}}
+@media(max-width:415px){.group{grid-template-columns:repeat(4,minmax(0,1fr))}.group b{grid-column:1/-1}.group button:nth-child(8){grid-column:auto}}
+</style>
+<header><span>GFD &nbsp; / &nbsp; Field lab</span><span>Study 36 &nbsp; · &nbsp; I Ching register</span></header>
+<h1>Opposition and reversal</h1>
+<p>Flip a hexagram, inspect the 21 Walsh gates, then follow power through the four interfaces. The register tests and the five-cell simulation have separate controls.</p>
+<main><article>
+<div class="line"><small>01 &nbsp; / &nbsp; Six lines</small><label for="tile">Engine tile <select id="tile"></select></label></div>
+<svg viewBox="0 0 400 199" id="lines" role="img" aria-label="Selected hexagram with its opposite and inverted partners"></svg>
+<div class="line"><button id="C">Cuo · flip</button><button id="Z">Zong · reverse</button><button id="reset">Reset</button></div>
+<p>Read lines from the bottom up. Each line pairs with its counterpart in the other trigram. The labels below the lines are engine addresses.</p>
+</article>
+<section><small>02 &nbsp; / &nbsp; Projective labels</small><h2>Four ways a gate can behave</h2>
+<div id="gates"></div><div id="result"></div>
+<footer>Digits 0, 1, 2, 3 represent 0, 1, ω, ω². Labels use last nonzero digit 1. The three signs follow Walsh frequencies q, ωq, ω²q.</footer>
+</section></main>
+<section id="crossing"><small>03 &nbsp; / &nbsp; Exact first crossing</small><h2>Where does the power enter?</h2>
+<p>In chamber B of an initially empty neighbor, three quarters of either input lands in the 16 Cuo-active labels. Each label includes a gate and its two rotating companions.</p>
+<div class="scroll"><table><thead><tr><th>Launch</th><th>12 generic</th><th>4 odd</th><th>3 even</th><th>2 Pascal</th><th>Constant</th></tr></thead>
+<tbody><tr><th>Signed χ</th><td>3/4</td><td>0</td><td>0</td><td>1/4</td><td>0</td></tr>
+<tr><th>Symmetric</th><td>62/216</td><td>100/216</td><td>19/216</td><td>8/216</td><td>27/216</td></tr></tbody></table></div>
+<p>On port 0 all the arriving power is R-fixed. On each other port, 8/9 of the Cuo-active share enters rotating sectors. That gives 2/3 of total incoming power. The table shows the leading coefficient as time tends to zero.</p></section>
+<section><small>04 &nbsp; / &nbsp; Five cells · 670 complex amplitudes</small>
+<h2>Does rotation become a core vortex?</h2>
+<nav><label>Launch <select id="seed"><option value="signed">Signed Pascal shell</option><option value="symmetric">Symmetric partner</option><option value="triple">TIME triple</option></select></label>
+<label>Contact <select id="contact"><option value="1">On</option><option value="0">Off</option></select></label>
+<label>Port <select id="port"><option value="1">1 · off-axis</option><option value="0">0 · axial</option></select></label><button id="csv">Save CSV ↓</button></nav>
+<div id="read"><div>Model time<b id="t"></b></div><div>Nontrivial V₄ share<b id="v"></b></div><div>Rotating R share<b id="r"></b></div><div>Core loops now<b id="count"></b></div></div>
+<svg viewBox="0 0 850 184" id="traces" role="img" aria-label="Nontrivial translation and rotating power fractions, with winding samples marked below"></svg>
+<input type="range" min="1" max="400" value="100" id="index" aria-label="Sample">
+<div class="line"><button id="play">Play</button><b id="hits"></b></div>
+<p id="explanation"></p>
+<footer>Fractions use the selected neighbor's full power, including its six axial sites. The navy strip marks samples with a triangle whose three directed bond currents exceed 10⁻⁸. The simulation evolves the unmodified corner Hamiltonian.</footer></section>
+<details><summary>What the operators establish</summary>
+<p>Cuo supplies 16 internal contrasts, ten exchange-even and six exchange-odd. The three even binary gates require an extra operation, such as flipping one paired digit at a time. The two Pascal labels are fixed individually by all three tests. Their symmetric combination shares those symmetries with the sum of the even binary gates.</p>
+<p>In the native chamber coupling, both active groups transmit directly. Exclusive two-mode transmission is a feature of the separate hybrid model. This experiment does not establish a gravitational coupling.</p>
+</details>
+<script src="engine.js"></script><script src="closure29.js"></script><script src="surface30.js"></script><script src="observe30.js"></script><script src="core31.js"></script><script src="observe31.js"></script><script src="walk32.js"></script><script src="lapse33.js"></script><script src="time33.js"></script><script src="sectors34.js"></script><script src="register36.js"></script><script src="register36_view.js"></script></html>

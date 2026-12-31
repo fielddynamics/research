@@ -3,7 +3,7 @@ const RangeStudy=(()=>{
   'use strict'
   const node=typeof module!=='undefined'
   const {Engine,S,dot}=node?require('./engine'):GFD
-  const source=node?require('./source'):SourceStudy
+
   function ball(depth){
     if(!Number.isInteger(depth)||depth<0||depth>32)throw Error('Choose an integer depth from 0 through 32')
     const sites=[[0,0,0]],index=new Map([['0,0,0',0]]),bonds=[],layer=[0]
@@ -39,6 +39,7 @@ const RangeStudy=(()=>{
     return new Extended({seed:'transfer',g:1,...options,mode:'fine',count:1})
   }
   function probe(law='resolved'){
+    const source=node?require('./source'):SourceStudy
     const u=source.ground(law).u
     return [0,132].map(k=>{
       const v=u.slice(k,k+132),n=Math.sqrt(dot(v,v))

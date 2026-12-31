@@ -157,5 +157,37 @@ assert '<script src=' not in axial
 (root/'GFD-Core-Lab.html').write_text(axial,encoding='utf-8')
 
 from html import escape
+classic_lab=(root/'register36.html').read_text()
+for f in ('engine.js','closure29.js','surface30.js','observe30.js','core31.js','observe31.js','walk32.js','lapse33.js','time33.js','sectors34.js','register36.js','register36_view.js'):
+    classic_lab=classic_lab.replace(f'<script src="{f}"></script>', '<script>\n'+(root/f).read_text()+'\n</script>')
+assert '<script src=' not in classic_lab
+(root/'GFD-Cuo-Zong.html').write_text(classic_lab,encoding='utf-8')
+html=html.replace('<dialog id="axialLab"', '<template id="classicSource">'+escape(classic_lab)+'</template>\n<dialog id="axialLab"')
+triad_lab=(root/'triad35.html').read_text()
+for f in ('engine.js','closure29.js','surface30.js','observe30.js','core31.js','observe31.js','walk32.js','lapse33.js','time33.js','sectors34.js','range_study.js','cluster35.js','triad35.js','bench35.js','triad35_view.js'):
+    triad_lab=triad_lab.replace(f'<script src="{f}"></script>', '<script>\n'+(root/f).read_text()+'\n</script>')
+assert '<script src=' not in triad_lab
+(root/'GFD-Triad.html').write_text(triad_lab,encoding='utf-8')
+html=html.replace('<dialog id="axialLab"', '<template id="triadSource">'+escape(triad_lab)+'</template>\n<dialog id="axialLab"')
+sector_lab=(root/'sectors34.html').read_text()
+for f in ('engine.js','closure29.js','surface30.js','observe30.js','core31.js','observe31.js','walk32.js','lapse33.js','time33.js','sectors34.js','bench34.js','sectors34_view.js'):
+    sector_lab=sector_lab.replace(f'<script src="{f}"></script>', '<script>\n'+(root/f).read_text()+'\n</script>')
+assert '<script src=' not in sector_lab
+(root/'GFD-Sectors.html').write_text(sector_lab,encoding='utf-8')
+html=html.replace('<dialog id="axialLab"', '<template id="sectorsSource">'+escape(sector_lab)+'</template>\n<dialog id="axialLab"')
+time_lab=(root/'time33.html').read_text()
+for f in ('engine.js','closure29.js','surface30.js','observe30.js','core31.js','observe31.js','walk32.js','lapse33.js','time33.js','bench33.js','time33_view.js'):
+    time_lab=time_lab.replace(f'<script src="{f}"></script>', '<script>\n'+(root/f).read_text()+'\n</script>')
+assert '<script src=' not in time_lab
+(root/'GFD-TIME-Lab.html').write_text(time_lab,encoding='utf-8')
+html=html.replace('<dialog id="axialLab"', '<template id="timeSource">'+escape(time_lab)+'</template>\n<dialog id="axialLab"')
 html=html.replace('<dialog id="axialLab"', '<template id="axialSource">'+escape(axial)+'</template>\n<dialog id="axialLab"')
 (root/'Hadamard-Field-Lab.html').write_text(html,encoding='utf-8')
+
+walk=(root/'walk32.html').read_text()
+import json
+assert json.loads((root/'pi32.json').read_text())['digits'] in walk
+for f in ('engine.js','closure29.js','surface30.js','observe30.js','core31.js','observe31.js','walk32.js','walk32_view.js'):
+    walk=walk.replace(f'<script src="{f}"></script>', '<script>\n'+(root/f).read_text()+'\n</script>')
+assert '<script src=' not in walk
+(root/'GFD-Octal-Walk.html').write_text(walk,encoding='utf-8')

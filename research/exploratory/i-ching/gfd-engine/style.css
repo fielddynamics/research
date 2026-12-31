@@ -70,7 +70,7 @@ dialog:has(#benchResults){width:min(570px,92vw)}
 #research{color:var(--cyan);background:#16323e}
 #researchDialog{width:min(1050px,96vw);max-width:96vw;max-height:95dvh;padding:0;background:#101b29;line-height:1.45}
 .exp-top,.exp-tools,.exp-time,#expLegend{display:flex;align-items:center;gap:10px}
-.exp-top{padding:13px 22px;border-bottom:1px solid var(--line);background:#152232}
+.exp-top{flex-wrap:wrap;padding:13px 22px;border-bottom:1px solid var(--line);background:#152232}
 .exp-top span{font:12px var(--mono);letter-spacing:1px;color:var(--muted);margin-left:auto}
 .exp-layout{display:grid;grid-template-columns:208px minmax(0,1fr);min-height:min(610px,78dvh)}
 #expTracks{display:flex;flex-direction:column;gap:6px;padding:20px 11px;background:#0c1520}
@@ -170,3 +170,4 @@ dialog:has(#benchResults){width:min(570px,92vw)}
 #closeAxial{margin:6px 12px;height:34px}
 #axialFrame{display:block;width:100%;height:calc(100% - 46px);border:0;background:#f7f5ef}
 @media(max-width:400px){#expHeading{font-size:16px}.exp-top{gap:4px;padding:7px}}
+@media(max-width:450px){.exp-top{flex-wrap:wrap}.exp-top button{padding:5px 7px;font-size:12px}#openAxial{padding:5px 7px}}

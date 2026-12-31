@@ -1,10 +1,30 @@
-# GFD · Hadamard Field Lab v31
+# GFD · Hadamard Field Lab v36
 
 Open **Hadamard-Field-Lab.html** from the release in a modern browser. It runs locally and needs no installation or internet connection. From source, open index.html alongside the scripts or run `python bundle.py` to create the standalone file.
 
 The refined model keeps **16 subchannels × 4 faces = 64 addresses**. Two chamber amplitudes at each address plus four Field Origin components give 132 complex amplitudes per cell. The scene editor supports 17 cells and 2,244 amplitudes. The spatial solver extends to 363 cells and 47,916 amplitudes. Time, energy and currents are in dimensionless model units.
 
 Read [MODEL.md](MODEL.md) for equations and the research sources. [AUDIT.md](AUDIT.md) summarizes the evidence, fixes, reproducibility and limits. [PHYSICS.md](PHYSICS.md) and [NUMERICS.md](NUMERICS.md) describe the independent checks.
+
+## Opposition and reversal · Study 36
+
+Open **Experiments → Cuo & Zong** or **GFD-Cuo-Zong.html**. Flip and reverse the six lines, inspect all 21 projective labels and compare register rotation with measured core currents. [Study 36](CLASSICAL36.md) derives the 16 + 5 selection, the three extra contrasts, the signed direction and the four-port power split.
+
+## Three neighboring vortices · Study 35
+
+Open **Experiments → Triad** or **GFD-Triad.html**. Follow resolved directed circuits, compare two central phase rates, remove neighbor bonds and export the measurements. This study uses the six-site corner variant with 2 × 64 chamber amplitudes plus six axial amplitudes per cell. [Study 35](TRIAD35.md) includes the six investigations, larger spatial tests and controls. [The Schur audit](SCHUR35.md) compares static, dual-chamber and driven models with the signed and symmetric Pascal inputs. See the [revised synthesis](SYNTHESIS35.md) and the [exact nonlinear reduction](PASCAL35.md).
+
+## Rotation sectors · Study 34
+
+Open **Experiments → Sectors** or **GFD-Sectors.html**. Compare equal phase and ±120° preparations across each of the 21 orbits. In five cells, try equal phase on A012 to see neighboring loops while the full field stays invariant. The separate gravity table compares tile and sector probes across five and seventeen cells. [Study 34](SECTORS34.md) links all six studies and reproduction commands.
+
+## Does a TIME vortex change every clock? · Study 33
+
+Open **Experiments → TIME** or **GFD-TIME-Lab.html**. The single-cell lab reruns the field for your chosen tile, load, coupling and core inputs. Save its time series or compare the fixed five-cell experiment below the graph. [Study 33](TIME33.md) links the six investigations, the independent tangent solver and the data.
+
+## Octal π and the last unseen triangle · Study 32
+
+Open **GFD-Octal-Walk.html** or the source **walk32.html**. Jump between steps 41, 99 and 332. Compare a frozen field to sequential measurements on an evolving field, then change the digit order. [Study 32](WALK32.md) gives the signed current law, the coverage proof, controls and reproduction commands. The walk only selects measurements.
 
 ## Inside the octahedron · Study 31
 

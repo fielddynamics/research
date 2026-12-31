@@ -1,0 +1,289 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GFD · The last unseen triangle</title><style>
+body{margin:4vw auto;max-width:800px;padding:0 5vw 3rem;background:#f8f6ef;color:#143537;font:17px/1.6 system-ui}h1,h2,h3{font:normal 1.9em/1.12 Georgia;color:#103d40;margin:1.25em 0 .5em}h1{font-size:clamp(38px,6vw,58px);letter-spacing:-.03em}h3{font-size:1.45em}h1+p{color:#00675b;font-weight:600}table{border-collapse:collapse;width:100%;font-size:.9em;display:block;overflow:auto}td,th{text-align:left;border-bottom:1px solid #c4d4d0;padding:.55em}th{background:#103d40;color:white}pre{background:#e1eee9;padding:1em;overflow:auto;font-size:.92em}p{overflow-wrap:anywhere}@media print{body{font-size:11pt}table,pre{break-inside:avoid}}
+</style><body><h1 id="the-last-unseen-triangle">The last unseen triangle</h1>
+<p><em>GFD Study 32 · Octal π, the 64 hexagrams and the octahedral
+core</em></p>
+<p>At step 40, a current could travel around <strong>Wind → Fire → Lake
+→ Wind</strong> without changing any measurement made so far. At step
+41, the walk reads Wind → Fire. This removes the last ambiguity in a
+fixed, divergence-free flow. A changing field presents a different
+problem. Even after visiting every bond, sequential samples can give the
+wrong sign.</p>
+<p>Open <strong>GFD-Octal-Walk.html</strong> and jump to 99. Switch from
+Evolving field to Frozen snapshot. The green trace uses all bonds at one
+instant. The dashed orange trace stores one reading per bond. The launch
+shown above the graph is a separate experiment at the selected
+address.</p>
+<h2 id="how-a-hexagram-becomes-a-measurement">How a hexagram becomes a
+measurement</h2>
+<p>Following the research convention in Vertex Read
+(<code>VERTEX_READ.md</code>), start at 3. Read the fractional digits of
+π = 3.1103755242102643… in base eight. Given digit d, move from a to b =
+(a + d) mod 8. For example the first four moves are 3 → 4 → 5 → 5 → 0. A
+zero digit still records a hexagram. The lower trigram is a and the
+upper trigram is b. Lines in each are read bottom first with weights 4,
+2, 1. This is a modern encoding, with no historical claim about the
+intent of the I Ching.</p>
+<p>Pair corresponding bits as 2aᵢ + bᵢ to form the word (c,u,k). Set f =
+c XOR u XOR k. This gives tile (f,c,u), one of four faces with sixteen
+subchannels each. The sign χ is the permutation sign of (c,u,k,f), zero
+for a repeat.</p>
+<p>For each address, count odd Chinese Pascal triangle entries at rows a
+and 7−a crossed with columns b and 7−b. Entries beyond a row are zero.
+Exactly 24 addresses have one hit. They are exactly the distinct words
+with maximum multinomial weight 7!/(4!2!1!) = 105. Assign the six axial
+sites (+X,+Y,+Z,−X,−Y,−Z) the labels (4,2,1,3,5,6). The same 24
+addresses are the two directions of each of twelve octahedral bonds. The
+other 40 still address surface tiles. This correspondence is checked
+exhaustively against the existing Pascal atlas.</p>
+<h2 id="three-meanings-of-a-complete-read">Three meanings of a complete
+read</h2>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Step</th>
+<th style="text-align: right;">Hexagrams</th>
+<th style="text-align: right;">Bonds</th>
+<th style="text-align: right;">Directions</th>
+<th>First event</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">7</td>
+<td>All eight trigrams visited</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+<td>One independent loop remains hidden</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td>Seven independent cycle components distinguishable</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">20</td>
+<td>Water → Wind, word 031, tile A203, χ = +1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">209</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">23</td>
+<td>Only Wind → Water missing among the 24</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">311</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">23</td>
+<td>All 40 unsigned addresses visited</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">332</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">24</td>
+<td>Wind → Water, word 032, tile A103, χ = −1</td>
+</tr>
+</tbody>
+</table>
+<p>The octahedron has 12 − 6 + 1 = 7 independent cycles. Two candidate
+flows with the same divergence and measurements differ by a circulation
+on the unseen bonds. At step 40 the unseen bonds are 1–5, 2–3, 3–5, 5–6
+and 3–6. Adding a unit loop 3 → 5 → 6 → 3 changes the signed observable
+below by −3. At step 41 removing 3–5 leaves a forest. Solve the unknown
+flows successively at leaves by conservation. No free loop remains. This
+proves the threshold, including for the signed observable. The viewer
+reports rank, while the orange trace simply holds readings without
+solving for missing values.</p>
+<p>This proof assumes a single fixed field with known divergence, for
+example a divergence-free cycle projection. Raw core currents may
+exchange power with the surface. If arbitrary bond values are allowed,
+direct coverage takes 99 steps. The reverse address arrives 233 steps
+later. Reversing a bond negates its instantaneous current. It need not
+give the negative of a sample taken 233 steps earlier.</p>
+<h2 id="what-the-signed-address-detects">What the signed address
+detects</h2>
+<p>Let q be the complex six-site amplitude. With bond weight −1/2 the
+engine current from i to j is Im(conj(qᵢ) qⱼ). Define L as the sum over
+the twelve bonds, each counted once with its χ sign. Equivalently,
+orient every sign combination of Y → X, Z → Y and X → Z positively. With
+Eₓ, Eᵧ, E𝓏 the means of each opposite pair,</p>
+<pre><code>L = 4 Im(conj(Eᵧ) Eₓ + conj(E𝓏) Eᵧ + conj(Eₓ) E𝓏).</code></pre>
+<p>In the axial order above, L = Re(q)ᵀ C Im(q) where C consists of four
+identical 3 × 3 blocks R,</p>
+<pre><code>R = [ 0 -1  1 ]
+    [ 1  0 -1 ]
+    [-1  1  0 ].</code></pre>
+<p>Let X contain the signed Cartesian unit vectors as rows, U = [1/√6,
+X/√2] with a constant first column, and Q = I − UUᵀ. Then QCQ = C and
+rank(Q) = 2. Thus L measures signed phase area in the two modes outside
+the original 3+1 projection. A zero can coexist with circulation in
+other components. With empty initial core, the plain octahedral model
+drives only U and keeps L zero. Study 31's experimental corner coupling
+adds QJ, where J records corner incidence, and opens this channel.</p>
+<h3 id="prediction-for-a-single-tile">Prediction for a single tile</h3>
+<p>For an impulse of amplitude A on one tile, otherwise empty, the
+contact-free linear corner model gives</p>
+<pre><code>L(t) = −(4/9) |A|² χ t⁷ + O(t⁹).</code></pre>
+<p>This is a short-time result in model units. The seventh power counts
+the first surviving order in time. It supplies no factor of 7π. The scan
+digits never enter the Hamiltonian.</p>
+<p>To check the coefficient, use surface, Uᵀq and Qq coordinates. With S
+and W the Study 31 surface and origin blocks and D = QJ, the linear
+matrix is</p>
+<pre><code>H = [ S   Wᵀ                  Dᵀ ]
+    [ W   diag(−1,1,1,1)     0  ]
+    [ D   0                   2I ].</code></pre>
+<p>For unit launch A012, χ = −1. Write mⱼ for the last six entries of Hʲ
+applied to the launch vector. The first two vanish. The next four are
+two copies each of the following triples.</p>
+<pre><code>m₂ = (2,2,−4)/3
+m₃ = −4m₂
+m₄ = (38,36,−74)
+m₅ = (−824,−824,1648)/3</code></pre>
+<p>The order-five term vanishes by collinearity. At order seven, m₂ᵀ C
+m₅ / 240 + m₄ᵀ C m₃ / 144 = 4/9. Even powers vanish by complex
+conjugation under time reversal. The integer calculation uses 6H and
+checks all 48 signed launches across both chambers.</p>
+<p>For the other 80 launches two unused tetrahedral labels can be
+exchanged while fixing the input. This odd permutation reverses L.
+Indeed, relabeling the tetrahedron permutes the three opposite edge
+pairs with the same parity, and flipping an axial sign leaves its pair
+mean unchanged. The symmetric single-cell equations respect this
+relabeling, forcing zero. Distinct words lie in one orbit within each
+chamber, so their curves agree up to sign. A later reversal in time is
+possible.</p>
+<p>The numerical audit ran 64 tiles × 2 chambers × 2 models × 2 contact
+settings, with amplitude 0.75 at t = 0.5. Each corner run over 64
+addresses gave 24 nonzero L values above 10⁻⁹. Each plain octahedral run
+gave zero such values. The nonlinear checks at g = 1 test the pattern at
+this time. The coefficient proof uses g = 0.</p>
+<h2 id="the-snapshot-experiment">The snapshot experiment</h2>
+<p>One A012 launch in the nonlinear corner model evolves by 0.01 model
+units per digit. A signed address updates one stored bond. Other
+addresses leave the memory unchanged. Unread values start at zero. The
+same schedule separately reads a frozen t = 0.5 field.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Step</th>
+<th style="text-align: right;">Simultaneous L</th>
+<th style="text-align: right;">Latest per bond</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">−0.0000499203</td>
+<td style="text-align: right;">+0.00237607</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">332</td>
+<td style="text-align: right;">+0.00553926</td>
+<td style="text-align: right;">+0.00404541</td>
+</tr>
+</tbody>
+</table>
+<p>For the frozen field both readings equal +0.0002812433 from step 99
+onward. For the evolving field even the sign can differ. Halving the
+time step reproduces simultaneous readings at common times within 10⁻¹⁰
+over the matched interval. A useful next experiment is to time-stamp
+each bond and predict its value at a common time using only observed
+data. Compare that estimate against the full engine state on held-out
+launches.</p>
+<h2 id="is-π-optimal">Is π optimal?</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Route</th>
+<th style="text-align: right;">Rank 7</th>
+<th style="text-align: right;">12 bonds</th>
+<th style="text-align: right;">24 directions</th>
+<th style="text-align: right;">64 addresses</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Octal π</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">332</td>
+<td style="text-align: right;">332</td>
+</tr>
+<tr class="even">
+<td>Same digits reversed</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">195</td>
+<td style="text-align: right;">330</td>
+</tr>
+<tr class="odd">
+<td>Constructed circuit</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr class="even">
+<td>Shuffled digits, median</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">221</td>
+<td style="text-align: right;">284</td>
+</tr>
+<tr class="odd">
+<td>Uniform independent digits, median</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">222</td>
+<td style="text-align: right;">290</td>
+</tr>
+</tbody>
+</table>
+<p>The constructed route traverses every bond once, reverses the
+circuit, then uses a directed Euler circuit of the remaining 40
+addresses. It reaches the counting lower bounds for the last three
+columns. The two random ensembles each used 20,000 walks of length 332,
+seed 32031, with incomplete times recorded as 333. Among shuffles,
+48.785% covered every bond by 99 and 73.33% covered every address by
+332. The shared endpoint at 332 was noticed after examining this prefix.
+It is descriptive. These tests give no evidence that π minimizes
+coverage time or that the native dynamics generate this schedule. The
+circulation law holds independently of which address gets read next.</p>
+<h2 id="reproduction">Reproduction</h2>
+<p>Run from the extracted source directory with Python, NumPy, SciPy and
+Node.js. The browser check also uses Playwright with Chromium.</p>
+<pre><code>python -B bundle.py
+python -B pascal32.py --check
+node walk32_test.js
+python -B walk32_browser_test.py</code></pre>
+<p>The Python check brackets π with rational arctangent sums and tests
+ranks by linear algebra. Node independently compares the BBP digits and
+counts cycles in the unseen graph. The scan32 folder contains the three
+scans and all 512 launches. Use the --write option on the Node test to
+regenerate those CSVs. See Study 31 (<code>CORE31.md</code>), transfer
+(<code>TRANSFER31.md</code>) and octal traffic
+(<code>OCTAL_TRAFFIC.md</code>) for the underlying model and earlier
+controls.</p>
+</body></html>

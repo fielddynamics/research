@@ -210,12 +210,19 @@
     $('traceType').value=traceKey
     landmark(result.replayTime??1)
   }
-  $('openAxial').onclick=()=>{
+  function lab(key,page,title){
+    $('axialLab').setAttribute('aria-label',title)
+    $('axialFrame').title=title
     $('axialLab').showModal()
-    const embedded=$('axialSource')
+    const embedded=$(key+'Source')
     if(embedded)$('axialFrame').srcdoc=embedded.content.textContent
-    else $('axialFrame').src='core31.html'
+    else $('axialFrame').src=page
   }
+  $('openAxial').onclick=()=>lab('axial','core31.html','Octahedral core lab')
+  $('openTime').onclick=()=>lab('time','time33.html','TIME face lab')
+  $('openClassic').onclick=()=>lab('classic','register36.html','Cuo and Zong')
+  $('openTriad').onclick=()=>lab('triad','triad35.html','Three neighboring cores')
+  $('openSectors').onclick=()=>lab('sectors','sectors34.html','Rotation sectors')
   $('closeAxial').onclick=()=>$('axialLab').close()
   $('axialLab').onclose=()=>{
     $('axialFrame').removeAttribute('srcdoc')

@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFD · Three sectors</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ef;color:#143537;margin:0 auto;width:min(1100px,93%);font:16px/1.48 system-ui;padding:24px 0 50px}
+h1,h2{font:normal clamp(32px,4.4vw,54px)/1.05 Georgia;letter-spacing:-.03em;margin:20px 0 6px}
+h2{font-size:29px;margin:9px 0}p{max-width:85ch;margin:8px 0 15px}
+header,nav,.line{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header,small{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#066158}
+header{border-bottom:1px solid #acc5bb;padding-bottom:12px}nav{justify-content:flex-start;margin:16px 0}
+select,button{font:600 14px system-ui;padding:8px 12px;cursor:pointer;border-radius:20px;background:#fcfbf5;border:1px solid #679e96;color:#095951}
+button:hover,button.active,#play{color:white;background:#0b655e}
+main{display:grid;grid-template-columns:1fr 1.16fr;gap:18px}
+article,section{border-radius:16px;padding:22px;min-width:0;background:#e4eeea}
+article{background:#0c2b37;color:white}article small{color:#7adccc}
+article p,footer{font-size:14px;margin-bottom:3px}article p{color:#d5e3e6}
+#digit{font:600 15px monospace}input{width:100%;accent-color:#0b675e;margin:12px 0 6px}
+#counts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#counts div{padding:9px 0;border-top:1px solid #abc3bc}
+strong{display:block;font:normal 26px Georgia;color:#115e58}output,b{font-variant-numeric:tabular-nums}
+#panel{margin:18px 0;background:#fffdf8;border:1px solid #d4ded9}
+#panel .line{justify-content:flex-start}#panel b{font-size:18px}
+#plot{width:100%;height:180px;display:block;margin-top:15px}footer{color:#365356}
+@media(max-width:760px){main{grid-template-columns:1fr}article,section{padding:15px}nav{gap:6px}button,select{padding:7px 10px}}
+nav label{display:block;flex:auto;min-width:0;font-size:13px;font-weight:600}select{display:block;width:100%;margin-top:4px}
+main{grid-template-columns:1fr 1.14fr}#phases{display:block;width:100%;max-height:283px}
+.tools{margin:16px 0}.tools input{flex:1;min-width:95px;margin:0}#play{min-width:76px}
+#plot{height:135px;cursor:crosshair}#bars{display:flex;height:12px;border-radius:8px;overflow:hidden;margin:8px 0 16px}
+#labels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#labels b{display:block;font-size:20px}
+#labels div{font-size:13px;font-weight:600}#counts strong{font-size:22px}
+table{width:100%;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}td,th{padding:7px;border-bottom:1px solid #dbe4e2}
+td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}.in{color:#066158}.out{color:#973a16}
+summary{cursor:pointer}canvas{touch-action:pan-y}
+@media(max-width:760px){main{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr}select{font-size:12px;padding:8px 3px}button{font-size:12px}.tools input{order:4;flex-basis:100%}#labels b{font-size:16px}#panel nav label:last-of-type{grid-column:span 2}}
+</style>
+<header><span>GFD · Study 34</span><span>22 + 21 + 21</span></header>
+<h1>Which phases sustain a vortex?</h1>
+<p>Set the phase step along one three-address orbit. The three pure launches put the same power on each tile. Compare their currents and the rates of two clocks on the TIME face.</p>
+<nav>
+<label>Preparation<select id="mode"><option value="plus">+120° rotation</option><option value="minus">−120° rotation</option><option value="zero">Equal phase</option><option value="dual">Equal 0 and + sectors</option><option value="single">First tile only</option></select></label>
+<label>Orbit<select id="tile"></select></label>
+<label>Core<select id="model"><option value="corner">Octahedron + corners</option><option value="oct">Octahedron</option><option value="lift">3+1 lift</option></select></label>
+<label>Core inputs<select id="mask"><option value="15">All faces</option><option value="1">TIME only</option><option value="14">Without TIME</option></select></label>
+<label>Contact<select id="g"><option value="1">Nonlinear</option><option value="0">Off</option></select></label>
+<label>Cells<select id="count"><option>1</option><option>5</option></select></label>
+</nav>
+<main><article>
+<small id="orbit"></small><h2 id="title"></h2>
+<svg id="phases" viewBox="0 0 390 280" aria-label="Phase arrows and currents on the positive-axis triangle"></svg>
+<p>White hands show phase on the three positive core axes. Gold arrows show the measured bond currents. A winding requires all three to exceed 10⁻⁸ in a consistent direction.</p>
+</article>
+<section>
+<small>Sector share of total power</small>
+<div id="labels"></div><div id="bars"></div>
+<small>TIME phase speed / vacuum speed</small>
+<canvas id="plot" aria-label="Reference and contact phase rates over eight model time units"></canvas>
+<div id="counts"><div>Reference<strong id="ref"></strong></div><div>Contact<strong id="rate"></strong></div><div>Core loop frames<strong id="hits"></strong></div><div>Chamber B share<strong id="b"></strong></div></div>
+<footer id="note"></footer>
+</section></main>
+<section id="near" hidden style="margin-top:14px"><small>Local core winding · frames out of 400</small><div id="neighbors" class="line"></div>
+<footer>A global rotation permutes three neighbors and leaves the center and port 0 fixed. Select Equal phase to see local loops with zero global rotating power.</footer></section>
+<div class="line tools"><button id="play">Play</button><button id="peak">Peak loop</button><input id="slider" aria-label="Time" type="range" min="0" max="400" value="50"><output id="now"></output><button id="csv">Save trace</button></div>
+<section id="panel">
+<small>Independent gravity test · recorded runs</small>
+<h2>Do neighboring probes respond alike?</h2>
+<p>These runs use A012 → A031 → A023, amplitude 0.75, all core inputs and nonlinear contacts. The table compares changes in inward wave acceleration relative to vacuum. The final column averages the two rotations and subtracts the equal-phase response.</p>
+<nav><label>Cluster<select id="size"><option>5</option><option>17</option></select></label>
+<label>Model time<select id="sample"><option>0.5</option><option>1</option><option>1.5</option><option selected>2</option></select></label>
+<label>Neighbor probes<select id="family"><option value="tile">Individual tiles</option><option value="phase">Three phase sectors</option></select></label></nav>
+<div class="scroll"><table><thead><tr><th>Probe</th><th>Equal phase</th><th>+120°</th><th>−120°</th><th>Rotation effect</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="verdict"></p>
+<footer>Values in bond lengths per model time squared. A negative value means less inward curvature relative to the comparison run. This measurement does not track a point mass.</footer>
+</section>
+<details><summary>How to read this experiment</summary>
+<p>The I Ching register has one fixed tile and 21 triples. Each triple contributes one amplitude per sector. The six core sites contribute two triples per cell. In a cluster the rotation also permutes cells. Look for power entering the negative sector when both 0 and + are present, then turn contact off.</p>
+<p>Loop frames count any of the eight core triangles in the central cell. The graphic isolates one triangle. The clock traces are instantaneous phase responses on two pairs of tiles with the same vacuum rate. The contact probe uses a nonlinear site. The reference avoids contacts. A common rescaling would move both by the same factor.</p>
+<p>The launch controls above the graph recompute single or five-cell dynamics. The independent table below uses archived tangent integrations with no imposed gravity term. Its controls affect only the table.</p>
+</details>
+<script src="engine.js"></script><script src="closure29.js"></script><script src="surface30.js"></script><script src="observe30.js"></script><script src="core31.js"></script><script src="observe31.js"></script><script src="walk32.js"></script><script src="lapse33.js"></script><script src="time33.js"></script><script src="sectors34.js"></script><script src="bench34.js"></script><script src="sectors34_view.js"></script></html>
