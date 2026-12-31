@@ -4,9 +4,9 @@ Draw three broken lines, one above another. Join the two halves of the bottom li
 
 Change the middle line next, then the top. You have passed through Lake and arrived at Heaven. Keep the four drawings somewhere handy. In a moment we will follow the very same path along the edges of a cube.
 
-![Earth, Thunder, Lake and Heaven. At each step the newly joined line is green.](diagrams/introduction/01-change.svg)
+![Earth, Thunder, Lake and Heaven. Green marks the line that changes and its matching digit.](diagrams/introduction/01-change.svg)
 
-*Read from left to right. The digits underneath each figure record its lines from the bottom up.*
+*Read from left to right. The digits record the lines from the bottom up. Watch the highlighted 1 move one place to the right at each step.*
 
 This introduction follows one question through the research programme of **Gravity Field Dynamics (GFD)**. If a pattern of lines tells us where a disturbance begins, how much can we tell about the way it will move?
 
@@ -46,7 +46,7 @@ The *Shuo Gua* (說卦), a traditional commentary on the Changes, introduces the
 
 ![Heaven, Thunder, Water and Mountain above Earth, Wind, Fire and Lake. Figures in the same column have opposite lines.](diagrams/introduction/02-family.svg)
 
-*The eldest son and daughter have their distinctive line at the bottom. For the middle pair it is in the middle, and for the youngest pair it is at the top.*
+*The sons follow Heaven in the top row. The daughters follow Earth below. Read down a column to find two figures with every line reversed.*
 
 Look at Thunder, Water and Mountain. Their single solid line climbs from bottom to top. Read the digits in that order and you get `100`, `010` and `001`. With place values four, two and one, the three sons have numbers 4, 2 and 1.
 
@@ -92,7 +92,7 @@ Pick any two different even corners. To get from one to the other you must chang
 
 Four points, all six distances equal. That is a regular tetrahedron. Exactly the same argument works for the odd corners.
 
-![Two drawings of the same cube. TetA joins the four even corners in blue. TetB joins the four odd corners in orange. The two coloured diagonals on the front square cross at its centre.](diagrams/introduction/05-tetrahedra.svg)
+![Two drawings of the same cube. TetA joins the four even corners in blue. TetB joins the four odd corners in orange. The two coloured diagonals cross at the centre of the front square when the drawings are combined.](diagrams/introduction/05-tetrahedra.svg)
 
 *Find the front square in both drawings. In TetA the blue diagonal runs from Earth to Lake. In TetB the orange diagonal runs from Thunder to Water. Dashed lines show edges hidden from view.*
 
@@ -127,13 +127,13 @@ The cube has four body diagonals. The decision to follow this one comes from mar
 
 Hold the cube with Earth nearest your eye and Heaven directly behind it. The two parents appear at the centre. The six children arrange themselves around them.
 
-![A regular hexagon of Thunder, Lake, Water, Wind, Mountain and Fire. Dashed diameters connect complementary pairs.](diagrams/introduction/07-hexagon.svg)
+![From Earth, Thunder, Lake, Water, Wind, Mountain and Fire ring a smaller hexagon of six core sites. Dashed diameters join complements.](diagrams/introduction/07-hexagon.svg)
 
 *Follow the rim from Thunder to Lake to Water. A step changes one line. Going straight across the centre changes all three.*
 
 The two families alternate around the rim. Take every second corner and you draw one triangle. Take the other three and you draw its partner.
 
-There is a second hexagon to look for. The six vertices of the **inner octahedron** also project to a regular hexagon along this axis. These are different points in space. Three of them are nearer to you and three farther away. A circuit of the rim steps between those two levels six times.
+The smaller hexagon joins the six vertices of the **inner octahedron**. Each appears halfway from the centre to a trigram. To see why, take a square face of the cube that contains Earth. Its centre lies halfway along a diagonal from Earth to a daughter. Looking down the axis brings Earth to the middle of the picture and leaves the midpoint halfway out. Three core sites are nearer to you and three farther away. A circuit of the inner rim steps between those two levels six times.
 
 Remember those alternating steps. Near the end we will see how a current can keep going round in the same direction while the net flow between the two levels reverses.
 
@@ -148,7 +148,7 @@ Now set every light to 3. The average stays the same. Something visible up close
 
 Try giving the blue corners a plus sign and the orange corners a minus sign before averaging. For the first arrangement you get 2. For the second you get zero. That second measurement is a **contrast**.
 
-![Two readings of 5 and 1 give a mean of 3 and a contrast of 2.](diagrams/introduction/08-hadamard.svg)
+![Readings of 5 and 1 give a mean of 3 and a contrast of 2. Adding and subtracting recovers the readings.](diagrams/introduction/08-hadamard.svg)
 
 *For this example every corner of a given colour has the same reading. Adding the contrast to the mean recovers 5. Subtracting it recovers 1.*
 
@@ -178,7 +178,7 @@ Look for that number in the row just above the bottom of the triangle.
 
 ![The first eight rows of the arithmetic triangle. Row six reads 1, 6, 15, 20, 15, 6, 1. The next row has only odd entries.](diagrams/introduction/09-triangle.svg)
 
-*Each interior number is the sum of the two above it. Start counting rows at zero. Row six counts the ways to change zero through six lines. Its entries add to 64.*
+*Each interior number is the sum of the two above it. Follow 5 and 10 to the circled 15. Green marks odd numbers. Row six counts the ways to change zero through six lines. Its entries add to 64.*
 
 This array is widely known as Pascal's triangle. In China, Yang Hui recorded the method in 1261, crediting an earlier tradition associated with Jia Xian. Zhu Shijie included a version in his *Jade Mirror of the Four Elements* in 1303. In the 1790s Jiao Xun explicitly connected the sixth power of a binomial with the hexagrams.
 
@@ -210,17 +210,17 @@ Read down the last column. Put the weight 4 in box 1, the weight 2 in box 2 and 
 
 The Cauldron gives the word **123**. Box 0 is empty. Put its label last to make the ordered list `1230`. Swapping two labels reverses the orientation of a tetrahedron. We record that orientation with a sign, starting at plus for `0123`. Moving 0 from first to last takes three swaps, so the Cauldron has sign minus.
 
-![The same eight-by-eight table now shows twelve minus signs, twelve plus signs and forty blank squares. Two outlined cells are Wind below Fire and Wind below Lake.](diagrams/introduction/10-signs.svg)
+![The eight-by-eight table now shows twelve minus signs, twelve plus signs and forty blank squares. Two outlined cells are Wind below Fire and Wind below Lake.](diagrams/introduction/10-signs.svg)
 
 *All 64 places are still present. The signs pick out the 24 assignments with three distinct boxes. The two outlined neighbours have opposite signs.*
 
 How do those addresses fit on a tetrahedron? Give each face the number of its opposite tip. Join the midpoints of its edges to make four smaller triangles. Repeat inside each triangle. You now have **four faces with sixteen tiles apiece**.
 
-![Face 0 divided into sixteen triangular tiles. Tile 12 is highlighted and its mirror 13 is beside it.](diagrams/introduction/11-face.svg)
+![Face 0 divided into sixteen triangular tiles. The two highlighted triangles, A012 on the left and A013 on the right, are mirror images.](diagrams/introduction/11-face.svg)
 
 *Face 0 is the TIME face. The two digits inside each tile give its first and second subdivisions. Channel 1 contains tiles 10, 11, 12 and 13.*
 
-For our three distinct box labels, the empty box tells us the face. The first two digits tell us the subdivisions. On chamber A, the Cauldron therefore sits at **A012**. Wind below Lake gives the word `132` and sits next door at **A013**.
+For our three distinct box labels, the empty box tells us the face. The first two digits tell us the subdivisions. On chamber A, the Cauldron therefore sits at **A012**. Wind below Lake gives the word `132` and sits across the line of symmetry at **A013**.
 
 There is a rule that works even for repeated labels. Combine the three two-bit labels with **exclusive or**, written XOR. In each position equal bits give 0 and different bits give 1. For a word of three digits $c,u,k$, the face is $f=c\mathbin{\oplus}u\mathbin{\oplus}k$. Applying the same operation to $f,c,u$ returns $k$. This is why the conversion loses no addresses.
 
@@ -236,7 +236,7 @@ Keep Fire, put Lake after it and repeat. After three steps you are back where yo
 
 ![Wind and Fire at A012 lead to Fire and Lake at A031, then Lake and Wind at A023, then home.](diagrams/introduction/12-orbit.svg)
 
-*These arrows change the address we read. No time has elapsed in the simulation.*
+*In each box the lower trigram comes first. The second trigram becomes the first in the next box. These arrows change the address we read. No time has elapsed in the simulation.*
 
 Only Earth below Earth stays fixed after one step. The other 63 addresses form 21 groups of three. Each group has a mean and two independent ways to depart from the mean. With complex amplitudes we can organise the two departures as waves that advance by a third of a turn in opposite directions.
 
@@ -277,7 +277,7 @@ The walk gives us a practical puzzle. Suppose a steady current is flowing along 
 
 ![At steps 40, 41, 99 and 332 the walk has visited 27, 28, 46 and 64 distinct hexagrams respectively.](diagrams/introduction/13-walk.svg)
 
-*The bars count different addresses visited. The text describes what we can infer about a frozen field.*
+*A full bar represents all 64 addresses. At step 41, less than half the bar is filled, yet we can already recover the current on every bond of a frozen field.*
 
 The 24 signed addresses name the two directions of each of twelve bonds. At step 40 there is still an unseen triangle. A current could go round Wind, Fire and Lake without changing any measurement we have made. At **step 41** the walk reads Wind to Fire. There is our Cauldron again. The last hidden loop is broken. Conservation now lets us solve for the missing currents.
 
@@ -306,9 +306,9 @@ At the instant of the tap, every current is zero. As the field evolves, the hand
 
 ### 15. Which way will the core turn?
 
-Move the tap one tile, from A012 to its mirror A013. Use exactly the same initial power. Watch the **axial moment**, a signed sum that measures how strongly the currents turn about the TIME axis.
+Move the tap one tile, from A012 to its mirror A013. Use exactly the same initial power. Watch the **axial moment** $M$, a signed sum that measures how strongly the currents turn about the TIME axis.
 
-![Opposite axial moments for A012 and A013. The first peaks occur at the same time and have equal magnitude.](diagrams/introduction/14-mirror.svg)
+![The solid A012 curve and dashed A013 curve peak at model time 0.58, with axial moments of about +0.0166 and −0.0166.](diagrams/introduction/14-mirror.svg)
 
 *Reflection reverses the turn. Both runs begin with zero current. Positive means anticlockwise as seen from Earth.*
 
@@ -318,7 +318,7 @@ There is a surprise if we go looking for the clearest picture of circulation. Th
 
 ![At time 0.58 five of twelve arrows oppose the overall turn. At 53.05 all twelve agree, although the total moment is slightly smaller.](diagrams/introduction/15-bonds.svg)
 
-*The outer six edges follow the rim. The other six join the two sets of three sites into triangles. Arrow width increases with current magnitude. Crossings in the drawing are not extra sites.*
+*This is the smaller hexagon from the view down the TIME axis, enlarged with the same side facing you. Filled dots mark the nearer triangle and open dots the farther one. Thicker arrows mean stronger currents on the same scale in both pictures. Only the six dots are sites.*
 
 At time 0.58 three rim currents and two triangle currents run backwards. A few strong currents outweigh them. At 53.05 the total moment is slightly smaller, yet every arrow agrees.
 
@@ -334,7 +334,7 @@ The single tap produced two brief intervals when all twelve arrows and all three
 
 ![Net current between the two triangles is positive 0.007180 at time 53.05 and negative 0.000114 at 76.18.](diagrams/introduction/16-waist.svg)
 
-*The central arrow represents the sum across six bonds. It changes direction even though the field turns anticlockwise in both intervals.*
+*Seen from the side, the six dashed bonds connect the two triangles. Subtract Down from Up to get the net current. The central arrow shows its direction. The field turns anticlockwise in both intervals.*
 
 In both examples, power enters the core from A and leaves towards B. How can the internal current reverse? Each chamber can reach both triangles. The core can also store power and release it later. Measuring only the inlet and outlet would have missed the reversal.
 
@@ -342,7 +342,7 @@ The solver recorded 32,001 samples over 80 units of model time. The full test pa
 
 ![Six measured sites with twelve bonds beside a proposed hourglass with dashed spiral curves.](diagrams/introduction/17-hourglass.svg)
 
-*The solver supplies the six values on the left. The curves on the right illustrate a hypothesis about the space in between.*
+*The solver supplies a field value at each of the six dots on the left. The spiral curves on the right illustrate a hypothesis about the space in between.*
 
 A real test of the **hourglass vortex** would need measurements at several heights and radii. We would want to see the flow narrow towards the waist, cross it and widen again. We would also need to establish how long it persists. The [long runs on a prepared background](core-circulation/tank/README.md) found transfer in both directions.
 

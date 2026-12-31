@@ -80,44 +80,67 @@ def family(n):
     return (blue,rust)[bin(n).count('1')%2]
 
 
-def changes():
-    for i,n in enumerate([0,4,6,7]):
-        x = 92+152*i
-        trig(x,65,n,ink,94,20,11)
-        if i:
-            rect(x-47,65+(2-i)*20-5.5,94,11,teal)
-            arrow([x-92,65],[x-60,65],teal,2.5,.78,11)
-        label(x,139,names[n],ink,22,True)
-        label(x,174,f'{n:03b}',teal,23)
-    save('01-change',202,'One more solid line at each step, starting at the bottom')
-
-    for j,group in enumerate([[7,4,2,1],[0,3,5,6]]):
-        for i,n in enumerate(group):
-            x,y = 89+i*154,52+j*192
-            trig(x,y,n,family(n))
-            label(x,y+61,names[n],family(n),22,True)
-            label(x,y+91,['Father','Eldest son','Middle son','Youngest son','Mother',
-                  'First daughter','Second daughter','Third daughter'][j*4+i],sub,17)
-            label(x,y+123,f'{n:03b}',ink,22)
-    line((26,200),(614,200))
-    save('02-family',393,'Complementary trigrams in the traditional family, read by column')
-
-    label(356,32,'Upper trigram',teal,21,True)
-    label(52,80,'Lower',teal,20,True)
+def grid_headers(columns):
+    """Same 8 by 8 lookup for line patterns and Pascal signs."""
+    label(353,36,'Upper trigram',ink,24,True)
+    label(51,84,'Lower',ink,21,True)
     for i in range(8):
-        label(128+65*i,80,f'{i:03b}',sub,21)
-        label(51,126+63*i,f'{i:03b}',sub,21)
+        x,y = grid_point(i,i)
+        if i in columns:
+            rect(x-29,56,58,38,teal,6)
+        if i==3:
+            rect(19,y-19,64,38,teal,6)
+        label(x,83,f'{i:03b}',white if i in columns else sub,23,i in columns)
+        label(51,y+8,f'{i:03b}',white if i==3 else sub,23,i==3)
+
+
+def grid_point(a,b):
+    return 126+64*b,133+64*a
+
+
+def changes():
+    path=[0,4,6,7]
+    for i,n in enumerate(path):
+        x = 89+154*i
+        trig(x,59,n,ink,92,22,11)
+        if i:
+            assert n ^ path[i-1] == 1 << (3-i)
+            rect(x-46,59+(2-i)*22-5.5,92,11,teal)
+            arrow([x-96,59],[x-58,59],teal,3,.76,14)
+            rect(x+24*(i-2)-12,148,24,35,teal,5)
+        label(x,128,names[n],ink,23,True)
+        for j,bit in enumerate(f'{n:03b}'):
+            label(x+24*(j-1),174,bit,white if j+1==i else ink,25,j+1==i)
+    save('01-change',207,'Earth, Thunder, Lake, Heaven. The new solid line and its bit are marked together.')
+
+    # Each complementary pair shares a column. Family roles run left to right.
+    for i,son in enumerate([7,4,2,1]):
+        x=89+i*154
+        if i%2==0:
+            rect(x-75,16,150,398,'#edf1f2',10)
+        for j,n in enumerate([son,7-son]):
+            y=65+j*200
+            trig(x,y,n,family(n),87,18,10)
+            label(x,y+67,names[n],family(n),23,True)
+            label(x,y+98,['Father' if j==0 else 'Mother','Eldest','Middle','Youngest'][i],sub,21)
+            label(x,y+131,f'{n:03b}',ink,24)
+    line((21,215),(619,215))
+    save('02-family',430,'Heaven and the three sons above Earth and the three daughters. Opposite lines share a column.')
+
+    grid_headers([5])
     for a,b in product(range(8),repeat=2):
-        x,y = 128+65*b,119+63*a
-        focus = (a,b)==(3,5)
-        rect(x-30,y-29,60,58,teal if focus else ('#e9eeef' if (a+b)%2==0 else '#f3f3ef'))
-        trig(x,y+12,a,white if focus else family(a),39,7,4.4)
-        trig(x,y-12,b,white if focus else family(b),39,7,4.4)
-    label(320,632,'Wind below Fire   ·   011  /  101',teal,24,True)
-    save('03-register',659,'All 64 hexagrams in binary order. Row 011, column 101 is the Cauldron.')
+        x,y=grid_point(a,b)
+        focus=(a,b)==(3,5)
+        rect(x-30,y-30,60,60,teal if focus else mint if a==3 or b==5 else '#e9edef')
+        for v,delta in [(a,13),(b,-13)]:
+            trig(x,y+delta,v,white if focus else family(v),43,7.8,5)
+    label(320,662,'Wind below Fire   ·   The Cauldron',teal,24,True)
+    save('03-register',692,'All 64 hexagrams in binary order. Row 011, column 101 is the Cauldron.')
 
 
 V = np.array(list(product([1,-1],repeat=3)))
+# Orthogonal screen axes when viewed from Earth, with Thunder at right.
+TIME_VIEW=np.array([[-2,1,1],[0,sqrt(3),-sqrt(3)]])/sqrt(6)
 axes = np.vstack((np.eye(3),-np.eye(3)))[[0,5,1,3,2,4]]
 
 
@@ -198,32 +221,33 @@ def draw_core(q):
 
 
 def solids():
+    assert np.array_equal(V[[0,3,5,6]],T) and np.array_equal(V[[7,4,2,1]],-T)
     p = cube(280)
     outline(p)
     path = [0,4,6,7]
     for i,j in zip(path,path[1:]):
         arrow(p[i],p[j],teal,6,.53,22)
     for i,(x,y) in enumerate(p):
-        dot(p[i],teal if i in path else sub,8)
-        dx,dy = {0:(-15,-53),1:(0,-43),2:(-52,38),3:(0,-43),
-                 4:(0,37),5:(55,-40),6:(0,37),7:(16,46)}[i]
-        label(x+dx,y+dy,f'{i:03b}',ink,24,True)
-        label(x+dx,y+dy+27,names[i],sub,20)
-    save('04-cube',570,'Earth to Thunder to Lake to Heaven along three edges of the cube')
+        dot(p[i],family(i),8,white if family(i)==blue else rust,3)
+        dx,dy = {0:(-21,-53),1:(0,-43),2:(-52,38),3:(0,-43),
+                 4:(0,37),5:(56,-40),6:(0,37),7:(17,48)}[i]
+        label(x+dx,y+dy,f'{i:03b}',family(i),24,True)
+        label(x+dx,y+dy+27,names[i],ink,22)
+    save('04-cube',578,'Earth to Thunder to Lake to Heaven along three edges of the cube')
 
     for top,c,title in [(0,blue,'TetA  ·  even'),(535,rust,'TetB  ·  odd')]:
         p = cube(top+270)
-        label(320,top+37,title,c,26,True)
+        label(320,top+39,title,c,27,True)
         tetra(p,c)
         outline(p)
         corners(p,[c])
         for i,(x,y) in enumerate(p):
             if family(i)==c:
-                dx,dy = {0:(0,-21),1:(-49,-11),2:(57,7),3:(1,-20),
-                         4:(-2,38),5:(-55,9),6:(0,38),7:(2,38)}[i]
+                dx,dy = {0:(-6,-23),1:(-49,-11),2:(57,7),3:(1,-20),
+                         4:(-2,38),5:(-58,5),6:(0,38),7:(9,39)}[i]
                 label(x+dx,y+dy,f'{i:03b}',c,24,True)
     line([54,531],[586,531],faint,1.5)
-    save('05-tetrahedra',1065,'The six coloured edges in each cube are diagonals of its six square faces.')
+    save('05-tetrahedra',1074,'The six coloured edges in each cube are diagonals of its six square faces.')
 
     p = cube(277)
     q = cabinet(axes,277)
@@ -237,15 +261,19 @@ def solids():
             assert len(ends)==2 and np.allclose(p[ends].mean(axis=0),pt)
     draw_core(q)
     outline(p)
-    line(p[0],p[7],ink,2.7,'7 7')
+    # A narrow halo keeps the TIME axis distinct at crossings.
+    line(p[0],p[7],paper,5)
+    line(p[0],p[7],ink,2.8,'8 7')
     dot([320,277],ink,7,white,3)
     corners(p,[blue,rust])
     for x,y,n in [(75,100,0),(565,441,7)]:
         label(x,y,names[n],family(n),24,True)
         label(x,y+29,f'{n:03b}',family(n),22)
-    for x,c,title in [(186,blue,'TetA'),(307,rust,'TetB'),(428,teal,'Core')]:
+    for x,c,title in [(105,blue,'TetA'),(245,rust,'TetB'),(385,teal,'Core')]:
         dot([x-19,535],c,7,white if c==blue else c,3)
         label(x,543,title,c,22,True,'start')
+    line([468,535],[498,535],ink,2.8,'8 7')
+    label(510,543,'TIME',ink,22,True,'start')
     line([45,574],[595,574],faint,1.5)
     # Isolate the front square and its corresponding vertex on the core.
     label(165,621,'Front face',ink,24,True)
@@ -271,105 +299,150 @@ def solids():
     ring=[4,6,2,3,1,5]
     ang=np.arange(6)*pi/3
     G=np.c_[np.cos(ang),-np.sin(ang)]
-    q=[320,260]+G*176
+    # In this viewing frame each face centre has half the projected
+    # radius of its corresponding corner (the centre of a square face).
+    assert np.allclose(V[ring]@TIME_VIEW.T,2*axes[(np.arange(6)+3)%6]@TIME_VIEW.T)
+    assert np.allclose(V[ring]@TIME_VIEW.T, G*sqrt(8/3))
+    q=[320,278]+G*178
+    inner=[320,278]+G*89
+    poly(inner,mint,teal,2.8)
     for k in range(3): line(q[k],q[k+3],sub,1.7,'5 7')
     for i in range(6):
         line(q[i],q[(i+1)%6],teal,4)
+    for pt in inner:
+        dot(pt,teal,6)
     for i,n in enumerate(ring):
         dot(q[i],family(n),7,white if family(n)==blue else rust,3)
-        a,b=[320,260]+G[i]*244
+        a,b=[320,278]+G[i]*248
         trig(a,b-20,n,family(n),64,11,6)
-        label(a,b+21,names[n],ink,21,True)
-        label(a,b+48,f'{n:03b}',sub,20)
-    dot([320,260],teal,8)
-    save('07-hexagon',545,'Six corners in projection. Diameters join complementary trigrams.')
+        label(a,b+22,names[n],ink,22,True)
+        label(a,b+49,f'{n:03b}',sub,22)
+    dot([320,278],ink,8,white,3)
+    save('07-hexagon',574,'View from Earth. Six trigrams frame the smaller hexagon of the six core sites.')
 
 
 def readings():
-    for i,(x,name,sign) in enumerate([(164,'Mean',[1,1]),(476,'Contrast',[1,-1])]):
-        label(x,46,name,ink,26,True)
+    for x,name,op,result in [(164,'Mean','+',3),(476,'Contrast','−',2)]:
+        label(x,48,name,ink,27,True)
         for j,(reading,c,bg) in enumerate([(5,blue,sky),(1,rust,sand)]):
-            xx=x-54+j*108
-            rect(xx-42,88,84,76,bg,7)
-            label(xx,138,reading,c,35,True)
-            label(xx,202,'TetA' if j==0 else 'TetB',c,22)
-            line((xx,218),(x,251),sub,2)
-        label(x,138,'+' if i==0 else '−',ink,25,True)
-        label(x,290,'6 ÷ 2 = 3' if i==0 else '4 ÷ 2 = 2',teal,27,True)
-    line((320,36),(320,293))
-    save('08-hadamard',328,'Sum and difference of two readings, each divided by two')
+            xx=x-65+j*130
+            label(xx,98,'TetA' if j==0 else 'TetB',c,23,True)
+            rect(xx-44,115,88,73,bg,7)
+            label(xx,164,reading,c,34,True)
+        label(x,163,op,ink,29,True)
+        label(x,238,f'{2*result} ÷ 2 = {result}',teal,28,True)
+    line((320,27),(320,246))
+    line((32,271),(608,271))
+    label(320,313,'Recover the readings',ink,23,True)
+    for x,op,val,c in [(164,'+',5,blue),(476,'−',1,rust)]:
+        label(x,359,f'3 {op} 2 = {val}',c,27,True)
+    save('08-hadamard',391,'Mean 3 and contrast 2 recover both readings by addition and subtraction.')
 
+    # Follow the two parents of the coefficient for choosing two of six lines.
+    def entry(i,j):
+        return np.array([347+65*(j-i/2),48+61*i])
+    for j in (1,2):
+        line(entry(5,j),entry(6,2),rust,4)
     for i in range(8):
+        label(45,entry(i,0)[1]+8,i,ink if i>=6 else sub,22,i>=6)
         for j in range(i+1):
-            x=320+68*(j-i/2)
-            y=43+51*i
+            x,y=entry(i,j)
             val=comb(i,j)
-            dot([x,y],teal if val%2 else '#d3ddde',23,teal if val%2 else '#eff1ee',1)
-            label(x,y+7,val,white if val%2 else sub,21,True)
-    label(320,472,'Odd entries in green',teal,23,True)
-    save('09-triangle',499,'The first eight rows of the arithmetic triangle with odd coefficients filled in')
+            if (i,j)==(6,2):
+                dot([x,y],rust,29,paper,3)
+            dot([x,y],teal if val%2 else '#bdcacf',24,teal if val%2 else '#e7edef',1.5)
+            label(x,y+8,val,white if val%2 else ink,22,True)
+    line((80,21),(80,502))
+    label(320,548,'5 + 10 = 15',rust,26,True)
+    save('09-triangle',576,'Rows 0 through 7. The marked 15 counts the ways to change two of six lines.')
 
     atlas=table('pascal-synthesis/concordance.csv')
-    assert len(atlas)==64
-    label(348,34,'Upper trigram',teal,21,True)
-    label(55,79,'Lower',teal,20,True)
-    for i in range(8):
-        label(128+65*i,79,f'{i:03b}',sub,20)
-        label(51,126+56*i,f'{i:03b}',sub,20)
+    assert len({row['lines_bottom_up'] for row in atlas})==64==len(atlas)
+    assert [sum(int(r['chi'])==v for r in atlas) for v in (-1,0,1)]==[12,40,12]
+    grid_headers([5,6])
     for row in atlas:
         bits=row['lines_bottom_up']
         a,b=int(bits[:3],2),int(bits[3:],2)
-        x,y=128+65*b,119+56*a
+        assert (names[a],names[b])==(row['lower'],row['upper'])
+        x,y=grid_point(a,b)
         s=int(row['chi'])
         assert (s!=0)==(int(row['multinomial'])==105)==(row['odd_mask_hits']=='1')
         assert (s!=0)==(a not in (0,7) and b not in (0,7) and (a^b) not in (0,7))
         w=''.join(str(2*(a>>j&1)+(b>>j&1)) for j in [2,1,0])
         c,u,k=map(int,w)
         assert row['word']==w and chi[16*(c^u^k)+4*c+u]==s
-        if a==3 and b in (5,6): rect(x-32,y-27,64,54,ink,6)
-        rect(x-29,y-24,58,48,{-1:sky,1:sand,0:'#e9eeef'}[s])
-        if s: label(x,y+10,'+' if s>0 else '−',rust if s>0 else blue,32,True)
-    label(320,587,'12 negative   ·   12 positive   ·   40 unsigned',teal,22,True)
-    save('10-signs',616,'The 24 signed addresses. The outlines mark Wind below Fire and Wind below Lake.')
+        focus=a==3 and b in (5,6)
+        if focus:
+            rect(x-31,y-31,62,62,teal,6)
+        side=25 if focus else 29
+        rect(x-side,y-side,2*side,2*side,{-1:sky,1:sand,0:'#e9edef'}[s])
+        if s:
+            label(x,y+11,'+' if s>0 else '−',rust if s>0 else blue,34,True)
+    for x,c,s in [(118,blue,'12 negative'),(316,rust,'12 positive'),(512,sub,'40 blank')]:
+        label(x,661,s,c,23,True)
+    save('10-signs',692,'The 24 signed addresses. Wind below Fire is negative and Wind below Lake is positive.')
 
-    # TIME face with tip 1 at the top. Integer vertices come from the actual engine.
-    tri=np.array([[0,0],[.5, -sqrt(3)/2],[0,0],[1,0]])
+    # TIME face with tip 1 at the top. Barycentric coordinates use the engine mesh.
+    tri=np.array([[0,-sqrt(3)/2],[-.5,0],[.5,0]])
     for i in range(16):
-        p=(np.array(tiles[i])/4+1)/2@tri[1:]*432+[104,416]
-        poly(p,teal if i==6 else mint if i==7 else [sky,'#e6f2f7','#f0f0e8',sand][i//4],sub,1.7)
+        p=(np.array(tiles[i])/4+1)/2@tri*476+[320,475]
+        color={6:blue,7:rust}.get(i,['#e3eaf1',mint,'#f6f1e6','#f6f1e6'][i//4])
+        poly(p,color,sub,1.8)
         x,y=p.mean(axis=0)
-        label(x,y+7,f'{i//4}{i%4}',white if i==6 else ink,22,True)
-    for j,(x,y) in enumerate([(320,27),(78,425),(562,425)]): label(x,y,j+1,sub,20)
-    label(320,470,'Face 0    ·    channel 1    ·    tile 12',teal,23,True)
-    save('11-face',499,'Sixteen subtriangles on face zero. Tile 12 is the A012 launch and 13 is its mirror.')
+        label(x,y+8,f'{i//4}{i%4}',white if i in (6,7) else ink,24,True)
+    for j,(x,y) in enumerate([(320,41),(51,484),(589,484)]):
+        label(x,y,j+1,sub,22,True)
+    for x,tag,c in [(112,'A012',blue),(528,'A013',rust)]:
+        label(x,210,tag,c,26,True)
+        end=215 if x<320 else 425
+        arrow([x,232],[end,232],c,3,.91,16)
+    label(320,530,'TIME face   ·   16 tiles',teal,24,True)
+    save('11-face',561,'Tile 12 on the left and tile 13 on the right are mirror launches in channel 1.')
 
-    centers=np.array([[320,65],[487,269],[153,269]])
+    centers=np.array([[320,81],[477,308],[163,308]])
     for j in range(3):
-        x,y=centers[j]
-        arrow(centers[j],centers[(j+1)%3],teal,3,.52,17)
-    for (x,y),(a,b,code) in zip(centers,[(3,5,'A012'),(5,6,'A031'),(6,3,'A023')]):
-        rect(x-125,y-50,250,101,mint if a==3 else '#e5edf4',12)
-        label(x,y-13,names[a]+' → '+names[b],ink,22,True)
-        label(x,y+21,code,teal,23,True)
-    label(320,374,'One fixed address  +  21 triples  =  64',ink,23,True)
-    save('12-orbit',405,'Wind to Fire to Lake to Wind. Arrows show relabelling.')
+        arrow(centers[j],centers[(j+1)%3],teal,4,.53,22)
+    a,b=3,5
+    for x,y in centers:
+        row=next(r for r in atlas if r['lines_bottom_up']==f'{a:03b}{b:03b}')
+        c,u,k=map(int,row['word'])
+        code=f'A{c^u^k}{c}{u}'
+        rect(x-124,y-59,248,118,mint if a==3 else '#e5edf4',11)
+        label(x,y-23,names[a]+' → '+names[b],ink,22,True)
+        label(x,y+10,f'{a:03b}   /   {b:03b}',sub,22)
+        label(x,y+44,code,teal,24,True)
+        a,b=b,a^b
+    assert (a,b)==(3,5)
+    orbits={frozenset(((i,j),(j,i^j),(i^j,i))) for i,j in product(range(8),repeat=2)}
+    assert sorted(map(len,orbits))==[1]+21*[3]
+    label(320,422,'1 + 21 × 3 = 64',ink,26,True)
+    save('12-orbit',456,'The three address changes are A012 to A031 to A023 and back to A012.')
 
     walk=table('gfd-engine/scan32/pi.csv')
     for idx,(step,check,txt) in enumerate([(40,6,'One loop still hidden'),(41,7,'All seven cycles resolved'),
                                            (99,12,'All twelve bonds visited'),(332,64,'All 64 addresses visited')]):
         r=walk[step-1]
-        assert int(r['step'])==step and int(r[['rank','rank','bonds','addresses'][idx]])==check
-        if step==41: assert r['word']=='123' and r['tile']=='6'
-        y=123+idx*76
-        label(63,y+7,step,teal,26,True)
-        label(130,y-7,txt,ink,21,True,'start')
-        rect(130,y+10,455,14,'#dee6e7')
-        rect(130,y+10,455*int(r['addresses'])/64,14,teal)
-        label(606,y-7,r['addresses'],teal,21,True,'end')
-    label(63,49,'Step',sub,20,True)
-    label(606,49,'Distinct addresses',sub,20,True,'end')
-    line((28,68),(610,68))
-    save('13-walk',398,'Selected steps in the base-eight walk. Bar length counts unique addresses.')
+        key=['rank','rank','bonds','addresses'][idx]
+        assert int(r['step'])==step and int(r[key])==check
+        if step!=40:
+            assert all(int(rec[key])<check for rec in walk[:step-1])
+        if step==41:
+            assert r['word']=='123' and r['tile']=='6'
+        count=int(r['addresses'])
+        assert count==len({rec['word'] for rec in walk[:step]})
+        y=120+idx*88
+        if step==41:
+            rect(18,y-41,604,82,mint,7)
+        label(65,y+8,step,teal,26,True)
+        label(121,y-5,txt,ink,22,True,'start')
+        rect(121,y+10,438,16,'#dce4e8')
+        rect(121,y+10,438*count/64,16,teal)
+        label(599,y+9,count,ink,24,True,'end')
+    label(65,48,'Step',sub,22,True)
+    label(121,48,'What we learn',sub,22,True,'start')
+    label(602,48,'Addresses',sub,22,True,'end')
+    line((28,67),(610,67))
+    save('13-walk',431,'The last unseen loop is resolved after 28 of the 64 addresses, at step 41.')
 
 
 def motion():
@@ -387,88 +460,138 @@ def motion():
     b2=q.conj()*np.roll(q,-2,axis=1)
     j=np.column_stack([b1.imag,b2.imag])
     moment=j.sum(axis=1)/sqrt(3)
+    label(320,39,'Axial moment M',ink,25,True)
     def xy(t,m):
-        return [90+t*246,183-6800*m]
+        return [102+t*248,224-7500*m]
     for m in [-.015,0,.015]:
         y=xy(0,m)[1]
-        line([90,y],[582,y],faint,2 if m==0 else 1.2)
-        label(78,y+6,('0' if not m else f'{m:.3f}').replace('-','−'),sub,18,False,'end')
+        line([102,y],[598,y],sub if m==0 else faint,2 if m==0 else 1.4)
+        label(92,y+7,('0' if not m else f'{m:.3f}').replace('-','−'),sub,21,False,'end')
     for t in [0,.5,1,1.5,2]:
-        label(xy(t,0)[0],340,t,sub,20)
-    label(336,380,'Model time',sub,21)
+        x=xy(t,0)[0]
+        line([x,370],[x,378],sub,2)
+        label(x,406,t,sub,22)
+    label(350,447,'Model time',ink,23,True)
     traces=table(folder+'trajectory.csv')
-    for tag,c in [('A012',blue),('A013',rust)]:
+    for i,(tag,c) in enumerate([('A012',blue),('A013',rust)]):
         data=[(float(r['t']),float(r['axial'])) for r in traces if r['launch']==tag and float(r['t'])<=2]
         pts=[xy(t,m) for t,m in data]
         assert len(pts)==201
+        peak=max(data,key=lambda pair:abs(pair[1]))
+        assert peak[0]==float(short[6+i]['t_peak'])==.58
+        assert np.isclose(peak[1],float(short[6+i]['signed_peak']),atol=1e-12,rtol=0)
+        values=np.array([m for t,m in data])
+        if i==0:
+            x,y=xy(*peak)
+            line([x,y],xy(.58,-peak[1]),faint,2,'6 6')
+            label(x,79,'0.58',sub,21,True)
+            reference=values
+        else:
+            assert np.allclose(values,-reference,atol=1e-12,rtol=0)
         coords=' '.join(f'{x:.2f},{y:.2f}' for x,y in pts)
-        fig.append(f'<polyline points="{coords}" stroke="{c}" stroke-width="4" fill="none"/>')
-        x,y=pts[58]
+        style=' stroke-dasharray="11 7"' if i else ''
+        fig.append(f'<polyline points="{coords}" stroke="{c}" stroke-width="4.5" fill="none"{style}/>')
+        x,y=xy(*peak)
         dot([x,y],c,6)
-        label(x+64,y-3 if tag=='A012' else y+17,tag,c,22,True,'start')
-    save('14-mirror',407,'Axial moment for mirror launches A012 and A013 over two time units')
+        label(x+63,y-6 if not i else y+11,tag,c,24,True,'start')
+    save('14-mirror',473,'Axial moment for two mirror launches. Solid A012 and dashed A013 peak in opposite directions at 0.58.')
 
-    for x,t in [(164,.58),(476,53.05)]:
-        n=round(t*400)
-        P=np.array([[x+125*cos(a*pi/3),181-125*sin(a*pi/3)] for a in range(6)])
-        label(x,37,f't = {t}',ink,24,True)
+    # Match the orientation of figure 7. Site 3 (−X) projects towards Thunder.
+    unit=axes@TIME_VIEW.T/sqrt(2/3)
+    samples=[int(np.flatnonzero(np.isclose(time,t,rtol=0,atol=1e-10))[0]) for t in (.58,53.05)]
+    scale=np.max(np.abs(j[samples]))
+    for x,n in zip([164,476],samples):
+        P=[x,185]+127*unit
+        label(x,40,f't = {time[n]:.2f}',ink,24,True)
         for k,f in enumerate(j[n]):
             a,b=P[k%6],P[(k+1+k//6)%6]
-            if f<0: a,b=b,a
-            arrow(a,b,teal if f>0 else rust,2+4*sqrt(abs(f)/abs(j[n]).max()),.5,15)
-        for k,p in enumerate(P): dot(p,ink,6,white if k%2 else ink)
+            if f<0:
+                a,b=b,a
+            width=2+4*sqrt(abs(f)/scale)
+            arrow(a,b,teal if f>0 else rust,width,.5,19)
+        for k,p in enumerate(P):
+            dot(p,ink,7,white if k%2 else ink,2.8)
         neg=int((j[n]<0).sum())
-        assert neg==(5 if t==.58 else 0)
-        label(x,346,'5 run backwards' if neg else 'All 12 agree',rust if neg else teal,22,True)
-        label(x,385,f'M = {moment[n]:.6f}',sub,21)
-    save('15-bonds',414,'Measured currents around the core. Arrowheads follow the current on each bond.')
+        assert neg==(5 if n==samples[0] else 0)
+        label(x,348,'5 run backwards' if neg else 'All 12 agree',rust if neg else teal,22,True)
+        label(x,387,f'M = {moment[n]:.6f}',sub,22)
+    site_key(449)
+    save('15-bonds',481,'Bonds drawn on one scale. Five currents oppose the turn at 0.58 and all twelve agree at 53.05.')
 
     waist=table(folder+'waist.csv')
-    assert np.allclose(time[full],[float(r['t']) for r in waist])
-    net=b1.imag[:,1::2].sum(axis=1)-b1.imag[:,::2].sum(axis=1)
-    assert np.allclose(net[full],[float(r['waist_up']) for r in waist])
+    assert np.allclose(time[full],[float(r['t']) for r in waist],atol=1e-10,rtol=0)
+    up=b1.imag[:,1::2].sum(axis=1)
+    down=b1.imag[:,::2].sum(axis=1)
+    net=up-down
+    for key,vals in [('up',up),('down',down),('waist_up',net),('moment',moment)]:
+        assert np.allclose(vals[full],[float(r[key]) for r in waist],atol=1e-12,rtol=0)
+    for step in (1,2):
+        for k in range(6):
+            key=f'J_{k}_to_{(k+step)%6}'
+            values=j[full,6*(step-1)+k]
+            np.testing.assert_allclose(values,[float(r[key]) for r in waist],rtol=0,atol=1e-12)
     for i,(x,t) in enumerate([(165,53.05),(475,76.18)]):
-        w=net[round(t*400)]
+        n=round(t*400)
+        assert np.isclose(time[n],t,rtol=0,atol=1e-10) and full[n] and np.all(j[n]>0)
         assert np.all(net[full][slice(0,28) if i==0 else slice(28,None)]*(-1)**i>0)
-        label(x,40,f't = {t}',ink,23,True)
-        for delta in [-1,1]:
-            y=190+delta*83
-            pts=np.array([[x-111,y+18],[x,y-27],[x+111,y+18]])
-            if delta<0:
-                for pt in pts: line(pt,pt+[0,166],faint,2,'5 6')
-            poly(pts,mint,teal,2)
-            for p in pts: dot(p,ink,6,white if delta>0 else ink)
-        c=teal if w>0 else rust
-        arrow([x,190+49*(-1)**i],[x,190-49*(-1)**i],c,5,.88,21)
-        label(x,345,f'{w:+.6f}'.replace('-','−'),c,26,True)
-    label(320,390,'Net current towards the upper triangle',sub,21)
-    save('16-waist',420,'The two triangles turn the same way while their net exchange reverses')
+        label(x,41,f't = {t}',ink,24,True)
+        side_view(x,186,141)
+        c=teal if net[n]>0 else rust
+        a,b=[x,211],[x,161]
+        if net[n]<0:
+            a,b=b,a
+        line(a,b,paper,18)
+        arrow(a,b,c,6,.80,20)
+        for y,title,value in [(356,'Up',up[n]),(395,'Down',down[n])]:
+            label(x-116,y,title,sub,22,False,'start')
+            label(x+116,y,f'{value:.6f}',ink,23,False,'end')
+        line([x-117,415],[x+117,415])
+        label(x-116,454,'Net',c,24,True,'start')
+        label(x+116,454,f'{net[n]:+.6f}'.replace('-','−'),c,24,True,'end')
+    site_key(518)
+    save('16-waist',548,'Net current on the six connecting bonds points up at 53.05 and down at 76.18.')
+
+
+def site_key(y):
+    for x,title,fill in [(66,'Upper triangle',ink),(375,'Lower triangle',white)]:
+        dot([x,y-8],ink,7,fill,2.8)
+        label(x+23,y,title,ink,22,False,'start')
+
+
+def side_view(x,y,r):
+    # Project the same six vertices in side view. Both triangles keep their
+    # actual orientations and each upper vertex meets two lower vertices.
+    p=project(axes,x,y,r,pi/6,.28)
+    assert np.all(axes.sum(axis=1)==[1,-1,1,-1,1,-1])
+    for i in range(6):
+        line(p[i],p[(i+1)%6],'#7795a4',2.4,'6 6')
+    for k in (0,1):
+        poly(p[k::2],mint if k==0 else '#e6edf1',teal,3)
+    for i,pt in enumerate(p):
+        dot(pt,ink,7,white if i%2 else ink,3)
 
 
 def hypothesis():
-    # Draw only the six sampled sites on the left. Right-hand curves are a hypothesis.
     label(160,42,'Six measured sites',ink,23,True)
     label(480,42,'Proposed flow',ink,23,True)
-    line([320,28],[320,396])
-    p=project(axes,160,229,145,.29,.15)
-    for i in range(6):
-        for step in (1,2):
-            line(p[i],p[(i+step)%6],teal if step==2 else faint,3 if step==2 else 2)
-    for i,pt in enumerate(p):
-        dot(pt,ink,7,white if i%2 else ink,3)
-    for side in (-1,1):
-        for level in np.linspace(0,1,6):
-            r=13+104*level**2
-            y=229+140*side*level
-            fig.append(f'<ellipse cx="480" cy="{y:.2f}" rx="{r:.2f}" ry="{.17*r:.2f}" fill="none" stroke="{faint}" stroke-width="1.7"/>')
-        for angle in np.arange(3)*2*pi/3:
-            path=[]
-            for t in np.linspace(0,1,120):
-                x=480+(13+104*t*t)*cos(angle+5*t)
-                y=229+side*140*t+.17*(13+104*t*t)*sin(angle+5*t)
-                path.append(f'{x:.2f},{y:.2f}')
-            fig.append(f'<polyline points="{" ".join(path)}" fill="none" stroke="{rust}" stroke-width="2.4" stroke-dasharray="7 6"/>')
-    save('17-hourglass',425,'Six measured sites beside a conjectured hourglass. The dashed curves are illustrative.')
+    line([320,28],[320,408])
+    side_view(160,226,157)
+    # One smooth illustrative curve per strand, continuous through the waist.
+    for level in np.linspace(-1,1,9):
+        r=14+100*level**2
+        y=226+140*level
+        fig.append(f'<ellipse cx="480" cy="{y:.2f}" rx="{r:.2f}" ry="{.17*r:.2f}" fill="none" stroke="{faint}" stroke-width="1.8"/>')
+    for angle in np.arange(3)*2*pi/3:
+        path=[]
+        for t in np.linspace(-1,1,241):
+            r=14+100*t*t
+            x=480+r*cos(angle+5*t)
+            y=226+140*t+.17*r*sin(angle+5*t)
+            path.append(f'{x:.2f},{y:.2f}')
+        fig.append(f'<polyline points="{" ".join(path)}" fill="none" stroke="{rust}" stroke-width="2.8" stroke-dasharray="7 6"/>')
+    label(160,410,'Discrete model',teal,22,True)
+    label(480,410,'Hypothesis',rust,22,True)
+    save('17-hourglass',443,'The model samples just six sites. The dashed hourglass is a hypothesis about flow in between.')
 
 
 if __name__=='__main__':

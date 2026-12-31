@@ -1,29 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="398" viewBox="0 0 640 398" role="img" aria-label="Selected steps in the base-eight walk. Bar length counts unique addresses.">
-<title>Selected steps in the base-eight walk. Bar length counts unique addresses.</title>
-<rect width="640" height="398" fill="#fbfaf6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="431" viewBox="0 0 640 431" role="img" aria-label="The last unseen loop is resolved after 28 of the 64 addresses, at step 41.">
+<title>The last unseen loop is resolved after 28 of the 64 addresses, at step 41.</title>
+<rect width="640" height="431" fill="#fbfaf6"/>
 <g stroke-linejoin="round" stroke-linecap="round" font-family="DejaVu Sans, sans-serif">
-<text x="63.00" y="130.00" fill="#006a66" font-size="26" font-weight="700" text-anchor="middle">40</text>
-<text x="130.00" y="116.00" fill="#152f46" font-size="21" font-weight="700" text-anchor="start">One loop still hidden</text>
-<rect x="130.00" y="133.00" width="455.00" height="14.00" fill="#dee6e7" rx="3"/>
-<rect x="130.00" y="133.00" width="191.95" height="14.00" fill="#006a66" rx="3"/>
-<text x="606.00" y="116.00" fill="#006a66" font-size="21" font-weight="700" text-anchor="end">27</text>
-<text x="63.00" y="206.00" fill="#006a66" font-size="26" font-weight="700" text-anchor="middle">41</text>
-<text x="130.00" y="192.00" fill="#152f46" font-size="21" font-weight="700" text-anchor="start">All seven cycles resolved</text>
-<rect x="130.00" y="209.00" width="455.00" height="14.00" fill="#dee6e7" rx="3"/>
-<rect x="130.00" y="209.00" width="199.06" height="14.00" fill="#006a66" rx="3"/>
-<text x="606.00" y="192.00" fill="#006a66" font-size="21" font-weight="700" text-anchor="end">28</text>
-<text x="63.00" y="282.00" fill="#006a66" font-size="26" font-weight="700" text-anchor="middle">99</text>
-<text x="130.00" y="268.00" fill="#152f46" font-size="21" font-weight="700" text-anchor="start">All twelve bonds visited</text>
-<rect x="130.00" y="285.00" width="455.00" height="14.00" fill="#dee6e7" rx="3"/>
-<rect x="130.00" y="285.00" width="327.03" height="14.00" fill="#006a66" rx="3"/>
-<text x="606.00" y="268.00" fill="#006a66" font-size="21" font-weight="700" text-anchor="end">46</text>
-<text x="63.00" y="358.00" fill="#006a66" font-size="26" font-weight="700" text-anchor="middle">332</text>
-<text x="130.00" y="344.00" fill="#152f46" font-size="21" font-weight="700" text-anchor="start">All 64 addresses visited</text>
-<rect x="130.00" y="361.00" width="455.00" height="14.00" fill="#dee6e7" rx="3"/>
-<rect x="130.00" y="361.00" width="455.00" height="14.00" fill="#006a66" rx="3"/>
-<text x="606.00" y="344.00" fill="#006a66" font-size="21" font-weight="700" text-anchor="end">64</text>
-<text x="63.00" y="49.00" fill="#41596c" font-size="20" font-weight="700" text-anchor="middle">Step</text>
-<text x="606.00" y="49.00" fill="#41596c" font-size="20" font-weight="700" text-anchor="end">Distinct addresses</text>
-<line x1="28.00" y1="68.00" x2="610.00" y2="68.00" stroke="#afc0c9" stroke-width="2"/>
+<text x="65.00" y="128.00" fill="#006a66" font-size="26" font-weight="700" text-anchor="middle">40</text>
+<text x="121.00" y="115.00" fill="#152f46" font-size="22" font-weight="700" text-anchor="start">One loop still hidden</text>
+<rect x="121.00" y="130.00" width="438.00" height="16.00" fill="#dce4e8" rx="3"/>
+<rect x="121.00" y="130.00" width="184.78" height="16.00" fill="#006a66" rx="3"/>
+<text x="599.00" y="129.00" fill="#152f46" font-size="24" font-weight="700" text-anchor="end">27</text>
+<rect x="18.00" y="167.00" width="604.00" height="82.00" fill="#cdece5" rx="7"/>
+<text x="65.00" y="216.00" fill="#006a66" font-size="26" font-weight="700" text-anchor="middle">41</text>
+<text x="121.00" y="203.00" fill="#152f46" font-size="22" font-weight="700" text-anchor="start">All seven cycles resolved</text>
+<rect x="121.00" y="218.00" width="438.00" height="16.00" fill="#dce4e8" rx="3"/>
+<rect x="121.00" y="218.00" width="191.62" height="16.00" fill="#006a66" rx="3"/>
+<text x="599.00" y="217.00" fill="#152f46" font-size="24" font-weight="700" text-anchor="end">28</text>
+<text x="65.00" y="304.00" fill="#006a66" font-size="26" font-weight="700" text-anchor="middle">99</text>
+<text x="121.00" y="291.00" fill="#152f46" font-size="22" font-weight="700" text-anchor="start">All twelve bonds visited</text>
+<rect x="121.00" y="306.00" width="438.00" height="16.00" fill="#dce4e8" rx="3"/>
+<rect x="121.00" y="306.00" width="314.81" height="16.00" fill="#006a66" rx="3"/>
+<text x="599.00" y="305.00" fill="#152f46" font-size="24" font-weight="700" text-anchor="end">46</text>
+<text x="65.00" y="392.00" fill="#006a66" font-size="26" font-weight="700" text-anchor="middle">332</text>
+<text x="121.00" y="379.00" fill="#152f46" font-size="22" font-weight="700" text-anchor="start">All 64 addresses visited</text>
+<rect x="121.00" y="394.00" width="438.00" height="16.00" fill="#dce4e8" rx="3"/>
+<rect x="121.00" y="394.00" width="438.00" height="16.00" fill="#006a66" rx="3"/>
+<text x="599.00" y="393.00" fill="#152f46" font-size="24" font-weight="700" text-anchor="end">64</text>
+<text x="65.00" y="48.00" fill="#41596c" font-size="22" font-weight="700" text-anchor="middle">Step</text>
+<text x="121.00" y="48.00" fill="#41596c" font-size="22" font-weight="700" text-anchor="start">What we learn</text>
+<text x="602.00" y="48.00" fill="#41596c" font-size="22" font-weight="700" text-anchor="end">Addresses</text>
+<line x1="28.00" y1="67.00" x2="610.00" y2="67.00" stroke="#afc0c9" stroke-width="2"/>
 </g>
 </svg>

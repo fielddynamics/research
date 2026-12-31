@@ -47,7 +47,8 @@
 <line x1="547.01" y1="72.53" x2="547.01" y2="394.53" stroke="#41596c" stroke-width="3"/>
 <line x1="92.99" y1="481.47" x2="414.99" y2="481.47" stroke="#41596c" stroke-width="3.7"/>
 <line x1="414.99" y1="481.47" x2="547.01" y2="394.53" stroke="#41596c" stroke-width="3"/>
-<line x1="92.99" y1="159.47" x2="547.01" y2="394.53" stroke="#152f46" stroke-width="2.7" stroke-dasharray="7 7"/>
+<line x1="92.99" y1="159.47" x2="547.01" y2="394.53" stroke="#fbfaf6" stroke-width="5"/>
+<line x1="92.99" y1="159.47" x2="547.01" y2="394.53" stroke="#152f46" stroke-width="2.8" stroke-dasharray="8 7"/>
 <circle cx="320.00" cy="277.00" r="7" fill="#ffffff" stroke="#152f46" stroke-width="3"/>
 <circle cx="92.99" cy="159.47" r="9" fill="#ffffff" stroke="#205ca2" stroke-width="4"/>
 <circle cx="225.01" cy="72.53" r="9" fill="#aa470f" stroke="#aa470f" stroke-width="4"/>
@@ -61,12 +62,14 @@
 <text x="75.00" y="129.00" fill="#205ca2" font-size="22" font-weight="400" text-anchor="middle">000</text>
 <text x="565.00" y="441.00" fill="#aa470f" font-size="24" font-weight="700" text-anchor="middle">Heaven</text>
 <text x="565.00" y="470.00" fill="#aa470f" font-size="22" font-weight="400" text-anchor="middle">111</text>
-<circle cx="167.00" cy="535.00" r="7" fill="#ffffff" stroke="#205ca2" stroke-width="3"/>
-<text x="186.00" y="543.00" fill="#205ca2" font-size="22" font-weight="700" text-anchor="start">TetA</text>
-<circle cx="288.00" cy="535.00" r="7" fill="#aa470f" stroke="#aa470f" stroke-width="3"/>
-<text x="307.00" y="543.00" fill="#aa470f" font-size="22" font-weight="700" text-anchor="start">TetB</text>
-<circle cx="409.00" cy="535.00" r="7" fill="#006a66" stroke="#006a66" stroke-width="3"/>
-<text x="428.00" y="543.00" fill="#006a66" font-size="22" font-weight="700" text-anchor="start">Core</text>
+<circle cx="86.00" cy="535.00" r="7" fill="#ffffff" stroke="#205ca2" stroke-width="3"/>
+<text x="105.00" y="543.00" fill="#205ca2" font-size="22" font-weight="700" text-anchor="start">TetA</text>
+<circle cx="226.00" cy="535.00" r="7" fill="#aa470f" stroke="#aa470f" stroke-width="3"/>
+<text x="245.00" y="543.00" fill="#aa470f" font-size="22" font-weight="700" text-anchor="start">TetB</text>
+<circle cx="366.00" cy="535.00" r="7" fill="#006a66" stroke="#006a66" stroke-width="3"/>
+<text x="385.00" y="543.00" fill="#006a66" font-size="22" font-weight="700" text-anchor="start">Core</text>
+<line x1="468.00" y1="535.00" x2="498.00" y2="535.00" stroke="#152f46" stroke-width="2.8" stroke-dasharray="8 7"/>
+<text x="510.00" y="543.00" fill="#152f46" font-size="22" font-weight="700" text-anchor="start">TIME</text>
 <line x1="45.00" y1="574.00" x2="595.00" y2="574.00" stroke="#afc0c9" stroke-width="1.5"/>
 <text x="165.00" y="621.00" fill="#152f46" font-size="24" font-weight="700" text-anchor="middle">Front face</text>
 <text x="475.00" y="621.00" fill="#152f46" font-size="24" font-weight="700" text-anchor="middle">Shared core</text>
